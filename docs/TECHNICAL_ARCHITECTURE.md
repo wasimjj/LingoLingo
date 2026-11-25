@@ -137,3 +137,20 @@ Any learning language can be combined with any native language. The parts are se
 - **Independent learner roles:** native, interface, translation and pronunciation languages on `profile`. Learning languages are `enrollment` rows (`course_id`, `explain_lang`, `start_level`).
 - **Exercise engine:** packs are adapted into the existing `Course` model. Exercises only see "target text" and "native text", and per-language answer rules (`LanguageRules`, for example optional articles) come from the language code. Writing-system limits: word-bank tokenization assumes space-separated languages. Japanese and Chinese courses will need a tokenizer per script, which is noted for a later milestone.
 - **AI tutor** receives language *names* from the registry, so prompts work for any pair.
+
+## 9. Device data, offline content and sync (M2 · WP6)
+
+- **Content:** compiled packs are bundled into the APK (`bundleContentPacks`), so every lesson, word page and scripted scenario works offline. `PackRepository` prefers newer packs downloaded from `/v1/content/packs`, checked against their SHA-256.
+- **Progress:** stored as granular records in the platform SQLite database (`SqliteRecordStore`). There is one table, `record(kind, key, data, deleted, ts, dirty)`. Kinds: lesson, level_test, xp, srs, mistake, achievement, scenario, pref, enrollment. Totals such as XP, streak and stats are always derived from records, never stored.
+- **Sync** (`POST /v1/profiles/{id}/sync`):
+  - The client pushes dirty records and pulls changes since its cursor.
+  - Each record resolves independently: the later client timestamp wins.
+  - Deletions are tombstones, so a cleared mistake cannot come back.
+  - XP events are append-only with unique keys, so they are never lost or doubled.
+  - Repeating a sync is harmless.
+  - The M1 snapshot endpoint stays for old app versions.
+- **Migration:** on first launch, the M1 profile document is converted into records (`LegacyMigration`, idempotent). Old lesson and item ids are mapped through `content/<course>/v1-map.json`. The old document stays as a backup.
+- **AI grounding:**
+  - The server reads the same packs (`PackStore`).
+  - Scenario objectives are judged by a Python port of the app's matcher.
+  - Tutor corrections derived from course content are marked verified; model corrections are marked unverified unless `LLM_TRUSTED_CORRECTIONS=true`.

@@ -42,7 +42,8 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 | `LLM_MODEL_STRONG` | empty | Model ID for complex reasoning and content drafting. Falls back to the default |
 | `LLM_EFFORT` | `low` | Anthropic effort level for tutor turns (`low`, `medium` or `high`) |
 | `ANTHROPIC_API_KEY` | empty | Only on the server. Leave empty until paid use is approved |
-| `OLLAMA_URL` / `OLLAMA_MODEL` | `http://127.0.0.1:11434` / `llama3.2` | Local model |
+| `OLLAMA_URL` / `OLLAMA_MODEL` | `http://127.0.0.1:11434` / `llama3.2` (set `qwen2.5:7b` in `.env`; recommended) | Local model: `ollama pull qwen2.5:7b` |
+| `LLM_TRUSTED_CORRECTIONS` | `false` | `true` only for a model you trust for grammar. Otherwise AI corrections are shown as unverified |
 | `AI_DAILY_TOKEN_BUDGET` | `200000` | Per-account AI tokens per rolling 24 h |
 | `RATE_LIMIT_PER_MINUTE` / `AUTH_RATE_LIMIT_PER_MINUTE` | `120` / `10` | Per-IP limits |
 | `CONTENT_PACKS_DIR` | `content-packs/build` | Where the compiled content packs are served from |
@@ -91,6 +92,9 @@ Optional IPA cross-check (free dev tool): `winget install eSpeak-NG.eSpeak-NG`, 
 `server\.venv\Scripts\python tools\content\check_ipa.py fr`.
 
 Android unit tests read the compiled packs from `content-packs/build`, so compile the content before running `gradlew testDebugUnitTest`.
+The Android build copies the packs into the APK automatically (Gradle task `bundleContentPacks`); it fails with a clear message if they haven't been compiled.
+
+Converting an M1 (format 1) course: `server\.venv\Scripts\python tools\content\convert_v1.py es de`. For a rewritten curriculum (French), map the old items by text: `… convert_v1.py --map-only fr`.
 
 ## 6. ComfyUI
 

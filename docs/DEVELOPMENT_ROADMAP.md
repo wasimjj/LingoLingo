@@ -48,18 +48,27 @@ Delivered:
 
 **Moved to M2** (they belong with the new learning engine): Room database, navigation-compose and the design-system package.
 
-### M2 — Learning engine + first journey · XL
-- **App data and structure.**
-  - Room database with migration from `profile_v1` and per-event sync with tombstones (replaces snapshot sync).
-  - navigation-compose and a design-system package.
-- **Engine and screens.** The app reads format-2 packs. Stage map, level and unit screens, checkpoints, level exams.
-- **New step types.** Grammar challenge, reading and listening comprehension.
-- **Review.** FSRS spaced repetition with a daily revision queue. Mistake notebook by skill.
-- **Vocabulary page.** IPA, **English and Urdu respellings** (rule engine plus human overrides), syllables, stress, gender, plural, examples, and audio at normal and slow speed (Android TTS now, Piper pre-rendering behind `TtsProvider`).
-- **Motivation.** Achievements, daily challenges, certificates, skill radar, optional challenge mode.
-- **Placement test.**
-- **Content.** French levels 1–5 fully authored and reviewed as the first complete journey. Levels 6–20 drafted as a skeleton.
-- **Art (parallel spike).** Three art directions for the mascot and UI, and the owner picks one.
+### M2 — Core learning experience · XL · ✅ done (2026-11-26, tag `m2`)
+Scope changed by the owner's M2 brief: five complete French levels, 30 scenarios, the AI tutor and full Android navigation moved into M2. Urdu content is deferred, but the architecture is multilingual.
+
+| WP | Delivered | Evidence |
+|---|---|---|
+| WP1 Multilingual engine | Language registry (BCP 47); format 3: courses hold only the learning language, with i18n/pron overlays per explanation language; packs per (course, explanation language, stage); profile language roles; enrollments; any-pair tutor | compiler tests with fr←en, partial fr←ur and en←fr fixtures; server language tests; Android reversed-pair test |
+| WP2 Five levels | French levels 1–5 (Pre-A1→A2.1): 19 units, 88 lessons, 222 words, 172 sentences, 22 grammar topics; checkpoints, listening, speaking, review lessons, level tests; progression, placement, SM-2-style SRS, 18 achievements, XP rules | a perfect learner plays all 88 lessons and 5 level tests in a unit test; a failed test keeps the next level locked |
+| WP3 Vocabulary and pronunciation | IPA (checked with espeak-ng; 21 reviewed exceptions), English-speaker respellings, syllables and stress, gender, plural and feminine forms, register, usage notes, examples, related words; vocabulary details screen; audio via device TTS (labelled) | `check_ipa.py`: 241 forms, 0 unreviewed differences |
+| WP4 Scenarios | 30 branching scenarios (Pre-A1→B1.1, the requested category split); offline engine with free text, typo/accent tolerance, keywords, retries, hints, scoring; AI-voiced mode grounded in the script | every accepted answer leads to its own branch; all 30 play to the end; device run completed |
+| WP5 AI tutor | Learning, immersion and interview modes; native, learning, explanation and interface languages, CEFR, lesson context and mistake history; verified (content) vs unverified (AI) corrections; SSE; budgets, rate limits, usage records; local qwen2.5:7b by default | server tests; live runs on qwen2.5:7b |
+| WP6 Android | 15 connected screens (navigation-compose), design system, on-device record store (platform SQLite), granular sync with tombstones (fixes the M1 resurrected-mistakes bug), bundled offline packs, M1 migration, Spanish and German converted, speaking exercises | 50 Android unit tests; emulator walkthrough (lesson, scenario, tutor, vocab, progress, profile, course switch) |
+| WP7 Visual identity | Three ComfyUI art directions (mascot, expressions, poses, environment, lesson-screen concept), documented workflow, export tool | see ASSET_PIPELINE.md §6. **Waiting for the owner's choice.** |
+| WP8 QA and release | Server 44, content 10, Android 50 tests; migrations tested on SQLite and Postgres; docs updated | `m2` tag |
+
+Known limits carried forward:
+- App interface strings are English (`ui_lang` is stored but not used yet).
+- Urdu overlays and guides are not written.
+- Recorded native audio is not available; audio uses device TTS.
+- Speaking needs a device speech recognizer.
+- Scenario and tutor screens need the server for AI mode.
+- Spanish and German have no IPA or pronunciation guides yet.
 
 ### M3 — Real-life scenarios · L
 - **Scenario engine.** Objectives, branches, success criteria and scoring.

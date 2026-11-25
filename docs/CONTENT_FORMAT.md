@@ -109,6 +109,19 @@ fr.v.salut:
 
 **YAML tip:** use block style or quotes for prose. In `{a: b}` flow style, an unquoted comma, colon or `?` breaks the line.
 
+## Scenarios
+
+Scenarios live in `scenarios/*.yaml` (learning language only: character lines, accepted replies with `*` wildcards, keyword groups) with texts for learners in `i18n/<lang>/scenarios-*.yaml` (title, context, characters, objectives, a translation of every character line, a hint for every turn).
+
+The full schema is documented at the top of `tools/content/scenarios.py`. The validator rejects:
+- unknown characters, turns or vocabulary;
+- unreachable turns, or turns that can never reach an end;
+- objectives no reply can meet;
+- non-string reply ids (YAML reads `yes`, `no`, `on` and `off` as booleans; use names like `say_yes`);
+- missing translations in shipping languages.
+
+Scenarios attach automatically to the level given in `unlock_level`.
+
 ## Validation
 
 `server\.venv\Scripts\python tools\content\compile.py [--check] [--report]`
