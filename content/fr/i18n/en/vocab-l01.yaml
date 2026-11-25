@@ -1,0 +1,195 @@
+# English glosses and notes for level 1 vocabulary. The first gloss is the main translation.
+fr.v.bonjour:
+  gloss:
+  - hello
+  - good morning
+  - good afternoon
+  - hi
+  usage: Use it all day until early evening, with anyone.
+fr.v.salut:
+  gloss:
+  - hi
+  - hello
+  - bye
+  usage: Informal. Fine with friends, family and people your age; not with a shop assistant or your boss.
+fr.v.bonsoir:
+  gloss:
+  - good evening
+  usage: From about 6 p.m. instead of bonjour.
+fr.v.au-revoir:
+  gloss:
+  - goodbye
+  - bye
+fr.v.a-bientot:
+  gloss:
+  - see you soon
+  - see you later
+fr.v.bonne-journee:
+  gloss:
+  - have a nice day
+  - have a good day
+  usage: Said when leaving a shop or ending a call during the day.
+fr.v.merci:
+  gloss:
+  - thank you
+  - thanks
+fr.v.merci-beaucoup:
+  gloss:
+  - thank you very much
+  - thanks a lot
+  - many thanks
+fr.v.s-il-vous-plait:
+  gloss:
+  - please
+  usage: Polite or plural "please", used with people you call "vous".
+fr.v.s-il-te-plait:
+  gloss:
+  - please
+  usage: Informal "please", used with people you call "tu".
+fr.v.de-rien:
+  gloss:
+  - you're welcome
+  - no problem
+  - it's nothing
+fr.v.pardon:
+  gloss:
+  - sorry
+  - excuse me
+  - pardon
+  usage: To apologise, to get past someone, or to ask someone to repeat.
+fr.v.excusez-moi:
+  gloss:
+  - excuse me
+  - sorry
+  usage: Polite way to get someone's attention, e.g. before asking a stranger a question.
+fr.v.oui:
+  gloss:
+  - 'yes'
+fr.v.non:
+  gloss:
+  - 'no'
+fr.v.madame:
+  gloss:
+  - madam
+  - ma'am
+  - Mrs
+  usage: 'Add it after bonjour or merci to be polite: "Bonjour, madame."'
+fr.v.monsieur:
+  gloss:
+  - sir
+  - Mr
+  - gentleman
+  note: '"mon" is not pronounced as "mon": the word sounds like "muh-SYUH".'
+fr.v.je-m-appelle:
+  gloss:
+  - my name is
+  - I'm called
+fr.v.enchante:
+  gloss:
+  - nice to meet you
+  - pleased to meet you
+  note: A woman writes "enchantée"; it sounds the same.
+fr.v.je-suis:
+  gloss:
+  - I am
+  - I'm
+fr.v.tu-es:
+  gloss:
+  - you are
+  - you're
+  note: Informal "you".
+fr.v.vous-etes:
+  gloss:
+  - you are
+  - you're
+  note: Formal or plural "you". The s of vous links to êtes and sounds like z.
+fr.v.et:
+  gloss:
+  - and
+  note: The t is silent.
+fr.v.aussi:
+  gloss:
+  - also
+  - too
+fr.v.un-ami:
+  gloss:
+  - a friend
+  - a male friend
+fr.v.une-amie:
+  gloss:
+  - a friend
+  - a female friend
+fr.v.le-prenom:
+  gloss:
+  - the first name
+  - first name
+fr.v.le-nom:
+  gloss:
+  - the name
+  - the surname
+  - the last name
+  note: On forms, "nom" usually means surname.
+fr.v.ca-va:
+  gloss:
+  - how are you
+  - how's it going
+  - I'm fine
+  - it's OK
+  usage: A question with rising voice ("Ça va ?") and an answer with falling voice ("Ça va.").
+fr.v.bien:
+  gloss:
+  - well
+  - good
+  - fine
+fr.v.tres-bien:
+  gloss:
+  - very well
+  - very good
+  - great
+fr.v.pas-mal:
+  gloss:
+  - not bad
+fr.v.mal:
+  gloss:
+  - bad
+  - badly
+  - not well
+fr.v.fatigue:
+  gloss:
+  - tired
+  note: A woman writes "fatiguée"; it sounds the same.
+fr.v.je-ne-comprends-pas:
+  gloss:
+  - I don't understand
+  - I do not understand
+  note: In speech the ne often becomes very short or disappears.
+fr.v.repetez:
+  gloss:
+  - repeat
+  - say it again
+  usage: '"Répétez, s''il vous plaît" is the polite way to ask someone to say it again.'
+fr.v.lentement:
+  gloss:
+  - slowly
+fr.v.un-peu:
+  gloss:
+  - a little
+  - a bit
+fr.v.d-accord:
+  gloss:
+  - OK
+  - okay
+  - all right
+  - agreed
+fr.v.je-parle:
+  gloss:
+  - I speak
+  - I'm speaking
+fr.v.anglais:
+  gloss:
+  - English
+  note: Languages are written without a capital letter in French.
+fr.v.francais:
+  gloss:
+  - French
+  note: The ç sounds like s.

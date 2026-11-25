@@ -1,78 +1,129 @@
-# Content format 2
+# Content format 3 (language-pair aware)
 
-Authored as YAML under `content/<course>/` and compiled by `tools/content/compile.py` into one JSON pack per stage (`content-packs/build/<course>-stageNN.json`) plus `index.json`. Adding a language, level or word needs no code change.
+A **course** teaches one *learning language*. Everything written in the learner's language lives in separate **overlays**, one per *explanation language*. The same course therefore serves English speakers, Urdu speakers, French speakers… without copying it. The compiler builds one self-contained pack per **(course, explanation language, stage)**.
 
 ```
-content/fr/
-  course.yaml            course metadata and stages
-  levels/level-01.yaml   one file per level (units, sentences)
-  vocab/*.yaml           vocabulary entries (any number of files)
+content/
+  languages.yaml                 language registry (BCP 47 codes, script, direction, TTS locale)
+  fr/                            course "fr" (learning French)
+    course.yaml                  learning language, version, stages, shipping explanation languages
+    vocab/*.yaml                 vocabulary: French only (IPA, syllables, gender, plural, register…)
+    sentences/*.yaml             sentences: French only
+    grammar/*.yaml               grammar topics: structure + example sentence ids
+    levels/level-NN.yaml         level → units → lessons, level test
+    scenarios/*.yaml             interactive scenarios (WP4)
+    i18n/en/*.yaml               English: titles, glosses, translations, grammar explanations
+    i18n/ur/*.yaml               Urdu: same keys (deferred; builds as an incomplete pack)
+    pron/en.yaml                 pronunciation guides written for English speakers
+    pron/ur.yaml                 … for Urdu speakers (in Urdu script)
+    ipa-notes.yaml               IPA entries that intentionally differ from espeak-ng, with reasons
 ```
 
-## course.yaml
+Compiled output: `content-packs/build/<course>-<explain>-s<NN>.json` and `index.json` (the registry, courses with per-pair coverage, and packs with SHA-256 checksums).
+
+## Language roles
+
+| Role | Where it is used | Stored as |
+|---|---|---|
+| Learning language | The course being studied (`course.yaml: target`) | Enrollment (`course_id`) |
+| Native language | Default for the next two roles; used by the tutor | `profile.native_lang` |
+| Interface language | App UI text (Android resources) | `profile.ui_lang` |
+| Translation / explanation language | Which `i18n/<lang>` overlay is used | `profile.translation_lang` (null means native) |
+| Pronunciation explanation language | Which `pron/<lang>.yaml` guide is used | `profile.pronunciation_lang` (null means native) |
+
+If the preferred explanation language has no complete pack, the app falls back to native, then interface, then any available language. It never falls back to the learning language itself.
+
+## Source files (learning language only)
 
 ```yaml
-format: 2
-id: fr
-version: 1                       # bump when published content changes; clients re-download packs
-title: {en: French, ur: فرانسیسی}
-native_title: Français
-locale: fr-FR
-flag: 🇫🇷
-native_langs: [en, ur]           # languages explanations and translations are written in; must include en
-stages:
-  - ordinal: 1
-    title: {en: Absolute Beginner}
-    cefr: [Pre-A1, A1.1]
-```
-
-## levels/level-NN.yaml
-
-```yaml
-id: fr.l01                       # <course>.l<two-digit ordinal>
-ordinal: 1                       # consecutive from 1
-stage: 1
-cefr: Pre-A1                     # Pre-A1, A1.1 … C1.2, C2
-title: {en: Bonjour!}
-description: {en: Greetings, people and something to eat.}
-units:
-  - id: fr.l01.u1                # must start with the level id
-    kind: core                   # core | grammar | speaking | story | scenario | checkpoint
-    title: {en: Greetings}
-    tip: {en: "French nouns are masculine or feminine."}
-    words: [fr.v.bonjour, fr.v.merci]      # vocab ids; core units need at least 2
-    sentences:
-      - text: Bonjour, madame
-        tr: {en: "Hello, madam", ur: "سلام، محترمہ"}
-        alt: {en: ["Good morning, madam"], target: []}
-```
-
-## vocab/*.yaml
-
-```yaml
+# vocab/l01.yaml
 - id: fr.v.bonjour
-  text: bonjour                  # as displayed and spoken (with article for nouns, e.g. "le pain")
-  pos: expression                # noun, verb, adjective, adverb, pronoun, determiner, preposition,
-                                 # conjunction, interjection, number, phrase, expression
-  gender: m                      # m | f | mf (nouns)
-  plural: les bonjours           # optional
-  ipa: bɔ̃.ʒuʁ
-  syllables: [bon, jour]
-  stress: 1                      # index into syllables
-  gloss: {en: [hello, good morning], ur: [سلام, صبح بخیر]}
-  respelling: {en: bohn-ZHOOR, ur: بوں-ژور}   # pronunciation in the learner's own script
-  emoji: 👋
-  review: draft_ai               # draft_ai | draft_human | reviewed | published
+  text: bonjour              # as written and spoken (nouns include the article: "le prénom")
+  pos: interjection          # noun verb adjective adverb pronoun determiner preposition conjunction
+                             # interjection number phrase expression
+  gender: m                  # m | f | mf (nouns)
+  plural: les prénoms        # optional
+  register: neutral          # neutral | formal | informal
+  ipa: bɔ̃.ʒuʁ                # bare broad IPA, syllables separated by "." (no slashes)
+  syllables: [bon, jour]     # spoken syllables in learning-language spelling
+  stress: 1                  # index of the stressed syllable
+  emoji: "👋"                 # picture for picture exercises (optional)
+  examples: [fr.s.bonjour-madame]   # sentence ids
+  expressions: []            # sentence ids of common expressions using the word
+  related: [fr.v.bonsoir]    # vocab ids
+  audio: tts                 # tts = device text-to-speech (no recorded audio yet)
+  review: draft_ai           # draft_ai | draft_human | reviewed | published
+
+# sentences/l01.yaml
+- {id: fr.s.tu-es-mon-ami, text: "Tu es mon ami.", alt: ["Tu es mon amie."]}   # alt: other correct French
+
+# grammar/a1.yaml
+- {id: fr.g.tu-vous, cefr: Pre-A1, examples: [fr.s.comment-tu-t-appelles]}
 ```
 
-## Validation rules
+```yaml
+# levels/level-01.yaml
+id: fr.l01                   # <course>.l<NN>
+ordinal: 1                   # consecutive from 1
+stage: 1
+cefr: Pre-A1
+units:
+  - id: fr.l01.u1            # <level>.u<n>, in order
+    grammar: [fr.g.tu-vous]
+    lessons:
+      - {id: fr.l01.u1.k1, kind: learn, vocab: [...], sentences: [...]}   # <unit>.k<n>
+      - {id: fr.l01.u1.k4, kind: listening}     # no items = all earlier items of the unit
+      - {id: fr.l01.u1.k5, kind: checkpoint}    # no items = the whole unit so far
+scenarios: []                # scenario ids unlocked by this level
+test: {pass_mark: 80}        # level test, generated from every item of the level
+```
+
+Lesson kinds: `learn`, `practice` (each needs at least 2 vocab items), `listening`, `speaking`, `review`, `checkpoint`. `review` and `checkpoint` cannot be the first lesson of a unit.
+
+## Overlays (one folder per explanation language)
+
+Keys are content ids. Only the fields listed are allowed.
+
+| Entity | Fields | Required in a shipping language |
+|---|---|---|
+| course `fr` | title, description | – |
+| stage `fr.s01` | title, description | title |
+| level `fr.l01` | title, description, goals | title |
+| unit `fr.l01.u1` | title, description, tip | title |
+| lesson `fr.l01.u1.k1` | title | – |
+| vocab | gloss (list; first = main), note, usage | gloss |
+| sentence | tr, alt (list of other accepted translations), note | tr |
+| grammar | title, summary, body (Markdown) | title, body |
+| scenario | see WP4 | title, description |
+
+```yaml
+# i18n/en/vocab-l01.yaml
+fr.v.salut:
+  gloss: [hi, hello, bye]
+  usage: Informal. Fine with friends; not with a shop assistant.
+```
+
+`pron/<lang>.yaml` holds `general` notes (stress rules, symbol key, liaison) and `entries`, per vocab id: `respelling` (in the reader's own script and spelling habits, with the stressed syllable in CAPITALS where that convention exists) and an optional `stress` note.
+
+**YAML tip:** use block style or quotes for prose. In `{a: b}` flow style, an unquoted comma, colon or `?` breaks the line.
+
+## Validation
+
+`server\.venv\Scripts\python tools\content\compile.py [--check] [--report]`
 
 | Rule | Severity |
 |---|---|
-| Unique IDs, valid references, consecutive level ordinals, known stage, CEFR band, unit kind and part of speech | error |
-| An English (`en`) title, gloss and translation everywhere | error |
-| Other native languages missing on draft items | warning |
-| `published` vocab: IPA, plus a gloss and respelling for **every** native language | error |
-| Syllable stress index within range | error |
+| Registry codes, ids, references, ordinals, CEFR bands, lesson kinds, POS, register | error |
+| Overlay keys must exist; fields must be allowed for the entity | error |
+| Shipping languages (`explain_langs`): every required field translated | error |
+| Other overlay languages: missing fields | warning (pack built with `complete: false`) |
+| IPA and syllables missing | warning on drafts, error once `reviewed`/`published` |
+| No pronunciation guide in a shipping language | warning (the app shows "not available yet") |
 
-Only `published` content is meant to ship (enforced in the app from Milestone 2). Content written with AI help starts as `draft_ai` and must be reviewed by a person.
+`server\.venv\Scripts\python tools\content\check_ipa.py fr` compares every IPA transcription with **espeak-ng**, a free tool used only on the dev machine. Each difference must be fixed or recorded in `ipa-notes.yaml` with a reason.
+
+## Honesty rules
+
+- Content written with AI help is `draft_ai` until a person reviews it.
+- Audio is device text-to-speech (`audio: tts`). The app says so; it never claims recorded native audio.
+- Missing IPA or pronunciation guides are shown as unavailable, never guessed at runtime.

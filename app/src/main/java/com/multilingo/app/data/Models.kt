@@ -1,13 +1,19 @@
 package com.multilingo.app.data
 
-/** A vocabulary item. [target] is in the language being learned, [native] in English. */
+/**
+ * A vocabulary item. [target] is in the language being learned; [native] is its translation in the
+ * learner's explanation language [nativeLang] (any language, not only English).
+ * [id] is the stable content id (e.g. "fr.v.bonjour") when the item comes from a content pack.
+ */
 data class Word(
     val target: String,
     val native: String,
     val emoji: String? = null,
     val nativeAlternatives: List<String> = emptyList(),
+    val nativeLang: String = "en",
+    val id: String? = null,
 ) {
-    val acceptedNative: List<String> get() = withArticleVariants(listOf(native) + nativeAlternatives)
+    val acceptedNative: List<String> get() = withArticleVariants(listOf(native) + nativeAlternatives, LanguageRules.articles(nativeLang))
 }
 
 /** A full sentence, used for word-bank, typing, listening and fill-in-the-blank exercises. */
@@ -16,6 +22,7 @@ data class Sentence(
     val native: String,
     val nativeAlternatives: List<String> = emptyList(),
     val targetAlternatives: List<String> = emptyList(),
+    val id: String? = null,
 ) {
     val acceptedNative: List<String> get() = listOf(native) + nativeAlternatives
     val acceptedTarget: List<String> get() = listOf(target) + targetAlternatives
@@ -77,17 +84,13 @@ data class ItemRef(val lessonId: String, val kind: ItemKind, val index: Int) {
     }
 }
 
-/** "the apple" also accepts "apple", and vice versa for nouns given with an article. */
-private fun withArticleVariants(answers: List<String>): List<String> {
+/** "the apple" also accepts "apple" when the answer language has optional leading articles. */
+private fun withArticleVariants(answers: List<String>, articles: List<String>): List<String> {
     val out = LinkedHashSet<String>()
     for (a in answers) {
         out += a
         val lower = a.lowercase()
-        when {
-            lower.startsWith("the ") -> out += a.substring(4)
-            lower.startsWith("a ") -> out += a.substring(2)
-            lower.startsWith("an ") -> out += a.substring(3)
-        }
+        articles.firstOrNull { lower.startsWith(it) }?.let { out += a.substring(it.length) }
     }
     return out.toList()
 }

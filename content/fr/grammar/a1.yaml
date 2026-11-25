@@ -1,0 +1,5 @@
+# Grammar topics: structure and example sentences only. Explanations live in i18n/<lang>/grammar.yaml.
+- {id: fr.g.tu-vous, cefr: Pre-A1, examples: [fr.s.comment-tu-t-appelles, fr.s.comment-vous-appelez-vous, fr.s.aide-moi-stp, fr.s.un-cafe-svp]}
+- {id: fr.g.etre-singular, cefr: Pre-A1, examples: [fr.s.je-suis-sam, fr.s.tu-es-mon-ami, fr.s.vous-etes-madame-diallo]}
+- {id: fr.g.questions-intonation, cefr: Pre-A1, examples: [fr.s.salut-ca-va, fr.s.vous-parlez-anglais, fr.s.vous-etes-madame-diallo]}
+- {id: fr.g.ne-pas, cefr: Pre-A1, examples: [fr.s.je-ne-comprends-pas]}

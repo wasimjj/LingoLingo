@@ -87,6 +87,11 @@ server\.venv\Scripts\python tools\content\compile.py --check  # validate only
 
 The format is described in [CONTENT_FORMAT.md](CONTENT_FORMAT.md).
 
+Optional IPA cross-check (free dev tool): `winget install eSpeak-NG.eSpeak-NG`, then
+`server\.venv\Scripts\python tools\content\check_ipa.py fr`.
+
+Android unit tests read the compiled packs from `content-packs/build`, so compile the content before running `gradlew testDebugUnitTest`.
+
 ## 6. ComfyUI
 
 - Start: `start-comfyui.bat` → <http://127.0.0.1:8188>.

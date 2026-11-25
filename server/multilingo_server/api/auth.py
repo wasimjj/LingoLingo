@@ -8,7 +8,7 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from ..deps import Services, current_account, db_session, rate_limit, services
+from ..deps import Services, current_account, db_session, rate_limit, require_language, services
 from ..models import Account, Profile, RefreshToken
 from ..security import create_access_token, hash_password, hash_refresh_token, new_refresh_token, verify_password
 from .schemas import AccountOut, LANG_PATTERN, account_out
@@ -55,6 +55,7 @@ def _issue(db: Session, svc: Services, account: Account, family: uuid.UUID | Non
              dependencies=[Depends(rate_limit("auth", "auth_rate_limit_per_minute"))])
 def register(body: RegisterIn, db: Session = Depends(db_session), svc: Services = Depends(services)):
     email = body.email.lower()
+    require_language(svc, body.native_lang, "native_lang")
     if db.scalar(select(Account).where(Account.email == email)):
         raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
     account = Account(email=email, password_hash=hash_password(body.password))

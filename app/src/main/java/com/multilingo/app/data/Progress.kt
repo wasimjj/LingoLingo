@@ -42,6 +42,8 @@ data class UserProfile(
     val streak: StreakState = StreakState(),
     val mistakes: List<Mistake> = emptyList(),
     val settings: Settings = Settings(),
+    /** Native / interface / translation / pronunciation languages (independent roles). */
+    val languages: LanguagePrefs = LanguagePrefs(),
 ) {
     fun progressFor(courseId: String) = courses[courseId] ?: CourseProgress()
     fun xpOn(day: LocalDate) = xpByDay[day] ?: 0
@@ -104,6 +106,11 @@ object ProfileCodec {
                 put(JSONObject().put("c", it.courseId).put("k", it.ref.key).put("n", it.count).put("d", it.lastMissedEpochDay))
             }
         })
+        put("langs", JSONObject().apply {
+            put("native", p.languages.native); put("ui", p.languages.ui)
+            p.languages.translation?.let { put("translation", it) }
+            p.languages.pronunciation?.let { put("pronunciation", it) }
+        })
         put("settings", JSONObject().apply {
             val s = p.settings
             put("goal", s.dailyGoalXp); put("sound", s.sound); put("haptics", s.haptics)
@@ -162,7 +169,15 @@ object ProfileCodec {
                 mistakes += Mistake(m.optString("c"), ref, m.optInt("n", 1), m.optLong("d"))
             }
         }
+        val lo = o.optJSONObject("langs")
+        val languages = if (lo == null) LanguagePrefs() else LanguagePrefs(
+            native = lo.optString("native", "en").ifBlank { "en" },
+            ui = lo.optString("ui", "en").ifBlank { "en" },
+            translation = lo.optString("translation", "").ifBlank { null },
+            pronunciation = lo.optString("pronunciation", "").ifBlank { null },
+        )
         return UserProfile(
+            languages = languages,
             onboarded = o.optBoolean("onboarded"),
             name = o.optString("name", ""),
             activeCourseId = o.optString("activeCourseId", "").ifBlank { null },

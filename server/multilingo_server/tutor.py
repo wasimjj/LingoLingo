@@ -1,12 +1,10 @@
 """Tutor prompt construction. Kept byte-stable per (language, level, mode) so prompt caching works."""
 from __future__ import annotations
 
-TARGET_LANGS = {"fr": "French", "es": "Spanish", "de": "German"}
-NATIVE_LANGS = {"en": "English", "ur": "Urdu"}
 
 _LEVEL_STYLE = {
     "A1": "Use very short sentences (at most 8 words), present tense and everyday words. Ask one simple question at a time.",
-    "A2": "Use short sentences (at most 12 words). You may use the near future and the passé composé. Offer simple choices.",
+    "A2": "Use short sentences (at most 12 words). You may use a simple past tense and the near future. Offer simple choices.",
     "B1": "Speak naturally at a moderate pace. Introduce small unexpected complications and ask for opinions.",
     "B2": "Speak naturally, use some idioms and indirect requests, and expect the learner to justify opinions.",
     "C1": "Speak as to a fluent adult: nuance, implicit meaning, cultural references and precise register.",
@@ -20,8 +18,8 @@ _MODE = {
 }
 
 
-def tutor_system_prompt(target: str, native_code: str, cefr: str, mode: str) -> str:
-    native = NATIVE_LANGS.get(native_code, "English")
+def tutor_system_prompt(target: str, native: str, cefr: str, mode: str) -> str:
+    """target/native are language names (from the registry), so any pair works."""
     return (
         f"You are a warm, patient {target} tutor in the MultiLingo app. You are an AI and say so if asked.\n"
         f"The learner's native language is {native}; their level is about CEFR {cefr}.\n"

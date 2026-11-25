@@ -1,18 +1,13 @@
-format: 2
+format: 3
 id: fr
-version: 1
-title:
-  en: French
-native_title: Français
-locale: fr-FR
+target: fr                 # the language being learned (code from content/languages.yaml)
+version: 2
 flag: 🇫🇷
-native_langs:
-- en
-- ur
+# Explanation languages that ship: they must be fully translated (errors otherwise).
+# Other folders under i18n/ build as incomplete packs (warnings only). Urdu is deferred to a later milestone.
+explain_langs: [en]
 stages:
-- ordinal: 1
-  title:
-    en: Absolute Beginner
-  cefr:
-  - Pre-A1
-  - A1.1
+  - ordinal: 1
+    cefr: [Pre-A1, A1.1, A1.2, A2.1]
+  - ordinal: 2
+    cefr: [A2.1, A2.2, B1.1]

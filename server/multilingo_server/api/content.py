@@ -20,9 +20,26 @@ def _index(svc: Services) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+@router.get("/languages")
+def list_languages(svc: Services = Depends(services)):
+    """Language registry: every language usable as learning, native, interface or explanation language."""
+    return list(svc.catalog.languages.values())
+
+
+@router.get("/courses")
+def list_courses(svc: Services = Depends(services)):
+    """Courses (one per learning language) with per-explanation-language coverage."""
+    return list(svc.catalog.courses.values())
+
+
 @router.get("/packs")
-def list_packs(svc: Services = Depends(services)):
-    return _index(svc)
+def list_packs(course: str | None = None, explain: str | None = None, include_incomplete: bool = False,
+               svc: Services = Depends(services)):
+    index = _index(svc)
+    packs = [p for p in index.get("packs", [])
+             if (course is None or p.get("course") == course) and (explain is None or p.get("explain") == explain)
+             and (include_incomplete or p.get("complete", True))]
+    return {"format": index.get("format"), "packs": packs}
 
 
 @router.get("/packs/{pack_id}")

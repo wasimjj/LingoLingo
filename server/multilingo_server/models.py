@@ -36,10 +36,29 @@ class Profile(Base):
     account_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("account.id", ondelete="CASCADE"), index=True)
     display_name: Mapped[str] = mapped_column(String(60))
     kind: Mapped[str] = mapped_column(String(8), default="adult")  # adult | child
-    native_lang: Mapped[str] = mapped_column(String(8), default="en")
-    ui_lang: Mapped[str] = mapped_column(String(8), default="en")
+    # Language roles are independent (see docs/TECHNICAL_ARCHITECTURE.md §8). Codes are BCP 47 from
+    # content/languages.yaml. NULL translation/pronunciation language means "same as native".
+    native_lang: Mapped[str] = mapped_column(String(16), default="en")
+    ui_lang: Mapped[str] = mapped_column(String(16), default="en")
+    translation_lang: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    pronunciation_lang: Mapped[str | None] = mapped_column(String(16), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     account: Mapped[Account] = relationship(back_populates="profiles")
+    enrollments: Mapped[list[Enrollment]] = relationship(back_populates="profile", cascade="all, delete-orphan")
+
+
+class Enrollment(Base):
+    """A profile learning one course (= one learning language), explained in a chosen language."""
+    __tablename__ = "enrollment"
+    profile_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("profile.id", ondelete="CASCADE"), primary_key=True)
+    course_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    explain_lang: Mapped[str] = mapped_column(String(16))
+    start_level: Mapped[int] = mapped_column(Integer, default=1)
+    placement_cefr: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+    profile: Mapped[Profile] = relationship(back_populates="enrollments")
 
 
 class Consent(Base):

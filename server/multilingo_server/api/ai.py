@@ -11,11 +11,11 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..deps import Services, current_account, db_session, services
+from ..deps import Services, current_account, db_session, require_language, services
 from ..models import Account, AiUsage
 from ..providers.llm.base import ChatMessage, ChatRequest, ChatResult, LlmError
 from ..providers.llm.registry import describe
-from ..tutor import TARGET_LANGS, tutor_system_prompt
+from ..tutor import tutor_system_prompt
 
 router = APIRouter(prefix="/v1/ai", tags=["ai"])
 
@@ -26,8 +26,8 @@ class TurnIn(BaseModel):
 
 
 class TutorChatIn(BaseModel):
-    target_lang: Literal["fr", "es", "de"] = "fr"
-    native_lang: Literal["en", "ur"] = "en"
+    target_lang: str = Field(default="fr", pattern=r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
+    native_lang: str = Field(default="en", pattern=r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
     cefr: Literal["A1", "A2", "B1", "B2", "C1"] = "A1"
     mode: Literal["learning", "immersion"] = "learning"
     messages: list[TurnIn] = Field(min_length=1, max_length=40)
@@ -64,11 +64,16 @@ async def tutor_chat(body: TutorChatIn, account: Account = Depends(current_accou
     provider = svc.llm.provider
     if provider is None:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, f"AI tutor is offline: {svc.llm.reason}")
+    require_language(svc, body.target_lang, "target_lang")
+    require_language(svc, body.native_lang, "native_lang")
+    if body.target_lang == body.native_lang:
+        raise HTTPException(422, "target_lang and native_lang must differ")
     if body.messages[-1].role != "user":
         raise HTTPException(422, "The last message must be from the learner")
     _check_budget(db, svc, account)
     req = ChatRequest(
-        system=tutor_system_prompt(TARGET_LANGS[body.target_lang], body.native_lang, body.cefr, body.mode),
+        system=tutor_system_prompt(svc.catalog.language_name(body.target_lang),
+                                   svc.catalog.language_name(body.native_lang), body.cefr, body.mode),
         messages=[ChatMessage(m.role, m.content) for m in body.messages], max_tokens=600)
 
     if not body.stream:

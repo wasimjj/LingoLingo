@@ -1,0 +1,38 @@
+# English translations of level 1 sentences. `alt` lists other accepted English answers.
+fr.s.bonjour-madame: {tr: "Hello, madam.", alt: ["Hello, ma'am.", "Good morning, madam.", "Good afternoon, madam.", "Hi, madam."]}
+fr.s.salut-ca-va: {tr: "Hi! How are you?", alt: ["Hi! How's it going?", "Hello! How are you?", "Hi! Are you OK?"]}
+fr.s.bonsoir-monsieur: {tr: "Good evening, sir.", alt: ["Good evening, mister."]}
+fr.s.au-revoir-a-bientot: {tr: "Goodbye, see you soon!", alt: ["Bye, see you soon!", "Goodbye, see you later!", "Bye, see you later!"]}
+fr.s.bonne-journee: {tr: "Have a nice day, sir!", alt: ["Have a good day, sir!"]}
+fr.s.merci-beaucoup-madame: {tr: "Thank you very much, madam.", alt: ["Thanks a lot, madam.", "Thank you very much, ma'am.", "Many thanks, madam."]}
+fr.s.un-cafe-svp: {tr: "A coffee, please.", alt: ["One coffee, please."]}
+fr.s.aide-moi-stp: {tr: "Help me, please.", alt: ["Please help me."]}
+fr.s.de-rien-monsieur: {tr: "You're welcome, sir.", alt: ["You are welcome, sir.", "No problem, sir."]}
+fr.s.pardon-madame: {tr: "Sorry, madam.", alt: ["Excuse me, madam.", "Pardon, madam.", "Sorry, ma'am."]}
+fr.s.excusez-moi-monsieur: {tr: "Excuse me, sir.", alt: ["Sorry, sir."]}
+fr.s.oui-merci: {tr: "Yes, thank you.", alt: ["Yes, thanks.", "Yes please."]}
+fr.s.non-merci: {tr: "No, thank you.", alt: ["No, thanks.", "No thanks."]}
+fr.s.je-m-appelle-lea: {tr: "My name is Léa.", alt: ["I'm called Léa.", "My name's Léa.", "My name is Lea."]}
+fr.s.comment-tu-t-appelles: {tr: "What's your name?", alt: ["What is your name?"], note: Informal.}
+fr.s.comment-vous-appelez-vous: {tr: "What is your name?", alt: ["What's your name?"], note: Formal.}
+fr.s.enchante-paul: {tr: "Nice to meet you, my name is Paul.", alt: ["Pleased to meet you, my name is Paul.", "Nice to meet you, I'm Paul."]}
+fr.s.je-suis-sam: {tr: "I am Sam.", alt: ["I'm Sam."]}
+fr.s.tu-es-mon-ami: {tr: "You are my friend.", alt: ["You're my friend."]}
+fr.s.vous-etes-madame-diallo: {tr: "Are you Mrs Diallo?", alt: ["Are you Mrs. Diallo?", "You are Mrs Diallo?", "Are you Madam Diallo?"]}
+fr.s.et-toi: {tr: "My name is Léa, and you?", alt: ["My name is Léa, and yours?", "I'm Léa, and you?", "My name is Lea, and you?"]}
+fr.s.moi-aussi: {tr: "Me too.", alt: ["Me as well.", "So do I."]}
+fr.s.c-est-mon-amie: {tr: "This is my friend Inès.", alt: ["It's my friend Inès.", "She is my friend Inès.", "This is my friend Ines."]}
+fr.s.mon-prenom-c-est: {tr: "My first name is Karim.", alt: ["My first name's Karim."]}
+fr.s.votre-nom-svp: {tr: "Your name, please?", alt: ["Your surname, please?", "Your last name, please?"]}
+fr.s.ca-va-bien: {tr: "I'm fine, thank you.", alt: ["I'm well, thanks.", "I'm fine, thanks.", "Fine, thank you.", "I am fine, thank you."]}
+fr.s.et-vous: {tr: "Very well, thank you. And you?", alt: ["Very well, thanks. And you?", "Very good, thank you. And you?"]}
+fr.s.pas-mal-et-toi: {tr: "Not bad, and you?", alt: ["Not bad, how about you?"]}
+fr.s.ca-va-mal: {tr: "Things are bad today.", alt: ["I'm not well today.", "It's going badly today.", "I'm not doing well today."]}
+fr.s.comment-allez-vous: {tr: "How are you?", alt: ["How do you do?"], note: Formal.}
+fr.s.je-suis-fatigue: {tr: "I am tired.", alt: ["I'm tired."]}
+fr.s.je-ne-comprends-pas: {tr: "Sorry, I don't understand.", alt: ["Sorry, I do not understand.", "Excuse me, I don't understand.", "Pardon, I don't understand."]}
+fr.s.repetez-svp: {tr: "Repeat, please.", alt: ["Please repeat.", "Say it again, please.", "Could you repeat, please?"]}
+fr.s.plus-lentement: {tr: "More slowly, please.", alt: ["Slower, please.", "Please speak more slowly."]}
+fr.s.je-parle-un-peu-francais: {tr: "I speak a little French.", alt: ["I speak a bit of French.", "I speak some French."]}
+fr.s.vous-parlez-anglais: {tr: "Do you speak English?", alt: ["You speak English?"]}
+fr.s.d-accord-merci: {tr: "OK, thanks!", alt: ["OK, thank you!", "Okay, thanks!", "All right, thank you!"]}

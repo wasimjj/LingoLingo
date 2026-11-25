@@ -1,0 +1,45 @@
+# Level 1: greetings, introductions, survival expressions. Source language only (French).
+# ipa: broad transcription, syllables separated by "."; syllables: spoken syllables in French spelling;
+# stress: index of the syllable that carries the (phrase-final) accent.
+- {id: fr.v.bonjour, text: bonjour, pos: interjection, ipa: bɔ̃.ʒuʁ, syllables: [bon, jour], stress: 1, emoji: "👋", examples: [fr.s.bonjour-madame], related: [fr.v.bonsoir, fr.v.salut]}
+- {id: fr.v.salut, text: salut, pos: interjection, register: informal, ipa: sa.ly, syllables: [sa, lut], stress: 1, emoji: "🙋", examples: [fr.s.salut-ca-va], related: [fr.v.bonjour]}
+- {id: fr.v.bonsoir, text: bonsoir, pos: interjection, ipa: bɔ̃.swaʁ, syllables: [bon, soir], stress: 1, emoji: "🌙", examples: [fr.s.bonsoir-monsieur], related: [fr.v.bonjour]}
+- {id: fr.v.au-revoir, text: au revoir, pos: expression, ipa: o.ʁə.vwaʁ, syllables: [au, re, voir], stress: 2, emoji: "🖐️", examples: [fr.s.au-revoir-a-bientot], related: [fr.v.a-bientot]}
+- {id: fr.v.a-bientot, text: à bientôt, pos: expression, ipa: a.bjɛ̃.to, syllables: [à, bien, tôt], stress: 2, examples: [fr.s.au-revoir-a-bientot], related: [fr.v.au-revoir]}
+- {id: fr.v.bonne-journee, text: bonne journée, pos: expression, ipa: bɔn.ʒuʁ.ne, syllables: [bonne, jour, née], stress: 2, emoji: "☀️", examples: [fr.s.bonne-journee]}
+- {id: fr.v.merci, text: merci, pos: interjection, ipa: mɛʁ.si, syllables: [mer, ci], stress: 1, emoji: "🙏", examples: [fr.s.oui-merci], related: [fr.v.merci-beaucoup, fr.v.de-rien]}
+- {id: fr.v.merci-beaucoup, text: merci beaucoup, pos: expression, ipa: mɛʁ.si.bo.ku, syllables: [mer, ci, beau, coup], stress: 3, examples: [fr.s.merci-beaucoup-madame], related: [fr.v.merci]}
+- {id: fr.v.s-il-vous-plait, text: s'il vous plaît, pos: expression, register: formal, ipa: sil.vu.plɛ, syllables: [s'il, vous, plaît], stress: 2, examples: [fr.s.un-cafe-svp], related: [fr.v.s-il-te-plait]}
+- {id: fr.v.s-il-te-plait, text: s'il te plaît, pos: expression, register: informal, ipa: sil.tə.plɛ, syllables: [s'il, te, plaît], stress: 2, examples: [fr.s.aide-moi-stp], related: [fr.v.s-il-vous-plait]}
+- {id: fr.v.de-rien, text: de rien, pos: expression, ipa: də.ʁjɛ̃, syllables: [de, rien], stress: 1, examples: [fr.s.de-rien-monsieur], related: [fr.v.merci]}
+- {id: fr.v.pardon, text: pardon, pos: interjection, ipa: paʁ.dɔ̃, syllables: [par, don], stress: 1, examples: [fr.s.pardon-madame], related: [fr.v.excusez-moi]}
+- {id: fr.v.excusez-moi, text: excusez-moi, pos: expression, register: formal, ipa: ɛk.sky.ze.mwa, syllables: [ex, cu, sez, moi], stress: 3, examples: [fr.s.excusez-moi-monsieur], related: [fr.v.pardon]}
+- {id: fr.v.oui, text: oui, pos: adverb, ipa: wi, syllables: [oui], stress: 0, emoji: "✅", examples: [fr.s.oui-merci], related: [fr.v.non]}
+- {id: fr.v.non, text: non, pos: adverb, ipa: nɔ̃, syllables: [non], stress: 0, emoji: "❌", examples: [fr.s.non-merci], related: [fr.v.oui]}
+- {id: fr.v.madame, text: madame, pos: noun, gender: f, plural: mesdames, ipa: ma.dam, syllables: [ma, dame], stress: 1, emoji: "👩", examples: [fr.s.bonjour-madame], related: [fr.v.monsieur]}
+- {id: fr.v.monsieur, text: monsieur, pos: noun, gender: m, plural: messieurs, ipa: mə.sjø, syllables: [mon, sieur], stress: 1, emoji: "👨", examples: [fr.s.bonsoir-monsieur], related: [fr.v.madame]}
+- {id: fr.v.je-m-appelle, text: je m'appelle, pos: expression, ipa: ʒə.ma.pɛl, syllables: [je, m'a, ppelle], stress: 2, examples: [fr.s.je-m-appelle-lea], related: [fr.v.le-prenom]}
+- {id: fr.v.enchante, text: enchanté, pos: adjective, ipa: ɑ̃.ʃɑ̃.te, syllables: [en, chan, té], stress: 2, emoji: "🤝", examples: [fr.s.enchante-paul]}
+- {id: fr.v.je-suis, text: je suis, pos: expression, ipa: ʒə.sɥi, syllables: [je, suis], stress: 1, examples: [fr.s.je-suis-sam], related: [fr.v.tu-es, fr.v.vous-etes]}
+- {id: fr.v.tu-es, text: tu es, pos: expression, register: informal, ipa: ty.ɛ, syllables: [tu, es], stress: 1, examples: [fr.s.tu-es-mon-ami], related: [fr.v.je-suis, fr.v.vous-etes]}
+- {id: fr.v.vous-etes, text: vous êtes, pos: expression, register: formal, ipa: vu.zɛt, syllables: [vous, êtes], stress: 1, examples: [fr.s.vous-etes-madame-diallo], related: [fr.v.je-suis, fr.v.tu-es]}
+- {id: fr.v.et, text: et, pos: conjunction, ipa: e, syllables: [et], stress: 0, examples: [fr.s.et-toi]}
+- {id: fr.v.aussi, text: aussi, pos: adverb, ipa: o.si, syllables: [au, ssi], stress: 1, examples: [fr.s.moi-aussi]}
+- {id: fr.v.un-ami, text: un ami, pos: noun, gender: m, plural: des amis, ipa: œ̃.na.mi, syllables: [un, a, mi], stress: 2, emoji: "🧑‍🤝‍🧑", examples: [fr.s.tu-es-mon-ami], related: [fr.v.une-amie]}
+- {id: fr.v.une-amie, text: une amie, pos: noun, gender: f, plural: des amies, ipa: y.na.mi, syllables: [u, na, mie], stress: 2, examples: [fr.s.c-est-mon-amie], related: [fr.v.un-ami]}
+- {id: fr.v.le-prenom, text: le prénom, pos: noun, gender: m, plural: les prénoms, ipa: lə.pʁe.nɔ̃, syllables: [le, pré, nom], stress: 2, emoji: "🪪", examples: [fr.s.mon-prenom-c-est], related: [fr.v.le-nom]}
+- {id: fr.v.le-nom, text: le nom, pos: noun, gender: m, plural: les noms, ipa: lə.nɔ̃, syllables: [le, nom], stress: 1, examples: [fr.s.votre-nom-svp], related: [fr.v.le-prenom]}
+- {id: fr.v.ca-va, text: ça va, pos: expression, ipa: sa.va, syllables: [ça, va], stress: 1, emoji: "🙂", examples: [fr.s.salut-ca-va, fr.s.ca-va-bien]}
+- {id: fr.v.bien, text: bien, pos: adverb, ipa: bjɛ̃, syllables: [bien], stress: 0, emoji: "👍", examples: [fr.s.ca-va-bien], related: [fr.v.tres-bien, fr.v.mal]}
+- {id: fr.v.tres-bien, text: très bien, pos: expression, ipa: tʁɛ.bjɛ̃, syllables: [très, bien], stress: 1, examples: [fr.s.et-vous], related: [fr.v.bien]}
+- {id: fr.v.pas-mal, text: pas mal, pos: expression, register: informal, ipa: pa.mal, syllables: [pas, mal], stress: 1, examples: [fr.s.pas-mal-et-toi], related: [fr.v.bien, fr.v.mal]}
+- {id: fr.v.mal, text: mal, pos: adverb, ipa: mal, syllables: [mal], stress: 0, emoji: "👎", examples: [fr.s.ca-va-mal], related: [fr.v.bien]}
+- {id: fr.v.fatigue, text: fatigué, pos: adjective, ipa: fa.ti.ɡe, syllables: [fa, ti, gué], stress: 2, emoji: "😴", examples: [fr.s.je-suis-fatigue]}
+- {id: fr.v.je-ne-comprends-pas, text: je ne comprends pas, pos: expression, ipa: ʒə.nə.kɔ̃.pʁɑ̃.pa, syllables: [je, ne, com, prends, pas], stress: 4, emoji: "🤷", examples: [fr.s.je-ne-comprends-pas]}
+- {id: fr.v.repetez, text: répétez, pos: verb, register: formal, ipa: ʁe.pe.te, syllables: [ré, pé, tez], stress: 2, emoji: "🔁", examples: [fr.s.repetez-svp]}
+- {id: fr.v.lentement, text: lentement, pos: adverb, ipa: lɑ̃t.mɑ̃, syllables: [lente, ment], stress: 1, emoji: "🐢", examples: [fr.s.plus-lentement]}
+- {id: fr.v.un-peu, text: un peu, pos: expression, ipa: œ̃.pø, syllables: [un, peu], stress: 1, emoji: "🤏", examples: [fr.s.je-parle-un-peu-francais]}
+- {id: fr.v.d-accord, text: d'accord, pos: expression, ipa: da.kɔʁ, syllables: [d'ac, cord], stress: 1, emoji: "👌", examples: [fr.s.d-accord-merci]}
+- {id: fr.v.je-parle, text: je parle, pos: expression, ipa: ʒə.paʁl, syllables: [je, parle], stress: 1, emoji: "🗣️", examples: [fr.s.je-parle-un-peu-francais]}
+- {id: fr.v.anglais, text: anglais, pos: noun, gender: m, ipa: ɑ̃.ɡlɛ, syllables: [an, glais], stress: 1, emoji: "🇬🇧", examples: [fr.s.vous-parlez-anglais], related: [fr.v.francais]}
+- {id: fr.v.francais, text: français, pos: noun, gender: m, ipa: fʁɑ̃.sɛ, syllables: [fran, çais], stress: 1, emoji: "🇫🇷", examples: [fr.s.je-parle-un-peu-francais], related: [fr.v.anglais]}

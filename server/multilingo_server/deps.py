@@ -10,6 +10,7 @@ from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from .catalog import Catalog, CatalogStore
 from .config import Settings
 from .db import Database
 from .models import Account
@@ -24,10 +25,23 @@ class Services:
     db: Database
     limiter: RateLimiter
     llm: LlmSelection
+    catalog_store: CatalogStore
+
+    @property
+    def catalog(self) -> Catalog:
+        return self.catalog_store.get()
 
 
 def services(request: Request) -> Services:
     return request.app.state.services
+
+
+def require_language(svc: Services, code: str, field: str) -> str:
+    """Accepts only languages in the registry (when the content index is present)."""
+    langs = svc.catalog.languages
+    if langs and code not in langs:
+        raise HTTPException(422, f"{field}: unknown language '{code}'")
+    return code
 
 
 def db_session(svc: Services = Depends(services)) -> Iterator[Session]:

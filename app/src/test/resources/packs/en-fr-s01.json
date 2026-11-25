@@ -1,0 +1,35 @@
+{
+  "format": 3,
+  "pack": {"course": "en", "explain": "fr", "stage": 1, "version": 1, "complete": true, "coverage": 1.0},
+  "course": {"id": "en", "target": "en", "native_name": "English", "tts": "en-US", "direction": "ltr", "flag": "🇬🇧",
+             "title": "Anglais", "description": "Apprenez l'anglais du quotidien."},
+  "stage": {"ordinal": 1, "cefr": ["Pre-A1"], "title": "Grand débutant"},
+  "levels": [{
+    "id": "en.l01", "ordinal": 1, "stage": 1, "cefr": "Pre-A1", "title": "Hello!", "description": "Saluer et se présenter.",
+    "goals": ["Saluer quelqu'un"], "scenarios": [],
+    "units": [{
+      "id": "en.l01.u1", "title": "Bonjour et au revoir", "description": "Les salutations.", "tip": "« Hi » est familier.",
+      "grammar": ["en.g.to-be"],
+      "lessons": [
+        {"id": "en.l01.u1.k1", "kind": "learn", "title": "Saluer", "vocab": ["en.v.hello", "en.v.goodbye", "en.v.thank-you"], "sentences": ["en.s.hello-sam"]},
+        {"id": "en.l01.u1.k2", "kind": "learn", "title": "Les animaux", "vocab": ["en.v.the-cat", "en.v.the-dog", "en.v.hello"], "sentences": ["en.s.the-cat-is-small"]},
+        {"id": "en.l01.u1.k3", "kind": "review", "title": "Révision", "vocab": ["en.v.hello", "en.v.goodbye", "en.v.thank-you", "en.v.the-cat", "en.v.the-dog"], "sentences": ["en.s.hello-sam", "en.s.the-cat-is-small"]}
+      ]
+    }],
+    "test": {"pass_mark": 80, "vocab": ["en.v.hello", "en.v.goodbye", "en.v.thank-you", "en.v.the-cat", "en.v.the-dog"], "sentences": ["en.s.hello-sam", "en.s.the-cat-is-small"]}
+  }],
+  "vocab": {
+    "en.v.hello": {"text": "hello", "pos": "interjection", "ipa": "hə.ləʊ", "syllables": ["hel", "lo"], "stress": 1, "emoji": "👋", "gloss": ["bonjour", "salut"], "respelling": "hé-LO", "audio": "tts", "review": "draft_ai"},
+    "en.v.goodbye": {"text": "goodbye", "pos": "interjection", "ipa": "ɡʊd.baɪ", "syllables": ["good", "bye"], "stress": 1, "gloss": ["au revoir"], "respelling": "goud-BAÏ", "audio": "tts", "review": "draft_ai"},
+    "en.v.thank-you": {"text": "thank you", "pos": "expression", "ipa": "θæŋk.juː", "syllables": ["thank", "you"], "stress": 0, "emoji": "🙏", "gloss": ["merci"], "respelling": "THANK-iou", "audio": "tts", "review": "draft_ai"},
+    "en.v.the-cat": {"text": "the cat", "pos": "noun", "ipa": "ðə.kæt", "syllables": ["the", "cat"], "stress": 1, "emoji": "🐈", "gloss": ["le chat"], "respelling": "zeu KATT", "audio": "tts", "review": "draft_ai"},
+    "en.v.the-dog": {"text": "the dog", "pos": "noun", "ipa": "ðə.dɒɡ", "syllables": ["the", "dog"], "stress": 1, "emoji": "🐕", "gloss": ["le chien"], "respelling": "zeu DOG", "audio": "tts", "review": "draft_ai"}
+  },
+  "sentences": {
+    "en.s.hello-sam": {"text": "Hello, Sam!", "alt": ["Hi, Sam!"], "tr": "Bonjour, Sam !", "tr_alt": ["Salut, Sam !"]},
+    "en.s.the-cat-is-small": {"text": "The cat is small.", "alt": [], "tr": "Le chat est petit.", "tr_alt": []}
+  },
+  "grammar": {"en.g.to-be": {"cefr": "Pre-A1", "title": "Le verbe to be", "body": "**I am**, **you are**…", "examples": ["en.s.the-cat-is-small"]}},
+  "scenarios": {},
+  "pronunciation": {"general": {"stress": "L'anglais a un accent tonique fort."}}
+}

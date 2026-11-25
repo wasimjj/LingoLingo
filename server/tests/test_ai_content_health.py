@@ -15,6 +15,7 @@ def test_health_reports_components(client):
     body = client.get("/health").json()
     assert body["database"] is True and body["rate_limits"] == "memory"
     assert body["ai"] == {"provider": "none", "available": False, "reason": "AI disabled by LLM_PROVIDER=none"}
+    assert body["content"] == {"languages": 0, "courses": 0}  # no compiled index in this test
 
 
 def test_tutor_offline_is_explicit_not_faked(client):
@@ -23,7 +24,7 @@ def test_tutor_offline_is_explicit_not_faked(client):
     assert r.status_code == 503 and "offline" in r.json()["detail"]
 
 
-def test_tutor_chat_records_usage_and_builds_level_prompt(client, stub_llm):
+def test_tutor_chat_records_usage_and_builds_level_prompt(client, stub_llm, catalog):
     t = register(client)
     body = {"cefr": "A1", "native_lang": "ur", "messages": [{"role": "user", "content": "Bonjour"}]}
     r = client.post("/v1/ai/tutor/chat", headers=auth(t), json=body)

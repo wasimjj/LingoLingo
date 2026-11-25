@@ -1,0 +1,228 @@
+package com.multilingo.app.data
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * A compiled content pack (format 3): one course (learning language) for one explanation language and
+ * one stage. Produced by tools/content/compile.py. Nothing here assumes a particular language pair.
+ */
+data class CoursePack(
+    val courseId: String,
+    val target: String,
+    val explain: String,
+    val version: Int,
+    val complete: Boolean,
+    val title: String?,
+    val nativeName: String,
+    val ttsLocale: String,
+    val rtl: Boolean,
+    val flag: String,
+    val stage: StageInfo,
+    val levels: List<LevelPack>,
+    val vocab: Map<String, VocabEntry>,
+    val sentences: Map<String, SentenceEntry>,
+    val grammar: Map<String, GrammarEntry>,
+    /** General pronunciation notes for speakers of [explain] (stress rules, symbol key…). */
+    val pronunciationNotes: Map<String, Any?>,
+)
+
+data class StageInfo(val ordinal: Int, val title: String?, val cefr: List<String>)
+
+data class LevelPack(
+    val id: String,
+    val ordinal: Int,
+    val stage: Int,
+    val cefr: String,
+    val title: String,
+    val description: String?,
+    val goals: List<String>,
+    val units: List<UnitPack>,
+    val scenarios: List<String>,
+    val test: LevelTest,
+)
+
+data class LevelTest(val passMark: Int, val vocab: List<String>, val sentences: List<String>)
+
+data class UnitPack(
+    val id: String,
+    val title: String,
+    val description: String?,
+    val tip: String?,
+    val grammar: List<String>,
+    val lessons: List<LessonPack>,
+)
+
+enum class LessonKind { LEARN, PRACTICE, LISTENING, SPEAKING, REVIEW, CHECKPOINT }
+
+data class LessonPack(val id: String, val kind: LessonKind, val title: String?, val vocab: List<String>, val sentences: List<String>)
+
+data class VocabEntry(
+    val id: String,
+    val text: String,
+    val pos: String,
+    val gender: String?,
+    val plural: String?,
+    val ipa: String?,
+    val syllables: List<String>,
+    val stress: Int?,
+    val register: String,
+    val emoji: String?,
+    val related: List<String>,
+    val examples: List<String>,
+    val expressions: List<String>,
+    val gloss: List<String>,
+    val note: String?,
+    val usage: String?,
+    /** Pronunciation guide written for speakers of the pack's explanation language. */
+    val respelling: String?,
+    val stressNote: String?,
+    /** "tts" = device text-to-speech (no recorded audio yet). */
+    val audio: String,
+    val review: String,
+)
+
+data class SentenceEntry(val id: String, val text: String, val alt: List<String>, val tr: String?, val trAlt: List<String>, val note: String?)
+
+data class GrammarEntry(val id: String, val cefr: String, val title: String?, val summary: String?, val body: String?, val examples: List<String>)
+
+class PackFormatException(message: String) : Exception(message)
+
+object PackParser {
+    const val FORMAT = 3
+
+    fun parse(json: String): CoursePack {
+        val o = runCatching { JSONObject(json) }.getOrElse { throw PackFormatException("Pack is not valid JSON") }
+        if (o.optInt("format") != FORMAT) throw PackFormatException("Unsupported pack format ${o.optInt("format")}")
+        val meta = o.getJSONObject("pack")
+        val course = o.getJSONObject("course")
+        val stage = o.getJSONObject("stage")
+        return CoursePack(
+            courseId = course.getString("id"),
+            target = course.getString("target"),
+            explain = meta.getString("explain"),
+            version = meta.optInt("version", 1),
+            complete = meta.optBoolean("complete", false),
+            title = course.str("title"),
+            nativeName = course.optString("native_name", course.getString("target")),
+            ttsLocale = course.optString("tts", course.getString("target")),
+            rtl = course.optString("direction") == "rtl",
+            flag = course.optString("flag", ""),
+            stage = StageInfo(stage.getInt("ordinal"), stage.str("title"), stage.optJSONArray("cefr").strings()),
+            levels = o.getJSONArray("levels").objects().map(::level),
+            vocab = o.optJSONObject("vocab").entries { id, v -> vocab(id, v) },
+            sentences = o.optJSONObject("sentences").entries { id, s ->
+                SentenceEntry(id, s.getString("text"), s.optJSONArray("alt").strings(), s.str("tr"), s.optJSONArray("tr_alt").strings(), s.str("note"))
+            },
+            grammar = o.optJSONObject("grammar").entries { id, g ->
+                GrammarEntry(id, g.optString("cefr"), g.str("title"), g.str("summary"), g.str("body"), g.optJSONArray("examples").strings())
+            },
+            pronunciationNotes = o.optJSONObject("pronunciation")?.optJSONObject("general")?.toMap() ?: emptyMap(),
+        )
+    }
+
+    private fun level(l: JSONObject): LevelPack {
+        val test = l.optJSONObject("test") ?: JSONObject()
+        return LevelPack(
+            id = l.getString("id"), ordinal = l.getInt("ordinal"), stage = l.getInt("stage"), cefr = l.optString("cefr"),
+            title = l.str("title") ?: l.getString("id"), description = l.str("description"),
+            goals = l.optJSONArray("goals").strings(),
+            units = l.getJSONArray("units").objects().map { u ->
+                UnitPack(
+                    id = u.getString("id"), title = u.str("title") ?: u.getString("id"), description = u.str("description"),
+                    tip = u.str("tip"), grammar = u.optJSONArray("grammar").strings(),
+                    lessons = u.getJSONArray("lessons").objects().map { k ->
+                        LessonPack(
+                            id = k.getString("id"),
+                            kind = runCatching { LessonKind.valueOf(k.optString("kind", "learn").uppercase()) }.getOrDefault(LessonKind.LEARN),
+                            title = k.str("title"), vocab = k.optJSONArray("vocab").strings(), sentences = k.optJSONArray("sentences").strings(),
+                        )
+                    },
+                )
+            },
+            scenarios = l.optJSONArray("scenarios").strings(),
+            test = LevelTest(test.optInt("pass_mark", 80), test.optJSONArray("vocab").strings(), test.optJSONArray("sentences").strings()),
+        )
+    }
+
+    private fun vocab(id: String, v: JSONObject) = VocabEntry(
+        id = id, text = v.getString("text"), pos = v.optString("pos"), gender = v.str("gender"), plural = v.str("plural"),
+        ipa = v.str("ipa"), syllables = v.optJSONArray("syllables").strings(),
+        stress = if (v.has("stress") && !v.isNull("stress")) v.optInt("stress") else null,
+        register = v.optString("register", "neutral").ifBlank { "neutral" }, emoji = v.str("emoji"),
+        related = v.optJSONArray("related").strings(), examples = v.optJSONArray("examples").strings(),
+        expressions = v.optJSONArray("expressions").strings(), gloss = v.optJSONArray("gloss").strings(),
+        note = v.str("note"), usage = v.str("usage"), respelling = v.str("respelling"), stressNote = v.str("stress_note"),
+        audio = v.optString("audio", "tts"), review = v.optString("review", "draft_ai"),
+    )
+}
+
+/**
+ * Turns one or more stage packs of the same course and explanation language into the [Course] model
+ * the exercise engine already uses. Each pack lesson becomes a playable lesson; units keep their titles,
+ * descriptions and tips. Exercises are therefore identical for every language pair.
+ */
+object PackAdapter {
+    fun toCourse(packs: List<CoursePack>): Course {
+        require(packs.isNotEmpty()) { "No packs" }
+        val first = packs.first()
+        require(packs.all { it.courseId == first.courseId && it.explain == first.explain }) { "Packs must share course and explanation language" }
+        val vocab = packs.flatMap { it.vocab.entries }.associate { it.key to it.value }
+        val sentences = packs.flatMap { it.sentences.entries }.associate { it.key to it.value }
+        val units = packs.sortedBy { it.stage.ordinal }.flatMap { it.levels }.sortedBy { it.ordinal }.flatMap { level ->
+            level.units.map { u ->
+                CourseUnit(
+                    id = u.id, title = u.title, description = u.description ?: "", tip = u.tip ?: "",
+                    lessons = u.lessons.map { k ->
+                        Lesson(
+                            id = k.id,
+                            title = k.title ?: u.title,
+                            words = k.vocab.mapNotNull { vocab[it] }.filter { it.gloss.isNotEmpty() }.map { v ->
+                                Word(v.text, v.gloss.first(), v.emoji, v.gloss.drop(1), first.explain, v.id)
+                            },
+                            sentences = k.sentences.mapNotNull { sentences[it] }.filter { it.tr != null }.map { s ->
+                                Sentence(s.text, s.tr!!, s.trAlt, s.alt, s.id)
+                            },
+                        )
+                    },
+                )
+            }
+        }
+        return Course(
+            id = first.courseId,
+            title = first.title ?: first.nativeName,
+            nativeTitle = first.nativeName,
+            locale = first.ttsLocale,
+            flag = first.flag,
+            units = units,
+        )
+    }
+}
+
+// --- org.json helpers -------------------------------------------------------------------------------
+
+private fun JSONObject.str(key: String): String? = if (has(key) && !isNull(key)) optString(key).takeIf { it.isNotEmpty() } else null
+
+private fun JSONArray?.strings(): List<String> = if (this == null) emptyList() else (0 until length()).mapNotNull { optString(it, null) }
+
+private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
+
+private fun <T> JSONObject?.entries(f: (String, JSONObject) -> T): Map<String, T> {
+    if (this == null) return emptyMap()
+    val out = LinkedHashMap<String, T>()
+    keys().forEach { k -> optJSONObject(k)?.let { out[k] = f(k, it) } }
+    return out
+}
+
+private fun JSONObject.toMap(): Map<String, Any?> {
+    val out = LinkedHashMap<String, Any?>()
+    keys().forEach { k ->
+        out[k] = when (val v = opt(k)) {
+            is JSONObject -> v.toMap()
+            is JSONArray -> (0 until v.length()).map { v.opt(it) }
+            JSONObject.NULL -> null
+            else -> v
+        }
+    }
+    return out
+}

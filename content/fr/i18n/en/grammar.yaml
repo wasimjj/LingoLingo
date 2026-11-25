@@ -1,0 +1,52 @@
+# English grammar explanations (Markdown in `body`).
+fr.g.tu-vous:
+  title: Tu or vous?
+  summary: Two ways to say "you".
+  body: |
+    French has two words for **you**:
+
+    - **tu**: one person you know well (friends, family, children, classmates).
+    - **vous**: one person you don't know well (shop staff, a doctor, an older stranger), **or** several people.
+
+    Many everyday words change with it:
+
+    | with **tu** | with **vous** |
+    |---|---|
+    | s'il **te** plaît | s'il **vous** plaît |
+    | tu es | vous êtes |
+    | Comment tu t'appelles ? | Comment vous appelez-vous ? |
+
+    When in doubt, use **vous**. People will tell you if they prefer **tu** ("On se tutoie ?").
+fr.g.etre-singular:
+  title: "I am, you are: être"
+  summary: The verb être (to be) with je, tu and vous.
+  body: |
+    **Être** means *to be*. It is irregular, so learn these forms by heart:
+
+    | | |
+    |---|---|
+    | je **suis** | I am |
+    | tu **es** | you are (informal) |
+    | vous **êtes** | you are (formal or plural) |
+
+    In **vous êtes**, the final *s* of *vous* is pronounced as **z** before the vowel: *vou-z-êtes*. This linking is called **liaison**.
+fr.g.questions-intonation:
+  title: Asking yes/no questions
+  summary: Raise your voice at the end.
+  body: |
+    The simplest way to ask a question in spoken French is to say a normal sentence and **raise your voice at the end**:
+
+    - Vous parlez anglais. → *You speak English.*
+    - Vous parlez anglais ? ↗ → *Do you speak English?*
+
+    In writing, French puts a **space before ? and !**: *Ça va ?*
+fr.g.ne-pas:
+  title: "Saying no: ne … pas"
+  summary: Wrap ne and pas around the verb.
+  body: |
+    To make a sentence negative, put **ne** before the verb and **pas** after it:
+
+    - Je comprends. → *I understand.*
+    - Je **ne** comprends **pas**. → *I don't understand.*
+
+    Before a vowel, *ne* becomes **n'**: je **n'**aime **pas** (I don't like). In fast speech people often drop *ne*: *je comprends pas*.

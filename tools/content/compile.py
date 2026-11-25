@@ -1,16 +1,27 @@
-"""MultiLingo content compiler (format 2).
+"""MultiLingo content compiler (format 3: language-pair aware).
 
-Reads authored YAML under content/<course>/ and writes versioned JSON packs plus an index:
+A course describes ONE learning language. Everything written in the learner's language lives in
+per-language overlays, so the same course serves any native/explanation language:
 
-    content-packs/build/index.json
-    content-packs/build/<course>-stageNN.json
+    content/languages.yaml                     language registry (BCP 47)
+    content/<course>/course.yaml               learning language, stages, shipping explanation languages
+    content/<course>/vocab/*.yaml              source vocabulary (target language only)
+    content/<course>/sentences/*.yaml          source sentences
+    content/<course>/grammar/*.yaml            grammar topics (structure + example sentences)
+    content/<course>/levels/level-NN.yaml      level -> units -> lessons (+ level test)
+    content/<course>/scenarios/*.yaml          interactive scenarios (see docs/CONTENT_FORMAT.md)
+    content/<course>/i18n/<lang>/*.yaml        translations/explanations keyed by id
+    content/<course>/pron/<lang>.yaml          pronunciation guides written for speakers of <lang>
 
-Usage:
-    server/.venv/Scripts/python tools/content/compile.py            # validate + build all courses
-    server/.venv/Scripts/python tools/content/compile.py --check    # validate only (CI)
+Output: content-packs/build/<course>-<lang>-s<NN>.json per (course, explanation language, stage),
+plus index.json (languages, courses with per-pair coverage, packs).
 
-Exit code 1 if any error is found. Warnings (e.g. missing Urdu on draft items) do not fail the build.
-The format is documented in docs/CONTENT_FORMAT.md.
+    server/.venv/Scripts/python tools/content/compile.py           # validate + build
+    server/.venv/Scripts/python tools/content/compile.py --check   # validate only
+    server/.venv/Scripts/python tools/content/compile.py --report  # per-pair coverage report
+
+Errors fail the build. Shipping languages (course.yaml `explain_langs`) must be fully translated;
+other languages build as `complete: false` packs and only warn.
 """
 from __future__ import annotations
 
@@ -25,12 +36,28 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
+FORMAT = 3
 CEFR = ["Pre-A1", "A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "C1.1", "C1.2", "C2"]
 REVIEW = ["draft_ai", "draft_human", "reviewed", "published"]
-UNIT_KINDS = ["core", "grammar", "speaking", "story", "scenario", "checkpoint"]
+LESSON_KINDS = ["learn", "practice", "listening", "speaking", "review", "checkpoint"]
 POS = ["noun", "verb", "adjective", "adverb", "pronoun", "determiner", "preposition", "conjunction",
        "interjection", "number", "phrase", "expression"]
+REGISTERS = ["neutral", "formal", "informal"]
 ID = re.compile(r"^[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+
+# Which overlay fields each entity type accepts, and which are required in a shipping language.
+I18N_FIELDS = {
+    "course": ({"title", "description"}, set()),
+    "stage": ({"title", "description"}, {"title"}),
+    "level": ({"title", "description", "goals"}, {"title"}),
+    "unit": ({"title", "description", "tip"}, {"title"}),
+    "lesson": ({"title"}, set()),
+    "vocab": ({"gloss", "note", "usage"}, {"gloss"}),
+    "sentence": ({"tr", "alt", "note"}, {"tr"}),
+    "grammar": ({"title", "body", "summary"}, {"title", "body"}),
+    "scenario": ({"title", "description", "context", "objectives", "hints", "turns", "characters", "review_note"},
+                 {"title", "description"}),
+}
 
 
 @dataclass
@@ -50,180 +77,423 @@ def _load(path: Path):
         return yaml.safe_load(f)
 
 
-def _texts(rep: Report, where: str, value, langs: list[str], required: list[str], strict: bool):
-    """Validates a {lang: text} map. `required` langs must exist; others in `langs` are warned (or errors if strict)."""
-    if not isinstance(value, dict):
-        rep.err(where, "expected a map of language -> text")
-        return
-    for lang in value:
-        if lang not in langs:
-            rep.err(where, f"unknown language '{lang}'")
-    for lang in langs:
-        if lang not in value or value[lang] in (None, "", []):
-            (rep.err if lang in required or strict else rep.warn)(where, f"missing '{lang}'")
-
-
-def load_course(course_dir: Path, rep: Report) -> dict | None:
-    path = course_dir / "course.yaml"
+def load_registry(content_dir: Path, rep: Report) -> dict[str, dict]:
+    path = content_dir / "languages.yaml"
     if not path.is_file():
-        rep.err(str(course_dir), "course.yaml not found")
-        return None
-    course = _load(path)
-    where = f"{course_dir.name}/course.yaml"
-    if course.get("format") != 2:
-        rep.err(where, "format must be 2")
-    for key in ("id", "locale", "native_title", "native_langs", "stages", "version"):
-        if key not in course:
-            rep.err(where, f"missing '{key}'")
-    if rep.errors:
-        return None
-    langs = course["native_langs"]
-    if "en" not in langs:
-        rep.err(where, "native_langs must include 'en'")
-    _texts(rep, f"{where} title", course.get("title"), langs, ["en"], False)
-    ordinals = [s.get("ordinal") for s in course["stages"]]
-    if ordinals != list(range(1, len(ordinals) + 1)):
-        rep.err(where, "stage ordinals must be 1..n in order")
-    for s in course["stages"]:
-        _texts(rep, f"{where} stage {s.get('ordinal')}", s.get("title"), langs, ["en"], False)
-        for c in s.get("cefr", []):
-            if c not in CEFR:
-                rep.err(where, f"stage {s.get('ordinal')}: unknown CEFR band '{c}'")
+        rep.err("languages.yaml", "language registry not found")
+        return {}
+    reg = {}
+    for i, lang in enumerate(_load(path) or []):
+        code = lang.get("code")
+        if not code or code in reg:
+            rep.err("languages.yaml", f"entry {i}: missing or duplicate code {code!r}")
+            continue
+        for k in ("name", "native_name", "script", "direction", "tts", "pronunciation"):
+            if not lang.get(k):
+                rep.err("languages.yaml", f"{code}: missing '{k}'")
+        if lang.get("direction") not in ("ltr", "rtl"):
+            rep.err("languages.yaml", f"{code}: direction must be ltr or rtl")
+        reg[code] = lang
+    return reg
 
-    vocab: dict[str, dict] = {}
-    for vf in sorted((course_dir / "vocab").glob("*.yaml")):
-        for i, v in enumerate(_load(vf) or []):
-            vw = f"{vf.relative_to(course_dir)}[{i}]"
-            vid = v.get("id")
-            if not vid or not ID.match(str(vid)):
-                rep.err(vw, f"invalid id {vid!r}")
+
+def _load_list_dir(d: Path, kind: str, rep: Report, into: dict[str, dict], course_dir: Path):
+    for f in sorted(d.glob("*.yaml")) if d.is_dir() else []:
+        for i, item in enumerate(_load(f) or []):
+            where = f"{f.relative_to(course_dir)}[{i}]"
+            iid = item.get("id") if isinstance(item, dict) else None
+            if not iid or not ID.match(str(iid)):
+                rep.err(where, f"invalid {kind} id {iid!r}")
                 continue
-            if vid in vocab:
-                rep.err(vw, f"duplicate vocab id '{vid}'")
-            vocab[vid] = v
-            _validate_vocab(rep, f"vocab '{vid}'", v, langs)
-    course["_vocab"] = vocab
-
-    levels = []
-    for lf in sorted((course_dir / "levels").glob("*.yaml")):
-        lvl = _load(lf)
-        lvl["_file"] = lf.name
-        levels.append(lvl)
-    levels.sort(key=lambda l: l.get("ordinal", 0))
-    course["_levels"] = levels
-    _validate_levels(rep, course, langs)
-    return course
+            if iid in into:
+                rep.err(where, f"duplicate {kind} id '{iid}'")
+            into[iid] = item
 
 
-def _validate_vocab(rep: Report, where: str, v: dict, langs: list[str]):
-    review = v.get("review", "draft_ai")
-    if review not in REVIEW:
-        rep.err(where, f"review must be one of {REVIEW}")
-    strict = review == "published"
-    if not v.get("text"):
-        rep.err(where, "missing 'text'")
-    if v.get("pos") not in POS:
-        rep.err(where, f"pos must be one of {POS}")
-    if v.get("gender") not in (None, "m", "f", "mf"):
-        rep.err(where, "gender must be m, f or mf")
-    _texts(rep, f"{where} gloss", v.get("gloss"), langs, ["en"], strict)
-    for lang, glosses in (v.get("gloss") or {}).items():
-        if not isinstance(glosses, list) or not all(isinstance(g, str) and g.strip() for g in glosses):
-            rep.err(where, f"gloss.{lang} must be a non-empty list of strings")
-    if strict or "ipa" in v:
-        if not v.get("ipa"):
-            rep.err(where, "published vocab needs 'ipa'")
-    if strict or "respelling" in v:
-        _texts(rep, f"{where} respelling", v.get("respelling"), langs, [], strict)
-    syl = v.get("syllables")
-    if syl is not None:
-        if not isinstance(syl, list) or not syl:
+class Course:
+    """Loaded, validated course. Holds source entities and per-language overlays."""
+
+    def __init__(self, course_dir: Path, registry: dict, rep: Report):
+        self.dir = course_dir
+        self.rep = rep
+        self.registry = registry
+        self.meta = _load(course_dir / "course.yaml")
+        self.vocab: dict[str, dict] = {}
+        self.sentences: dict[str, dict] = {}
+        self.grammar: dict[str, dict] = {}
+        self.scenarios: dict[str, dict] = {}
+        self.levels: list[dict] = []
+        self.kinds: dict[str, str] = {}  # id -> entity type (for overlay validation)
+        self.overlays: dict[str, dict[str, dict]] = {}  # lang -> id -> fields
+        self.pron: dict[str, dict] = {}  # lang -> {"entries": {...}, "general": {...}}
+
+    @property
+    def id(self) -> str:
+        return self.meta["id"]
+
+    def where(self, rel: str) -> str:
+        return f"{self.dir.name}/{rel}"
+
+    # --- loading ---------------------------------------------------------------------------------
+    def load(self) -> None:
+        m, rep = self.meta, self.rep
+        if m.get("format") != FORMAT:
+            rep.err(self.where("course.yaml"), f"format must be {FORMAT}")
+            return
+        for k in ("id", "target", "version", "stages", "explain_langs"):
+            if k not in m:
+                rep.err(self.where("course.yaml"), f"missing '{k}'")
+        if rep.errors:
+            return
+        if m["target"] not in self.registry:
+            rep.err(self.where("course.yaml"), f"target '{m['target']}' is not in languages.yaml")
+        for lang in m["explain_langs"]:
+            if lang not in self.registry:
+                rep.err(self.where("course.yaml"), f"explain language '{lang}' is not in languages.yaml")
+            if lang == m["target"]:
+                rep.err(self.where("course.yaml"), "a course cannot be explained in its own learning language")
+        self.kinds[m["id"]] = "course"
+        stages = m["stages"]
+        if [s.get("ordinal") for s in stages] != list(range(1, len(stages) + 1)):
+            rep.err(self.where("course.yaml"), "stage ordinals must be 1..n")
+        for s in stages:
+            sid = f"{m['id']}.s{s.get('ordinal', 0):02d}"
+            s["id"] = sid
+            self.kinds[sid] = "stage"
+            for c in s.get("cefr", []):
+                if c not in CEFR:
+                    rep.err(self.where("course.yaml"), f"stage {s.get('ordinal')}: unknown CEFR '{c}'")
+
+        _load_list_dir(self.dir / "vocab", "vocab", rep, self.vocab, self.dir)
+        _load_list_dir(self.dir / "sentences", "sentence", rep, self.sentences, self.dir)
+        _load_list_dir(self.dir / "grammar", "grammar", rep, self.grammar, self.dir)
+        _load_list_dir(self.dir / "scenarios", "scenario", rep, self.scenarios, self.dir)
+        for kind, table in (("vocab", self.vocab), ("sentence", self.sentences), ("grammar", self.grammar),
+                            ("scenario", self.scenarios)):
+            for iid in table:
+                if iid in self.kinds:
+                    rep.err(self.where(kind), f"id '{iid}' is used by another entity")
+                self.kinds[iid] = kind
+
+        for f in sorted((self.dir / "levels").glob("*.yaml")):
+            lvl = _load(f)
+            lvl["_file"] = f.name
+            self.levels.append(lvl)
+        self.levels.sort(key=lambda lv: lv.get("ordinal", 0))
+
+        i18n = self.dir / "i18n"
+        for lang_dir in sorted(p for p in i18n.iterdir() if p.is_dir()) if i18n.is_dir() else []:
+            lang = lang_dir.name
+            if lang not in self.registry:
+                rep.err(self.where(f"i18n/{lang}"), "language is not in languages.yaml")
+                continue
+            merged: dict[str, dict] = {}
+            for f in sorted(lang_dir.glob("*.yaml")):
+                for iid, fields in (_load(f) or {}).items():
+                    if iid in merged:
+                        rep.err(self.where(f"i18n/{lang}/{f.name}"), f"'{iid}' is translated twice")
+                    merged[iid] = fields or {}
+            self.overlays[lang] = merged
+        for f in sorted((self.dir / "pron").glob("*.yaml")) if (self.dir / "pron").is_dir() else []:
+            lang = f.stem
+            if lang not in self.registry:
+                rep.err(self.where(f"pron/{f.name}"), "language is not in languages.yaml")
+                continue
+            data = _load(f) or {}
+            self.pron[lang] = {"general": data.get("general") or {}, "entries": data.get("entries") or {}}
+
+    # --- validation ------------------------------------------------------------------------------
+    def validate(self) -> None:
+        rep = self.rep
+        for vid, v in self.vocab.items():
+            self._validate_vocab(vid, v)
+        for sid, s in self.sentences.items():
+            if not s.get("text"):
+                rep.err(f"sentence '{sid}'", "missing 'text'")
+            if s.get("review", "draft_ai") not in REVIEW:
+                rep.err(f"sentence '{sid}'", f"review must be one of {REVIEW}")
+        for gid, g in self.grammar.items():
+            if g.get("cefr") not in CEFR:
+                rep.err(f"grammar '{gid}'", f"unknown CEFR {g.get('cefr')!r}")
+            for ex in g.get("examples", []):
+                if ex not in self.sentences:
+                    rep.err(f"grammar '{gid}'", f"unknown example sentence '{ex}'")
+        self._validate_levels()
+        self._validate_scenarios()
+        self._validate_overlays()
+
+    def _validate_vocab(self, vid: str, v: dict) -> None:
+        rep, where = self.rep, f"vocab '{vid}'"
+        review = v.get("review", "draft_ai")
+        if review not in REVIEW:
+            rep.err(where, f"review must be one of {REVIEW}")
+        if not v.get("text"):
+            rep.err(where, "missing 'text'")
+        if v.get("pos") not in POS:
+            rep.err(where, f"pos must be one of {POS}")
+        if v.get("gender") not in (None, "m", "f", "mf"):
+            rep.err(where, "gender must be m, f or mf")
+        if v.get("register", "neutral") not in REGISTERS:
+            rep.err(where, f"register must be one of {REGISTERS}")
+        strict = review in ("reviewed", "published")
+        for key in ("ipa", "syllables"):
+            if not v.get(key):
+                (rep.err if strict else rep.warn)(where, f"no '{key}' yet" + ("" if strict else " (shown as unavailable)"))
+        syl = v.get("syllables")
+        if syl is not None and (not isinstance(syl, list) or not syl):
             rep.err(where, "syllables must be a non-empty list")
-        elif "stress" in v and not (0 <= int(v["stress"]) < len(syl)):
+        elif syl and "stress" in v and not (0 <= int(v["stress"]) < len(syl)):
             rep.err(where, "stress must index into syllables")
+        if v.get("ipa") and re.search(r"[A-Z/\[\]]", v["ipa"]):
+            rep.err(where, "ipa must be bare lowercase IPA without slashes or brackets")
+        for r in v.get("related", []):
+            if r not in self.vocab:
+                rep.err(where, f"unknown related vocab '{r}'")
+        for key in ("examples", "expressions"):
+            for s in v.get(key, []):
+                if s not in self.sentences:
+                    rep.err(where, f"unknown {key[:-1]} sentence '{s}'")
+
+    def _validate_levels(self) -> None:
+        rep, cid = self.rep, self.id
+        stage_ords = {s["ordinal"] for s in self.meta["stages"]}
+        expected = 1
+        for lvl in self.levels:
+            where = self.where(f"levels/{lvl['_file']}")
+            o = lvl.get("ordinal")
+            if o != expected:
+                rep.err(where, f"ordinal should be {expected} (levels must be consecutive)")
+            expected = (o or expected) + 1
+            lid = f"{cid}.l{(o or 0):02d}"
+            if lvl.get("id") != lid:
+                rep.err(where, f"id must be '{lid}'")
+            self.kinds[lvl.get("id", lid)] = "level"
+            if lvl.get("stage") not in stage_ords:
+                rep.err(where, f"stage {lvl.get('stage')} is not defined in course.yaml")
+            if lvl.get("cefr") not in CEFR:
+                rep.err(where, f"unknown CEFR {lvl.get('cefr')!r}")
+            units = lvl.get("units") or []
+            if not units:
+                rep.err(where, "a level needs at least one unit")
+            for j, u in enumerate(units, start=1):
+                uw = f"{where} unit {j}"
+                uid = u.get("id", "")
+                if uid != f"{lid}.u{j}":
+                    rep.err(uw, f"unit id must be '{lid}.u{j}'")
+                self.kinds[uid] = "unit"
+                for g in u.get("grammar", []):
+                    if g not in self.grammar:
+                        rep.err(uw, f"unknown grammar '{g}'")
+                lessons = u.get("lessons") or []
+                if not lessons:
+                    rep.err(uw, "a unit needs at least one lesson")
+                for k, les in enumerate(lessons, start=1):
+                    kw = f"{uw} lesson {k}"
+                    kid = les.get("id", "")
+                    if kid != f"{uid}.k{k}":
+                        rep.err(kw, f"lesson id must be '{uid}.k{k}'")
+                    self.kinds[kid] = "lesson"
+                    kind = les.get("kind", "learn")
+                    if kind not in LESSON_KINDS:
+                        rep.err(kw, f"kind must be one of {LESSON_KINDS}")
+                    for w in les.get("vocab", []):
+                        if w not in self.vocab:
+                            rep.err(kw, f"unknown vocab '{w}'")
+                    for s in les.get("sentences", []):
+                        if s not in self.sentences:
+                            rep.err(kw, f"unknown sentence '{s}'")
+                    if kind in ("learn", "practice") and len(les.get("vocab", [])) < 2:
+                        rep.err(kw, f"a {kind} lesson needs at least 2 vocab items")
+                    if kind in ("review", "checkpoint") and k == 1 or (kind == "listening" and k == 1 and not les.get("vocab")):
+                        rep.err(kw, f"a {kind} lesson cannot be the first lesson of a unit")
+                    if kind == "speaking" and not les.get("sentences") and not les.get("vocab"):
+                        rep.err(kw, "a speaking lesson needs items to say")
+            for s in lvl.get("scenarios", []):
+                if s not in self.scenarios:
+                    rep.err(where, f"unknown scenario '{s}'")
+            test = lvl.get("test")
+            if test is not None and not (50 <= int(test.get("pass_mark", 80)) <= 100):
+                rep.err(where, "test.pass_mark must be between 50 and 100")
+
+    def _validate_scenarios(self) -> None:
+        # Detailed scenario validation lives in scenarios.py (added with WP4) when present.
+        try:
+            from scenarios import validate_scenario  # type: ignore
+        except ImportError:
+            return
+        for sid, sc in self.scenarios.items():
+            validate_scenario(self, sid, sc)
+
+    def _validate_overlays(self) -> None:
+        rep = self.rep
+        shipping = set(self.meta["explain_langs"])
+        for lang, overlay in self.overlays.items():
+            for iid, fields in overlay.items():
+                kind = self.kinds.get(iid)
+                if kind is None:
+                    rep.err(self.where(f"i18n/{lang}"), f"translation for unknown id '{iid}'")
+                    continue
+                allowed, _ = I18N_FIELDS[kind]
+                for f in fields:
+                    if f not in allowed:
+                        rep.err(self.where(f"i18n/{lang}"), f"'{iid}': field '{f}' not allowed for {kind}")
+                if kind == "vocab" and "gloss" in fields and not (
+                        isinstance(fields["gloss"], list) and fields["gloss"] and all(isinstance(g, str) and g.strip() for g in fields["gloss"])):
+                    rep.err(self.where(f"i18n/{lang}"), f"'{iid}': gloss must be a non-empty list of strings")
+        for lang in sorted(shipping | set(self.overlays)):
+            missing = self.missing_for(lang)
+            for iid, f in missing:
+                (rep.err if lang in shipping else rep.warn)(f"{self.id}/{lang}", f"'{iid}' has no '{f}'")
+            entries = self.pron.get(lang, {}).get("entries", {})
+            for vid in entries:
+                if vid not in self.vocab:
+                    rep.err(self.where(f"pron/{lang}.yaml"), f"guide for unknown vocab '{vid}'")
+            if lang in shipping:
+                for vid in self.vocab:
+                    if not entries.get(vid, {}).get("respelling"):
+                        rep.warn(f"{self.id}/{lang}", f"'{vid}' has no pronunciation guide (shown as unavailable)")
+
+    def missing_for(self, lang: str) -> list[tuple[str, str]]:
+        overlay = self.overlays.get(lang, {})
+        out = []
+        for iid, kind in self.kinds.items():
+            for f in sorted(I18N_FIELDS[kind][1]):
+                if not overlay.get(iid, {}).get(f):
+                    out.append((iid, f))
+        return out
+
+    def coverage(self, lang: str) -> float:
+        required = sum(len(I18N_FIELDS[k][1]) for k in self.kinds.values())
+        return 1.0 if required == 0 else round(1 - len(self.missing_for(lang)) / required, 4)
+
+    # --- packing ---------------------------------------------------------------------------------
+    def build_packs(self, lang: str) -> list[tuple[str, dict]]:
+        ov = self.overlays.get(lang, {})
+        pron = self.pron.get(lang, {"general": {}, "entries": {}})
+        t = lambda iid, f, default=None: ov.get(iid, {}).get(f, default)  # noqa: E731
+        reg = self.registry[self.meta["target"]]
+        complete = not self.missing_for(lang)
+        packs = []
+        for stage in self.meta["stages"]:
+            levels = [lv for lv in self.levels if lv["stage"] == stage["ordinal"]]
+            if not levels:
+                continue
+            vocab_ids, sent_ids, gram_ids, scen_ids = set(), set(), set(), set()
+            out_levels = []
+            for lv in levels:
+                units = []
+                level_vocab, level_sent = [], []
+                for u in lv["units"]:
+                    gram_ids.update(u.get("grammar", []))
+                    lessons, seen_v, seen_s = [], [], []
+                    for les in u["lessons"]:
+                        kind = les.get("kind", "learn")
+                        v, s = list(les.get("vocab", [])), list(les.get("sentences", []))
+                        if kind in ("review", "checkpoint", "listening") and not v and not s:
+                            v, s = list(dict.fromkeys(seen_v)), list(dict.fromkeys(seen_s))
+                        seen_v += les.get("vocab", [])
+                        seen_s += les.get("sentences", [])
+                        vocab_ids.update(v)
+                        sent_ids.update(s)
+                        lessons.append({"id": les["id"], "kind": kind, "title": t(les["id"], "title"), "vocab": v, "sentences": s})
+                    level_vocab += seen_v
+                    level_sent += seen_s
+                    units.append({"id": u["id"], "title": t(u["id"], "title"), "description": t(u["id"], "description"),
+                                  "tip": t(u["id"], "tip"), "grammar": u.get("grammar", []), "lessons": lessons})
+                scen_ids.update(lv.get("scenarios", []))
+                test = lv.get("test") or {}
+                out_levels.append({
+                    "id": lv["id"], "ordinal": lv["ordinal"], "stage": lv["stage"], "cefr": lv["cefr"],
+                    "title": t(lv["id"], "title"), "description": t(lv["id"], "description"), "goals": t(lv["id"], "goals", []),
+                    "units": units, "scenarios": lv.get("scenarios", []),
+                    "test": {"pass_mark": int(test.get("pass_mark", 80)),
+                             "vocab": list(dict.fromkeys(level_vocab)), "sentences": list(dict.fromkeys(level_sent))},
+                })
+            # Closure: example sentences, related words and grammar examples used by included items.
+            for vid in list(vocab_ids):
+                sent_ids.update(self.vocab[vid].get("examples", []) + self.vocab[vid].get("expressions", []))
+            vocab_ids.update(r for vid in list(vocab_ids) for r in self.vocab[vid].get("related", []))
+            for gid in gram_ids:
+                sent_ids.update(self.grammar[gid].get("examples", []))
+            for sc in scen_ids:
+                vocab_ids.update(self.scenarios[sc].get("vocab", []))
+            pack = {
+                "format": FORMAT,
+                "pack": {"course": self.id, "explain": lang, "stage": stage["ordinal"], "version": self.meta["version"],
+                         "complete": complete, "coverage": self.coverage(lang)},
+                "course": {"id": self.id, "target": self.meta["target"], "native_name": reg["native_name"],
+                           "tts": reg["tts"], "direction": reg["direction"], "flag": self.meta.get("flag"),
+                           "title": t(self.id, "title"), "description": t(self.id, "description")},
+                "stage": {"ordinal": stage["ordinal"], "cefr": stage.get("cefr", []), "title": t(stage["id"], "title")},
+                "levels": out_levels,
+                "vocab": {vid: self._vocab_out(vid, t, pron) for vid in sorted(vocab_ids)},
+                "sentences": {sid: {"text": self.sentences[sid]["text"], "alt": self.sentences[sid].get("alt", []),
+                                    "tr": t(sid, "tr"), "tr_alt": t(sid, "alt", []), "note": t(sid, "note")}
+                              for sid in sorted(sent_ids)},
+                "grammar": {gid: {"cefr": self.grammar[gid]["cefr"], "title": t(gid, "title"), "summary": t(gid, "summary"),
+                                  "body": t(gid, "body"), "examples": self.grammar[gid].get("examples", [])}
+                            for gid in sorted(gram_ids)},
+                "scenarios": {sid: self._scenario_out(sid, t) for sid in sorted(scen_ids)},
+                "pronunciation": {"general": pron["general"]},
+            }
+            packs.append((f"{self.id}-{lang}-s{stage['ordinal']:02d}", pack))
+        return packs
+
+    def _vocab_out(self, vid: str, t, pron: dict) -> dict:
+        v = self.vocab[vid]
+        guide = pron["entries"].get(vid, {})
+        keys = ("text", "pos", "gender", "plural", "ipa", "syllables", "stress", "register", "emoji",
+                "related", "examples", "expressions", "review")
+        out = {k: v[k] for k in keys if k in v}
+        out.update(gloss=t(vid, "gloss", []), note=t(vid, "note"), usage=t(vid, "usage"),
+                   respelling=guide.get("respelling"), stress_note=guide.get("stress"), audio=v.get("audio", "tts"))
+        return out
+
+    def _scenario_out(self, sid: str, t) -> dict:
+        sc = self.scenarios[sid]
+        try:
+            from scenarios import scenario_out  # type: ignore
+            return scenario_out(self, sid, sc, t)
+        except ImportError:
+            return {"source": sc, "i18n": {f: t(sid, f) for f in I18N_FIELDS["scenario"][0]}}
 
 
-def _validate_levels(rep: Report, course: dict, langs: list[str]):
-    stages = {s["ordinal"] for s in course["stages"]}
-    seen_units: set[str] = set()
-    expected = 1
-    for lvl in course["_levels"]:
-        where = f"levels/{lvl['_file']}"
-        if lvl.get("ordinal") != expected:
-            rep.err(where, f"ordinal should be {expected} (levels must be consecutive)")
-        expected = (lvl.get("ordinal") or expected) + 1
-        if lvl.get("id") != f"{course['id']}.l{lvl.get('ordinal', 0):02d}":
-            rep.err(where, f"id must be '{course['id']}.l{lvl.get('ordinal', 0):02d}'")
-        if lvl.get("stage") not in stages:
-            rep.err(where, f"stage {lvl.get('stage')} is not defined in course.yaml")
-        if lvl.get("cefr") not in CEFR:
-            rep.err(where, f"unknown CEFR band {lvl.get('cefr')!r}")
-        _texts(rep, f"{where} title", lvl.get("title"), langs, ["en"], False)
-        units = lvl.get("units") or []
-        if not units:
-            rep.err(where, "a level needs at least one unit")
-        for j, u in enumerate(units):
-            uw = f"{where} unit {j + 1}"
-            uid = u.get("id", "")
-            if not str(uid).startswith(f"{lvl.get('id')}.u") or uid in seen_units:
-                rep.err(uw, f"unit id {uid!r} must be unique and start with '{lvl.get('id')}.u'")
-            seen_units.add(uid)
-            if u.get("kind", "core") not in UNIT_KINDS:
-                rep.err(uw, f"kind must be one of {UNIT_KINDS}")
-            _texts(rep, f"{uw} title", u.get("title"), langs, ["en"], False)
-            if "tip" in u:
-                _texts(rep, f"{uw} tip", u["tip"], langs, ["en"], False)
-            for w in u.get("words", []):
-                if w not in course["_vocab"]:
-                    rep.err(uw, f"unknown vocab id '{w}'")
-            if u.get("kind", "core") == "core" and len(u.get("words", [])) < 2:
-                rep.err(uw, "a core unit needs at least 2 words")
-            for k, s in enumerate(u.get("sentences", [])):
-                sw = f"{uw} sentence {k + 1}"
-                if not s.get("text"):
-                    rep.err(sw, "missing 'text'")
-                _texts(rep, f"{sw} tr", s.get("tr"), langs, ["en"], False)
-
-
-def build_packs(course: dict) -> list[tuple[str, dict]]:
-    """One pack per stage that has levels. Packs are self-contained (they embed the vocab they use)."""
-    packs = []
-    for stage in course["stages"]:
-        levels = [l for l in course["_levels"] if l["stage"] == stage["ordinal"]]
-        if not levels:
-            continue
-        used = sorted({w for l in levels for u in l["units"] for w in u.get("words", [])})
-        pack = {
-            "format": 2,
-            "course": {k: course[k] for k in ("id", "title", "native_title", "locale", "flag", "native_langs", "version")
-                       if k in course},
-            "stage": {k: stage[k] for k in ("ordinal", "title", "cefr") if k in stage},
-            "levels": [{k: v for k, v in l.items() if not k.startswith("_")} for l in levels],
-            "vocab": {w: course["_vocab"][w] for w in used},
-        }
-        packs.append((f"{course['id']}-stage{stage['ordinal']:02d}", pack))
-    return packs
-
-
-def compile_all(content_dir: Path, out_dir: Path | None, rep: Report) -> list[dict]:
-    entries = []
+def compile_all(content_dir: Path, out_dir: Path | None, rep: Report) -> dict:
+    registry = load_registry(content_dir, rep)
+    courses, packs = [], []
     for course_dir in sorted(p for p in content_dir.iterdir() if p.is_dir() and (p / "course.yaml").exists()):
-        course = load_course(course_dir, rep)
-        if course is None or rep.errors:
+        c = Course(course_dir, registry, rep)
+        before = len(rep.errors)
+        c.load()
+        if len(rep.errors) > before:
             continue
-        for pack_id, pack in build_packs(course):
-            data = json.dumps(pack, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
-            entry = {"id": pack_id, "course": course["id"], "stage": pack["stage"]["ordinal"],
-                     "version": course["version"], "file": f"{pack_id}.json",
-                     "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
-                     "levels": [l["ordinal"] for l in pack["levels"]]}
-            entries.append(entry)
-            if out_dir is not None:
-                out_dir.mkdir(parents=True, exist_ok=True)
-                (out_dir / entry["file"]).write_bytes(data)
+        c.validate()
+        if len(rep.errors) > before:
+            continue
+        langs = sorted(set(c.meta["explain_langs"]) | set(c.overlays))
+        courses.append({"id": c.id, "target": c.meta["target"], "version": c.meta["version"],
+                        "levels": [lv["ordinal"] for lv in c.levels],
+                        "explain": [{"lang": lg, "shipping": lg in c.meta["explain_langs"],
+                                     "complete": not c.missing_for(lg), "coverage": c.coverage(lg)} for lg in langs]})
+        for lang in langs:
+            for pack_id, pack in c.build_packs(lang):
+                data = json.dumps(pack, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                entry = {"id": pack_id, "course": c.id, "explain": lang, "stage": pack["pack"]["stage"],
+                         "version": c.meta["version"], "complete": pack["pack"]["complete"], "file": f"{pack_id}.json",
+                         "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
+                         "levels": [lv["ordinal"] for lv in pack["levels"]]}
+                packs.append(entry)
+                if out_dir is not None and not rep.errors:
+                    out_dir.mkdir(parents=True, exist_ok=True)
+                    (out_dir / entry["file"]).write_bytes(data)
+    index = {"format": FORMAT, "languages": list(registry.values()), "courses": courses, "packs": packs}
     if out_dir is not None and not rep.errors:
-        (out_dir / "index.json").write_text(json.dumps({"format": 2, "packs": entries}, indent=2), encoding="utf-8")
-    return entries
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for stale in out_dir.glob("*.json"):
+            if stale.name != "index.json" and stale.name not in {p["file"] for p in packs}:
+                stale.unlink()
+        (out_dir / "index.json").write_text(json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8")
+    return index
 
 
 def main(argv=None) -> int:
@@ -231,16 +501,29 @@ def main(argv=None) -> int:
     ap.add_argument("--content", type=Path, default=REPO / "content")
     ap.add_argument("--out", type=Path, default=REPO / "content-packs" / "build")
     ap.add_argument("--check", action="store_true", help="validate only")
+    ap.add_argument("--report", action="store_true", help="print per-pair coverage")
+    ap.add_argument("--quiet", action="store_true", help="do not list warnings")
     args = ap.parse_args(argv)
     rep = Report()
-    entries = compile_all(args.content, None if args.check else args.out, rep)
-    for w in rep.warnings:
-        print(f"warning: {w}")
+    try:
+        index = compile_all(args.content, None if args.check else args.out, rep)
+    except yaml.YAMLError as e:
+        print("error: invalid YAML: " + " ".join(str(e).split()), file=sys.stderr)
+        return 1
+    if not args.quiet:
+        for w in rep.warnings:
+            print(f"warning: {w}")
     for e in rep.errors:
         print(f"error: {e}", file=sys.stderr)
-    print(f"{len(entries)} pack(s), {len(rep.errors)} error(s), {len(rep.warnings)} warning(s)")
+    if args.report:
+        for c in index["courses"]:
+            for e in c["explain"]:
+                print(f"{c['id']} explained in {e['lang']}: {e['coverage'] * 100:.1f}% "
+                      f"{'complete' if e['complete'] else 'incomplete'}{' (shipping)' if e['shipping'] else ''}")
+    print(f"{len(index['packs'])} pack(s), {len(rep.errors)} error(s), {len(rep.warnings)} warning(s)")
     return 1 if rep.errors else 0
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     sys.exit(main())

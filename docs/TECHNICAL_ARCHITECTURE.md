@@ -125,3 +125,15 @@ docs/
 ## 7. Observability
 
 Structured logs. Per-request timing for LLM, STT, TTS and scoring. Token usage and cost per session written to an `ai_usage` table. A simple admin dashboard page shows latency and cost percentiles (PRODUCT_REQUIREMENTS §5).
+
+## 8. Multilingual model (M2 · WP1)
+
+Any learning language can be combined with any native language. The parts are separated:
+
+- **Language registry:** `content/languages.yaml` uses BCP 47 codes and records script, direction, TTS locale and pronunciation system. It is compiled into `index.json`. The server serves it at `GET /v1/content/languages` and validates every language code against it.
+- **Course = learning language.** Source content (vocab, sentences, grammar structure, levels, scenarios) contains no translations.
+- **Overlays per explanation language:** `i18n/<lang>/` holds translations, glosses, titles, grammar explanations and scenario instructions. `pron/<lang>/` holds pronunciation guides written for speakers of that language.
+- **Packs per (course, explanation language, stage)**, with coverage tracking. Only complete packs are offered for enrollment.
+- **Independent learner roles:** native, interface, translation and pronunciation languages on `profile`. Learning languages are `enrollment` rows (`course_id`, `explain_lang`, `start_level`).
+- **Exercise engine:** packs are adapted into the existing `Course` model. Exercises only see "target text" and "native text", and per-language answer rules (`LanguageRules`, for example optional articles) come from the language code. Writing-system limits: word-bank tokenization assumes space-separated languages. Japanese and Chinese courses will need a tokenizer per script, which is noted for a later milestone.
+- **AI tutor** receives language *names* from the registry, so prompts work for any pair.

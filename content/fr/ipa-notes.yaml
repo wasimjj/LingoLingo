@@ -1,0 +1,3 @@
+# IPA entries that differ from espeak-ng on purpose (checked by a person). id: reason
+ipa_reviewed:
+  fr.v.je-suis: "espeak-ng gives /syi/; standard French is /sɥi/ with the glide ɥ (Larousse, Wiktionary)."

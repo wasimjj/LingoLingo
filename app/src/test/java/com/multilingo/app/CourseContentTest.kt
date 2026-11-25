@@ -45,30 +45,14 @@ class CourseContentTest {
             for (lesson in course.lessons) {
                 val exercises = gen.forLesson(lesson, GeneratorOptions(listening = seed % 2 == 0))
                 assertTrue("${lesson.id} produced too few exercises", exercises.size >= lesson.words.size + 3)
-                exercises.forEach { assertAcceptsOwnAnswer(lesson.id, it) }
+                exercises.forEach { ExerciseChecks.assertAcceptsOwnAnswer(lesson.id, it) }
                 val refs = lesson.words.indices.map { ItemRef(lesson.id, ItemKind.WORD, it) } +
                     lesson.sentences.indices.map { ItemRef(lesson.id, ItemKind.SENTENCE, it) }
                 val review = gen.forItems(refs)
                 assertTrue(review.isNotEmpty())
-                review.forEach { assertAcceptsOwnAnswer(lesson.id, it) }
+                review.forEach { ExerciseChecks.assertAcceptsOwnAnswer(lesson.id, it) }
             }
         }
-    }
-
-    private fun assertAcceptsOwnAnswer(lessonId: String, ex: Exercise) {
-        val answer: UserAnswer = when (ex) {
-            is Exercise.PictureSelect -> { assertDistinct(ex.options.map { it.target }); UserAnswer.Choice(ex.correctIndex) }
-            is Exercise.SelectTranslation -> { assertDistinct(ex.options); UserAnswer.Choice(ex.correctIndex) }
-            is Exercise.FillBlank -> { assertDistinct(ex.options); UserAnswer.Choice(ex.correctIndex) }
-            is Exercise.TypeAnswer -> UserAnswer.Text(ex.accepted.first())
-            is Exercise.WordBank -> { assertTokensAvailable(ex.bank, ex.accepted.first()); UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first())) }
-            is Exercise.ListenTap -> { assertTokensAvailable(ex.bank, ex.accepted.first()); UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first())) }
-            is Exercise.MatchPairs -> {
-                assertDistinct(ex.pairs.map { it.first }); assertDistinct(ex.pairs.map { it.second })
-                UserAnswer.MatchResult(emptySet())
-            }
-        }
-        assertTrue("$lessonId: $ex should accept its answer", Grader.grade(ex, answer).correct)
     }
 
     @Test fun unlockOrder() {
@@ -86,15 +70,5 @@ class CourseContentTest {
         assertEquals(LessonStatus.AVAILABLE, lessonStatus(c, skip, c.units[0].lessons[2].id))
         assertEquals(LessonStatus.LOCKED, lessonStatus(c, skip, c.units[1].lessons[1].id))
         assertEquals(c.units[1].lessons[0], nextLesson(c, skip))
-    }
-
-    private fun assertDistinct(values: List<String>) {
-        val norm = values.map { AnswerChecker.normalize(it) }
-        assertEquals("Duplicate options in $values", norm.size, norm.toSet().size)
-    }
-
-    private fun assertTokensAvailable(bank: List<String>, answer: String) {
-        val pool = bank.toMutableList()
-        AnswerChecker.tokenize(answer).forEach { t -> assertTrue("Missing tile '$t' in $bank", pool.remove(t)) }
     }
 }

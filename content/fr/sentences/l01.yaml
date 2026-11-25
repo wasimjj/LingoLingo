@@ -1,0 +1,38 @@
+# Level 1 sentences (French only). `alt` lists other correct French versions (e.g. feminine forms).
+- {id: fr.s.bonjour-madame, text: "Bonjour, madame."}
+- {id: fr.s.salut-ca-va, text: "Salut ! Ça va ?"}
+- {id: fr.s.bonsoir-monsieur, text: "Bonsoir, monsieur."}
+- {id: fr.s.au-revoir-a-bientot, text: "Au revoir, à bientôt !"}
+- {id: fr.s.bonne-journee, text: "Bonne journée, monsieur !"}
+- {id: fr.s.merci-beaucoup-madame, text: "Merci beaucoup, madame."}
+- {id: fr.s.un-cafe-svp, text: "Un café, s'il vous plaît."}
+- {id: fr.s.aide-moi-stp, text: "Aide-moi, s'il te plaît."}
+- {id: fr.s.de-rien-monsieur, text: "De rien, monsieur."}
+- {id: fr.s.pardon-madame, text: "Pardon, madame."}
+- {id: fr.s.excusez-moi-monsieur, text: "Excusez-moi, monsieur."}
+- {id: fr.s.oui-merci, text: "Oui, merci."}
+- {id: fr.s.non-merci, text: "Non, merci."}
+- {id: fr.s.je-m-appelle-lea, text: "Je m'appelle Léa."}
+- {id: fr.s.comment-tu-t-appelles, text: "Comment tu t'appelles ?", alt: ["Tu t'appelles comment ?"]}
+- {id: fr.s.comment-vous-appelez-vous, text: "Comment vous appelez-vous ?", alt: ["Vous vous appelez comment ?"]}
+- {id: fr.s.enchante-paul, text: "Enchanté, je m'appelle Paul."}
+- {id: fr.s.je-suis-sam, text: "Je suis Sam."}
+- {id: fr.s.tu-es-mon-ami, text: "Tu es mon ami.", alt: ["Tu es mon amie."]}
+- {id: fr.s.vous-etes-madame-diallo, text: "Vous êtes madame Diallo ?"}
+- {id: fr.s.et-toi, text: "Je m'appelle Léa, et toi ?"}
+- {id: fr.s.moi-aussi, text: "Moi aussi."}
+- {id: fr.s.c-est-mon-amie, text: "C'est mon amie Inès."}
+- {id: fr.s.mon-prenom-c-est, text: "Mon prénom, c'est Karim."}
+- {id: fr.s.votre-nom-svp, text: "Votre nom, s'il vous plaît ?"}
+- {id: fr.s.ca-va-bien, text: "Ça va bien, merci."}
+- {id: fr.s.et-vous, text: "Très bien, merci. Et vous ?"}
+- {id: fr.s.pas-mal-et-toi, text: "Pas mal, et toi ?"}
+- {id: fr.s.ca-va-mal, text: "Ça va mal aujourd'hui."}
+- {id: fr.s.comment-allez-vous, text: "Comment allez-vous ?"}
+- {id: fr.s.je-suis-fatigue, text: "Je suis fatigué.", alt: ["Je suis fatiguée."]}
+- {id: fr.s.je-ne-comprends-pas, text: "Pardon, je ne comprends pas."}
+- {id: fr.s.repetez-svp, text: "Répétez, s'il vous plaît."}
+- {id: fr.s.plus-lentement, text: "Plus lentement, s'il vous plaît."}
+- {id: fr.s.je-parle-un-peu-francais, text: "Je parle un peu français."}
+- {id: fr.s.vous-parlez-anglais, text: "Vous parlez anglais ?"}
+- {id: fr.s.d-accord-merci, text: "D'accord, merci !"}

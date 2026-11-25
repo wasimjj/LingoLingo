@@ -2,107 +2,39 @@ id: fr.l01
 ordinal: 1
 stage: 1
 cefr: Pre-A1
-title:
-  en: Bonjour!
-description:
-  en: Greetings, people and something to eat.
 units:
-- id: fr.l01.u1
-  kind: core
-  title:
-    en: Greetings
-  words:
-  - fr.v.bonjour
-  - fr.v.au-revoir
-  - fr.v.merci
-  - fr.v.s-il-vous-plait
-  - fr.v.bonsoir
-  sentences:
-  - text: Bonjour, madame
-    tr:
-      en: Hello, madam
-    alt:
-      en:
-      - Hello, ma'am
-      - Good morning, madam
-      - Hi, madam
-  - text: Merci, au revoir
-    tr:
-      en: Thank you, goodbye
-    alt:
-      en:
-      - Thanks, goodbye
-      - Thanks, bye
-      - Thank you, bye
-  - text: Bonsoir, Paul
-    tr:
-      en: Good evening, Paul
-  tip:
-    en: 'French nouns are masculine (le pain) or feminine (la pomme). Before a vowel sound both become l'': l''eau,
-      l''homme.
-
-
-      ''Du'', ''de la'' and ''de l'''' mean some: Je mange du pain (I eat bread). English often leaves ''some''
-      out.
-
-
-      ''S''il vous plaît'' is the polite please. ''Merci'' is thank you.'
-- id: fr.l01.u2
-  kind: core
-  title:
-    en: People
-  words:
-  - fr.v.homme
-  - fr.v.femme
-  - fr.v.garcon
-  - fr.v.fille
-  - fr.v.je
-  sentences:
-  - text: Je suis une femme
-    tr:
-      en: I am a woman
-    alt:
-      en:
-      - I'm a woman
-  - text: Le garçon et la fille
-    tr:
-      en: The boy and the girl
-  - text: Tu es un homme
-    tr:
-      en: You are a man
-    alt:
-      en:
-      - You're a man
-- id: fr.l01.u3
-  kind: core
-  title:
-    en: Food and drink
-  words:
-  - fr.v.pain
-  - fr.v.eau
-  - fr.v.pomme
-  - fr.v.fromage
-  - fr.v.lait
-  sentences:
-  - text: Je mange du pain
-    tr:
-      en: I eat bread
-    alt:
-      en:
-      - I am eating bread
-      - I'm eating bread
-      - I eat some bread
-  - text: Tu bois de l'eau
-    tr:
-      en: You drink water
-    alt:
-      en:
-      - You are drinking water
-      - You're drinking water
-      - You drink some water
-  - text: Une pomme, s'il vous plaît
-    tr:
-      en: An apple, please
-    alt:
-      en:
-      - One apple, please
+  - id: fr.l01.u1
+    grammar: [fr.g.tu-vous]
+    lessons:
+      - {id: fr.l01.u1.k1, kind: learn, vocab: [fr.v.bonjour, fr.v.salut, fr.v.bonsoir, fr.v.au-revoir, fr.v.a-bientot],
+         sentences: [fr.s.bonjour-madame, fr.s.salut-ca-va, fr.s.au-revoir-a-bientot]}
+      - {id: fr.l01.u1.k2, kind: learn, vocab: [fr.v.merci, fr.v.merci-beaucoup, fr.v.de-rien, fr.v.s-il-vous-plait, fr.v.s-il-te-plait],
+         sentences: [fr.s.merci-beaucoup-madame, fr.s.un-cafe-svp, fr.s.de-rien-monsieur, fr.s.aide-moi-stp]}
+      - {id: fr.l01.u1.k3, kind: learn, vocab: [fr.v.pardon, fr.v.excusez-moi, fr.v.oui, fr.v.non, fr.v.madame, fr.v.monsieur, fr.v.bonne-journee],
+         sentences: [fr.s.pardon-madame, fr.s.excusez-moi-monsieur, fr.s.oui-merci, fr.s.non-merci, fr.s.bonsoir-monsieur, fr.s.bonne-journee]}
+      - {id: fr.l01.u1.k4, kind: listening}
+      - {id: fr.l01.u1.k5, kind: checkpoint}
+  - id: fr.l01.u2
+    grammar: [fr.g.etre-singular, fr.g.questions-intonation]
+    lessons:
+      - {id: fr.l01.u2.k1, kind: learn, vocab: [fr.v.je-m-appelle, fr.v.enchante, fr.v.le-prenom, fr.v.le-nom],
+         sentences: [fr.s.je-m-appelle-lea, fr.s.enchante-paul, fr.s.comment-tu-t-appelles, fr.s.comment-vous-appelez-vous, fr.s.mon-prenom-c-est, fr.s.votre-nom-svp]}
+      - {id: fr.l01.u2.k2, kind: learn, vocab: [fr.v.je-suis, fr.v.tu-es, fr.v.vous-etes, fr.v.et, fr.v.aussi],
+         sentences: [fr.s.je-suis-sam, fr.s.tu-es-mon-ami, fr.s.vous-etes-madame-diallo, fr.s.et-toi, fr.s.moi-aussi]}
+      - {id: fr.l01.u2.k3, kind: practice, vocab: [fr.v.un-ami, fr.v.une-amie, fr.v.je-suis, fr.v.je-m-appelle],
+         sentences: [fr.s.c-est-mon-amie, fr.s.tu-es-mon-ami, fr.s.et-toi]}
+      - {id: fr.l01.u2.k4, kind: speaking, sentences: [fr.s.je-m-appelle-lea, fr.s.enchante-paul, fr.s.comment-vous-appelez-vous, fr.s.et-toi]}
+      - {id: fr.l01.u2.k5, kind: checkpoint}
+  - id: fr.l01.u3
+    grammar: [fr.g.ne-pas]
+    lessons:
+      - {id: fr.l01.u3.k1, kind: learn, vocab: [fr.v.ca-va, fr.v.bien, fr.v.tres-bien, fr.v.pas-mal, fr.v.mal, fr.v.fatigue],
+         sentences: [fr.s.ca-va-bien, fr.s.et-vous, fr.s.pas-mal-et-toi, fr.s.ca-va-mal, fr.s.comment-allez-vous, fr.s.je-suis-fatigue]}
+      - {id: fr.l01.u3.k2, kind: learn, vocab: [fr.v.je-ne-comprends-pas, fr.v.repetez, fr.v.lentement, fr.v.d-accord],
+         sentences: [fr.s.je-ne-comprends-pas, fr.s.repetez-svp, fr.s.plus-lentement, fr.s.d-accord-merci]}
+      - {id: fr.l01.u3.k3, kind: learn, vocab: [fr.v.je-parle, fr.v.un-peu, fr.v.anglais, fr.v.francais],
+         sentences: [fr.s.je-parle-un-peu-francais, fr.s.vous-parlez-anglais]}
+      - {id: fr.l01.u3.k4, kind: speaking, sentences: [fr.s.je-ne-comprends-pas, fr.s.repetez-svp, fr.s.plus-lentement, fr.s.je-parle-un-peu-francais]}
+      - {id: fr.l01.u3.k5, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

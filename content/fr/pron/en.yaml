@@ -1,0 +1,61 @@
+# Pronunciation guides for ENGLISH speakers learning French.
+# Respellings use English spelling habits; the syllable in CAPITALS carries the (light) stress.
+# Other native languages get their own file (e.g. pron/ur.yaml written in Urdu script).
+general:
+  stress: >-
+    French has no strong word stress. Syllables are even in length, and the last syllable of a word
+    or phrase is slightly longer and stronger. The CAPITALS in the guides mark that syllable.
+  symbols:
+    zh: like the s in "measure"
+    r: a soft gargle at the back of the throat, not an English r
+    ew: say "ee" with your lips rounded as for "oo" (French u)
+    uh: a short relaxed vowel, like the a in "about"
+    ahn: nasal vowel, as in "an/en"; push air through your nose and don't pronounce the n
+    ohn: nasal vowel, as in "on"; rounded lips, air through the nose, no n
+    an: nasal vowel, as in "in/ain/ien"; like the a in "cat", through the nose, no n
+    uhn: nasal vowel, as in "un"; many speakers say it like "an"
+  silent_letters: Final consonants are usually silent (salut, vous, et, anglais), except often c, r, f and l.
+  liaison: A normally silent final consonant is pronounced when the next word starts with a vowel (vous‿êtes → voo-ZET).
+entries:
+  fr.v.bonjour: {respelling: bohn-ZHOOR}
+  fr.v.salut: {respelling: sa-LEW, stress: The t is silent.}
+  fr.v.bonsoir: {respelling: bohn-SWAHR}
+  fr.v.au-revoir: {respelling: oh ruh-VWAHR, stress: In fast speech it is often "oh-VWAHR".}
+  fr.v.a-bientot: {respelling: ah byan-TOH}
+  fr.v.bonne-journee: {respelling: bun zhoor-NAY}
+  fr.v.merci: {respelling: mehr-SEE}
+  fr.v.merci-beaucoup: {respelling: mehr-SEE boh-KOO}
+  fr.v.s-il-vous-plait: {respelling: seel voo PLEH}
+  fr.v.s-il-te-plait: {respelling: seel tuh PLEH}
+  fr.v.de-rien: {respelling: duh RYAN}
+  fr.v.pardon: {respelling: par-DOHN}
+  fr.v.excusez-moi: {respelling: ex-kew-zay-MWAH}
+  fr.v.oui: {respelling: WEE}
+  fr.v.non: {respelling: NOHN}
+  fr.v.madame: {respelling: ma-DAM}
+  fr.v.monsieur: {respelling: muh-SYUH, stress: The first syllable is spelled "mon" but sounds like "muh".}
+  fr.v.je-m-appelle: {respelling: zhuh ma-PELL}
+  fr.v.enchante: {respelling: ahn-shahn-TAY}
+  fr.v.je-suis: {respelling: zhuh SWEE, stress: '"ui" is a quick "w-ee", with the u sound gliding into ee.'}
+  fr.v.tu-es: {respelling: tew EH}
+  fr.v.vous-etes: {respelling: voo ZET, stress: Liaison; the s of vous is said as z.}
+  fr.v.et: {respelling: AY}
+  fr.v.aussi: {respelling: oh-SEE}
+  fr.v.un-ami: {respelling: uhn na-MEE, stress: Liaison; the n of un joins the next word.}
+  fr.v.une-amie: {respelling: ew na-MEE}
+  fr.v.le-prenom: {respelling: luh pray-NOHN}
+  fr.v.le-nom: {respelling: luh NOHN}
+  fr.v.ca-va: {respelling: sa VA}
+  fr.v.bien: {respelling: BYAN}
+  fr.v.tres-bien: {respelling: treh BYAN}
+  fr.v.pas-mal: {respelling: pah MAL}
+  fr.v.mal: {respelling: MAL}
+  fr.v.fatigue: {respelling: fa-tee-GAY}
+  fr.v.je-ne-comprends-pas: {respelling: zhuh nuh kohn-prahn PAH}
+  fr.v.repetez: {respelling: ray-pay-TAY}
+  fr.v.lentement: {respelling: lahnt-MAHN}
+  fr.v.un-peu: {respelling: uhn PUH}
+  fr.v.d-accord: {respelling: da-KOR}
+  fr.v.je-parle: {respelling: zhuh PARL}
+  fr.v.anglais: {respelling: ahn-GLEH}
+  fr.v.francais: {respelling: frahn-SEH}
