@@ -1,0 +1,121 @@
+{
+  "id": "fr",
+  "title": "French",
+  "nativeTitle": "Français",
+  "locale": "fr-FR",
+  "flag": "🇫🇷",
+  "units": [
+    {
+      "id": "fr-u1",
+      "title": "Bonjour!",
+      "description": "Greetings, people and something to eat.",
+      "tip": "French nouns are masculine (le pain) or feminine (la pomme). Before a vowel sound both become l': l'eau, l'homme.\n\n'Du', 'de la' and 'de l'' mean some: Je mange du pain (I eat bread). English often leaves 'some' out.\n\n'S'il vous plaît' is the polite please. 'Merci' is thank you.",
+      "lessons": [
+        {
+          "id": "fr-u1-l1",
+          "title": "Greetings",
+          "words": [
+            {"t": "bonjour", "n": "hello", "e": "👋", "nAlt": ["good morning", "hi"]},
+            {"t": "au revoir", "n": "goodbye", "nAlt": ["bye"]},
+            {"t": "merci", "n": "thank you", "e": "🙏", "nAlt": ["thanks"]},
+            {"t": "s'il vous plaît", "n": "please"},
+            {"t": "bonsoir", "n": "good evening", "e": "🌙"}
+          ],
+          "sentences": [
+            {"t": "Bonjour, madame", "n": "Hello, madam", "nAlt": ["Hello, ma'am", "Good morning, madam", "Hi, madam"]},
+            {"t": "Merci, au revoir", "n": "Thank you, goodbye", "nAlt": ["Thanks, goodbye", "Thanks, bye", "Thank you, bye"]},
+            {"t": "Bonsoir, Paul", "n": "Good evening, Paul"}
+          ]
+        },
+        {
+          "id": "fr-u1-l2",
+          "title": "People",
+          "words": [
+            {"t": "l'homme", "n": "the man", "e": "👨"},
+            {"t": "la femme", "n": "the woman", "e": "👩"},
+            {"t": "le garçon", "n": "the boy", "e": "👦"},
+            {"t": "la fille", "n": "the girl", "e": "👧"},
+            {"t": "je", "n": "I"}
+          ],
+          "sentences": [
+            {"t": "Je suis une femme", "n": "I am a woman", "nAlt": ["I'm a woman"]},
+            {"t": "Le garçon et la fille", "n": "The boy and the girl"},
+            {"t": "Tu es un homme", "n": "You are a man", "nAlt": ["You're a man"]}
+          ]
+        },
+        {
+          "id": "fr-u1-l3",
+          "title": "Food and drink",
+          "words": [
+            {"t": "le pain", "n": "the bread", "e": "🍞"},
+            {"t": "l'eau", "n": "the water", "e": "💧"},
+            {"t": "la pomme", "n": "the apple", "e": "🍎"},
+            {"t": "le fromage", "n": "the cheese", "e": "🧀"},
+            {"t": "le lait", "n": "the milk", "e": "🥛"}
+          ],
+          "sentences": [
+            {"t": "Je mange du pain", "n": "I eat bread", "nAlt": ["I am eating bread", "I'm eating bread", "I eat some bread"]},
+            {"t": "Tu bois de l'eau", "n": "You drink water", "nAlt": ["You are drinking water", "You're drinking water", "You drink some water"]},
+            {"t": "Une pomme, s'il vous plaît", "n": "An apple, please", "nAlt": ["One apple, please"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-u2",
+      "title": "At home",
+      "description": "Your home, your family and colors.",
+      "tip": "'Il y a' means there is or there are: Il y a une table.\n\n'Être' (je suis, tu es, il est) means to be. 'Avoir' (j'ai) means to have.\n\nMost adjectives follow the noun and agree with it. Feminine forms often add -e: la voiture bleue.",
+      "lessons": [
+        {
+          "id": "fr-u2-l1",
+          "title": "The house",
+          "words": [
+            {"t": "la maison", "n": "the house", "e": "🏠", "nAlt": ["the home"]},
+            {"t": "la porte", "n": "the door", "e": "🚪"},
+            {"t": "la table", "n": "the table"},
+            {"t": "le lit", "n": "the bed", "e": "🛏️"},
+            {"t": "la chaise", "n": "the chair", "e": "🪑"}
+          ],
+          "sentences": [
+            {"t": "La maison est grande", "n": "The house is big", "nAlt": ["The house is large"]},
+            {"t": "Le lit est petit", "n": "The bed is small", "nAlt": ["The bed is little"]},
+            {"t": "Il y a une table", "n": "There is a table", "nAlt": ["There's a table"]}
+          ]
+        },
+        {
+          "id": "fr-u2-l2",
+          "title": "Family",
+          "words": [
+            {"t": "la mère", "n": "the mother", "nAlt": ["the mom", "the mum"]},
+            {"t": "le père", "n": "the father", "nAlt": ["the dad"]},
+            {"t": "le frère", "n": "the brother"},
+            {"t": "la sœur", "n": "the sister"},
+            {"t": "la famille", "n": "the family", "e": "👨‍👩‍👧"}
+          ],
+          "sentences": [
+            {"t": "Ma mère est médecin", "n": "My mother is a doctor", "nAlt": ["My mom is a doctor", "My mum is a doctor"]},
+            {"t": "J'ai une sœur", "n": "I have a sister", "nAlt": ["I've got a sister"]},
+            {"t": "Ma famille est grande", "n": "My family is big", "nAlt": ["My family is large"]}
+          ]
+        },
+        {
+          "id": "fr-u2-l3",
+          "title": "Colors",
+          "words": [
+            {"t": "rouge", "n": "red", "e": "🔴"},
+            {"t": "bleu", "n": "blue", "e": "🔵"},
+            {"t": "vert", "n": "green", "e": "🟢"},
+            {"t": "jaune", "n": "yellow", "e": "🟡"},
+            {"t": "noir", "n": "black", "e": "⚫"}
+          ],
+          "sentences": [
+            {"t": "La pomme est rouge", "n": "The apple is red"},
+            {"t": "La voiture est bleue", "n": "The car is blue"},
+            {"t": "J'aime le vert", "n": "I like green", "nAlt": ["I love green", "I like the green"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

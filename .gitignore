@@ -1,0 +1,61 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+*.apk
+*.aab
+
+# Local tools: ComfyUI program, its Python env and all its data (models are ~20 GB)
+.tools/
+# Safety net in case ComfyUI is ever started with the repo root as base directory again
+/models/
+/input/
+/output/
+/temp/
+/user/
+/custom_nodes/
+comfyui*.log
+
+# Large model and generated files anywhere
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.bin
+assets-src/
+content-packs/build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Server runtime data
+server/var/
+server/media/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

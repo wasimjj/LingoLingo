@@ -1,0 +1,121 @@
+{
+  "id": "de",
+  "title": "German",
+  "nativeTitle": "Deutsch",
+  "locale": "de-DE",
+  "flag": "🇩🇪",
+  "units": [
+    {
+      "id": "de-u1",
+      "title": "Hallo!",
+      "description": "Say hello, meet people, eat and drink.",
+      "tip": "Every German noun is capitalized and has one of three genders: der (masculine), die (feminine) or das (neuter). Learn each noun together with its article: der Apfel, die Milch, das Brot.\n\n'Ich' means I and 'du' means you (informal). Verb endings change with the person: ich esse, du isst.",
+      "lessons": [
+        {
+          "id": "de-u1-l1",
+          "title": "Greetings",
+          "words": [
+            {"t": "hallo", "n": "hello", "e": "👋", "nAlt": ["hi"]},
+            {"t": "tschüss", "n": "bye", "nAlt": ["goodbye"]},
+            {"t": "danke", "n": "thank you", "e": "🙏", "nAlt": ["thanks"]},
+            {"t": "bitte", "n": "please"},
+            {"t": "guten Morgen", "n": "good morning", "e": "☀️"}
+          ],
+          "sentences": [
+            {"t": "Hallo, guten Morgen", "n": "Hello, good morning", "nAlt": ["Hi, good morning"]},
+            {"t": "Danke, tschüss", "n": "Thank you, bye", "nAlt": ["Thanks, bye", "Thanks, goodbye", "Thank you, goodbye"]},
+            {"t": "Gute Nacht, Anna", "n": "Good night, Anna"}
+          ]
+        },
+        {
+          "id": "de-u1-l2",
+          "title": "People",
+          "words": [
+            {"t": "der Mann", "n": "the man", "e": "👨"},
+            {"t": "die Frau", "n": "the woman", "e": "👩"},
+            {"t": "der Junge", "n": "the boy", "e": "👦"},
+            {"t": "das Mädchen", "n": "the girl", "e": "👧"},
+            {"t": "ich", "n": "I"}
+          ],
+          "sentences": [
+            {"t": "Ich bin eine Frau", "n": "I am a woman", "nAlt": ["I'm a woman"]},
+            {"t": "Der Junge und das Mädchen", "n": "The boy and the girl"},
+            {"t": "Du bist ein Mann", "n": "You are a man", "nAlt": ["You're a man"]}
+          ]
+        },
+        {
+          "id": "de-u1-l3",
+          "title": "Food and drink",
+          "words": [
+            {"t": "das Brot", "n": "the bread", "e": "🍞"},
+            {"t": "das Wasser", "n": "the water", "e": "💧"},
+            {"t": "der Apfel", "n": "the apple", "e": "🍎"},
+            {"t": "der Käse", "n": "the cheese", "e": "🧀"},
+            {"t": "die Milch", "n": "the milk", "e": "🥛"}
+          ],
+          "sentences": [
+            {"t": "Ich esse Brot", "n": "I eat bread", "nAlt": ["I am eating bread", "I'm eating bread"]},
+            {"t": "Du trinkst Wasser", "n": "You drink water", "nAlt": ["You are drinking water", "You're drinking water"]},
+            {"t": "Einen Apfel, bitte", "n": "An apple, please", "nAlt": ["One apple, please"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-u2",
+      "title": "Zu Hause",
+      "description": "Home, family and colors.",
+      "tip": "'Sein' means to be: ich bin, du bist, er/sie/es ist.\n\n'Haben' means to have: ich habe. After 'haben', masculine 'ein' becomes 'einen': Ich habe einen Bruder.\n\nAn adjective after 'ist' doesn't change: Das Haus ist groß.",
+      "lessons": [
+        {
+          "id": "de-u2-l1",
+          "title": "The house",
+          "words": [
+            {"t": "das Haus", "n": "the house", "e": "🏠", "nAlt": ["the home"]},
+            {"t": "die Tür", "n": "the door", "e": "🚪"},
+            {"t": "der Tisch", "n": "the table"},
+            {"t": "das Bett", "n": "the bed", "e": "🛏️"},
+            {"t": "der Stuhl", "n": "the chair", "e": "🪑"}
+          ],
+          "sentences": [
+            {"t": "Das Haus ist groß", "n": "The house is big", "nAlt": ["The house is large"]},
+            {"t": "Der Tisch ist klein", "n": "The table is small", "nAlt": ["The table is little"]},
+            {"t": "Hier ist ein Bett", "n": "Here is a bed", "nAlt": ["Here's a bed"]}
+          ]
+        },
+        {
+          "id": "de-u2-l2",
+          "title": "Family",
+          "words": [
+            {"t": "die Mutter", "n": "the mother", "nAlt": ["the mom", "the mum"]},
+            {"t": "der Vater", "n": "the father", "nAlt": ["the dad"]},
+            {"t": "der Bruder", "n": "the brother"},
+            {"t": "die Schwester", "n": "the sister"},
+            {"t": "die Familie", "n": "the family", "e": "👨‍👩‍👧"}
+          ],
+          "sentences": [
+            {"t": "Meine Mutter ist Ärztin", "n": "My mother is a doctor", "nAlt": ["My mom is a doctor", "My mum is a doctor"]},
+            {"t": "Ich habe einen Bruder", "n": "I have a brother", "nAlt": ["I've got a brother"]},
+            {"t": "Meine Familie ist groß", "n": "My family is big", "nAlt": ["My family is large"]}
+          ]
+        },
+        {
+          "id": "de-u2-l3",
+          "title": "Colors",
+          "words": [
+            {"t": "rot", "n": "red", "e": "🔴"},
+            {"t": "blau", "n": "blue", "e": "🔵"},
+            {"t": "grün", "n": "green", "e": "🟢"},
+            {"t": "gelb", "n": "yellow", "e": "🟡"},
+            {"t": "schwarz", "n": "black", "e": "⚫"}
+          ],
+          "sentences": [
+            {"t": "Der Apfel ist rot", "n": "The apple is red"},
+            {"t": "Das Auto ist blau", "n": "The car is blue"},
+            {"t": "Ich mag Grün", "n": "I like green"}
+          ]
+        }
+      ]
+    }
+  ]
+}

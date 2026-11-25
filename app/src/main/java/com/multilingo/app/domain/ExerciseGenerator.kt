@@ -1,0 +1,177 @@
+package com.multilingo.app.domain
+
+import com.multilingo.app.data.Course
+import com.multilingo.app.data.ItemKind
+import com.multilingo.app.data.ItemRef
+import com.multilingo.app.data.Lesson
+import com.multilingo.app.data.Sentence
+import com.multilingo.app.data.Word
+import kotlin.random.Random
+
+data class GeneratorOptions(
+    /** Include listening exercises (needs working text-to-speech and the setting enabled). */
+    val listening: Boolean = true,
+    val maxReviewItems: Int = 10,
+)
+
+/**
+ * Builds exercises from lesson data. Generation is deterministic for a given [Random] seed,
+ * which keeps tests stable.
+ */
+class ExerciseGenerator(private val course: Course, private val random: Random = Random.Default) {
+
+    private val allWords: List<Pair<ItemRef, Word>> = course.lessons.flatMap { l ->
+        l.words.mapIndexed { i, w -> ItemRef(l.id, ItemKind.WORD, i) to w }
+    }
+    private val allSentences: List<Sentence> = course.lessons.flatMap { it.sentences }
+
+    /** A full lesson: introduce each word, match pairs, then sentence work in a mixed order. */
+    fun forLesson(lesson: Lesson, options: GeneratorOptions = GeneratorOptions()): List<Exercise> {
+        val intro = ArrayList<Exercise>()
+        val wordRefs = lesson.words.indices.map { ItemRef(lesson.id, ItemKind.WORD, it) }
+        wordRefs.forEachIndexed { i, ref ->
+            val w = lesson.words[i]
+            intro += if (w.emoji != null) pictureSelect(ref, w) ?: selectTranslation(ref, w, fromTarget = true)
+            else selectTranslation(ref, w, fromTarget = true)
+        }
+        val practice = ArrayList<Exercise>()
+        if (lesson.words.size >= 3) practice += matchPairs(wordRefs.zip(lesson.words).take(5))
+        lesson.sentences.forEachIndexed { i, s ->
+            val ref = ItemRef(lesson.id, ItemKind.SENTENCE, i)
+            practice += wordBank(ref, s, buildTarget = true)
+            practice += when (i % 3) {
+                0 -> typeAnswer(ref, s)
+                1 -> if (options.listening) listenTap(ref, s) else wordBank(ref, s, buildTarget = false)
+                else -> fillBlank(ref, s) ?: typeAnswer(ref, s)
+            }
+        }
+        // Two reverse checks on random words of this lesson.
+        wordRefs.zip(lesson.words).shuffled(random).take(2).forEach { (ref, w) ->
+            practice += selectTranslation(ref, w, fromTarget = false)
+        }
+        return intro + practice.shuffled(random)
+    }
+
+    /** Exercises for specific items (mistake review or general practice). */
+    fun forItems(refs: List<ItemRef>, options: GeneratorOptions = GeneratorOptions()): List<Exercise> {
+        val chosen = refs.distinctBy { it.key }.shuffled(random).take(options.maxReviewItems)
+        val out = ArrayList<Exercise>()
+        val words = chosen.filter { it.kind == ItemKind.WORD }.mapNotNull { r -> (course.resolve(r) as? Word)?.let { r to it } }
+        if (words.size >= 4) out += matchPairs(words.take(5))
+        for (ref in chosen) {
+            when (val item = course.resolve(ref)) {
+                is Word -> out += when (random.nextInt(3)) {
+                    0 -> selectTranslation(ref, item, fromTarget = false)
+                    1 -> typeAnswer(ref, item)
+                    else -> selectTranslation(ref, item, fromTarget = true)
+                }
+                is Sentence -> out += when (random.nextInt(4)) {
+                    0 -> wordBank(ref, item, buildTarget = true)
+                    1 -> typeAnswer(ref, item)
+                    2 -> if (options.listening) listenTap(ref, item) else wordBank(ref, item, buildTarget = false)
+                    else -> fillBlank(ref, item) ?: wordBank(ref, item, buildTarget = true)
+                }
+            }
+        }
+        return out.shuffled(random)
+    }
+
+    // --- Builders -------------------------------------------------------------------------------
+
+    private fun pictureSelect(ref: ItemRef, w: Word): Exercise? {
+        val distractors = allWords.map { it.second }
+            .filter { it.emoji != null && it.emoji != w.emoji && !same(it.target, w.target) }
+            .distinctBy { it.emoji }
+            .shuffled(random).take(3)
+        if (distractors.size < 2) return null
+        val opts = (distractors + w).shuffled(random)
+        return Exercise.PictureSelect(
+            item = ref,
+            prompt = w.native,
+            options = opts.map { Exercise.PictureOption(it.emoji!!, it.target) },
+            correctIndex = opts.indexOf(w),
+        )
+    }
+
+    private fun selectTranslation(ref: ItemRef, w: Word, fromTarget: Boolean): Exercise {
+        val pool = allWords.map { it.second }.filter { !same(it.target, w.target) && !same(it.native, w.native) }
+        // Prefer distractors from the same lesson, then from the rest of the course.
+        val sameLesson = course.lesson(ref.lessonId)?.words.orEmpty().filter { it in pool }
+        val distractors = (sameLesson.shuffled(random) + pool.shuffled(random))
+            .distinctBy { if (fromTarget) it.native.lowercase() else it.target.lowercase() }
+            .take(3)
+        val opts = (distractors + w).shuffled(random)
+        return Exercise.SelectTranslation(
+            item = ref,
+            prompt = if (fromTarget) w.target else w.native,
+            fromTarget = fromTarget,
+            options = opts.map { if (fromTarget) it.native else it.target },
+            correctIndex = opts.indexOf(w),
+        )
+    }
+
+    private fun matchPairs(words: List<Pair<ItemRef, Word>>): Exercise {
+        val pairs = words.distinctBy { it.second.native.lowercase() }.distinctBy { it.second.target.lowercase() }
+        val n = pairs.size
+        return Exercise.MatchPairs(
+            pairs = pairs.map { it.second.target to it.second.native },
+            refs = pairs.map { it.first },
+            leftOrder = (0 until n).shuffled(random),
+            rightOrder = (0 until n).shuffled(random),
+        )
+    }
+
+    private fun wordBank(ref: ItemRef, s: Sentence, buildTarget: Boolean): Exercise {
+        val answer = if (buildTarget) s.target else s.native
+        val tokens = AnswerChecker.tokenize(answer)
+        val lowered = tokens.map { it.lowercase() }.toSet()
+        val distractorSource = allSentences.filter { it != s }.flatMap { AnswerChecker.tokenize(if (buildTarget) it.target else it.native) }
+        val distractors = distractorSource.filter { it.lowercase() !in lowered }.distinctBy { it.lowercase() }
+            .shuffled(random).take(if (tokens.size <= 3) 3 else 4)
+        return Exercise.WordBank(
+            item = ref,
+            prompt = if (buildTarget) s.native else s.target,
+            buildTarget = buildTarget,
+            bank = (tokens + distractors).shuffled(random),
+            accepted = if (buildTarget) s.acceptedTarget else s.acceptedNative,
+        )
+    }
+
+    private fun typeAnswer(ref: ItemRef, s: Sentence): Exercise = Exercise.TypeAnswer(ref, s.target, s.acceptedNative)
+    private fun typeAnswer(ref: ItemRef, w: Word): Exercise = Exercise.TypeAnswer(ref, w.target, w.acceptedNative)
+
+    private fun listenTap(ref: ItemRef, s: Sentence): Exercise {
+        val tokens = AnswerChecker.tokenize(s.target)
+        val lowered = tokens.map { it.lowercase() }.toSet()
+        val distractors = allSentences.filter { it != s }.flatMap { AnswerChecker.tokenize(it.target) }
+            .filter { it.lowercase() !in lowered }.distinctBy { it.lowercase() }.shuffled(random).take(3)
+        return Exercise.ListenTap(ref, s.target, (tokens + distractors).shuffled(random), s.acceptedTarget)
+    }
+
+    private fun fillBlank(ref: ItemRef, s: Sentence): Exercise? {
+        val raw = s.target.split(" ")
+        // Blank out the longest word, skipping very short function words.
+        val candidates = raw.indices.filter { AnswerChecker.tokenize(raw[it]).firstOrNull().orEmpty().length >= 3 }
+        if (candidates.isEmpty()) return null
+        val idx = candidates.maxBy { raw[it].length }
+        val answerToken = AnswerChecker.tokenize(raw[idx]).first()
+        val trailing = raw[idx].substringAfter(answerToken, "")
+        val leading = raw[idx].substringBefore(answerToken, "")
+        val pool = allSentences.flatMap { AnswerChecker.tokenize(it.target) } + allWords.flatMap { AnswerChecker.tokenize(it.second.target) }
+        val distractors = pool.filter { it.length >= 3 && !same(it, answerToken) }.distinctBy { it.lowercase() }
+            .shuffled(random).take(2)
+        if (distractors.size < 2) return null
+        val opts = (distractors + answerToken).shuffled(random)
+        return Exercise.FillBlank(
+            item = ref,
+            before = (raw.take(idx).joinToString(" ") + " " + leading).trim(),
+            after = (trailing + " " + raw.drop(idx + 1).joinToString(" ")).trim(),
+            hint = s.native,
+            options = opts,
+            correctIndex = opts.indexOf(answerToken),
+            fullSentence = s.target,
+        )
+    }
+
+    private fun same(a: String, b: String) = AnswerChecker.normalize(a) == AnswerChecker.normalize(b)
+}
