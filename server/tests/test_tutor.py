@@ -58,7 +58,7 @@ def test_prompt_carries_all_language_roles_and_context():
                        mistakes=[("je voudrais", "I would like")])
     p = build_tutor_prompt(ctx)
     for s in ("French tutor", "explanations must be in Urdu", "app is in English", "CEFR A2", "LEARNING MODE",
-              "un café = coffee", "je voudrais", "often get these wrong"):
+              "un café = coffee", "je voudrais", "often get wrong", "never recite"):
         assert s in p, s
     assert "IMMERSION MODE" in build_tutor_prompt(TutorContext("English", "French", "French", "French", "B1", "immersion"))
 
@@ -137,3 +137,12 @@ def test_scenario_progress_over_a_whole_conversation(real_content):
     sc = json.loads((REPO_PACKS / "fr-en-s01.json").read_text(encoding="utf-8"))["scenarios"]["fr.sc.meet-neighbour"]
     met, _ = scenario_progress(sc, ["Bonjour ! Oui.", "Je m'appelle Sam.", "ça va bien merci", "Au revoir !"])
     assert met == {"greet", "name", "wellbeing", "goodbye"}
+
+
+def test_word_level_accent_corrections_are_verified(real_content):
+    from multilingo_server.packs import PackStore
+    from multilingo_server.tutor import content_corrections
+    c = PackStore(REPO_PACKS).get("fr", "en")
+    fixes = content_corrections("Bonjour ! Je veux un cafe et un croissant.", c)
+    assert {"said": "cafe", "better": "café", "why": "accents", "source": "content", "verified": True} in fixes
+    assert content_corrections("Bonjour ! Je voudrais un café.", c) == []

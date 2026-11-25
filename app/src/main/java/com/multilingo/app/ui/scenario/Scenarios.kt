@@ -189,7 +189,7 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
                 }
             }
             Row(Modifier.imePadding().navigationBarsPadding(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                OutlinedTextField(input, { input = it.take(300) }, Modifier.weight(1f), placeholder = { Text("Your answer in ${vm.registry[a.target]?.displayName(vm.profile.languages.ui)}") },
+                OutlinedTextField(input, { input = it.take(300) }, Modifier.weight(1f), singleLine = true, placeholder = { Text("Your answer in ${vm.registry[a.target]?.displayName(vm.profile.languages.ui)}") },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = {
                         if (aiMode) vm.sendAiScenario(input) else vm.answerScenario(input); input = ""; hint = null

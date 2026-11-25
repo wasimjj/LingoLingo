@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .matching import check
+from .matching import check, strip_diacritics
 from .packs import CourseContent
 
 _LEVEL_STYLE = {
@@ -43,7 +43,10 @@ FORMAT = (
     "Reply format: first your message. Then, only when needed, extra lines exactly like:\n"
     "CORRECTION: <learner's words> => <corrected {target}> || <one short reason in {explain}>\n"
     "NEW: <{target} word or phrase> = <meaning in {explain}>\n"
-    "Never put these markers inside your message."
+    "Never put these markers inside your message.\n"
+    "Example: learner writes \"Je veux un thé.\" You reply:\n"
+    "Bien sûr ! Un thé, tout de suite. Avec du sucre ?\n"
+    "CORRECTION: Je veux => Je voudrais || \"Je voudrais\" is the polite way to order."
 )
 
 
@@ -79,15 +82,16 @@ def build_tutor_prompt(c: TutorContext) -> str:
         f"The learner's native language is {c.native}; explanations must be in {c.explain}. Their app is in {c.interface}.",
         f"Their level is about CEFR {c.cefr}. {_LEVEL_STYLE[band]}",
         f"Speak to them in {c.target}" + (f", switching to {c.explain} only for explanations." if mode == "learning" else "."),
+        "Always respond directly to what the learner just wrote. The lists below are background only: never recite them.",
     ]
     if c.lesson_title or c.lesson_items:
         items = "; ".join(f"{t} = {tr}" if tr else t for t, tr in c.lesson_items[:20])
-        parts.append(f"They are studying the lesson \"{c.lesson_title or ''}\". Reuse these items when natural: {items}.")
+        parts.append(f"Background: they are studying \"{c.lesson_title or ''}\" ({items}). Use these words only if they fit the conversation.")
     if c.grammar_titles:
         parts.append("Current grammar topics: " + "; ".join(c.grammar_titles[:5]) + ".")
     if c.mistakes:
         ms = "; ".join(f"{t} ({tr})" if tr else t for t, tr in c.mistakes[:10])
-        parts.append(f"They often get these wrong, so give them chances to practise: {ms}.")
+        parts.append(f"Background: items they often get wrong ({ms}). If the conversation allows, gently create a chance to use one; do not list them.")
     return "\n".join(parts)
 
 
@@ -140,7 +144,11 @@ def parse_reply(raw: str, trusted: bool) -> ParsedReply:
 
 
 def content_corrections(text: str, content: CourseContent | None) -> list[dict]:
-    """Near-misses of reviewed sentences/words (accents, small typos) — verified against course content."""
+    """Corrections verified against reviewed course content:
+    1. the whole message is a near-miss of a known sentence/word (accents, small typo);
+    2. otherwise, single words written without their accents (cafe → café), when the course knows exactly one
+       accented spelling for that word.
+    """
     if content is None or not text.strip():
         return []
     candidates = [s["text"] for s in content.sentences.values()] + [v["text"] for v in content.vocab.values()]
@@ -148,7 +156,18 @@ def content_corrections(text: str, content: CourseContent | None) -> list[dict]:
         c = check(text, [cand])
         if c.correct and c.kind in ("accents", "typo"):
             return [{"said": text.strip(), "better": cand, "why": c.kind, "source": "content", "verified": True}]
-    return []
+    known: dict[str, set[str]] = {}
+    for cand in candidates:
+        for w in re.findall(r"[\w'’-]+", cand.lower()):
+            known.setdefault(strip_diacritics(w), set()).add(w)
+    out = []
+    for w in dict.fromkeys(re.findall(r"[\w'’-]+", text.lower())):
+        forms = known.get(strip_diacritics(w), set())
+        if w not in forms and len(forms) == 1:
+            right = next(iter(forms))
+            if right != w and strip_diacritics(right) == strip_diacritics(w):
+                out.append({"said": w, "better": right, "why": "accents", "source": "content", "verified": True})
+    return out[:3]
 
 
 class MarkerFilter:

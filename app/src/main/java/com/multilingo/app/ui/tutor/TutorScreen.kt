@@ -78,7 +78,7 @@ fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit) {
             items(vm.tutorLines) { l -> Line(vm, l) }
         }
         Row(Modifier.imePadding(), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-            OutlinedTextField(input, { input = it.take(1000) }, Modifier.weight(1f), enabled = signedIn,
+            OutlinedTextField(input, { input = it.take(1000) }, Modifier.weight(1f), enabled = signedIn, singleLine = true,
                 placeholder = { Text("Write in $target or ask a question") },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                 keyboardActions = KeyboardActions(onSend = { vm.sendTutor(input); input = "" }))

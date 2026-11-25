@@ -123,7 +123,9 @@ async def tutor_chat(body: TutorChatIn, account: Account = Depends(current_accou
 
     def payload(result: ChatResult) -> dict:
         parsed = parse_reply(result.text, trusted)
-        return {"reply": parsed.text, "corrections": verified + parsed.corrections, "new_words": parsed.new_words,
+        seen = {(c["said"].lower(), c["better"].lower()) for c in verified}
+        ai_only = [c for c in parsed.corrections if (c["said"].lower(), c["better"].lower()) not in seen]
+        return {"reply": parsed.text, "corrections": verified + ai_only, "new_words": parsed.new_words,
                 "source": "ai", "provider": result.provider, "model": result.model,
                 "usage": {"input": result.input_tokens, "cached": result.cached_input_tokens, "output": result.output_tokens},
                 "latency_ms": result.latency_ms}

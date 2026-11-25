@@ -70,7 +70,7 @@ fun ScreenScaffold(title: String, onBack: (() -> Unit)?, scroll: Boolean = true,
         }
         Centered(Modifier.weight(1f)) {
             Column(
-                (if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(horizontal = Space.l, vertical = Space.s),
+                (if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier.fillMaxSize()).padding(horizontal = Space.l, vertical = Space.s),
                 verticalArrangement = Arrangement.spacedBy(Space.m), content = content,
             )
         }

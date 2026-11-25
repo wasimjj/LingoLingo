@@ -1,0 +1,27 @@
+# Art direction C — small exploration set (do not mass-generate before a direction is chosen).
+workflow: txt2img_klein.json
+style: style/direction_c.yaml
+defaults: {width: 768, height: 768, steps: 15, seeds: [101, 202]}
+items:
+  - id: mascot_hero
+    prompt: "Original mascot character: a small cheerful chameleon named Kami with big round expressive eyes, a curled tail and a tiny scarf, body color shifting between the signature palette colors, full body, three-quarter view, waving hello, centered on a plain background"
+  - id: expressions
+    prompt: "Character expression sheet of the same small chameleon mascot Kami: four head portraits in a row showing happy, thinking, surprised and encouraging expressions, consistent design, plain background"
+    width: 1024
+    height: 576
+    seeds: [101]
+  - id: poses
+    prompt: "Character pose sheet of the same small chameleon mascot Kami: three full-body poses in a row: pointing at something, celebrating with arms up, listening with a hand to its ear, consistent design, plain background"
+    width: 1024
+    height: 576
+    seeds: [101]
+  - id: environment_cafe
+    prompt: "Environment illustration: a charming Parisian café terrace on a sunny morning, small round tables, a waiter, croissants and coffee, cobblestone street, warm inviting atmosphere, background for a language-learning conversation scene"
+    width: 1024
+    height: 576
+    seeds: [101]
+  - id: lesson_screen_concept
+    prompt: "Mobile app screen concept for a language-learning lesson: a smartphone screen showing a friendly quiz card with three large rounded answer buttons with picture icons, a progress bar at the top, and the small chameleon mascot Kami cheering in the corner, clean modern UI design, flat lay on a soft background"
+    width: 704
+    height: 1216
+    seeds: [101]

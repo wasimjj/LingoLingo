@@ -82,10 +82,11 @@ fun ChunkyButton(
             .clip(RoundedCornerShape(16.dp))
             .background(lip)
             .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
+        // Fills the width only when the caller asks (e.g. Modifier.fillMaxWidth()); otherwise wraps its label.
+        propagateMinConstraints = true,
     ) {
         Box(
             Modifier
-                .fillMaxWidth()
                 .padding(bottom = if (pressed) 0.dp else depth)
                 .offset(y = if (pressed) depth else 0.dp)
                 .clip(RoundedCornerShape(16.dp))
