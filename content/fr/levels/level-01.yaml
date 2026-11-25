@@ -1,0 +1,108 @@
+id: fr.l01
+ordinal: 1
+stage: 1
+cefr: Pre-A1
+title:
+  en: Bonjour!
+description:
+  en: Greetings, people and something to eat.
+units:
+- id: fr.l01.u1
+  kind: core
+  title:
+    en: Greetings
+  words:
+  - fr.v.bonjour
+  - fr.v.au-revoir
+  - fr.v.merci
+  - fr.v.s-il-vous-plait
+  - fr.v.bonsoir
+  sentences:
+  - text: Bonjour, madame
+    tr:
+      en: Hello, madam
+    alt:
+      en:
+      - Hello, ma'am
+      - Good morning, madam
+      - Hi, madam
+  - text: Merci, au revoir
+    tr:
+      en: Thank you, goodbye
+    alt:
+      en:
+      - Thanks, goodbye
+      - Thanks, bye
+      - Thank you, bye
+  - text: Bonsoir, Paul
+    tr:
+      en: Good evening, Paul
+  tip:
+    en: 'French nouns are masculine (le pain) or feminine (la pomme). Before a vowel sound both become l'': l''eau,
+      l''homme.
+
+
+      ''Du'', ''de la'' and ''de l'''' mean some: Je mange du pain (I eat bread). English often leaves ''some''
+      out.
+
+
+      ''S''il vous plaît'' is the polite please. ''Merci'' is thank you.'
+- id: fr.l01.u2
+  kind: core
+  title:
+    en: People
+  words:
+  - fr.v.homme
+  - fr.v.femme
+  - fr.v.garcon
+  - fr.v.fille
+  - fr.v.je
+  sentences:
+  - text: Je suis une femme
+    tr:
+      en: I am a woman
+    alt:
+      en:
+      - I'm a woman
+  - text: Le garçon et la fille
+    tr:
+      en: The boy and the girl
+  - text: Tu es un homme
+    tr:
+      en: You are a man
+    alt:
+      en:
+      - You're a man
+- id: fr.l01.u3
+  kind: core
+  title:
+    en: Food and drink
+  words:
+  - fr.v.pain
+  - fr.v.eau
+  - fr.v.pomme
+  - fr.v.fromage
+  - fr.v.lait
+  sentences:
+  - text: Je mange du pain
+    tr:
+      en: I eat bread
+    alt:
+      en:
+      - I am eating bread
+      - I'm eating bread
+      - I eat some bread
+  - text: Tu bois de l'eau
+    tr:
+      en: You drink water
+    alt:
+      en:
+      - You are drinking water
+      - You're drinking water
+      - You drink some water
+  - text: Une pomme, s'il vous plaît
+    tr:
+      en: An apple, please
+    alt:
+      en:
+      - One apple, please

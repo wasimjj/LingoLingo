@@ -1,0 +1,48 @@
+# Local infrastructure for MultiLingo development.
+#   docker compose up -d db redis          # databases only (run the API with uvicorn for hot reload)
+#   docker compose --profile api up -d     # also run the API in a container
+# Ports bind to 127.0.0.1 only. Credentials come from .env (see .env.example).
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-multilingo}
+      POSTGRES_USER: ${POSTGRES_USER:-multilingo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-multilingo} -d ${POSTGRES_DB:-multilingo}"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "no"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    profiles: ["api"]
+    build: ./server
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-multilingo}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-multilingo}
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_URL: http://host.docker.internal:11434
+      CONTENT_PACKS_DIR: /app/content-packs
+    volumes: ["./content-packs/build:/app/content-packs:ro"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  redisdata:

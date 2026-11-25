@@ -1,0 +1,107 @@
+import asyncio
+import hashlib
+import json
+
+import httpx
+from conftest import auth, register
+
+from multilingo_server.config import Settings
+from multilingo_server.providers.llm.base import ChatMessage, ChatRequest, LlmError
+from multilingo_server.providers.llm.ollama_llm import OllamaLlm
+from multilingo_server.providers.llm.registry import select_llm
+
+
+def test_health_reports_components(client):
+    body = client.get("/health").json()
+    assert body["database"] is True and body["rate_limits"] == "memory"
+    assert body["ai"] == {"provider": "none", "available": False, "reason": "AI disabled by LLM_PROVIDER=none"}
+
+
+def test_tutor_offline_is_explicit_not_faked(client):
+    t = register(client)
+    r = client.post("/v1/ai/tutor/chat", headers=auth(t), json={"messages": [{"role": "user", "content": "Bonjour"}]})
+    assert r.status_code == 503 and "offline" in r.json()["detail"]
+
+
+def test_tutor_chat_records_usage_and_builds_level_prompt(client, stub_llm):
+    t = register(client)
+    body = {"cefr": "A1", "native_lang": "ur", "messages": [{"role": "user", "content": "Bonjour"}]}
+    r = client.post("/v1/ai/tutor/chat", headers=auth(t), json=body)
+    assert r.status_code == 200, r.text
+    assert r.json()["reply"] == "Bonjour ! Ça va ?"
+    system = stub_llm.requests[0].system
+    assert "French" in system and "Urdu" in system and "at most 8 words" in system
+
+
+def test_tutor_chat_streams_sse(client, stub_llm):
+    t = register(client)
+    body = {"stream": True, "messages": [{"role": "user", "content": "Salut"}]}
+    with client.stream("POST", "/v1/ai/tutor/chat", headers=auth(t), json=body) as r:
+        text = "".join(r.iter_text())
+    assert "event: delta" in text and "event: done" in text
+
+
+def test_tutor_daily_budget(client, stub_llm):
+    t = register(client)
+    body = {"messages": [{"role": "user", "content": "Bonjour"}]}
+    codes = [client.post("/v1/ai/tutor/chat", headers=auth(t), json=body).status_code for _ in range(10)]
+    # each stub call costs 125 tokens; the test budget is 1000
+    assert codes.count(200) == 8 and codes[-1] == 429
+
+
+def test_tutor_requires_auth_and_valid_input(client, stub_llm):
+    assert client.post("/v1/ai/tutor/chat", json={"messages": [{"role": "user", "content": "x"}]}).status_code == 401
+    t = register(client)
+    r = client.post("/v1/ai/tutor/chat", headers=auth(t), json={"messages": [{"role": "assistant", "content": "x"}]})
+    assert r.status_code == 422
+
+
+def test_provider_selection_never_needs_code_changes():
+    base = dict(_env_file=None, jwt_secret="t" * 40)
+    assert select_llm(Settings(**base, llm_provider="none")).provider is None
+    auto = select_llm(Settings(**base, llm_provider="auto"))
+    assert auto.provider.name == "ollama" and "ANTHROPIC_API_KEY is not set" in auto.reason
+    no_model = select_llm(Settings(**base, llm_provider="anthropic", anthropic_api_key="sk-test"))
+    assert no_model.provider is None and "LLM_MODEL_DEFAULT" in no_model.reason
+    ok = select_llm(Settings(**base, llm_provider="auto", anthropic_api_key="sk-test", llm_model_default="model-a"))
+    assert ok.provider.name == "anthropic" and ok.provider.model_for(ok.provider._models.__iter__().__next__()) == "model-a"
+
+
+def test_ollama_adapter_streams_and_reports_errors():
+    lines = [{"message": {"content": "Bon"}, "done": False},
+             {"message": {"content": "jour"}, "done": True, "model": "llama3.2", "prompt_eval_count": 7, "eval_count": 2}]
+
+    def handler(request: httpx.Request):
+        if request.url.path == "/api/tags":
+            return httpx.Response(200, json={"models": [{"name": "llama3.2:latest"}]})
+        assert json.loads(request.content)["messages"][0]["role"] == "system"
+        return httpx.Response(200, text="\n".join(json.dumps(l) for l in lines))
+
+    llm = OllamaLlm("http://ollama", "llama3.2", transport=httpx.MockTransport(handler))
+    req = ChatRequest(system="sys", messages=[ChatMessage("user", "hi")])
+    result = asyncio.run(llm.complete(req))
+    assert result.text == "Bonjour" and result.input_tokens == 7 and result.output_tokens == 2
+    assert asyncio.run(llm.status()).available
+
+    down = OllamaLlm("http://ollama", "llama3.2",
+                     transport=httpx.MockTransport(lambda r: (_ for _ in ()).throw(httpx.ConnectError("x"))))
+    try:
+        asyncio.run(down.complete(req))
+        raise AssertionError("expected LlmError")
+    except LlmError as e:
+        assert e.retryable and e.status == 503
+    assert not asyncio.run(down.status()).available
+
+
+def test_content_packs_listing_download_and_etag(client, settings):
+    payload = b'{"course":"fr"}'
+    sha = hashlib.sha256(payload).hexdigest()
+    (settings.content_packs_dir / "fr-stage01.json").write_bytes(payload)
+    (settings.content_packs_dir / "index.json").write_text(json.dumps(
+        {"format": 2, "packs": [{"id": "fr-stage01", "file": "fr-stage01.json", "sha256": sha, "size": len(payload)}]}))
+    assert client.get("/v1/content/packs").json()["packs"][0]["id"] == "fr-stage01"
+    r = client.get("/v1/content/packs/fr-stage01")
+    assert r.status_code == 200 and r.content == payload and r.headers["etag"] == f'"{sha}"'
+    assert client.get("/v1/content/packs/fr-stage01", headers={"If-None-Match": f'"{sha}"'}).status_code == 304
+    assert client.get("/v1/content/packs/..%2F..%2Fsecret").status_code == 404
+    assert client.get("/v1/content/packs/missing").status_code == 404
