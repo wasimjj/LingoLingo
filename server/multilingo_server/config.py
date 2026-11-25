@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "llama3.2"
     llm_timeout_seconds: float = 60.0
+    # Only set true for a model you trust for grammar (e.g. a strong hosted model). Otherwise the model's own
+    # corrections are shown as unverified suggestions; content-based corrections are always verified.
+    llm_trusted_corrections: bool = False
 
     ai_daily_token_budget: int = 200_000
     rate_limit_per_minute: int = 120

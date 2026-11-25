@@ -11,6 +11,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from .catalog import Catalog, CatalogStore
+from .packs import PackStore
 from .config import Settings
 from .db import Database
 from .models import Account
@@ -26,6 +27,7 @@ class Services:
     limiter: RateLimiter
     llm: LlmSelection
     catalog_store: CatalogStore
+    pack_store: PackStore
 
     @property
     def catalog(self) -> Catalog:

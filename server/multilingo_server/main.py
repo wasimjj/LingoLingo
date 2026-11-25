@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from .catalog import CatalogStore
+from .packs import PackStore
 from .config import Settings, get_settings
 from .db import Database
 from .deps import Services, services
@@ -25,7 +26,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         svc = Services(settings=settings, db=Database(settings.database_url),
                        limiter=RateLimiter(settings.redis_url), llm=select_llm(settings),
-                       catalog_store=CatalogStore(settings.content_packs_dir))
+                       catalog_store=CatalogStore(settings.content_packs_dir),
+                       pack_store=PackStore(settings.content_packs_dir))
         app.state.services = svc
         log.info("LLM: %s | rate limits: %s", svc.llm.reason, svc.limiter.backend)
         yield

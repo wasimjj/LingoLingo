@@ -1,0 +1,139 @@
+"""WP5: tutor context, grounded corrections, AI-voiced scenarios."""
+import shutil
+from pathlib import Path
+
+import pytest
+from conftest import StubLlm, auth, register
+
+from multilingo_server.matching import check, match_reply, scenario_progress
+from multilingo_server.providers.llm.base import ChatResult, StreamEvent
+from multilingo_server.providers.llm.registry import LlmSelection
+from multilingo_server.tutor import MarkerFilter, TutorContext, build_tutor_prompt, parse_reply
+
+REPO_PACKS = Path(__file__).resolve().parents[2] / "content-packs" / "build"
+
+
+class ScriptedLlm(StubLlm):
+    """Test double returning a fixed raw model reply."""
+
+    def __init__(self, raw: str):
+        super().__init__()
+        self.raw = raw
+
+    async def stream(self, req):
+        self.requests.append(req)
+        for line in self.raw.splitlines(keepends=True):
+            yield StreamEvent(delta=line)
+        yield StreamEvent(final=ChatResult(self.raw, "stub", "stub-model", 100, 0, 20, 5, "end_turn"))
+
+
+@pytest.fixture
+def real_content(settings):
+    if not (REPO_PACKS / "index.json").exists():
+        pytest.skip("compile content first")
+    for f in REPO_PACKS.glob("*.json"):
+        shutil.copy(f, settings.content_packs_dir / f.name)
+
+
+def use(client, llm):
+    client.app.state.services.llm = LlmSelection(llm, "test")
+    return llm
+
+
+def test_matching_parity_with_the_app():
+    assert check("ca va bien, merci", ["Ça va bien, merci."]).kind == "accents"
+    assert check("Je voudrai un café", ["Je voudrais un café."]).kind == "typo"
+    assert not check("bonsoir", ["bonjour"]).correct
+    turn = {"id": "t", "replies": [{"id": "n", "accept": ["Je m'appelle *."], "objective": "name"},
+                                   {"id": "c", "accept": ["Un café."], "keywords": [["café", "cafe"]]}]}
+    assert match_reply(turn, "Je m'appelle Muhammad Ali").reply_id == "n"
+    loose = match_reply(turn, "euh je veux un grand café noir")
+    assert loose.reply_id == "c" and loose.quality == "loose" and loose.suggestion == "Un café."
+    assert match_reply(turn, "xyz") is None
+
+
+def test_prompt_carries_all_language_roles_and_context():
+    ctx = TutorContext(target="French", explain="Urdu", native="Urdu", interface="English", cefr="A2", mode="learning",
+                       lesson_title="At the café", lesson_items=[("un café", "coffee")], grammar_titles=["je voudrais"],
+                       mistakes=[("je voudrais", "I would like")])
+    p = build_tutor_prompt(ctx)
+    for s in ("French tutor", "explanations must be in Urdu", "app is in English", "CEFR A2", "LEARNING MODE",
+              "un café = coffee", "je voudrais", "often get these wrong"):
+        assert s in p, s
+    assert "IMMERSION MODE" in build_tutor_prompt(TutorContext("English", "French", "French", "French", "B1", "immersion"))
+
+
+def test_reply_parsing_and_stream_filter():
+    raw = "Très bien !\nTu voudrais un café ?\nCORRECTION: je veux => je voudrais || plus poli\nNEW: un croissant = a croissant"
+    p = parse_reply(raw, trusted=False)
+    assert p.text == "Très bien !\nTu voudrais un café ?"
+    assert p.corrections == [{"said": "je veux", "better": "je voudrais", "why": "plus poli", "source": "ai", "verified": False}]
+    assert p.new_words[0]["text"] == "un croissant"
+    f = MarkerFilter()
+    out = "".join(f.feed(ch) for ch in raw) + f.flush()
+    assert "CORRECTION" not in out and "NEW:" not in out and "Tu voudrais un café ?" in out
+
+
+def test_tutor_chat_uses_lesson_context_and_labels_corrections(client, catalog, real_content):
+    llm = use(client, ScriptedLlm("Bien ! Et avec ça ?\nCORRECTION: un cafe => un café || accent"))
+    t = register(client)
+    body = {"course_id": "fr", "native_lang": "ur", "explain_lang": "en", "ui_lang": "en", "cefr": "A1",
+            "lesson_id": "fr.l04.u1.k1", "mistake_ids": ["fr.v.je-voudrais"],
+            "messages": [{"role": "user", "content": "Un cafe au lait, s'il vous plait."}]}
+    r = client.post("/v1/ai/tutor/chat", headers=auth(t), json=body)
+    assert r.status_code == 200, r.text
+    data = r.json()
+    assert data["reply"] == "Bien ! Et avec ça ?" and data["source"] == "ai" and data["model"] == "stub-model"
+    sources = {(c["source"], c["verified"]) for c in data["corrections"]}
+    assert ("content", True) in sources and ("ai", False) in sources
+    content_fix = next(c for c in data["corrections"] if c["source"] == "content")
+    assert content_fix["better"] == "Un café au lait, s'il vous plaît."
+    system = llm.requests[-1].system
+    assert "le café = the coffee" in system and "je voudrais" in system and "Urdu" in system
+
+
+def test_tutor_rejects_same_learning_and_explanation_language(client, catalog, real_content, stub_llm):
+    t = register(client)
+    body = {"course_id": "fr", "native_lang": "fr", "messages": [{"role": "user", "content": "x"}]}
+    assert client.post("/v1/ai/tutor/chat", headers=auth(t), json=body).status_code == 422
+
+
+def test_tutor_stream_hides_markers(client, catalog, real_content):
+    use(client, ScriptedLlm("Salut !\nCORRECTION: a => b || c\n"))
+    t = register(client)
+    body = {"course_id": "fr", "explain_lang": "en", "stream": True, "messages": [{"role": "user", "content": "salut"}]}
+    with client.stream("POST", "/v1/ai/tutor/chat", headers=auth(t), json=body) as r:
+        text = "".join(r.iter_text())
+    deltas = [line for line in text.splitlines() if line.startswith("data:") and '"text"' in line]
+    assert all("CORRECTION" not in d for d in deltas)
+    assert '"corrections"' in text and "event: done" in text
+
+
+def test_scenario_turn_judges_objectives_from_content_only(client, catalog, real_content):
+    llm = use(client, ScriptedLlm("Avec plaisir ! Avec du sucre ?\nHINT: Answer yes or no."))
+    t = register(client)
+    body = {"course_id": "fr", "explain_lang": "en", "scenario_id": "fr.sc.cafe-coffee", "cefr": "A1",
+            "messages": [{"role": "user", "content": "Bonjour, un café, s'il vous plaît."}]}
+    r = client.post("/v1/ai/scenario/turn", headers=auth(t), json=body)
+    assert r.status_code == 200, r.text
+    d = r.json()
+    assert d["reply"] == "Avec plaisir ! Avec du sucre ?" and d["hint"] == "Answer yes or no."
+    assert d["objectives_met"] == ["order"] and d["objectives_total"] == 4 and d["source"] == "ai"
+    assert "Marc, the waiter" in llm.requests[-1].system and "Bonjour ! Qu'est-ce que je vous sers ?" in llm.requests[-1].system
+    body["scenario_id"] = "fr.sc.nope"
+    assert client.post("/v1/ai/scenario/turn", headers=auth(t), json=body).status_code == 404
+
+
+def test_scenario_turn_offline_is_explicit(client, catalog, real_content):
+    t = register(client)
+    body = {"course_id": "fr", "explain_lang": "en", "scenario_id": "fr.sc.cafe-coffee",
+            "messages": [{"role": "user", "content": "Bonjour"}]}
+    r = client.post("/v1/ai/scenario/turn", headers=auth(t), json=body)
+    assert r.status_code == 503 and "offline" in r.json()["detail"]
+
+
+def test_scenario_progress_over_a_whole_conversation(real_content):
+    import json
+    sc = json.loads((REPO_PACKS / "fr-en-s01.json").read_text(encoding="utf-8"))["scenarios"]["fr.sc.meet-neighbour"]
+    met, _ = scenario_progress(sc, ["Bonjour ! Oui.", "Je m'appelle Sam.", "ça va bien merci", "Au revoir !"])
+    assert met == {"greet", "name", "wellbeing", "goodbye"}
