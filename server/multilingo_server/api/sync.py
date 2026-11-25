@@ -1,0 +1,99 @@
+"""Granular progress sync (M2). Replaces whole-document snapshots for new clients.
+
+POST /v1/profiles/{id}/sync  {since, changes[]}  →  {seq, changes[], more}
+
+- Each change targets one record (kind, key). Later client timestamp wins; ties keep the stored row.
+- Deletions are tombstones (deleted=true) so a cleared mistake can't come back from another device.
+- Append-only kinds (xp) are never overwritten: the first write wins and duplicates are ignored.
+- The response returns every record changed after `since` (paged), so a client converges by repeating
+  sync until `more` is false. Applying the same response twice is harmless.
+"""
+from __future__ import annotations
+
+import json
+import uuid
+from typing import Literal
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from ..deps import current_account, db_session
+from ..models import Account, Profile, ProgressRecord, SyncCounter
+
+router = APIRouter(prefix="/v1/profiles", tags=["sync"])
+
+Kind = Literal["lesson", "level_test", "xp", "srs", "mistake", "achievement", "scenario", "pref", "enrollment"]
+APPEND_ONLY = {"xp"}
+MAX_DATA_BYTES = 4_000
+PAGE = 1_000
+
+
+class ChangeIn(BaseModel):
+    kind: Kind
+    key: str = Field(min_length=1, max_length=160)
+    data: dict = Field(default_factory=dict)
+    deleted: bool = False
+    ts: int = Field(ge=0)  # client wall clock, ms since epoch
+
+
+class SyncIn(BaseModel):
+    since: int = Field(default=0, ge=0)
+    changes: list[ChangeIn] = Field(default_factory=list, max_length=500)
+
+
+class ChangeOut(BaseModel):
+    kind: str
+    key: str
+    data: dict
+    deleted: bool
+    ts: int
+    seq: int
+
+
+class SyncOut(BaseModel):
+    seq: int
+    changes: list[ChangeOut]
+    more: bool
+    applied: int
+    ignored: int
+
+
+@router.post("/{profile_id}/sync", response_model=SyncOut)
+def sync(profile_id: uuid.UUID, body: SyncIn, account: Account = Depends(current_account), db: Session = Depends(db_session)):
+    profile = db.get(Profile, profile_id)
+    if profile is None or profile.account_id != account.id:
+        raise HTTPException(404, "Profile not found")
+    for c in body.changes:
+        if len(json.dumps(c.data, separators=(",", ":"))) > MAX_DATA_BYTES:
+            raise HTTPException(413, f"Record {c.kind}/{c.key} is too large")
+
+    # Serialize writers per profile so seq values are unique and increasing.
+    counter = db.execute(select(SyncCounter).where(SyncCounter.profile_id == profile_id).with_for_update()).scalar_one_or_none()
+    if counter is None:
+        counter = SyncCounter(profile_id=profile_id, value=0)
+        db.add(counter)
+        db.flush()
+    applied = ignored = 0
+    for c in body.changes:
+        row = db.get(ProgressRecord, (profile_id, c.kind, c.key))
+        if row is not None and (c.kind in APPEND_ONLY or c.ts <= row.client_ts):
+            ignored += 1
+            continue
+        counter.value += 1
+        if row is None:
+            db.add(ProgressRecord(profile_id=profile_id, kind=c.kind, key=c.key, data=c.data, deleted=c.deleted,
+                                  client_ts=c.ts, seq=counter.value))
+        else:
+            row.data, row.deleted, row.client_ts, row.seq = ({} if c.deleted else c.data), c.deleted, c.ts, counter.value
+        applied += 1
+    db.flush()
+    rows = db.scalars(select(ProgressRecord).where(ProgressRecord.profile_id == profile_id, ProgressRecord.seq > body.since)
+                      .order_by(ProgressRecord.seq).limit(PAGE + 1)).all()
+    more = len(rows) > PAGE
+    rows = rows[:PAGE]
+    out = SyncOut(seq=rows[-1].seq if more else counter.value, more=more, applied=applied, ignored=ignored,
+                  changes=[ChangeOut(kind=r.kind, key=r.key, data=r.data, deleted=r.deleted, ts=r.client_ts, seq=r.seq) for r in rows])
+    db.commit()
+    return out

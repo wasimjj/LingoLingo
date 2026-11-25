@@ -8,7 +8,7 @@ import uuid
 from datetime import datetime, timezone
 
 from sqlalchemy import (
-    Boolean, DateTime, ForeignKey, Index, Integer, String, UniqueConstraint, Uuid,
+    BigInteger, Boolean, DateTime, ForeignKey, Index, Integer, String, UniqueConstraint, Uuid,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -88,6 +88,31 @@ class ProgressSnapshot(Base):
     schema: Mapped[str] = mapped_column(String(32))
     data: Mapped[dict] = mapped_column(JsonType)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ProgressRecord(Base):
+    """Granular, mergeable progress (M2). One row per (profile, kind, key).
+
+    Conflict rule: the change with the later client timestamp wins (last-writer-wins per record);
+    deletions are kept as tombstones so they propagate instead of being resurrected. Append-only kinds
+    (e.g. XP events) use unique keys, so they never conflict. `seq` orders changes for incremental pulls.
+    """
+    __tablename__ = "progress_record"
+    profile_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("profile.id", ondelete="CASCADE"), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(32), primary_key=True)
+    key: Mapped[str] = mapped_column(String(160), primary_key=True)
+    data: Mapped[dict] = mapped_column(JsonType)
+    deleted: Mapped[bool] = mapped_column(Boolean, default=False)
+    client_ts: Mapped[int] = mapped_column(BigInteger)          # ms since epoch, from the device that wrote it
+    seq: Mapped[int] = mapped_column(BigInteger)                 # server order, for "changes since"
+    __table_args__ = (Index("ix_progress_record_profile_seq", "profile_id", "seq"),)
+
+
+class SyncCounter(Base):
+    """Monotonic per-profile change counter used to assign ProgressRecord.seq."""
+    __tablename__ = "sync_counter"
+    profile_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("profile.id", ondelete="CASCADE"), primary_key=True)
+    value: Mapped[int] = mapped_column(BigInteger, default=0)
 
 
 class AiUsage(Base):
