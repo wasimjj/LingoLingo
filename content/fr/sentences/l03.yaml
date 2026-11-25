@@ -1,0 +1,32 @@
+# Level 3 sentences.
+- {id: fr.s.voici-ma-famille, text: "Voici ma famille."}
+- {id: fr.s.mon-pere-s-appelle-ali, text: "Mon père s'appelle Ali."}
+- {id: fr.s.ma-mere-est-medecin, text: "Ma mère est médecin."}
+- {id: fr.s.mes-parents-habitent, text: "Mes parents habitent à Marseille."}
+- {id: fr.s.j-ai-un-frere-et-une-soeur, text: "J'ai un frère et une sœur."}
+- {id: fr.s.tu-as-des-enfants, text: "Tu as des enfants ?", alt: ["As-tu des enfants ?", "Est-ce que tu as des enfants ?"]}
+- {id: fr.s.mon-fils-a-six-ans, text: "Mon fils a six ans.", alt: ["Mon fils a 6 ans."]}
+- {id: fr.s.sa-fille-est-petite, text: "Sa fille est petite."}
+- {id: fr.s.mon-mari-est-francais, text: "Mon mari est français."}
+- {id: fr.s.c-est-ma-femme, text: "C'est ma femme, Sarah."}
+- {id: fr.s.mes-grands-parents, text: "Mes grands-parents sont gentils."}
+- {id: fr.s.ma-grand-mere-est-drole, text: "Ma grand-mère est très drôle."}
+- {id: fr.s.l-homme-est-grand, text: "L'homme est grand."}
+- {id: fr.s.le-garcon-est-timide, text: "Le garçon est timide."}
+- {id: fr.s.les-gens-sont-sympas, text: "Les gens sont sympas ici."}
+- {id: fr.s.il-est-jeune, text: "Il est jeune."}
+- {id: fr.s.elle-est-belle, text: "Elle est belle."}
+- {id: fr.s.ils-sont-gentils, text: "Ils sont gentils."}
+- {id: fr.s.c-est-mon-pere, text: "C'est mon père."}
+- {id: fr.s.il-y-a-trois-personnes, text: "Il y a trois personnes dans ma famille.", alt: ["Il y a 3 personnes dans ma famille."]}
+- {id: fr.s.il-s-appelle-hugo, text: "Il s'appelle Hugo."}
+- {id: fr.s.mon-frere-est-grand, text: "Mon frère est grand et brun."}
+- {id: fr.s.ma-soeur-est-petite, text: "Ma sœur est petite et blonde."}
+- {id: fr.s.il-est-age, text: "Mon grand-père est âgé."}
+- {id: fr.s.c-est-un-beau-garcon, text: "C'est un beau garçon."}
+- {id: fr.s.elle-est-sympa, text: "Elle est sympa et drôle."}
+- {id: fr.s.j-ai-les-cheveux-longs, text: "J'ai les cheveux longs."}
+- {id: fr.s.il-a-les-yeux-bleus, text: "Il a les yeux bleus."}
+- {id: fr.s.elle-a-les-cheveux-courts, text: "Elle a les cheveux courts et noirs."}
+- {id: fr.s.les-yeux-marron, text: "J'ai les yeux marron."}
+- {id: fr.s.comment-est-ton-frere, text: "Comment est ton frère ?", alt: ["Il est comment, ton frère ?"]}

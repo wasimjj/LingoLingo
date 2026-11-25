@@ -110,3 +110,47 @@ entries:
   fr.v.novembre: {respelling: no-VAHMBR}
   fr.v.decembre: {respelling: day-SAHMBR}
   fr.v.l-anniversaire: {respelling: la-nee-vair-SAIR}
+  # --- level 3
+  fr.v.la-famille: {respelling: la fa-MEE}
+  fr.v.le-pere: {respelling: luh PAIR}
+  fr.v.la-mere: {respelling: la MAIR}
+  fr.v.les-parents: {respelling: lay pa-RAHN}
+  fr.v.le-frere: {respelling: luh FRAIR}
+  fr.v.la-soeur: {respelling: la SUR, stress: Like English "sir" with rounded lips and a French r.}
+  fr.v.l-enfant: {respelling: lahn-FAHN}
+  fr.v.le-fils: {respelling: luh FEESS}
+  fr.v.la-fille: {respelling: la FEE, stress: The ending sounds like a short "y"; fee-y.}
+  fr.v.le-mari: {respelling: luh ma-REE}
+  fr.v.la-femme: {respelling: la FAM}
+  fr.v.le-grand-pere: {respelling: luh grahn-PAIR}
+  fr.v.la-grand-mere: {respelling: la grahn-MAIR}
+  fr.v.mon: {respelling: MOHN}
+  fr.v.ma: {respelling: MA}
+  fr.v.mes: {respelling: MAY}
+  fr.v.l-homme: {respelling: LUM}
+  fr.v.le-garcon: {respelling: luh gar-SOHN}
+  fr.v.les-gens: {respelling: lay ZHAHN}
+  fr.v.il-est: {respelling: ee-LEH}
+  fr.v.elle-est: {respelling: eh-LEH}
+  fr.v.ils-sont: {respelling: eel SOHN}
+  fr.v.c-est: {respelling: SEH}
+  fr.v.il-y-a: {respelling: ee-lee-YA, stress: In fast speech often just "ya".}
+  fr.v.il-s-appelle: {respelling: eel sa-PELL}
+  fr.v.grand: {respelling: GRAHN, stress: "Feminine grande: GRAHND."}
+  fr.v.petit: {respelling: puh-TEE, stress: "Feminine petite: puh-TEET."}
+  fr.v.jeune: {respelling: ZHUHN}
+  fr.v.age: {respelling: ah-ZHAY}
+  fr.v.beau: {respelling: BOH, stress: "Feminine belle: BELL."}
+  fr.v.gentil: {respelling: zhahn-TEE, stress: "Feminine gentille: zhahn-TEE-y."}
+  fr.v.sympa: {respelling: san-PA}
+  fr.v.drole: {respelling: DROHL}
+  fr.v.timide: {respelling: tee-MEED}
+  fr.v.les-cheveux: {respelling: lay shuh-VUH}
+  fr.v.les-yeux: {respelling: lay ZYUH, stress: Liaison; the s of les becomes z.}
+  fr.v.blond: {respelling: BLOHN, stress: "Feminine blonde: BLOHND."}
+  fr.v.brun: {respelling: BRUHN, stress: "Feminine brune: BREWN."}
+  fr.v.bleu: {respelling: BLUH}
+  fr.v.noir: {respelling: NWAHR}
+  fr.v.marron: {respelling: ma-ROHN}
+  fr.v.long: {respelling: LOHN, stress: "Feminine longue: LOHNG."}
+  fr.v.court: {respelling: KOOR, stress: "Feminine courte: KOORT."}

@@ -54,16 +54,20 @@ def main(argv=None) -> int:
     mismatches = checked = 0
     for f in sorted((cdir / "vocab").glob("*.yaml")):
         for v in yaml.safe_load(f.read_text(encoding="utf-8")) or []:
-            if not v.get("ipa"):
-                continue
-            checked += 1
-            ref = espeak_ipa(exe, voice, v["text"])
-            same = normalize(ref) == normalize(v["ipa"])
-            if not same and v["id"] not in reviewed:
-                mismatches += 1
-            if show_all or (not same and v["id"] not in reviewed):
-                tag = "ok " if same else ("rev" if v["id"] in reviewed else "DIFF")
-                print(f"{tag} {v['id']:<32} authored {v['ipa']:<22} espeak {ref}")
+            forms = [(v["id"], v["text"], v.get("ipa"))]
+            if v.get("feminine") and v.get("feminine_ipa"):
+                forms.append((v["id"] + "#f", v["feminine"], v["feminine_ipa"]))
+            for key, text, ipa in forms:
+                if not ipa:
+                    continue
+                checked += 1
+                ref = espeak_ipa(exe, voice, text)
+                same = normalize(ref) == normalize(ipa)
+                if not same and key not in reviewed:
+                    mismatches += 1
+                if show_all or (not same and key not in reviewed):
+                    tag = "ok " if same else ("rev" if key in reviewed else "DIFF")
+                    print(f"{tag} {key:<32} authored {ipa:<22} espeak {ref}")
     print(f"{checked} checked, {mismatches} unreviewed difference(s)")
     return 1 if mismatches else 0
 

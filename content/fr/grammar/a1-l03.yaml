@@ -1,0 +1,5 @@
+- {id: fr.g.possessives, cefr: A1.1, examples: [fr.s.c-est-mon-pere, fr.s.voici-ma-famille, fr.s.mes-parents-habitent]}
+- {id: fr.g.articles-gender, cefr: A1.1, examples: [fr.s.j-ai-un-frere-et-une-soeur, fr.s.l-homme-est-grand]}
+- {id: fr.g.etre-plural, cefr: A1.1, examples: [fr.s.il-est-jeune, fr.s.elle-est-belle, fr.s.ils-sont-gentils, fr.s.les-gens-sont-sympas]}
+- {id: fr.g.adjective-agreement, cefr: A1.1, examples: [fr.s.mon-frere-est-grand, fr.s.ma-soeur-est-petite, fr.s.ils-sont-gentils, fr.s.elle-est-belle]}
+- {id: fr.g.avoir-description, cefr: A1.1, examples: [fr.s.j-ai-les-cheveux-longs, fr.s.il-a-les-yeux-bleus, fr.s.les-yeux-marron]}

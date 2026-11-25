@@ -4,3 +4,7 @@ ipa_reviewed:
   fr.v.le-pays: "Dictionary form /pe.i/ (Larousse); espeak-ng uses open /ɛ/. Both are heard; /pe.i/ kept."
   fr.v.fevrier: "Standard /fe.vʁi.je/ with the yod glide between i and e; espeak-ng omits it."
   fr.v.novembre: "Standard /nɔ.vɑ̃bʁ/ with open ɔ; espeak-ng gives closed o."
+  fr.v.la-soeur: "espeak-ng cannot read the œ ligature (spells letters); standard /sœʁ/."
+  fr.v.il-y-a: "Standard /i.li.ja/ with glide; espeak-ng gives /il i a/ word by word."
+  fr.v.jeune: "jeune (young) is /ʒœn/; espeak-ng gives /ʒøn/, the vowel of jeûne (fasting)."
+  fr.v.jeune#f: "Same as fr.v.jeune."

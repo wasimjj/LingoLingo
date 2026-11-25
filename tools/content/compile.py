@@ -442,7 +442,7 @@ class Course:
     def _vocab_out(self, vid: str, t, pron: dict) -> dict:
         v = self.vocab[vid]
         guide = pron["entries"].get(vid, {})
-        keys = ("text", "pos", "gender", "plural", "ipa", "syllables", "stress", "register", "emoji",
+        keys = ("text", "pos", "gender", "plural", "feminine", "feminine_ipa", "ipa", "syllables", "stress", "register", "emoji",
                 "related", "examples", "expressions", "review")
         out = {k: v[k] for k in keys if k in v}
         out.update(gloss=t(vid, "gloss", []), note=t(vid, "note"), usage=t(vid, "usage"),

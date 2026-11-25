@@ -1,0 +1,47 @@
+id: fr.l03
+ordinal: 3
+stage: 1
+cefr: A1.1
+units:
+  - id: fr.l03.u1
+    grammar: [fr.g.possessives, fr.g.articles-gender]
+    lessons:
+      - {id: fr.l03.u1.k1, kind: learn, vocab: [fr.v.la-famille, fr.v.le-pere, fr.v.la-mere, fr.v.les-parents, fr.v.mon, fr.v.ma, fr.v.mes],
+         sentences: [fr.s.voici-ma-famille, fr.s.mon-pere-s-appelle-ali, fr.s.ma-mere-est-medecin, fr.s.mes-parents-habitent]}
+      - {id: fr.l03.u1.k2, kind: learn, vocab: [fr.v.le-frere, fr.v.la-soeur, fr.v.l-enfant, fr.v.le-fils, fr.v.la-fille],
+         sentences: [fr.s.j-ai-un-frere-et-une-soeur, fr.s.tu-as-des-enfants, fr.s.mon-fils-a-six-ans, fr.s.sa-fille-est-petite]}
+      - {id: fr.l03.u1.k3, kind: learn, vocab: [fr.v.le-mari, fr.v.la-femme, fr.v.le-grand-pere, fr.v.la-grand-mere],
+         sentences: [fr.s.mon-mari-est-francais, fr.s.c-est-ma-femme, fr.s.mes-grands-parents, fr.s.ma-grand-mere-est-drole]}
+      - {id: fr.l03.u1.k4, kind: listening}
+      - {id: fr.l03.u1.k5, kind: checkpoint}
+  - id: fr.l03.u2
+    grammar: [fr.g.etre-plural]
+    lessons:
+      - {id: fr.l03.u2.k1, kind: learn, vocab: [fr.v.l-homme, fr.v.le-garcon, fr.v.les-gens, fr.v.la-fille],
+         sentences: [fr.s.l-homme-est-grand, fr.s.le-garcon-est-timide, fr.s.les-gens-sont-sympas]}
+      - {id: fr.l03.u2.k2, kind: learn, vocab: [fr.v.il-est, fr.v.elle-est, fr.v.ils-sont, fr.v.il-s-appelle],
+         sentences: [fr.s.il-est-jeune, fr.s.elle-est-belle, fr.s.ils-sont-gentils, fr.s.il-s-appelle-hugo]}
+      - {id: fr.l03.u2.k3, kind: learn, vocab: [fr.v.c-est, fr.v.il-y-a, fr.v.la-famille],
+         sentences: [fr.s.c-est-mon-pere, fr.s.c-est-ma-femme, fr.s.il-y-a-trois-personnes]}
+      - {id: fr.l03.u2.k4, kind: speaking, sentences: [fr.s.voici-ma-famille, fr.s.j-ai-un-frere-et-une-soeur, fr.s.il-s-appelle-hugo, fr.s.c-est-mon-pere]}
+      - {id: fr.l03.u2.k5, kind: checkpoint}
+  - id: fr.l03.u3
+    grammar: [fr.g.adjective-agreement]
+    lessons:
+      - {id: fr.l03.u3.k1, kind: learn, vocab: [fr.v.grand, fr.v.petit, fr.v.jeune, fr.v.age],
+         sentences: [fr.s.mon-frere-est-grand, fr.s.sa-fille-est-petite, fr.s.il-est-jeune, fr.s.il-est-age]}
+      - {id: fr.l03.u3.k2, kind: learn, vocab: [fr.v.beau, fr.v.gentil, fr.v.sympa, fr.v.drole, fr.v.timide],
+         sentences: [fr.s.c-est-un-beau-garcon, fr.s.elle-est-belle, fr.s.elle-est-sympa, fr.s.ils-sont-gentils, fr.s.le-garcon-est-timide]}
+      - {id: fr.l03.u3.k3, kind: review}
+      - {id: fr.l03.u3.k4, kind: checkpoint}
+  - id: fr.l03.u4
+    grammar: [fr.g.avoir-description]
+    lessons:
+      - {id: fr.l03.u4.k1, kind: learn, vocab: [fr.v.les-cheveux, fr.v.les-yeux, fr.v.long, fr.v.court],
+         sentences: [fr.s.j-ai-les-cheveux-longs, fr.s.elle-a-les-cheveux-courts]}
+      - {id: fr.l03.u4.k2, kind: learn, vocab: [fr.v.blond, fr.v.brun, fr.v.bleu, fr.v.noir, fr.v.marron],
+         sentences: [fr.s.il-a-les-yeux-bleus, fr.s.les-yeux-marron, fr.s.ma-soeur-est-petite, fr.s.mon-frere-est-grand]}
+      - {id: fr.l03.u4.k3, kind: speaking, sentences: [fr.s.comment-est-ton-frere, fr.s.j-ai-les-cheveux-longs, fr.s.il-a-les-yeux-bleus, fr.s.elle-est-sympa]}
+      - {id: fr.l03.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

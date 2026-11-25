@@ -1,0 +1,178 @@
+# English overlay for level 3.
+fr.l03:
+  title: Family and friends
+  description: Talk about your family, the people around you and what they are like.
+  goals:
+    - Present the members of your family
+    - Say what people are like (tall, kind, funny…)
+    - Describe hair and eyes
+fr.l03.u1:
+  title: My family
+  description: Parents, brothers, sisters, children.
+  tip: 'mon, ma, mes = my. They agree with the thing owned, not with the owner: a man says "ma mère" too.'
+fr.l03.u1.k1: {title: "Parents"}
+fr.l03.u1.k2: {title: "Brothers, sisters, children"}
+fr.l03.u1.k3: {title: "Husband, wife, grandparents"}
+fr.l03.u1.k4: {title: "Listen: family"}
+fr.l03.u1.k5: {title: "Checkpoint"}
+fr.l03.u2:
+  title: People
+  description: He is, she is, they are, there is.
+  tip: '"C''est" introduces someone (C''est mon père). "Il est" describes him (Il est grand).'
+fr.l03.u2.k1: {title: "Men, women, children"}
+fr.l03.u2.k2: {title: "He is, she is"}
+fr.l03.u2.k3: {title: "This is, there is"}
+fr.l03.u2.k4: {title: "Present your family"}
+fr.l03.u2.k5: {title: "Checkpoint"}
+fr.l03.u3:
+  title: What are they like?
+  description: Size, age and personality.
+  tip: Most adjectives add -e for a woman and -s for several people.
+fr.l03.u3.k1: {title: "Tall, small, young, old"}
+fr.l03.u3.k2: {title: "Personality"}
+fr.l03.u3.k3: {title: "Review"}
+fr.l03.u3.k4: {title: "Checkpoint"}
+fr.l03.u4:
+  title: Hair and eyes
+  description: Describe how people look.
+  tip: 'French uses avoir and "les": J''ai les cheveux longs (I have long hair).'
+fr.l03.u4.k1: {title: "Hair"}
+fr.l03.u4.k2: {title: "Colours"}
+fr.l03.u4.k3: {title: "Describe someone"}
+fr.l03.u4.k4: {title: "Checkpoint"}
+
+fr.v.la-famille: {gloss: ["the family", "family"]}
+fr.v.le-pere: {gloss: ["the father", "father", "the dad", "dad"]}
+fr.v.la-mere: {gloss: ["the mother", "mother", "the mum", "mum", "the mom"]}
+fr.v.les-parents: {gloss: ["the parents", "parents"], note: "Also used for relatives in general."}
+fr.v.le-frere: {gloss: ["the brother", "brother"]}
+fr.v.la-soeur: {gloss: ["the sister", "sister"], note: "œ is one letter; sœur sounds like \"sir\" said with rounded lips."}
+fr.v.l-enfant: {gloss: ["the child", "child", "the kid"], note: "Un enfant (boy) or une enfant (girl)."}
+fr.v.le-fils: {gloss: ["the son", "son"], note: "Say \"feess\": the l is silent and the s is pronounced."}
+fr.v.la-fille: {gloss: ["the daughter", "the girl", "daughter", "girl"]}
+fr.v.le-mari: {gloss: ["the husband", "husband"]}
+fr.v.la-femme: {gloss: ["the woman", "the wife", "woman", "wife"], note: "Sounds like \"fam\", although it is spelled with e."}
+fr.v.le-grand-pere: {gloss: ["the grandfather", "grandfather", "the grandpa"]}
+fr.v.la-grand-mere: {gloss: ["the grandmother", "grandmother", "the grandma"]}
+fr.v.mon: {gloss: ["my"], usage: "Before a masculine noun (mon père) or any noun starting with a vowel (mon amie)."}
+fr.v.ma: {gloss: ["my"], usage: "Before a feminine noun starting with a consonant (ma mère)."}
+fr.v.mes: {gloss: ["my"], usage: "Before any plural noun (mes parents)."}
+fr.v.l-homme: {gloss: ["the man", "man"], note: "The h is silent."}
+fr.v.le-garcon: {gloss: ["the boy", "boy"], note: "Also an old-fashioned word for a waiter."}
+fr.v.les-gens: {gloss: ["people", "the people"]}
+fr.v.il-est: {gloss: ["he is", "he's", "it is"]}
+fr.v.elle-est: {gloss: ["she is", "she's", "it is"]}
+fr.v.ils-sont: {gloss: ["they are", "they're"]}
+fr.v.c-est: {gloss: ["it is", "it's", "this is", "that is", "he is", "she is"]}
+fr.v.il-y-a: {gloss: ["there is", "there are", "there's"]}
+fr.v.il-s-appelle: {gloss: ["his name is", "he is called", "he's called"]}
+fr.v.grand: {gloss: ["tall", "big", "large"], note: "Feminine: grande. Before a noun it means big or great: une grande ville."}
+fr.v.petit: {gloss: ["small", "little", "short"], note: "Feminine: petite (the t is pronounced)."}
+fr.v.jeune: {gloss: ["young"]}
+fr.v.age: {gloss: ["old", "elderly"], usage: "A polite way to say a person is old. Feminine: âgée."}
+fr.v.beau: {gloss: ["beautiful", "handsome", "good-looking", "nice"], note: "Feminine: belle. Comes before the noun: un beau garçon."}
+fr.v.gentil: {gloss: ["kind", "nice"], note: "Feminine: gentille (\"zhahn-TEE-yuh\")."}
+fr.v.sympa: {gloss: ["nice", "friendly", "pleasant"], usage: "Informal and very common. Same form for men and women."}
+fr.v.drole: {gloss: ["funny"]}
+fr.v.timide: {gloss: ["shy", "timid"]}
+fr.v.les-cheveux: {gloss: ["the hair", "hair"], note: "Always plural in French."}
+fr.v.les-yeux: {gloss: ["the eyes", "eyes"], note: "Singular: l'œil (the eye)."}
+fr.v.blond: {gloss: ["blond", "blonde", "fair"]}
+fr.v.brun: {gloss: ["dark-haired", "brown", "brunette"], usage: "For hair or people with dark hair."}
+fr.v.bleu: {gloss: ["blue"]}
+fr.v.noir: {gloss: ["black"]}
+fr.v.marron: {gloss: ["brown"], usage: "For eyes and objects. It never changes: des yeux marron."}
+fr.v.long: {gloss: ["long"], note: "Feminine: longue."}
+fr.v.court: {gloss: ["short"], usage: "For length (hair, a film). For a short person, use petit."}
+
+fr.s.voici-ma-famille: {tr: "This is my family.", alt: ["Here is my family.", "Here's my family."]}
+fr.s.mon-pere-s-appelle-ali: {tr: "My father's name is Ali.", alt: ["My father is called Ali.", "My dad's name is Ali.", "My dad is called Ali."]}
+fr.s.ma-mere-est-medecin: {tr: "My mother is a doctor.", alt: ["My mum is a doctor.", "My mom is a doctor."], note: "No article before a job in French."}
+fr.s.mes-parents-habitent: {tr: "My parents live in Marseille.", alt: ["My parents live in Marseilles."]}
+fr.s.j-ai-un-frere-et-une-soeur: {tr: "I have a brother and a sister.", alt: ["I've got a brother and a sister.", "I have one brother and one sister."]}
+fr.s.tu-as-des-enfants: {tr: "Do you have children?", alt: ["Have you got children?", "Do you have kids?", "Have you got any children?", "Do you have any children?"]}
+fr.s.mon-fils-a-six-ans: {tr: "My son is six years old.", alt: ["My son is six.", "My son is 6.", "My son is 6 years old."]}
+fr.s.sa-fille-est-petite: {tr: "His daughter is small.", alt: ["Her daughter is small.", "His daughter is little.", "Her daughter is little."]}
+fr.s.mon-mari-est-francais: {tr: "My husband is French."}
+fr.s.c-est-ma-femme: {tr: "This is my wife, Sarah.", alt: ["It's my wife, Sarah.", "She is my wife, Sarah."]}
+fr.s.mes-grands-parents: {tr: "My grandparents are kind.", alt: ["My grandparents are nice."]}
+fr.s.ma-grand-mere-est-drole: {tr: "My grandmother is very funny.", alt: ["My grandma is very funny.", "My granny is very funny."]}
+fr.s.l-homme-est-grand: {tr: "The man is tall.", alt: ["The man is big."]}
+fr.s.le-garcon-est-timide: {tr: "The boy is shy."}
+fr.s.les-gens-sont-sympas: {tr: "People are nice here.", alt: ["The people are nice here.", "People are friendly here.", "The people here are nice."]}
+fr.s.il-est-jeune: {tr: "He is young.", alt: ["He's young."]}
+fr.s.elle-est-belle: {tr: "She is beautiful.", alt: ["She's beautiful.", "She is pretty."]}
+fr.s.ils-sont-gentils: {tr: "They are kind.", alt: ["They're kind.", "They are nice.", "They're nice."]}
+fr.s.c-est-mon-pere: {tr: "This is my father.", alt: ["It's my father.", "This is my dad.", "He is my father."]}
+fr.s.il-y-a-trois-personnes: {tr: "There are three people in my family.", alt: ["There are 3 people in my family."]}
+fr.s.il-s-appelle-hugo: {tr: "His name is Hugo.", alt: ["He is called Hugo.", "He's called Hugo."]}
+fr.s.mon-frere-est-grand: {tr: "My brother is tall and dark-haired.", alt: ["My brother is tall and has dark hair.", "My brother is tall and brown-haired."]}
+fr.s.ma-soeur-est-petite: {tr: "My sister is small and blonde.", alt: ["My sister is short and blonde.", "My sister is little and blonde.", "My sister is short and blond."]}
+fr.s.il-est-age: {tr: "My grandfather is old.", alt: ["My grandfather is elderly.", "My grandpa is old."]}
+fr.s.c-est-un-beau-garcon: {tr: "He is a handsome boy.", alt: ["He's a handsome boy.", "It's a handsome boy.", "He is a good-looking boy."]}
+fr.s.elle-est-sympa: {tr: "She is nice and funny.", alt: ["She's nice and funny.", "She is friendly and funny."]}
+fr.s.j-ai-les-cheveux-longs: {tr: "I have long hair.", alt: ["I've got long hair."]}
+fr.s.il-a-les-yeux-bleus: {tr: "He has blue eyes.", alt: ["He's got blue eyes."]}
+fr.s.elle-a-les-cheveux-courts: {tr: "She has short black hair.", alt: ["She's got short black hair.", "She has short, black hair."]}
+fr.s.les-yeux-marron: {tr: "I have brown eyes.", alt: ["I've got brown eyes."]}
+fr.s.comment-est-ton-frere: {tr: "What is your brother like?", alt: ["What's your brother like?"]}
+
+fr.g.possessives:
+  title: "My: mon, ma, mes"
+  summary: The word for "my" agrees with the noun.
+  body: |
+    | noun | my |
+    |---|---|
+    | masculine: **le** père | **mon** père |
+    | feminine: **la** mère | **ma** mère |
+    | plural: **les** parents | **mes** parents |
+    | feminine starting with a vowel: **l'**amie | **mon** amie (easier to say) |
+
+    It agrees with the **thing owned**: a man and a woman both say *ma sœur*.
+fr.g.articles-gender:
+  title: Masculine and feminine nouns
+  summary: Every noun has a gender.
+  body: |
+    Every French noun is **masculine** or **feminine**, even objects. Learn each noun with its article:
+
+    | | masculine | feminine | plural |
+    |---|---|---|---|
+    | the | **le** frère | **la** sœur | **les** parents |
+    | a / some | **un** frère | **une** sœur | **des** enfants |
+
+    Before a vowel or silent h, *le* and *la* become **l'**: l'enfant, l'homme.
+fr.g.etre-plural:
+  title: "He, she, they: être"
+  summary: The rest of être (to be).
+  body: |
+    | | |
+    |---|---|
+    | il **est** / elle **est** | he is / she is |
+    | ils **sont** / elles **sont** | they are (ils for men or mixed groups, elles for women only) |
+    | c'**est** | it is / this is |
+
+    **C'est** + a person or thing (*C'est mon père*). **Il/Elle est** + an adjective or job (*Il est grand*).
+fr.g.adjective-agreement:
+  title: Adjectives agree
+  summary: Add -e for feminine, -s for plural.
+  body: |
+    | | singular | plural |
+    |---|---|---|
+    | masculine | grand | grand**s** |
+    | feminine | grand**e** | grand**es** |
+
+    Often the -e changes the sound: *petit* (puh-TEE) → *petite* (puh-TEET).
+    Adjectives that already end in -e don't change: *jeune, timide, drôle, sympa*.
+    Some are irregular: *beau → belle, gentil → gentille*. *Marron* never changes.
+
+    Most adjectives come **after** the noun (*les yeux bleus*). A few short common ones come **before** (*un beau garçon, une grande ville*).
+fr.g.avoir-description:
+  title: "Describing looks: avoir les…"
+  summary: I have long hair = j'ai les cheveux longs.
+  body: |
+    To describe hair and eyes, French uses **avoir** + **les**, with the adjective after:
+
+    - J'**ai les** cheveux longs. → *I have long hair.*
+    - Il **a les** yeux bleus. → *He has blue eyes.*
+
+    **Les cheveux** (hair) is always plural, so the adjective is plural too: longs, courts, noirs.

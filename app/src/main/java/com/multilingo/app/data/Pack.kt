@@ -63,6 +63,9 @@ data class VocabEntry(
     val pos: String,
     val gender: String?,
     val plural: String?,
+    /** Feminine form of adjectives and some nouns (e.g. grand -> grande), with its IPA. */
+    val feminine: String?,
+    val feminineIpa: String?,
     val ipa: String?,
     val syllables: List<String>,
     val stress: Int?,
@@ -147,6 +150,7 @@ object PackParser {
 
     private fun vocab(id: String, v: JSONObject) = VocabEntry(
         id = id, text = v.getString("text"), pos = v.optString("pos"), gender = v.str("gender"), plural = v.str("plural"),
+        feminine = v.str("feminine"), feminineIpa = v.str("feminine_ipa"),
         ipa = v.str("ipa"), syllables = v.optJSONArray("syllables").strings(),
         stress = if (v.has("stress") && !v.isNull("stress")) v.optInt("stress") else null,
         register = v.optString("register", "neutral").ifBlank { "neutral" }, emoji = v.str("emoji"),

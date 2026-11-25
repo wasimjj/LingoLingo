@@ -43,6 +43,8 @@ If the preferred explanation language has no complete pack, the app falls back t
                              # interjection number phrase expression
   gender: m                  # m | f | mf (nouns)
   plural: les prénoms        # optional
+  feminine: grande           # optional feminine form (adjectives, some nouns) …
+  feminine_ipa: ɡʁɑ̃d         # … and its IPA
   register: neutral          # neutral | formal | informal
   ipa: bɔ̃.ʒuʁ                # bare broad IPA, syllables separated by "." (no slashes)
   syllables: [bon, jour]     # spoken syllables in learning-language spelling

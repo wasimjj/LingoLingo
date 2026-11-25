@@ -1,0 +1,44 @@
+# Level 3: family, people, descriptions. French only.
+- {id: fr.v.la-famille, text: la famille, pos: noun, gender: f, plural: les familles, ipa: la.fa.mij, syllables: [la, fa, mille], stress: 2, emoji: "👨‍👩‍👧‍👦", examples: [fr.s.voici-ma-famille]}
+- {id: fr.v.le-pere, text: le père, pos: noun, gender: m, plural: les pères, ipa: lə.pɛʁ, syllables: [le, père], stress: 1, emoji: "👨", examples: [fr.s.mon-pere-s-appelle-ali, fr.s.c-est-mon-pere], related: [fr.v.la-mere, fr.v.les-parents]}
+- {id: fr.v.la-mere, text: la mère, pos: noun, gender: f, plural: les mères, ipa: la.mɛʁ, syllables: [la, mère], stress: 1, emoji: "👩", examples: [fr.s.ma-mere-est-medecin], related: [fr.v.le-pere]}
+- {id: fr.v.les-parents, text: les parents, pos: noun, gender: m, ipa: le.pa.ʁɑ̃, syllables: [les, pa, rents], stress: 2, emoji: "👫", examples: [fr.s.mes-parents-habitent], related: [fr.v.le-pere, fr.v.la-mere]}
+- {id: fr.v.le-frere, text: le frère, pos: noun, gender: m, plural: les frères, ipa: lə.fʁɛʁ, syllables: [le, frère], stress: 1, emoji: "👦", examples: [fr.s.j-ai-un-frere-et-une-soeur], related: [fr.v.la-soeur]}
+- {id: fr.v.la-soeur, text: la sœur, pos: noun, gender: f, plural: les sœurs, ipa: la.sœʁ, syllables: [la, sœur], stress: 1, emoji: "👧", examples: [fr.s.ma-soeur-est-petite], related: [fr.v.le-frere]}
+- {id: fr.v.l-enfant, text: l'enfant, pos: noun, gender: mf, plural: les enfants, ipa: lɑ̃.fɑ̃, syllables: [l'en, fant], stress: 1, emoji: "🧒", examples: [fr.s.tu-as-des-enfants, fr.s.trois-enfants]}
+- {id: fr.v.le-fils, text: le fils, pos: noun, gender: m, plural: les fils, ipa: lə.fis, syllables: [le, fils], stress: 1, examples: [fr.s.mon-fils-a-six-ans], related: [fr.v.la-fille]}
+- {id: fr.v.la-fille, text: la fille, pos: noun, gender: f, plural: les filles, ipa: la.fij, syllables: [la, fille], stress: 1, emoji: "👧", examples: [fr.s.sa-fille-est-petite], related: [fr.v.le-fils, fr.v.le-garcon]}
+- {id: fr.v.le-mari, text: le mari, pos: noun, gender: m, plural: les maris, ipa: lə.ma.ʁi, syllables: [le, ma, ri], stress: 2, examples: [fr.s.mon-mari-est-francais], related: [fr.v.la-femme]}
+- {id: fr.v.la-femme, text: la femme, pos: noun, gender: f, plural: les femmes, ipa: la.fam, syllables: [la, femme], stress: 1, emoji: "👩", examples: [fr.s.c-est-ma-femme], related: [fr.v.le-mari, fr.v.l-homme]}
+- {id: fr.v.le-grand-pere, text: le grand-père, pos: noun, gender: m, plural: les grands-pères, ipa: lə.ɡʁɑ̃.pɛʁ, syllables: [le, grand, père], stress: 2, emoji: "👴", examples: [fr.s.il-est-age], related: [fr.v.la-grand-mere]}
+- {id: fr.v.la-grand-mere, text: la grand-mère, pos: noun, gender: f, plural: les grands-mères, ipa: la.ɡʁɑ̃.mɛʁ, syllables: [la, grand, mère], stress: 2, emoji: "👵", examples: [fr.s.ma-grand-mere-est-drole], related: [fr.v.le-grand-pere]}
+- {id: fr.v.mon, text: mon, pos: determiner, ipa: mɔ̃, syllables: [mon], stress: 0, examples: [fr.s.c-est-mon-pere], related: [fr.v.ma, fr.v.mes]}
+- {id: fr.v.ma, text: ma, pos: determiner, ipa: ma, syllables: [ma], stress: 0, examples: [fr.s.voici-ma-famille], related: [fr.v.mon, fr.v.mes]}
+- {id: fr.v.mes, text: mes, pos: determiner, ipa: me, syllables: [mes], stress: 0, examples: [fr.s.mes-parents-habitent], related: [fr.v.mon, fr.v.ma]}
+- {id: fr.v.l-homme, text: l'homme, pos: noun, gender: m, plural: les hommes, ipa: lɔm, syllables: [l'homme], stress: 0, emoji: "👨", examples: [fr.s.l-homme-est-grand], related: [fr.v.la-femme]}
+- {id: fr.v.le-garcon, text: le garçon, pos: noun, gender: m, plural: les garçons, ipa: lə.ɡaʁ.sɔ̃, syllables: [le, gar, çon], stress: 2, emoji: "👦", examples: [fr.s.le-garcon-est-timide], related: [fr.v.la-fille]}
+- {id: fr.v.les-gens, text: les gens, pos: noun, gender: m, ipa: le.ʒɑ̃, syllables: [les, gens], stress: 1, emoji: "👥", examples: [fr.s.les-gens-sont-sympas]}
+- {id: fr.v.il-est, text: il est, pos: expression, ipa: i.lɛ, syllables: [i, l'est], stress: 1, examples: [fr.s.il-est-jeune], related: [fr.v.elle-est, fr.v.ils-sont]}
+- {id: fr.v.elle-est, text: elle est, pos: expression, ipa: ɛ.lɛ, syllables: [e, l'est], stress: 1, examples: [fr.s.elle-est-belle], related: [fr.v.il-est]}
+- {id: fr.v.ils-sont, text: ils sont, pos: expression, ipa: il.sɔ̃, syllables: [ils, sont], stress: 1, examples: [fr.s.ils-sont-gentils], related: [fr.v.il-est]}
+- {id: fr.v.c-est, text: c'est, pos: expression, ipa: sɛ, syllables: [c'est], stress: 0, examples: [fr.s.c-est-mon-pere, fr.s.c-est-ma-femme]}
+- {id: fr.v.il-y-a, text: il y a, pos: expression, ipa: i.li.ja, syllables: [i, l'y, a], stress: 2, examples: [fr.s.il-y-a-trois-personnes, fr.s.trente-et-un]}
+- {id: fr.v.il-s-appelle, text: il s'appelle, pos: expression, ipa: il.sa.pɛl, syllables: [il, s'a, ppelle], stress: 2, examples: [fr.s.il-s-appelle-hugo], related: [fr.v.je-m-appelle]}
+- {id: fr.v.grand, text: grand, pos: adjective, feminine: grande, feminine_ipa: ɡʁɑ̃d, ipa: ɡʁɑ̃, syllables: [grand], stress: 0, emoji: "🦒", examples: [fr.s.l-homme-est-grand, fr.s.c-est-une-grande-ville], related: [fr.v.petit]}
+- {id: fr.v.petit, text: petit, pos: adjective, feminine: petite, feminine_ipa: pə.tit, ipa: pə.ti, syllables: [pe, tit], stress: 1, emoji: "🐭", examples: [fr.s.sa-fille-est-petite], related: [fr.v.grand]}
+- {id: fr.v.jeune, text: jeune, pos: adjective, feminine: jeune, feminine_ipa: ʒœn, ipa: ʒœn, syllables: [jeune], stress: 0, emoji: "🧒", examples: [fr.s.il-est-jeune], related: [fr.v.age]}
+- {id: fr.v.age, text: âgé, pos: adjective, feminine: âgée, feminine_ipa: a.ʒe, ipa: a.ʒe, syllables: [â, gé], stress: 1, emoji: "🧓", examples: [fr.s.il-est-age], related: [fr.v.jeune]}
+- {id: fr.v.beau, text: beau, pos: adjective, feminine: belle, feminine_ipa: bɛl, ipa: bo, syllables: [beau], stress: 0, emoji: "✨", examples: [fr.s.c-est-un-beau-garcon, fr.s.elle-est-belle]}
+- {id: fr.v.gentil, text: gentil, pos: adjective, feminine: gentille, feminine_ipa: ʒɑ̃.tij, ipa: ʒɑ̃.ti, syllables: [gen, til], stress: 1, emoji: "🤗", examples: [fr.s.ils-sont-gentils]}
+- {id: fr.v.sympa, text: sympa, pos: adjective, register: informal, feminine: sympa, feminine_ipa: sɛ̃.pa, ipa: sɛ̃.pa, syllables: [sym, pa], stress: 1, emoji: "😊", examples: [fr.s.les-gens-sont-sympas, fr.s.elle-est-sympa]}
+- {id: fr.v.drole, text: drôle, pos: adjective, feminine: drôle, feminine_ipa: dʁol, ipa: dʁol, syllables: [drôle], stress: 0, emoji: "😂", examples: [fr.s.ma-grand-mere-est-drole]}
+- {id: fr.v.timide, text: timide, pos: adjective, feminine: timide, feminine_ipa: ti.mid, ipa: ti.mid, syllables: [ti, mide], stress: 1, emoji: "😳", examples: [fr.s.le-garcon-est-timide]}
+- {id: fr.v.les-cheveux, text: les cheveux, pos: noun, gender: m, ipa: le.ʃə.vø, syllables: [les, che, veux], stress: 2, emoji: "💇", examples: [fr.s.j-ai-les-cheveux-longs], related: [fr.v.les-yeux]}
+- {id: fr.v.les-yeux, text: les yeux, pos: noun, gender: m, ipa: le.zjø, syllables: [les, yeux], stress: 1, emoji: "👀", examples: [fr.s.il-a-les-yeux-bleus]}
+- {id: fr.v.blond, text: blond, pos: adjective, feminine: blonde, feminine_ipa: blɔ̃d, ipa: blɔ̃, syllables: [blond], stress: 0, emoji: "👱", examples: [fr.s.ma-soeur-est-petite]}
+- {id: fr.v.brun, text: brun, pos: adjective, feminine: brune, feminine_ipa: bʁyn, ipa: bʁœ̃, syllables: [brun], stress: 0, examples: [fr.s.mon-frere-est-grand]}
+- {id: fr.v.bleu, text: bleu, pos: adjective, feminine: bleue, feminine_ipa: blø, ipa: blø, syllables: [bleu], stress: 0, emoji: "🔵", examples: [fr.s.il-a-les-yeux-bleus]}
+- {id: fr.v.noir, text: noir, pos: adjective, feminine: noire, feminine_ipa: nwaʁ, ipa: nwaʁ, syllables: [noir], stress: 0, emoji: "⚫", examples: [fr.s.elle-a-les-cheveux-courts]}
+- {id: fr.v.marron, text: marron, pos: adjective, feminine: marron, feminine_ipa: ma.ʁɔ̃, ipa: ma.ʁɔ̃, syllables: [ma, rron], stress: 1, emoji: "🟤", examples: [fr.s.les-yeux-marron]}
+- {id: fr.v.long, text: long, pos: adjective, feminine: longue, feminine_ipa: lɔ̃ɡ, ipa: lɔ̃, syllables: [long], stress: 0, examples: [fr.s.j-ai-les-cheveux-longs], related: [fr.v.court]}
+- {id: fr.v.court, text: court, pos: adjective, feminine: courte, feminine_ipa: kuʁt, ipa: kuʁ, syllables: [court], stress: 0, examples: [fr.s.elle-a-les-cheveux-courts], related: [fr.v.long]}
