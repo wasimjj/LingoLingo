@@ -1,0 +1,62 @@
+package com.multilingo.app.data.records
+
+import com.multilingo.app.net.ApiClient
+import com.multilingo.app.net.ApiResult
+import org.json.JSONArray
+import org.json.JSONObject
+
+sealed interface RecordSyncResult {
+    data class Done(val pushed: Int, val pulled: Int) : RecordSyncResult
+    data class Failed(val message: String, val offline: Boolean) : RecordSyncResult
+}
+
+/**
+ * Push local changes, then pull remote ones, repeating until the server has nothing more.
+ * Remote changes are applied with the same rule as the server (newer timestamp wins), and never
+ * overwrite a local change that is newer and not yet pushed.
+ */
+class RecordSync(private val api: ApiClient, private val store: RecordStore) {
+    suspend fun sync(): RecordSyncResult {
+        var pushed = 0
+        var pulled = 0
+        repeat(20) { // bounded: each round sends ≤500 and receives ≤1000 records
+            val outgoing = store.dirty(500)
+            val body = JSONArray().apply {
+                outgoing.forEach { r ->
+                    put(JSONObject().put("kind", r.kind).put("key", r.key).put("data", r.data).put("deleted", r.deleted).put("ts", r.ts))
+                }
+            }
+            when (val res = api.syncRecords(store.cursor(), body)) {
+                is ApiResult.Offline -> return RecordSyncResult.Failed(res.message, offline = true)
+                is ApiResult.Failure -> return RecordSyncResult.Failed(res.message, offline = false)
+                is ApiResult.Ok -> {
+                    store.markClean(outgoing)
+                    pushed += outgoing.size
+                    val changes = res.value.optJSONArray("changes") ?: JSONArray()
+                    for (i in 0 until changes.length()) {
+                        val c = changes.getJSONObject(i)
+                        if (applyRemote(c)) pulled++
+                    }
+                    store.setCursor(res.value.optLong("seq", store.cursor()))
+                    if (!res.value.optBoolean("more") && store.dirty(1).isEmpty()) return RecordSyncResult.Done(pushed, pulled)
+                }
+            }
+        }
+        return RecordSyncResult.Done(pushed, pulled)
+    }
+
+    /** Returns true if the remote change was stored. */
+    fun applyRemote(c: JSONObject): Boolean {
+        val kind = c.getString("kind")
+        val key = c.getString("key")
+        val ts = c.getLong("ts")
+        val local = store.get(kind, key)
+        if (local != null) {
+            if (kind == "xp") return false // append-only
+            if (local.ts > ts) return false // our newer change will be pushed
+            if (local.ts == ts && !local.dirty) return false // already have it
+        }
+        store.put(Record(kind, key, c.optJSONObject("data") ?: JSONObject(), c.optBoolean("deleted"), ts, dirty = false))
+        return true
+    }
+}

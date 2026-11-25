@@ -1,9 +1,11 @@
-"""One-off converter: app/src/main/assets/courses/<id>.json (format 1) -> content/<id>/ (format 2).
+"""Converts an M1 course (app/src/main/assets/courses/<id>.json, format 1) to content format 3.
 
-Each old unit becomes a level and each old lesson becomes a unit, so nothing authored so far is lost.
-Converted items are marked review: draft_human (human-written, not yet reviewed for format 2 fields).
+Each old unit becomes a level with one unit; each old lesson keeps its position:
+    es-u2-l3  →  es.l02.u1.k3
+The mapping is also written to content/<id>/v1-map.json so the app can migrate saved M1 progress.
+French is not converted: it has a new, richer curriculum (old French progress keeps XP and streaks).
 
-    server/.venv/Scripts/python tools/content/convert_v1.py fr
+    server/.venv/Scripts/python tools/content/convert_v1.py es
 """
 from __future__ import annotations
 
@@ -16,66 +18,96 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
-ARTICLES = re.compile(r"^(le |la |les |l'|un |une |des |el |los |las |der |die |das |ein |eine )", re.I)
+ARTICLES = re.compile(r"^(el |la |los |las |un |una |der |die |das |ein |eine |le |la |les |l'|un |une )", re.I)
+GENDER_M = ("el ", "un ", "der ", "ein ", "le ")
+GENDER_F = ("la ", "una ", "die ", "eine ", "une ")
 
 
 def slug(text: str) -> str:
-    base = ARTICLES.sub("", text.strip())
-    base = unicodedata.normalize("NFKD", base).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", base).strip("-")
+    base = unicodedata.normalize("NFKD", text.strip()).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", base).strip("-")[:48] or "x"
 
 
-def gender(text: str) -> str | None:
-    t = text.lower()
-    if t.startswith(("le ", "un ")):
-        return "m"
-    if t.startswith(("la ", "une ")):
-        return "f"
-    return None
-
-
-def convert(course_id: str) -> None:
-    src = json.loads((REPO / f"app/src/main/assets/courses/{course_id}.json").read_text(encoding="utf-8"))
-    out = REPO / "content" / course_id
-    (out / "levels").mkdir(parents=True, exist_ok=True)
-    (out / "vocab").mkdir(parents=True, exist_ok=True)
-    vocab: dict[str, dict] = {}
+def convert(cid: str) -> None:
+    src = json.loads((REPO / f"app/src/main/assets/courses/{cid}.json").read_text(encoding="utf-8"))
+    out = REPO / "content" / cid
+    for d in ("levels", "vocab", "sentences", "i18n/en"):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    vocab, sentences, overlay, v1map = {}, {}, {}, {"lessons": {}, "items": {}}
+    overlay[cid] = {"title": src["title"]}
+    overlay[f"{cid}.s01"] = {"title": "Beginner"}
     for n, unit in enumerate(src["units"], start=1):
-        units = []
+        lid, uid = f"{cid}.l{n:02d}", f"{cid}.l{n:02d}.u1"
+        overlay[lid] = {"title": unit["title"], "description": unit["description"]}
+        overlay[uid] = {"title": unit["title"], "tip": unit["tip"]}
+        lessons = []
         for m, lesson in enumerate(unit["lessons"], start=1):
-            ids = []
-            for w in lesson["words"]:
-                vid = f"{course_id}.v.{slug(w['t'])}"
-                entry = {"id": vid, "text": w["t"], "pos": "noun" if gender(w["t"]) else "expression",
-                         "gloss": {"en": [w["n"], *w.get("nAlt", [])]}, "review": "draft_human"}
-                if g := gender(w["t"]):
-                    entry["gender"] = g
-                if w.get("e"):
-                    entry["emoji"] = w["e"]
-                vocab.setdefault(vid, entry)
-                ids.append(vid)
-            sentences = []
-            for s in lesson["sentences"]:
-                item = {"text": s["t"], "tr": {"en": s["n"]}}
-                if s.get("nAlt") or s.get("tAlt"):
-                    item["alt"] = {k: v for k, v in (("en", s.get("nAlt")), ("target", s.get("tAlt"))) if v}
-                sentences.append(item)
-            u = {"id": f"{course_id}.l{n:02d}.u{m}", "kind": "core", "title": {"en": lesson["title"]},
-                 "words": ids, "sentences": sentences}
-            if m == 1 and unit.get("tip"):
-                u["tip"] = {"en": unit["tip"]}
-            units.append(u)
-        level = {"id": f"{course_id}.l{n:02d}", "ordinal": n, "stage": 1, "cefr": "Pre-A1" if n == 1 else "A1.1",
-                 "title": {"en": unit["title"]}, "description": {"en": unit["description"]}, "units": units}
+            kid = f"{uid}.k{m}"
+            overlay[kid] = {"title": lesson["title"]}
+            v1map["lessons"][lesson["id"]] = kid
+            v_ids, s_ids = [], []
+            for i, w in enumerate(lesson["words"]):
+                vid = f"{cid}.v.{slug(w['t'])}"
+                if vid not in vocab:
+                    t = w["t"].lower()
+                    entry = {"id": vid, "text": w["t"], "pos": "noun" if t.startswith(GENDER_M + GENDER_F) else "expression",
+                             "review": "draft_human"}
+                    if t.startswith(GENDER_M):
+                        entry["gender"] = "m"
+                    elif t.startswith(GENDER_F):
+                        entry["gender"] = "f"
+                    if w.get("e"):
+                        entry["emoji"] = w["e"]
+                    vocab[vid] = entry
+                    overlay[vid] = {"gloss": [w["n"], *w.get("nAlt", [])]}
+                v_ids.append(vid)
+                v1map["items"][f"{lesson['id']}|w|{i}"] = vid
+            for i, s in enumerate(lesson["sentences"]):
+                sid = f"{cid}.s.{slug(s['t'])}"
+                if sid not in sentences:
+                    sentences[sid] = {"id": sid, "text": s["t"], **({"alt": s["tAlt"]} if s.get("tAlt") else {})}
+                    overlay[sid] = {"tr": s["n"], **({"alt": s["nAlt"]} if s.get("nAlt") else {})}
+                s_ids.append(sid)
+                v1map["items"][f"{lesson['id']}|s|{i}"] = sid
+            lessons.append({"id": kid, "kind": "learn", "vocab": v_ids, "sentences": s_ids})
+        lessons.append({"id": f"{uid}.k{len(lessons) + 1}", "kind": "checkpoint"})
+        overlay[lessons[-1]["id"]] = {"title": "Checkpoint"}
+        level = {"id": lid, "ordinal": n, "stage": 1, "cefr": "Pre-A1" if n == 1 else "A1.1",
+                 "units": [{"id": uid, "lessons": lessons}], "test": {"pass_mark": 80}}
         (out / "levels" / f"level-{n:02d}.yaml").write_text(_dump(level), encoding="utf-8")
-    (out / "vocab" / "converted-v1.yaml").write_text(_dump(list(vocab.values())), encoding="utf-8")
-    course = {"format": 2, "id": course_id, "version": 1, "title": {"en": src["title"]},
-              "native_title": src["nativeTitle"], "locale": src["locale"], "flag": src["flag"],
-              "native_langs": ["en", "ur"],
-              "stages": [{"ordinal": 1, "title": {"en": "Absolute Beginner"}, "cefr": ["Pre-A1", "A1.1"]}]}
-    if not (out / "course.yaml").exists():
-        (out / "course.yaml").write_text(_dump(course), encoding="utf-8")
-    print(f"converted {len(src['units'])} levels, {len(vocab)} vocab items -> {out.relative_to(REPO)}")
+    (out / "vocab" / "v1.yaml").write_text(_dump(list(vocab.values())), encoding="utf-8")
+    (out / "sentences" / "v1.yaml").write_text(_dump(list(sentences.values())), encoding="utf-8")
+    (out / "i18n" / "en" / "v1.yaml").write_text(_dump(overlay), encoding="utf-8")
+    course = {"format": 3, "id": cid, "target": cid, "version": 1, "flag": src.get("flag"), "explain_langs": ["en"],
+              "stages": [{"ordinal": 1, "cefr": ["Pre-A1", "A1.1"]}]}
+    (out / "course.yaml").write_text(
+        "# Converted from the M1 course by tools/content/convert_v1.py. Draft: IPA and pronunciation guides to add.\n"
+        + _dump(course), encoding="utf-8")
+    (out / "v1-map.json").write_text(json.dumps(v1map, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"{cid}: {len(src['units'])} levels, {len(vocab)} words, {len(sentences)} sentences")
+
+
+def map_only(cid: str) -> None:
+    """For courses whose curriculum was rewritten (French): map old items to new ids by identical text."""
+    src = json.loads((REPO / f"app/src/main/assets/courses/{cid}.json").read_text(encoding="utf-8"))
+    by_text = {}
+    for kind in ("vocab", "sentences"):
+        for f in (REPO / "content" / cid / kind).glob("*.yaml"):
+            for item in yaml.safe_load(f.read_text(encoding="utf-8")) or []:
+                by_text.setdefault(_norm(item["text"]), item["id"])
+    v1map = {"lessons": {}, "items": {}}
+    for unit in src["units"]:
+        for lesson in unit["lessons"]:
+            for kind, items in (("w", lesson["words"]), ("s", lesson["sentences"])):
+                for i, it in enumerate(items):
+                    if (new := by_text.get(_norm(it["t"]))) is not None:
+                        v1map["items"][f"{lesson['id']}|{kind}|{i}"] = new
+    (REPO / "content" / cid / "v1-map.json").write_text(json.dumps(v1map, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"{cid}: mapped {len(v1map['items'])} old items by text (lessons not mapped: new curriculum)")
+
+
+def _norm(t: str) -> str:
+    return re.sub(r"[^\w' ]+", "", t.lower()).strip()
 
 
 def _dump(obj) -> str:
@@ -83,4 +115,10 @@ def _dump(obj) -> str:
 
 
 if __name__ == "__main__":
-    convert(sys.argv[1] if len(sys.argv) > 1 else "fr")
+    args = sys.argv[1:]
+    if args[:1] == ["--map-only"]:
+        for c in args[1:]:
+            map_only(c)
+    else:
+        for c in args or ["es", "de"]:
+            convert(c)

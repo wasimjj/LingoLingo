@@ -85,6 +85,15 @@ class ApiClient(
         return authed("PUT", "/v1/profiles/$pid/progress", body).map(::snapshot)
     }
 
+    /** Granular progress sync (see server api/sync.py). */
+    suspend fun syncRecords(since: Long, changes: JSONArray): ApiResult<JSONObject> {
+        val pid = session?.profileId ?: return ApiResult.Failure(401, "Not signed in")
+        return authed("POST", "/v1/profiles/$pid/sync", JSONObject().put("since", since).put("changes", changes))
+    }
+
+    /** Raw authenticated POST for feature endpoints (tutor, scenarios). */
+    suspend fun postJson(path: String, body: JSONObject): ApiResult<JSONObject> = authed("POST", path, body)
+
     // --- internals --------------------------------------------------------------------------------
 
     private fun snapshot(o: JSONObject) = Snapshot(o.optInt("version"), o.optString("schema"), o.optJSONObject("data") ?: JSONObject())

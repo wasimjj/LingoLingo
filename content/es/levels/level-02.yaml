@@ -1,0 +1,47 @@
+id: es.l02
+ordinal: 2
+stage: 1
+cefr: A1.1
+units:
+- id: es.l02.u1
+  lessons:
+  - id: es.l02.u1.k1
+    kind: learn
+    vocab:
+    - es.v.la-casa
+    - es.v.la-puerta
+    - es.v.la-mesa
+    - es.v.la-cama
+    - es.v.la-silla
+    sentences:
+    - es.s.la-casa-es-grande
+    - es.s.la-mesa-es-pequena
+    - es.s.hay-una-cama
+  - id: es.l02.u1.k2
+    kind: learn
+    vocab:
+    - es.v.la-madre
+    - es.v.el-padre
+    - es.v.el-hermano
+    - es.v.la-hermana
+    - es.v.la-familia
+    sentences:
+    - es.s.mi-madre-es-doctora
+    - es.s.tengo-un-hermano
+    - es.s.mi-familia-es-grande
+  - id: es.l02.u1.k3
+    kind: learn
+    vocab:
+    - es.v.rojo
+    - es.v.azul
+    - es.v.verde
+    - es.v.amarillo
+    - es.v.negro
+    sentences:
+    - es.s.la-manzana-es-roja
+    - es.s.el-coche-es-azul
+    - es.s.me-gusta-el-verde
+  - id: es.l02.u1.k4
+    kind: checkpoint
+test:
+  pass_mark: 80

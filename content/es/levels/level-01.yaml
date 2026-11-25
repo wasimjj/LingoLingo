@@ -1,0 +1,49 @@
+id: es.l01
+ordinal: 1
+stage: 1
+cefr: Pre-A1
+units:
+- id: es.l01.u1
+  lessons:
+  - id: es.l01.u1.k1
+    kind: learn
+    vocab:
+    - es.v.hola
+    - es.v.adios
+    - es.v.buenos-dias
+    - es.v.buenas-noches
+    - es.v.gracias
+    - es.v.por-favor
+    sentences:
+    - es.s.hola-buenos-dias
+    - es.s.gracias-adios
+    - es.s.buenas-noches-maria
+  - id: es.l01.u1.k2
+    kind: learn
+    vocab:
+    - es.v.el-hombre
+    - es.v.la-mujer
+    - es.v.el-nino
+    - es.v.la-nina
+    - es.v.yo
+    - es.v.tu
+    sentences:
+    - es.s.yo-soy-un-hombre
+    - es.s.tu-eres-una-nina
+    - es.s.el-nino-y-la-nina
+  - id: es.l01.u1.k3
+    kind: learn
+    vocab:
+    - es.v.el-agua
+    - es.v.el-pan
+    - es.v.la-manzana
+    - es.v.el-cafe
+    - es.v.la-leche
+    sentences:
+    - es.s.yo-como-pan
+    - es.s.tu-bebes-agua
+    - es.s.una-manzana-por-favor
+  - id: es.l01.u1.k4
+    kind: checkpoint
+test:
+  pass_mark: 80

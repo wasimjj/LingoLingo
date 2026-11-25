@@ -1,0 +1,156 @@
+- id: de.v.hallo
+  text: hallo
+  pos: expression
+  review: draft_human
+  emoji: 👋
+- id: de.v.tschuss
+  text: tschüss
+  pos: expression
+  review: draft_human
+- id: de.v.danke
+  text: danke
+  pos: expression
+  review: draft_human
+  emoji: 🙏
+- id: de.v.bitte
+  text: bitte
+  pos: expression
+  review: draft_human
+- id: de.v.guten-morgen
+  text: guten Morgen
+  pos: expression
+  review: draft_human
+  emoji: ☀️
+- id: de.v.der-mann
+  text: der Mann
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 👨
+- id: de.v.die-frau
+  text: die Frau
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 👩
+- id: de.v.der-junge
+  text: der Junge
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 👦
+- id: de.v.das-madchen
+  text: das Mädchen
+  pos: expression
+  review: draft_human
+  emoji: 👧
+- id: de.v.ich
+  text: ich
+  pos: expression
+  review: draft_human
+- id: de.v.das-brot
+  text: das Brot
+  pos: expression
+  review: draft_human
+  emoji: 🍞
+- id: de.v.das-wasser
+  text: das Wasser
+  pos: expression
+  review: draft_human
+  emoji: 💧
+- id: de.v.der-apfel
+  text: der Apfel
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 🍎
+- id: de.v.der-kase
+  text: der Käse
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 🧀
+- id: de.v.die-milch
+  text: die Milch
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🥛
+- id: de.v.das-haus
+  text: das Haus
+  pos: expression
+  review: draft_human
+  emoji: 🏠
+- id: de.v.die-tur
+  text: die Tür
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🚪
+- id: de.v.der-tisch
+  text: der Tisch
+  pos: noun
+  review: draft_human
+  gender: m
+- id: de.v.das-bett
+  text: das Bett
+  pos: expression
+  review: draft_human
+  emoji: 🛏️
+- id: de.v.der-stuhl
+  text: der Stuhl
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 🪑
+- id: de.v.die-mutter
+  text: die Mutter
+  pos: noun
+  review: draft_human
+  gender: f
+- id: de.v.der-vater
+  text: der Vater
+  pos: noun
+  review: draft_human
+  gender: m
+- id: de.v.der-bruder
+  text: der Bruder
+  pos: noun
+  review: draft_human
+  gender: m
+- id: de.v.die-schwester
+  text: die Schwester
+  pos: noun
+  review: draft_human
+  gender: f
+- id: de.v.die-familie
+  text: die Familie
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 👨‍👩‍👧
+- id: de.v.rot
+  text: rot
+  pos: expression
+  review: draft_human
+  emoji: 🔴
+- id: de.v.blau
+  text: blau
+  pos: expression
+  review: draft_human
+  emoji: 🔵
+- id: de.v.grun
+  text: grün
+  pos: expression
+  review: draft_human
+  emoji: 🟢
+- id: de.v.gelb
+  text: gelb
+  pos: expression
+  review: draft_human
+  emoji: 🟡
+- id: de.v.schwarz
+  text: schwarz
+  pos: expression
+  review: draft_human
+  emoji: ⚫

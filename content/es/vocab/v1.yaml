@@ -1,0 +1,246 @@
+- id: es.v.hola
+  text: hola
+  pos: expression
+  review: draft_human
+  emoji: 👋
+- id: es.v.adios
+  text: adiós
+  pos: expression
+  review: draft_human
+- id: es.v.buenos-dias
+  text: buenos días
+  pos: expression
+  review: draft_human
+  emoji: ☀️
+- id: es.v.buenas-noches
+  text: buenas noches
+  pos: expression
+  review: draft_human
+  emoji: 🌙
+- id: es.v.gracias
+  text: gracias
+  pos: expression
+  review: draft_human
+  emoji: 🙏
+- id: es.v.por-favor
+  text: por favor
+  pos: expression
+  review: draft_human
+- id: es.v.el-hombre
+  text: el hombre
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 👨
+- id: es.v.la-mujer
+  text: la mujer
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 👩
+- id: es.v.el-nino
+  text: el niño
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 👦
+- id: es.v.la-nina
+  text: la niña
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 👧
+- id: es.v.yo
+  text: yo
+  pos: expression
+  review: draft_human
+- id: es.v.tu
+  text: tú
+  pos: expression
+  review: draft_human
+- id: es.v.el-agua
+  text: el agua
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 💧
+- id: es.v.el-pan
+  text: el pan
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 🍞
+- id: es.v.la-manzana
+  text: la manzana
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🍎
+- id: es.v.el-cafe
+  text: el café
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: ☕
+- id: es.v.la-leche
+  text: la leche
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🥛
+- id: es.v.la-casa
+  text: la casa
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🏠
+- id: es.v.la-puerta
+  text: la puerta
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🚪
+- id: es.v.la-mesa
+  text: la mesa
+  pos: noun
+  review: draft_human
+  gender: f
+- id: es.v.la-cama
+  text: la cama
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🛏️
+- id: es.v.la-silla
+  text: la silla
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🪑
+- id: es.v.la-madre
+  text: la madre
+  pos: noun
+  review: draft_human
+  gender: f
+- id: es.v.el-padre
+  text: el padre
+  pos: noun
+  review: draft_human
+  gender: m
+- id: es.v.el-hermano
+  text: el hermano
+  pos: noun
+  review: draft_human
+  gender: m
+- id: es.v.la-hermana
+  text: la hermana
+  pos: noun
+  review: draft_human
+  gender: f
+- id: es.v.la-familia
+  text: la familia
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 👨‍👩‍👧
+- id: es.v.rojo
+  text: rojo
+  pos: expression
+  review: draft_human
+  emoji: 🔴
+- id: es.v.azul
+  text: azul
+  pos: expression
+  review: draft_human
+  emoji: 🔵
+- id: es.v.verde
+  text: verde
+  pos: expression
+  review: draft_human
+  emoji: 🟢
+- id: es.v.amarillo
+  text: amarillo
+  pos: expression
+  review: draft_human
+  emoji: 🟡
+- id: es.v.negro
+  text: negro
+  pos: expression
+  review: draft_human
+  emoji: ⚫
+- id: es.v.la-calle
+  text: la calle
+  pos: noun
+  review: draft_human
+  gender: f
+- id: es.v.la-tienda
+  text: la tienda
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🏪
+- id: es.v.el-parque
+  text: el parque
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 🌳
+- id: es.v.la-escuela
+  text: la escuela
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 🏫
+- id: es.v.el-hospital
+  text: el hospital
+  pos: noun
+  review: draft_human
+  gender: m
+  emoji: 🏥
+- id: es.v.uno
+  text: uno
+  pos: expression
+  review: draft_human
+  emoji: 1️⃣
+- id: es.v.dos
+  text: dos
+  pos: expression
+  review: draft_human
+  emoji: 2️⃣
+- id: es.v.tres
+  text: tres
+  pos: expression
+  review: draft_human
+  emoji: 3️⃣
+- id: es.v.cuatro
+  text: cuatro
+  pos: expression
+  review: draft_human
+  emoji: 4️⃣
+- id: es.v.cinco
+  text: cinco
+  pos: expression
+  review: draft_human
+  emoji: 5️⃣
+- id: es.v.hoy
+  text: hoy
+  pos: expression
+  review: draft_human
+- id: es.v.manana
+  text: mañana
+  pos: expression
+  review: draft_human
+- id: es.v.ayer
+  text: ayer
+  pos: expression
+  review: draft_human
+- id: es.v.ahora
+  text: ahora
+  pos: expression
+  review: draft_human
+- id: es.v.la-semana
+  text: la semana
+  pos: noun
+  review: draft_human
+  gender: f
+  emoji: 📅

@@ -1,0 +1,13 @@
+# Converted from the M1 course by tools/content/convert_v1.py. Draft: IPA and pronunciation guides to add.
+format: 3
+id: de
+target: de
+version: 1
+flag: 🇩🇪
+explain_langs:
+- en
+stages:
+- ordinal: 1
+  cefr:
+  - Pre-A1
+  - A1.1

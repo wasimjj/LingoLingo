@@ -1,0 +1,54 @@
+- id: es.s.hola-buenos-dias
+  text: Hola, buenos días
+- id: es.s.gracias-adios
+  text: Gracias, adiós
+- id: es.s.buenas-noches-maria
+  text: Buenas noches, María
+- id: es.s.yo-soy-un-hombre
+  text: Yo soy un hombre
+- id: es.s.tu-eres-una-nina
+  text: Tú eres una niña
+- id: es.s.el-nino-y-la-nina
+  text: El niño y la niña
+- id: es.s.yo-como-pan
+  text: Yo como pan
+- id: es.s.tu-bebes-agua
+  text: Tú bebes agua
+- id: es.s.una-manzana-por-favor
+  text: Una manzana, por favor
+- id: es.s.la-casa-es-grande
+  text: La casa es grande
+- id: es.s.la-mesa-es-pequena
+  text: La mesa es pequeña
+- id: es.s.hay-una-cama
+  text: Hay una cama
+- id: es.s.mi-madre-es-doctora
+  text: Mi madre es doctora
+- id: es.s.tengo-un-hermano
+  text: Tengo un hermano
+- id: es.s.mi-familia-es-grande
+  text: Mi familia es grande
+- id: es.s.la-manzana-es-roja
+  text: La manzana es roja
+- id: es.s.el-coche-es-azul
+  text: El coche es azul
+- id: es.s.me-gusta-el-verde
+  text: Me gusta el verde
+- id: es.s.voy-a-la-escuela
+  text: Voy a la escuela
+- id: es.s.la-tienda-esta-cerrada
+  text: La tienda está cerrada
+- id: es.s.donde-esta-el-parque
+  text: ¿Dónde está el parque?
+- id: es.s.tengo-dos-gatos
+  text: Tengo dos gatos
+- id: es.s.hay-tres-manzanas
+  text: Hay tres manzanas
+- id: es.s.cinco-cafes-por-favor
+  text: Cinco cafés, por favor
+- id: es.s.hoy-es-lunes
+  text: Hoy es lunes
+- id: es.s.manana-voy-al-parque
+  text: Mañana voy al parque
+- id: es.s.ahora-como
+  text: Ahora como

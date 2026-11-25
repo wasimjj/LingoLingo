@@ -1,0 +1,47 @@
+id: es.l03
+ordinal: 3
+stage: 1
+cefr: A1.1
+units:
+- id: es.l03.u1
+  lessons:
+  - id: es.l03.u1.k1
+    kind: learn
+    vocab:
+    - es.v.la-calle
+    - es.v.la-tienda
+    - es.v.el-parque
+    - es.v.la-escuela
+    - es.v.el-hospital
+    sentences:
+    - es.s.voy-a-la-escuela
+    - es.s.la-tienda-esta-cerrada
+    - es.s.donde-esta-el-parque
+  - id: es.l03.u1.k2
+    kind: learn
+    vocab:
+    - es.v.uno
+    - es.v.dos
+    - es.v.tres
+    - es.v.cuatro
+    - es.v.cinco
+    sentences:
+    - es.s.tengo-dos-gatos
+    - es.s.hay-tres-manzanas
+    - es.s.cinco-cafes-por-favor
+  - id: es.l03.u1.k3
+    kind: learn
+    vocab:
+    - es.v.hoy
+    - es.v.manana
+    - es.v.ayer
+    - es.v.ahora
+    - es.v.la-semana
+    sentences:
+    - es.s.hoy-es-lunes
+    - es.s.manana-voy-al-parque
+    - es.s.ahora-como
+  - id: es.l03.u1.k4
+    kind: checkpoint
+test:
+  pass_mark: 80

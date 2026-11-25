@@ -1,0 +1,328 @@
+es:
+  title: Spanish
+es.s01:
+  title: Beginner
+es.l01:
+  title: Hello there
+  description: Greet people, meet people, order a snack.
+es.l01.u1:
+  title: Hello there
+  tip: 'Nouns in Spanish are masculine or feminine. ''El'' goes with masculine nouns (el pan) and ''la'' with feminine
+    ones (la manzana).
+
+
+    ''Yo'' means I and ''tú'' means you (informal). Spanish often drops the pronoun, because the verb ending already
+    tells you who is acting: ''como'' alone means I eat.
+
+
+    Questions and exclamations open with an upside-down mark: ¿Dónde? ¡Hola!'
+es.l01.u1.k1:
+  title: Greetings
+es.v.hola:
+  gloss:
+  - hello
+  - hi
+es.v.adios:
+  gloss:
+  - goodbye
+  - bye
+es.v.buenos-dias:
+  gloss:
+  - good morning
+es.v.buenas-noches:
+  gloss:
+  - good night
+  - good evening
+es.v.gracias:
+  gloss:
+  - thank you
+  - thanks
+es.v.por-favor:
+  gloss:
+  - please
+es.s.hola-buenos-dias:
+  tr: Hello, good morning
+  alt:
+  - Hi, good morning
+es.s.gracias-adios:
+  tr: Thank you, goodbye
+  alt:
+  - Thanks, goodbye
+  - Thanks, bye
+  - Thank you, bye
+es.s.buenas-noches-maria:
+  tr: Good night, María
+  alt:
+  - Good evening, María
+es.l01.u1.k2:
+  title: People
+es.v.el-hombre:
+  gloss:
+  - the man
+es.v.la-mujer:
+  gloss:
+  - the woman
+es.v.el-nino:
+  gloss:
+  - the boy
+es.v.la-nina:
+  gloss:
+  - the girl
+es.v.yo:
+  gloss:
+  - I
+es.v.tu:
+  gloss:
+  - you
+es.s.yo-soy-un-hombre:
+  tr: I am a man
+  alt:
+  - I'm a man
+es.s.tu-eres-una-nina:
+  tr: You are a girl
+  alt:
+  - You're a girl
+es.s.el-nino-y-la-nina:
+  tr: The boy and the girl
+es.l01.u1.k3:
+  title: Food and drink
+es.v.el-agua:
+  gloss:
+  - the water
+es.v.el-pan:
+  gloss:
+  - the bread
+es.v.la-manzana:
+  gloss:
+  - the apple
+es.v.el-cafe:
+  gloss:
+  - the coffee
+es.v.la-leche:
+  gloss:
+  - the milk
+es.s.yo-como-pan:
+  tr: I eat bread
+  alt:
+  - I am eating bread
+  - I'm eating bread
+es.s.tu-bebes-agua:
+  tr: You drink water
+  alt:
+  - You are drinking water
+  - You're drinking water
+es.s.una-manzana-por-favor:
+  tr: An apple, please
+  alt:
+  - One apple, please
+es.l01.u1.k4:
+  title: Checkpoint
+es.l02:
+  title: Around the house
+  description: Rooms, family members and colors.
+es.l02.u1:
+  title: Around the house
+  tip: '''Ser'' (soy, eres, es) describes what something is: La casa es grande.
+
+
+    ''Hay'' means there is or there are, and it never changes: Hay una cama. Hay dos camas.
+
+
+    Adjectives usually come after the noun and match its gender: el coche rojo, la manzana roja.'
+es.l02.u1.k1:
+  title: At home
+es.v.la-casa:
+  gloss:
+  - the house
+  - the home
+es.v.la-puerta:
+  gloss:
+  - the door
+es.v.la-mesa:
+  gloss:
+  - the table
+es.v.la-cama:
+  gloss:
+  - the bed
+es.v.la-silla:
+  gloss:
+  - the chair
+es.s.la-casa-es-grande:
+  tr: The house is big
+  alt:
+  - The house is large
+  - The home is big
+es.s.la-mesa-es-pequena:
+  tr: The table is small
+  alt:
+  - The table is little
+es.s.hay-una-cama:
+  tr: There is a bed
+  alt:
+  - There's a bed
+es.l02.u1.k2:
+  title: Family
+es.v.la-madre:
+  gloss:
+  - the mother
+  - the mom
+  - the mum
+es.v.el-padre:
+  gloss:
+  - the father
+  - the dad
+es.v.el-hermano:
+  gloss:
+  - the brother
+es.v.la-hermana:
+  gloss:
+  - the sister
+es.v.la-familia:
+  gloss:
+  - the family
+es.s.mi-madre-es-doctora:
+  tr: My mother is a doctor
+  alt:
+  - My mom is a doctor
+  - My mum is a doctor
+es.s.tengo-un-hermano:
+  tr: I have a brother
+  alt:
+  - I've got a brother
+es.s.mi-familia-es-grande:
+  tr: My family is big
+  alt:
+  - My family is large
+es.l02.u1.k3:
+  title: Colors
+es.v.rojo:
+  gloss:
+  - red
+es.v.azul:
+  gloss:
+  - blue
+es.v.verde:
+  gloss:
+  - green
+es.v.amarillo:
+  gloss:
+  - yellow
+es.v.negro:
+  gloss:
+  - black
+es.s.la-manzana-es-roja:
+  tr: The apple is red
+es.s.el-coche-es-azul:
+  tr: The car is blue
+es.s.me-gusta-el-verde:
+  tr: I like green
+  alt:
+  - I like the green
+es.l02.u1.k4:
+  title: Checkpoint
+es.l03:
+  title: Out and about
+  description: Places in town, numbers and time.
+es.l03.u1:
+  title: Out and about
+  tip: '''Estar'' (está) is used for location and temporary states: ¿Dónde está el parque? La tienda está cerrada.
+
+
+    ''Voy a'' means I am going to. ''A'' + ''el'' merges into ''al'': Voy al parque.
+
+
+    Numbers don''t change before nouns: dos gatos, tres manzanas.'
+es.l03.u1.k1:
+  title: In town
+es.v.la-calle:
+  gloss:
+  - the street
+es.v.la-tienda:
+  gloss:
+  - the store
+  - the shop
+es.v.el-parque:
+  gloss:
+  - the park
+es.v.la-escuela:
+  gloss:
+  - the school
+es.v.el-hospital:
+  gloss:
+  - the hospital
+es.s.voy-a-la-escuela:
+  tr: I go to school
+  alt:
+  - I am going to school
+  - I'm going to school
+  - I go to the school
+es.s.la-tienda-esta-cerrada:
+  tr: The store is closed
+  alt:
+  - The shop is closed
+es.s.donde-esta-el-parque:
+  tr: Where is the park?
+  alt:
+  - Where's the park?
+es.l03.u1.k2:
+  title: Numbers
+es.v.uno:
+  gloss:
+  - one
+es.v.dos:
+  gloss:
+  - two
+es.v.tres:
+  gloss:
+  - three
+es.v.cuatro:
+  gloss:
+  - four
+es.v.cinco:
+  gloss:
+  - five
+es.s.tengo-dos-gatos:
+  tr: I have two cats
+  alt:
+  - I've got two cats
+es.s.hay-tres-manzanas:
+  tr: There are three apples
+es.s.cinco-cafes-por-favor:
+  tr: Five coffees, please
+es.l03.u1.k3:
+  title: Time
+es.v.hoy:
+  gloss:
+  - today
+es.v.manana:
+  gloss:
+  - tomorrow
+es.v.ayer:
+  gloss:
+  - yesterday
+es.v.ahora:
+  gloss:
+  - now
+es.v.la-semana:
+  gloss:
+  - the week
+es.s.hoy-es-lunes:
+  tr: Today is Monday
+es.s.manana-voy-al-parque:
+  tr: Tomorrow I go to the park
+  alt:
+  - Tomorrow I am going to the park
+  - Tomorrow I'm going to the park
+  - I am going to the park tomorrow
+  - I'm going to the park tomorrow
+  - I go to the park tomorrow
+es.s.ahora-como:
+  tr: Now I eat
+  alt:
+  - I am eating now
+  - I'm eating now
+  - I eat now
+  - Now I am eating
+  - Now I'm eating
+es.l03.u1.k4:
+  title: Checkpoint

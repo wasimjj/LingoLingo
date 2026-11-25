@@ -1,0 +1,47 @@
+id: de.l02
+ordinal: 2
+stage: 1
+cefr: A1.1
+units:
+- id: de.l02.u1
+  lessons:
+  - id: de.l02.u1.k1
+    kind: learn
+    vocab:
+    - de.v.das-haus
+    - de.v.die-tur
+    - de.v.der-tisch
+    - de.v.das-bett
+    - de.v.der-stuhl
+    sentences:
+    - de.s.das-haus-ist-gro
+    - de.s.der-tisch-ist-klein
+    - de.s.hier-ist-ein-bett
+  - id: de.l02.u1.k2
+    kind: learn
+    vocab:
+    - de.v.die-mutter
+    - de.v.der-vater
+    - de.v.der-bruder
+    - de.v.die-schwester
+    - de.v.die-familie
+    sentences:
+    - de.s.meine-mutter-ist-arztin
+    - de.s.ich-habe-einen-bruder
+    - de.s.meine-familie-ist-gro
+  - id: de.l02.u1.k3
+    kind: learn
+    vocab:
+    - de.v.rot
+    - de.v.blau
+    - de.v.grun
+    - de.v.gelb
+    - de.v.schwarz
+    sentences:
+    - de.s.der-apfel-ist-rot
+    - de.s.das-auto-ist-blau
+    - de.s.ich-mag-grun
+  - id: de.l02.u1.k4
+    kind: checkpoint
+test:
+  pass_mark: 80

@@ -1,0 +1,47 @@
+id: de.l01
+ordinal: 1
+stage: 1
+cefr: Pre-A1
+units:
+- id: de.l01.u1
+  lessons:
+  - id: de.l01.u1.k1
+    kind: learn
+    vocab:
+    - de.v.hallo
+    - de.v.tschuss
+    - de.v.danke
+    - de.v.bitte
+    - de.v.guten-morgen
+    sentences:
+    - de.s.hallo-guten-morgen
+    - de.s.danke-tschuss
+    - de.s.gute-nacht-anna
+  - id: de.l01.u1.k2
+    kind: learn
+    vocab:
+    - de.v.der-mann
+    - de.v.die-frau
+    - de.v.der-junge
+    - de.v.das-madchen
+    - de.v.ich
+    sentences:
+    - de.s.ich-bin-eine-frau
+    - de.s.der-junge-und-das-madchen
+    - de.s.du-bist-ein-mann
+  - id: de.l01.u1.k3
+    kind: learn
+    vocab:
+    - de.v.das-brot
+    - de.v.das-wasser
+    - de.v.der-apfel
+    - de.v.der-kase
+    - de.v.die-milch
+    sentences:
+    - de.s.ich-esse-brot
+    - de.s.du-trinkst-wasser
+    - de.s.einen-apfel-bitte
+  - id: de.l01.u1.k4
+    kind: checkpoint
+test:
+  pass_mark: 80

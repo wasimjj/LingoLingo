@@ -41,6 +41,23 @@ android {
     testOptions { unitTests.isReturnDefaultValues = true }
 }
 
+// Bundles compiled content packs (tools/content/compile.py) so every lesson works offline.
+val packsDir = layout.buildDirectory.dir("generated/packs")
+val bundleContentPacks by tasks.registering(Copy::class) {
+    val src = rootProject.file("content-packs/build")
+    doFirst {
+        check(src.resolve("index.json").exists()) {
+            "Content packs missing. Run: server/.venv/Scripts/python tools/content/compile.py"
+        }
+    }
+    from(src) { include("*.json") }
+    from(rootProject.file("content")) { include("*/v1-map.json"); eachFile { path = "v1-map-" + file.parentFile.name + ".json" } }
+    into(packsDir.map { it.dir("packs") })
+    includeEmptyDirs = false
+}
+android.sourceSets["main"].assets.srcDir(packsDir)
+tasks.named("preBuild") { dependsOn(bundleContentPacks) }
+
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2024.09.03")
     implementation(composeBom)

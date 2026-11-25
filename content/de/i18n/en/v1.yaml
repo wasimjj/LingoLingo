@@ -1,0 +1,206 @@
+de:
+  title: German
+de.s01:
+  title: Beginner
+de.l01:
+  title: Hallo!
+  description: Say hello, meet people, eat and drink.
+de.l01.u1:
+  title: Hallo!
+  tip: 'Every German noun is capitalized and has one of three genders: der (masculine), die (feminine) or das (neuter).
+    Learn each noun together with its article: der Apfel, die Milch, das Brot.
+
+
+    ''Ich'' means I and ''du'' means you (informal). Verb endings change with the person: ich esse, du isst.'
+de.l01.u1.k1:
+  title: Greetings
+de.v.hallo:
+  gloss:
+  - hello
+  - hi
+de.v.tschuss:
+  gloss:
+  - bye
+  - goodbye
+de.v.danke:
+  gloss:
+  - thank you
+  - thanks
+de.v.bitte:
+  gloss:
+  - please
+de.v.guten-morgen:
+  gloss:
+  - good morning
+de.s.hallo-guten-morgen:
+  tr: Hello, good morning
+  alt:
+  - Hi, good morning
+de.s.danke-tschuss:
+  tr: Thank you, bye
+  alt:
+  - Thanks, bye
+  - Thanks, goodbye
+  - Thank you, goodbye
+de.s.gute-nacht-anna:
+  tr: Good night, Anna
+de.l01.u1.k2:
+  title: People
+de.v.der-mann:
+  gloss:
+  - the man
+de.v.die-frau:
+  gloss:
+  - the woman
+de.v.der-junge:
+  gloss:
+  - the boy
+de.v.das-madchen:
+  gloss:
+  - the girl
+de.v.ich:
+  gloss:
+  - I
+de.s.ich-bin-eine-frau:
+  tr: I am a woman
+  alt:
+  - I'm a woman
+de.s.der-junge-und-das-madchen:
+  tr: The boy and the girl
+de.s.du-bist-ein-mann:
+  tr: You are a man
+  alt:
+  - You're a man
+de.l01.u1.k3:
+  title: Food and drink
+de.v.das-brot:
+  gloss:
+  - the bread
+de.v.das-wasser:
+  gloss:
+  - the water
+de.v.der-apfel:
+  gloss:
+  - the apple
+de.v.der-kase:
+  gloss:
+  - the cheese
+de.v.die-milch:
+  gloss:
+  - the milk
+de.s.ich-esse-brot:
+  tr: I eat bread
+  alt:
+  - I am eating bread
+  - I'm eating bread
+de.s.du-trinkst-wasser:
+  tr: You drink water
+  alt:
+  - You are drinking water
+  - You're drinking water
+de.s.einen-apfel-bitte:
+  tr: An apple, please
+  alt:
+  - One apple, please
+de.l01.u1.k4:
+  title: Checkpoint
+de.l02:
+  title: Zu Hause
+  description: Home, family and colors.
+de.l02.u1:
+  title: Zu Hause
+  tip: '''Sein'' means to be: ich bin, du bist, er/sie/es ist.
+
+
+    ''Haben'' means to have: ich habe. After ''haben'', masculine ''ein'' becomes ''einen'': Ich habe einen Bruder.
+
+
+    An adjective after ''ist'' doesn''t change: Das Haus ist groß.'
+de.l02.u1.k1:
+  title: The house
+de.v.das-haus:
+  gloss:
+  - the house
+  - the home
+de.v.die-tur:
+  gloss:
+  - the door
+de.v.der-tisch:
+  gloss:
+  - the table
+de.v.das-bett:
+  gloss:
+  - the bed
+de.v.der-stuhl:
+  gloss:
+  - the chair
+de.s.das-haus-ist-gro:
+  tr: The house is big
+  alt:
+  - The house is large
+de.s.der-tisch-ist-klein:
+  tr: The table is small
+  alt:
+  - The table is little
+de.s.hier-ist-ein-bett:
+  tr: Here is a bed
+  alt:
+  - Here's a bed
+de.l02.u1.k2:
+  title: Family
+de.v.die-mutter:
+  gloss:
+  - the mother
+  - the mom
+  - the mum
+de.v.der-vater:
+  gloss:
+  - the father
+  - the dad
+de.v.der-bruder:
+  gloss:
+  - the brother
+de.v.die-schwester:
+  gloss:
+  - the sister
+de.v.die-familie:
+  gloss:
+  - the family
+de.s.meine-mutter-ist-arztin:
+  tr: My mother is a doctor
+  alt:
+  - My mom is a doctor
+  - My mum is a doctor
+de.s.ich-habe-einen-bruder:
+  tr: I have a brother
+  alt:
+  - I've got a brother
+de.s.meine-familie-ist-gro:
+  tr: My family is big
+  alt:
+  - My family is large
+de.l02.u1.k3:
+  title: Colors
+de.v.rot:
+  gloss:
+  - red
+de.v.blau:
+  gloss:
+  - blue
+de.v.grun:
+  gloss:
+  - green
+de.v.gelb:
+  gloss:
+  - yellow
+de.v.schwarz:
+  gloss:
+  - black
+de.s.der-apfel-ist-rot:
+  tr: The apple is red
+de.s.das-auto-ist-blau:
+  tr: The car is blue
+de.s.ich-mag-grun:
+  tr: I like green
+de.l02.u1.k4:
+  title: Checkpoint

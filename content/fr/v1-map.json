@@ -1,0 +1,30 @@
+{
+ "lessons": {},
+ "items": {
+  "fr-u1-l1|w|0": "fr.v.bonjour",
+  "fr-u1-l1|w|1": "fr.v.au-revoir",
+  "fr-u1-l1|w|2": "fr.v.merci",
+  "fr-u1-l1|w|3": "fr.v.s-il-vous-plait",
+  "fr-u1-l1|w|4": "fr.v.bonsoir",
+  "fr-u1-l1|s|0": "fr.s.bonjour-madame",
+  "fr-u1-l2|w|0": "fr.v.l-homme",
+  "fr-u1-l2|w|1": "fr.v.la-femme",
+  "fr-u1-l2|w|2": "fr.v.le-garcon",
+  "fr-u1-l2|w|3": "fr.v.la-fille",
+  "fr-u1-l3|w|0": "fr.v.le-pain",
+  "fr-u1-l3|w|1": "fr.v.l-eau",
+  "fr-u1-l3|w|2": "fr.v.la-pomme",
+  "fr-u1-l3|w|3": "fr.v.le-fromage",
+  "fr-u1-l3|w|4": "fr.v.le-lait",
+  "fr-u1-l3|s|0": "fr.s.je-mange-du-pain",
+  "fr-u2-l1|w|2": "fr.v.la-table",
+  "fr-u2-l2|w|0": "fr.v.la-mere",
+  "fr-u2-l2|w|1": "fr.v.le-pere",
+  "fr-u2-l2|w|2": "fr.v.le-frere",
+  "fr-u2-l2|w|3": "fr.v.la-soeur",
+  "fr-u2-l2|w|4": "fr.v.la-famille",
+  "fr-u2-l2|s|0": "fr.s.ma-mere-est-medecin",
+  "fr-u2-l3|w|1": "fr.v.bleu",
+  "fr-u2-l3|w|4": "fr.v.noir"
+ }
+}
