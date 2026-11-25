@@ -1,0 +1,43 @@
+# Level 5: places, directions, transport, time and everyday interactions. French only.
+- {id: fr.v.la-gare, text: la gare, pos: noun, gender: f, plural: les gares, ipa: la.ɡaʁ, syllables: [la, gare], stress: 1, emoji: "🚉", examples: [fr.s.ou-est-la-gare], related: [fr.v.le-train]}
+- {id: fr.v.le-metro, text: le métro, pos: noun, gender: m, ipa: lə.me.tʁo, syllables: [le, mé, tro], stress: 2, emoji: "🚇", examples: [fr.s.je-prends-le-metro]}
+- {id: fr.v.l-arret-de-bus, text: l'arrêt de bus, pos: noun, gender: m, plural: les arrêts de bus, ipa: la.ʁɛ.də.bys, syllables: [l'a, rrêt, de, bus], stress: 3, emoji: "🚏", examples: [fr.s.l-arret-de-bus-est-pres], related: [fr.v.le-bus]}
+- {id: fr.v.la-pharmacie, text: la pharmacie, pos: noun, gender: f, plural: les pharmacies, ipa: la.faʁ.ma.si, syllables: [la, phar, ma, cie], stress: 3, emoji: "💊", examples: [fr.s.je-cherche-une-pharmacie]}
+- {id: fr.v.la-banque, text: la banque, pos: noun, gender: f, plural: les banques, ipa: la.bɑ̃k, syllables: [la, banque], stress: 1, emoji: "🏦", examples: [fr.s.la-banque-est-en-face]}
+- {id: fr.v.le-supermarche, text: le supermarché, pos: noun, gender: m, plural: les supermarchés, ipa: lə.sy.pɛʁ.maʁ.ʃe, syllables: [le, su, per, mar, ché], stress: 4, emoji: "🛒", examples: [fr.s.le-supermarche-est-a-cote]}
+- {id: fr.v.l-hopital, text: l'hôpital, pos: noun, gender: m, plural: les hôpitaux, ipa: lo.pi.tal, syllables: [l'hô, pi, tal], stress: 2, emoji: "🏥", examples: [fr.s.l-hopital-est-loin]}
+- {id: fr.v.la-rue, text: la rue, pos: noun, gender: f, plural: les rues, ipa: la.ʁy, syllables: [la, rue], stress: 1, emoji: "🛣️", examples: [fr.s.c-est-la-deuxieme-rue]}
+- {id: fr.v.l-hotel, text: l'hôtel, pos: noun, gender: m, plural: les hôtels, ipa: lo.tɛl, syllables: [l'hô, tel], stress: 1, emoji: "🏨", examples: [fr.s.l-hotel-est-pres-de-la-gare]}
+- {id: fr.v.ou, text: où, pos: adverb, ipa: u, syllables: [où], stress: 0, emoji: "❓", examples: [fr.s.ou-est-la-gare], related: [fr.v.je-cherche]}
+- {id: fr.v.je-cherche, text: je cherche, pos: expression, ipa: ʒə.ʃɛʁʃ, syllables: [je, cherche], stress: 1, emoji: "🔎", examples: [fr.s.je-cherche-une-pharmacie]}
+- {id: fr.v.a-gauche, text: à gauche, pos: expression, ipa: a.ɡoʃ, syllables: [à, gauche], stress: 1, emoji: "⬅️", examples: [fr.s.tournez-a-gauche], related: [fr.v.a-droite]}
+- {id: fr.v.a-droite, text: à droite, pos: expression, ipa: a.dʁwat, syllables: [à, droite], stress: 1, emoji: "➡️", examples: [fr.s.c-est-la-deuxieme-rue], related: [fr.v.a-gauche, fr.v.tout-droit]}
+- {id: fr.v.tout-droit, text: tout droit, pos: expression, ipa: tu.dʁwa, syllables: [tout, droit], stress: 1, emoji: "⬆️", examples: [fr.s.continuez-tout-droit], related: [fr.v.a-droite]}
+- {id: fr.v.pres, text: près, pos: adverb, ipa: pʁɛ, syllables: [près], stress: 0, examples: [fr.s.l-arret-de-bus-est-pres, fr.s.l-hotel-est-pres-de-la-gare], related: [fr.v.loin]}
+- {id: fr.v.loin, text: loin, pos: adverb, ipa: lwɛ̃, syllables: [loin], stress: 0, examples: [fr.s.l-hopital-est-loin, fr.s.c-est-loin-d-ici], related: [fr.v.pres]}
+- {id: fr.v.a-cote-de, text: à côté de, pos: preposition, ipa: a.ko.te.də, syllables: [à, cô, té, de], stress: 2, examples: [fr.s.le-supermarche-est-a-cote]}
+- {id: fr.v.en-face-de, text: en face de, pos: preposition, ipa: ɑ̃.fas.də, syllables: [en, face, de], stress: 1, examples: [fr.s.la-banque-est-en-face]}
+- {id: fr.v.tournez, text: tournez, pos: verb, register: formal, ipa: tuʁ.ne, syllables: [tour, nez], stress: 1, emoji: "↪️", examples: [fr.s.tournez-a-gauche]}
+- {id: fr.v.le-plan, text: le plan, pos: noun, gender: m, plural: les plans, ipa: lə.plɑ̃, syllables: [le, plan], stress: 1, emoji: "🗺️", examples: [fr.s.vous-avez-un-plan]}
+- {id: fr.v.le-bus, text: le bus, pos: noun, gender: m, plural: les bus, ipa: lə.bys, syllables: [le, bus], stress: 1, emoji: "🚌", examples: [fr.s.je-prends-le-bus]}
+- {id: fr.v.le-train, text: le train, pos: noun, gender: m, plural: les trains, ipa: lə.tʁɛ̃, syllables: [le, train], stress: 1, emoji: "🚆", examples: [fr.s.le-train-part-a-dix-heures]}
+- {id: fr.v.le-taxi, text: le taxi, pos: noun, gender: m, plural: les taxis, ipa: lə.tak.si, syllables: [le, ta, xi], stress: 2, emoji: "🚕", examples: [fr.s.je-prends-un-taxi]}
+- {id: fr.v.la-voiture, text: la voiture, pos: noun, gender: f, plural: les voitures, ipa: la.vwa.tyʁ, syllables: [la, voi, ture], stress: 2, emoji: "🚗", examples: [fr.s.en-voiture-ou-a-pied]}
+- {id: fr.v.le-velo, text: le vélo, pos: noun, gender: m, plural: les vélos, ipa: lə.ve.lo, syllables: [le, vé, lo], stress: 2, emoji: "🚲", examples: [fr.s.je-vais-au-travail-a-velo]}
+- {id: fr.v.a-pied, text: à pied, pos: expression, ipa: a.pje, syllables: [à, pied], stress: 1, emoji: "🚶", examples: [fr.s.en-voiture-ou-a-pied]}
+- {id: fr.v.le-billet, text: le billet, pos: noun, gender: m, plural: les billets, ipa: lə.bi.jɛ, syllables: [le, bi, llet], stress: 2, emoji: "🎫", examples: [fr.s.un-billet-pour-paris]}
+- {id: fr.v.un-aller-retour, text: un aller-retour, pos: noun, gender: m, plural: des allers-retours, ipa: œ̃.na.le.ʁə.tuʁ, syllables: [un, a, ller, re, tour], stress: 4, emoji: "🔁", examples: [fr.s.un-aller-retour-pour-lyon]}
+- {id: fr.v.je-vais, text: je vais, pos: expression, ipa: ʒə.vɛ, syllables: [je, vais], stress: 1, emoji: "🚶", examples: [fr.s.a-la-boulangerie, fr.s.je-vais-au-travail-a-velo]}
+- {id: fr.v.partir, text: partir, pos: verb, ipa: paʁ.tiʁ, syllables: [par, tir], stress: 1, emoji: "🛫", examples: [fr.s.le-train-part-a-dix-heures], related: [fr.v.arriver]}
+- {id: fr.v.arriver, text: arriver, pos: verb, ipa: a.ʁi.ve, syllables: [a, rri, ver], stress: 2, emoji: "🛬", examples: [fr.s.le-bus-arrive], related: [fr.v.partir]}
+- {id: fr.v.l-heure, text: l'heure, pos: noun, gender: f, plural: les heures, ipa: lœʁ, syllables: [l'heure], stress: 0, emoji: "🕒", examples: [fr.s.quelle-heure-est-il, fr.s.onze-heures]}
+- {id: fr.v.a-quelle-heure, text: à quelle heure, pos: expression, ipa: a.kɛ.lœʁ, syllables: [à, que, lleure], stress: 2, examples: [fr.s.a-quelle-heure-part-le-train]}
+- {id: fr.v.midi, text: midi, pos: noun, gender: m, ipa: mi.di, syllables: [mi, di], stress: 1, emoji: "🕛", examples: [fr.s.on-mange-a-midi]}
+- {id: fr.v.le-matin, text: le matin, pos: noun, gender: m, plural: les matins, ipa: lə.ma.tɛ̃, syllables: [le, ma, tin], stress: 2, emoji: "🌅", examples: [fr.s.le-matin-je-bois-du-cafe], related: [fr.v.le-soir]}
+- {id: fr.v.l-apres-midi, text: l'après-midi, pos: noun, gender: m, ipa: la.pʁɛ.mi.di, syllables: [l'a, près, mi, di], stress: 3, emoji: "🌤️", examples: [fr.s.cet-apres-midi]}
+- {id: fr.v.le-soir, text: le soir, pos: noun, gender: m, plural: les soirs, ipa: lə.swaʁ, syllables: [le, soir], stress: 1, emoji: "🌆", examples: [fr.s.ce-soir-je-reste], related: [fr.v.le-matin, fr.v.bonsoir]}
+- {id: fr.v.maintenant, text: maintenant, pos: adverb, ipa: mɛ̃t.nɑ̃, syllables: [main, te, nant], stress: 2, emoji: "⏱️", examples: [fr.s.le-bus-arrive]}
+- {id: fr.v.en-retard, text: en retard, pos: expression, ipa: ɑ̃.ʁə.taʁ, syllables: [en, re, tard], stress: 2, emoji: "⏰", examples: [fr.s.le-train-est-en-retard]}
+- {id: fr.v.desole, text: désolé, pos: adjective, feminine: désolée, feminine_ipa: de.zɔ.le, ipa: de.zɔ.le, syllables: [dé, so, lé], stress: 2, emoji: "😔", examples: [fr.s.desole-je-suis-en-retard], related: [fr.v.pardon]}
+- {id: fr.v.je-peux, text: je peux, pos: expression, ipa: ʒə.pø, syllables: [je, peux], stress: 1, examples: [fr.s.je-peux-payer-par-carte, fr.s.je-peux-vous-aider]}
+- {id: fr.v.vous-pouvez, text: vous pouvez, pos: expression, register: formal, ipa: vu.pu.ve, syllables: [vous, pou, vez], stress: 2, examples: [fr.s.vous-pouvez-m-aider], related: [fr.v.je-peux]}

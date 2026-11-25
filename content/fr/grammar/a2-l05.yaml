@@ -1,0 +1,5 @@
+- {id: fr.g.aller-a, cefr: A1.2, examples: [fr.s.a-la-boulangerie, fr.s.je-vais-au-travail-a-velo, fr.s.cet-apres-midi]}
+- {id: fr.g.place-prepositions, cefr: A1.2, examples: [fr.s.le-supermarche-est-a-cote, fr.s.la-banque-est-en-face, fr.s.l-hotel-est-pres-de-la-gare]}
+- {id: fr.g.imperative-directions, cefr: A2.1, examples: [fr.s.tournez-a-gauche, fr.s.continuez-tout-droit]}
+- {id: fr.g.telling-time, cefr: A1.2, examples: [fr.s.quelle-heure-est-il, fr.s.onze-heures, fr.s.le-train-part-a-dix-heures]}
+- {id: fr.g.pouvoir, cefr: A2.1, examples: [fr.s.je-peux-vous-aider, fr.s.vous-pouvez-m-aider, fr.s.je-peux-payer-par-carte]}

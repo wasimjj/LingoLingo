@@ -1,0 +1,34 @@
+# Level 4 sentences.
+- {id: fr.s.un-cafe-au-lait, text: "Un café au lait, s'il vous plaît."}
+- {id: fr.s.un-the-sans-sucre, text: "Un thé sans sucre, s'il vous plaît."}
+- {id: fr.s.une-carafe-d-eau, text: "Une carafe d'eau, s'il vous plaît."}
+- {id: fr.s.je-prends-un-jus, text: "Je prends un jus d'orange."}
+- {id: fr.s.deux-croissants, text: "Deux croissants, s'il vous plaît.", alt: ["2 croissants, s'il vous plaît."]}
+- {id: fr.s.je-voudrais-un-croissant, text: "Je voudrais un croissant."}
+- {id: fr.s.je-mange-du-pain, text: "Je mange du pain."}
+- {id: fr.s.je-bois-de-l-eau, text: "Je bois de l'eau."}
+- {id: fr.s.j-aime-le-fromage, text: "J'aime le fromage."}
+- {id: fr.s.je-n-aime-pas-le-poisson, text: "Je n'aime pas le poisson."}
+- {id: fr.s.un-sandwich-au-fromage, text: "Un sandwich au fromage, s'il vous plaît."}
+- {id: fr.s.une-salade-sans-viande, text: "Une salade sans viande, s'il vous plaît."}
+- {id: fr.s.le-poulet-avec-des-frites, text: "Le poulet avec des frites, s'il vous plaît."}
+- {id: fr.s.je-ne-mange-pas-de-viande, text: "Je ne mange pas de viande, mais je mange du poisson."}
+- {id: fr.s.un-gateau-au-chocolat, text: "Un gâteau au chocolat !"}
+- {id: fr.s.j-ai-faim-et-soif, text: "J'ai faim et j'ai soif."}
+- {id: fr.s.la-carte-svp, text: "La carte, s'il vous plaît."}
+- {id: fr.s.l-addition-svp, text: "L'addition, s'il vous plaît."}
+- {id: fr.s.une-table-pour-deux, text: "Une table pour deux personnes, s'il vous plaît.", alt: ["Une table pour 2 personnes, s'il vous plaît.", "Une table pour deux, s'il vous plaît."]}
+- {id: fr.s.le-serveur-est-gentil, text: "Le serveur est très gentil."}
+- {id: fr.s.encore-de-l-eau, text: "Encore de l'eau, s'il vous plaît."}
+- {id: fr.s.c-est-combien, text: "C'est combien ?", alt: ["Combien ça coûte ?"]}
+- {id: fr.s.ca-coute-combien, text: "Ça coûte combien ?", alt: ["Combien ça coûte ?", "C'est combien ?"]}
+- {id: fr.s.ca-coute-trois-euros, text: "Ça coûte trois euros.", alt: ["Ça coûte 3 euros.", "Ça coûte 3 €."]}
+- {id: fr.s.quel-est-le-prix, text: "Quel est le prix du gâteau ?"}
+- {id: fr.s.c-est-trop-cher, text: "C'est trop cher !"}
+- {id: fr.s.ce-n-est-pas-cher, text: "Ce n'est pas cher.", alt: ["C'est pas cher."]}
+- {id: fr.s.j-achete-au-marche, text: "J'achète des fruits au marché."}
+- {id: fr.s.a-la-boulangerie, text: "Je vais à la boulangerie."}
+- {id: fr.s.une-baguette-svp, text: "Une baguette, s'il vous plaît."}
+- {id: fr.s.le-magasin-est-ferme, text: "Le magasin est fermé le dimanche."}
+- {id: fr.s.je-peux-payer-par-carte, text: "Je peux payer par carte ?", alt: ["Est-ce que je peux payer par carte ?", "Je peux payer par carte bancaire ?"]}
+- {id: fr.s.un-kilo-de-pommes, text: "Un kilo de pommes, s'il vous plaît."}

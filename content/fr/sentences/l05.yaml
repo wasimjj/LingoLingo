@@ -1,0 +1,33 @@
+# Level 5 sentences.
+- {id: fr.s.ou-est-la-gare, text: "Où est la gare, s'il vous plaît ?", alt: ["Excusez-moi, où est la gare ?"]}
+- {id: fr.s.je-prends-le-metro, text: "Je prends le métro."}
+- {id: fr.s.l-arret-de-bus-est-pres, text: "L'arrêt de bus est tout près.", alt: ["L'arrêt de bus est près."]}
+- {id: fr.s.je-cherche-une-pharmacie, text: "Je cherche une pharmacie."}
+- {id: fr.s.la-banque-est-en-face, text: "La banque est en face de la poste."}
+- {id: fr.s.le-supermarche-est-a-cote, text: "Le supermarché est à côté de la gare."}
+- {id: fr.s.l-hopital-est-loin, text: "L'hôpital est loin ?", alt: ["Est-ce que l'hôpital est loin ?"]}
+- {id: fr.s.c-est-la-deuxieme-rue, text: "C'est la deuxième rue à droite.", alt: ["C'est la 2e rue à droite."]}
+- {id: fr.s.l-hotel-est-pres-de-la-gare, text: "L'hôtel est près de la gare."}
+- {id: fr.s.tournez-a-gauche, text: "Tournez à gauche, puis continuez tout droit."}
+- {id: fr.s.continuez-tout-droit, text: "Continuez tout droit."}
+- {id: fr.s.c-est-loin-d-ici, text: "C'est loin d'ici ?", alt: ["Est-ce que c'est loin d'ici ?"]}
+- {id: fr.s.vous-avez-un-plan, text: "Vous avez un plan de la ville ?", alt: ["Avez-vous un plan de la ville ?"]}
+- {id: fr.s.je-prends-le-bus, text: "Je prends le bus pour aller au travail."}
+- {id: fr.s.le-train-part-a-dix-heures, text: "Le train part à dix heures.", alt: ["Le train part à 10 heures.", "Le train part à 10 h."]}
+- {id: fr.s.je-prends-un-taxi, text: "Je prends un taxi pour l'aéroport."}
+- {id: fr.s.en-voiture-ou-a-pied, text: "Tu y vas en voiture ou à pied ?", alt: ["Vous y allez en voiture ou à pied ?"]}
+- {id: fr.s.je-vais-au-travail-a-velo, text: "Je vais au travail à vélo.", alt: ["Je vais au travail en vélo."]}
+- {id: fr.s.un-billet-pour-paris, text: "Un billet pour Paris, s'il vous plaît."}
+- {id: fr.s.un-aller-retour-pour-lyon, text: "Un aller-retour pour Lyon, s'il vous plaît."}
+- {id: fr.s.le-bus-arrive, text: "Le bus arrive maintenant."}
+- {id: fr.s.quelle-heure-est-il, text: "Quelle heure est-il ?", alt: ["Il est quelle heure ?"]}
+- {id: fr.s.a-quelle-heure-part-le-train, text: "À quelle heure part le train ?", alt: ["Le train part à quelle heure ?"]}
+- {id: fr.s.on-mange-a-midi, text: "On mange à midi."}
+- {id: fr.s.le-matin-je-bois-du-cafe, text: "Le matin, je bois du café."}
+- {id: fr.s.cet-apres-midi, text: "Cet après-midi, je vais à la banque."}
+- {id: fr.s.ce-soir-je-reste, text: "Ce soir, je reste à la maison."}
+- {id: fr.s.le-train-est-en-retard, text: "Le train est en retard."}
+- {id: fr.s.desole-je-suis-en-retard, text: "Désolé, je suis en retard.", alt: ["Désolée, je suis en retard."]}
+- {id: fr.s.je-peux-vous-aider, text: "Je peux vous aider ?", alt: ["Est-ce que je peux vous aider ?"]}
+- {id: fr.s.vous-pouvez-m-aider, text: "Vous pouvez m'aider, s'il vous plaît ?", alt: ["Pouvez-vous m'aider, s'il vous plaît ?"]}
+- {id: fr.s.vous-pouvez-repeter, text: "Vous pouvez répéter, s'il vous plaît ?", alt: ["Pouvez-vous répéter, s'il vous plaît ?"]}

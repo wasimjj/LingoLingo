@@ -1,0 +1,46 @@
+# Level 4: food, cafés, restaurants, shopping. French only.
+- {id: fr.v.le-cafe, text: le café, pos: noun, gender: m, plural: les cafés, ipa: lə.ka.fe, syllables: [le, ca, fé], stress: 2, emoji: "☕", examples: [fr.s.un-cafe-svp, fr.s.un-cafe-au-lait], related: [fr.v.le-the]}
+- {id: fr.v.le-the, text: le thé, pos: noun, gender: m, plural: les thés, ipa: lə.te, syllables: [le, thé], stress: 1, emoji: "🍵", examples: [fr.s.un-the-sans-sucre], related: [fr.v.le-cafe]}
+- {id: fr.v.l-eau, text: l'eau, pos: noun, gender: f, plural: les eaux, ipa: lo, syllables: [l'eau], stress: 0, emoji: "💧", examples: [fr.s.une-carafe-d-eau]}
+- {id: fr.v.le-jus-d-orange, text: le jus d'orange, pos: noun, gender: m, ipa: lə.ʒy.dɔ.ʁɑ̃ʒ, syllables: [le, jus, d'o, range], stress: 3, emoji: "🧃", examples: [fr.s.je-prends-un-jus]}
+- {id: fr.v.le-lait, text: le lait, pos: noun, gender: m, ipa: lə.lɛ, syllables: [le, lait], stress: 1, emoji: "🥛", examples: [fr.s.un-cafe-au-lait]}
+- {id: fr.v.le-croissant, text: le croissant, pos: noun, gender: m, plural: les croissants, ipa: lə.kʁwa.sɑ̃, syllables: [le, crois, sant], stress: 2, emoji: "🥐", examples: [fr.s.deux-croissants]}
+- {id: fr.v.le-pain, text: le pain, pos: noun, gender: m, plural: les pains, ipa: lə.pɛ̃, syllables: [le, pain], stress: 1, emoji: "🍞", examples: [fr.s.je-mange-du-pain], related: [fr.v.la-baguette]}
+- {id: fr.v.le-sucre, text: le sucre, pos: noun, gender: m, ipa: lə.sykʁ, syllables: [le, sucre], stress: 1, emoji: "🍬", examples: [fr.s.un-the-sans-sucre]}
+- {id: fr.v.je-voudrais, text: je voudrais, pos: expression, register: formal, ipa: ʒə.vu.dʁɛ, syllables: [je, vou, drais], stress: 2, emoji: "🙋", examples: [fr.s.je-voudrais-un-croissant], related: [fr.v.je-prends]}
+- {id: fr.v.je-prends, text: je prends, pos: expression, ipa: ʒə.pʁɑ̃, syllables: [je, prends], stress: 1, examples: [fr.s.je-prends-un-jus], related: [fr.v.je-voudrais]}
+- {id: fr.v.le-fromage, text: le fromage, pos: noun, gender: m, plural: les fromages, ipa: lə.fʁɔ.maʒ, syllables: [le, fro, mage], stress: 2, emoji: "🧀", examples: [fr.s.j-aime-le-fromage]}
+- {id: fr.v.la-pomme, text: la pomme, pos: noun, gender: f, plural: les pommes, ipa: la.pɔm, syllables: [la, pomme], stress: 1, emoji: "🍎", examples: [fr.s.un-kilo-de-pommes]}
+- {id: fr.v.le-sandwich, text: le sandwich, pos: noun, gender: m, plural: les sandwichs, ipa: lə.sɑ̃d.witʃ, syllables: [le, sand, wich], stress: 2, emoji: "🥪", examples: [fr.s.un-sandwich-au-fromage]}
+- {id: fr.v.la-salade, text: la salade, pos: noun, gender: f, plural: les salades, ipa: la.sa.lad, syllables: [la, sa, lade], stress: 2, emoji: "🥗", examples: [fr.s.une-salade-sans-viande]}
+- {id: fr.v.le-poulet, text: le poulet, pos: noun, gender: m, ipa: lə.pu.lɛ, syllables: [le, pou, let], stress: 2, emoji: "🍗", examples: [fr.s.le-poulet-avec-des-frites]}
+- {id: fr.v.le-poisson, text: le poisson, pos: noun, gender: m, plural: les poissons, ipa: lə.pwa.sɔ̃, syllables: [le, pois, son], stress: 2, emoji: "🐟", examples: [fr.s.je-ne-mange-pas-de-viande]}
+- {id: fr.v.la-viande, text: la viande, pos: noun, gender: f, ipa: la.vjɑ̃d, syllables: [la, viande], stress: 1, emoji: "🥩", examples: [fr.s.je-ne-mange-pas-de-viande, fr.s.une-salade-sans-viande]}
+- {id: fr.v.les-frites, text: les frites, pos: noun, gender: f, ipa: le.fʁit, syllables: [les, frites], stress: 1, emoji: "🍟", examples: [fr.s.le-poulet-avec-des-frites]}
+- {id: fr.v.le-gateau, text: le gâteau, pos: noun, gender: m, plural: les gâteaux, ipa: lə.ɡa.to, syllables: [le, gâ, teau], stress: 2, emoji: "🍰", examples: [fr.s.un-gateau-au-chocolat]}
+- {id: fr.v.le-chocolat, text: le chocolat, pos: noun, gender: m, ipa: lə.ʃɔ.kɔ.la, syllables: [le, cho, co, lat], stress: 3, emoji: "🍫", examples: [fr.s.un-gateau-au-chocolat]}
+- {id: fr.v.je-mange, text: je mange, pos: expression, ipa: ʒə.mɑ̃ʒ, syllables: [je, mange], stress: 1, emoji: "🍽️", examples: [fr.s.je-mange-du-pain], related: [fr.v.je-bois]}
+- {id: fr.v.je-bois, text: je bois, pos: expression, ipa: ʒə.bwa, syllables: [je, bois], stress: 1, emoji: "🥤", examples: [fr.s.je-bois-de-l-eau], related: [fr.v.je-mange]}
+- {id: fr.v.j-aime, text: j'aime, pos: expression, ipa: ʒɛm, syllables: [j'aime], stress: 0, emoji: "❤️", examples: [fr.s.j-aime-le-fromage]}
+- {id: fr.v.j-ai-faim, text: j'ai faim, pos: expression, ipa: ʒe.fɛ̃, syllables: [j'ai, faim], stress: 1, emoji: "😋", examples: [fr.s.j-ai-faim-et-soif], related: [fr.v.j-ai-soif]}
+- {id: fr.v.j-ai-soif, text: j'ai soif, pos: expression, ipa: ʒe.swaf, syllables: [j'ai, soif], stress: 1, emoji: "🥵", examples: [fr.s.j-ai-faim-et-soif], related: [fr.v.j-ai-faim]}
+- {id: fr.v.avec, text: avec, pos: preposition, ipa: a.vɛk, syllables: [a, vec], stress: 1, examples: [fr.s.le-poulet-avec-des-frites], related: [fr.v.sans]}
+- {id: fr.v.sans, text: sans, pos: preposition, ipa: sɑ̃, syllables: [sans], stress: 0, examples: [fr.s.un-the-sans-sucre], related: [fr.v.avec]}
+- {id: fr.v.la-carte, text: la carte, pos: noun, gender: f, plural: les cartes, ipa: la.kaʁt, syllables: [la, carte], stress: 1, emoji: "📋", examples: [fr.s.la-carte-svp]}
+- {id: fr.v.l-addition, text: l'addition, pos: noun, gender: f, plural: les additions, ipa: la.di.sjɔ̃, syllables: [l'a, ddi, tion], stress: 2, emoji: "🧾", examples: [fr.s.l-addition-svp]}
+- {id: fr.v.la-table, text: la table, pos: noun, gender: f, plural: les tables, ipa: la.tabl, syllables: [la, table], stress: 1, emoji: "🪑", examples: [fr.s.une-table-pour-deux]}
+- {id: fr.v.le-serveur, text: le serveur, pos: noun, gender: m, plural: les serveurs, feminine: la serveuse, feminine_ipa: la.sɛʁ.vøz, ipa: lə.sɛʁ.vœʁ, syllables: [le, ser, veur], stress: 2, emoji: "🤵", examples: [fr.s.le-serveur-est-gentil]}
+- {id: fr.v.encore, text: encore, pos: adverb, ipa: ɑ̃.kɔʁ, syllables: [en, core], stress: 1, examples: [fr.s.encore-de-l-eau]}
+- {id: fr.v.combien, text: combien, pos: adverb, ipa: kɔ̃.bjɛ̃, syllables: [com, bien], stress: 1, emoji: "💰", examples: [fr.s.c-est-combien, fr.s.ca-coute-combien]}
+- {id: fr.v.ca-coute, text: ça coûte, pos: expression, ipa: sa.kut, syllables: [ça, coûte], stress: 1, examples: [fr.s.ca-coute-combien, fr.s.ca-coute-trois-euros]}
+- {id: fr.v.l-euro, text: l'euro, pos: noun, gender: m, plural: les euros, ipa: lø.ʁo, syllables: [l'eu, ro], stress: 1, emoji: "💶", examples: [fr.s.ca-coute-trois-euros]}
+- {id: fr.v.le-prix, text: le prix, pos: noun, gender: m, plural: les prix, ipa: lə.pʁi, syllables: [le, prix], stress: 1, emoji: "🏷️", examples: [fr.s.quel-est-le-prix]}
+- {id: fr.v.cher, text: cher, pos: adjective, feminine: chère, feminine_ipa: ʃɛʁ, ipa: ʃɛʁ, syllables: [cher], stress: 0, emoji: "💸", examples: [fr.s.c-est-trop-cher, fr.s.ce-n-est-pas-cher]}
+- {id: fr.v.le-marche, text: le marché, pos: noun, gender: m, plural: les marchés, ipa: lə.maʁ.ʃe, syllables: [le, mar, ché], stress: 2, emoji: "🧺", examples: [fr.s.j-achete-au-marche]}
+- {id: fr.v.la-boulangerie, text: la boulangerie, pos: noun, gender: f, plural: les boulangeries, ipa: la.bu.lɑ̃ʒ.ʁi, syllables: [la, bou, lange, rie], stress: 3, emoji: "🥖", examples: [fr.s.a-la-boulangerie]}
+- {id: fr.v.la-baguette, text: la baguette, pos: noun, gender: f, plural: les baguettes, ipa: la.ba.ɡɛt, syllables: [la, ba, guette], stress: 2, emoji: "🥖", examples: [fr.s.une-baguette-svp]}
+- {id: fr.v.le-magasin, text: le magasin, pos: noun, gender: m, plural: les magasins, ipa: lə.ma.ɡa.zɛ̃, syllables: [le, ma, ga, sin], stress: 3, emoji: "🏬", examples: [fr.s.le-magasin-est-ferme]}
+- {id: fr.v.j-achete, text: j'achète, pos: expression, ipa: ʒa.ʃɛt, syllables: [j'a, chète], stress: 1, emoji: "🛒", examples: [fr.s.j-achete-au-marche]}
+- {id: fr.v.payer, text: payer, pos: verb, ipa: pe.je, syllables: [pa, yer], stress: 1, emoji: "💳", examples: [fr.s.je-peux-payer-par-carte]}
+- {id: fr.v.la-carte-bancaire, text: la carte bancaire, pos: noun, gender: f, plural: les cartes bancaires, ipa: la.kaʁt.bɑ̃.kɛʁ, syllables: [la, carte, ban, caire], stress: 3, emoji: "💳", examples: [fr.s.je-peux-payer-par-carte], related: [fr.v.payer]}
+- {id: fr.v.un-kilo, text: un kilo, pos: noun, gender: m, plural: des kilos, ipa: œ̃.ki.lo, syllables: [un, ki, lo], stress: 2, emoji: "⚖️", examples: [fr.s.un-kilo-de-pommes]}

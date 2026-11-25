@@ -1,0 +1,181 @@
+# English overlay for level 5.
+fr.l05:
+  title: Getting around
+  description: Find places, ask the way, use transport, buy tickets and deal with time.
+  goals:
+    - Ask where a place is and understand simple directions
+    - Buy a ticket and talk about how you travel
+    - Ask and tell the time, apologise and ask for help
+fr.l05.u1:
+  title: Places in town
+  description: Station, pharmacy, bank and more.
+  tip: '"à" + "le" becomes "au": je vais au supermarché. "à la" stays: je vais à la gare.'
+fr.l05.u1.k1: {title: "Stations and streets"}
+fr.l05.u1.k2: {title: "Shops and services"}
+fr.l05.u1.k3: {title: "Listen: places"}
+fr.l05.u1.k4: {title: "Checkpoint"}
+fr.l05.u2:
+  title: Asking the way
+  description: Where is…? Left, right, straight on.
+  tip: 'Start with "Excusez-moi" before asking a stranger for directions. It''s expected in France.'
+fr.l05.u2.k1: {title: "Where is it?"}
+fr.l05.u2.k2: {title: "Left, right, straight on"}
+fr.l05.u2.k3: {title: "Next to, opposite"}
+fr.l05.u2.k4: {title: "Ask the way"}
+fr.l05.u2.k5: {title: "Checkpoint"}
+fr.l05.u3:
+  title: Transport
+  description: Bus, train, tickets.
+  tip: 'Most transport uses "en": en bus, en train, en voiture. On foot and by bike: à pied, à vélo.'
+fr.l05.u3.k1: {title: "How do you get there?"}
+fr.l05.u3.k2: {title: "Tickets and timetables"}
+fr.l05.u3.k3: {title: "Review"}
+fr.l05.u3.k4: {title: "Checkpoint"}
+fr.l05.u4:
+  title: Time and everyday help
+  description: Telling the time, apologising, asking for help.
+  tip: 'France uses the 24-hour clock for timetables: 15 h = three in the afternoon.'
+fr.l05.u4.k1: {title: "What time is it?"}
+fr.l05.u4.k2: {title: "Morning, afternoon, evening"}
+fr.l05.u4.k3: {title: "Can you help me?"}
+fr.l05.u4.k4: {title: "Everyday phrases"}
+fr.l05.u4.k5: {title: "Checkpoint"}
+
+fr.v.la-gare: {gloss: ["the station", "the train station", "station", "railway station"]}
+fr.v.le-metro: {gloss: ["the metro", "the underground", "the subway", "metro"]}
+fr.v.l-arret-de-bus: {gloss: ["the bus stop", "bus stop"]}
+fr.v.la-pharmacie: {gloss: ["the pharmacy", "the chemist's", "pharmacy", "chemist"], usage: "Look for the green cross. Pharmacists in France give basic health advice."}
+fr.v.la-banque: {gloss: ["the bank", "bank"]}
+fr.v.le-supermarche: {gloss: ["the supermarket", "supermarket"]}
+fr.v.l-hopital: {gloss: ["the hospital", "hospital"], note: "Plural: les hôpitaux."}
+fr.v.la-rue: {gloss: ["the street", "street", "the road"]}
+fr.v.l-hotel: {gloss: ["the hotel", "hotel"], note: "The h is silent. L'hôtel de ville is the town hall, not a hotel."}
+fr.v.ou: {gloss: ["where"], note: "With an accent: où (where). Without: ou (or)."}
+fr.v.je-cherche: {gloss: ["I'm looking for", "I am looking for", "I look for", "I'm searching for"]}
+fr.v.a-gauche: {gloss: ["on the left", "to the left", "left"]}
+fr.v.a-droite: {gloss: ["on the right", "to the right", "right"]}
+fr.v.tout-droit: {gloss: ["straight on", "straight ahead", "straight"], note: "Don't confuse with à droite (to the right)."}
+fr.v.pres: {gloss: ["near", "close", "nearby"], usage: "près de + place: près de la gare."}
+fr.v.loin: {gloss: ["far", "far away"], usage: "loin de + place: loin d'ici."}
+fr.v.a-cote-de: {gloss: ["next to", "beside"]}
+fr.v.en-face-de: {gloss: ["opposite", "across from", "facing"]}
+fr.v.tournez: {gloss: ["turn"], usage: "Polite instruction (vous form). Informal: tourne."}
+fr.v.le-plan: {gloss: ["the map", "the plan", "map"], usage: "A town or metro map. A country map is une carte."}
+fr.v.le-bus: {gloss: ["the bus", "bus"]}
+fr.v.le-train: {gloss: ["the train", "train"]}
+fr.v.le-taxi: {gloss: ["the taxi", "taxi", "the cab"]}
+fr.v.la-voiture: {gloss: ["the car", "car"]}
+fr.v.le-velo: {gloss: ["the bike", "the bicycle", "bike", "bicycle"]}
+fr.v.a-pied: {gloss: ["on foot", "walking"]}
+fr.v.le-billet: {gloss: ["the ticket", "ticket", "the banknote"], usage: "A travel or show ticket. For the bus or metro, also un ticket."}
+fr.v.un-aller-retour: {gloss: ["a return ticket", "a round trip", "a return"], usage: "One way only: un aller simple."}
+fr.v.je-vais: {gloss: ["I go", "I'm going", "I am going"]}
+fr.v.partir: {gloss: ["to leave", "to depart", "leave"]}
+fr.v.arriver: {gloss: ["to arrive", "to come", "arrive"]}
+fr.v.l-heure: {gloss: ["the time", "the hour", "time", "hour"]}
+fr.v.a-quelle-heure: {gloss: ["at what time", "what time"]}
+fr.v.midi: {gloss: ["noon", "midday", "lunchtime"], note: "Midnight is minuit."}
+fr.v.le-matin: {gloss: ["the morning", "morning", "in the morning"]}
+fr.v.l-apres-midi: {gloss: ["the afternoon", "afternoon", "in the afternoon"]}
+fr.v.le-soir: {gloss: ["the evening", "evening", "in the evening"]}
+fr.v.maintenant: {gloss: ["now"]}
+fr.v.en-retard: {gloss: ["late", "delayed"], usage: "For people and transport: Le train est en retard."}
+fr.v.desole: {gloss: ["sorry"], note: "A woman writes désolée; it sounds the same. Stronger than pardon."}
+fr.v.je-peux: {gloss: ["I can", "can I", "may I"], usage: "In a question it means can I / may I: Je peux entrer ?"}
+fr.v.vous-pouvez: {gloss: ["you can", "can you", "could you"], usage: "Polite request: Vous pouvez m'aider ? (Can you help me?)"}
+
+fr.s.ou-est-la-gare: {tr: "Where is the station, please?", alt: ["Where's the station, please?", "Where is the train station, please?", "Excuse me, where is the station?"]}
+fr.s.je-prends-le-metro: {tr: "I take the metro.", alt: ["I'm taking the metro.", "I take the underground.", "I take the subway."]}
+fr.s.l-arret-de-bus-est-pres: {tr: "The bus stop is very close.", alt: ["The bus stop is nearby.", "The bus stop is close by.", "The bus stop is near."]}
+fr.s.je-cherche-une-pharmacie: {tr: "I'm looking for a pharmacy.", alt: ["I am looking for a pharmacy.", "I'm looking for a chemist's."]}
+fr.s.la-banque-est-en-face: {tr: "The bank is opposite the post office.", alt: ["The bank is across from the post office.", "The bank is in front of the post office."]}
+fr.s.le-supermarche-est-a-cote: {tr: "The supermarket is next to the station.", alt: ["The supermarket is beside the station."]}
+fr.s.l-hopital-est-loin: {tr: "Is the hospital far?", alt: ["Is the hospital far away?"]}
+fr.s.c-est-la-deuxieme-rue: {tr: "It's the second street on the right.", alt: ["It is the second street on the right.", "It's the second road on the right.", "It's the second street to the right."]}
+fr.s.l-hotel-est-pres-de-la-gare: {tr: "The hotel is near the station.", alt: ["The hotel is close to the station."]}
+fr.s.tournez-a-gauche: {tr: "Turn left, then go straight on.", alt: ["Turn left, then continue straight ahead.", "Turn left, then keep going straight."]}
+fr.s.continuez-tout-droit: {tr: "Go straight on.", alt: ["Continue straight on.", "Keep going straight.", "Continue straight ahead."]}
+fr.s.c-est-loin-d-ici: {tr: "Is it far from here?", alt: ["Is it a long way from here?"]}
+fr.s.vous-avez-un-plan: {tr: "Do you have a map of the town?", alt: ["Do you have a map of the city?", "Have you got a map of the town?", "Have you got a map of the city?"]}
+fr.s.je-prends-le-bus: {tr: "I take the bus to go to work.", alt: ["I take the bus to work.", "I take the bus to get to work."]}
+fr.s.le-train-part-a-dix-heures: {tr: "The train leaves at ten o'clock.", alt: ["The train leaves at 10 o'clock.", "The train departs at ten.", "The train leaves at ten."]}
+fr.s.je-prends-un-taxi: {tr: "I'm taking a taxi to the airport.", alt: ["I take a taxi to the airport.", "I'll take a taxi to the airport."]}
+fr.s.en-voiture-ou-a-pied: {tr: "Are you going by car or on foot?", alt: ["Are you going there by car or on foot?", "By car or on foot?"]}
+fr.s.je-vais-au-travail-a-velo: {tr: "I go to work by bike.", alt: ["I cycle to work.", "I go to work by bicycle.", "I ride my bike to work."]}
+fr.s.un-billet-pour-paris: {tr: "A ticket to Paris, please.", alt: ["A ticket for Paris, please.", "One ticket to Paris, please."]}
+fr.s.un-aller-retour-pour-lyon: {tr: "A return ticket to Lyon, please.", alt: ["A round trip to Lyon, please.", "A return to Lyon, please."]}
+fr.s.le-bus-arrive: {tr: "The bus is coming now.", alt: ["The bus is arriving now.", "The bus arrives now."]}
+fr.s.quelle-heure-est-il: {tr: "What time is it?", alt: ["What's the time?"]}
+fr.s.a-quelle-heure-part-le-train: {tr: "What time does the train leave?", alt: ["At what time does the train leave?", "When does the train leave?"]}
+fr.s.on-mange-a-midi: {tr: "We eat at noon.", alt: ["We eat at midday.", "We have lunch at noon."], note: "On often means we in everyday speech."}
+fr.s.le-matin-je-bois-du-cafe: {tr: "In the morning, I drink coffee.", alt: ["In the morning I drink coffee.", "I drink coffee in the morning."]}
+fr.s.cet-apres-midi: {tr: "This afternoon, I'm going to the bank.", alt: ["This afternoon I'm going to the bank.", "I'm going to the bank this afternoon."]}
+fr.s.ce-soir-je-reste: {tr: "This evening, I'm staying at home.", alt: ["Tonight, I'm staying at home.", "Tonight I'm staying home.", "This evening I'm staying home."]}
+fr.s.le-train-est-en-retard: {tr: "The train is late.", alt: ["The train is delayed."]}
+fr.s.desole-je-suis-en-retard: {tr: "Sorry, I'm late.", alt: ["Sorry, I am late.", "I'm sorry, I'm late."]}
+fr.s.je-peux-vous-aider: {tr: "Can I help you?", alt: ["May I help you?"]}
+fr.s.vous-pouvez-m-aider: {tr: "Can you help me, please?", alt: ["Could you help me, please?"]}
+fr.s.vous-pouvez-repeter: {tr: "Can you repeat that, please?", alt: ["Could you repeat, please?", "Can you repeat, please?", "Could you say that again, please?"]}
+
+fr.g.aller-a:
+  title: "Going places: aller à"
+  summary: je vais à la gare, au marché.
+  body: |
+    **Aller** (to go) is irregular:
+
+    | | |
+    |---|---|
+    | je **vais** | I go / I'm going |
+    | tu **vas** | you go |
+    | il / elle / on **va** | he / she goes, we go |
+    | vous **allez** | you go (formal or plural) |
+
+    **à** combines with **le** and **les**:
+
+    - à + la gare → **à la** gare
+    - à + l'hôtel → **à l'**hôtel
+    - à + le marché → **au** marché
+    - à + les toilettes → **aux** toilettes
+fr.g.place-prepositions:
+  title: Where things are
+  summary: près de, loin de, à côté de, en face de.
+  body: |
+    These expressions end in **de**, which combines like *à*:
+
+    - près **de la** gare · près **du** marché (de + le = **du**)
+    - à côté **de l'**hôtel
+    - en face **des** magasins (de + les = **des**)
+
+    Without a place after them, drop *de*: *C'est près.* · *C'est loin ?*
+fr.g.imperative-directions:
+  title: Giving directions
+  summary: tournez, continuez, prenez.
+  body: |
+    Instructions use the verb without a subject. With strangers use the **vous** form:
+
+    - **Tournez** à gauche. → *Turn left.*
+    - **Continuez** tout droit. → *Go straight on.*
+    - **Prenez** la deuxième rue à droite. → *Take the second street on the right.*
+
+    With friends: tourne, continue, prends.
+fr.g.telling-time:
+  title: Telling the time
+  summary: Il est … heures.
+  body: |
+    - **Quelle heure est-il ?** → *What time is it?*
+    - Il est **une heure** · il est **deux heures** · il est **onze heures**.
+    - Il est **midi** (noon) · il est **minuit** (midnight).
+    - **À** dix heures = *at* ten o'clock.
+
+    Timetables use the 24-hour clock and write **h**: *15 h 30* = quinze heures trente (3:30 p.m.).
+fr.g.pouvoir:
+  title: "Can: je peux, vous pouvez"
+  summary: Ask for permission and for help.
+  body: |
+    **Pouvoir** (can) + a verb in the infinitive:
+
+    - **Je peux** payer par carte ? → *Can I pay by card?*
+    - **Vous pouvez** m'aider ? → *Can you help me?*
+    - **Vous pouvez** répéter ? → *Can you repeat?*
+
+    A raised voice at the end makes it a polite question. No extra word is needed.

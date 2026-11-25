@@ -1,0 +1,45 @@
+id: fr.l04
+ordinal: 4
+stage: 1
+cefr: A1.2
+units:
+  - id: fr.l04.u1
+    grammar: [fr.g.je-voudrais]
+    lessons:
+      - {id: fr.l04.u1.k1, kind: learn, vocab: [fr.v.le-cafe, fr.v.le-the, fr.v.l-eau, fr.v.le-lait, fr.v.le-sucre],
+         sentences: [fr.s.un-cafe-au-lait, fr.s.un-the-sans-sucre, fr.s.une-carafe-d-eau]}
+      - {id: fr.l04.u1.k2, kind: learn, vocab: [fr.v.le-croissant, fr.v.le-pain, fr.v.le-jus-d-orange, fr.v.je-voudrais, fr.v.je-prends],
+         sentences: [fr.s.deux-croissants, fr.s.je-voudrais-un-croissant, fr.s.je-prends-un-jus]}
+      - {id: fr.l04.u1.k3, kind: speaking, sentences: [fr.s.un-cafe-au-lait, fr.s.je-voudrais-un-croissant, fr.s.un-the-sans-sucre, fr.s.deux-croissants]}
+      - {id: fr.l04.u1.k4, kind: checkpoint}
+  - id: fr.l04.u2
+    grammar: [fr.g.partitive, fr.g.aimer-article]
+    lessons:
+      - {id: fr.l04.u2.k1, kind: learn, vocab: [fr.v.le-fromage, fr.v.la-pomme, fr.v.le-sandwich, fr.v.la-salade, fr.v.le-gateau, fr.v.le-chocolat],
+         sentences: [fr.s.j-aime-le-fromage, fr.s.un-sandwich-au-fromage, fr.s.un-gateau-au-chocolat]}
+      - {id: fr.l04.u2.k2, kind: learn, vocab: [fr.v.le-poulet, fr.v.le-poisson, fr.v.la-viande, fr.v.les-frites, fr.v.avec, fr.v.sans],
+         sentences: [fr.s.le-poulet-avec-des-frites, fr.s.une-salade-sans-viande, fr.s.je-ne-mange-pas-de-viande, fr.s.je-n-aime-pas-le-poisson]}
+      - {id: fr.l04.u2.k3, kind: learn, vocab: [fr.v.je-mange, fr.v.je-bois, fr.v.j-aime, fr.v.j-ai-faim, fr.v.j-ai-soif],
+         sentences: [fr.s.je-mange-du-pain, fr.s.je-bois-de-l-eau, fr.s.j-ai-faim-et-soif]}
+      - {id: fr.l04.u2.k4, kind: listening}
+      - {id: fr.l04.u2.k5, kind: checkpoint}
+  - id: fr.l04.u3
+    grammar: [fr.g.je-voudrais]
+    lessons:
+      - {id: fr.l04.u3.k1, kind: learn, vocab: [fr.v.la-table, fr.v.la-carte, fr.v.le-serveur, fr.v.encore],
+         sentences: [fr.s.une-table-pour-deux, fr.s.la-carte-svp, fr.s.le-serveur-est-gentil, fr.s.encore-de-l-eau]}
+      - {id: fr.l04.u3.k2, kind: practice, vocab: [fr.v.l-addition, fr.v.la-carte-bancaire, fr.v.payer, fr.v.je-prends],
+         sentences: [fr.s.l-addition-svp, fr.s.je-peux-payer-par-carte, fr.s.le-poulet-avec-des-frites]}
+      - {id: fr.l04.u3.k3, kind: speaking, sentences: [fr.s.une-table-pour-deux, fr.s.la-carte-svp, fr.s.l-addition-svp, fr.s.je-peux-payer-par-carte]}
+      - {id: fr.l04.u3.k4, kind: checkpoint}
+  - id: fr.l04.u4
+    grammar: [fr.g.prices]
+    lessons:
+      - {id: fr.l04.u4.k1, kind: learn, vocab: [fr.v.combien, fr.v.ca-coute, fr.v.l-euro, fr.v.le-prix, fr.v.cher],
+         sentences: [fr.s.c-est-combien, fr.s.ca-coute-trois-euros, fr.s.quel-est-le-prix, fr.s.c-est-trop-cher, fr.s.ce-n-est-pas-cher]}
+      - {id: fr.l04.u4.k2, kind: learn, vocab: [fr.v.le-marche, fr.v.la-boulangerie, fr.v.la-baguette, fr.v.le-magasin, fr.v.j-achete, fr.v.un-kilo],
+         sentences: [fr.s.j-achete-au-marche, fr.s.a-la-boulangerie, fr.s.une-baguette-svp, fr.s.le-magasin-est-ferme, fr.s.un-kilo-de-pommes]}
+      - {id: fr.l04.u4.k3, kind: review}
+      - {id: fr.l04.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

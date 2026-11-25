@@ -1,0 +1,47 @@
+id: fr.l05
+ordinal: 5
+stage: 1
+cefr: A2.1
+units:
+  - id: fr.l05.u1
+    grammar: [fr.g.aller-a]
+    lessons:
+      - {id: fr.l05.u1.k1, kind: learn, vocab: [fr.v.la-gare, fr.v.l-arret-de-bus, fr.v.le-metro, fr.v.l-hotel, fr.v.la-rue],
+         sentences: [fr.s.je-prends-le-metro, fr.s.l-hotel-est-pres-de-la-gare, fr.s.c-est-la-deuxieme-rue]}
+      - {id: fr.l05.u1.k2, kind: learn, vocab: [fr.v.la-pharmacie, fr.v.la-banque, fr.v.le-supermarche, fr.v.l-hopital],
+         sentences: [fr.s.je-cherche-une-pharmacie, fr.s.la-banque-est-en-face, fr.s.le-supermarche-est-a-cote, fr.s.l-hopital-est-loin]}
+      - {id: fr.l05.u1.k3, kind: listening}
+      - {id: fr.l05.u1.k4, kind: checkpoint}
+  - id: fr.l05.u2
+    grammar: [fr.g.place-prepositions, fr.g.imperative-directions]
+    lessons:
+      - {id: fr.l05.u2.k1, kind: learn, vocab: [fr.v.ou, fr.v.je-cherche, fr.v.le-plan, fr.v.pres, fr.v.loin],
+         sentences: [fr.s.ou-est-la-gare, fr.s.je-cherche-une-pharmacie, fr.s.vous-avez-un-plan, fr.s.c-est-loin-d-ici, fr.s.l-arret-de-bus-est-pres]}
+      - {id: fr.l05.u2.k2, kind: learn, vocab: [fr.v.a-gauche, fr.v.a-droite, fr.v.tout-droit, fr.v.tournez],
+         sentences: [fr.s.tournez-a-gauche, fr.s.continuez-tout-droit, fr.s.c-est-la-deuxieme-rue]}
+      - {id: fr.l05.u2.k3, kind: learn, vocab: [fr.v.a-cote-de, fr.v.en-face-de, fr.v.pres, fr.v.la-banque],
+         sentences: [fr.s.le-supermarche-est-a-cote, fr.s.la-banque-est-en-face, fr.s.l-hotel-est-pres-de-la-gare]}
+      - {id: fr.l05.u2.k4, kind: speaking, sentences: [fr.s.ou-est-la-gare, fr.s.tournez-a-gauche, fr.s.c-est-loin-d-ici, fr.s.vous-pouvez-m-aider]}
+      - {id: fr.l05.u2.k5, kind: checkpoint}
+  - id: fr.l05.u3
+    grammar: [fr.g.aller-a]
+    lessons:
+      - {id: fr.l05.u3.k1, kind: learn, vocab: [fr.v.le-bus, fr.v.le-train, fr.v.le-taxi, fr.v.la-voiture, fr.v.le-velo, fr.v.a-pied],
+         sentences: [fr.s.je-prends-le-bus, fr.s.je-prends-un-taxi, fr.s.en-voiture-ou-a-pied, fr.s.je-vais-au-travail-a-velo]}
+      - {id: fr.l05.u3.k2, kind: learn, vocab: [fr.v.le-billet, fr.v.un-aller-retour, fr.v.je-vais, fr.v.partir, fr.v.arriver],
+         sentences: [fr.s.un-billet-pour-paris, fr.s.un-aller-retour-pour-lyon, fr.s.le-train-part-a-dix-heures, fr.s.le-bus-arrive]}
+      - {id: fr.l05.u3.k3, kind: review}
+      - {id: fr.l05.u3.k4, kind: checkpoint}
+  - id: fr.l05.u4
+    grammar: [fr.g.telling-time, fr.g.pouvoir]
+    lessons:
+      - {id: fr.l05.u4.k1, kind: learn, vocab: [fr.v.l-heure, fr.v.a-quelle-heure, fr.v.midi, fr.v.maintenant, fr.v.en-retard],
+         sentences: [fr.s.quelle-heure-est-il, fr.s.a-quelle-heure-part-le-train, fr.s.on-mange-a-midi, fr.s.le-train-est-en-retard]}
+      - {id: fr.l05.u4.k2, kind: learn, vocab: [fr.v.le-matin, fr.v.l-apres-midi, fr.v.le-soir, fr.v.desole],
+         sentences: [fr.s.le-matin-je-bois-du-cafe, fr.s.cet-apres-midi, fr.s.ce-soir-je-reste, fr.s.desole-je-suis-en-retard]}
+      - {id: fr.l05.u4.k3, kind: learn, vocab: [fr.v.je-peux, fr.v.vous-pouvez, fr.v.desole, fr.v.je-cherche],
+         sentences: [fr.s.je-peux-vous-aider, fr.s.vous-pouvez-m-aider, fr.s.vous-pouvez-repeter]}
+      - {id: fr.l05.u4.k4, kind: speaking, sentences: [fr.s.desole-je-suis-en-retard, fr.s.a-quelle-heure-part-le-train, fr.s.vous-pouvez-repeter, fr.s.je-peux-vous-aider]}
+      - {id: fr.l05.u4.k5, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

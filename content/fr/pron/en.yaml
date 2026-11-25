@@ -154,3 +154,92 @@ entries:
   fr.v.marron: {respelling: ma-ROHN}
   fr.v.long: {respelling: LOHN, stress: "Feminine longue: LOHNG."}
   fr.v.court: {respelling: KOOR, stress: "Feminine courte: KOORT."}
+  # --- level 4
+  fr.v.le-cafe: {respelling: luh ka-FAY}
+  fr.v.le-the: {respelling: luh TAY}
+  fr.v.l-eau: {respelling: LOH}
+  fr.v.le-jus-d-orange: {respelling: luh zhew do-RAHNZH}
+  fr.v.le-lait: {respelling: luh LEH}
+  fr.v.le-croissant: {respelling: luh krwah-SAHN}
+  fr.v.le-pain: {respelling: luh PAN}
+  fr.v.le-sucre: {respelling: luh SEWKR}
+  fr.v.je-voudrais: {respelling: zhuh voo-DREH}
+  fr.v.je-prends: {respelling: zhuh PRAHN}
+  fr.v.le-fromage: {respelling: luh fro-MAHZH}
+  fr.v.la-pomme: {respelling: la PUM}
+  fr.v.le-sandwich: {respelling: luh sahnd-WEECH}
+  fr.v.la-salade: {respelling: la sa-LAD}
+  fr.v.le-poulet: {respelling: luh poo-LEH}
+  fr.v.le-poisson: {respelling: luh pwah-SOHN}
+  fr.v.la-viande: {respelling: la VYAHND}
+  fr.v.les-frites: {respelling: lay FREET}
+  fr.v.le-gateau: {respelling: luh ga-TOH}
+  fr.v.le-chocolat: {respelling: luh sho-ko-LA}
+  fr.v.je-mange: {respelling: zhuh MAHNZH}
+  fr.v.je-bois: {respelling: zhuh BWAH}
+  fr.v.j-aime: {respelling: ZHEM}
+  fr.v.j-ai-faim: {respelling: zhay FAN}
+  fr.v.j-ai-soif: {respelling: zhay SWAF}
+  fr.v.avec: {respelling: a-VEK}
+  fr.v.sans: {respelling: SAHN}
+  fr.v.la-carte: {respelling: la KART}
+  fr.v.l-addition: {respelling: la-dee-SYOHN}
+  fr.v.la-table: {respelling: la TABL}
+  fr.v.le-serveur: {respelling: luh sair-VUR, stress: "Feminine serveuse: sair-VUHZ."}
+  fr.v.encore: {respelling: ahn-KOR}
+  fr.v.combien: {respelling: kohn-BYAN}
+  fr.v.ca-coute: {respelling: sa KOOT}
+  fr.v.l-euro: {respelling: luh-ROH}
+  fr.v.le-prix: {respelling: luh PREE}
+  fr.v.cher: {respelling: SHAIR}
+  fr.v.le-marche: {respelling: luh mar-SHAY}
+  fr.v.la-boulangerie: {respelling: la boo-lahnzh-REE}
+  fr.v.la-baguette: {respelling: la ba-GET}
+  fr.v.le-magasin: {respelling: luh ma-ga-ZAN}
+  fr.v.j-achete: {respelling: zha-SHET}
+  fr.v.payer: {respelling: pay-YAY}
+  fr.v.la-carte-bancaire: {respelling: la kart bahn-KAIR}
+  fr.v.un-kilo: {respelling: uhn kee-LOH}
+  # --- level 5
+  fr.v.la-gare: {respelling: la GAR}
+  fr.v.le-metro: {respelling: luh may-TROH}
+  fr.v.l-arret-de-bus: {respelling: la-REH duh BEWSS}
+  fr.v.la-pharmacie: {respelling: la far-ma-SEE}
+  fr.v.la-banque: {respelling: la BAHNK}
+  fr.v.le-supermarche: {respelling: luh sew-pair-mar-SHAY}
+  fr.v.l-hopital: {respelling: lo-pee-TAL}
+  fr.v.la-rue: {respelling: la REW}
+  fr.v.l-hotel: {respelling: lo-TEL}
+  fr.v.ou: {respelling: OO}
+  fr.v.je-cherche: {respelling: zhuh SHAIRSH}
+  fr.v.a-gauche: {respelling: ah GOHSH}
+  fr.v.a-droite: {respelling: ah DRWAT}
+  fr.v.tout-droit: {respelling: too DRWAH}
+  fr.v.pres: {respelling: PREH}
+  fr.v.loin: {respelling: LWAN}
+  fr.v.a-cote-de: {respelling: ah koh-TAY duh}
+  fr.v.en-face-de: {respelling: ahn FASS duh}
+  fr.v.tournez: {respelling: toor-NAY}
+  fr.v.le-plan: {respelling: luh PLAHN}
+  fr.v.le-bus: {respelling: luh BEWSS}
+  fr.v.le-train: {respelling: luh TRAN}
+  fr.v.le-taxi: {respelling: luh tak-SEE}
+  fr.v.la-voiture: {respelling: la vwah-TEWR}
+  fr.v.le-velo: {respelling: luh vay-LOH}
+  fr.v.a-pied: {respelling: ah PYAY}
+  fr.v.le-billet: {respelling: luh bee-YEH}
+  fr.v.un-aller-retour: {respelling: uhn na-lay ruh-TOOR}
+  fr.v.je-vais: {respelling: zhuh VEH}
+  fr.v.partir: {respelling: par-TEER}
+  fr.v.arriver: {respelling: a-ree-VAY}
+  fr.v.l-heure: {respelling: LUR}
+  fr.v.a-quelle-heure: {respelling: ah keh-LUR}
+  fr.v.midi: {respelling: mee-DEE}
+  fr.v.le-matin: {respelling: luh ma-TAN}
+  fr.v.l-apres-midi: {respelling: la-preh mee-DEE}
+  fr.v.le-soir: {respelling: luh SWAHR}
+  fr.v.maintenant: {respelling: mant-NAHN}
+  fr.v.en-retard: {respelling: ahn ruh-TAR}
+  fr.v.desole: {respelling: day-zo-LAY}
+  fr.v.je-peux: {respelling: zhuh PUH}
+  fr.v.vous-pouvez: {respelling: voo poo-VAY}
