@@ -1,0 +1,394 @@
+# Transport, directions and hotels.
+- id: fr.sc.ask-directions-station
+  category: transport
+  cefr: A2.1
+  unlock_level: 5
+  setting: street
+  characters: [{id: passerby, voice: f}]
+  vocab: [fr.v.excusez-moi, fr.v.ou, fr.v.la-gare, fr.v.a-gauche, fr.v.a-droite, fr.v.tout-droit, fr.v.loin, fr.v.a-pied]
+  grammar: [fr.g.imperative-directions, fr.g.place-prepositions]
+  objectives: [attention, ask, distance, thanks]
+  start: t1
+  turns:
+    - id: t1
+      by: passerby
+      say: "Oui ?"
+      replies:
+        - id: ask
+          objective: ask
+          next: t2
+          accept: ["Excusez-moi, où est la gare, s'il vous plaît ?", "Pardon, je cherche la gare.", "Bonjour, la gare, s'il vous plaît ?", "Où est la gare ?"]
+          keywords: [[gare]]
+    - id: t2
+      by: passerby
+      say: "La gare ? Continuez tout droit, puis tournez à gauche après la banque."
+      replies:
+        - id: check
+          objective: attention
+          next: t3
+          accept: ["Tout droit, puis à gauche ?", "D'accord, à gauche après la banque ?", "Pardon, vous pouvez répéter ?", "À gauche après la banque ?"]
+          keywords: [[gauche, repeter, banque]]
+    - id: t3
+      by: passerby
+      say: "C'est ça ! À gauche après la banque."
+      replies:
+        - id: far
+          objective: distance
+          next: t4
+          accept: ["C'est loin ?", "C'est loin d'ici ?", "C'est loin à pied ?", "On peut y aller à pied ?"]
+          keywords: [[loin, pied]]
+    - id: t4
+      by: passerby
+      say: "Non, c'est à cinq minutes à pied."
+      replies:
+        - id: thanks
+          objective: thanks
+          next: end
+          accept: ["Merci beaucoup, madame !", "Super, merci beaucoup !", "Merci, bonne journée !", "Merci !"]
+          keywords: [[merci]]
+    - {id: end, by: passerby, say: "Je vous en prie. Bon voyage !", end: true}
+
+- id: fr.sc.train-ticket
+  category: transport
+  cefr: A2.1
+  unlock_level: 5
+  setting: station_counter
+  characters: [{id: agent, voice: m}]
+  vocab: [fr.v.le-billet, fr.v.un-aller-retour, fr.v.le-train, fr.v.a-quelle-heure, fr.v.partir, fr.v.payer]
+  grammar: [fr.g.telling-time, fr.g.je-voudrais]
+  objectives: [destination, ticket_type, time, pay]
+  start: t1
+  turns:
+    - id: t1
+      by: agent
+      say: "Bonjour, je vous écoute."
+      replies:
+        - id: lyon
+          objective: destination
+          next: t2
+          accept: ["Bonjour, je voudrais un billet pour Lyon, s'il vous plaît.", "Un billet pour Lyon, s'il vous plaît.", "Bonjour, un billet pour *, s'il vous plaît.", "Je voudrais un billet pour *."]
+          keywords: [[billet, pour]]
+    - id: t2
+      by: agent
+      say: "Un aller simple ou un aller-retour ?"
+      replies:
+        - id: return
+          objective: ticket_type
+          next: t3
+          accept: ["Un aller-retour, s'il vous plaît.", "Aller-retour, s'il vous plaît.", "Un aller et retour."]
+          keywords: [[retour]]
+        - id: single
+          objective: ticket_type
+          next: t3
+          accept: ["Un aller simple, s'il vous plaît.", "Aller simple.", "Juste l'aller."]
+          keywords: [[simple, aller]]
+    - id: t3
+      by: agent
+      say: "Pour quel jour ?"
+      replies:
+        - id: day
+          next: t4
+          accept: ["Pour aujourd'hui.", "Pour demain.", "Pour samedi.", "Pour *, s'il vous plaît.", "Aujourd'hui, s'il vous plaît."]
+          keywords: [[aujourd'hui, demain, lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche]]
+    - id: t4
+      by: agent
+      say: "Il y a un train à dix heures et un train à quatorze heures."
+      replies:
+        - id: ten
+          objective: time
+          next: t5
+          accept: ["Le train de dix heures, s'il vous plaît.", "À dix heures, s'il vous plaît.", "Dix heures, c'est parfait."]
+          keywords: [[dix]]
+        - id: fourteen
+          objective: time
+          next: t5
+          accept: ["Le train de quatorze heures, s'il vous plaît.", "À quatorze heures, s'il vous plaît.", "Quatorze heures."]
+          keywords: [[quatorze, "14"]]
+        - id: when
+          next: t4
+          accept: ["À quelle heure arrive le train ?", "Il arrive à quelle heure ?", "Vous pouvez répéter les heures ?"]
+          keywords: [[arrive, repeter]]
+    - id: t5
+      by: agent
+      say: "Très bien. Ça fait cinquante-huit euros."
+      replies:
+        - id: card
+          objective: pay
+          next: end
+          accept: ["Je peux payer par carte ?", "Par carte, s'il vous plaît.", "Voilà ma carte.", "Je paie par carte."]
+          keywords: [[carte, payer, paie, voila]]
+    - {id: end, by: agent, say: "Voilà votre billet. Le train part du quai trois. Bon voyage !", end: true}
+
+- id: fr.sc.bus-driver
+  category: transport
+  cefr: A2.1
+  unlock_level: 5
+  setting: bus
+  characters: [{id: driver, voice: m}]
+  vocab: [fr.v.le-bus, fr.v.le-billet, fr.v.combien, fr.v.l-arret-de-bus, fr.v.l-hopital]
+  grammar: [fr.g.aller-a]
+  objectives: [check_route, ticket, stop]
+  start: t1
+  turns:
+    - id: t1
+      by: driver
+      say: "Bonjour !"
+      replies:
+        - id: route
+          objective: check_route
+          next: t2
+          accept: ["Bonjour, ce bus va à l'hôpital ?", "Bonjour, vous allez à l'hôpital ?", "Excusez-moi, ce bus va à l'hôpital ?", "Ce bus va au centre-ville ?"]
+          keywords: [[va, allez]]
+    - id: t2
+      by: driver
+      say: "Oui, c'est la ligne douze. Vous avez un ticket ?"
+      replies:
+        - id: buy
+          objective: ticket
+          next: t3
+          accept: ["Non, je voudrais un ticket, s'il vous plaît.", "Non. Un ticket, s'il vous plaît.", "Je peux acheter un ticket ?", "Non, c'est combien ?"]
+          keywords: [[non, acheter, combien]]
+        - id: have
+          objective: ticket
+          next: t4
+          accept: ["Oui, j'ai un ticket.", "Oui, voilà.", "Oui, j'ai un abonnement."]
+          keywords: [[oui, abonnement]]
+    - id: t3
+      by: driver
+      say: "Deux euros, s'il vous plaît."
+      replies:
+        - id: pay
+          next: t4
+          accept: ["Voilà deux euros.", "Voilà.", "Tenez, merci.", "Je peux payer par carte ?"]
+          keywords: [[voila, tenez, carte]]
+    - id: t4
+      by: driver
+      say: "Merci. Asseyez-vous."
+      replies:
+        - id: stop
+          objective: stop
+          next: end
+          accept: ["Vous pouvez me dire quand on arrive à l'hôpital ?", "C'est quel arrêt pour l'hôpital ?", "L'hôpital, c'est dans combien d'arrêts ?"]
+          keywords: [[arret, arrive, quand]]
+        - id: thanks
+          next: end
+          accept: ["Merci !", "Merci beaucoup.", "D'accord, merci."]
+          keywords: [[merci]]
+    - {id: end, by: driver, say: "C'est dans quatre arrêts. Je vous préviens !", end: true}
+
+- id: fr.sc.taxi
+  category: transport
+  cefr: A2.1
+  unlock_level: 5
+  setting: taxi
+  characters: [{id: driver, voice: f}]
+  vocab: [fr.v.le-taxi, fr.v.l-adresse, fr.v.la-rue, fr.v.combien, fr.v.la-carte-bancaire, fr.v.en-retard]
+  grammar: [fr.g.aller-a, fr.g.pouvoir]
+  objectives: [address, time, pay]
+  start: t1
+  turns:
+    - id: t1
+      by: driver
+      say: "Bonjour ! Où est-ce que je vous emmène ?"
+      replies:
+        - id: hotel
+          objective: address
+          next: t2
+          accept: ["Bonjour, à l'hôtel du Parc, s'il vous plaît.", "À la gare, s'il vous plaît.", "À l'aéroport, s'il vous plaît.", "Au *, s'il vous plaît.", "À l'adresse *, s'il vous plaît."]
+          keywords: [[hotel, gare, aeroport, rue, adresse]]
+    - id: t2
+      by: driver
+      say: "Très bien. Il y a beaucoup de circulation ce matin."
+      replies:
+        - id: how_long
+          objective: time
+          next: t3
+          accept: ["On arrive dans combien de temps ?", "C'est long ?", "Combien de temps, environ ?", "On arrive à quelle heure ?"]
+          keywords: [[combien, temps, long, heure]]
+        - id: late
+          objective: time
+          next: t3
+          accept: ["Je suis un peu en retard.", "Je suis pressé.", "Je suis pressée.", "Vous pouvez aller vite, s'il vous plaît ?"]
+          keywords: [[retard, presse, pressee, vite]]
+    - id: t3
+      by: driver
+      say: "Environ vingt minutes. … Et voilà, nous sommes arrivés ! Ça fait trente euros."
+      replies:
+        - id: card
+          objective: pay
+          next: end
+          accept: ["Je peux payer par carte ?", "Par carte, s'il vous plaît.", "Voilà trente euros, merci.", "Vous acceptez la carte bancaire ?"]
+          keywords: [[carte, voila, euros]]
+    - {id: end, by: driver, say: "Bien sûr. Merci, bonne journée !", end: true}
+
+- id: fr.sc.hotel-check-in
+  category: hotel
+  cefr: A2.1
+  unlock_level: 5
+  setting: hotel_reception
+  characters: [{id: receptionist, voice: f}]
+  vocab: [fr.v.l-hotel, fr.v.le-nom, fr.v.le-soir, fr.v.le-matin, fr.v.a-quelle-heure]
+  grammar: [fr.g.telling-time]
+  objectives: [booking, name, breakfast, thanks]
+  start: t1
+  turns:
+    - id: t1
+      by: receptionist
+      say: "Bonsoir et bienvenue à l'hôtel du Parc ! Je peux vous aider ?"
+      replies:
+        - id: booking
+          objective: booking
+          next: t2
+          accept: ["Bonsoir, j'ai une réservation.", "Bonsoir, j'ai réservé une chambre.", "J'ai une réservation, s'il vous plaît.", "Bonsoir, nous avons une réservation."]
+          keywords: [[reservation, reserve]]
+    - id: t2
+      by: receptionist
+      say: "Très bien. À quel nom ?"
+      replies:
+        - id: name
+          objective: name
+          next: t3
+          accept: ["Au nom de *.", "C'est au nom de *.", "*."]
+          keywords: [[nom]]
+    - id: t3
+      by: receptionist
+      say: "Parfait, une chambre pour deux nuits. Voici votre clé : chambre douze, au premier étage."
+      replies:
+        - id: breakfast
+          objective: breakfast
+          next: t4
+          accept: ["Merci. Le petit-déjeuner est à quelle heure ?", "À quelle heure est le petit-déjeuner ?", "Le petit-déjeuner est compris ?"]
+          keywords: [[petit-dejeuner, "petit dejeuner", dejeuner]]
+        - id: wifi
+          objective: breakfast
+          next: t4b
+          accept: ["Merci. Il y a le wifi ?", "Quel est le code wifi ?", "Le wifi, s'il vous plaît ?"]
+          keywords: [[wifi]]
+    - id: t4
+      by: receptionist
+      say: "De sept heures à dix heures, ici à côté de la réception."
+      replies:
+        - id: thanks
+          objective: thanks
+          next: end
+          accept: ["Merci beaucoup. Bonne soirée !", "Parfait, merci !", "D'accord, merci beaucoup."]
+          keywords: [[merci, parfait]]
+    - id: t4b
+      by: receptionist
+      say: "Oui, le code est sur votre clé. Le petit-déjeuner est de sept à dix heures."
+      replies:
+        - id: thanks
+          objective: thanks
+          next: end
+          accept: ["Merci beaucoup. Bonne soirée !", "Parfait, merci !", "Super, merci."]
+          keywords: [[merci, parfait, super]]
+    - {id: end, by: receptionist, say: "Bonne soirée et bon séjour !", end: true}
+
+- id: fr.sc.hotel-towels
+  category: hotel
+  cefr: A2.1
+  unlock_level: 5
+  setting: hotel_phone
+  characters: [{id: reception, voice: m}]
+  vocab: [fr.v.je-voudrais, fr.v.vous-pouvez, fr.v.encore, fr.v.merci-beaucoup]
+  grammar: [fr.g.pouvoir, fr.g.je-voudrais]
+  objectives: [room, request, timing]
+  start: t1
+  turns:
+    - id: t1
+      by: reception
+      say: "Réception, bonsoir !"
+      replies:
+        - id: room
+          objective: room
+          next: t2
+          accept: ["Bonsoir, c'est la chambre douze.", "Bonsoir, ici la chambre douze.", "Bonsoir, je suis dans la chambre *.", "C'est la chambre *."]
+          keywords: [[chambre]]
+    - id: t2
+      by: reception
+      say: "Oui, que puis-je faire pour vous ?"
+      replies:
+        - id: towels
+          objective: request
+          next: t3
+          accept: ["Je voudrais des serviettes, s'il vous plaît.", "Vous pouvez m'apporter des serviettes ?", "Il n'y a pas de serviettes dans la chambre.", "J'ai besoin d'une serviette."]
+          keywords: [[serviette, serviettes]]
+        - id: pillow
+          objective: request
+          next: t3
+          accept: ["Je voudrais un oreiller en plus, s'il vous plaît.", "Vous pouvez m'apporter un oreiller ?", "J'ai besoin d'un autre oreiller."]
+          keywords: [[oreiller]]
+    - id: t3
+      by: reception
+      say: "Bien sûr, quelqu'un monte dans dix minutes."
+      replies:
+        - id: thanks
+          objective: timing
+          next: end
+          accept: ["Merci beaucoup !", "Parfait, merci.", "D'accord, merci beaucoup.", "Super, merci !"]
+          keywords: [[merci, parfait, super]]
+    - {id: end, by: reception, say: "Je vous en prie. Bonne soirée !", end: true}
+
+- id: fr.sc.hotel-problem-room
+  category: hotel
+  cefr: A2.2
+  unlock_level: 5
+  setting: hotel_reception
+  characters: [{id: manager, voice: f}]
+  vocab: [fr.v.excusez-moi, fr.v.desole, fr.v.vous-pouvez, fr.v.je-voudrais, fr.v.maintenant]
+  grammar: [fr.g.ne-pas, fr.g.pouvoir]
+  objectives: [problem, detail, solution, accept]
+  start: t1
+  turns:
+    - id: t1
+      by: manager
+      say: "Bonjour, il y a un souci ?"
+      replies:
+        - id: problem
+          objective: problem
+          next: t2
+          accept: ["Bonjour, il y a un problème dans ma chambre.", "Excusez-moi, il y a un problème avec la chambre.", "Oui, ma chambre a un problème."]
+          keywords: [[probleme, souci]]
+    - id: t2
+      by: manager
+      say: "Ah ! Qu'est-ce qui ne va pas ?"
+      replies:
+        - id: heating
+          objective: detail
+          next: t3
+          accept: ["Le chauffage ne marche pas.", "Il fait très froid, le chauffage ne fonctionne pas.", "Le chauffage est en panne."]
+          keywords: [[chauffage, froid]]
+        - id: noise
+          objective: detail
+          next: t3
+          accept: ["Il y a beaucoup de bruit.", "La chambre est très bruyante.", "C'est trop bruyant, je ne peux pas dormir."]
+          keywords: [[bruit, bruyant, bruyante, dormir]]
+        - id: shower
+          objective: detail
+          next: t3
+          accept: ["La douche ne marche pas.", "Il n'y a pas d'eau chaude.", "La douche est cassée."]
+          keywords: [[douche, eau, chaude]]
+    - id: t3
+      by: manager
+      say: "Je suis vraiment désolée. Je peux vous proposer une autre chambre."
+      replies:
+        - id: change
+          objective: solution
+          next: t4
+          accept: ["Oui, je voudrais changer de chambre, s'il vous plaît.", "Oui, une autre chambre, s'il vous plaît.", "D'accord, je change de chambre.", "Oui, avec plaisir."]
+          keywords: [[oui, changer, autre, "d'accord"]]
+        - id: repair
+          objective: solution
+          next: t4
+          accept: ["Vous pouvez le réparer aujourd'hui ?", "Je préfère rester, vous pouvez réparer ?", "Non, vous pouvez envoyer quelqu'un ?"]
+          keywords: [[reparer, envoyer, quelqu'un]]
+    - id: t4
+      by: manager
+      say: "C'est fait. Et pour nous excuser, le petit-déjeuner est offert demain."
+      replies:
+        - id: thanks
+          objective: accept
+          next: end
+          accept: ["C'est très gentil, merci beaucoup !", "Merci, c'est parfait.", "Super, merci beaucoup !", "Merci beaucoup !"]
+          keywords: [[merci, gentil, parfait]]
+    - {id: end, by: manager, say: "Je vous en prie. Encore désolée pour le dérangement.", end: true}

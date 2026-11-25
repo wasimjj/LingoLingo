@@ -1,0 +1,178 @@
+fr.sc.pharmacy:
+  title: At the pharmacy
+  description: Describe a symptom and understand how to take a medicine.
+  context: You don't feel well. French pharmacists give advice for small health problems, so you can go in without seeing a doctor first.
+  characters: {pharmacist: "Monsieur Lefèvre, the pharmacist"}
+  objectives: {symptom: "Describe your symptom", duration: "Say since when", allergy: "Answer about allergies", instructions: "Check the instructions"}
+  turns:
+    t1: "Hello, can I help you?"
+    t2: "OK. Since when?"
+    t3: "Are you allergic to any medicines?"
+    t4: "Take this medicine: one tablet three times a day, with meals."
+    t5: "Exactly. If it's not better in three days, go and see a doctor."
+    end: "Six euros fifty. Get well soon!"
+  hints:
+    t1: "Say: \"J'ai mal à la tête.\" or \"J'ai mal à la gorge.\""
+    t2: "Use depuis: \"Depuis hier.\" or \"Depuis deux jours.\""
+    t3: "Say: \"Non, je n'ai pas d'allergies.\""
+    t4: "Check: \"Trois fois par jour, pendant les repas ?\""
+    t5: "Thank him and ask the price: \"Merci beaucoup. C'est combien ?\""
+  review_note: '"J''ai mal à…" + body part: j''ai mal à la tête (head), à la gorge (throat), au dos (back), au ventre (stomach).'
+
+fr.sc.doctor-appointment:
+  title: Booking a doctor's appointment
+  description: Phone the surgery to make an appointment.
+  context: You call your doctor's surgery (le cabinet). The secretary answers. Have your name and phone number ready.
+  characters: {secretary: "The surgery secretary"}
+  objectives: {request: "Ask for an appointment", reason: "Say why", slot: "Choose a time", details: "Give your name and number"}
+  turns:
+    t1: "Doctor Martin's surgery, hello!"
+    t2: "What is it for?"
+    t3: "I can offer you tomorrow at ten, or Thursday at 4 p.m."
+    t4: "Noted. Your name and phone number, please?"
+    end: "Thank you, see you soon at the surgery!"
+  hints:
+    t1: "Say: \"Je voudrais prendre rendez-vous, s'il vous plaît.\""
+    t2: "Say: \"J'ai de la fièvre.\" or \"C'est pour un contrôle.\""
+    t3: "Choose: \"Demain à dix heures, c'est parfait.\" or \"Jeudi à seize heures.\""
+    t4: "Say: \"Je m'appelle …, et mon numéro est le …\""
+  review_note: prendre rendez-vous = to make an appointment. Many people now book doctors online too.
+
+fr.sc.bank-account:
+  title: Opening a bank account
+  description: Talk to a bank adviser about opening an account.
+  context: You've just moved to France and need a bank account. You meet an adviser. Banks ask for ID and a "justificatif de domicile" (proof of address).
+  characters: {advisor: "Monsieur Petit, the bank adviser"}
+  objectives: {purpose: "Explain why you came", documents: "Deal with the documents", card: "Answer about the bank card", questions: "Ask a question or finish"}
+  turns:
+    t1: "Hello, have a seat. What can I do for you?"
+    t2: "Very good. Do you have ID and proof of address?"
+    t2b: "It's a document with your address: a bill or your lease. You can bring it later."
+    t3: "Perfect. Would you like a bank card with the account?"
+    t4: "The card costs two euros a month. You'll receive it by post in a week. Do you have any questions?"
+    end: "Very good. Welcome to our bank!"
+  hints:
+    t1: "Say: \"Je voudrais ouvrir un compte, s'il vous plaît.\""
+    t2: "Say: \"Oui, voici mon passeport et une facture.\" or ask \"Qu'est-ce que c'est, un justificatif de domicile ?\""
+    t2b: "Say: \"D'accord, je l'apporte demain.\""
+    t3: "Say: \"Oui, je voudrais une carte bancaire.\""
+    t4: "Ask: \"Il y a une application mobile ?\" or say \"Non, c'est clair. Merci beaucoup.\""
+  review_note: un justificatif de domicile = proof of address (an energy bill, phone bill or rental contract).
+
+fr.sc.colleague-first-day:
+  title: First day at work
+  description: Meet a friendly colleague on your first day.
+  context: It's your first day in a new job. A colleague from another team comes to say hello. She starts with "vous" but might suggest "tu".
+  characters: {colleague: "Sarah, a colleague"}
+  objectives: {introduce: "Introduce yourself", origin: "Say where you're from", lunch: "Answer the lunch invitation", tu: "Agree to use \"tu\""}
+  turns:
+    t1: "Hello! Are you the new colleague? I'm Sarah, from the marketing team."
+    t2: "Nice to meet you! Where are you from?"
+    t3: "Great! Shall we use \"tu\"? Everyone says tu here."
+    t4: "Cool! Are you coming to lunch with us at noon?"
+    end: "Perfect! Welcome to the team!"
+  hints:
+    t1: "Say: \"Bonjour ! Je m'appelle … Enchanté(e) !\""
+    t2: "Say: \"Je viens de …\""
+    t3: "Say: \"Oui, avec plaisir !\""
+    t4: "Accept (\"Oui, avec plaisir !\") or decline politely (\"Désolé(e), aujourd'hui je ne peux pas.\")."
+  review_note: '"On se tutoie ?" means "shall we say tu to each other?" It''s an offer of friendliness; accepting is normal.'
+
+fr.sc.job-interview-basics:
+  title: A short job interview
+  description: Answer basic questions in an interview for a shop job.
+  context: You're applying for a sales job in a shop. The recruiter asks a few classic questions. Keep your answers short and clear.
+  characters: {recruiter: "Madame Garnier, the recruiter"}
+  objectives: {present: "Introduce yourself", experience: "Talk about your experience", languages: "Say which languages you speak", availability: "Say when you can start"}
+  turns:
+    t1: "Hello, thank you for coming. Could you introduce yourself in a few words?"
+    t2: "Very good. What's your experience in sales?"
+    t3: "Which languages do you speak?"
+    t4: "Perfect. When are you available?"
+    end: "Very good. We'll get back to you next week. Thank you!"
+  hints:
+    t1: "Say: \"Je m'appelle …, j'ai … ans et je suis …\""
+    t2: "Say: \"J'ai deux ans d'expérience dans la vente.\" or \"J'ai travaillé comme vendeur/vendeuse.\""
+    t3: "Say: \"Je parle anglais et un peu français.\""
+    t4: "Say: \"Je peux commencer lundi.\" or \"Je suis disponible tout de suite.\""
+  review_note: In interviews, use "vous" and keep a polite, positive tone.
+
+fr.sc.schedule-meeting:
+  title: Scheduling a meeting
+  description: Find a meeting time with your manager.
+  context: Your manager wants a project update meeting. Your team uses "tu". You already have something on Tuesday morning.
+  characters: {manager: "Julien, your manager"}
+  objectives: {propose: "Find a free slot", conflict: "Say when you're not free", agree: "Agree a time", confirm: "Confirm the next step"}
+  turns:
+    t1: "We need a project update. Are you free on Tuesday morning?"
+    t2: "OK. What do you suggest?"
+    t3: "That works for me. At 2 p.m.?"
+    t4: "Great. Can you send an invitation to the team?"
+    end: "Thanks! See you later."
+  hints:
+    t1: "Say you can't: \"Mardi matin, je ne peux pas, j'ai une réunion.\" (or accept)"
+    t2: "Suggest: \"Je propose jeudi après-midi.\""
+    t3: "Accept (\"D'accord, à quatorze heures\") or suggest another time (\"Plutôt à quinze heures\")."
+    t4: "Say: \"Oui, je l'envoie tout de suite.\""
+  review_note: '"Ça te va ?" / "Ça vous va ?" means "does that suit you?" and is very useful for planning.'
+
+fr.sc.lost-way:
+  title: Lost at night
+  description: Explain that you're lost and find a way back.
+  context: It's evening, your phone is dead and you can't find your hotel. A shopkeeper closing his shop notices you.
+  characters: {shopkeeper: "A shopkeeper"}
+  objectives: {explain: "Say you're lost", destination: "Say where you're going", help: "Explain your situation", solution: "Accept the solution"}
+  turns:
+    t1: "Good evening, you look lost. Are you OK?"
+    t2: "What are you looking for?"
+    t3: "Ah, it's quite far, on the other side of the river. Do you have a phone?"
+    t4: "The easiest is a taxi. There's a taxi rank in front of the pharmacy."
+    end: "You're welcome. Good evening!"
+  hints:
+    t1: "Say: \"Oui, je suis perdu(e).\""
+    t2: "Say: \"Je cherche l'hôtel du Parc.\""
+    t3: "Say: \"Mon téléphone n'a plus de batterie.\" or ask \"Vous avez un plan ?\""
+    t4: "Say: \"D'accord, je vais prendre un taxi. Merci beaucoup !\""
+  review_note: '"Je suis perdu(e)" (I''m lost) and "Vous pouvez m''aider ?" are two key phrases for emergencies.'
+
+fr.sc.train-delayed:
+  title: A cancelled train
+  description: Find out what's happening and what to do next.
+  context: You're on the platform. Your train to Lyon doesn't arrive and the board says "supprimé". You find a station agent.
+  characters: {agent: "A station agent"}
+  objectives: {ask_status: "Ask about your train", next_train: "Ask about the next train", ticket: "Check your ticket", accept: "Accept the solution"}
+  turns:
+    t1: "Hello, can I give you some information?"
+    t2: "Unfortunately, it's cancelled because of a technical problem."
+    t3: "The next one leaves at eleven thirty, platform four."
+    t4: "Yes, your ticket is valid. You can also ask for a refund."
+    end: "You're welcome. Sorry for the inconvenience!"
+  hints:
+    t1: "Ask: \"Le train pour Lyon est en retard ?\""
+    t2: "Ask: \"À quelle heure part le prochain train ?\""
+    t3: "Ask: \"Je peux prendre ce train avec mon billet ?\""
+    t4: "Say: \"Parfait, je prends le train de onze heures trente. Merci !\""
+  review_note: On departure boards, "retardé" = delayed and "supprimé" = cancelled.
+
+fr.sc.lost-wallet:
+  title: Reporting a lost wallet
+  description: Report a lost or stolen wallet at the police station.
+  context: Your wallet disappeared in the metro yesterday. You go to the police station to make a report (une déclaration), which you may need for your bank and insurance.
+  characters: {officer: "A police officer"}
+  objectives: {report: "Say what happened", when_where: "Say when and where", describe: "Describe the wallet", contact: "Deal with your bank card"}
+  turns:
+    t1: "Hello. What is it about?"
+    t2: "I see. Where and when did it happen?"
+    t3: "What does your wallet look like? What's inside?"
+    t4: "OK, I'm writing the report. Have you blocked your card?"
+    t4b: "You need to call your bank right away to block the card."
+    t5: "Here's your receipt. Leave me your phone number; we'll call you if we find it."
+    end: "Noted. Good luck!"
+  hints:
+    t1: "Say: \"J'ai perdu mon portefeuille.\" or \"On m'a volé mon portefeuille.\""
+    t2: "Say: \"Hier soir, dans le métro.\""
+    t3: "Describe it: \"Il est noir. Il y a ma carte bancaire et mon permis.\""
+    t4: "Say: \"Oui, j'ai appelé ma banque.\" or \"Non, pas encore.\""
+    t4b: "Say: \"D'accord, je les appelle tout de suite.\""
+    t5: "Give your number: \"C'est le zéro six …\""
+  review_note: faire opposition = to block a bank card. Do it immediately by calling your bank.

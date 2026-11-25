@@ -1,0 +1,349 @@
+# Cafés, bakeries and restaurants.
+- id: fr.sc.cafe-coffee
+  category: cafe
+  cefr: A1.2
+  unlock_level: 4
+  setting: cafe
+  characters: [{id: waiter, voice: m}]
+  vocab: [fr.v.le-cafe, fr.v.le-the, fr.v.le-sucre, fr.v.le-lait, fr.v.je-voudrais, fr.v.l-addition, fr.v.combien]
+  grammar: [fr.g.je-voudrais]
+  objectives: [greet, order, sugar, pay]
+  start: t1
+  turns:
+    - id: t1
+      by: waiter
+      say: "Bonjour ! Qu'est-ce que je vous sers ?"
+      replies:
+        - id: coffee
+          objective: order
+          next: t2
+          accept: ["Bonjour, un café, s'il vous plaît.", "Un café, s'il vous plaît.", "Je voudrais un café, s'il vous plaît.", "Bonjour, je voudrais un café.", "Je prends un café."]
+          keywords: [[cafe]]
+        - id: tea
+          objective: order
+          next: t2
+          accept: ["Bonjour, un thé, s'il vous plaît.", "Un thé, s'il vous plaît.", "Je voudrais un thé, s'il vous plaît.", "Je prends un thé."]
+          keywords: [[the]]
+    - id: t2
+      by: waiter
+      say: "Très bien. Avec du sucre ?"
+      replies:
+        - id: sugar
+          objective: sugar
+          next: t3
+          accept: ["Oui, avec du sucre, s'il vous plaît.", "Oui, s'il vous plaît.", "Oui, merci."]
+          keywords: [[oui]]
+        - id: no_sugar
+          objective: sugar
+          next: t3
+          accept: ["Non, sans sucre, merci.", "Non, merci.", "Sans sucre, s'il vous plaît."]
+          keywords: [[non, sans]]
+    - id: t3
+      by: waiter
+      say: "Voilà ! Autre chose ?"
+      replies:
+        - id: nothing
+          objective: greet
+          next: t4
+          accept: ["Non, merci. C'est combien ?", "Non, merci.", "C'est tout, merci.", "Non, c'est tout. C'est combien ?"]
+          keywords: [[non, "c'est tout", combien]]
+        - id: croissant
+          objective: greet
+          next: t4
+          accept: ["Oui, un croissant, s'il vous plaît.", "Je voudrais aussi un croissant.", "Un croissant aussi, s'il vous plaît."]
+          keywords: [[croissant]]
+    - id: t4
+      by: waiter
+      say: "Ça fait trois euros, s'il vous plaît."
+      replies:
+        - id: pay
+          objective: pay
+          next: end
+          accept: ["Voilà, merci !", "Je peux payer par carte ?", "Voilà trois euros.", "Tenez, merci !", "Par carte, s'il vous plaît."]
+          keywords: [[voila, carte, tenez, euros]]
+    - {id: end, by: waiter, say: "Merci, bonne journée !", end: true}
+
+- id: fr.sc.bakery
+  category: cafe
+  cefr: A1.2
+  unlock_level: 4
+  setting: bakery
+  characters: [{id: baker, voice: f}]
+  vocab: [fr.v.la-boulangerie, fr.v.la-baguette, fr.v.le-croissant, fr.v.combien, fr.v.l-euro, fr.v.je-voudrais]
+  grammar: [fr.g.je-voudrais, fr.g.prices]
+  objectives: [greet, bread, pastries, price, goodbye]
+  start: t1
+  turns:
+    - id: t1
+      by: baker
+      say: "Bonjour monsieur-dame ! Vous désirez ?"
+      replies:
+        - id: baguette
+          objective: bread
+          next: t2
+          accept: ["Bonjour ! Une baguette, s'il vous plaît.", "Une baguette, s'il vous plaît.", "Je voudrais une baguette, s'il vous plaît.", "Bonjour, je voudrais une baguette."]
+          keywords: [[baguette, pain]]
+    - id: t2
+      by: baker
+      say: "Une baguette, voilà. Et avec ceci ?"
+      replies:
+        - id: croissants
+          objective: pastries
+          next: t3
+          accept: ["Deux croissants, s'il vous plaît.", "Et deux croissants.", "Je voudrais aussi deux croissants.", "Trois croissants, s'il vous plaît.", "Un croissant, s'il vous plaît."]
+          keywords: [[croissant, croissants]]
+        - id: nothing
+          next: t3
+          accept: ["C'est tout, merci.", "Rien d'autre, merci.", "Non, merci."]
+          keywords: [["c'est tout", rien, non]]
+    - id: t3
+      by: baker
+      say: "Très bien !"
+      replies:
+        - id: price
+          objective: price
+          next: t4
+          accept: ["C'est combien ?", "Ça fait combien ?", "Ça coûte combien ?", "Combien je vous dois ?"]
+          keywords: [[combien]]
+    - id: t4
+      by: baker
+      say: "Ça fait quatre euros vingt."
+      replies:
+        - id: pay
+          objective: greet
+          next: t5
+          accept: ["Voilà, merci.", "Voilà cinq euros.", "Je peux payer par carte ?", "Tenez."]
+          keywords: [[voila, carte, tenez, euros]]
+    - id: t5
+      by: baker
+      say: "Merci ! Bonne journée !"
+      replies:
+        - id: bye
+          objective: goodbye
+          next: end
+          accept: ["Merci, bonne journée !", "Au revoir, bonne journée !", "Merci, au revoir !", "Vous aussi, au revoir !"]
+          keywords: [[revoir, journee, merci]]
+    - {id: end, by: baker, say: "Au revoir !", end: true}
+
+- id: fr.sc.restaurant-table
+  category: cafe
+  cefr: A1.2
+  unlock_level: 4
+  setting: restaurant
+  characters: [{id: host, voice: f}]
+  vocab: [fr.v.la-table, fr.v.la-carte, fr.v.deux, fr.v.l-eau, fr.v.je-voudrais]
+  grammar: [fr.g.je-voudrais]
+  objectives: [greet, table, menu, water]
+  start: t1
+  turns:
+    - id: t1
+      by: host
+      say: "Bonsoir ! Vous avez réservé ?"
+      replies:
+        - id: no_booking
+          objective: greet
+          next: t2
+          accept: ["Bonsoir ! Non, nous n'avons pas réservé.", "Non, pas de réservation.", "Bonsoir, non.", "Non."]
+          keywords: [[non, pas]]
+        - id: booked
+          objective: greet
+          next: t2
+          accept: ["Oui, au nom de *.", "Bonsoir, oui, au nom de *.", "Oui, une table au nom de *."]
+          keywords: [[oui, nom]]
+    - id: t2
+      by: host
+      say: "Pour combien de personnes ?"
+      replies:
+        - id: two
+          objective: table
+          next: t3
+          accept: ["Pour deux personnes, s'il vous plaît.", "Une table pour deux, s'il vous plaît.", "Deux personnes.", "Pour deux."]
+          keywords: [[deux, personnes]]
+        - id: other
+          objective: table
+          next: t3
+          accept: ["Pour trois personnes, s'il vous plaît.", "Pour quatre personnes.", "Pour une personne.", "Je suis seul.", "Je suis seule."]
+          keywords: [[trois, quatre, cinq, seul, seule, une]]
+    - id: t3
+      by: host
+      say: "Très bien, suivez-moi. Voici votre table."
+      replies:
+        - id: menu
+          objective: menu
+          next: t4
+          accept: ["Merci. La carte, s'il vous plaît.", "Merci ! On peut avoir la carte ?", "La carte, s'il vous plaît.", "Merci beaucoup."]
+          keywords: [[carte, merci]]
+    - id: t4
+      by: host
+      say: "Voici la carte. Vous voulez boire quelque chose ?"
+      replies:
+        - id: water
+          objective: water
+          next: end
+          accept: ["Une carafe d'eau, s'il vous plaît.", "De l'eau, s'il vous plaît.", "Juste de l'eau, merci."]
+          keywords: [[eau, carafe]]
+        - id: other_drink
+          objective: water
+          next: end
+          accept: ["Un jus d'orange, s'il vous plaît.", "Un thé, s'il vous plaît.", "Un café, s'il vous plaît.", "Je voudrais un jus d'orange."]
+          keywords: [[jus, the, cafe, coca, vin, biere]]
+    - {id: end, by: host, say: "Parfait, je reviens tout de suite.", end: true}
+
+- id: fr.sc.restaurant-order
+  category: cafe
+  cefr: A1.2
+  unlock_level: 4
+  setting: restaurant
+  characters: [{id: waiter, voice: m}]
+  vocab: [fr.v.je-prends, fr.v.le-poulet, fr.v.le-poisson, fr.v.la-viande, fr.v.les-frites, fr.v.la-salade, fr.v.le-gateau, fr.v.sans]
+  grammar: [fr.g.partitive, fr.g.je-voudrais]
+  objectives: [main, diet, dessert]
+  start: t1
+  turns:
+    - id: t1
+      by: waiter
+      say: "Vous avez choisi ? Aujourd'hui, le plat du jour, c'est le poulet avec des frites."
+      replies:
+        - id: chicken
+          objective: main
+          next: t3
+          accept: ["Je prends le plat du jour, s'il vous plaît.", "Je prends le poulet avec des frites.", "Le poulet, s'il vous plaît.", "Je voudrais le poulet avec des frites."]
+          keywords: [[poulet, "plat du jour"]]
+        - id: vegetarian
+          objective: main
+          next: t2
+          accept: ["Je ne mange pas de viande.", "Je suis végétarien.", "Je suis végétarienne.", "Vous avez un plat sans viande ?"]
+          keywords: [[viande, vegetarien, vegetarienne]]
+        - id: fish
+          objective: main
+          next: t3
+          accept: ["Je prends le poisson, s'il vous plaît.", "Le poisson, s'il vous plaît.", "Je voudrais le poisson."]
+          keywords: [[poisson]]
+    - id: t2
+      by: waiter
+      say: "Pas de problème. Nous avons le poisson ou une grande salade sans viande."
+      replies:
+        - id: salad
+          objective: diet
+          next: t3
+          accept: ["La salade, s'il vous plaît.", "Je prends la salade.", "Une salade sans viande, s'il vous plaît."]
+          keywords: [[salade]]
+        - id: fish
+          objective: diet
+          next: t3
+          accept: ["Le poisson, s'il vous plaît.", "Je prends le poisson."]
+          keywords: [[poisson]]
+    - id: t3
+      by: waiter
+      say: "Très bien. Et comme dessert ? Il y a un gâteau au chocolat."
+      replies:
+        - id: cake
+          objective: dessert
+          next: end
+          accept: ["Un gâteau au chocolat, s'il vous plaît !", "Oui, le gâteau au chocolat.", "Oui, avec plaisir !", "Je prends le gâteau."]
+          keywords: [[gateau, chocolat, oui]]
+        - id: no_dessert
+          objective: dessert
+          next: end
+          accept: ["Non, merci, pas de dessert.", "Pas de dessert, merci.", "Non, merci.", "Juste un café, s'il vous plaît."]
+          keywords: [[non, pas, cafe]]
+    - {id: end, by: waiter, say: "Parfait, merci !", end: true}
+
+- id: fr.sc.restaurant-bill
+  category: cafe
+  cefr: A2.1
+  unlock_level: 4
+  setting: restaurant
+  characters: [{id: waiter, voice: m}]
+  vocab: [fr.v.l-addition, fr.v.payer, fr.v.la-carte-bancaire, fr.v.cher, fr.v.encore]
+  grammar: [fr.g.pouvoir, fr.g.prices]
+  objectives: [bill, check, pay, thanks]
+  start: t1
+  turns:
+    - id: t1
+      by: waiter
+      say: "Tout s'est bien passé ?"
+      replies:
+        - id: good
+          objective: thanks
+          next: t2
+          accept: ["Oui, c'était très bon, merci. L'addition, s'il vous plaît.", "Très bien, merci ! L'addition, s'il vous plaît.", "Oui, merci. L'addition, s'il vous plaît.", "C'était délicieux, merci."]
+          keywords: [[addition, bon, delicieux, merci]]
+    - id: t2
+      by: waiter
+      say: "Voilà l'addition. Ça fait quarante-deux euros."
+      replies:
+        - id: mistake
+          objective: check
+          next: t3
+          accept: ["Excusez-moi, il y a une erreur. Nous n'avons pas pris de dessert.", "Pardon, il y a une erreur sur l'addition.", "Excusez-moi, je crois qu'il y a une erreur."]
+          keywords: [[erreur, probleme]]
+        - id: fine
+          objective: check
+          next: t4
+          accept: ["D'accord. Je peux payer par carte ?", "Je peux payer par carte ?", "Très bien, par carte, s'il vous plaît."]
+          keywords: [[carte, payer]]
+    - id: t3
+      by: waiter
+      say: "Ah, vous avez raison, je suis désolé ! Alors… trente-cinq euros."
+      replies:
+        - id: card
+          objective: bill
+          next: t4
+          accept: ["Merci. Je peux payer par carte ?", "Pas de problème. Par carte, s'il vous plaît.", "D'accord, merci. Je paie par carte."]
+          keywords: [[carte, payer, paie]]
+        - id: cash
+          objective: bill
+          next: t4
+          accept: ["Merci. Je paie en espèces.", "Voilà quarante euros.", "En espèces, s'il vous plaît."]
+          keywords: [[especes, liquide, voila]]
+    - id: t4
+      by: waiter
+      say: "Bien sûr. Voilà… Vous pouvez taper votre code."
+      replies:
+        - id: done
+          objective: pay
+          next: end
+          accept: ["Voilà. Merci beaucoup, au revoir !", "Merci, bonne soirée !", "C'est fait, merci.", "Merci, au revoir !"]
+          keywords: [[merci, voila, revoir, soiree]]
+    - {id: end, by: waiter, say: "Merci à vous, bonne soirée !", end: true}
+
+- id: fr.sc.wrong-order
+  category: problems
+  cefr: A2.1
+  unlock_level: 4
+  setting: cafe_terrace
+  characters: [{id: waitress, voice: f}]
+  vocab: [fr.v.excusez-moi, fr.v.je-voudrais, fr.v.le-the, fr.v.le-cafe, fr.v.desole, fr.v.sans]
+  grammar: [fr.g.ne-pas, fr.g.je-voudrais]
+  objectives: [attention, explain, polite]
+  start: t1
+  turns:
+    - id: t1
+      by: waitress
+      say: "Et voilà : un café au lait et un croissant !"
+      replies:
+        - id: wrong
+          objective: attention
+          next: t2
+          accept: ["Excusez-moi, ce n'est pas ma commande.", "Pardon, il y a une erreur.", "Excusez-moi, je n'ai pas commandé ça.", "Pardon, ce n'est pas pour moi."]
+          keywords: [[erreur, "pas ma", "pas pour", "pas commande", excusez, pardon]]
+    - id: t2
+      by: waitress
+      say: "Oh ! Qu'est-ce que vous avez commandé ?"
+      replies:
+        - id: tea
+          objective: explain
+          next: t3
+          accept: ["J'ai commandé un thé sans sucre.", "Un thé sans sucre, s'il vous plaît.", "Je voudrais un thé, pas un café.", "Un thé, s'il vous plaît."]
+          keywords: [[the]]
+    - id: t3
+      by: waitress
+      say: "Je suis vraiment désolée ! Je vous apporte votre thé tout de suite."
+      replies:
+        - id: ok
+          objective: polite
+          next: end
+          accept: ["Pas de problème, merci !", "Ce n'est pas grave, merci.", "Merci beaucoup !", "D'accord, merci."]
+          keywords: [[merci, grave, probleme, "d'accord"]]
+    - {id: end, by: waitress, say: "Voilà votre thé. Encore pardon !", end: true}

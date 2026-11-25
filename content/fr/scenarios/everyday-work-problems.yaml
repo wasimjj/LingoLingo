@@ -1,0 +1,525 @@
+# Everyday life and appointments, workplace, and unexpected situations.
+- id: fr.sc.pharmacy
+  category: everyday
+  cefr: A2.1
+  unlock_level: 5
+  setting: pharmacy
+  characters: [{id: pharmacist, voice: m}]
+  vocab: [fr.v.la-pharmacie, fr.v.je-cherche, fr.v.mal, fr.v.hier, fr.v.le-matin, fr.v.combien]
+  grammar: [fr.g.avoir-description]
+  objectives: [symptom, duration, allergy, instructions]
+  start: t1
+  turns:
+    - id: t1
+      by: pharmacist
+      say: "Bonjour, je peux vous aider ?"
+      replies:
+        - id: headache
+          objective: symptom
+          next: t2
+          accept: ["Bonjour, j'ai mal à la tête.", "J'ai mal à la tête, vous avez quelque chose ?", "Je cherche quelque chose pour le mal de tête."]
+          keywords: [[tete]]
+        - id: throat
+          objective: symptom
+          next: t2
+          accept: ["Bonjour, j'ai mal à la gorge.", "J'ai mal à la gorge.", "Je tousse et j'ai mal à la gorge."]
+          keywords: [[gorge, tousse]]
+    - id: t2
+      by: pharmacist
+      say: "D'accord. Depuis quand ?"
+      replies:
+        - id: since
+          objective: duration
+          next: t3
+          accept: ["Depuis hier.", "Depuis ce matin.", "Depuis deux jours.", "Depuis * jours."]
+          keywords: [[depuis, hier, matin, jours]]
+    - id: t3
+      by: pharmacist
+      say: "Vous avez des allergies à des médicaments ?"
+      replies:
+        - id: no_allergy
+          objective: allergy
+          next: t4
+          accept: ["Non, je n'ai pas d'allergies.", "Non, pas d'allergies.", "Non."]
+          keywords: [[non, pas]]
+        - id: allergy
+          objective: allergy
+          next: t4
+          accept: ["Oui, je suis allergique à l'aspirine.", "Oui, à la pénicilline.", "Je suis allergique à *."]
+          keywords: [[allergique, oui]]
+    - id: t4
+      by: pharmacist
+      say: "Prenez ce médicament : un comprimé trois fois par jour, pendant les repas."
+      replies:
+        - id: check
+          objective: instructions
+          next: t5
+          accept: ["Trois fois par jour, pendant les repas ?", "D'accord, un comprimé trois fois par jour.", "Vous pouvez répéter, s'il vous plaît ?"]
+          keywords: [[trois, fois, repeter, repas]]
+    - id: t5
+      by: pharmacist
+      say: "Exactement. Si ça ne va pas mieux dans trois jours, allez voir un médecin."
+      replies:
+        - id: thanks
+          next: end
+          accept: ["D'accord, merci beaucoup. C'est combien ?", "Merci beaucoup !", "Merci, au revoir."]
+          keywords: [[merci, combien]]
+    - {id: end, by: pharmacist, say: "Six euros cinquante. Bon rétablissement !", end: true}
+
+- id: fr.sc.doctor-appointment
+  category: everyday
+  cefr: A2.2
+  unlock_level: 5
+  setting: phone_call
+  characters: [{id: secretary, voice: f}]
+  vocab: [fr.v.je-voudrais, fr.v.demain, fr.v.le-matin, fr.v.l-apres-midi, fr.v.a-quelle-heure, fr.v.le-numero]
+  grammar: [fr.g.telling-time, fr.g.je-voudrais]
+  objectives: [request, reason, slot, details]
+  start: t1
+  turns:
+    - id: t1
+      by: secretary
+      say: "Cabinet du docteur Martin, bonjour !"
+      replies:
+        - id: appointment
+          objective: request
+          next: t2
+          accept: ["Bonjour, je voudrais prendre rendez-vous, s'il vous plaît.", "Bonjour, je voudrais un rendez-vous avec le docteur Martin.", "Je voudrais un rendez-vous, s'il vous plaît."]
+          keywords: [[rendez-vous, "rendez vous", rdv]]
+    - id: t2
+      by: secretary
+      say: "C'est pour quoi ?"
+      replies:
+        - id: reason
+          objective: reason
+          next: t3
+          accept: ["J'ai de la fièvre.", "J'ai mal au dos.", "C'est pour un contrôle.", "J'ai mal à la gorge depuis une semaine.", "Je suis malade."]
+          keywords: [[fievre, mal, controle, malade, tousse]]
+    - id: t3
+      by: secretary
+      say: "Je peux vous proposer demain à dix heures, ou jeudi à seize heures."
+      replies:
+        - id: tomorrow
+          objective: slot
+          next: t4
+          accept: ["Demain à dix heures, c'est parfait.", "Demain, s'il vous plaît.", "Je préfère demain matin."]
+          keywords: [[demain, dix]]
+        - id: thursday
+          objective: slot
+          next: t4
+          accept: ["Jeudi à seize heures, s'il vous plaît.", "Je préfère jeudi.", "Jeudi, c'est mieux pour moi."]
+          keywords: [[jeudi, seize]]
+    - id: t4
+      by: secretary
+      say: "C'est noté. Votre nom et votre numéro de téléphone, s'il vous plaît ?"
+      replies:
+        - id: details
+          objective: details
+          next: end
+          accept: ["Je m'appelle *, et mon numéro est le *.", "*, zéro six *.", "C'est *. Mon numéro, c'est le *."]
+          keywords: [[appelle, numero, zero]]
+    - {id: end, by: secretary, say: "Merci, à bientôt au cabinet !", end: true}
+
+- id: fr.sc.bank-account
+  category: everyday
+  cefr: B1.1
+  unlock_level: 5
+  setting: bank
+  characters: [{id: advisor, voice: m}]
+  vocab: [fr.v.la-banque, fr.v.l-adresse, fr.v.la-carte-bancaire, fr.v.je-voudrais, fr.v.vous-pouvez]
+  grammar: [fr.g.pouvoir]
+  objectives: [purpose, documents, card, questions]
+  start: t1
+  turns:
+    - id: t1
+      by: advisor
+      say: "Bonjour, asseyez-vous. Qu'est-ce que je peux faire pour vous ?"
+      replies:
+        - id: open
+          objective: purpose
+          next: t2
+          accept: ["Je voudrais ouvrir un compte, s'il vous plaît.", "Bonjour, je voudrais ouvrir un compte bancaire.", "Je viens d'arriver en France et je voudrais ouvrir un compte."]
+          keywords: [[ouvrir, compte]]
+    - id: t2
+      by: advisor
+      say: "Très bien. Vous avez une pièce d'identité et un justificatif de domicile ?"
+      replies:
+        - id: yes_docs
+          objective: documents
+          next: t3
+          accept: ["Oui, voici mon passeport et une facture d'électricité.", "Oui, j'ai mon passeport et mon contrat de location.", "Oui, voilà mes documents."]
+          keywords: [[passeport, voici, voila, documents, oui]]
+        - id: missing
+          objective: documents
+          next: t2b
+          accept: ["J'ai mon passeport, mais pas de justificatif de domicile.", "Qu'est-ce que c'est, un justificatif de domicile ?", "Je n'ai pas de justificatif."]
+          keywords: [[justificatif, "qu'est-ce", pas]]
+    - id: t2b
+      by: advisor
+      say: "C'est un document avec votre adresse : une facture ou votre bail. Vous pouvez l'apporter plus tard."
+      replies:
+        - id: ok
+          objective: documents
+          next: t3
+          accept: ["D'accord, je l'apporte demain.", "D'accord, j'ai mon bail à la maison.", "Très bien, je reviens avec le document."]
+          keywords: [["d'accord", apporte, reviens, demain]]
+    - id: t3
+      by: advisor
+      say: "Parfait. Vous voulez une carte bancaire avec le compte ?"
+      replies:
+        - id: card
+          objective: card
+          next: t4
+          accept: ["Oui, je voudrais une carte bancaire.", "Oui, s'il vous plaît.", "Oui. C'est payant ?", "Oui, combien ça coûte ?"]
+          keywords: [[oui, carte, payant, combien]]
+    - id: t4
+      by: advisor
+      say: "La carte coûte deux euros par mois. Vous la recevrez par courrier dans une semaine. Vous avez des questions ?"
+      replies:
+        - id: question
+          objective: questions
+          next: end
+          accept: ["Je peux gérer le compte sur une application ?", "Il y a une application mobile ?", "Quand est-ce que je peux utiliser le compte ?"]
+          keywords: [[application, appli, quand, internet]]
+        - id: none
+          objective: questions
+          next: end
+          accept: ["Non, c'est clair. Merci beaucoup.", "Non, merci, c'est parfait.", "Pas de questions, merci."]
+          keywords: [[non, clair, parfait, merci]]
+    - {id: end, by: advisor, say: "Très bien. Bienvenue chez nous !", end: true}
+
+- id: fr.sc.colleague-first-day
+  category: work
+  cefr: A2.1
+  unlock_level: 5
+  setting: office
+  characters: [{id: colleague, voice: f}]
+  vocab: [fr.v.enchante, fr.v.je-suis, fr.v.j-habite, fr.v.le-matin, fr.v.midi, fr.v.je-vais]
+  grammar: [fr.g.tu-vous, fr.g.aller-a]
+  objectives: [introduce, origin, lunch, tu]
+  start: t1
+  turns:
+    - id: t1
+      by: colleague
+      say: "Bonjour ! Vous êtes le nouveau collègue ? Moi, c'est Sarah, du service marketing."
+      replies:
+        - id: intro
+          objective: introduce
+          next: t2
+          accept: ["Oui, bonjour ! Je m'appelle *. Enchanté !", "Bonjour, je suis *. Enchanté.", "Bonjour, je suis *. Enchantée.", "Enchanté, je m'appelle *."]
+          keywords: [[appelle, suis, enchante, enchantee]]
+    - id: t2
+      by: colleague
+      say: "Enchantée ! Vous venez d'où ?"
+      replies:
+        - id: origin
+          objective: origin
+          next: t3
+          accept: ["Je viens de *.", "Je suis *.", "Je viens de * et j'habite à * maintenant."]
+          keywords: [[viens, suis, habite]]
+    - id: t3
+      by: colleague
+      say: "Super ! On se tutoie ? Ici, tout le monde se dit tu."
+      replies:
+        - id: agree_tu
+          objective: tu
+          next: t4
+          accept: ["Oui, avec plaisir !", "D'accord, on se tutoie.", "Oui, bien sûr !"]
+          keywords: [[oui, "d'accord", plaisir]]
+    - id: t4
+      by: colleague
+      say: "Cool ! Tu viens déjeuner avec nous à midi ?"
+      replies:
+        - id: lunch_yes
+          objective: lunch
+          next: end
+          accept: ["Oui, avec plaisir !", "Oui, super, merci !", "Avec plaisir. On va où ?"]
+          keywords: [[oui, plaisir, super]]
+        - id: lunch_no
+          objective: lunch
+          next: end
+          accept: ["Désolé, aujourd'hui je ne peux pas.", "Désolée, je ne peux pas aujourd'hui. Demain ?", "Merci, mais j'ai une réunion à midi."]
+          keywords: [[desole, desolee, peux pas, reunion]]
+    - {id: end, by: colleague, say: "Parfait ! Bienvenue dans l'équipe !", end: true}
+
+- id: fr.sc.job-interview-basics
+  category: work
+  cefr: A2.2
+  unlock_level: 5
+  setting: office_interview
+  characters: [{id: recruiter, voice: f}]
+  vocab: [fr.v.je-parle, fr.v.anglais, fr.v.francais, fr.v.un-peu, fr.v.je-suis, fr.v.lundi]
+  grammar: [fr.g.etre-singular, fr.g.pouvoir]
+  objectives: [present, experience, languages, availability]
+  start: t1
+  turns:
+    - id: t1
+      by: recruiter
+      say: "Bonjour, merci d'être venu. Pouvez-vous vous présenter en quelques mots ?"
+      replies:
+        - id: present
+          objective: present
+          next: t2
+          accept: ["Je m'appelle *, j'ai * ans et je suis *.", "Bonjour, je m'appelle *. Je suis *.", "Je suis *, j'habite à *."]
+          keywords: [[appelle, suis, ans]]
+    - id: t2
+      by: recruiter
+      say: "Très bien. Quelle est votre expérience dans la vente ?"
+      replies:
+        - id: experience
+          objective: experience
+          next: t3
+          accept: ["J'ai travaillé * ans dans un magasin.", "J'ai deux ans d'expérience dans la vente.", "J'ai travaillé comme vendeur.", "J'ai travaillé comme vendeuse.", "Je n'ai pas beaucoup d'expérience, mais j'apprends vite."]
+          keywords: [[travaille, experience, vendeur, vendeuse, apprends]]
+    - id: t3
+      by: recruiter
+      say: "Quelles langues parlez-vous ?"
+      replies:
+        - id: languages
+          objective: languages
+          next: t4
+          accept: ["Je parle anglais, *, et un peu français.", "Je parle anglais et un peu français.", "Je parle *, anglais et français."]
+          keywords: [[parle]]
+    - id: t4
+      by: recruiter
+      say: "Parfait. Vous êtes disponible quand ?"
+      replies:
+        - id: when
+          objective: availability
+          next: end
+          accept: ["Je suis disponible tout de suite.", "Je peux commencer lundi.", "Je suis disponible à partir de *.", "Dès lundi prochain."]
+          keywords: [[disponible, commencer, lundi, suite]]
+    - {id: end, by: recruiter, say: "Très bien. Nous vous recontacterons la semaine prochaine. Merci !", end: true}
+
+- id: fr.sc.schedule-meeting
+  category: work
+  cefr: B1.1
+  unlock_level: 5
+  setting: office
+  characters: [{id: manager, voice: m}]
+  vocab: [fr.v.mardi, fr.v.jeudi, fr.v.le-matin, fr.v.l-apres-midi, fr.v.a-quelle-heure, fr.v.d-accord]
+  grammar: [fr.g.telling-time, fr.g.days-months]
+  objectives: [propose, conflict, agree, confirm]
+  start: t1
+  turns:
+    - id: t1
+      by: manager
+      say: "Il faut faire le point sur le projet. Tu es libre mardi matin ?"
+      replies:
+        - id: busy
+          objective: conflict
+          next: t2
+          accept: ["Mardi matin, je ne peux pas, j'ai une réunion.", "Désolé, mardi matin je suis pris.", "Désolée, mardi matin je suis prise.", "Non, mardi matin ce n'est pas possible."]
+          keywords: [[peux pas, pris, prise, possible, reunion]]
+        - id: free
+          objective: propose
+          next: t3
+          accept: ["Oui, mardi matin, c'est parfait.", "Oui, je suis libre.", "Oui, à quelle heure ?"]
+          keywords: [[oui, libre, parfait]]
+    - id: t2
+      by: manager
+      say: "D'accord. Qu'est-ce que tu proposes ?"
+      replies:
+        - id: propose
+          objective: propose
+          next: t3
+          accept: ["Je propose jeudi après-midi.", "Jeudi après-midi, ça te va ?", "Mardi après-midi, c'est possible ?", "Mercredi matin ?"]
+          keywords: [[propose, jeudi, mercredi, apres-midi, "apres midi"]]
+    - id: t3
+      by: manager
+      say: "Ça me va. À quatorze heures ?"
+      replies:
+        - id: yes_time
+          objective: agree
+          next: t4
+          accept: ["Oui, quatorze heures, c'est parfait.", "D'accord, à quatorze heures.", "Parfait."]
+          keywords: [["d'accord", parfait, oui, quatorze]]
+        - id: other_time
+          objective: agree
+          next: t4
+          accept: ["Plutôt à quinze heures, si possible.", "Je préfère quinze heures.", "Quinze heures, c'est mieux pour moi."]
+          keywords: [[quinze, plutot, prefere]]
+    - id: t4
+      by: manager
+      say: "Très bien. Tu peux envoyer une invitation à l'équipe ?"
+      replies:
+        - id: confirm
+          objective: confirm
+          next: end
+          accept: ["Oui, je l'envoie tout de suite.", "Bien sûr, je m'en occupe.", "D'accord, je fais ça maintenant."]
+          keywords: [[envoie, occupe, "d'accord", oui]]
+    - {id: end, by: manager, say: "Merci ! À plus tard.", end: true}
+
+- id: fr.sc.lost-way
+  category: problems
+  cefr: A2.1
+  unlock_level: 5
+  setting: street_evening
+  characters: [{id: shopkeeper, voice: m}]
+  vocab: [fr.v.je-cherche, fr.v.l-hotel, fr.v.le-plan, fr.v.loin, fr.v.vous-pouvez, fr.v.le-taxi]
+  grammar: [fr.g.pouvoir, fr.g.place-prepositions]
+  objectives: [explain, destination, help, solution]
+  start: t1
+  turns:
+    - id: t1
+      by: shopkeeper
+      say: "Bonsoir, vous avez l'air perdu. Ça va ?"
+      replies:
+        - id: lost
+          objective: explain
+          next: t2
+          accept: ["Oui, je suis perdu.", "Oui, je suis perdue.", "Excusez-moi, je suis perdu. Vous pouvez m'aider ?", "Je ne trouve pas mon hôtel."]
+          keywords: [[perdu, perdue, trouve]]
+    - id: t2
+      by: shopkeeper
+      say: "Vous cherchez quoi ?"
+      replies:
+        - id: hotel
+          objective: destination
+          next: t3
+          accept: ["Je cherche l'hôtel du Parc.", "Je cherche mon hôtel, l'hôtel du Parc.", "L'hôtel du Parc, rue Victor Hugo."]
+          keywords: [[hotel]]
+    - id: t3
+      by: shopkeeper
+      say: "Ah, c'est assez loin, de l'autre côté de la rivière. Vous avez un téléphone ?"
+      replies:
+        - id: battery
+          objective: help
+          next: t4
+          accept: ["Non, mon téléphone n'a plus de batterie.", "Mon téléphone est déchargé.", "Non, je n'ai pas de batterie."]
+          keywords: [[batterie, decharge, pas]]
+        - id: map
+          objective: help
+          next: t4
+          accept: ["Non. Vous avez un plan, s'il vous plaît ?", "Vous pouvez me montrer sur un plan ?", "Vous pouvez me dessiner le chemin ?"]
+          keywords: [[plan, montrer, chemin]]
+    - id: t4
+      by: shopkeeper
+      say: "Le plus simple, c'est un taxi. Il y a une station de taxis devant la pharmacie."
+      replies:
+        - id: taxi
+          objective: solution
+          next: end
+          accept: ["D'accord, je vais prendre un taxi. Merci beaucoup !", "Merci, vous êtes très gentil !", "Parfait, merci pour votre aide."]
+          keywords: [[merci, taxi, gentil]]
+    - {id: end, by: shopkeeper, say: "Je vous en prie. Bonne soirée !", end: true}
+
+- id: fr.sc.train-delayed
+  category: problems
+  cefr: A2.2
+  unlock_level: 5
+  setting: station_platform
+  characters: [{id: agent, voice: f}]
+  vocab: [fr.v.le-train, fr.v.en-retard, fr.v.a-quelle-heure, fr.v.le-billet, fr.v.partir]
+  grammar: [fr.g.telling-time, fr.g.pouvoir]
+  objectives: [ask_status, next_train, ticket, accept]
+  start: t1
+  turns:
+    - id: t1
+      by: agent
+      say: "Bonjour, je peux vous renseigner ?"
+      replies:
+        - id: status
+          objective: ask_status
+          next: t2
+          accept: ["Bonjour, le train pour Lyon est en retard ?", "Le train de dix heures est en retard ?", "Excusez-moi, qu'est-ce qui se passe avec le train pour Lyon ?"]
+          keywords: [[retard, train, passe]]
+    - id: t2
+      by: agent
+      say: "Malheureusement, il est annulé à cause d'un problème technique."
+      replies:
+        - id: next
+          objective: next_train
+          next: t3
+          accept: ["Il y a un autre train ?", "À quelle heure part le prochain train ?", "Quel est le prochain train pour Lyon ?"]
+          keywords: [[prochain, autre, heure]]
+    - id: t3
+      by: agent
+      say: "Le prochain part à onze heures trente, quai quatre."
+      replies:
+        - id: ticket
+          objective: ticket
+          next: t4
+          accept: ["Je peux prendre ce train avec mon billet ?", "Mon billet est valable pour ce train ?", "Je dois changer mon billet ?"]
+          keywords: [[billet]]
+    - id: t4
+      by: agent
+      say: "Oui, votre billet est valable. Vous pouvez aussi demander un remboursement."
+      replies:
+        - id: ok
+          objective: accept
+          next: end
+          accept: ["Parfait, je prends le train de onze heures trente. Merci !", "D'accord, merci beaucoup pour l'information.", "Merci, c'est très clair."]
+          keywords: [[merci, parfait, "d'accord"]]
+    - {id: end, by: agent, say: "Je vous en prie. Désolée pour la gêne !", end: true}
+
+- id: fr.sc.lost-wallet
+  category: problems
+  cefr: B1.1
+  unlock_level: 5
+  setting: police_station
+  characters: [{id: officer, voice: m}]
+  vocab: [fr.v.hier, fr.v.le-metro, fr.v.noir, fr.v.la-carte-bancaire, fr.v.le-numero, fr.v.l-adresse]
+  grammar: [fr.g.avoir-description, fr.g.ne-pas]
+  objectives: [report, when_where, describe, contact]
+  start: t1
+  turns:
+    - id: t1
+      by: officer
+      say: "Bonjour. C'est pour quoi ?"
+      replies:
+        - id: report
+          objective: report
+          next: t2
+          accept: ["Bonjour, j'ai perdu mon portefeuille.", "On m'a volé mon portefeuille.", "Je voudrais déclarer la perte de mon portefeuille.", "Je viens déclarer un vol."]
+          keywords: [[perdu, vole, vol, portefeuille, perte]]
+    - id: t2
+      by: officer
+      say: "Je vois. Où et quand est-ce que c'est arrivé ?"
+      replies:
+        - id: metro
+          objective: when_where
+          next: t3
+          accept: ["Hier soir, dans le métro.", "Ce matin, dans le bus.", "Hier, à la gare.", "Dans le métro, vers dix-huit heures."]
+          keywords: [[hier, matin, soir, metro, bus, gare, heures]]
+    - id: t3
+      by: officer
+      say: "Il est comment, votre portefeuille ? Qu'est-ce qu'il y a dedans ?"
+      replies:
+        - id: describe
+          objective: describe
+          next: t4
+          accept: ["Il est noir, en cuir. Il y a ma carte bancaire et mon permis.", "C'est un petit portefeuille noir avec ma carte d'identité.", "Il est marron. Il y a ma carte bancaire et vingt euros."]
+          keywords: [[noir, marron, cuir, carte, permis, identite]]
+    - id: t4
+      by: officer
+      say: "D'accord, je fais la déclaration. Vous avez fait opposition sur votre carte ?"
+      replies:
+        - id: blocked
+          objective: contact
+          next: t5
+          accept: ["Oui, j'ai appelé ma banque.", "Oui, la carte est bloquée.", "Oui, c'est fait."]
+          keywords: [[oui, banque, bloquee, fait]]
+        - id: not_yet
+          objective: contact
+          next: t4b
+          accept: ["Non, pas encore.", "Non, comment je fais ?", "Qu'est-ce que ça veut dire ?"]
+          keywords: [[non, comment, veut dire]]
+    - id: t4b
+      by: officer
+      say: "Il faut appeler votre banque tout de suite pour bloquer la carte."
+      replies:
+        - id: ok
+          objective: contact
+          next: t5
+          accept: ["D'accord, je les appelle tout de suite.", "Merci, je vais le faire maintenant.", "D'accord, merci."]
+          keywords: [["d'accord", appelle, merci, faire]]
+    - id: t5
+      by: officer
+      say: "Voici votre récépissé. Laissez-moi votre numéro de téléphone, on vous appelle si on le retrouve."
+      replies:
+        - id: number
+          next: end
+          accept: ["C'est le *.", "Mon numéro, c'est le *.", "Zéro six *. Merci beaucoup."]
+          keywords: [[numero, zero, merci]]
+    - {id: end, by: officer, say: "C'est noté. Bon courage !", end: true}

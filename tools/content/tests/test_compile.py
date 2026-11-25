@@ -158,3 +158,46 @@ def test_build_is_deterministic(content, tmp_path):
     _, a = run(content, tmp_path / "a")
     _, b = run(content, tmp_path / "b")
     assert a["packs"][0]["sha256"] == b["packs"][0]["sha256"]
+
+
+def _scenario(**over):
+    sc = {"id": "fr.sc.t", "category": "cafe", "cefr": "A1.1", "unlock_level": 1, "characters": [{"id": "w"}],
+          "objectives": ["order"], "start": "t1", "turns": [
+              {"id": "t1", "by": "w", "say": "Bonjour ?", "replies": [
+                  {"id": "coffee", "objective": "order", "next": "end", "accept": ["Un café."], "keywords": [["café"]]}]},
+              {"id": "end", "by": "w", "say": "Voilà.", "end": True}]}
+    sc.update(over)
+    return sc
+
+
+def _scenario_overlay(sc_id="fr.sc.t"):
+    return {sc_id: {"title": "T", "description": "D", "characters": {"w": "Waiter"}, "objectives": {"order": "Order"},
+                    "turns": {"t1": "Hello?", "end": "Here."}, "hints": {"t1": "Ask for a coffee."}}}
+
+
+def test_scenarios_validate_and_pack(content, tmp_path):
+    d = make_course(content, "fr", "fr", ["en"], {"en": {**full_overlay("fr", "en"), **_scenario_overlay()}})
+    dump(d / "scenarios" / "s.yaml", [_scenario()])
+    rep, index = run(content, tmp_path / "out")
+    assert rep.errors == [], rep.errors
+    pack = json.loads((tmp_path / "out" / "fr-en-s01.json").read_text(encoding="utf-8"))
+    sc = pack["scenarios"]["fr.sc.t"]
+    assert sc["title"] == "T" and sc["turns"][0]["tr"] == "Hello?" and sc["turns"][0]["hint"] == "Ask for a coffee."
+    assert pack["levels"][0]["scenarios"] == ["fr.sc.t"]  # attached to its unlock level automatically
+
+
+def test_scenario_structure_errors(content):
+    bad = _scenario(objectives=["order", "pay"], turns=[
+        {"id": "t1", "by": "ghost", "say": "?", "replies": [
+            {"id": True, "objective": "order", "next": "nowhere", "accept": []}]},
+        {"id": "orphan", "by": "w", "say": "!", "end": True}])
+    ov = _scenario_overlay()
+    del ov["fr.sc.t"]["hints"]
+    d = make_course(content, "fr", "fr", ["en"], {"en": {**full_overlay("fr", "en"), **ov}})
+    dump(d / "scenarios" / "s.yaml", [bad])
+    text = "\n".join(run(content)[0].errors)
+    for expected in ("speaker 'ghost' is not a character", "next turn 'nowhere' does not exist",
+                     "needs at least one accepted answer", "objective 'pay' can never be met",
+                     "turn 'orphan' is unreachable", "reply ids must be unique snake_case strings",
+                     "hints.t1 is not translated"):
+        assert expected in text, expected

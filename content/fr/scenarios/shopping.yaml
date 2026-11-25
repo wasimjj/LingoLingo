@@ -1,0 +1,287 @@
+# Shopping, sizes and returns.
+- id: fr.sc.market-fruit
+  category: shopping
+  cefr: A1.2
+  unlock_level: 4
+  setting: market
+  characters: [{id: seller, voice: m}]
+  vocab: [fr.v.le-marche, fr.v.la-pomme, fr.v.un-kilo, fr.v.combien, fr.v.cher, fr.v.l-euro]
+  grammar: [fr.g.prices, fr.g.je-voudrais]
+  objectives: [ask, quantity, price, decide]
+  start: t1
+  turns:
+    - id: t1
+      by: seller
+      say: "Bonjour ! Elles sont belles, mes pommes, hein ? Qu'est-ce qu'il vous faut ?"
+      replies:
+        - id: apples
+          objective: ask
+          next: t2
+          accept: ["Bonjour, je voudrais des pommes, s'il vous plaît.", "Des pommes, s'il vous plaît.", "Bonjour ! Je voudrais des pommes."]
+          keywords: [[pommes, pomme]]
+    - id: t2
+      by: seller
+      say: "Combien ? Un kilo, deux kilos ?"
+      replies:
+        - id: one_kilo
+          objective: quantity
+          next: t3
+          accept: ["Un kilo, s'il vous plaît.", "Un kilo de pommes, s'il vous plaît.", "Juste un kilo."]
+          keywords: [[un kilo, "1 kilo"]]
+        - id: two_kilos
+          objective: quantity
+          next: t3
+          accept: ["Deux kilos, s'il vous plaît.", "Deux kilos de pommes."]
+          keywords: [[deux, "2 kilos"]]
+    - id: t3
+      by: seller
+      say: "Voilà ! Autre chose ?"
+      replies:
+        - id: price
+          objective: price
+          next: t4
+          accept: ["Non, merci. C'est combien ?", "C'est combien ?", "Ça fait combien ?", "Non, c'est tout. Ça coûte combien ?"]
+          keywords: [[combien]]
+    - id: t4
+      by: seller
+      say: "Trois euros le kilo. C'est pas cher !"
+      replies:
+        - id: ok
+          objective: decide
+          next: end
+          accept: ["D'accord, voilà, merci.", "Très bien, voilà.", "Ce n'est pas cher, merci !", "Voilà, merci beaucoup."]
+          keywords: [[voila, "d'accord", merci]]
+        - id: expensive
+          objective: decide
+          next: t5
+          accept: ["C'est un peu cher.", "C'est trop cher !", "C'est cher, non ?"]
+          keywords: [[cher]]
+    - id: t5
+      by: seller
+      say: "Allez, pour vous, deux euros cinquante !"
+      replies:
+        - id: deal
+          next: end
+          accept: ["Merci, c'est d'accord !", "D'accord, merci beaucoup !", "Super, merci !", "Voilà, merci."]
+          keywords: [["d'accord", merci, super, voila]]
+    - {id: end, by: seller, say: "Merci, bonne journée !", end: true}
+
+- id: fr.sc.supermarket-help
+  category: shopping
+  cefr: A2.1
+  unlock_level: 5
+  setting: supermarket
+  characters: [{id: employee, voice: f}]
+  vocab: [fr.v.le-supermarche, fr.v.je-cherche, fr.v.ou, fr.v.le-lait, fr.v.a-gauche, fr.v.a-droite, fr.v.excusez-moi]
+  grammar: [fr.g.place-prepositions]
+  objectives: [ask, understand, thanks]
+  start: t1
+  turns:
+    - id: t1
+      by: employee
+      say: "Oui ? Je peux vous aider ?"
+      replies:
+        - id: milk
+          objective: ask
+          next: t2
+          accept: ["Oui, je cherche le lait, s'il vous plaît.", "Excusez-moi, où est le lait ?", "Je cherche le lait.", "Où est le lait, s'il vous plaît ?"]
+          keywords: [[lait]]
+        - id: bread
+          objective: ask
+          next: t2b
+          accept: ["Oui, je cherche le pain, s'il vous plaît.", "Où est le pain ?", "Excusez-moi, où est le pain ?"]
+          keywords: [[pain]]
+    - id: t2
+      by: employee
+      say: "Le lait ? C'est au fond du magasin, à gauche, à côté des fromages."
+      replies:
+        - id: repeat
+          objective: understand
+          next: t3
+          accept: ["Pardon, à gauche ?", "À gauche, à côté des fromages ?", "Vous pouvez répéter, s'il vous plaît ?"]
+          keywords: [[gauche, repeter, pardon]]
+        - id: thanks
+          objective: understand
+          next: end
+          accept: ["D'accord, merci beaucoup !", "Merci !", "Merci, madame."]
+          keywords: [[merci, "d'accord"]]
+    - id: t2b
+      by: employee
+      say: "Le pain ? C'est à droite, en face des caisses."
+      replies:
+        - id: thanks
+          objective: understand
+          next: end
+          accept: ["D'accord, merci beaucoup !", "Merci !", "À droite, merci."]
+          keywords: [[merci, droite]]
+    - id: t3
+      by: employee
+      say: "Oui, à gauche, tout au fond. À côté des fromages."
+      replies:
+        - id: thanks
+          objective: thanks
+          next: end
+          accept: ["Merci beaucoup !", "D'accord, merci !", "Parfait, merci."]
+          keywords: [[merci]]
+    - {id: end, by: employee, say: "Je vous en prie. Bonne journée !", end: true}
+
+- id: fr.sc.clothes-size
+  category: shopping
+  cefr: A2.1
+  unlock_level: 5
+  setting: clothes_shop
+  characters: [{id: assistant, voice: f}]
+  vocab: [fr.v.je-cherche, fr.v.bleu, fr.v.noir, fr.v.petit, fr.v.grand, fr.v.combien, fr.v.la-carte-bancaire]
+  grammar: [fr.g.adjective-agreement]
+  objectives: [ask, size, colour, buy]
+  start: t1
+  turns:
+    - id: t1
+      by: assistant
+      say: "Bonjour ! Je peux vous aider ?"
+      replies:
+        - id: tshirt
+          objective: ask
+          next: t2
+          accept: ["Bonjour, je cherche un t-shirt.", "Oui, je cherche un t-shirt, s'il vous plaît.", "Je voudrais un t-shirt."]
+          keywords: [[t-shirt, tshirt, "tee-shirt"]]
+        - id: browsing
+          next: t1b
+          accept: ["Non, merci, je regarde.", "Je regarde seulement, merci.", "Non merci."]
+          keywords: [[regarde, non]]
+    - id: t1b
+      by: assistant
+      say: "D'accord ! Si vous cherchez quelque chose, je suis là."
+      replies:
+        - id: tshirt
+          objective: ask
+          next: t2
+          accept: ["En fait, je cherche un t-shirt.", "Excusez-moi, je cherche un t-shirt.", "Je cherche un t-shirt."]
+          keywords: [[t-shirt, tshirt, "tee-shirt"]]
+    - id: t2
+      by: assistant
+      say: "Très bien. Quelle taille faites-vous ?"
+      replies:
+        - id: size
+          objective: size
+          next: t3
+          accept: ["Je fais du M.", "Taille M, s'il vous plaît.", "Je fais du S.", "Je fais du L.", "Du M, s'il vous plaît.", "En M.", "Je fais du *."]
+          keywords: [[taille, fais, m, s, l, xl]]
+    - id: t3
+      by: assistant
+      say: "Nous l'avons en bleu et en noir. Quelle couleur préférez-vous ?"
+      replies:
+        - id: blue
+          objective: colour
+          next: t4
+          accept: ["En bleu, s'il vous plaît.", "Le bleu, s'il vous plaît.", "Je préfère le bleu."]
+          keywords: [[bleu]]
+        - id: black
+          objective: colour
+          next: t4
+          accept: ["En noir, s'il vous plaît.", "Le noir, s'il vous plaît.", "Je préfère le noir."]
+          keywords: [[noir]]
+    - id: t4
+      by: assistant
+      say: "Voilà. Les cabines d'essayage sont au fond. Il coûte vingt euros."
+      replies:
+        - id: take
+          objective: buy
+          next: end
+          accept: ["Parfait, je le prends.", "Je le prends. Je peux payer par carte ?", "D'accord, je le prends, merci."]
+          keywords: [[prends, carte]]
+        - id: try
+          objective: buy
+          next: t5
+          accept: ["Je peux l'essayer ?", "Merci, je vais l'essayer.", "Je l'essaie, merci."]
+          keywords: [[essayer, essaie, cabine]]
+    - id: t5
+      by: assistant
+      say: "Alors, il vous va ?"
+      replies:
+        - id: fits
+          next: end
+          accept: ["Oui, il me va bien. Je le prends.", "Oui, parfait, je le prends.", "Oui, je le prends."]
+          keywords: [[prends, oui, parfait]]
+        - id: too_small
+          next: t2
+          accept: ["Non, il est trop petit.", "Il est un peu petit.", "C'est trop petit, vous avez la taille au-dessus ?"]
+          keywords: [[petit]]
+        - id: too_big
+          next: t2
+          accept: ["Non, il est trop grand.", "Il est un peu grand.", "C'est trop grand, vous avez plus petit ?"]
+          keywords: [[grand]]
+    - {id: end, by: assistant, say: "Très bien, passez en caisse. Merci et bonne journée !", end: true}
+
+- id: fr.sc.return-item
+  category: shopping
+  cefr: A2.2
+  unlock_level: 5
+  setting: clothes_shop
+  characters: [{id: cashier, voice: m}]
+  vocab: [fr.v.je-voudrais, fr.v.petit, fr.v.grand, fr.v.la-carte-bancaire, fr.v.desole]
+  grammar: [fr.g.pouvoir, fr.g.je-voudrais]
+  objectives: [explain, reason, receipt, choice]
+  start: t1
+  turns:
+    - id: t1
+      by: cashier
+      say: "Bonjour, je vous écoute."
+      replies:
+        - id: return
+          objective: explain
+          next: t2
+          accept: ["Bonjour, je voudrais rendre ce pantalon.", "Je voudrais retourner cet article.", "Bonjour, je voudrais échanger ce pantalon.", "Je peux rendre ce pantalon ?"]
+          keywords: [[rendre, retourner, echanger, rembourser]]
+    - id: t2
+      by: cashier
+      say: "D'accord. Il y a un problème avec l'article ?"
+      replies:
+        - id: size
+          objective: reason
+          next: t3
+          accept: ["Il est trop petit.", "Il est trop grand.", "Ce n'est pas la bonne taille.", "La taille ne va pas."]
+          keywords: [[petit, grand, taille]]
+        - id: defect
+          objective: reason
+          next: t3
+          accept: ["Il y a un trou.", "Il est abîmé.", "Il y a un défaut."]
+          keywords: [[trou, abime, defaut, casse]]
+    - id: t3
+      by: cashier
+      say: "Vous avez le ticket de caisse ?"
+      replies:
+        - id: receipt
+          objective: receipt
+          next: t4
+          accept: ["Oui, voilà le ticket.", "Oui, le voilà.", "Oui, voilà."]
+          keywords: [[oui, voila, ticket]]
+        - id: no_receipt
+          objective: receipt
+          next: t3b
+          accept: ["Non, je suis désolé, je ne l'ai pas.", "Non, je suis désolée, je ne l'ai pas.", "Non, je l'ai perdu."]
+          keywords: [[non, perdu, "pas le ticket"]]
+    - id: t3b
+      by: cashier
+      say: "Sans ticket, je peux seulement faire un échange. Ça vous va ?"
+      replies:
+        - id: exchange
+          objective: choice
+          next: end
+          accept: ["D'accord, je voudrais un échange.", "Oui, d'accord, un échange.", "Oui, ça me va."]
+          keywords: [["d'accord", echange, oui]]
+    - id: t4
+      by: cashier
+      say: "Parfait. Vous préférez un remboursement ou un échange ?"
+      replies:
+        - id: refund
+          objective: choice
+          next: end
+          accept: ["Un remboursement, s'il vous plaît.", "Je préfère un remboursement.", "Je voudrais être remboursé."]
+          keywords: [[rembourse, remboursement, remboursee]]
+        - id: exchange
+          objective: choice
+          next: end
+          accept: ["Un échange, s'il vous plaît.", "Je préfère un échange.", "Je voudrais la taille au-dessus."]
+          keywords: [[echange, taille]]
+    - {id: end, by: cashier, say: "C'est noté. Voilà, c'est fait. Bonne journée !", end: true}

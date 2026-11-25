@@ -1,0 +1,111 @@
+fr.sc.cafe-coffee:
+  title: Ordering at a café
+  description: Order a hot drink and pay at a Paris café.
+  context: You sit down at a café terrace. The waiter comes over. In France you usually order at the table and pay at the end, or when the waiter brings your drink.
+  characters: {waiter: "Marc, the waiter"}
+  objectives: {greet: "Finish your order", order: "Order a drink", sugar: "Answer about sugar", pay: "Pay"}
+  turns:
+    t1: "Hello! What can I get you?"
+    t2: "Very good. With sugar?"
+    t3: "Here you are! Anything else?"
+    t4: "That's three euros, please."
+    end: "Thank you, have a nice day!"
+  hints:
+    t1: "Order politely: \"Un café, s'il vous plaît.\" or \"Je voudrais un thé.\""
+    t2: "Say yes (\"Oui, s'il vous plaît\") or no (\"Non, sans sucre, merci\")."
+    t3: "Say that's all (\"Non, merci. C'est combien ?\") or add a croissant."
+    t4: "Hand over the money: \"Voilà, merci !\" or ask \"Je peux payer par carte ?\""
+  review_note: Un café in France is a small espresso. For a big coffee with milk, ask for un café crème.
+
+fr.sc.bakery:
+  title: At the bakery
+  description: Buy your daily baguette and some croissants.
+  context: It's 8 a.m. and there's a queue at the boulangerie. Bakers greet each customer, so always start with "Bonjour".
+  characters: {baker: "Madame Roux, the baker"}
+  objectives: {greet: "Pay", bread: "Ask for bread", pastries: "Answer \"anything else?\"", price: "Ask the price", goodbye: "Say goodbye"}
+  turns:
+    t1: "Hello, sir/madam! What would you like?"
+    t2: "One baguette, here you go. Anything else?"
+    t3: "Very good!"
+    t4: "That's four euros twenty."
+    t5: "Thank you! Have a nice day!"
+    end: "Goodbye!"
+  hints:
+    t1: "Say hello and ask: \"Une baguette, s'il vous plaît.\""
+    t2: "Add some croissants (\"Deux croissants, s'il vous plaît\") or say \"C'est tout, merci.\""
+    t3: "Ask how much: \"C'est combien ?\""
+    t4: "Pay: \"Voilà, merci.\""
+    t5: "Return the wish: \"Merci, bonne journée !\""
+  review_note: '"Et avec ceci ?" means "anything else?" You will hear it in every shop.'
+
+fr.sc.restaurant-table:
+  title: Getting a table
+  description: Arrive at a restaurant and get seated.
+  context: You arrive at a small restaurant one evening. The host greets you at the door. It's evening, so say "bonsoir".
+  characters: {host: "Sophie, the host"}
+  objectives: {greet: "Answer about a booking", table: "Say how many people", menu: "Ask for the menu", water: "Order a drink"}
+  turns:
+    t1: "Good evening! Do you have a reservation?"
+    t2: "For how many people?"
+    t3: "Very good, follow me. Here is your table."
+    t4: "Here's the menu. Would you like something to drink?"
+    end: "Perfect, I'll be right back."
+  hints:
+    t1: "Say no (\"Non, nous n'avons pas réservé\") or give a name (\"Oui, au nom de …\")."
+    t2: "Say: \"Pour deux personnes, s'il vous plaît.\""
+    t3: "Thank her and ask for the menu: \"La carte, s'il vous plaît.\""
+    t4: "Free tap water is \"une carafe d'eau\"."
+  review_note: Tap water (une carafe d'eau) is free in French restaurants. You only have to ask.
+
+fr.sc.restaurant-order:
+  title: Ordering a meal
+  description: Choose a main course and dessert, with a dietary request.
+  context: The waiter is ready to take your order. Today's special (le plat du jour) is chicken with chips. If you don't eat meat, say so.
+  characters: {waiter: "Paul, the waiter"}
+  objectives: {main: "Order a main course", diet: "Explain what you don't eat", dessert: "Answer about dessert"}
+  turns:
+    t1: "Have you decided? Today's special is chicken with chips."
+    t2: "No problem. We have the fish or a big salad without meat."
+    t3: "Very good. And for dessert? There's a chocolate cake."
+    end: "Perfect, thank you!"
+  hints:
+    t1: "Take the special (\"Je prends le plat du jour\"), choose the fish, or say \"Je ne mange pas de viande.\""
+    t2: "Choose: \"Je prends la salade.\""
+    t3: "Say yes (\"Un gâteau au chocolat, s'il vous plaît\") or \"Pas de dessert, merci.\""
+  review_note: '"Je prends…" (I''ll have…) is the most natural way to order a dish.'
+
+fr.sc.restaurant-bill:
+  title: Paying the bill
+  description: Ask for the bill, spot a mistake and pay by card.
+  context: You've finished your meal. In France the waiter won't bring the bill until you ask. Check it carefully; there might be an error.
+  characters: {waiter: "Paul, the waiter"}
+  objectives: {bill: "Agree the right amount", check: "Check the bill", pay: "Pay", thanks: "Say thank you and ask for the bill"}
+  turns:
+    t1: "Was everything all right?"
+    t2: "Here's the bill. That's forty-two euros."
+    t3: "Ah, you're right, I'm sorry! So… thirty-five euros."
+    t4: "Of course. Here you go… You can type your PIN."
+    end: "Thank you, have a nice evening!"
+  hints:
+    t1: "Say it was good and ask for the bill: \"Oui, c'était très bon, merci. L'addition, s'il vous plaît.\""
+    t2: "You didn't have dessert! Say: \"Excusez-moi, il y a une erreur.\" (or pay if it's right)."
+    t3: "Ask to pay by card: \"Je peux payer par carte ?\""
+    t4: "Finish politely: \"Merci, bonne soirée !\""
+  review_note: Tips are included in French restaurant prices (service compris). Leaving a little extra is optional.
+
+fr.sc.wrong-order:
+  title: The wrong order
+  description: The waitress brings you something you didn't order.
+  context: You ordered a tea without sugar, but the waitress puts a café au lait and a croissant in front of you. Point it out politely.
+  characters: {waitress: "Julie, the waitress"}
+  objectives: {attention: "Point out the mistake", explain: "Say what you ordered", polite: "Stay friendly"}
+  turns:
+    t1: "Here you go: a coffee with milk and a croissant!"
+    t2: "Oh! What did you order?"
+    t3: "I'm really sorry! I'll bring your tea right away."
+    end: "Here's your tea. Sorry again!"
+  hints:
+    t1: "Say: \"Excusez-moi, ce n'est pas ma commande.\""
+    t2: "Say: \"J'ai commandé un thé sans sucre.\""
+    t3: "Reassure her: \"Pas de problème, merci !\""
+  review_note: '"Ce n''est pas grave" (it''s no big deal) is a kind way to accept an apology.'

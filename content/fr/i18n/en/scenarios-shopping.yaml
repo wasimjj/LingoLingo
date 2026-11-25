@@ -1,0 +1,83 @@
+fr.sc.market-fruit:
+  title: At the market
+  description: Buy apples from a chatty market seller.
+  context: It's Saturday morning at the open-air market. The fruit seller loves to chat and might even give you a discount if you say the price is high.
+  characters: {seller: "Jean, the fruit seller"}
+  objectives: {ask: "Ask for apples", quantity: "Say how much you want", price: "Ask the price", decide: "Agree or negotiate"}
+  turns:
+    t1: "Hello! My apples are lovely, aren't they? What do you need?"
+    t2: "How many? One kilo, two kilos?"
+    t3: "Here you are! Anything else?"
+    t4: "Three euros a kilo. That's not expensive!"
+    t5: "Go on, for you, two euros fifty!"
+    end: "Thank you, have a nice day!"
+  hints:
+    t1: "Say: \"Je voudrais des pommes, s'il vous plaît.\""
+    t2: "Say: \"Un kilo, s'il vous plaît.\""
+    t3: "Ask: \"C'est combien ?\""
+    t4: "Accept (\"D'accord, voilà, merci\") or say \"C'est un peu cher.\""
+    t5: "Accept the deal: \"Merci, c'est d'accord !\""
+  review_note: At markets, prices are often given per kilo ("trois euros le kilo").
+
+fr.sc.supermarket-help:
+  title: Finding things in the supermarket
+  description: Ask a member of staff where to find something.
+  context: You can't find the milk in a big supermarket. A staff member is stacking shelves nearby.
+  characters: {employee: "Nadia, a shop assistant"}
+  objectives: {ask: "Ask where something is", understand: "Understand the directions", thanks: "Check and say thank you"}
+  turns:
+    t1: "Yes? Can I help you?"
+    t2: "Milk? It's at the back of the shop, on the left, next to the cheese."
+    t2b: "Bread? It's on the right, opposite the checkouts."
+    t3: "Yes, on the left, right at the back. Next to the cheese."
+    end: "You're welcome. Have a nice day!"
+  hints:
+    t1: "Say: \"Je cherche le lait, s'il vous plaît.\""
+    t2: "Check (\"Pardon, à gauche ?\") or thank her (\"Merci beaucoup !\")."
+    t2b: "Thank her: \"D'accord, merci beaucoup !\""
+    t3: "Say: \"Merci beaucoup !\""
+  review_note: '"Je vous en prie" is a polite "you''re welcome", common in shops.'
+
+fr.sc.clothes-size:
+  title: Buying a T-shirt
+  description: Find the right size and colour in a clothes shop.
+  context: You want a new T-shirt. A shop assistant offers to help. French sizes use letters (S, M, L) or numbers.
+  characters: {assistant: "Camille, a shop assistant"}
+  objectives: {ask: "Say what you are looking for", size: "Give your size", colour: "Choose a colour", buy: "Decide to buy or try it on"}
+  turns:
+    t1: "Hello! Can I help you?"
+    t1b: "OK! If you're looking for something, I'm here."
+    t2: "Very good. What size are you?"
+    t3: "We have it in blue and in black. Which colour do you prefer?"
+    t4: "Here you go. The fitting rooms are at the back. It costs twenty euros."
+    t5: "So, does it fit you?"
+    end: "Very good, please go to the till. Thank you and have a nice day!"
+  hints:
+    t1: "Say: \"Je cherche un t-shirt.\" (or \"Je regarde, merci\" if you're browsing)"
+    t1b: "Say: \"Excusez-moi, je cherche un t-shirt.\""
+    t2: "Say your size: \"Je fais du M.\""
+    t3: "Choose: \"En bleu, s'il vous plaît.\""
+    t4: "Buy it (\"Je le prends\") or ask \"Je peux l'essayer ?\""
+    t5: "Say it fits (\"Oui, je le prends\") or that it's too small or too big (\"Il est trop petit\")."
+  review_note: '"Je fais du M" literally means "I do M": it''s how you give your size in French.'
+
+fr.sc.return-item:
+  title: Returning trousers
+  description: Bring back an item and choose a refund or exchange.
+  context: You bought trousers last week but they don't fit. You're back at the shop's till. Many French shops refund only with the receipt (le ticket de caisse).
+  characters: {cashier: "Thomas, the cashier"}
+  objectives: {explain: "Say you want to return an item", reason: "Explain the problem", receipt: "Answer about the receipt", choice: "Choose a refund or exchange"}
+  turns:
+    t1: "Hello, how can I help?"
+    t2: "OK. Is there a problem with the item?"
+    t3: "Do you have the receipt?"
+    t3b: "Without a receipt, I can only do an exchange. Is that all right?"
+    t4: "Perfect. Would you prefer a refund or an exchange?"
+    end: "Noted. There you go, it's done. Have a nice day!"
+  hints:
+    t1: "Say: \"Je voudrais rendre ce pantalon.\""
+    t2: "Explain: \"Il est trop petit.\" or \"Il y a un défaut.\""
+    t3: "Say: \"Oui, voilà le ticket.\" or \"Non, je suis désolé(e), je ne l'ai pas.\""
+    t3b: "Accept: \"D'accord, je voudrais un échange.\""
+    t4: "Choose: \"Un remboursement, s'il vous plaît.\" or \"Un échange, s'il vous plaît.\""
+  review_note: rendre = to give back · échanger = to exchange · un remboursement = a refund.

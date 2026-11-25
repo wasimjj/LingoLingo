@@ -1,0 +1,132 @@
+fr.sc.ask-directions-station:
+  title: Asking the way to the station
+  description: Stop a passer-by and follow directions.
+  context: You're walking in a town centre and need the train station. A woman is waiting at the traffic lights. Start with "Excusez-moi".
+  characters: {passerby: "A passer-by"}
+  objectives: {attention: "Check the directions", ask: "Ask where the station is", distance: "Ask if it's far", thanks: "Say thank you"}
+  turns:
+    t1: "Yes?"
+    t2: "The station? Go straight on, then turn left after the bank."
+    t3: "That's it! Left after the bank."
+    t4: "No, it's five minutes on foot."
+    end: "You're welcome. Have a good trip!"
+  hints:
+    t1: "Ask: \"Excusez-moi, où est la gare, s'il vous plaît ?\""
+    t2: "Check: \"Tout droit, puis à gauche ?\""
+    t3: "Ask: \"C'est loin ?\""
+    t4: "Thank her: \"Merci beaucoup, madame !\""
+  review_note: Repeating key words ("à gauche ?") is a great way to check you understood directions.
+
+fr.sc.train-ticket:
+  title: Buying a train ticket
+  description: Buy a ticket at the station counter.
+  context: You're at the ticket office of a big station. You want to go to Lyon. Train times are given with the 24-hour clock.
+  characters: {agent: "The ticket agent"}
+  objectives: {destination: "Say where you're going", ticket_type: "Choose single or return", time: "Choose a train", pay: "Pay"}
+  turns:
+    t1: "Hello, how can I help?"
+    t2: "A single or a return?"
+    t3: "For which day?"
+    t4: "There's a train at ten o'clock and one at 2 p.m."
+    t5: "Very good. That's fifty-eight euros."
+    end: "Here's your ticket. The train leaves from platform three. Have a good trip!"
+  hints:
+    t1: "Say: \"Je voudrais un billet pour Lyon, s'il vous plaît.\""
+    t2: "Say: \"Un aller-retour, s'il vous plaît.\" or \"Un aller simple.\""
+    t3: "Say: \"Pour aujourd'hui.\" or name a day (\"Pour samedi\")."
+    t4: "Choose: \"Le train de dix heures, s'il vous plaît.\""
+    t5: "Ask: \"Je peux payer par carte ?\""
+  review_note: quatorze heures = 2 p.m. France uses the 24-hour clock for timetables.
+
+fr.sc.bus-driver:
+  title: Taking the bus
+  description: Check the route and buy a ticket from the driver.
+  context: You get on a city bus to go to the hospital. You're not sure it's the right bus, and you don't have a ticket yet.
+  characters: {driver: "The bus driver"}
+  objectives: {check_route: "Check where the bus goes", ticket: "Sort out a ticket", stop: "Ask about your stop"}
+  turns:
+    t1: "Hello!"
+    t2: "Yes, it's line twelve. Do you have a ticket?"
+    t3: "Two euros, please."
+    t4: "Thank you. Take a seat."
+    end: "It's in four stops. I'll let you know!"
+  hints:
+    t1: "Ask: \"Ce bus va à l'hôpital ?\""
+    t2: "Say: \"Non, je voudrais un ticket, s'il vous plaît.\""
+    t3: "Pay: \"Voilà deux euros.\""
+    t4: "Ask: \"Vous pouvez me dire quand on arrive à l'hôpital ?\""
+  review_note: '"Ce bus va à … ?" is the quickest way to check a bus route.'
+
+fr.sc.taxi:
+  title: In a taxi
+  description: Give the address, ask about time and pay.
+  context: You take a taxi from the station. Traffic is heavy and you're in a bit of a hurry.
+  characters: {driver: "The taxi driver"}
+  objectives: {address: "Give your destination", time: "Ask about the time or say you're late", pay: "Pay"}
+  turns:
+    t1: "Hello! Where can I take you?"
+    t2: "Very good. There's a lot of traffic this morning."
+    t3: "About twenty minutes. … And here we are! That's thirty euros."
+    end: "Of course. Thank you, have a nice day!"
+  hints:
+    t1: "Say where: \"À l'hôtel du Parc, s'il vous plaît.\""
+    t2: "Ask \"On arrive dans combien de temps ?\" or say \"Je suis un peu en retard.\""
+    t3: "Ask: \"Je peux payer par carte ?\""
+  review_note: 'To give a destination, use "à": à la gare, à l''hôtel, au centre-ville.'
+
+fr.sc.hotel-check-in:
+  title: Checking in at the hotel
+  description: Give your booking name and ask about breakfast or wifi.
+  context: You arrive at your hotel in the evening. The receptionist welcomes you.
+  characters: {receptionist: "Amélie, the receptionist"}
+  objectives: {booking: "Say you have a reservation", name: "Give your name", breakfast: "Ask a practical question", thanks: "Thank her"}
+  turns:
+    t1: "Good evening and welcome to the Hôtel du Parc! Can I help you?"
+    t2: "Very good. What name is it under?"
+    t3: "Perfect, a room for two nights. Here's your key: room twelve, on the first floor."
+    t4: "From seven to ten o'clock, here next to reception."
+    t4b: "Yes, the code is on your key. Breakfast is from seven to ten."
+    end: "Good evening and enjoy your stay!"
+  hints:
+    t1: "Say: \"Bonsoir, j'ai une réservation.\""
+    t2: "Say: \"Au nom de …\""
+    t3: "Ask about breakfast (\"Le petit-déjeuner est à quelle heure ?\") or wifi (\"Il y a le wifi ?\")."
+    t4: "Say: \"Merci beaucoup. Bonne soirée !\""
+    t4b: "Say: \"Parfait, merci !\""
+  review_note: In France the "premier étage" is one floor above the ground floor (rez-de-chaussée).
+
+fr.sc.hotel-towels:
+  title: Calling reception
+  description: Phone reception to ask for extra towels or a pillow.
+  context: There are no towels in your hotel room. You call reception from the room phone.
+  characters: {reception: "The night receptionist"}
+  objectives: {room: "Give your room number", request: "Ask for what you need", timing: "Confirm and thank them"}
+  turns:
+    t1: "Reception, good evening!"
+    t2: "Yes, what can I do for you?"
+    t3: "Of course, someone will come up in ten minutes."
+    end: "You're welcome. Good evening!"
+  hints:
+    t1: "Say: \"Bonsoir, c'est la chambre douze.\""
+    t2: "Ask: \"Je voudrais des serviettes, s'il vous plaît.\""
+    t3: "Say: \"Merci beaucoup !\""
+  review_note: une serviette = a towel (also a napkin). un oreiller = a pillow.
+
+fr.sc.hotel-problem-room:
+  title: A problem with the room
+  description: Explain a problem and accept a solution.
+  context: Your hotel room has a problem. You go down to reception to speak to the manager.
+  characters: {manager: "Madame Diallo, the manager"}
+  objectives: {problem: "Say there is a problem", detail: "Explain what is wrong", solution: "Accept or ask for a solution", accept: "Thank her"}
+  turns:
+    t1: "Hello, is there a problem?"
+    t2: "Oh! What's wrong?"
+    t3: "I'm really sorry. I can offer you another room."
+    t4: "Done. And to apologise, breakfast is free tomorrow."
+    end: "You're welcome. Sorry again for the trouble."
+  hints:
+    t1: "Say: \"Il y a un problème dans ma chambre.\""
+    t2: "Explain: \"Le chauffage ne marche pas.\", \"Il y a beaucoup de bruit.\" or \"Il n'y a pas d'eau chaude.\""
+    t3: "Accept (\"Oui, une autre chambre, s'il vous plaît\") or ask \"Vous pouvez le réparer aujourd'hui ?\""
+    t4: "Say: \"C'est très gentil, merci beaucoup !\""
+  review_note: '"Ne marche pas" (doesn''t work) is the everyday way to report anything broken.'
