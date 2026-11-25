@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">MultiLingo</string>
+    <!-- Design-system accessibility labels (WP2). Screen copy moves to resources in WP9. -->
+    <string name="a11y_stars">%1$d of %2$d stars</string>
+    <string name="a11y_progress_percent">%1$d percent complete</string>
+    <string name="a11y_node_locked">%1$s, locked</string>
+    <string name="a11y_node_available">%1$s, available</string>
+    <string name="a11y_node_current">%1$s, start here</string>
+    <string name="a11y_node_completed">%1$s, completed, %2$d of 3 stars</string>
+    <string name="a11y_character">%1$s</string>
+    <string name="kami_name">Kami</string>
 </resources>

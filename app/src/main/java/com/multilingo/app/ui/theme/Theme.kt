@@ -26,83 +26,93 @@ data class AppColors(
     val onSuccess: Color,
     val successContainer: Color,
     val danger: Color,
+    val onDanger: Color,
     val dangerContainer: Color,
     val streak: Color,
     val xp: Color,
+    /** Filled stars and XP bars (decorative; not used for text). */
+    val star: Color,
     val locked: Color,
     val outlineStrong: Color,
 )
 
 val LocalAppColors = staticCompositionLocalOf { lightAppColors(false) }
+val LocalDarkTheme = staticCompositionLocalOf { false }
 /** When true, components skip non-essential animation. */
 val LocalReduceMotion = staticCompositionLocalOf { false }
 val LocalHapticsEnabled = staticCompositionLocalOf { true }
 
-private val Indigo = Color(0xFF5B4BDB)
-private val IndigoDark = Color(0xFF3A2DA8)
-private val Amber = Color(0xFFFFB547)
-private val Teal = Color(0xFF12A579)
-private val Coral = Color(0xFFE5484D)
-
-private fun lightScheme(hc: Boolean): ColorScheme = lightColorScheme(
-    primary = if (hc) IndigoDark else Indigo,
+internal fun lightScheme(hc: Boolean): ColorScheme = lightColorScheme(
+    primary = if (hc) Palette.Violet700 else Palette.Violet600,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFE4E0FF),
-    onPrimaryContainer = Color(0xFF1C1260),
-    secondary = Amber,
-    onSecondary = Color(0xFF3A2500),
-    secondaryContainer = Color(0xFFFFE7C2),
-    onSecondaryContainer = Color(0xFF3A2500),
-    background = if (hc) Color.White else Color(0xFFF7F5FF),
-    onBackground = if (hc) Color.Black else Color(0xFF1B1830),
+    primaryContainer = Palette.Violet100,
+    onPrimaryContainer = Palette.Violet900,
+    secondary = Palette.Teal700,
+    onSecondary = Color.White,
+    secondaryContainer = Palette.Teal100,
+    onSecondaryContainer = Color(0xFF00363A),
+    tertiary = Palette.Apricot400,
+    onTertiary = Palette.Apricot900,
+    tertiaryContainer = Palette.Apricot100,
+    onTertiaryContainer = Palette.Apricot900,
+    background = if (hc) Color.White else Palette.Cream50,
+    onBackground = if (hc) Color.Black else Palette.Ink900,
     surface = Color.White,
-    onSurface = if (hc) Color.Black else Color(0xFF1B1830),
-    surfaceVariant = if (hc) Color(0xFFE6E6E6) else Color(0xFFECE9FB),
-    onSurfaceVariant = if (hc) Color(0xFF1A1A1A) else Color(0xFF55516E),
-    outline = if (hc) Color(0xFF222222) else Color(0xFFD5D1EA),
-    error = Coral,
+    onSurface = if (hc) Color.Black else Palette.Ink900,
+    surfaceVariant = if (hc) Color(0xFFEDEDED) else Palette.Lilac100,
+    onSurfaceVariant = if (hc) Color(0xFF1A1A1A) else Palette.Ink600,
+    outline = if (hc) Color(0xFF222222) else Palette.Lilac300,
+    error = Palette.Rose600,
 )
 
-private fun darkScheme(hc: Boolean): ColorScheme = darkColorScheme(
-    primary = if (hc) Color(0xFFC9C2FF) else Color(0xFF9A8FFF),
-    onPrimary = Color(0xFF14104A),
-    primaryContainer = Color(0xFF332A80),
-    onPrimaryContainer = Color(0xFFE4E0FF),
-    secondary = Amber,
-    onSecondary = Color(0xFF3A2500),
-    secondaryContainer = Color(0xFF5A3D00),
-    onSecondaryContainer = Color(0xFFFFE7C2),
-    background = if (hc) Color.Black else Color(0xFF14121F),
-    onBackground = if (hc) Color.White else Color(0xFFECEAF7),
-    surface = if (hc) Color(0xFF0A0A0A) else Color(0xFF1F1C30),
-    onSurface = if (hc) Color.White else Color(0xFFECEAF7),
-    surfaceVariant = if (hc) Color(0xFF262626) else Color(0xFF2A2641),
-    onSurfaceVariant = if (hc) Color(0xFFF0F0F0) else Color(0xFFBDB8D6),
-    outline = if (hc) Color(0xFFEEEEEE) else Color(0xFF423D5E),
-    error = Color(0xFFFF6B6F),
+internal fun darkScheme(hc: Boolean): ColorScheme = darkColorScheme(
+    primary = if (hc) Color(0xFFDCD3FF) else Palette.Violet300,
+    onPrimary = Palette.Violet900,
+    primaryContainer = Color(0xFF3B2A86),
+    onPrimaryContainer = Palette.Violet100,
+    secondary = Palette.Teal300,
+    onSecondary = Color(0xFF00363A),
+    secondaryContainer = Color(0xFF0B4F52),
+    onSecondaryContainer = Palette.Teal100,
+    tertiary = Color(0xFFFFC08A),
+    onTertiary = Palette.Apricot900,
+    tertiaryContainer = Color(0xFF5C3310),
+    onTertiaryContainer = Palette.Apricot100,
+    background = if (hc) Color.Black else Palette.Night950,
+    onBackground = if (hc) Color.White else Palette.Night100,
+    surface = if (hc) Color(0xFF0A0A0A) else Palette.Night900,
+    onSurface = if (hc) Color.White else Palette.Night100,
+    surfaceVariant = if (hc) Color(0xFF262626) else Palette.Night800,
+    onSurfaceVariant = if (hc) Color(0xFFF0F0F0) else Palette.Night300,
+    outline = if (hc) Color(0xFFEEEEEE) else Color(0xFF4A4370),
+    error = Palette.Rose300,
 )
 
-private fun lightAppColors(hc: Boolean) = AppColors(
-    success = if (hc) Color(0xFF00703F) else Teal,
+internal fun lightAppColors(hc: Boolean) = AppColors(
+    success = if (hc) Color(0xFF005A30) else Palette.Leaf700,
     onSuccess = Color.White,
-    successContainer = Color(0xFFD9F5EA),
-    danger = if (hc) Color(0xFFB00020) else Coral,
-    dangerContainer = Color(0xFFFFE1E1),
-    streak = Color(0xFFFF8A1F),
-    xp = Color(0xFFE2A400),
-    locked = Color(0xFFC9C6D6),
-    outlineStrong = if (hc) Color.Black else Color(0xFFBEB8E0),
+    successContainer = Palette.Leaf100,
+    danger = if (hc) Color(0xFF9E0024) else Palette.Rose600,
+    onDanger = Color.White,
+    dangerContainer = Palette.Rose100,
+    streak = Palette.Flame500,
+    xp = Palette.Gold700,
+    star = Palette.Gold400,
+    locked = Palette.Stone300,
+    outlineStrong = if (hc) Color.Black else Palette.Lilac300,
 )
 
-private fun darkAppColors(hc: Boolean) = AppColors(
-    success = if (hc) Color(0xFF5CFFB0) else Color(0xFF3DD69E),
+internal fun darkAppColors(hc: Boolean) = AppColors(
+    success = if (hc) Color(0xFF7DFFC0) else Palette.Leaf300,
     onSuccess = Color(0xFF00281A),
-    successContainer = Color(0xFF113D2F),
-    danger = if (hc) Color(0xFFFF8A8A) else Color(0xFFFF6B6F),
-    dangerContainer = Color(0xFF4A1A1E),
-    streak = Color(0xFFFF9D45),
-    xp = Color(0xFFFFCB3D),
-    locked = Color(0xFF3F3A57),
+    successContainer = Color(0xFF123D2C),
+    danger = if (hc) Color(0xFFFFA3B6) else Palette.Rose300,
+    onDanger = Color(0xFF3A0010),
+    dangerContainer = Color(0xFF4D1726),
+    streak = Color(0xFFFF8F4D),
+    xp = Palette.Gold400,
+    star = Palette.Gold400,
+    locked = Palette.Stone700,
     outlineStrong = if (hc) Color.White else Color(0xFF5A5480),
 )
 
@@ -129,6 +139,7 @@ fun MultiLingoTheme(settings: Settings, content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalAppColors provides if (dark) darkAppColors(hc) else lightAppColors(hc),
         LocalReduceMotion provides settings.reduceMotion,
+        LocalDarkTheme provides dark,
         LocalHapticsEnabled provides settings.haptics,
         // In-app text size multiplies the system font scale.
         LocalDensity provides Density(density.density, density.fontScale * settings.textScale),

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: the design-system gallery (WP2). See docs/DESIGN_SYSTEM.md for the adb command. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".debug.DesignGalleryActivity" android:exported="true" android:label="Design gallery" />
+    </application>
+</manifest>

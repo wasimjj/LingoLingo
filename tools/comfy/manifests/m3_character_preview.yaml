@@ -1,0 +1,48 @@
+# M3 · WP5 preview for approval: the five base characters + Kami in Style B. Do not generate the full
+# expression/pose library until this preview is approved.
+workflow: txt2img_klein.json
+style: style/direction_b.yaml
+defaults: {width: 1344, height: 768, steps: 15, seeds: [11, 22, 33, 44]}
+items:
+  - id: lineup
+    prompt: >-
+      Character line-up of five original human characters and a small mascot, all standing side by side,
+      full body, front view, same art style, consistent proportions, clean outlines, neutral casual clothing
+      in soft solid colors, plain light background, from left to right:
+      Tina, a young woman in her twenties with warm brown skin, curly black hair in a high puff, round glasses,
+      mustard sweater and dark jeans;
+      James, a tall man in his thirties with light skin, short ginger hair and a trimmed beard, light blue shirt and grey trousers;
+      Lucas, a nine-year-old boy with olive skin, messy dark hair and big eyes, green hoodie and shorts;
+      Sarah, a woman in her forties with fair skin, straight blonde bob, coral cardigan and navy skirt;
+      David, a man in his fifties with deep brown skin, short grey hair and a friendly smile, teal polo shirt and beige chinos;
+      and Kami, a small friendly violet and teal chameleon mascot with big round eyes and a curled tail wearing a tiny scarf, sitting at their feet
+  - id: portrait_tina
+    prompt: "Portrait character sheet, head and shoulders, front view, neutral friendly expression: Tina, a young woman in her twenties with warm brown skin, curly black hair in a high puff, round glasses, mustard sweater, plain light background"
+    width: 768
+    height: 768
+    seeds: [11, 22]
+  - id: portrait_james
+    prompt: "Portrait character sheet, head and shoulders, front view, neutral friendly expression: James, a tall man in his thirties with light skin, short ginger hair and a trimmed beard, light blue shirt, plain light background"
+    width: 768
+    height: 768
+    seeds: [11, 22]
+  - id: portrait_lucas
+    prompt: "Portrait character sheet, head and shoulders, front view, neutral cheerful expression: Lucas, a nine-year-old boy with olive skin, messy dark hair and big eyes, green hoodie, plain light background"
+    width: 768
+    height: 768
+    seeds: [11, 22]
+  - id: portrait_sarah
+    prompt: "Portrait character sheet, head and shoulders, front view, neutral friendly expression: Sarah, a woman in her forties with fair skin, straight blonde bob haircut, coral cardigan, plain light background"
+    width: 768
+    height: 768
+    seeds: [11, 22]
+  - id: portrait_david
+    prompt: "Portrait character sheet, head and shoulders, front view, neutral friendly expression: David, a man in his fifties with deep brown skin, short grey hair, friendly smile, teal polo shirt, plain light background"
+    width: 768
+    height: 768
+    seeds: [11, 22]
+  - id: kami
+    prompt: "Original mascot Kami, a small friendly chameleon with violet and teal scales, big round expressive eyes, curled tail and a tiny apricot scarf, full body, three-quarter view, waving, plain light background"
+    width: 768
+    height: 768
+    seeds: [11, 22]

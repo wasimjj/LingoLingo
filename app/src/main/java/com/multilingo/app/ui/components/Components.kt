@@ -69,7 +69,7 @@ fun ChunkyButton(
         style == ButtonStyle.PRIMARY -> scheme.primary to scheme.onPrimary
         style == ButtonStyle.SECONDARY -> scheme.secondary to scheme.onSecondary
         style == ButtonStyle.SUCCESS -> app.success to app.onSuccess
-        style == ButtonStyle.DANGER -> app.danger to Color.White
+        style == ButtonStyle.DANGER -> app.danger to app.onDanger
         else -> scheme.surface to scheme.primary
     }
     val lip = if (style == ButtonStyle.OUTLINE || !enabled) app.outlineStrong else lerp(face, Color.Black, 0.28f)
