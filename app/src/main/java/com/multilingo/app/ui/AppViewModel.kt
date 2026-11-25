@@ -7,17 +7,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.multilingo.app.MultiLingoApp
 import com.multilingo.app.audio.SoundEffects
 import com.multilingo.app.audio.Speaker
 import com.multilingo.app.audio.SpeechStatus
-import com.multilingo.app.data.ContentRepository
 import com.multilingo.app.data.Course
 import com.multilingo.app.data.CourseProgress
 import com.multilingo.app.data.ItemKind
 import com.multilingo.app.data.ItemRef
 import com.multilingo.app.data.LessonRecord
 import com.multilingo.app.data.Mistake
-import com.multilingo.app.data.ProfileStore
+import com.multilingo.app.data.SyncOutcome
 import com.multilingo.app.data.Settings
 import com.multilingo.app.data.UserProfile
 import com.multilingo.app.domain.ExerciseGenerator
@@ -28,6 +28,8 @@ import com.multilingo.app.domain.SessionKind
 import com.multilingo.app.domain.SessionResult
 import com.multilingo.app.domain.StreakCalculator
 import com.multilingo.app.domain.UserAnswer
+import com.multilingo.app.net.ApiResult
+import com.multilingo.app.net.ServerStatus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -39,6 +41,16 @@ sealed interface LoadState {
     data class Error(val message: String) : LoadState
     data object Ready : LoadState
 }
+
+/** Account and sync state shown in Profile → Account & sync. */
+data class AccountUi(
+    val configured: Boolean,
+    val email: String? = null,
+    val busy: Boolean = false,
+    val message: String? = null,
+    val lastSyncedAt: Long = 0L,
+    val server: ServerStatus? = null,
+)
 
 enum class HomeTab { LEARN, REVIEW, PROGRESS, PROFILE }
 
@@ -61,8 +73,10 @@ sealed interface Route {
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val content = ContentRepository(app)
-    private val store = ProfileStore(app)
+    private val container = (app as MultiLingoApp).container
+    private val content = container.content
+    private val store = container.profiles
+    private val api = container.api
     val speaker = Speaker(app)
     private val sfx = SoundEffects()
     private val today: LocalDate get() = LocalDate.now()
@@ -78,6 +92,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var route by mutableStateOf<Route>(Route.Home)
         private set
     var homeTab by mutableStateOf(HomeTab.LEARN)
+    var account by mutableStateOf(AccountUi(api.isConfigured, api.session?.email, lastSyncedAt = container.tokens.lastSyncedAt))
+        private set
 
     var session by mutableStateOf<LessonSession?>(null)
         private set
@@ -110,6 +126,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     activeCourse?.let { speaker.setLanguage(it.locale) }
                     route = if (saved.onboarded && saved.activeCourseId != null) Route.Home else Route.Onboarding
                     loadState = LoadState.Ready
+                    if (api.session != null) syncNow(quiet = true)
                 },
                 onFailure = { loadState = LoadState.Error(it.message ?: "Could not read the lesson files.") },
             )
@@ -147,6 +164,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setName(name: String) = update { it.copy(name = name.take(40)) }
 
     fun resetProgress() {
+        // Signing out first keeps the reset local; the server copy stays until the account is deleted.
+        if (api.session != null) signOut()
         store.clear()
         profile = UserProfile()
         session = null
@@ -264,6 +283,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
         if (profile.settings.sound) sfx.complete()
+        if (api.session != null) syncNow(quiet = true)
         val courseCompleted = course != null && result.lessonId != null &&
             course.lessons.all { profile.progressFor(course.id).isCompleted(it.id) } &&
             !course.lessons.all { before.progressFor(course.id).isCompleted(it.id) }
@@ -284,6 +304,65 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun closeResult(reviewMistakes: Boolean = false) {
         route = Route.Home
         if (reviewMistakes) startMistakesReview()
+    }
+
+    // --- Account and sync --------------------------------------------------------------------------
+
+    fun refreshServerStatus() {
+        if (!api.isConfigured) return
+        viewModelScope.launch { account = account.copy(server = api.status()) }
+    }
+
+    fun signIn(email: String, password: String, createName: String?, nativeLang: String = "en") {
+        if (account.busy) return
+        account = account.copy(busy = true, message = null)
+        viewModelScope.launch {
+            val r = if (createName != null) api.register(email.trim(), password, createName.trim(), nativeLang)
+            else api.login(email.trim(), password)
+            when (r) {
+                is ApiResult.Ok -> {
+                    account = account.copy(busy = false, email = r.value.email, message = null)
+                    syncNow(quiet = false)
+                }
+                is ApiResult.Failure -> account = account.copy(busy = false, message = r.message)
+                is ApiResult.Offline -> account = account.copy(busy = false, message = r.message)
+            }
+        }
+    }
+
+    fun signOut() {
+        viewModelScope.launch { api.logout() }
+        container.tokens.lastSyncedVersion = 0
+        container.tokens.lastSyncedAt = 0
+        account = account.copy(email = null, message = "Signed out. Your progress stays on this device.", lastSyncedAt = 0)
+    }
+
+    private var syncing = false
+
+    fun syncNow(quiet: Boolean = false) {
+        if (api.session == null || syncing) return
+        syncing = true
+        account = account.copy(busy = !quiet, message = if (quiet) account.message else null)
+        viewModelScope.launch {
+            val localAtStart = profile
+            when (val r = container.sync.sync(localAtStart)) {
+                is SyncOutcome.Synced -> {
+                    // Keep anything learned while the sync was in flight.
+                    val merged = if (profile === localAtStart) r.profile else com.multilingo.app.data.ProfileMerge.merge(profile, r.profile)
+                    if (merged != profile) update { merged }
+                    val now = System.currentTimeMillis()
+                    container.tokens.lastSyncedVersion = r.version
+                    container.tokens.lastSyncedAt = now
+                    account = account.copy(busy = false, lastSyncedAt = now, message = if (quiet) null else "Progress synced.")
+                }
+                is SyncOutcome.Failed -> {
+                    val signedOut = api.session == null
+                    account = account.copy(busy = false, email = if (signedOut) null else account.email,
+                        message = if (quiet && !signedOut) null else r.message)
+                }
+            }
+            syncing = false
+        }
     }
 
     fun courseProgress(course: Course): CourseProgress = profile.progressFor(course.id)

@@ -67,6 +67,8 @@ fun SettingsTab(vm: AppViewModel) {
                 )
             }
 
+            Section("Account & sync") { AccountSection(vm) }
+
             Section("Daily goal") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GoalOptions.forEach { (xp, label, _) ->
@@ -125,7 +127,8 @@ fun SettingsTab(vm: AppViewModel) {
 
             Section("About") {
                 Text(
-                    "MultiLingo keeps all lessons and progress on this device. It needs no account or internet connection. " +
+                    "All lessons and progress are kept on this device and work without an internet connection. " +
+                        "An account is optional and only used to back up and sync progress. " +
                         "Audio comes from your device's text-to-speech voices.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -146,7 +149,7 @@ fun SettingsTab(vm: AppViewModel) {
 }
 
 @Composable
-private fun Section(title: String, content: @Composable () -> Unit) {
+internal fun Section(title: String, content: @Composable () -> Unit) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
