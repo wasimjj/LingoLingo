@@ -52,7 +52,7 @@ import com.multilingo.app.ui.theme.LocalAppColors
 import com.multilingo.app.ui.theme.LocalHapticsEnabled
 
 @Composable
-fun LessonScreen(vm: AppViewModel) {
+fun LessonScreen(vm: AppViewModel, onQuit: () -> Unit) {
     val session = vm.session
     @Suppress("UNUSED_VARIABLE") val tick = vm.sessionTick // subscribe to session changes
     val exercise = session?.current
@@ -109,12 +109,12 @@ fun LessonScreen(vm: AppViewModel) {
         Centered {
             if (grade == null) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (exercise is Exercise.ListenTap) {
+                    if (exercise is Exercise.ListenTap || exercise is Exercise.Speak) {
                         TextButton(onClick = { vm.submit(UserAnswer.Skip) }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                            Text("Can't listen now")
+                            Text(if (exercise is Exercise.Speak) "Can't speak now" else "Can't listen now")
                         }
                     }
-                    if (exercise !is Exercise.MatchPairs) {
+                    if (exercise !is Exercise.MatchPairs && exercise !is Exercise.Speak) {
                         ChunkyButton(
                             "Check",
                             onClick = { pending?.let { vm.submit(it) } },
@@ -125,7 +125,7 @@ fun LessonScreen(vm: AppViewModel) {
                     }
                 }
             } else {
-                FeedbackPanel(grade, exercise, onContinue = vm::continueSession)
+                FeedbackPanel(grade, exercise, onContinue = { vm.continueSession() })
             }
         }
     }
@@ -135,7 +135,7 @@ fun LessonScreen(vm: AppViewModel) {
             onDismissRequest = { confirmQuit = false },
             title = { Text("Quit this lesson?") },
             text = { Text("Your progress in this lesson won't be saved.") },
-            confirmButton = { TextButton(onClick = { confirmQuit = false; vm.quitSession() }) { Text("Quit", color = MaterialTheme.colorScheme.error) } },
+            confirmButton = { TextButton(onClick = { confirmQuit = false; onQuit() }) { Text("Quit", color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text("Keep learning") } },
         )
     }

@@ -1,8 +1,6 @@
 package com.multilingo.app
 
 import com.multilingo.app.data.Course
-import com.multilingo.app.data.CourseFormatException
-import com.multilingo.app.data.CourseParser
 import com.multilingo.app.data.CourseProgress
 import com.multilingo.app.data.ItemKind
 import com.multilingo.app.data.ItemRef
@@ -33,6 +31,7 @@ object ExerciseChecks {
         is Exercise.WordBank -> UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first()))
         is Exercise.ListenTap -> UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first()))
         is Exercise.MatchPairs -> UserAnswer.MatchResult(emptySet())
+        is Exercise.Speak -> UserAnswer.Text(ex.accepted.first())
     }
 
     fun assertAcceptsOwnAnswer(lessonId: String, ex: Exercise) {
@@ -43,6 +42,7 @@ object ExerciseChecks {
             is Exercise.TypeAnswer -> UserAnswer.Text(ex.accepted.first())
             is Exercise.WordBank -> { assertTokensAvailable(ex.bank, ex.accepted.first()); UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first())) }
             is Exercise.ListenTap -> { assertTokensAvailable(ex.bank, ex.accepted.first()); UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first())) }
+            is Exercise.Speak -> UserAnswer.Text(ex.accepted.first())
             is Exercise.MatchPairs -> {
                 assertDistinct(ex.pairs.map { it.first }); assertDistinct(ex.pairs.map { it.second })
                 UserAnswer.MatchResult(emptySet())

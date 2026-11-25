@@ -34,6 +34,22 @@ sealed interface Exercise {
         override val instruction get() = if (fromTarget) "What does this mean?" else "How do you say this?"
     }
 
+    /**
+     * Say a sentence out loud. The app's speech recognizer turns speech into text, which is graded with
+     * the usual accent/typo tolerance plus a small similarity margin for recognition errors.
+     * Never requeued: recognizers make mistakes the learner didn't.
+     */
+    data class Speak(
+        val item: ItemRef,
+        val text: String,
+        val translation: String,
+        val accepted: List<String>,
+    ) : Exercise {
+        override val items get() = listOf(item)
+        override val requeueOnMistake get() = false
+        override val instruction get() = "Say this sentence"
+    }
+
     /** Tap target/native pairs. Wrong pairings are recorded but the exercise never repeats. */
     data class MatchPairs(
         val pairs: List<Pair<String, String>>,
@@ -65,7 +81,7 @@ sealed interface Exercise {
         val accepted: List<String>,
     ) : Exercise {
         override val items get() = listOf(item)
-        override val instruction get() = "Write this in English"
+        override val instruction get() = "Write the translation"
     }
 
     /** Hear a sentence via text-to-speech and rebuild it from tiles. */
@@ -113,10 +129,26 @@ object Grader {
         is Exercise.TypeAnswer -> AnswerChecker.check((answer as? UserAnswer.Text)?.value.orEmpty(), exercise.accepted)
         is Exercise.WordBank -> tokens(answer, exercise.accepted)
         is Exercise.ListenTap -> tokens(answer, exercise.accepted)
+        is Exercise.Speak -> speak((answer as? UserAnswer.Text)?.value.orEmpty(), exercise.accepted)
         is Exercise.MatchPairs -> {
             val bad = (answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty()
             Grade(bad.isEmpty(), "", if (bad.isEmpty()) null else "Keep practicing those pairs")
         }
+    }
+
+    /** Recognized speech: normal checking, or at least 80% similar (recognizers drop/alter short words). */
+    private fun speak(heard: String, accepted: List<String>): Grade {
+        val g = AnswerChecker.check(heard, accepted)
+        if (g.correct || heard.isBlank()) return g
+        val h = AnswerChecker.stripDiacritics(AnswerChecker.normalize(heard))
+        val best = accepted.maxByOrNull { similarity(h, AnswerChecker.stripDiacritics(AnswerChecker.normalize(it))) }!!
+        val sim = similarity(h, AnswerChecker.stripDiacritics(AnswerChecker.normalize(best)))
+        return if (sim >= 0.8) Grade(true, best, note = "Almost: $best") else Grade(false, best)
+    }
+
+    private fun similarity(a: String, b: String): Double {
+        val longest = maxOf(a.length, b.length)
+        return if (longest == 0) 1.0 else 1.0 - AnswerChecker.levenshtein(a, b).toDouble() / longest
     }
 
     private fun choice(answer: UserAnswer, correctIndex: Int, correctText: String) =

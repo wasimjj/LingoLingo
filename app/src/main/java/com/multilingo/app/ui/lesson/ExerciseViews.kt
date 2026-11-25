@@ -1,5 +1,8 @@
 package com.multilingo.app.ui.lesson
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import com.multilingo.app.ui.components.ChunkyButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -72,6 +75,7 @@ fun ExerciseContent(
             ChoiceList(exercise.options, exercise.correctIndex, turn, grade, onAnswerChange)
         }
         is Exercise.MatchPairs -> MatchView(vm, exercise, turn, grade, onSubmitNow)
+        is Exercise.Speak -> SpeakView(vm, exercise, turn, grade, onSubmitNow)
         is Exercise.WordBank -> {
             if (!exercise.buildTarget) LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.prompt) }
             PromptCard(vm, exercise.prompt, speakable = !exercise.buildTarget)
@@ -93,7 +97,7 @@ fun ExerciseContent(
                     onAnswerChange(if (it.isBlank()) null else UserAnswer.Text(it))
                 },
                 enabled = grade == null,
-                label = { Text("Type in English") },
+                label = { Text("Type the translation") },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done, autoCorrectEnabled = false),
                 keyboardActions = KeyboardActions(onDone = { if (text.isNotBlank() && grade == null) onSubmitNow(UserAnswer.Text(text)) }),
@@ -332,5 +336,45 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
                 }
             }
         }
+    }
+}
+
+
+/**
+ * Speaking: the learner hears the sentence, then speaks it. The phone's speech recognizer (another app,
+ * so no microphone permission here) returns text, which is graded leniently. If the device has no
+ * recognizer, the learner can skip.
+ */
+@Composable
+private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, grade: Grade?, onSubmitNow: (UserAnswer) -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val intent = remember(vm.activeLocale) {
+        android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, vm.activeLocale)
+            .putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, exercise.text)
+    }
+    val available = remember(intent) { intent.resolveActivity(context.packageManager) != null }
+    var heard by remember(turn) { mutableStateOf<String?>(null) }
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        val text = result.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+        if (text != null) {
+            heard = text
+            onSubmitNow(UserAnswer.Text(text))
+        }
+    }
+    LaunchedEffect(turn) { if (vm.profile.settings.autoPlayAudio) vm.speak(exercise.text) }
+    PromptCard(vm, exercise.text, speakable = true)
+    Text(exercise.translation, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Spacer(Modifier.height(16.dp))
+    if (available) {
+        ChunkyButton(if (heard == null) "🎤  Tap and speak" else "🎤  Try again", { launcher.launch(intent) },
+            Modifier.fillMaxWidth(), enabled = grade == null)
+        heard?.let { Text("Heard: “$it”", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp)) }
+    } else {
+        Text("Speech recognition isn't available on this device. Tap “Can't speak now” to skip.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

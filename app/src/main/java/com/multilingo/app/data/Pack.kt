@@ -230,6 +230,7 @@ object PackAdapter {
                     lessons = u.lessons.map { k ->
                         Lesson(
                             id = k.id,
+                            kind = k.kind,
                             title = k.title ?: u.title,
                             words = k.vocab.mapNotNull { vocab[it] }.filter { it.gloss.isNotEmpty() }.map { v ->
                                 Word(v.text, v.gloss.first(), v.emoji, v.gloss.drop(1), first.explain, v.id)

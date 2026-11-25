@@ -33,6 +33,7 @@ data class Lesson(
     val title: String,
     val words: List<Word>,
     val sentences: List<Sentence>,
+    val kind: LessonKind = LessonKind.LEARN,
 )
 
 data class CourseUnit(

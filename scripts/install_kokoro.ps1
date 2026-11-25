@@ -13,10 +13,12 @@ $venvPython = Join-Path $envDir '.venv\Scripts\python.exe'
 if ($LASTEXITCODE -ne 0) { throw 'Creating the Python 3.12 virtual environment failed.' }
 & $venvPython -m pip install --upgrade pip
 if ($LASTEXITCODE -ne 0) { throw 'pip upgrade failed.' }
-& $venvPython -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
-if ($LASTEXITCODE -ne 0) { throw 'CUDA PyTorch installation failed.' }
+& $venvPython -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+if ($LASTEXITCODE -ne 0) { throw 'PyTorch installation failed.' }
 & $venvPython -m pip install 'kokoro>=0.9.4' 'soundfile'
 if ($LASTEXITCODE -ne 0) { throw 'Kokoro installation failed.' }
 Write-Host "Kokoro installed in $venvPython"
+
+
 
 

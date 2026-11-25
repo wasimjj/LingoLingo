@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.core.database.sqlite.transaction
 import org.json.JSONObject
 
 /**
@@ -88,12 +89,8 @@ class SqliteRecordStore(context: Context) : RecordStore {
     override fun dirty(limit: Int) = query("SELECT kind,key,data,deleted,ts,dirty FROM record WHERE dirty=1 LIMIT $limit")
 
     override fun markClean(sent: List<Record>) {
-        db.beginTransaction()
-        try {
-            for (s in sent) db.execSQL("UPDATE record SET dirty=0 WHERE kind=? AND key=? AND ts=?", arrayOf(s.kind, s.key, s.ts))
-            db.setTransactionSuccessful()
-        } finally {
-            db.endTransaction()
+        db.transaction {
+            for (s in sent) execSQL("UPDATE record SET dirty=0 WHERE kind=? AND key=? AND ts=?", arrayOf(s.kind, s.key, s.ts))
         }
     }
 

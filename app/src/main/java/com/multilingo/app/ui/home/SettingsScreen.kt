@@ -39,12 +39,13 @@ import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.components.ButtonStyle
 import com.multilingo.app.ui.components.Centered
 import com.multilingo.app.ui.components.ChunkyButton
-import com.multilingo.app.ui.onboarding.GoalOptions
-import com.multilingo.app.ui.onboarding.ToggleRow
+import com.multilingo.app.ui.components.GoalOptions
+import com.multilingo.app.ui.components.ScreenScaffold
+import com.multilingo.app.ui.components.ToggleRow
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SettingsTab(vm: AppViewModel) {
+fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val s = vm.profile.settings
     val context = LocalContext.current
     var confirmReset by rememberSaveable { mutableStateOf(false) }
@@ -53,22 +54,8 @@ fun SettingsTab(vm: AppViewModel) {
     var textScale by remember(s.textScale) { mutableFloatStateOf(s.textScale) }
     var rate by remember(s.speechRate) { mutableFloatStateOf(s.speechRate) }
 
-    Centered {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Section("Profile") {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it.take(40); vm.setName(name) },
-                    label = { Text("Name") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                )
-                Text(
-                    "${vm.profile.totalXp} XP total · ${vm.displayedStreak} day streak",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            Section("Account & sync") { AccountSection(vm) }
-
+    ScreenScaffold("Settings", onBack = onBack) {
+        run {
             Section("Daily goal") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GoalOptions.forEach { (xp, label, _) ->
@@ -85,13 +72,13 @@ fun SettingsTab(vm: AppViewModel) {
                 Text("Speech rate: ${"%.1f".format(rate)}×", style = MaterialTheme.typography.titleMedium)
                 Slider(
                     value = rate, onValueChange = { rate = it }, valueRange = 0.5f..1.5f, steps = 9,
-                    onValueChangeFinished = { vm.updateSettings { it.copy(speechRate = rate) }; vm.speak(vm.activeCourse?.lessons?.firstOrNull()?.words?.firstOrNull()?.target ?: "") },
+                    onValueChangeFinished = { vm.updateSettings { it.copy(speechRate = rate) }; vm.speak(vm.active?.course?.lessons?.firstOrNull()?.words?.firstOrNull()?.target ?: "") },
                     modifier = Modifier.semantics { stateDescription = "${"%.1f".format(rate)} times" },
                 )
                 val statusText = when (vm.speaker.status) {
                     SpeechStatus.INITIALIZING -> "Starting the speech engine…"
-                    SpeechStatus.READY -> "A voice is available for ${vm.activeCourse?.title}."
-                    SpeechStatus.LANGUAGE_MISSING -> "No ${vm.activeCourse?.title} voice is installed. Listening exercises are skipped."
+                    SpeechStatus.READY -> "A voice is available for ${vm.active?.course?.title}."
+                    SpeechStatus.LANGUAGE_MISSING -> "No ${vm.active?.course?.title} voice is installed. Listening exercises are skipped."
                     SpeechStatus.UNAVAILABLE -> "Text-to-speech isn't available on this device. Listening exercises are skipped."
                 }
                 Text(statusText, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -127,9 +114,9 @@ fun SettingsTab(vm: AppViewModel) {
 
             Section("About") {
                 Text(
-                    "All lessons and progress are kept on this device and work without an internet connection. " +
-                        "An account is optional and only used to back up and sync progress. " +
-                        "Audio comes from your device's text-to-speech voices.",
+                    "All lessons are bundled with the app and work without an internet connection. " +
+                        "An account is optional: it syncs progress and enables the AI tutor. " +
+                        "Audio comes from your device's text-to-speech voices, not recordings.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 ChunkyButton("Reset all progress", { confirmReset = true }, Modifier.fillMaxWidth(), style = ButtonStyle.DANGER)

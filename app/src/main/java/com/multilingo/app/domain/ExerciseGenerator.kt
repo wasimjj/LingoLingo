@@ -12,6 +12,8 @@ data class GeneratorOptions(
     /** Include listening exercises (needs working text-to-speech and the setting enabled). */
     val listening: Boolean = true,
     val maxReviewItems: Int = 10,
+    /** Include speaking exercises (needs a speech recognizer on the device). */
+    val speaking: Boolean = true,
 )
 
 /**
@@ -27,6 +29,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
 
     /** A full lesson: introduce each word, match pairs, then sentence work in a mixed order. */
     fun forLesson(lesson: Lesson, options: GeneratorOptions = GeneratorOptions()): List<Exercise> {
+        if (lesson.kind == com.multilingo.app.data.LessonKind.SPEAKING) return forSpeaking(lesson, options)
         val intro = ArrayList<Exercise>()
         val wordRefs = lesson.words.indices.map { ItemRef(lesson.id, ItemKind.WORD, it) }
         wordRefs.forEachIndexed { i, ref ->
@@ -50,6 +53,24 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
             practice += selectTranslation(ref, w, fromTarget = false)
         }
         return intro + practice.shuffled(random)
+    }
+
+    /**
+     * Speaking lessons: say each sentence (when speech recognition is available), each followed by a
+     * written check of the same sentence so the lesson still teaches if speaking is skipped.
+     */
+    private fun forSpeaking(lesson: Lesson, options: GeneratorOptions): List<Exercise> {
+        val out = ArrayList<Exercise>()
+        lesson.sentences.forEachIndexed { i, s ->
+            val ref = ItemRef(lesson.id, ItemKind.SENTENCE, i)
+            if (options.speaking) out += Exercise.Speak(ref, s.target, s.native, s.acceptedTarget)
+            out += if (options.listening && i % 2 == 0) listenTap(ref, s) else wordBank(ref, s, buildTarget = true)
+        }
+        lesson.words.forEachIndexed { i, w ->
+            val ref = ItemRef(lesson.id, ItemKind.WORD, i)
+            if (options.speaking) out += Exercise.Speak(ref, w.target, w.native, listOf(w.target))
+        }
+        return out
     }
 
     /** Exercises for specific items (mistake review or general practice). */

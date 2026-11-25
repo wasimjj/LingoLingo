@@ -1,54 +1,142 @@
 package com.multilingo.app.ui
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.multilingo.app.R
 import com.multilingo.app.ui.components.LoadingState
 import com.multilingo.app.ui.components.MessageState
-import com.multilingo.app.ui.home.HomeScreen
+import com.multilingo.app.ui.home.HomeDashboard
+import com.multilingo.app.ui.home.SettingsScreen
+import com.multilingo.app.ui.learn.LevelScreen
+import com.multilingo.app.ui.learn.PathScreen
 import com.multilingo.app.ui.lesson.LessonScreen
 import com.multilingo.app.ui.lesson.ResultScreen
-import com.multilingo.app.ui.onboarding.OnboardingScreen
-import com.multilingo.app.ui.theme.LocalReduceMotion
+import com.multilingo.app.ui.me.MeScreen
+import com.multilingo.app.ui.me.ProfileScreen
+import com.multilingo.app.ui.me.ProgressScreen
+import com.multilingo.app.ui.onboarding.OnboardingFlow
+import com.multilingo.app.ui.scenario.ScenarioListScreen
+import com.multilingo.app.ui.scenario.ScenarioScreen
+import com.multilingo.app.ui.tutor.TutorScreen
+import com.multilingo.app.ui.vocab.VocabScreen
+
+/** Navigation routes. Tabs share the bottom bar; everything else is pushed on top. */
+object Routes {
+    const val ONBOARDING = "onboarding"
+    const val HOME = "home"
+    const val PATH = "path"
+    const val PRACTICE = "practice"
+    const val TUTOR = "tutor"
+    const val ME = "me"
+    const val LEVEL = "level/{n}"
+    const val SESSION = "session"
+    const val VOCAB = "vocab/{id}"
+    const val SCENARIO = "scenario/{id}"
+    const val PROGRESS = "progress"
+    const val PROFILE = "profile"
+    const val SETTINGS = "settings"
+    fun level(n: Int) = "level/$n"
+    fun vocab(id: String) = "vocab/$id"
+    fun scenario(id: String) = "scenario/$id"
+}
+
+private data class Tab(val route: String, val label: String, val icon: Int)
+
+private val tabs = listOf(
+    Tab(Routes.HOME, "Home", R.drawable.ic_flame),
+    Tab(Routes.PATH, "Learn", R.drawable.ic_book),
+    Tab(Routes.PRACTICE, "Practice", R.drawable.ic_bolt),
+    Tab(Routes.TUTOR, "Tutor", R.drawable.ic_speaker),
+    Tab(Routes.ME, "Me", R.drawable.ic_chart),
+)
 
 @Composable
 fun AppRoot(vm: AppViewModel) {
-    when (val state = vm.loadState) {
+    when (val s = vm.loadState) {
         LoadState.Loading -> LoadingState()
         is LoadState.Error -> Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
-            MessageState(
-                emoji = "📦",
-                title = "Lessons couldn't load",
-                body = state.message,
-                action = "Try again",
-                onAction = vm::load,
-            )
+            MessageState("😕", "Something went wrong", s.message, action = "Try again", onAction = { vm.load() })
         }
-        LoadState.Ready -> {
-            val reduce = LocalReduceMotion.current
-            // Animate between top-level destinations by route type only, so lesson turns don't re-trigger it.
-            AnimatedContent(
-                targetState = vm.route,
-                contentKey = { it::class },
-                transitionSpec = { if (reduce) fadeIn(snapSpec()) togetherWith fadeOut(snapSpec()) else fadeIn() togetherWith fadeOut() },
-                label = "route",
-            ) { route ->
-                when (route) {
-                    Route.Onboarding -> OnboardingScreen(vm)
-                    Route.Home -> HomeScreen(vm)
-                    Route.Lesson -> LessonScreen(vm)
-                    is Route.Result -> ResultScreen(vm, route.summary)
+        LoadState.Ready -> if (!vm.onboarded) OnboardingFlow(vm) else MainNav(vm)
+    }
+}
+
+@Composable
+private fun MainNav(vm: AppViewModel) {
+    val nav = rememberNavController()
+    val entry by nav.currentBackStackEntryAsState()
+    val current = entry?.destination?.route
+    val showBar = tabs.any { it.route == current }
+    val go: (String) -> Unit = { nav.navigate(it) }
+    val back: () -> Unit = { nav.popBackStack() }
+    val startSession: (Boolean) -> Unit = { started -> if (started) nav.navigate(Routes.SESSION) }
+
+    Scaffold(bottomBar = {
+        if (showBar) NavigationBar {
+            tabs.forEach { t ->
+                NavigationBarItem(
+                    selected = current == t.route,
+                    onClick = { nav.switchTab(t.route) },
+                    icon = { Icon(painterResource(t.icon), contentDescription = null) },
+                    label = { Text(t.label) },
+                )
+            }
+        }
+    }) { padding ->
+        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
+            composable(Routes.HOME) { HomeDashboard(vm, go, startSession, onTab = { nav.switchTab(it) }) }
+            composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }) }
+            composable(Routes.LEVEL) { e ->
+                val n = e.arguments?.getString("n")?.toIntOrNull() ?: 1
+                LevelScreen(vm, n, onBack = back, onVocab = { go(Routes.vocab(it)) }, onScenario = { go(Routes.scenario(it)) }, startSession = startSession)
+            }
+            composable(Routes.SESSION) {
+                Column(Modifier.fillMaxSize()) {
+                    val result = vm.lastResult
+                    when {
+                        vm.session != null -> LessonScreen(vm, onQuit = { vm.quitSession(); back() })
+                        result != null -> ResultScreen(vm, result,
+                            onContinue = { vm.closeResult(); back() },
+                            onReviewMistakes = { vm.closeResult(); if (!vm.startMistakesReview()) back() })
+                        else -> LaunchedEffect(Unit) { back() }
+                    }
                 }
             }
+            composable(Routes.VOCAB) { e -> VocabScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back, onVocab = { go(Routes.vocab(it)) }) }
+            composable(Routes.PRACTICE) { ScenarioListScreen(vm, onScenario = { go(Routes.scenario(it)) }, startSession = startSession) }
+            composable(Routes.SCENARIO) { e -> ScenarioScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back, onVocab = { go(Routes.vocab(it)) }) }
+            composable(Routes.TUTOR) { TutorScreen(vm, onAccount = { go(Routes.PROFILE) }) }
+            composable(Routes.ME) { MeScreen(vm, go) }
+            composable(Routes.PROGRESS) { ProgressScreen(vm, onBack = back) }
+            composable(Routes.PROFILE) { ProfileScreen(vm, onBack = back) }
+            composable(Routes.SETTINGS) { SettingsScreen(vm, onBack = back) }
         }
     }
 }
 
-private fun <T> snapSpec() = androidx.compose.animation.core.snap<T>()
+private fun NavHostController.switchTab(route: String) = navigate(route) {
+    popUpTo(graph.findStartDestination().id) { saveState = true }
+    launchSingleTop = true
+    restoreState = true
+}

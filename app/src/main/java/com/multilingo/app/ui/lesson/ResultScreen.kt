@@ -36,10 +36,10 @@ import com.multilingo.app.ui.components.ChunkyButton
 import com.multilingo.app.ui.theme.LocalAppColors
 
 @Composable
-fun ResultScreen(vm: AppViewModel, summary: ResultSummary) {
+fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onReviewMistakes: () -> Unit) {
     val r = summary.result
     val app = LocalAppColors.current
-    BackHandler { vm.closeResult() }
+    BackHandler { onContinue() }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Centered(Modifier.weight(1f)) {
@@ -51,6 +51,8 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary) {
                 Text(if (summary.courseCompleted) "🏆" else if (r.accuracy == 100) "🌟" else "🎉", style = MaterialTheme.typography.displayLarge)
                 Text(
                     when {
+                        summary.levelTestPassed == true -> "Level test passed!"
+                        summary.levelTestPassed == false -> "Not quite yet"
                         summary.courseCompleted -> "Course complete!"
                         r.kind == SessionKind.LESSON -> "Lesson complete!"
                         r.kind == SessionKind.MISTAKES -> "Review complete!"
@@ -94,9 +96,22 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary) {
         }
         Centered {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                ChunkyButton("Continue", { vm.closeResult() }, Modifier.fillMaxWidth())
+                if (summary.levelTestPassed == false) {
+                    Text("You need ${summary.passMark}% to pass. Review the level and try again — there's no limit.",
+                        textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                summary.title?.let { Text(it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center) }
+                if (summary.achievements.isNotEmpty()) {
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("🏅 New achievement" + if (summary.achievements.size > 1) "s!" else "!", style = MaterialTheme.typography.titleMedium)
+                            summary.achievements.forEach { Text(com.multilingo.app.ui.me.achievementTitle(it)) }
+                        }
+                    }
+                }
+                ChunkyButton("Continue", onContinue, Modifier.fillMaxWidth())
                 if (r.missed.isNotEmpty()) {
-                    ChunkyButton("Review mistakes now", { vm.closeResult(reviewMistakes = true) }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
+                    ChunkyButton("Review mistakes now", { onReviewMistakes() }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
                 }
             }
         }
