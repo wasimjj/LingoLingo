@@ -1,0 +1,52 @@
+id: fr.l02
+ordinal: 2
+stage: 1
+cefr: Pre-A1
+units:
+  - id: fr.l02.u1
+    grammar: [fr.g.numbers-liaison]
+    lessons:
+      - {id: fr.l02.u1.k1, kind: learn, vocab: [fr.v.zero, fr.v.un, fr.v.deux, fr.v.trois, fr.v.quatre, fr.v.cinq],
+         sentences: [fr.s.quatre-cinq-six, fr.s.deux-cafes, fr.s.trois-enfants]}
+      - {id: fr.l02.u1.k2, kind: learn, vocab: [fr.v.six, fr.v.sept, fr.v.huit, fr.v.neuf, fr.v.dix],
+         sentences: [fr.s.neuf-dix, fr.s.sept-jours, fr.s.j-ai-huit-ans]}
+      - {id: fr.l02.u1.k3, kind: learn, vocab: [fr.v.onze, fr.v.douze, fr.v.quinze, fr.v.vingt, fr.v.trente],
+         sentences: [fr.s.onze-heures, fr.s.douze-mois, fr.s.trente-et-un]}
+      - {id: fr.l02.u1.k4, kind: listening}
+      - {id: fr.l02.u1.k5, kind: checkpoint}
+  - id: fr.l02.u2
+    grammar: [fr.g.avoir-age, fr.g.habiter-a]
+    lessons:
+      - {id: fr.l02.u2.k1, kind: learn, vocab: [fr.v.j-ai, fr.v.quel-age, fr.v.un-an, fr.v.vingt, fr.v.quinze],
+         sentences: [fr.s.j-ai-vingt-ans, fr.s.tu-as-quel-age, fr.s.quel-age-avez-vous, fr.s.elle-a-quinze-ans]}
+      - {id: fr.l02.u2.k2, kind: learn, vocab: [fr.v.j-habite, fr.v.la-ville, fr.v.le-pays, fr.v.l-adresse],
+         sentences: [fr.s.j-habite-a-lyon, fr.s.c-est-une-grande-ville, fr.s.quel-pays, fr.s.votre-adresse]}
+      - {id: fr.l02.u2.k3, kind: learn, vocab: [fr.v.le-telephone, fr.v.le-numero, fr.v.zero, fr.v.six],
+         sentences: [fr.s.zero-six-numero, fr.s.votre-numero]}
+      - {id: fr.l02.u2.k4, kind: speaking, sentences: [fr.s.j-ai-vingt-ans, fr.s.j-habite-a-lyon, fr.s.quel-age-avez-vous, fr.s.votre-numero]}
+      - {id: fr.l02.u2.k5, kind: checkpoint}
+  - id: fr.l02.u3
+    grammar: [fr.g.days-months]
+    lessons:
+      - {id: fr.l02.u3.k1, kind: learn, vocab: [fr.v.lundi, fr.v.mardi, fr.v.mercredi, fr.v.jeudi],
+         sentences: [fr.s.lundi-je-travaille, fr.s.a-mardi, fr.s.on-est-mercredi, fr.s.jeudi-ou-vendredi]}
+      - {id: fr.l02.u3.k2, kind: learn, vocab: [fr.v.vendredi, fr.v.samedi, fr.v.dimanche, fr.v.la-semaine],
+         sentences: [fr.s.le-samedi, fr.s.sept-jours, fr.s.hier-c-etait-dimanche]}
+      - {id: fr.l02.u3.k3, kind: learn, vocab: [fr.v.aujourd-hui, fr.v.demain, fr.v.hier, fr.v.lundi],
+         sentences: [fr.s.on-est-mercredi, fr.s.a-demain, fr.s.hier-c-etait-dimanche]}
+      - {id: fr.l02.u3.k4, kind: review}
+      - {id: fr.l02.u3.k5, kind: checkpoint}
+  - id: fr.l02.u4
+    grammar: [fr.g.days-months]
+    lessons:
+      - {id: fr.l02.u4.k1, kind: learn, vocab: [fr.v.janvier, fr.v.fevrier, fr.v.mars, fr.v.avril, fr.v.le-mois],
+         sentences: [fr.s.le-premier-janvier, fr.s.en-fevrier, fr.s.le-trois-mars, fr.s.douze-mois]}
+      - {id: fr.l02.u4.k2, kind: learn, vocab: [fr.v.mai, fr.v.juin, fr.v.juillet, fr.v.aout],
+         sentences: [fr.s.le-huit-mai, fr.s.en-juin, fr.s.le-quatorze-juillet, fr.s.en-aout]}
+      - {id: fr.l02.u4.k3, kind: learn, vocab: [fr.v.septembre, fr.v.octobre, fr.v.novembre, fr.v.decembre],
+         sentences: [fr.s.en-septembre, fr.s.en-octobre, fr.s.en-novembre, fr.s.le-vingt-cinq-decembre]}
+      - {id: fr.l02.u4.k4, kind: practice, vocab: [fr.v.l-anniversaire, fr.v.avril, fr.v.un-an, fr.v.j-ai],
+         sentences: [fr.s.mon-anniversaire-avril, fr.s.bon-anniversaire, fr.s.j-ai-vingt-ans]}
+      - {id: fr.l02.u4.k5, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

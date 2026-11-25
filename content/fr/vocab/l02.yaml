@@ -1,0 +1,51 @@
+# Level 2: numbers, age, days, months, personal details. French only.
+- {id: fr.v.zero, text: zéro, pos: number, ipa: ze.ʁo, syllables: [zé, ro], stress: 1, emoji: "0️⃣", examples: [fr.s.zero-six-numero]}
+- {id: fr.v.un, text: un, pos: number, ipa: œ̃, syllables: [un], stress: 0, emoji: "1️⃣", examples: [fr.s.un-cafe-svp], related: [fr.v.deux]}
+- {id: fr.v.deux, text: deux, pos: number, ipa: dø, syllables: [deux], stress: 0, emoji: "2️⃣", examples: [fr.s.deux-cafes], related: [fr.v.un, fr.v.trois]}
+- {id: fr.v.trois, text: trois, pos: number, ipa: tʁwa, syllables: [trois], stress: 0, emoji: "3️⃣", examples: [fr.s.trois-enfants]}
+- {id: fr.v.quatre, text: quatre, pos: number, ipa: katʁ, syllables: [quatre], stress: 0, emoji: "4️⃣", examples: [fr.s.quatre-cinq-six]}
+- {id: fr.v.cinq, text: cinq, pos: number, ipa: sɛ̃k, syllables: [cinq], stress: 0, emoji: "5️⃣", examples: [fr.s.quatre-cinq-six]}
+- {id: fr.v.six, text: six, pos: number, ipa: sis, syllables: [six], stress: 0, emoji: "6️⃣", examples: [fr.s.quatre-cinq-six]}
+- {id: fr.v.sept, text: sept, pos: number, ipa: sɛt, syllables: [sept], stress: 0, emoji: "7️⃣", examples: [fr.s.sept-jours]}
+- {id: fr.v.huit, text: huit, pos: number, ipa: ɥit, syllables: [huit], stress: 0, emoji: "8️⃣", examples: [fr.s.j-ai-huit-ans]}
+- {id: fr.v.neuf, text: neuf, pos: number, ipa: nœf, syllables: [neuf], stress: 0, emoji: "9️⃣", examples: [fr.s.neuf-dix]}
+- {id: fr.v.dix, text: dix, pos: number, ipa: dis, syllables: [dix], stress: 0, emoji: "🔟", examples: [fr.s.neuf-dix]}
+- {id: fr.v.onze, text: onze, pos: number, ipa: ɔ̃z, syllables: [onze], stress: 0, examples: [fr.s.onze-heures]}
+- {id: fr.v.douze, text: douze, pos: number, ipa: duz, syllables: [douze], stress: 0, examples: [fr.s.douze-mois]}
+- {id: fr.v.quinze, text: quinze, pos: number, ipa: kɛ̃z, syllables: [quinze], stress: 0, examples: [fr.s.elle-a-quinze-ans]}
+- {id: fr.v.vingt, text: vingt, pos: number, ipa: vɛ̃, syllables: [vingt], stress: 0, examples: [fr.s.j-ai-vingt-ans]}
+- {id: fr.v.trente, text: trente, pos: number, ipa: tʁɑ̃t, syllables: [trente], stress: 0, examples: [fr.s.trente-et-un]}
+- {id: fr.v.j-ai, text: j'ai, pos: expression, ipa: ʒe, syllables: [j'ai], stress: 0, examples: [fr.s.j-ai-vingt-ans], related: [fr.v.un-an]}
+- {id: fr.v.quel-age, text: quel âge, pos: expression, ipa: kɛ.laʒ, syllables: [quel, âge], stress: 1, emoji: "🎂", examples: [fr.s.tu-as-quel-age, fr.s.quel-age-avez-vous]}
+- {id: fr.v.un-an, text: un an, pos: noun, gender: m, plural: des ans, ipa: œ̃.nɑ̃, syllables: [un, an], stress: 1, examples: [fr.s.j-ai-vingt-ans]}
+- {id: fr.v.j-habite, text: j'habite, pos: expression, ipa: ʒa.bit, syllables: [j'ha, bite], stress: 1, emoji: "🏠", examples: [fr.s.j-habite-a-lyon]}
+- {id: fr.v.la-ville, text: la ville, pos: noun, gender: f, plural: les villes, ipa: la.vil, syllables: [la, ville], stress: 1, emoji: "🏙️", examples: [fr.s.c-est-une-grande-ville]}
+- {id: fr.v.le-pays, text: le pays, pos: noun, gender: m, plural: les pays, ipa: lə.pe.i, syllables: [le, pa, ys], stress: 2, emoji: "🗺️", examples: [fr.s.quel-pays]}
+- {id: fr.v.l-adresse, text: l'adresse, pos: noun, gender: f, plural: les adresses, ipa: la.dʁɛs, syllables: [l'a, dresse], stress: 1, emoji: "📍", examples: [fr.s.votre-adresse]}
+- {id: fr.v.le-telephone, text: le téléphone, pos: noun, gender: m, plural: les téléphones, ipa: lə.te.le.fɔn, syllables: [le, té, lé, phone], stress: 3, emoji: "📱", examples: [fr.s.zero-six-numero]}
+- {id: fr.v.le-numero, text: le numéro, pos: noun, gender: m, plural: les numéros, ipa: lə.ny.me.ʁo, syllables: [le, nu, mé, ro], stress: 3, emoji: "🔢", examples: [fr.s.votre-numero], related: [fr.v.le-telephone]}
+- {id: fr.v.lundi, text: lundi, pos: noun, gender: m, ipa: lœ̃.di, syllables: [lun, di], stress: 1, examples: [fr.s.lundi-je-travaille], related: [fr.v.mardi]}
+- {id: fr.v.mardi, text: mardi, pos: noun, gender: m, ipa: maʁ.di, syllables: [mar, di], stress: 1, examples: [fr.s.a-mardi]}
+- {id: fr.v.mercredi, text: mercredi, pos: noun, gender: m, ipa: mɛʁ.kʁə.di, syllables: [mer, cre, di], stress: 2, examples: [fr.s.on-est-mercredi]}
+- {id: fr.v.jeudi, text: jeudi, pos: noun, gender: m, ipa: ʒø.di, syllables: [jeu, di], stress: 1, examples: [fr.s.jeudi-ou-vendredi]}
+- {id: fr.v.vendredi, text: vendredi, pos: noun, gender: m, ipa: vɑ̃.dʁə.di, syllables: [ven, dre, di], stress: 2, examples: [fr.s.jeudi-ou-vendredi]}
+- {id: fr.v.samedi, text: samedi, pos: noun, gender: m, ipa: sam.di, syllables: [same, di], stress: 1, examples: [fr.s.le-samedi]}
+- {id: fr.v.dimanche, text: dimanche, pos: noun, gender: m, ipa: di.mɑ̃ʃ, syllables: [di, manche], stress: 1, examples: [fr.s.le-samedi]}
+- {id: fr.v.aujourd-hui, text: aujourd'hui, pos: adverb, ipa: o.ʒuʁ.dɥi, syllables: [au, jour, d'hui], stress: 2, emoji: "📅", examples: [fr.s.ca-va-mal, fr.s.on-est-mercredi], related: [fr.v.demain, fr.v.hier]}
+- {id: fr.v.demain, text: demain, pos: adverb, ipa: də.mɛ̃, syllables: [de, main], stress: 1, examples: [fr.s.a-demain], related: [fr.v.aujourd-hui]}
+- {id: fr.v.hier, text: hier, pos: adverb, ipa: jɛʁ, syllables: [hier], stress: 0, examples: [fr.s.hier-c-etait-dimanche], related: [fr.v.aujourd-hui]}
+- {id: fr.v.la-semaine, text: la semaine, pos: noun, gender: f, plural: les semaines, ipa: la.sə.mɛn, syllables: [la, se, maine], stress: 2, examples: [fr.s.sept-jours]}
+- {id: fr.v.le-mois, text: le mois, pos: noun, gender: m, plural: les mois, ipa: lə.mwa, syllables: [le, mois], stress: 1, examples: [fr.s.douze-mois]}
+- {id: fr.v.janvier, text: janvier, pos: noun, gender: m, ipa: ʒɑ̃.vje, syllables: [jan, vier], stress: 1, examples: [fr.s.le-premier-janvier]}
+- {id: fr.v.fevrier, text: février, pos: noun, gender: m, ipa: fe.vʁi.je, syllables: [fé, vri, er], stress: 2, examples: [fr.s.en-fevrier]}
+- {id: fr.v.mars, text: mars, pos: noun, gender: m, ipa: maʁs, syllables: [mars], stress: 0, examples: [fr.s.le-trois-mars]}
+- {id: fr.v.avril, text: avril, pos: noun, gender: m, ipa: a.vʁil, syllables: [a, vril], stress: 1, examples: [fr.s.mon-anniversaire-avril]}
+- {id: fr.v.mai, text: mai, pos: noun, gender: m, ipa: mɛ, syllables: [mai], stress: 0, examples: [fr.s.le-huit-mai]}
+- {id: fr.v.juin, text: juin, pos: noun, gender: m, ipa: ʒɥɛ̃, syllables: [juin], stress: 0, examples: [fr.s.en-juin]}
+- {id: fr.v.juillet, text: juillet, pos: noun, gender: m, ipa: ʒɥi.jɛ, syllables: [juil, let], stress: 1, examples: [fr.s.le-quatorze-juillet]}
+- {id: fr.v.aout, text: août, pos: noun, gender: m, ipa: ut, syllables: [août], stress: 0, examples: [fr.s.en-aout]}
+- {id: fr.v.septembre, text: septembre, pos: noun, gender: m, ipa: sɛp.tɑ̃bʁ, syllables: [sep, tembre], stress: 1, examples: [fr.s.en-septembre]}
+- {id: fr.v.octobre, text: octobre, pos: noun, gender: m, ipa: ɔk.tɔbʁ, syllables: [oc, tobre], stress: 1, examples: [fr.s.en-octobre]}
+- {id: fr.v.novembre, text: novembre, pos: noun, gender: m, ipa: nɔ.vɑ̃bʁ, syllables: [no, vembre], stress: 1, examples: [fr.s.en-novembre]}
+- {id: fr.v.decembre, text: décembre, pos: noun, gender: m, ipa: de.sɑ̃bʁ, syllables: [dé, cembre], stress: 1, examples: [fr.s.le-vingt-cinq-decembre]}
+- {id: fr.v.l-anniversaire, text: l'anniversaire, pos: noun, gender: m, plural: les anniversaires, ipa: la.ni.vɛʁ.sɛʁ, syllables: [l'a, ni, ver, saire], stress: 3, emoji: "🎉", examples: [fr.s.mon-anniversaire-avril, fr.s.bon-anniversaire]}

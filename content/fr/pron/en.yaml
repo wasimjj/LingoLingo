@@ -59,3 +59,54 @@ entries:
   fr.v.je-parle: {respelling: zhuh PARL}
   fr.v.anglais: {respelling: ahn-GLEH}
   fr.v.francais: {respelling: frahn-SEH}
+  # --- level 2
+  fr.v.zero: {respelling: zay-ROH}
+  fr.v.un: {respelling: UHN, stress: Nasal; many speakers say it like "an".}
+  fr.v.deux: {respelling: DUH, stress: Round your lips as for "oo" and say "uh".}
+  fr.v.trois: {respelling: TRWAH}
+  fr.v.quatre: {respelling: KATR, stress: The final "tr" is very light.}
+  fr.v.cinq: {respelling: SANK}
+  fr.v.six: {respelling: SEESS}
+  fr.v.sept: {respelling: SET}
+  fr.v.huit: {respelling: WEET, stress: Starts with a quick French u gliding into ee.}
+  fr.v.neuf: {respelling: NUHF}
+  fr.v.dix: {respelling: DEESS}
+  fr.v.onze: {respelling: OHNZ}
+  fr.v.douze: {respelling: DOOZ}
+  fr.v.quinze: {respelling: KANZ}
+  fr.v.vingt: {respelling: VAN}
+  fr.v.trente: {respelling: TRAHNT}
+  fr.v.j-ai: {respelling: ZHAY}
+  fr.v.quel-age: {respelling: kel AHZH}
+  fr.v.un-an: {respelling: uhn NAHN, stress: Liaison; the n of un joins an.}
+  fr.v.j-habite: {respelling: zha-BEET, stress: The h is silent.}
+  fr.v.la-ville: {respelling: la VEEL}
+  fr.v.le-pays: {respelling: luh pay-EE}
+  fr.v.l-adresse: {respelling: la-DRESS}
+  fr.v.le-telephone: {respelling: luh tay-lay-FUN}
+  fr.v.le-numero: {respelling: luh new-may-ROH}
+  fr.v.lundi: {respelling: luhn-DEE}
+  fr.v.mardi: {respelling: mar-DEE}
+  fr.v.mercredi: {respelling: mair-kruh-DEE}
+  fr.v.jeudi: {respelling: zhuh-DEE}
+  fr.v.vendredi: {respelling: vahn-druh-DEE}
+  fr.v.samedi: {respelling: sam-DEE}
+  fr.v.dimanche: {respelling: dee-MAHNSH}
+  fr.v.aujourd-hui: {respelling: oh-zhoor-DWEE}
+  fr.v.demain: {respelling: duh-MAN}
+  fr.v.hier: {respelling: YAIR}
+  fr.v.la-semaine: {respelling: la suh-MEN}
+  fr.v.le-mois: {respelling: luh MWAH}
+  fr.v.janvier: {respelling: zhahn-VYAY}
+  fr.v.fevrier: {respelling: fay-vree-YAY}
+  fr.v.mars: {respelling: MARSS}
+  fr.v.avril: {respelling: a-VREEL}
+  fr.v.mai: {respelling: MEH}
+  fr.v.juin: {respelling: ZHWAN}
+  fr.v.juillet: {respelling: zhwee-YEH}
+  fr.v.aout: {respelling: OOT}
+  fr.v.septembre: {respelling: sep-TAHMBR}
+  fr.v.octobre: {respelling: ok-TOBR}
+  fr.v.novembre: {respelling: no-VAHMBR}
+  fr.v.decembre: {respelling: day-SAHMBR}
+  fr.v.l-anniversaire: {respelling: la-nee-vair-SAIR}

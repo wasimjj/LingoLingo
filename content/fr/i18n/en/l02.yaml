@@ -1,0 +1,179 @@
+# English overlay for level 2 (structure, vocabulary, sentences, grammar).
+fr.l02:
+  title: Numbers and dates
+  description: Count, give your age, your address and phone number, and talk about days and months.
+  goals:
+    - Count from 0 to 31
+    - Say your age, where you live and your phone number
+    - Name the days of the week and the months, and say a date
+fr.l02.u1:
+  title: Numbers
+  description: From zero to thirty.
+  tip: The final consonant of six, huit and dix is pronounced when the number stands alone, but not before a consonant (six cafés = "see ka-FAY").
+fr.l02.u1.k1: {title: "Zero to five"}
+fr.l02.u1.k2: {title: "Six to ten"}
+fr.l02.u1.k3: {title: "Bigger numbers"}
+fr.l02.u1.k4: {title: "Listen to numbers"}
+fr.l02.u1.k5: {title: "Checkpoint"}
+fr.l02.u2:
+  title: About me
+  description: Age, home town, address and phone number.
+  tip: 'French says "I have 20 years" for age: J''ai vingt ans. Never "je suis vingt".'
+fr.l02.u2.k1: {title: "How old are you?"}
+fr.l02.u2.k2: {title: "Where do you live?"}
+fr.l02.u2.k3: {title: "Phone numbers"}
+fr.l02.u2.k4: {title: "Introduce yourself"}
+fr.l02.u2.k5: {title: "Checkpoint"}
+fr.l02.u3:
+  title: Days of the week
+  description: Today, tomorrow, yesterday.
+  tip: Days and months have no capital letter in French.
+fr.l02.u3.k1: {title: "Monday to Thursday"}
+fr.l02.u3.k2: {title: "The weekend"}
+fr.l02.u3.k3: {title: "Today and tomorrow"}
+fr.l02.u3.k4: {title: "Review"}
+fr.l02.u3.k5: {title: "Checkpoint"}
+fr.l02.u4:
+  title: Months and birthdays
+  description: The twelve months and important dates.
+  tip: 'Dates use "le" + number + month: le trois mars. The first day is "le premier".'
+fr.l02.u4.k1: {title: "January to April"}
+fr.l02.u4.k2: {title: "May to August"}
+fr.l02.u4.k3: {title: "September to December"}
+fr.l02.u4.k4: {title: "Happy birthday!"}
+fr.l02.u4.k5: {title: "Checkpoint"}
+
+fr.v.zero: {gloss: ["zero"]}
+fr.v.un: {gloss: ["one", "a", "an"], note: "Also the masculine word for a/an: un café."}
+fr.v.deux: {gloss: ["two"]}
+fr.v.trois: {gloss: ["three"]}
+fr.v.quatre: {gloss: ["four"]}
+fr.v.cinq: {gloss: ["five"]}
+fr.v.six: {gloss: ["six"]}
+fr.v.sept: {gloss: ["seven"], note: "The p is silent."}
+fr.v.huit: {gloss: ["eight"]}
+fr.v.neuf: {gloss: ["nine", "new"], note: "Neuf also means new (masculine)."}
+fr.v.dix: {gloss: ["ten"]}
+fr.v.onze: {gloss: ["eleven"]}
+fr.v.douze: {gloss: ["twelve"]}
+fr.v.quinze: {gloss: ["fifteen"]}
+fr.v.vingt: {gloss: ["twenty"], note: "The g and t are silent: just VAN (nasal)."}
+fr.v.trente: {gloss: ["thirty"]}
+fr.v.j-ai: {gloss: ["I have", "I've"], note: "From the verb avoir (to have). Also used for age: j'ai 20 ans."}
+fr.v.quel-age: {gloss: ["how old", "what age"]}
+fr.v.un-an: {gloss: ["a year", "one year", "year"], usage: "Used for age: j'ai vingt ans (I am twenty)."}
+fr.v.j-habite: {gloss: ["I live"], usage: "J'habite à + town, j'habite en/au + country."}
+fr.v.la-ville: {gloss: ["the town", "the city", "town", "city"]}
+fr.v.le-pays: {gloss: ["the country", "country"]}
+fr.v.l-adresse: {gloss: ["the address", "address"], note: "Only one d in French."}
+fr.v.le-telephone: {gloss: ["the phone", "the telephone", "phone"]}
+fr.v.le-numero: {gloss: ["the number", "number"], usage: "A number you dial or a house number; for counting, use le nombre."}
+fr.v.lundi: {gloss: ["Monday"]}
+fr.v.mardi: {gloss: ["Tuesday"]}
+fr.v.mercredi: {gloss: ["Wednesday"]}
+fr.v.jeudi: {gloss: ["Thursday"]}
+fr.v.vendredi: {gloss: ["Friday"]}
+fr.v.samedi: {gloss: ["Saturday"]}
+fr.v.dimanche: {gloss: ["Sunday"]}
+fr.v.aujourd-hui: {gloss: ["today"]}
+fr.v.demain: {gloss: ["tomorrow"]}
+fr.v.hier: {gloss: ["yesterday"]}
+fr.v.la-semaine: {gloss: ["the week", "week"]}
+fr.v.le-mois: {gloss: ["the month", "month"]}
+fr.v.janvier: {gloss: ["January"]}
+fr.v.fevrier: {gloss: ["February"]}
+fr.v.mars: {gloss: ["March"], note: "The s is pronounced."}
+fr.v.avril: {gloss: ["April"]}
+fr.v.mai: {gloss: ["May"]}
+fr.v.juin: {gloss: ["June"]}
+fr.v.juillet: {gloss: ["July"]}
+fr.v.aout: {gloss: ["August"], note: "Usually just one sound: OOT (some speakers say OO)."}
+fr.v.septembre: {gloss: ["September"]}
+fr.v.octobre: {gloss: ["October"]}
+fr.v.novembre: {gloss: ["November"]}
+fr.v.decembre: {gloss: ["December"]}
+fr.v.l-anniversaire: {gloss: ["the birthday", "birthday", "the anniversary"]}
+
+fr.s.zero-six-numero: {tr: "My phone number starts with zero six.", alt: ["My phone number begins with zero six.", "My telephone number starts with 06."]}
+fr.s.deux-cafes: {tr: "Two coffees, please.", alt: ["2 coffees, please."]}
+fr.s.trois-enfants: {tr: "I have three children.", alt: ["I have 3 children.", "I've got three children.", "I have three kids."]}
+fr.s.quatre-cinq-six: {tr: "Four, five, six."}
+fr.s.sept-jours: {tr: "A week is seven days.", alt: ["A week is 7 days.", "One week is seven days."]}
+fr.s.j-ai-huit-ans: {tr: "I am eight years old.", alt: ["I'm eight years old.", "I am eight.", "I'm 8.", "I am 8 years old."]}
+fr.s.neuf-dix: {tr: "Nine, ten!"}
+fr.s.onze-heures: {tr: "It is eleven o'clock.", alt: ["It's eleven o'clock.", "It's 11 o'clock.", "It is 11 o'clock.", "It's eleven."]}
+fr.s.douze-mois: {tr: "A year is twelve months.", alt: ["One year is twelve months.", "A year is 12 months.", "A year has twelve months."]}
+fr.s.elle-a-quinze-ans: {tr: "She is fifteen years old.", alt: ["She's fifteen.", "She is fifteen.", "She's 15.", "She is 15 years old."]}
+fr.s.j-ai-vingt-ans: {tr: "I am twenty years old.", alt: ["I'm twenty.", "I am twenty.", "I'm 20.", "I am 20 years old.", "I'm twenty years old."]}
+fr.s.trente-et-un: {tr: "There are thirty-one days in January.", alt: ["There are 31 days in January.", "January has thirty-one days."]}
+fr.s.tu-as-quel-age: {tr: "How old are you?", note: "Informal."}
+fr.s.quel-age-avez-vous: {tr: "How old are you?", note: "Formal."}
+fr.s.j-habite-a-lyon: {tr: "I live in Lyon.", alt: ["I live in Lyons."]}
+fr.s.c-est-une-grande-ville: {tr: "It is a big city.", alt: ["It's a big city.", "It's a big town.", "It is a large city."]}
+fr.s.quel-pays: {tr: "Which country are you from?", alt: ["What country are you from?", "What country do you come from?", "Which country do you come from?"]}
+fr.s.votre-adresse: {tr: "What is your address?", alt: ["What's your address?"]}
+fr.s.votre-numero: {tr: "Your phone number, please?", alt: ["Your telephone number, please?"]}
+fr.s.lundi-je-travaille: {tr: "On Monday, I work.", alt: ["On Monday I work.", "Monday, I'm working.", "On Monday, I'm working."]}
+fr.s.a-mardi: {tr: "See you on Tuesday!", alt: ["See you Tuesday!", "Until Tuesday!"]}
+fr.s.on-est-mercredi: {tr: "Today is Wednesday.", alt: ["Today, it's Wednesday.", "It's Wednesday today."]}
+fr.s.jeudi-ou-vendredi: {tr: "Thursday or Friday?"}
+fr.s.le-samedi: {tr: "On Saturdays and Sundays, I don't work.", alt: ["I don't work on Saturdays and Sundays.", "On Saturday and Sunday, I don't work."]}
+fr.s.a-demain: {tr: "See you tomorrow!", alt: ["Until tomorrow!"]}
+fr.s.hier-c-etait-dimanche: {tr: "Yesterday was Sunday.", alt: ["Yesterday, it was Sunday."]}
+fr.s.le-premier-janvier: {tr: "The first of January is New Year's Day.", alt: ["January first is New Year's Day.", "January 1st is New Year's Day."]}
+fr.s.en-fevrier: {tr: "In February, it is cold.", alt: ["It's cold in February.", "In February it's cold."]}
+fr.s.le-trois-mars: {tr: "The appointment is on the third of March.", alt: ["The appointment is on March third.", "The appointment is on March 3rd.", "The appointment is on 3 March."]}
+fr.s.mon-anniversaire-avril: {tr: "My birthday is in April.", alt: ["My birthday's in April."]}
+fr.s.le-huit-mai: {tr: "The eighth of May is a public holiday.", alt: ["May 8th is a public holiday.", "8 May is a public holiday.", "The 8th of May is a bank holiday."]}
+fr.s.en-juin: {tr: "The holidays start in June.", alt: ["The holidays begin in June.", "Vacation starts in June."]}
+fr.s.le-quatorze-juillet: {tr: "The fourteenth of July is the national holiday.", alt: ["July 14th is the national holiday.", "14 July is the national holiday."]}
+fr.s.en-aout: {tr: "In August, many French people are on holiday.", alt: ["In August, a lot of French people are on vacation.", "Many French people are on holiday in August."]}
+fr.s.en-septembre: {tr: "School starts in September.", alt: ["School begins in September."]}
+fr.s.en-octobre: {tr: "I am leaving in October.", alt: ["I'm leaving in October.", "I leave in October."]}
+fr.s.en-novembre: {tr: "It often rains in November.", alt: ["It rains often in November."]}
+fr.s.le-vingt-cinq-decembre: {tr: "The twenty-fifth of December is Christmas.", alt: ["December 25th is Christmas.", "25 December is Christmas."]}
+fr.s.bon-anniversaire: {tr: "Happy birthday!"}
+
+fr.g.numbers-liaison:
+  title: Numbers that change their sound
+  summary: Some final consonants come and go.
+  body: |
+    Many French numbers end in a consonant that is **only sometimes pronounced**:
+
+    | number | alone | before a consonant | before a vowel |
+    |---|---|---|---|
+    | six | SEESS | see (six cafés) | seez (six‿ans) |
+    | huit | WEET | wee (huit jours) | weet (huit‿ans) |
+    | dix | DEESS | dee (dix jours) | deez (dix‿ans) |
+    | deux | DUH | duh (deux cafés) | duhz (deux‿enfants) |
+    | trois | TRWAH | trwah | trwahz (trois‿enfants) |
+
+    The linking sound before a vowel is called **liaison**.
+fr.g.avoir-age:
+  title: "Age: j'ai … ans"
+  summary: French "has" years.
+  body: |
+    For age, French uses **avoir** (to have), not *être* (to be):
+
+    - J'**ai** vingt **ans**. → *I am twenty (years old).*
+    - Tu **as** quel âge ? → *How old are you?*
+    - Elle **a** quinze ans. → *She is fifteen.*
+
+    Always add **ans** (years), even when English drops "years old".
+fr.g.habiter-a:
+  title: "Where you live: à, en, au"
+  summary: The preposition depends on the place.
+  body: |
+    - **à** + town: J'habite **à** Lyon.
+    - **en** + feminine country (most end in -e): J'habite **en** France.
+    - **au** + masculine country: J'habite **au** Pakistan, **au** Canada.
+    - **aux** + plural country: J'habite **aux** États-Unis.
+fr.g.days-months:
+  title: Days, months and dates
+  summary: No capitals, and "le" for dates.
+  body: |
+    - Days and months are written **without a capital**: lundi, avril.
+    - "On Monday" (one time) = **lundi**. "On Mondays" (every week) = **le lundi**.
+    - A date is **le + number + month**: le trois mars, le vingt-cinq décembre.
+    - The first of the month is **le premier**: le premier janvier.
+    - "In April" = **en** avril.

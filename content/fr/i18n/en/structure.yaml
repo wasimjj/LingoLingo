@@ -20,26 +20,26 @@ fr.l01.u1:
   title: Hello and goodbye
   description: Greetings, thanks and polite words.
   tip: French has two words for "you". Use "vous" with strangers and adults you don't know, "tu" with friends and children.
-fr.l01.u1.k1: {title: Saying hello}
-fr.l01.u1.k2: {title: Please and thank you}
-fr.l01.u1.k3: {title: Excuse me}
-fr.l01.u1.k4: {title: Listen and recognise}
-fr.l01.u1.k5: {title: Checkpoint}
+fr.l01.u1.k1: {title: "Saying hello"}
+fr.l01.u1.k2: {title: "Please and thank you"}
+fr.l01.u1.k3: {title: "Excuse me"}
+fr.l01.u1.k4: {title: "Listen and recognise"}
+fr.l01.u1.k5: {title: "Checkpoint"}
 fr.l01.u2:
   title: Who are you?
   description: Names, introductions and "to be".
   tip: In questions, French often just raises the voice at the end, like "Vous parlez anglais ?"
 fr.l01.u2.k1: {title: "My name is…"}
 fr.l01.u2.k2: {title: "I am, you are"}
-fr.l01.u2.k3: {title: Friends}
-fr.l01.u2.k4: {title: Introduce yourself}
-fr.l01.u2.k5: {title: Checkpoint}
+fr.l01.u2.k3: {title: "Friends"}
+fr.l01.u2.k4: {title: "Introduce yourself"}
+fr.l01.u2.k5: {title: "Checkpoint"}
 fr.l01.u3:
   title: How are you?
   description: Feelings and phrases that rescue a conversation.
   tip: '"Ne … pas" wraps around the verb to make it negative: je ne comprends pas.'
 fr.l01.u3.k1: {title: "How are you?"}
 fr.l01.u3.k2: {title: "Help! Say it again"}
-fr.l01.u3.k3: {title: Languages}
-fr.l01.u3.k4: {title: Speak up}
-fr.l01.u3.k5: {title: Checkpoint}
+fr.l01.u3.k3: {title: "Languages"}
+fr.l01.u3.k4: {title: "Speak up"}
+fr.l01.u3.k5: {title: "Checkpoint"}

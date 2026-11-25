@@ -1,3 +1,6 @@
 # IPA entries that differ from espeak-ng on purpose (checked by a person). id: reason
 ipa_reviewed:
   fr.v.je-suis: "espeak-ng gives /syi/; standard French is /sɥi/ with the glide ɥ (Larousse, Wiktionary)."
+  fr.v.le-pays: "Dictionary form /pe.i/ (Larousse); espeak-ng uses open /ɛ/. Both are heard; /pe.i/ kept."
+  fr.v.fevrier: "Standard /fe.vʁi.je/ with the yod glide between i and e; espeak-ng omits it."
+  fr.v.novembre: "Standard /nɔ.vɑ̃bʁ/ with open ɔ; espeak-ng gives closed o."

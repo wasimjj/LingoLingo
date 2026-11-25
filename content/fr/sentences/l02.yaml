@@ -1,0 +1,40 @@
+# Level 2 sentences. Numbers are written in words; digit versions are accepted as alternatives.
+- {id: fr.s.zero-six-numero, text: "Mon numéro de téléphone commence par zéro six.", alt: ["Mon numéro de téléphone commence par 06."]}
+- {id: fr.s.deux-cafes, text: "Deux cafés, s'il vous plaît.", alt: ["2 cafés, s'il vous plaît."]}
+- {id: fr.s.trois-enfants, text: "J'ai trois enfants.", alt: ["J'ai 3 enfants."]}
+- {id: fr.s.quatre-cinq-six, text: "Quatre, cinq, six."}
+- {id: fr.s.sept-jours, text: "Une semaine, c'est sept jours.", alt: ["Une semaine, c'est 7 jours."]}
+- {id: fr.s.j-ai-huit-ans, text: "J'ai huit ans.", alt: ["J'ai 8 ans."]}
+- {id: fr.s.neuf-dix, text: "Neuf, dix !"}
+- {id: fr.s.onze-heures, text: "Il est onze heures.", alt: ["Il est 11 heures.", "Il est 11 h."]}
+- {id: fr.s.douze-mois, text: "Un an, c'est douze mois.", alt: ["Un an, c'est 12 mois."]}
+- {id: fr.s.elle-a-quinze-ans, text: "Elle a quinze ans.", alt: ["Elle a 15 ans."]}
+- {id: fr.s.j-ai-vingt-ans, text: "J'ai vingt ans.", alt: ["J'ai 20 ans."]}
+- {id: fr.s.trente-et-un, text: "Il y a trente et un jours en janvier.", alt: ["Il y a 31 jours en janvier."]}
+- {id: fr.s.tu-as-quel-age, text: "Tu as quel âge ?", alt: ["Quel âge as-tu ?", "Quel âge tu as ?"]}
+- {id: fr.s.quel-age-avez-vous, text: "Quel âge avez-vous ?", alt: ["Vous avez quel âge ?"]}
+- {id: fr.s.j-habite-a-lyon, text: "J'habite à Lyon."}
+- {id: fr.s.c-est-une-grande-ville, text: "C'est une grande ville."}
+- {id: fr.s.quel-pays, text: "Vous venez de quel pays ?", alt: ["De quel pays venez-vous ?"]}
+- {id: fr.s.votre-adresse, text: "Quelle est votre adresse ?", alt: ["C'est quoi votre adresse ?"]}
+- {id: fr.s.votre-numero, text: "Votre numéro de téléphone, s'il vous plaît ?"}
+- {id: fr.s.lundi-je-travaille, text: "Lundi, je travaille."}
+- {id: fr.s.a-mardi, text: "À mardi !"}
+- {id: fr.s.on-est-mercredi, text: "Aujourd'hui, on est mercredi.", alt: ["Aujourd'hui, nous sommes mercredi.", "Aujourd'hui, c'est mercredi."]}
+- {id: fr.s.jeudi-ou-vendredi, text: "Jeudi ou vendredi ?"}
+- {id: fr.s.le-samedi, text: "Le samedi et le dimanche, je ne travaille pas."}
+- {id: fr.s.a-demain, text: "À demain !"}
+- {id: fr.s.hier-c-etait-dimanche, text: "Hier, c'était dimanche."}
+- {id: fr.s.le-premier-janvier, text: "Le premier janvier, c'est le Nouvel An.", alt: ["Le 1er janvier, c'est le Nouvel An."]}
+- {id: fr.s.en-fevrier, text: "En février, il fait froid."}
+- {id: fr.s.le-trois-mars, text: "Le rendez-vous est le trois mars.", alt: ["Le rendez-vous est le 3 mars."]}
+- {id: fr.s.mon-anniversaire-avril, text: "Mon anniversaire est en avril."}
+- {id: fr.s.le-huit-mai, text: "Le huit mai est un jour férié.", alt: ["Le 8 mai est un jour férié."]}
+- {id: fr.s.en-juin, text: "Les vacances commencent en juin."}
+- {id: fr.s.le-quatorze-juillet, text: "Le quatorze juillet, c'est la fête nationale.", alt: ["Le 14 juillet, c'est la fête nationale."]}
+- {id: fr.s.en-aout, text: "En août, beaucoup de Français sont en vacances."}
+- {id: fr.s.en-septembre, text: "L'école commence en septembre."}
+- {id: fr.s.en-octobre, text: "Je pars en octobre."}
+- {id: fr.s.en-novembre, text: "Il pleut souvent en novembre."}
+- {id: fr.s.le-vingt-cinq-decembre, text: "Le vingt-cinq décembre, c'est Noël.", alt: ["Le 25 décembre, c'est Noël."]}
+- {id: fr.s.bon-anniversaire, text: "Bon anniversaire !", alt: ["Joyeux anniversaire !"]}

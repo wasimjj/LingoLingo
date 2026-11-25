@@ -20,7 +20,7 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 CANDIDATES = [shutil.which("espeak-ng"), r"C:\Program Files\eSpeak NG\espeak-ng.exe"]
 # Known convention differences between espeak-ng's French output and broad IPA.
-EQUIV = str.maketrans({"ɡ": "g", "ɜ": "ɛ", "ɐ": "a", "r": "ʁ", "ɑ": "a"})
+EQUIV = str.maketrans({"ɡ": "g", "ɜ": "ɛ", "ɐ": "a", "r": "ʁ", "ɑ": "a", "ɥ": "y"})  # espeak-ng writes the glide ɥ as y
 
 
 def espeak() -> str | None:

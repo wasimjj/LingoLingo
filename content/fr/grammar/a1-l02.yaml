@@ -1,0 +1,4 @@
+- {id: fr.g.numbers-liaison, cefr: A1.1, examples: [fr.s.trois-enfants, fr.s.j-ai-huit-ans, fr.s.deux-cafes]}
+- {id: fr.g.avoir-age, cefr: A1.1, examples: [fr.s.j-ai-vingt-ans, fr.s.tu-as-quel-age, fr.s.elle-a-quinze-ans]}
+- {id: fr.g.habiter-a, cefr: A1.1, examples: [fr.s.j-habite-a-lyon, fr.s.quel-pays]}
+- {id: fr.g.days-months, cefr: A1.1, examples: [fr.s.lundi-je-travaille, fr.s.le-samedi, fr.s.le-trois-mars, fr.s.mon-anniversaire-avril]}
