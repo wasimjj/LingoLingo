@@ -35,8 +35,8 @@ ComfyUI asset pipeline (workflows → batch → optimize → app resources / pac
 |---|---|---|---|
 | 1 | **Keep the native Android Kotlin/Compose app** and extend it. | It works, is tested and is accessible. A rewrite would throw away that value. | Flutter or React Native rewrite: costly, no gain for an Android-first MVP. |
 | 2 | **Backend in Python 3.12 + FastAPI.** | The speech and ML stack (faster-whisper, wav2vec2, phonemizer, librosa) is Python. FastAPI has async, SSE and OpenAPI built in. | Ktor (shares Kotlin, but speech ML would need a Python sidecar anyway), Node. |
-| 3 | **PostgreSQL in production, SQLite in development** via SQLAlchemy 2 + Alembic. | Free, scales, JSONB for flexible content. SQLite keeps local setup to zero. | MongoDB (relational data dominates), Supabase (vendor lock-in, paid tiers). |
-| 4 | **Room on the device** replaces the SharedPreferences JSON blob. | SRS needs thousands of indexed rows and incremental writes. | DataStore (still a blob), SQLDelight (fine, but Room is the AndroidX standard). |
+| 3 | **PostgreSQL 17** (Docker locally, managed later) via SQLAlchemy 2 + Alembic. **Redis 7** for shared rate limits and caching now, and for queues and real-time fan-out later. SQLite is used only for fast unit tests. | Free, scales, JSONB for flexible content. Redis is optional at runtime: limits fall back to per-process if it is down. | MongoDB (relational data dominates), Supabase (vendor lock-in, paid tiers). |
+| 4 | **Room on the device** replaces the SharedPreferences JSON blob (**M2**). M1 syncs the existing profile as a versioned snapshot with a merge that never loses work. | SRS needs thousands of indexed rows and incremental writes. | DataStore (still a blob), SQLDelight (fine, but Room is the AndroidX standard). |
 | 5 | **Content lives as files in git** (`content/`, YAML) and is **compiled** into versioned packs. The DB is populated from the packs. The CMS (Milestone 8) edits the DB and exports to files. | Reviewable diffs, validation in CI, no code changes to add a language. | Hand-written JSON in assets (today's approach; does not scale). |
 | 6 | **Provider abstraction** for LLM, STT, TTS, pronunciation and avatar. Each is an interface, a registry and a config entry. | Swap models without app changes. Run local models for free development. | Calling one vendor's SDK from feature code. |
 | 7 | **The LLM is called only from the backend.** Keys live in server env. Per-user rate limits and cost caps. | Security. "Never expose API keys in frontend code." | Calling the LLM directly from the app. |
@@ -46,7 +46,7 @@ ComfyUI asset pipeline (workflows → batch → optimize → app resources / pac
 | 11 | **Turn-based voice first** (STT → streamed LLM → TTS). LiveKit/WebRTC full-duplex later, behind the same `ConversationTransport` interface. | Much simpler, reliable, cheap. Full duplex is a Milestone 6+ upgrade. | Starting with WebRTC: high complexity before the tutor logic is proven. |
 | 12 | **Avatar = layered 2D cut-out rig drawn in Compose** (WebP part layers, bone transforms, a viseme set for the mouth) behind `AvatarRenderer`. | No dependency, small, works with ComfyUI-generated parts. Lip-sync is driven by viseme timings from the text plus the audio envelope. | Rive (great runtime, but assets need the Rive editor; kept as a future adapter), Spine and Live2D (commercial licences). |
 | 13 | **Admin CMS is server-rendered** (Jinja2 + HTMX) inside FastAPI. | No separate JS build. Usable in a desktop browser. | A separate React app (more tooling). |
-| 14 | **Navigation:** `navigation-compose`. **DI:** a manual `AppContainer`. **Network:** OkHttp + kotlinx.serialization. | Few, standard dependencies. | Hilt, Retrofit (not needed at this size). |
+| 14 | **Navigation:** `navigation-compose` (M2). **DI:** a manual `AppContainer` (done). **Network:** platform `HttpURLConnection` + `org.json` (done, no new library). | Fewest dependencies. Revisit OkHttp when streaming (SSE) and audio upload arrive in M3/M4. | Hilt, Retrofit (not needed at this size). |
 | 15 | **SRS = FSRS-style scheduler** in the Kotlin domain module, with the same algorithm on the server for sync and analytics. | A modern, open algorithm that beats SM-2 on retention per review. | Random review (what exists today). |
 | 16 | **Auth:** guest-first (fully offline), optional account. Email + password (argon2id) + rotating refresh tokens. Google Sign-In later. Family = one account, several profiles. | Offline learners never need an account. Accounts unlock sync, AI, leagues and family. | Mandatory login. |
 
@@ -72,7 +72,7 @@ class AvatarProvider(Protocol):   # future: photoreal or video avatars
 
 Planned adapters: `AnthropicLlm` (official `anthropic` SDK), `OllamaLlm` (free local development), `OpenAiLlm` (optional); `FasterWhisperStt`, `DeviceStt` (the client does the work); `PiperTts`, `PremiumTts`; `Wav2Vec2Scorer`, `AzureScorer` (optional).
 
-**Default LLM:** `claude-opus-5-5`. Cost per session and the cheaper choices (`claude-sonnet-5-5`, `claude-haiku-5-5`, a local model) are compared in AI_FEATURES.md §7. Picking a cheaper model is a product decision for the owner.
+**Model choice is configuration only** (`LLM_PROVIDER`, `LLM_MODEL_DEFAULT`, `LLM_MODEL_STRONG`). Feature code asks for a *tier* (`DEFAULT` for everyday turns, `STRONG` for complex reasoning and content drafting), never a model name. Per the owner's decision, the default tier is a cost-effective model. With no `ANTHROPIC_API_KEY`, `auto` selects local Ollama. Paid models are enabled only with the owner's approval (docs/SETUP.md §3).
 
 ## 4. Repository layout (target)
 

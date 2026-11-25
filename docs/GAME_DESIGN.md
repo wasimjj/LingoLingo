@@ -8,34 +8,38 @@ A unit is the playable "lesson". A level ends with a **revision checkpoint** tha
 
 ## 2. Stage ↔ CEFR mapping
 
-Levels are not CEFR levels. CEFR bands need very different amounts of study time (A1 ≈ 60–100 guided hours, B2 ≈ 500–600 cumulative). Early stages therefore cover narrower ground per level.
+Levels are not CEFR levels. CEFR bands need very different amounts of study time (A1 ≈ 60–100 guided hours, B1 ≈ 350–400 cumulative, B2 ≈ 500–600). The mapping below follows the owner's decision for the MVP: **levels 1–20 take a learner from zero to the B1 threshold (B1.1)**. Early levels are therefore large: each one is about 8–12 hours of study across its units. Levels 21–100 spread the much longer road from B1 to C1 over 80 levels.
 
-| Stage | Name | Levels | CEFR target at stage end | Focus |
+| Stage | Name | Levels | CEFR band of its levels | Focus |
 |---|---|---|---|---|
-| 1 | Absolute Beginner | 1–10 | Pre-A1 → A1.1 | Sounds, greetings, numbers, survival phrases |
-| 2 | Beginner Foundations | 11–20 | A1.2 | Present tense, family, food, time, simple questions |
-| 3 | Everyday Basics | 21–30 | A1 complete → A2.1 | Shopping, café, directions, routines |
-| 4 | Elementary Communication | 31–40 | A2.2 | Past tense, plans, transport, describing |
-| 5 | Practical Conversations | 41–50 | A2 complete → B1.1 | Problems and solutions, services, appointments, phone calls |
-| 6 | Intermediate Communication | 51–60 | B1.2 | Opinions, stories, work basics, administration |
-| 7 | Independent Speaker | 61–70 | B1 complete → B2.1 | Arguing a point, the subjunctive, news, complaints |
-| 8 | Advanced Communication | 71–80 | B2.2 | Nuance, idioms, negotiation, formal writing |
+| 1 | Absolute Beginner | 1–10 | L1–3 Pre-A1 · L4–7 A1.1–A1.2 · L8–10 A2.1 | Sounds, greetings, numbers, survival phrases, present tense, café and shop basics |
+| 2 | Beginner Foundations | 11–20 | L11–16 A2.1–A2.2 · L17–20 B1.1 | Past and near future, transport, appointments, simple problems, opinions, first administrative tasks |
+| 3 | Everyday Basics | 21–30 | B1.1 | Everyday situations handled independently, longer exchanges |
+| 4 | Elementary Communication | 31–40 | B1.2 | Stories, plans, explaining problems, phone calls |
+| 5 | Practical Conversations | 41–50 | B1.2 (B1 complete) | Services, administration, workplace basics |
+| 6 | Intermediate Communication | 51–60 | B2.1 | Arguing a point, the subjunctive, news |
+| 7 | Independent Speaker | 61–70 | B2.1–B2.2 | Complaints, negotiation, spontaneous talk |
+| 8 | Advanced Communication | 71–80 | B2.2 | Nuance, idioms, formal writing |
 | 9 | Professional Communication | 81–90 | C1.1 | Meetings, presentations, interviews, reports |
 | 10 | Fluent Communication | 91–100 | C1.2 (C2-oriented) | Implicit meaning, humour, debate, register mastery |
 
+Stage names come from the product brief. Stages 3–5 keep "everyday" themes but are taught at B1 depth: longer exchanges, less support, more independence.
+
 **C2 is not claimed.** Stage 10 aims at C1 with C2-type tasks. Each level lists its CEFR can-do statements, so progress maps to CEFR honestly.
+
+**MVP (levels 1–20) at a glance:** about 900–1,100 words, about 35 grammar points, 30 scenarios (A1: 10, A2: 12, B1: 8), each with English and Urdu translations and pronunciation guides.
 
 ## 3. Content budget per level (French, guideline)
 
-| Stages | New words per level | Grammar points per level | Scenarios per level | Listening speed |
+| Levels | New words per level | Grammar points per level | Scenarios per level | Listening speed |
 |---|---|---|---|---|
-| 1–2 | 15–25 | 1 | 1 (scripted + AI) | 0.75× → 0.85× |
-| 3–4 | 25–35 | 1–2 | 1–2 | 0.9× |
-| 5–6 | 30–40 | 2 | 2 | 1.0× |
-| 7–8 | 35–45 | 2 | 2–3 | 1.0–1.1×, with background noise |
-| 9–10 | 40–50 (incl. expressions) | 2 | 3 | Natural, accents, overlapping speech |
+| 1–10 | 40–50 | 1–2 | 1–2 (scripted + AI) | 0.75× → 0.9× |
+| 11–20 | 50–60 | 2 | 1–2 | 0.9× → 1.0× |
+| 21–50 | 30–40 | 1–2 | 2 | 1.0× |
+| 51–80 | 30–40 | 1–2 | 2–3 | 1.0–1.1×, with background noise |
+| 81–100 | 30–40 (incl. expressions) | 1–2 | 3 | Natural, accents, overlapping speech |
 
-That totals about 3,500 lexical items and about 150 grammar points per course, which is in line with a C1 vocabulary core.
+That totals about 3,800 lexical items and about 150 grammar points per course, which is in line with a C1 vocabulary core.
 
 ## 4. Unit templates
 

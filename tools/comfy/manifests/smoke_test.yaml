@@ -1,0 +1,9 @@
+# Pipeline smoke test: proves ComfyUI, the models and the runner work. Not production art.
+workflow: txt2img_klein.json
+defaults: {width: 768, height: 768, steps: 15, seeds: [7]}
+items:
+  - id: mascot_probe
+    prompt: >-
+      A friendly cartoon chameleon mascot character for a language-learning app, soft rounded shapes,
+      big expressive eyes, curled tail, wearing a small teal scarf, waving hello, full body, centered,
+      plain light background, clean vector-like illustration, no text.

@@ -12,14 +12,16 @@
   - LoRAs. Character-consistency LoRAs will be trained later.
   - Upscalers.
   - A verified background-removal model. The `background_removal` model folder exists but is empty.
-- ⚠ ComfyUI's `--base-directory` is the project root. Its `models/`, `input/`, `temp/`, `user/` and logs must stay git-ignored, or be moved to `.tools/comfy-data/` (recommended; see the roadmap, Milestone 1).
+- Data lives in `.tools/comfy-data/` (`--base-directory`, moved in M1 and verified by a real render). It is git-ignored. Project workflows and manifests in `tools/comfy/` are tracked.
+- Measured: one 768×768 render of FLUX 3 Klein (distilled int8, 15 steps) takes about 17 s.
+- Only local workflows are used. The `api_*` ComfyUI templates call paid cloud nodes and are not used.
 
 ## 2. Folder layout
 
 ```
 tools/comfy/
   workflows/                # API-format JSON exported from ComfyUI, with placeholders
-    txt2img_klein.json
+    txt2img_klein.json      # done (M1)
     ref_edit_klein.json     # reference-conditioned variation (character consistency)
     expression_sheet.json
     bg_remove.json
@@ -30,7 +32,7 @@ tools/comfy/
     vocab_fr_stage01.yaml
     scenes_scenarios.yaml
   style/                    # locked style prompts, palette, negative prompts per direction
-  run_batch.py              # POSTs /prompt, polls /history, downloads outputs
+  run_batch.py              # done (M1): POSTs /prompt, polls /history, downloads outputs, writes sidecars
   optimize_assets.py        # trims, removes background, resizes, encodes WebP, writes variants
 assets-src/                 # raw PNG outputs + sidecar JSON (prompt, seed, workflow hash). Git-ignored or LFS.
   <manifest>/<item_id>/<seed>.png
@@ -48,6 +50,7 @@ Every output has a sidecar recording the workflow file hash, prompt, seed, model
    - **C. Ink & watercolour storybook:** confident line, textured washes.
 
    The owner picks one before anything else is generated, then the palette and style prompt are locked in `style/`.
+   **Note:** the M1 probe render (a chameleon) came out green. The directions will use a non-green signature palette (for example teal, coral or violet, with colour shifts per language), so the mascot is not confused with other brands.
 2. **Character bible.** For Kami and each persona, generate a front/¾/side turnaround from a fixed seed. Pick the canonical image and write a text spec (proportions, colours as hex, outfit).
 3. **Consistency.** Make expressions and poses with the reference-edit workflow (Klein's reference image conditioning; supported mode to be confirmed in the first spike). If drift stays too high, train a small character LoRA (about 20 curated images) with a separate training tool.
 4. **Rig parts.** For animated characters, generate a neutral pose with a closed mouth, then separate the layers: head, body, arms, eyes, brows, and a **mouth viseme set (12)**. Parts are cleaned by hand or with a semi-automatic step. This is the slowest step and is budgeted as manual work.

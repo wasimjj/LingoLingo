@@ -111,7 +111,7 @@ The pipeline (server):
 
 ## 7. Provider choice and cost
 
-The default is `claude-opus-5-5`, with streaming, structured output, prompt caching and adaptive thinking at low effort for chat turns. Choosing a cheaper model is the owner's decision. The figures below are estimates for one **15-turn tutor session**. They assume about 4k cached prefix tokens, about 350 new input tokens and about 400 output tokens per turn, including thinking.
+Owner decision: a **cost-effective default tier**, with stronger models only for complex reasoning, content generation and advanced tutoring. Model IDs are set in `.env`, never in code. Development runs on the **free local provider (Ollama)** until paid use is approved. The Anthropic adapter (official SDK) uses streaming, prompt caching and a configurable effort level. The figures below are estimates for one **15-turn tutor session**. They assume about 4k cached prefix tokens, about 350 new input tokens and about 400 output tokens per turn, including thinking.
 
 | Model | Input / output per 1M tokens | Est. per session | Notes |
 |---|---|---|---|
