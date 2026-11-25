@@ -64,3 +64,6 @@ server/*.log
 # Local TTS tool environments (e.g. Kokoro), never part of the app
 kokoro_env/
 *_env/
+
+# Local QA evidence (screenshots, exported test data)
+qa-evidence/

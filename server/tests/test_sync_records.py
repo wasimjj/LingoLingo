@@ -72,3 +72,21 @@ def test_account_deletion_removes_records(client):
     assert client.delete("/v1/me", headers=auth(t)).status_code == 204
     t2 = register(client)
     assert _sync(client, t2, 0)["changes"] == []
+
+
+def test_best_scores_never_go_down_across_devices(client):
+    t = register(client)
+    # Phone: perfect score at ts 100. Tablet, later (ts 200), a weaker attempt of the same lesson.
+    _sync(client, t, 0, [ch("lesson", "fr|fr.l01.u1.k1", 100, {"n": 2, "best": 100, "last": "2026-11-25"})])
+    r = _sync(client, t, 0, [ch("lesson", "fr|fr.l01.u1.k1", 200, {"n": 1, "best": 60, "last": "2026-11-26", "checkpoint": True})])
+    got = next(c for c in r["changes"] if c["key"] == "fr|fr.l01.u1.k1")["data"]
+    assert got == {"n": 2, "best": 100, "last": "2026-11-26", "checkpoint": True}
+    _sync(client, t, 0, [ch("level_test", "fr|1", 300, {"passed": True, "best": 85})])
+    r = _sync(client, t, 0, [ch("level_test", "fr|1", 400, {"passed": False, "best": 40})])
+    assert next(c for c in r["changes"] if c["kind"] == "level_test")["data"] == {"passed": True, "best": 85}
+    _sync(client, t, 0, [ch("achievement", "first_lesson", 10, {"at": "2026-11-20"})])
+    r = _sync(client, t, 0, [ch("achievement", "first_lesson", 20, {"at": "2026-11-26"})])
+    assert next(c for c in r["changes"] if c["kind"] == "achievement")["data"] == {"at": "2026-11-20"}
+    # Re-sending the same data is a no-op.
+    again = _sync(client, t, r["seq"], [ch("level_test", "fr|1", 500, {"passed": True, "best": 85})])
+    assert again["applied"] == 0 and again["changes"] == []

@@ -9,6 +9,7 @@ import com.multilingo.app.data.UserProfile
 import com.multilingo.app.data.records.InMemoryRecordStore
 import com.multilingo.app.data.records.LegacyMigration
 import com.multilingo.app.data.records.ProgressRepo
+import com.multilingo.app.data.records.RecordMerge
 import com.multilingo.app.data.records.RecordSync
 import com.multilingo.app.data.records.RecordSyncResult
 import com.multilingo.app.data.records.V1Map
@@ -35,6 +36,11 @@ private class FakeSyncServer {
             val c = changes.getJSONObject(i)
             val k = c.getString("kind") to c.getString("key")
             val row = rows[k]
+            if (row != null && !row.deleted && !c.optBoolean("deleted") && RecordMerge.isMerged(k.first)) {
+                val merged = RecordMerge.merge(k.first, row.data, c.getJSONObject("data"))
+                if (!RecordMerge.same(merged, row.data)) { seq++; rows[k] = Row(merged, false, maxOf(row.ts, c.getLong("ts")), seq) }
+                continue
+            }
             if (row != null && (k.first == "xp" || c.getLong("ts") <= row.ts)) continue
             seq++
             rows[k] = Row(if (c.optBoolean("deleted")) JSONObject() else c.getJSONObject("data"), c.optBoolean("deleted"), c.getLong("ts"), seq)
@@ -84,6 +90,29 @@ class RecordSyncTest {
             assertEquals(setOf("fr.l01.u1.k1", "fr.l01.u1.k2"), d.repo.courseState("fr").completedLessons)
             assertEquals(30, d.repo.totalXp()) // 10 + 5 + 15: nothing lost, nothing doubled
         }
+    }
+
+    @Test fun bestScoresNeverGoDownAcrossDevices() {
+        val phone = Device(1_000)
+        val tablet = Device(1_000)
+        phone.repo.completeLesson("fr", "fr.l01.u1.k1", 100)
+        phone.repo.passLevelTest("fr", 1, 90)
+        phone.syncNow(); tablet.syncNow()
+        // The tablet later redoes the lesson badly; its record is newer but must not lower the best score.
+        tablet.clock = 5_000
+        tablet.repo.completeLesson("fr", "fr.l01.u1.k1", 40)
+        tablet.syncNow(); phone.syncNow(); tablet.syncNow()
+        for (d in listOf(phone, tablet)) {
+            assertEquals(100, d.repo.lessonBest("fr", "fr.l01.u1.k1"))
+            assertEquals(setOf(1), d.repo.courseState("fr").passedLevelTests)
+            assertEquals(1, d.repo.stats().perfectLessons)
+        }
+        // Concurrent offline attempts on both devices: the higher best and completion count survive.
+        phone.clock = 6_000; phone.repo.completeLesson("fr", "fr.l01.u1.k2", 70)
+        tablet.clock = 6_500; tablet.repo.completeLesson("fr", "fr.l01.u1.k2", 95)
+        phone.syncNow(); tablet.syncNow(); phone.syncNow()
+        assertEquals(95, phone.repo.lessonBest("fr", "fr.l01.u1.k2"))
+        assertEquals(95, tablet.repo.lessonBest("fr", "fr.l01.u1.k2"))
     }
 
     @Test fun syncingTwiceChangesNothing() {

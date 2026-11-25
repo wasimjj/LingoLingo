@@ -131,3 +131,13 @@ The backend is a stateless container plus PostgreSQL and Redis:
 | Health shows `ai.available: false` with "model not pulled" | `ollama pull llama3.2` (or the model in `OLLAMA_MODEL`) |
 | "Please sign in again" in the app | The refresh token expired or was reused. Sign in again |
 | ComfyUI can't find models | Check that `start-comfyui.bat` passes `--base-directory .tools\comfy-data` |
+
+## 9. Testing rules (QA isolation)
+
+Automated UI runs must never touch a person's account, progress or achievements.
+
+- Start every emulator run with `.\scripts\qa-emulator.ps1 -Reset` (clears the app).
+- If a sign-in is needed, use a throwaway account from `.\scripts\qa-emulator.ps1 -NewAccount` (`qa-…@qa.example.com`, local dev server only). Remove it afterwards with `-Cleanup`.
+- The script refuses to run unless `ENV=development` and an emulator (not a phone) is connected.
+- `tools/qa/autoplay.py` plays the open lesson by reading the screen. It is a QA tool and refuses to run without an emulator.
+- Screenshots and exported test data go in `qa-evidence/` (git-ignored).

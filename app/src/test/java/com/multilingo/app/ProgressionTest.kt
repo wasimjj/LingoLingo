@@ -151,6 +151,13 @@ class ProgressionTest {
         assertEquals(listOf("b", "a"), Srs.dueQueue(cards, today).map { it.itemId })
     }
 
+    @Test fun scenarioXpCannotBeFarmed() {
+        assertEquals(30, com.multilingo.app.domain.Rewards.scenarioXp(null, 92, 3))
+        assertEquals(10, com.multilingo.app.domain.Rewards.scenarioXp(60, 92, 3))
+        assertEquals(5, com.multilingo.app.domain.Rewards.scenarioXp(92, 92, 3))
+        assertEquals(5, com.multilingo.app.domain.Rewards.scenarioXp(100, 40, 0))
+    }
+
     @Test fun achievementsUnlockOnceFromStats() {
         val stats = LearnerStats(lessonsCompleted = 12, perfectLessons = 1, levelsPassed = 1, longestStreak = 3, wordsLearned = 60)
         val first = Achievements.newlyUnlocked(stats, emptySet()).map { it.id }.toSet()

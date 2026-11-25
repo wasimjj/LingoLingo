@@ -125,4 +125,16 @@ object Rewards {
     const val PERFECT_BONUS = 5
     const val LEVEL_TEST = 50
     const val REVIEW = 5
+    const val SCENARIO_IMPROVED = 10
+    const val SCENARIO_REPLAY = 5
+
+    /**
+     * Scenario XP: full award (15 + 5 per star) the first time, a bonus for beating your best,
+     * a small amount for replays. Prevents farming by repeating an easy conversation.
+     */
+    fun scenarioXp(previousBest: Int?, percent: Int, stars: Int): Int = when {
+        previousBest == null -> 15 + stars * 5
+        percent > previousBest -> SCENARIO_IMPROVED
+        else -> SCENARIO_REPLAY
+    }
 }

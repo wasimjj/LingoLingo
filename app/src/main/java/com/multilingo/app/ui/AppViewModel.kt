@@ -65,6 +65,8 @@ data class AccountUi(
     val message: String? = null,
     val lastSyncedAt: Long = 0L,
     val server: ServerStatus? = null,
+    /** Set when a background sync fails, so problems are visible instead of silent. */
+    val syncError: String? = null,
 )
 
 /** What the current lesson session is for, so finishing it writes the right records. */
@@ -466,8 +468,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun saveScenario(percent: Int, stars: Int) {
         val a = active ?: return
         val sc = scenario?.scenario ?: return
+        val previous = c.repo.scenarios(a.course.id)[sc.id]?.best
         c.repo.saveScenario(a.course.id, sc.id, percent, stars)
-        c.repo.addXp(a.course.id, 15 + stars * 5, "scenario")
+        c.repo.addXp(a.course.id, Rewards.scenarioXp(previous, percent, stars), "scenario")
         Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements()).forEach { c.repo.unlockAchievement(it.id) }
         progressTick++
         if (c.api.session != null) syncNow(quiet = true)
@@ -501,6 +504,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun finishAiScenario() {
         val total = scenario?.scenario?.objectives?.size ?: return
         val percent = if (total == 0) 0 else aiScenarioMet.size * 100 / total
+        if (aiScenarioMet.isEmpty()) return // nothing achieved: no record, no XP
         saveScenario(percent, when { percent >= 90 -> 3; percent >= 70 -> 2; percent >= 50 -> 1; else -> 0 })
     }
 
@@ -583,11 +587,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     c.tokens.lastSyncedAt = now
                     if (r.pulled > 0) profile = readProfile()
                     progressTick++
-                    account = account.copy(busy = false, lastSyncedAt = now, message = if (quiet) account.message else "Progress synced.")
+                    account = account.copy(busy = false, lastSyncedAt = now, syncError = null, message = if (quiet) account.message else "Progress synced.")
                 }
                 is RecordSyncResult.Failed -> {
                     val out = c.api.session == null
-                    account = account.copy(busy = false, email = if (out) null else account.email, message = if (quiet && !out) account.message else r.message)
+                    account = account.copy(busy = false, email = if (out) null else account.email, syncError = r.message,
+                        message = if (quiet && !out) account.message else r.message)
                 }
             }
             syncing = false

@@ -3,6 +3,8 @@
 POST /v1/profiles/{id}/sync  {since, changes[]}  →  {seq, changes[], more}
 
 - Each change targets one record (kind, key). Later client timestamp wins; ties keep the stored row.
+- Progress kinds (lesson, level_test, scenario, achievement) never go backwards: they are merged field by
+  field (max of best/stars/counts, OR of passed/checkpoint, earliest achievement date).
 - Deletions are tombstones (deleted=true) so a cleared mistake can't come back from another device.
 - Append-only kinds (xp) are never overwritten: the first write wins and duplicates are ignored.
 - The response returns every record changed after `since` (paged), so a client converges by repeating
@@ -26,6 +28,34 @@ router = APIRouter(prefix="/v1/profiles", tags=["sync"])
 
 Kind = Literal["lesson", "level_test", "xp", "srs", "mistake", "achievement", "scenario", "pref", "enrollment"]
 APPEND_ONLY = {"xp"}
+
+# Progress that must never go backwards: merged field by field instead of last-writer-wins.
+# Same rules as the app (data/records/Merge.kt).
+MAX_FIELDS = {"lesson": ("n", "best"), "level_test": ("best",), "scenario": ("best", "stars", "runs")}
+OR_FIELDS = {"lesson": ("checkpoint", "migrated"), "level_test": ("passed",)}
+LATEST_FIELDS = {"lesson": ("last",)}  # ISO dates: later wins
+
+
+def merge_data(kind: str, old: dict, new: dict) -> dict:
+    """Monotonic merge for progress kinds; other kinds are replaced by the newer write."""
+    if kind == "achievement":
+        return old if old.get("at", "~") <= new.get("at", "~") else new  # keep the earliest unlock
+    if kind not in MAX_FIELDS:
+        return new
+    out = {**old, **new}
+    for f in MAX_FIELDS[kind]:
+        if f in old or f in new:
+            out[f] = max(int(old.get(f) or 0), int(new.get(f) or 0))
+    for f in OR_FIELDS.get(kind, ()):
+        if f in old or f in new:
+            out[f] = bool(old.get(f)) or bool(new.get(f))
+    for f in LATEST_FIELDS.get(kind, ()):
+        if f in old or f in new:
+            out[f] = max(str(old.get(f) or ""), str(new.get(f) or ""))
+    return out
+
+
+MERGED = set(MAX_FIELDS) | {"achievement"}
 MAX_DATA_BYTES = 4_000
 PAGE = 1_000
 
@@ -78,6 +108,15 @@ def sync(profile_id: uuid.UUID, body: SyncIn, account: Account = Depends(current
     applied = ignored = 0
     for c in body.changes:
         row = db.get(ProgressRecord, (profile_id, c.kind, c.key))
+        if row is not None and c.kind in MERGED and not row.deleted and not c.deleted:
+            merged = merge_data(c.kind, row.data or {}, c.data)
+            if merged == row.data:
+                ignored += 1
+                continue
+            counter.value += 1
+            row.data, row.client_ts, row.seq = merged, max(row.client_ts, c.ts), counter.value
+            applied += 1
+            continue
         if row is not None and (c.kind in APPEND_ONLY or c.ts <= row.client_ts):
             ignored += 1
             continue

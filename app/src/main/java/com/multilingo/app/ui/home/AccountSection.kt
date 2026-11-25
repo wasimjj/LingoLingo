@@ -67,6 +67,7 @@ fun AccountSection(vm: AppViewModel) {
         val synced = if (a.lastSyncedAt == 0L) "Not synced yet" else
             "Last synced " + DateUtils.getRelativeTimeSpanString(a.lastSyncedAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
         Text(synced, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        a.syncError?.let { Text("Last sync failed: $it", color = MaterialTheme.colorScheme.error) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(onClick = { vm.syncNow() }, enabled = !a.busy) { Text("Sync now") }
             OutlinedButton(onClick = { vm.signOut() }, enabled = !a.busy) { Text("Sign out") }

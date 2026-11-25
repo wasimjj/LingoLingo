@@ -1,6 +1,6 @@
 # M3 — Audit (WP1) and execution plan
 
-Status: **proposal, awaiting review.** No code has changed for M3 yet. Baseline at tag `m2` (2026-11-26):
+Status: **approved 2026-11-26** (decisions in §2). No code had changed for M3 when this plan was written. Baseline at tag `m2` (2026-11-26):
 - working tree clean;
 - server and content tests 54/54;
 - Android unit tests 50/50;
@@ -27,19 +27,22 @@ Severity:
 | 10 | OK | **Migration and offline still work.** M1 profiles migrate; packs are bundled. | tests plus an M2 emulator run | Re-verify in WP10 after the UI changes. |
 | 11 | OK | **The repository is clean.** No large files tracked (largest is a 200 KB contact sheet); `kokoro_env/`, models, `.env` and `assets-src/` are ignored. | `git status`, `git check-ignore` | Keep. |
 
-## 2. Decisions needed from you
+## 2. Owner decisions (2026-11-26)
 
-1. **Characters: three or five?** The brief says "three base 2D characters: males, females and childs" but lists five names: Tina, James, Lucas, Sarah, David. My proposal is **five characters covering three body types**:
-   - adult women: Tina, Sarah;
-   - adult men: James, David;
-   - child: Lucas.
+1. **Five characters, three body types:**
+   - Tina (woman);
+   - Sarah (woman);
+   - James (man);
+   - David (man);
+   - Lucas (child).
 
-   Please confirm, or tell me which names are children or adults.
-2. **Art direction.** M2 presented A, B and C. "2D characters" suggests **B** (2D animated, painted look), which I recommended. Please confirm B.
-3. **Mascot Kami.** Keep the chameleon as the app's mascot (home and empty states) alongside the human characters? I propose yes.
-4. **Emulator cleanup.** OK to reset the emulator app and delete the polluted test account data (issue #2)?
+   They should look distinct but share one consistent art direction. They stay generic: professions, personalities and scenario roles come later.
+2. **Art direction B:** 2D storybook. Polished, friendly, colourful and expressive, with consistent proportions and clean outlines, like a premium educational adventure game. **A preview of all five characters together needs approval before the full asset library.**
+3. **Kami the chameleon stays as the brand mascot.** Kami guides the learning journey, achievements, tips and progress, redrawn in Style B. Human characters appear in lessons and real-world scenarios.
+4. **Emulator cleanup approved:** reset the emulator app and delete the `emu-test@example.com` test account data. Confirm first that it is only the local test environment, and keep the test evidence.
+5. All work stays local and free.
 
-## 3. Proposed design direction (for review; nothing built yet)
+## 3. Design direction (Style B)
 
 - **Identity:** "warm storybook game". It takes Direction B's violet, teal and apricot palette:
   - primary violet `#6A4FD8`;
@@ -134,7 +137,7 @@ Scenario characters then reference a cast member and a role, for example `charac
 | 3 | WP9a | Localization foundation: string resources, domain codes, locale wrapper. Done **before** the screen redesign so new screens use resources from the start. | M | WP2 |
 | 4 | WP3 | Home dashboard and navigation review (likely: Home, Learn map, Practice, Tutor, Me stays; less on Home) | M | WP2, WP9a |
 | 5 | WP4 | Learning map: stages, levels, chapters, nodes, stars, gates, resume | L | WP2 |
-| 6 | WP5 | Characters: reference sheets → expressions and poses → background removal → export, with a review gate before the full set | L (mostly art review) | your answers 1–2 |
+| 6 | WP5 | Characters: **line-up preview of the five characters and Kami for approval** → expressions and poses → background removal → export | L (mostly art review) | approval of the preview |
 | 7 | WP6 | Cast and role configuration in content, compiler validation, app renderer, 3 demo roles in scenarios | M | WP5 |
 | 8 | WP7 | Lesson intro, vocabulary cards, word page, grammar sheet, exercises, speaking placeholder, conversation and tutor screens with characters, results | L | WP2–WP6 |
 | 9 | WP8 | Achievements and analytics presentation; legitimate-activity rules and tests | M | WP1b |
