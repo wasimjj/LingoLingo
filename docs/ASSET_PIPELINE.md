@@ -74,3 +74,49 @@ Rig format: `rig.json` (parts, pivots, z-order, bones) + `clips.json` (keyframed
 - Do not mass-generate before direction approval (the brief and this doc both require it).
 - Licence check of each model's terms for commercial use before shipping (recorded in `asset.license`).
 - Keep the source (`assets-src`) separate from production (`res/`, packs).
+
+## 6. M2 · WP7: three art directions (awaiting the owner's choice)
+
+Contact sheets (small previews committed for review; full-size originals with sidecars are in git-ignored `assets-src/`):
+- [Direction A: 3D cartoon learning world](art-directions/direction_a.jpg)
+- [Direction B: expressive 2D animation, painted environments](art-directions/direction_b.jpg)
+- [Direction C: colourful adventure game, maps and collectibles](art-directions/direction_c.jpg)
+
+Each set has:
+- the mascot "Kami" (2 seeds);
+- an expression sheet (happy, thinking, surprised, encouraging);
+- a pose sheet (pointing, celebrating, listening);
+- a Paris café environment;
+- a lesson-screen concept.
+
+| Criterion | A · 3D cartoon | B · 2D animated | C · adventure game |
+|---|---|---|---|
+| Visual quality | High: polished feature-film look | High: warm, storybook, premium | Medium: lively but cluttered |
+| Consistency across sheets | Medium: body colours drift to plain teal | Medium-high: shape and scarf stay consistent | Low: extra characters, colours change |
+| Mascot recognisability | High | High: violet and teal with a scarf; not a green-bird look | Medium: drifted to mostly green |
+| Animation potential | Low for our Compose cut-out rig (3D renders don't split into layers); needs Rive, Spine or pre-rendered frames | **High**: flat shapes split cleanly into layers (head, eyes, mouth visemes, arms, tail) | Medium: sprite frames |
+| Asset reuse | Medium | High: painted backgrounds fit all 30 scenarios | High for maps |
+| Production feasibility (8 GB GPU, solo review) | Medium | **High** | Medium |
+
+**Recommendation: B**, borrowing C's isometric layout for a future level-map screen, drawn in B's style.
+
+Lesson-screen concepts only show mood. Diffusion models produce gibberish "UI text", so the real screens are built in Compose.
+
+### Technical record
+
+- **Workflow:** `tools/comfy/workflows/txt2img_klein.json`, built from ComfyUI's `image_flux3_klein_distilled_t2i` template with the prompt upsampler removed for reproducibility.
+- **Nodes:** core ComfyUI nodes only, no custom nodes: UNETLoader → CLIPLoader (type `flux3`) → CLIPTextEncode ×2 → EmptyFlux2LatentImage → KSampler → VAEDecode → SaveImage.
+- **Model files:**
+  - `diffusion_models/flux3-image-klein-int8-convrot.safetensors`
+  - `text_encoders/qwen3vl_4b_int8_convrot.safetensors`
+  - `vae/flux2-vae.safetensors`
+  - **LoRAs:** none yet. A character LoRA (about 20 curated images of the chosen mascot) is the next consistency step.
+- **Settings:** sampler `er_sde`, scheduler `simple`, 15 steps, cfg 1.0. Sizes: 768² (mascot), 1024×576 (sheets, environments), 704×1216 (screen concepts). Seeds 101 and 202.
+- **Speed:** about 10 s per 768² image on an RTX 3080 Laptop (8 GB). 21 images took about 4 minutes.
+- **Style presets:** `tools/comfy/style/direction_{a,b,c}.yaml` (prefix, suffix and negative prompt merged into every item).
+- **Batches:** `server\.venv\Scripts\python tools\comfyun_batch.py tools\comfy\manifests\direction_b.yaml`. Each image gets a JSON sidecar (prompt, seed, workflow hash, models, ComfyUI version, time). Existing outputs are skipped, so batches resume.
+- **Export:** `.tools\comfy_env\.venv\Scripts\python tools\comfy\optimize_assets.py <src.png> <name> --dp 120 --trim` writes `res/drawable-{mdpi…xxxhdpi}/<name>.webp` (quality 85, lossless with transparency). It never upscales. `--sheet <dir> <out.jpg>` builds review contact sheets.
+- **Not done until a direction is chosen** (as the brief requires):
+  - background removal and layer separation for the rig;
+  - the character LoRA;
+  - the full asset library (achievements, vocabulary cards, 30 scenario backgrounds).
