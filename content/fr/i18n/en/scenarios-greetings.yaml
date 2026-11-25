@@ -1,0 +1,79 @@
+fr.sc.meet-neighbour:
+  title: Meeting your neighbour
+  description: A friendly neighbour stops you on the stairs.
+  context: You have just moved into a new flat. On the stairs, your neighbour Claire says hello. She uses "vous", so answer politely.
+  characters: {claire: "Claire, your neighbour"}
+  objectives: {greet: "Say hello", name: "Say your name", wellbeing: "Say how you are", goodbye: "Say goodbye"}
+  turns:
+    t1: "Hello! Are you the new neighbour?"
+    t2: "Nice to meet you! My name is Claire. And you, what's your name?"
+    t3: "Very good. How are you? The move isn't too tiring?"
+    t4: "Great! Well, I'm off to work. Have a nice day!"
+    t4b: "Ah, I understand! Get some rest. Have a nice day!"
+    end: "See you soon!"
+  hints:
+    t1: "Say hello and yes: \"Bonjour ! Oui.\""
+    t2: "Give your name: \"Je m'appelle …\""
+    t3: "Say you're fine (\"Ça va bien, merci\") or that you're tired (\"Je suis fatigué/fatiguée\")."
+    t4: "Wish her a nice day too: \"Bonne journée !\""
+    t4b: "Thank her and say goodbye: \"Merci, au revoir !\""
+  review_note: Use "vous" with a neighbour you have just met. Adding "madame" or "monsieur" sounds even more polite.
+
+fr.sc.first-class:
+  title: First French class
+  description: Your teacher asks a few questions on day one.
+  context: It's your first French lesson. The teacher goes round the class asking each student a question. Don't panic if he speaks too fast; ask him to repeat.
+  characters: {teacher: "Monsieur Bernard, the teacher"}
+  objectives: {greet: "Follow the lesson plan", name: "Say your name", languages: "Talk about the languages you speak", ask_help: "Ask him to repeat or slow down"}
+  turns:
+    t1: "Hello everyone! Hello, what is your name?"
+    t2: "Nice to meet you! Do you speak English?"
+    t3: "And French? Do you speak French?"
+    t4: "Very good! Today we're learning greetings, numbers and the days of the week."
+    t5: "No problem! Today… greetings. OK?"
+    end: "Perfect. Let's begin!"
+  hints:
+    t1: "Say: \"Bonjour, je m'appelle …\""
+    t2: "Answer yes or no: \"Oui, je parle anglais.\""
+    t3: "Try: \"Je parle un peu français.\""
+    t4: "He spoke fast! Ask: \"Répétez, s'il vous plaît.\" or \"Plus lentement, s'il vous plaît.\""
+    t5: "Say OK: \"D'accord, merci !\""
+  review_note: '"Répétez, s''il vous plaît" and "Plus lentement" are your best friends as a beginner.'
+
+fr.sc.party-introductions:
+  title: Meeting people at a party
+  description: Inès's brother chats with you at her party.
+  context: You're at your friend Inès's birthday party. Her brother Hugo comes over. He's young and relaxed and uses "tu", so you can too.
+  characters: {hugo: "Hugo, Inès's brother"}
+  objectives: {introduce: "Introduce yourself", family: "Talk about your brothers and sisters", age: "Say how old you are", compliment: "Say something nice about the party"}
+  turns:
+    t1: "Hi! I'm Hugo, Inès's brother. And you?"
+    t2: "Nice to meet you! Do you have brothers and sisters?"
+    t3: "OK! I'm twenty-five. How old are you?"
+    t4: "Cool. The party's nice, isn't it?"
+    end: "Come on, I'll introduce you to my parents!"
+  hints:
+    t1: "Say: \"Salut ! Moi, c'est …\""
+    t2: "Say: \"Oui, j'ai un frère et une sœur.\" or \"Non, je suis fils/fille unique.\""
+    t3: "Use avoir: \"J'ai … ans.\""
+    t4: "Agree: \"Oui, elle est très sympa !\""
+  review_note: 'Age uses avoir: "j''ai vingt ans", never "je suis vingt".'
+
+fr.sc.phone-number-exchange:
+  title: Swapping phone numbers
+  description: A classmate wants to stay in touch.
+  context: After class, you have a drink with Léa, a classmate. She'd like to meet again and asks for your number. French mobile numbers start with 06 or 07 and are read in pairs.
+  characters: {lea: "Léa, a classmate"}
+  objectives: {agree: "Agree to meet again", number: "Give your phone number", city: "Say where you live", goodbye: "Say goodbye"}
+  turns:
+    t1: "Shall we meet again next week? Will you give me your number?"
+    t2: "Great. What's your phone number?"
+    t3: "Thanks! And where do you live?"
+    t4: "Oh, that's close! Well, see you soon then!"
+    end: "Bye!"
+  hints:
+    t1: "Say yes: \"Oui, d'accord !\""
+    t2: "Start with: \"C'est le zéro six …\""
+    t3: "Say: \"J'habite à …\""
+    t4: "Say: \"À bientôt !\""
+  review_note: "French phone numbers are read in pairs of digits: 06 12 34 56 78 = zéro six, douze, trente-quatre…"

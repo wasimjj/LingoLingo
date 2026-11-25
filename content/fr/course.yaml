@@ -11,3 +11,8 @@ stages:
     cefr: [Pre-A1, A1.1, A1.2, A2.1]
   - ordinal: 2
     cefr: [A2.1, A2.2, B1.1]
+# What scenario characters say when they don't understand the learner (used unless a scenario sets its own).
+scenario_retry:
+  - "Pardon ?"
+  - "Excusez-moi, je n'ai pas compris."
+  - "Vous pouvez répéter, s'il vous plaît ?"

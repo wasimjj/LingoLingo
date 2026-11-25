@@ -23,6 +23,7 @@ data class CoursePack(
     val vocab: Map<String, VocabEntry>,
     val sentences: Map<String, SentenceEntry>,
     val grammar: Map<String, GrammarEntry>,
+    val scenarios: Map<String, ScenarioPack>,
     /** General pronunciation notes for speakers of [explain] (stress rules, symbol key…). */
     val pronunciationNotes: Map<String, Any?>,
 )
@@ -87,6 +88,31 @@ data class VocabEntry(
 
 data class SentenceEntry(val id: String, val text: String, val alt: List<String>, val tr: String?, val trAlt: List<String>, val note: String?)
 
+/** An interactive conversation. Character lines are in the learning language; [tr]/[hint] in the explanation language. */
+data class ScenarioPack(
+    val id: String,
+    val category: String,
+    val cefr: String,
+    val unlockLevel: Int,
+    val setting: String?,
+    val vocab: List<String>,
+    val grammar: List<String>,
+    val title: String,
+    val description: String?,
+    val context: String?,
+    val reviewNote: String?,
+    val characters: List<ScenarioCharacter>,
+    val objectives: List<ScenarioObjective>,
+    val retry: List<String>,
+    val start: String,
+    val turns: Map<String, ScenarioTurn>,
+)
+
+data class ScenarioCharacter(val id: String, val voice: String?, val name: String?)
+data class ScenarioObjective(val id: String, val text: String?)
+data class ScenarioTurn(val id: String, val by: String, val say: String, val tr: String?, val hint: String?, val end: Boolean, val replies: List<ScenarioReply>)
+data class ScenarioReply(val id: String, val next: String, val objective: String?, val accept: List<String>, val keywords: List<List<String>>)
+
 data class GrammarEntry(val id: String, val cefr: String, val title: String?, val summary: String?, val body: String?, val examples: List<String>)
 
 class PackFormatException(message: String) : Exception(message)
@@ -120,6 +146,7 @@ object PackParser {
             grammar = o.optJSONObject("grammar").entries { id, g ->
                 GrammarEntry(id, g.optString("cefr"), g.str("title"), g.str("summary"), g.str("body"), g.optJSONArray("examples").strings())
             },
+            scenarios = o.optJSONObject("scenarios").entries { id, sc -> scenario(id, sc) },
             pronunciationNotes = o.optJSONObject("pronunciation")?.optJSONObject("general")?.toMap() ?: emptyMap(),
         )
     }
@@ -147,6 +174,29 @@ object PackParser {
             test = LevelTest(test.optInt("pass_mark", 80), test.optJSONArray("vocab").strings(), test.optJSONArray("sentences").strings()),
         )
     }
+
+    private fun scenario(id: String, s: JSONObject) = ScenarioPack(
+        id = id, category = s.optString("category"), cefr = s.optString("cefr"), unlockLevel = s.optInt("unlock_level", 1),
+        setting = s.str("setting"), vocab = s.optJSONArray("vocab").strings(), grammar = s.optJSONArray("grammar").strings(),
+        title = s.str("title") ?: id, description = s.str("description"), context = s.str("context"), reviewNote = s.str("review_note"),
+        characters = s.optJSONArray("characters")?.objects().orEmpty().map { ScenarioCharacter(it.getString("id"), it.str("voice"), it.str("name")) },
+        objectives = s.optJSONArray("objectives")?.objects().orEmpty().map { ScenarioObjective(it.getString("id"), it.str("text")) },
+        retry = s.optJSONArray("retry").strings(),
+        start = s.getString("start"),
+        turns = s.getJSONArray("turns").objects().associate { t ->
+            t.getString("id") to ScenarioTurn(
+                id = t.getString("id"), by = t.getString("by"), say = t.getString("say"), tr = t.str("tr"), hint = t.str("hint"),
+                end = t.optBoolean("end"),
+                replies = t.optJSONArray("replies")?.objects().orEmpty().map { r ->
+                    ScenarioReply(
+                        id = r.getString("id"), next = r.getString("next"), objective = r.str("objective"),
+                        accept = r.optJSONArray("accept").strings(),
+                        keywords = r.optJSONArray("keywords")?.let { g -> (0 until g.length()).map { g.optJSONArray(it).strings() } }.orEmpty(),
+                    )
+                },
+            )
+        },
+    )
 
     private fun vocab(id: String, v: JSONObject) = VocabEntry(
         id = id, text = v.getString("text"), pos = v.optString("pos"), gender = v.str("gender"), plural = v.str("plural"),

@@ -55,7 +55,7 @@ I18N_FIELDS = {
     "vocab": ({"gloss", "note", "usage"}, {"gloss"}),
     "sentence": ({"tr", "alt", "note"}, {"tr"}),
     "grammar": ({"title", "body", "summary"}, {"title", "body"}),
-    "scenario": ({"title", "description", "context", "objectives", "hints", "turns", "characters", "review_note"},
+    "scenario": ({"title", "description", "context", "objectives", "hints", "turns", "characters", "review_note"},  # see scenarios.py
                  {"title", "description"}),
 }
 
@@ -400,12 +400,14 @@ class Course:
                     level_sent += seen_s
                     units.append({"id": u["id"], "title": t(u["id"], "title"), "description": t(u["id"], "description"),
                                   "tip": t(u["id"], "tip"), "grammar": u.get("grammar", []), "lessons": lessons})
-                scen_ids.update(lv.get("scenarios", []))
+                level_scen = sorted(set(lv.get("scenarios", [])) | {sid for sid, sc in self.scenarios.items()
+                                                                     if sc.get("unlock_level") == lv["ordinal"]})
+                scen_ids.update(level_scen)
                 test = lv.get("test") or {}
                 out_levels.append({
                     "id": lv["id"], "ordinal": lv["ordinal"], "stage": lv["stage"], "cefr": lv["cefr"],
                     "title": t(lv["id"], "title"), "description": t(lv["id"], "description"), "goals": t(lv["id"], "goals", []),
-                    "units": units, "scenarios": lv.get("scenarios", []),
+                    "units": units, "scenarios": level_scen,
                     "test": {"pass_mark": int(test.get("pass_mark", 80)),
                              "vocab": list(dict.fromkeys(level_vocab)), "sentences": list(dict.fromkeys(level_sent))},
                 })

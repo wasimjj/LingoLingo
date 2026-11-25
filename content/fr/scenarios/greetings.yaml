@@ -1,0 +1,233 @@
+# Greetings and introductions (French only; texts for learners live in i18n/<lang>/scenarios-*.yaml).
+- id: fr.sc.meet-neighbour
+  category: greetings
+  cefr: Pre-A1
+  unlock_level: 1
+  setting: apartment_stairs
+  characters: [{id: claire, voice: f}]
+  vocab: [fr.v.bonjour, fr.v.je-m-appelle, fr.v.enchante, fr.v.ca-va, fr.v.tres-bien, fr.v.au-revoir, fr.v.bonne-journee]
+  grammar: [fr.g.tu-vous]
+  objectives: [greet, name, wellbeing, goodbye]
+  start: t1
+  turns:
+    - id: t1
+      by: claire
+      say: "Bonjour ! Vous êtes le nouveau voisin ?"
+      replies:
+        - id: say_yes
+          objective: greet
+          next: t2
+          accept: ["Bonjour ! Oui.", "Oui, bonjour !", "Bonjour, oui, c'est moi.", "Oui, c'est moi.", "Bonjour madame, oui."]
+          keywords: [[bonjour, oui, salut]]
+    - id: t2
+      by: claire
+      say: "Enchantée ! Je m'appelle Claire. Et vous, comment vous appelez-vous ?"
+      replies:
+        - id: name
+          objective: name
+          next: t3
+          accept: ["Je m'appelle *.", "Enchanté, je m'appelle *.", "Enchantée, je m'appelle *.", "Moi, c'est *.", "Je suis *."]
+          keywords: [[appelle, suis, "c'est"]]
+    - id: t3
+      by: claire
+      say: "Très bien. Ça va ? Le déménagement n'est pas trop fatigant ?"
+      replies:
+        - id: fine
+          objective: wellbeing
+          next: t4
+          accept: ["Ça va bien, merci.", "Très bien, merci. Et vous ?", "Ça va, merci !", "Pas mal, merci.", "Oui, ça va."]
+          keywords: [[bien, "ça va", "pas mal"]]
+        - id: tired
+          objective: wellbeing
+          next: t4b
+          accept: ["Je suis fatigué.", "Je suis fatiguée.", "Un peu fatigué.", "Un peu fatiguée.", "Ça va mal, je suis fatigué."]
+          keywords: [[fatigue, fatiguee, mal]]
+    - id: t4
+      by: claire
+      say: "Super ! Bon, je vais au travail. Bonne journée !"
+      replies:
+        - id: bye
+          objective: goodbye
+          next: end
+          accept: ["Bonne journée !", "Au revoir, bonne journée !", "Merci, à bientôt !", "Au revoir !", "Bonne journée, à bientôt !"]
+          keywords: [[revoir, bientot, journee, salut]]
+    - id: t4b
+      by: claire
+      say: "Ah, je comprends ! Reposez-vous bien. Bonne journée !"
+      replies:
+        - id: bye
+          objective: goodbye
+          next: end
+          accept: ["Merci, bonne journée !", "Merci, au revoir !", "Au revoir, à bientôt !", "Merci beaucoup !"]
+          keywords: [[revoir, bientot, journee, merci]]
+    - {id: end, by: claire, say: "À bientôt !", end: true}
+
+- id: fr.sc.first-class
+  category: greetings
+  cefr: Pre-A1
+  unlock_level: 1
+  setting: classroom
+  characters: [{id: teacher, voice: m}]
+  vocab: [fr.v.je-m-appelle, fr.v.je-parle, fr.v.un-peu, fr.v.francais, fr.v.anglais, fr.v.je-ne-comprends-pas, fr.v.repetez, fr.v.lentement]
+  grammar: [fr.g.questions-intonation]
+  objectives: [greet, name, languages, ask_help]
+  start: t1
+  turns:
+    - id: t1
+      by: teacher
+      say: "Bonjour à tous ! Bonjour, comment vous appelez-vous ?"
+      replies:
+        - id: name
+          objective: name
+          next: t2
+          accept: ["Bonjour, je m'appelle *.", "Je m'appelle *.", "Bonjour monsieur, je m'appelle *.", "Je suis *."]
+          keywords: [[appelle, suis]]
+    - id: t2
+      by: teacher
+      say: "Enchanté ! Vous parlez anglais ?"
+      replies:
+        - id: say_yes
+          objective: languages
+          next: t3
+          accept: ["Oui, je parle anglais.", "Oui, je parle anglais et un peu français.", "Oui.", "Oui, un peu."]
+          keywords: [[oui, parle]]
+        - id: say_no
+          objective: languages
+          next: t3
+          accept: ["Non, je ne parle pas anglais.", "Non.", "Un peu.", "Je parle un peu anglais."]
+          keywords: [[non, "un peu"]]
+    - id: t3
+      by: teacher
+      say: "Et le français ? Vous parlez français ?"
+      replies:
+        - id: little
+          objective: languages
+          next: t4
+          accept: ["Je parle un peu français.", "Un peu.", "Oui, un peu.", "Non, pas encore."]
+          keywords: [["un peu", oui, non]]
+    - id: t4
+      by: teacher
+      say: "Très bien ! Aujourd'hui, nous apprenons les salutations, les nombres et les jours de la semaine."
+      replies:
+        - id: repeat
+          objective: ask_help
+          next: t5
+          accept: ["Pardon, je ne comprends pas.", "Répétez, s'il vous plaît.", "Plus lentement, s'il vous plaît.", "Vous pouvez répéter, s'il vous plaît ?", "Je ne comprends pas."]
+          keywords: [[comprends, repetez, repeter, lentement]]
+        - id: ok
+          next: end
+          accept: ["D'accord.", "D'accord, merci.", "Très bien.", "Oui."]
+          keywords: [["d'accord", "tres bien"]]
+    - id: t5
+      by: teacher
+      say: "Pas de problème ! Aujourd'hui… les salutations. D'accord ?"
+      replies:
+        - id: ok
+          objective: greet
+          next: end
+          accept: ["D'accord, merci !", "D'accord.", "Oui, merci.", "Merci beaucoup !"]
+          keywords: [["d'accord", merci, oui]]
+    - {id: end, by: teacher, say: "Parfait. On commence !", end: true}
+
+- id: fr.sc.party-introductions
+  category: greetings
+  cefr: A1.1
+  unlock_level: 3
+  setting: living_room_party
+  characters: [{id: hugo, voice: m}]
+  vocab: [fr.v.la-famille, fr.v.le-frere, fr.v.la-soeur, fr.v.les-parents, fr.v.il-s-appelle, fr.v.sympa, fr.v.j-habite]
+  grammar: [fr.g.possessives, fr.g.avoir-age]
+  objectives: [introduce, family, age, compliment]
+  start: t1
+  turns:
+    - id: t1
+      by: hugo
+      say: "Salut ! Moi, c'est Hugo, le frère d'Inès. Et toi ?"
+      replies:
+        - id: intro
+          objective: introduce
+          next: t2
+          accept: ["Salut ! Moi, c'est *.", "Salut, je m'appelle *.", "Enchanté, je suis *.", "Enchantée, je suis *.", "Je m'appelle *, et je suis un ami d'Inès."]
+          keywords: [[appelle, "c'est", suis]]
+    - id: t2
+      by: hugo
+      say: "Enchanté ! Tu as des frères et sœurs ?"
+      replies:
+        - id: say_yes
+          objective: family
+          next: t3
+          accept: ["Oui, j'ai un frère et une sœur.", "Oui, j'ai un frère.", "Oui, j'ai une sœur.", "Oui, j'ai deux frères.", "Oui, j'ai deux sœurs."]
+          keywords: [[frere, soeur, freres, soeurs]]
+        - id: say_no
+          objective: family
+          next: t3
+          accept: ["Non, je suis fils unique.", "Non, je suis fille unique.", "Non, je n'ai pas de frères et sœurs.", "Non."]
+          keywords: [[non, unique]]
+    - id: t3
+      by: hugo
+      say: "D'accord ! Moi, j'ai vingt-cinq ans. Et toi, tu as quel âge ?"
+      replies:
+        - id: age
+          objective: age
+          next: t4
+          accept: ["J'ai * ans.", "Moi, j'ai * ans.", "J'ai * ans, et toi ?"]
+          keywords: [[ans]]
+    - id: t4
+      by: hugo
+      say: "Cool. Elle est sympa, la fête, non ?"
+      replies:
+        - id: say_yes
+          objective: compliment
+          next: end
+          accept: ["Oui, elle est très sympa !", "Oui, c'est très sympa.", "Oui, les gens sont sympas.", "Oui, très sympa !"]
+          keywords: [[sympa, oui, super]]
+    - {id: end, by: hugo, say: "Allez, viens, je te présente mes parents !", end: true}
+
+- id: fr.sc.phone-number-exchange
+  category: everyday
+  cefr: A1.1
+  unlock_level: 2
+  setting: cafe_terrace
+  characters: [{id: lea, voice: f}]
+  vocab: [fr.v.le-numero, fr.v.le-telephone, fr.v.zero, fr.v.six, fr.v.j-habite, fr.v.la-ville, fr.v.a-bientot]
+  grammar: [fr.g.numbers-liaison, fr.g.habiter-a]
+  objectives: [agree, number, city, goodbye]
+  start: t1
+  turns:
+    - id: t1
+      by: lea
+      say: "On se revoit la semaine prochaine ? Tu me donnes ton numéro ?"
+      replies:
+        - id: ok
+          objective: agree
+          next: t2
+          accept: ["Oui, d'accord !", "Oui, bien sûr.", "D'accord !", "Oui !"]
+          keywords: [[oui, "d'accord"]]
+    - id: t2
+      by: lea
+      say: "Super. C'est quoi, ton numéro de téléphone ?"
+      replies:
+        - id: number
+          objective: number
+          next: t3
+          accept: ["C'est le *.", "Mon numéro, c'est le *.", "C'est *.", "Zéro six *."]
+          keywords: [[zero, six, sept, numero]]
+    - id: t3
+      by: lea
+      say: "Merci ! Et tu habites où ?"
+      replies:
+        - id: city
+          objective: city
+          next: t4
+          accept: ["J'habite à *.", "J'habite à * aussi.", "À *."]
+          keywords: [[habite]]
+    - id: t4
+      by: lea
+      say: "Ah, c'est près ! Bon, à bientôt alors !"
+      replies:
+        - id: bye
+          objective: goodbye
+          next: end
+          accept: ["À bientôt !", "Salut, à bientôt !", "Au revoir, à bientôt !", "Bonne journée !", "À la semaine prochaine !"]
+          keywords: [[bientot, revoir, salut, prochaine]]
+    - {id: end, by: lea, say: "Salut !", end: true}

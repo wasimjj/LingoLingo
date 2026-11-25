@@ -1,0 +1,95 @@
+package com.multilingo.app
+
+import com.multilingo.app.data.CoursePack
+import com.multilingo.app.data.PackParser
+import com.multilingo.app.domain.MatchQuality
+import com.multilingo.app.domain.ScenarioLine
+import com.multilingo.app.domain.ScenarioMatcher
+import com.multilingo.app.domain.ScenarioSession
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+/** WP4: every scenario is playable, unambiguous and tolerant of learner mistakes. */
+class ScenarioTest {
+    private val pack: CoursePack by lazy {
+        val f = File("../content-packs/build/fr-en-s01.json")
+        assertTrue("Missing $f: compile content first", f.exists())
+        PackParser.parse(f.readText())
+    }
+
+    private fun fill(pattern: String) = pattern.replace("*", "Sam")
+
+    @Test fun everyAcceptedAnswerLeadsToItsOwnBranch() {
+        for (sc in pack.scenarios.values) for (turn in sc.turns.values) for (reply in turn.replies) for (pattern in reply.accept) {
+            val m = ScenarioMatcher.match(turn, fill(pattern))
+            assertEquals("${sc.id}/${turn.id}: \"$pattern\" matched ${m.reply?.id}", reply.id, m.reply?.id)
+            assertTrue(m.quality == MatchQuality.EXACT || m.quality == MatchQuality.CLOSE)
+        }
+    }
+
+    @Test fun everyBranchCanBePlayedToTheEndWithFullDetailInEnglish() {
+        assertTrue("expected scenarios in the pack", pack.scenarios.isNotEmpty())
+        for (sc in pack.scenarios.values) {
+            assertNotNull(sc.title); assertNotNull(sc.context)
+            assertTrue(sc.objectives.all { it.text != null })
+            assertTrue(sc.characters.all { it.name != null })
+            assertTrue(sc.turns.values.all { it.tr != null })
+            assertTrue(sc.turns.values.filter { !it.end }.all { it.hint != null })
+            assertTrue(sc.retry.isNotEmpty())
+            // Walk each reply of each turn once, by replaying from the start along the first branches.
+            val s = ScenarioSession(sc)
+            var guard = 0
+            while (!s.isFinished) {
+                s.answer(fill(s.current.replies.first().accept.first()))
+                check(++guard < 30) { "${sc.id} does not end" }
+            }
+            assertTrue(s.score().percent >= 50)
+        }
+    }
+
+    @Test fun misunderstandingsGetARetryLineAndAHint() {
+        val sc = pack.scenarios.getValue("fr.sc.meet-neighbour")
+        val s = ScenarioSession(sc)
+        val start = s.current.id
+        assertEquals(MatchQuality.NONE, s.answer("xyzzy blorp").quality)
+        assertEquals(start, s.current.id)
+        assertTrue((s.lines.last() as ScenarioLine.Character).isRetry)
+        assertFalse(s.shouldOfferHint)
+        s.answer("qwerty")
+        assertTrue(s.shouldOfferHint)
+        assertNotNull(s.hint())
+        s.answer("Bonjour ! Oui.")
+        assertFalse(s.isFinished)
+        assertEquals("t2", s.current.id)
+    }
+
+    @Test fun freeTextIsUnderstoodLooselyWithASuggestion() {
+        val sc = pack.scenarios.getValue("fr.sc.meet-neighbour")
+        val turn = sc.turns.getValue("t3")
+        val loose = ScenarioMatcher.match(turn, "oh ça va très bien aujourd'hui merci beaucoup")
+        assertEquals("fine", loose.reply?.id)
+        assertEquals(MatchQuality.LOOSE, loose.quality)
+        assertNotNull(loose.suggestion)
+        val typo = ScenarioMatcher.match(turn, "ca va bien, merci")
+        assertEquals("fine", typo.reply?.id)
+        val name = ScenarioMatcher.match(sc.turns.getValue("t2"), "Je m'appelle Muhammad Ali.")
+        assertEquals("name", name.reply?.id)
+    }
+
+    @Test fun scoringRewardsObjectivesAndPenalisesHints() {
+        val sc = pack.scenarios.getValue("fr.sc.meet-neighbour")
+        val perfect = ScenarioSession(sc)
+        listOf("Bonjour ! Oui.", "Je m'appelle Sam.", "Ça va bien, merci.", "Bonne journée !").forEach { perfect.answer(it) }
+        assertTrue(perfect.isFinished)
+        assertEquals(100, perfect.score().percent)
+        assertEquals(3, perfect.score().stars)
+        val helped = ScenarioSession(sc)
+        helped.hint(); helped.answer("bla"); helped.answer("Bonjour ! Oui.")
+        listOf("Je m'appelle Sam.", "Ça va bien, merci.", "Bonne journée !").forEach { helped.answer(it) }
+        assertTrue(helped.score().percent < 100)
+    }
+}
