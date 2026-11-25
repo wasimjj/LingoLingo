@@ -24,6 +24,17 @@ import kotlin.random.Random
 
 /** Shared checks: every generated exercise must accept its own correct answer. */
 object ExerciseChecks {
+    /** The answer a perfect learner would give. */
+    fun correctAnswer(ex: Exercise): UserAnswer = when (ex) {
+        is Exercise.PictureSelect -> UserAnswer.Choice(ex.correctIndex)
+        is Exercise.SelectTranslation -> UserAnswer.Choice(ex.correctIndex)
+        is Exercise.FillBlank -> UserAnswer.Choice(ex.correctIndex)
+        is Exercise.TypeAnswer -> UserAnswer.Text(ex.accepted.first())
+        is Exercise.WordBank -> UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first()))
+        is Exercise.ListenTap -> UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first()))
+        is Exercise.MatchPairs -> UserAnswer.MatchResult(emptySet())
+    }
+
     fun assertAcceptsOwnAnswer(lessonId: String, ex: Exercise) {
         val answer: UserAnswer = when (ex) {
             is Exercise.PictureSelect -> { assertDistinct(ex.options.map { it.target }); UserAnswer.Choice(ex.correctIndex) }
