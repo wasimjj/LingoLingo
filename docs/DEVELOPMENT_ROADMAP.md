@@ -101,6 +101,13 @@ approval of the comparison sheet.
   the app. Debug builds offer the `en-XA` and `ar-XB` pseudo-locales.
 - The learning language, native language, explanation language and pronunciation-guide language stay independent.
   Changing the interface language reloads nothing: no course data, no progress.
+- **Still English (server-generated, not interface strings):**
+  - validation and authentication errors written by the server (shown as sent);
+  - AI tutor replies, corrections and explanations;
+  - AI scenario replies and hints.
+
+  The tutor already receives `ui_lang` and the explanation language. Localising server messages and steering AI
+  output language is WP9b. Scripted scenario lines are course content and follow the explanation language.
 - Tests:
   - `HardcodedStringsTest` scans all app code with a baseline of 0;
   - `LocalizationTest` covers placeholders, plurals, unused resources, fallback, language-role independence and

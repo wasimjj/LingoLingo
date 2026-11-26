@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!--
       Interface strings (English base). Course content (words, sentences, scenarios, grammar) is NOT here:
       it comes from the content packs in the learner's explanation language.
@@ -7,12 +7,21 @@
     <string name="app_name">MultiLingo</string>
 
     <!-- Design-system accessibility labels -->
-    <string name="a11y_stars">%1$d of %2$d stars</string>
-    <string name="a11y_progress_percent">%1$d percent complete</string>
+    <plurals name="a11y_stars">
+        <item quantity="one">%1$d of %2$d star</item>
+        <item quantity="other">%1$d of %2$d stars</item>
+    </plurals>
+    <plurals name="a11y_progress_percent">
+        <item quantity="one">%1$d percent complete</item>
+        <item quantity="other">%1$d percent complete</item>
+    </plurals>
     <string name="a11y_node_locked">%1$s, locked</string>
     <string name="a11y_node_available">%1$s, available</string>
     <string name="a11y_node_current">%1$s, start here</string>
-    <string name="a11y_node_completed">%1$s, completed, %2$d of 3 stars</string>
+    <plurals name="a11y_node_completed">
+        <item quantity="one">%1$s, completed, %2$d of 3 stars</item>
+        <item quantity="other">%1$s, completed, %2$d of 3 stars</item>
+    </plurals>
     <string name="a11y_character">%1$s</string>
     <string name="a11y_working">Working</string>
     <plurals name="a11y_streak_days">
@@ -27,7 +36,10 @@
     <string name="a11y_week_chart">XP in the last 7 days: %1$s</string>
     <string name="a11y_day_xp">%1$s %2$d XP</string>
     <string name="a11y_times">%1$s times</string>
-    <string name="a11y_percent">%1$d percent</string>
+    <plurals name="a11y_percent">
+        <item quantity="one">%1$d percent</item>
+        <item quantity="other">%1$d percent</item>
+    </plurals>
     <string name="kami_name">Kami</string>
 
     <!-- Navigation and shared actions -->
@@ -57,7 +69,7 @@
     <string name="error_generic">Something went wrong</string>
     <string name="loading_lessons">Loading lessons…</string>
     <string name="loading_finishing">Finishing up…</string>
-    <string name="tag_level">Level %1$d</string>
+    <string name="tag_level" tools:ignore="PluralsCandidate">Level %1$d</string>
     <string name="list_separator">, </string>
 
     <!-- Daily goal -->
@@ -98,7 +110,7 @@
     <string name="home_goal_progress">%1$d / %2$d XP</string>
     <string name="home_continue">Continue learning</string>
     <string name="home_start_lesson">Start lesson</string>
-    <string name="home_level_test">Level %1$d test</string>
+    <string name="home_level_test" tools:ignore="PluralsCandidate">Level %1$d test</string>
     <string name="home_level_test_body">Pass it to unlock the next level. You can retry as often as you like.</string>
     <string name="home_take_test">Take the test</string>
     <string name="home_course_done">🏆 You\'ve finished every level available so far.</string>
@@ -124,16 +136,16 @@
     <!-- Learning path and level -->
     <string name="path_title">Your path</string>
     <string name="path_completed">Completed</string>
-    <string name="path_unlock_hint">Pass the level %1$d test to unlock</string>
+    <string name="path_unlock_hint" tools:ignore="PluralsCandidate">Pass the level %1$d test to unlock</string>
     <string name="path_percent_done">%1$d%% done</string>
-    <string name="level_title">Level %1$d · %2$s</string>
+    <string name="level_title" tools:ignore="PluralsCandidate">Level %1$d · %2$s</string>
     <plurals name="level_units">
         <item quantity="one">%1$d unit</item>
         <item quantity="other">%1$d units</item>
     </plurals>
     <string name="level_goals">You\'ll be able to</string>
     <string name="level_goal_item">✓ %1$s</string>
-    <string name="level_unit">Unit %1$d · %2$s</string>
+    <string name="level_unit" tools:ignore="PluralsCandidate">Unit %1$d · %2$s</string>
     <string name="tip_line">💡 %1$s</string>
     <string name="level_grammar_chip">📖 %1$s</string>
     <string name="lesson_state_completed">%1$s, completed</string>
@@ -296,7 +308,7 @@
     <string name="cat_everyday">🏠 Everyday life</string>
     <string name="cat_work">💼 Work</string>
     <string name="cat_problems">⚠️ Unexpected situations</string>
-    <string name="scenario_unlocks_at">Unlocks at level %1$d</string>
+    <string name="scenario_unlocks_at" tools:ignore="PluralsCandidate">Unlocks at level %1$d</string>
     <string name="scenario_best">%1$s  best %2$d%%</string>
     <string name="scenario_situation">The situation</string>
     <string name="scenario_goals">Your goals</string>
@@ -485,7 +497,7 @@
     <string name="onb_level_body">Earlier levels stay open, and each level ends with a test you can take any time to skip ahead.</string>
     <string name="onb_new">I\'m new to it</string>
     <string name="onb_new_sub">Begin with the very first lesson</string>
-    <string name="onb_start_at">Start at level %1$d</string>
+    <string name="onb_start_at" tools:ignore="PluralsCandidate">Start at level %1$d</string>
     <string name="onb_start_at_sub">I already know some of the basics</string>
     <string name="onb_goal_title">Pick a daily goal</string>
     <string name="onb_name">Your name (optional)</string>

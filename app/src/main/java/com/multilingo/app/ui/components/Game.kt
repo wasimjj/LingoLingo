@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.multilingo.app.i18n.plural
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
@@ -70,7 +71,7 @@ import com.multilingo.app.ui.theme.Spacing
 @Composable
 fun StarRating(stars: Int, modifier: Modifier = Modifier, max: Int = 3, size: Dp = 20.dp) {
     val app = LocalAppColors.current
-    val label = stringResource(R.string.a11y_stars, stars.coerceIn(0, max), max)
+    val label = plural(R.plurals.a11y_stars, max, stars.coerceIn(0, max), max)
     Row(modifier.clearAndSetSemantics { contentDescription = label }, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         repeat(max) { i ->
             Icon(painterResource(R.drawable.ic_star), null, Modifier.size(size), tint = if (i < stars) app.star else app.locked)
@@ -91,7 +92,7 @@ fun ProgressRing(
 ) {
     val reduce = LocalReduceMotion.current
     val p by animateFloatAsState(progress.coerceIn(0f, 1f), if (reduce) snap() else tween(Motion.LONG), label = "ring")
-    val label = stringResource(R.string.a11y_progress_percent, (progress.coerceIn(0f, 1f) * 100).toInt())
+    val label = (progress.coerceIn(0f, 1f) * 100).toInt().let { plural(R.plurals.a11y_progress_percent, it, it) }
     Box(modifier.size(size).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(size)) {
             val w = stroke.toPx()
@@ -137,7 +138,7 @@ fun LessonNode(
         NodeVisual.LOCKED -> stringResource(R.string.a11y_node_locked, label)
         NodeVisual.AVAILABLE -> stringResource(R.string.a11y_node_available, label)
         NodeVisual.CURRENT -> stringResource(R.string.a11y_node_current, label)
-        NodeVisual.COMPLETED -> stringResource(R.string.a11y_node_completed, label, stars)
+        NodeVisual.COMPLETED -> plural(R.plurals.a11y_node_completed, stars, label, stars)
     }
     val pulse = if (state == NodeVisual.CURRENT && !LocalReduceMotion.current) {
         val t = rememberInfiniteTransition(label = "pulse")

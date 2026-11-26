@@ -6,7 +6,7 @@
    (persistence after restart).
 4. Checks the course, level and XP are unchanged, then switches the interface back to English.
 
-Usage: .tools/comfy_env/.venv/Scripts/python tools/qa/locale_check.py
+Usage: .tools/comfy_env/.venv/Scripts/python tools/qa/locale_check.py [en-XA|ar-XB]
 Screenshots go to qa-evidence/m3-wp9a/ (git-ignored).
 """
 import re
@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "qa-evidence" / "m3-wp9a"
 PKG = "com.multilingo.app"
+TAG = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("en-XA", "ar-XB") else "en-XA"
 
 
 def device() -> str:
@@ -82,8 +83,21 @@ def facts(t: str):
             "numbers": re.findall(r"\b\d+\b", t)[:4]}
 
 
+RTL = {"on": False}
+
+
+def tabs():
+    """Bottom tabs in logical order (Home … Me): five equal slots on the navigation bar, mirrored in RTL.
+    (uiautomator does not report the selected tab as clickable, so positions are computed.)"""
+    w = int(re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size")).group(1))
+    ys = [n["y"] for n in nodes() if n["y1"] > 2100 and n["click"]]
+    y = ys[0] if ys else 2230
+    t = [{"x": int(w * (k + 0.5) / 5), "y": y} for k in range(5)]
+    return t[::-1] if RTL["on"] else t
+
+
 def open_profile():
-    tap(sorted([n for n in nodes() if n["click"] and n["y1"] > 2000], key=lambda n: n["x"])[-1])  # last tab: Me
+    tap(tabs()[-1])  # Me
     cards = [n for n in nodes() if n["click"] and 300 < n["y1"] < 2000]
     tap(cards[1])  # second card: Profile and languages
 
@@ -91,7 +105,7 @@ def open_profile():
 def pick_ui_language(current_label: str, option_pred, label: str):
     btn = find(lambda n: n["text"] == current_label or (n["text"].startswith(current_label + " ·")), f"interface button {current_label}")
     # The interface picker is the second language button (after Native language).
-    tap(btn[-1] if current_label == "en-XA" else btn[1])
+    tap(btn[-1] if current_label in ("en-XA", "ar-XB") else btn[1])
     tap(find(option_pred, label)[-1])
     time.sleep(3)
 
@@ -106,25 +120,30 @@ def main():
     print("default:", facts(before))
 
     open_profile()
-    pick_ui_language("English", lambda n: n["text"] == "en-XA", "en-XA option")
+    pick_ui_language("English", lambda n: n["text"] == TAG, TAG + " option")
+    RTL["on"] = TAG == "ar-XB"
     adb("shell", "input", "keyevent", "KEYCODE_BACK"); time.sleep(1)
     adb("shell", "input", "keyevent", "KEYCODE_BACK"); time.sleep(1)
-    tap(sorted([n for n in nodes() if n["click"] and n["y1"] > 2000], key=lambda n: n["x"])[0])  # Home tab
+    tap(tabs()[0])  # Home tab
     switched = texts()
-    shot("2-home-en-XA")
+    shot(f"2-home-{TAG}")
     assert "Welcome back" not in switched, "interface text should be pseudo-localised"
 
     adb("shell", "am", "force-stop", PKG)
     launch()
     restarted = texts()
-    shot("3-home-en-XA-after-restart")
+    shot(f"3-home-{TAG}-after-restart")
     assert "Welcome back" not in restarted, "interface language should persist after restart"
     print("after switch + restart:", facts(restarted))
     assert facts(before) == facts(restarted), "course data and progress must not change"
 
+    for i, name in enumerate(["learn", "practice", "tutor", "me"], start=1):  # every tab in this language
+        tap(tabs()[i])
+        shot(f"4-{TAG}-{name}")
     open_profile()
-    shot("4-profile-en-XA")
-    pick_ui_language("en-XA", lambda n: n["text"].startswith("English ·") or "»English«" in n["text"], "English option")
+    shot(f"4-{TAG}-profile")
+    pick_ui_language(TAG, lambda n: "English" in n["text"], "English option")
+    RTL["on"] = False
     adb("shell", "am", "force-stop", PKG)
     launch()
     back = texts()

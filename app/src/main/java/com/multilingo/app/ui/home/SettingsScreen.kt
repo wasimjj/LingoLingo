@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.multilingo.app.i18n.plural
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -106,7 +107,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                     }
                 }
                 Text(stringResource(R.string.settings_text_size, (textScale * 100).toInt()), style = MaterialTheme.typography.titleMedium)
-                val scaleA11y = stringResource(R.string.a11y_percent, (textScale * 100).toInt())
+                val scaleA11y = (textScale * 100).toInt().let { plural(R.plurals.a11y_percent, it, it) }
                 Slider(
                     value = textScale, onValueChange = { textScale = it }, valueRange = 0.85f..1.5f, steps = 12,
                     onValueChangeFinished = { vm.updateSettings { it.copy(textScale = textScale) } },

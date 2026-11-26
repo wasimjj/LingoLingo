@@ -82,6 +82,8 @@ Expressions (7) and poses (6) are data, so outfits for professions are new param
   - the network, sync and view-model layers return `UiText`.
 - **Interface language:** `LanguagePrefs.ui` is applied by `AppLocale` in `MainActivity.attachBaseContext`. It is
   independent of the learning, native, explanation and pronunciation languages.
+- **Server text is not localised yet:** server validation errors, AI tutor replies and AI scenario replies are
+  still English (WP9b).
 - **Pseudo-locales** (debug builds only): pick `en-XA` (long accented text) or `ar-XB` (RTL) as the app interface
   language in Profile.
 

@@ -37,6 +37,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.multilingo.app.i18n.plural
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -133,7 +134,7 @@ fun OptionCard(
 /** Animated horizontal progress bar. */
 @Composable
 fun ProgressBar(progress: Float, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary, height: Dp = 8.dp) {
-    val a11y = stringResource(R.string.a11y_progress_percent, (progress.coerceIn(0f, 1f) * 100).toInt())
+    val a11y = (progress.coerceIn(0f, 1f) * 100).toInt().let { plural(R.plurals.a11y_progress_percent, it, it) }
     val reduce = LocalReduceMotion.current
     val p by animateFloatAsState(progress.coerceIn(0f, 1f), if (reduce) snap() else tween(400), label = "progress")
     Box(

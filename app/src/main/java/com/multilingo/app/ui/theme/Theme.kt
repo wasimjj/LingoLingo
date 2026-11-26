@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.sp
 import com.multilingo.app.data.Settings
@@ -160,6 +161,22 @@ private val AppTypography = Typography().let { t ->
         titleMedium = t.titleMedium.copy(fontWeight = FontWeight.SemiBold),
         titleSmall = t.titleSmall.copy(fontWeight = FontWeight.SemiBold),
         labelLarge = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp),
+    ).withContentDirection()
+}
+
+/**
+ * Each paragraph takes its direction from its own first strong character, not from the layout. Course
+ * content in a left-to-right language stays left-to-right (punctuation at the end) inside a right-to-left
+ * interface, and the other way round.
+ */
+private fun Typography.withContentDirection(): Typography {
+    fun TextStyle.c() = copy(textDirection = TextDirection.Content)
+    return copy(
+        displayLarge = displayLarge.c(), displayMedium = displayMedium.c(), displaySmall = displaySmall.c(),
+        headlineLarge = headlineLarge.c(), headlineMedium = headlineMedium.c(), headlineSmall = headlineSmall.c(),
+        titleLarge = titleLarge.c(), titleMedium = titleMedium.c(), titleSmall = titleSmall.c(),
+        bodyLarge = bodyLarge.c(), bodyMedium = bodyMedium.c(), bodySmall = bodySmall.c(),
+        labelLarge = labelLarge.c(), labelMedium = labelMedium.c(), labelSmall = labelSmall.c(),
     )
 }
 
