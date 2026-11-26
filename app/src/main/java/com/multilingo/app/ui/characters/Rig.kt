@@ -7,7 +7,9 @@ import androidx.compose.runtime.withFrameNanos
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
 
 /*
@@ -79,42 +81,79 @@ data class Proportions(
     }
 }
 
-/** Shared animations. Each is a pure function of time, so it can be previewed or tested frame by frame. */
+/**
+ * How a body carries the shared motions: amplitude only, never different code or timing. Derived from the
+ * look, so a heavier body sways and settles more, a child bounces and swings more, a slim body is lighter.
+ */
+data class MotionStyle(val swing: Float = 1f, val bounce: Float = 1f, val sway: Float = 1f) {
+    companion object {
+        fun of(look: Look) = when {
+            look.child -> MotionStyle(swing = 1.15f, bounce = 1.4f, sway = 0.9f)
+            look.build == Build.HEAVY -> MotionStyle(swing = 0.85f, bounce = 1.2f, sway = 1.35f)
+            look.build == Build.SLIM -> MotionStyle(swing = 1.05f, bounce = 0.9f, sway = 0.9f)
+            else -> MotionStyle()
+        }
+    }
+}
+
+/**
+ * Shared animations. Each is a pure function of time, so it can be previewed or tested frame by frame.
+ * Every term is a whole number of cycles per period, so loops are seamless. To avoid a mechanical look,
+ * linked parts follow each other with small delays (forearms after upper arms, the head after the body)
+ * and lifts ease in and out.
+ */
 enum class Motion(val period: Float) {
     IDLE(3.6f), WALK(1.2f), WAVE(1.2f);
 
-    /** Joints at [t] seconds. Same code for every body type. */
-    fun at(t: Float): Joints {
+    /** Joints at [t] seconds. Same code for every body type; [style] only scales amplitudes. */
+    fun at(t: Float, style: MotionStyle = MotionStyle()): Joints {
         val p = 2 * PI.toFloat() * (t / period)
+        val pi = PI.toFloat()
         return when (this) {
-            // Calm breathing and a slow head sway.
-            IDLE -> Joints(
-                shoulderL = 12f + 1.5f * sin(p), shoulderR = 12f + 1.5f * sin(p),
-                neck = 2.5f * sin(p / 2), bob = 0.5f * sin(p * 2) + 0.5f,
-            )
-            // Front-view walk cycle: legs lift in turn (hip + knee), arms swing against the legs,
-            // the body sways towards the standing leg and rises as the legs pass.
-            WALK -> {
-                val liftL = max(0f, sin(p)); val liftR = max(0f, -sin(p))
+            // Breathing (shoulders rise a moment after the chest), a slow weight shift and an easy head sway.
+            IDLE -> {
+                val breath = (1 - cos(p)) / 2                       // 0..1, eased
+                val lag = (1 - cos(p - 0.5f)) / 2
                 Joints(
-                    hipL = 2f + 22f * liftL, kneeL = -50f * liftL,
-                    hipR = 2f + 22f * liftR, kneeR = -50f * liftR,
-                    shoulderL = 12f + 9f * sin(p + PI.toFloat()), elbowL = -8f - 14f * liftR,
-                    shoulderR = 12f + 9f * sin(p), elbowR = -8f - 14f * liftL,
-                    lean = 3f * sin(p), neck = -1.5f * sin(p),
-                    bob = 1.2f * abs(sin(p + PI.toFloat() / 2)),
+                    shoulderL = 11f + 2f * lag, elbowL = -6f - 3f * lag,
+                    shoulderR = 11f + 2f * lag + 0.8f * sin(p + 1f), elbowR = -6f - 3f * lag,
+                    hipL = 2f + 0.8f * sin(p), hipR = 2f - 0.8f * sin(p),
+                    lean = 1.4f * style.sway * sin(p),
+                    neck = 2.2f * sin(p + 0.9f) - 0.6f * style.sway * sin(p),
+                    bob = 0.6f * style.bounce * breath,
                 )
             }
-            // Raised right arm, forearm waving twice per cycle; friendly head tilt.
+            // Front-view walk: one leg lifts at a time (the knee leads the hip slightly), arms swing against
+            // the legs with the forearm trailing, the body rides up mid-step and sways onto the standing leg,
+            // and the head steadies itself against the sway.
+            WALK -> {
+                fun lift(x: Float) = max(0f, sin(x)).let { it * it * (3 - 2 * it) } // eased 0..1
+                val liftL = lift(p); val liftR = lift(p + pi)
+                Joints(
+                    hipL = 2f + 22f * liftL, kneeL = -52f * min(liftL * 1.1f, 1f),
+                    hipR = 2f + 22f * liftR, kneeR = -52f * min(liftR * 1.1f, 1f),
+                    shoulderL = 12f + 10f * style.swing * sin(p + pi - 0.3f), elbowL = -8f - 16f * style.swing * lift(p + pi - 0.6f),
+                    shoulderR = 12f + 10f * style.swing * sin(p - 0.3f), elbowR = -8f - 16f * style.swing * lift(p - 0.6f),
+                    lean = 3f * style.sway * sin(p - 0.2f),
+                    neck = -2f * style.sway * sin(p - 0.5f) + 0.8f * sin(2 * p),
+                    bob = 1.1f * style.bounce * abs(sin(p)),
+                )
+            }
+            // The upper arm sways and the forearm follows a beat later; the body leans away from the raised
+            // arm and rocks with each wave; the head tilts and nods along, slightly behind.
             WAVE -> Joints(
-                shoulderR = 140f, elbowR = 18f + 26f * sin(p * 2),
-                neck = -5f, bob = 0.4f * sin(p) + 0.4f,
+                shoulderR = 142f + 6f * sin(2 * p - 0.6f), elbowR = 20f + 28f * style.swing * sin(2 * p - 1.2f),
+                shoulderL = 10f + 2f * sin(2 * p + 1f), elbowL = -6f,
+                hipL = 3f, hipR = 1f,
+                lean = -3.5f * style.sway + 1.2f * sin(2 * p),
+                neck = -6f + 2.5f * sin(2 * p - 1.6f),
+                bob = 0.5f * style.bounce * (1 - cos(2 * p)) / 2,
             )
         }
     }
 
     /** The resting key pose shown when Reduce motion is on. */
-    val still: Joints get() = when (this) { WAVE -> Joints(shoulderR = 140f, elbowR = 25f, neck = -5f); else -> Joints() }
+    val still: Joints get() = when (this) { WAVE -> Joints(shoulderR = 142f, elbowR = 25f, lean = -3.5f, neck = -6f); else -> Joints() }
 }
 
 /** Blink for 0.12 s every few seconds; [seed] offsets characters so they don't blink in unison. */

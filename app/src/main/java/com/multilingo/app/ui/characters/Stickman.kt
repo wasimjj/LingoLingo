@@ -113,7 +113,7 @@ fun AnimatedStickman(look: Look, motion: Motion, modifier: Modifier = Modifier, 
                      widthUnits: Float = 62f, frozenTime: Float? = null) {
     val playing = animate(frozenTime)
     val t = if (playing) animationTime(frozenTime) else 0f
-    StickmanFrame(look, modifier, expression, if (playing) motion.at(t) else motion.still, playing && blinkAt(t, look.id.hashCode()), widthUnits)
+    StickmanFrame(look, modifier, expression, if (playing) motion.at(t, MotionStyle.of(look)) else motion.still, playing && blinkAt(t, look.id.hashCode()), widthUnits)
 }
 
 /** One frame of a character: a pose ([Joints]) plus face state. The building block for poses and animation. */
