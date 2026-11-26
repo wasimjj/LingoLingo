@@ -1,5 +1,6 @@
 package com.multilingo.app.ui
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -12,6 +13,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.multilingo.app.i18n.resolve
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -61,14 +63,14 @@ object Routes {
     fun scenario(id: String) = "scenario/$id"
 }
 
-private data class Tab(val route: String, val label: String, val icon: Int)
+private data class Tab(val route: String, val label: Int, val icon: Int)
 
 private val tabs = listOf(
-    Tab(Routes.HOME, "Home", R.drawable.ic_flame),
-    Tab(Routes.PATH, "Learn", R.drawable.ic_book),
-    Tab(Routes.PRACTICE, "Practice", R.drawable.ic_bolt),
-    Tab(Routes.TUTOR, "Tutor", R.drawable.ic_speaker),
-    Tab(Routes.ME, "Me", R.drawable.ic_chart),
+    Tab(Routes.HOME, R.string.tab_home, R.drawable.ic_flame),
+    Tab(Routes.PATH, R.string.tab_learn, R.drawable.ic_book),
+    Tab(Routes.PRACTICE, R.string.tab_practice, R.drawable.ic_bolt),
+    Tab(Routes.TUTOR, R.string.tab_tutor, R.drawable.ic_speaker),
+    Tab(Routes.ME, R.string.tab_me, R.drawable.ic_chart),
 )
 
 @Composable
@@ -76,7 +78,7 @@ fun AppRoot(vm: AppViewModel) {
     when (val s = vm.loadState) {
         LoadState.Loading -> LoadingState()
         is LoadState.Error -> Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
-            MessageState("😕", "Something went wrong", s.message, action = "Try again", onAction = { vm.load() })
+            MessageState("😕", stringResource(R.string.error_generic), s.message.resolve(), action = stringResource(R.string.action_try_again), onAction = { vm.load() })
         }
         LoadState.Ready -> if (!vm.onboarded) OnboardingFlow(vm) else MainNav(vm)
     }
@@ -99,7 +101,7 @@ private fun MainNav(vm: AppViewModel) {
                     selected = current == t.route,
                     onClick = { nav.switchTab(t.route) },
                     icon = { Icon(painterResource(t.icon), contentDescription = null) },
-                    label = { Text(t.label) },
+                    label = { Text(stringResource(t.label)) },
                 )
             }
         }

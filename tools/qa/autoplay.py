@@ -43,8 +43,11 @@ def tap(node):
 
 
 def find(nodes, text, exact=True):
+    # Case-insensitive: M2 buttons were upper case ("CONTINUE"); the M3 design system uses sentence case.
+    t = text.casefold()
     for n in nodes:
-        if (n["text"] == text if exact else text in n["text"]) or n["desc"] == text:
+        nt = n["text"].casefold()
+        if (nt == t if exact else t in nt) or n["desc"].casefold() == t:
             return n
     return None
 

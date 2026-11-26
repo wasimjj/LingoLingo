@@ -4,47 +4,44 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 /**
- * MultiLingo design tokens (Style B, "warm storybook game"). Components read only these and the
- * Material colour scheme built from them. See docs/DESIGN_SYSTEM.md.
+ * MultiLingo design tokens: clean and modern (M3 owner decision). Neutral canvas, soft accents,
+ * subtle borders. Characters bring the personality; the UI brings clarity. See docs/DESIGN_SYSTEM.md.
  */
 object Palette {
-    // Brand
-    val Violet600 = Color(0xFF5B3FD0)   // primary (light)
-    val Violet700 = Color(0xFF4A2FB8)   // pressed / high contrast
-    val Violet100 = Color(0xFFEDE7FF)   // primary container (light)
-    val Violet900 = Color(0xFF1E1250)
-    val Violet300 = Color(0xFFB9A8FF)   // primary (dark)
-    val Teal700 = Color(0xFF0E7377)     // secondary (light, readable with white)
-    val Teal100 = Color(0xFFD3F3F1)
-    val Teal300 = Color(0xFF6ED6D2)     // secondary (dark)
-    val Apricot400 = Color(0xFFFFA45C)  // tertiary: Kami's scarf, highlights
-    val Apricot100 = Color(0xFFFFE8D4)
-    val Apricot900 = Color(0xFF3D1F00)
+    // Neutrals, light
+    val Canvas = Color(0xFFF4F6F9)      // app background (very light neutral)
+    val White = Color(0xFFFFFFFF)       // cards, sheets
+    val Grey50 = Color(0xFFF0F2F5)      // light grey fills, inputs
+    val Grey100 = Color(0xFFE8EBEF)
+    val Grey200 = Color(0xFFDDE1E6)     // subtle borders
+    val Grey400 = Color(0xFFB4BBC5)
+    val Grey600 = Color(0xFF5B6472)     // secondary text
+    val Grey900 = Color(0xFF1F2933)     // soft dark grey text
 
-    // Neutrals (warm cream in light, deep indigo in dark)
-    val Cream50 = Color(0xFFFFF9F1)
-    val Ink900 = Color(0xFF1F1A33)
-    val Ink600 = Color(0xFF574F70)
-    val Lilac100 = Color(0xFFF2ECFB)
-    val Lilac300 = Color(0xFFD8CEF0)
-    val Night950 = Color(0xFF13101F)
-    val Night900 = Color(0xFF1C1830)
-    val Night800 = Color(0xFF282244)
-    val Night100 = Color(0xFFEDEAF7)
-    val Night300 = Color(0xFFC0B9DA)
+    // Neutrals, dark (charcoal / blue-grey)
+    val Ink950 = Color(0xFF13171C)      // background
+    val Ink900 = Color(0xFF1B2027)      // cards
+    val Ink850 = Color(0xFF222831)
+    val Ink800 = Color(0xFF29303A)      // muted fills
+    val Ink700 = Color(0xFF353D48)      // borders
+    val Ink300 = Color(0xFFA9B2BE)      // secondary text
+    val Ink100 = Color(0xFFE7EAEE)      // text
 
-    // Feedback and game accents
-    val Leaf700 = Color(0xFF1E7A4B)     // success text/buttons (light)
-    val Leaf100 = Color(0xFFD8F3E4)
-    val Leaf300 = Color(0xFF6FD9A2)     // success (dark)
-    val Rose600 = Color(0xFFC92A52)     // danger (light)
-    val Rose100 = Color(0xFFFFE1E8)
-    val Rose300 = Color(0xFFFF8AA6)     // danger (dark)
-    val Flame500 = Color(0xFFF26A1B)    // streak icon
-    val Gold700 = Color(0xFF9A6A00)     // XP text on light backgrounds
-    val Gold400 = Color(0xFFFFC53D)     // XP fills / stars
-    val Stone300 = Color(0xFFCFC8DD)    // locked (light)
-    val Stone700 = Color(0xFF453E5E)    // locked (dark)
+    // Accents: light theme (readable with white) and dark theme (soft bright)
+    val Blue600 = Color(0xFF2B65D9); val Blue50 = Color(0xFFE8F0FD); val Blue900 = Color(0xFF0E2D63)
+    val Blue300 = Color(0xFF7FAAFF); val Blue800d = Color(0xFF1D3358); val Blue100 = Color(0xFFDCE7FF)
+    val Green700 = Color(0xFF1C7A52); val Green50 = Color(0xFFE4F4EC); val Green900 = Color(0xFF0A3B26)
+    val Green300 = Color(0xFF63CF9C); val Green800d = Color(0xFF173B2C); val Green100 = Color(0xFFCFF2E1)
+    // Kami's violet: brand accent for the guide, tips and achievements
+    val Violet600 = Color(0xFF6548D6); val Violet50 = Color(0xFFF0ECFD); val Violet900 = Color(0xFF2A1B6B)
+    val Violet300 = Color(0xFFBBA9FF); val Violet800d = Color(0xFF2B2747); val Violet100 = Color(0xFFE6E0FF)
+    val Teal500 = Color(0xFF2BB3A8)     // Kami's belly
+    val Apricot400 = Color(0xFFFFA45C)  // Kami's scarf
+    val Red600 = Color(0xFFC6364F); val Red50 = Color(0xFFFDE8EC)
+    val Red300 = Color(0xFFFF8E9F); val Red800d = Color(0xFF47202A)
+    val Amber700 = Color(0xFF9A5B00)    // XP text, light
+    val Amber300 = Color(0xFFFFC24D)    // XP text dark, stars
+    val Orange500 = Color(0xFFE8640E)   // streak flame (3:1 on white and canvas)
 }
 
 object Spacing {

@@ -22,6 +22,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.R
+import com.multilingo.app.i18n.plural
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -52,7 +55,7 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit) {
     val prog = vm.progression ?: return
     val state = vm.courseState()
     val app = LocalAppColors.current
-    ScreenScaffold("Your path", onBack = null) {
+    ScreenScaffold(stringResource(R.string.path_title), onBack = null) {
         Text(a.packs.first().stage.title ?: "", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         a.levels.forEach { lv ->
             val unlocked = prog.levelUnlocked(lv.ordinal, state)
@@ -64,17 +67,22 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit) {
                         if (done) app.success else if (!unlocked) app.locked else MaterialTheme.colorScheme.primary,
                         if (done) app.onSuccess else MaterialTheme.colorScheme.onPrimary)
                     Column(Modifier.weight(1f)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag("Level ${lv.ordinal}"); Tag(lv.cefr) }
+                        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag(stringResource(R.string.tag_level, lv.ordinal)); Tag(lv.cefr) }
                         Text(lv.title, style = MaterialTheme.typography.titleLarge)
                         lv.description?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                 }
                 ProgressBar(progress, color = if (done) app.success else MaterialTheme.colorScheme.primary)
-                Text(when { done -> "Completed"; !unlocked -> "Pass the level ${lv.ordinal - 1} test to unlock"; else -> "${(progress * 100).toInt()}% done" },
+                Text(when { done -> stringResource(R.string.path_completed); !unlocked -> stringResource(R.string.path_unlock_hint, lv.ordinal - 1); else -> stringResource(R.string.path_percent_done, (progress * 100).toInt()) },
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
+}
+
+private fun kindName(k: LessonKind) = when (k) {
+    LessonKind.LEARN -> R.string.kind_learn; LessonKind.PRACTICE -> R.string.kind_practice; LessonKind.LISTENING -> R.string.kind_listening
+    LessonKind.SPEAKING -> R.string.kind_speaking; LessonKind.REVIEW -> R.string.kind_review; LessonKind.CHECKPOINT -> R.string.kind_checkpoint
 }
 
 private fun kindLabel(k: LessonKind) = when (k) {
@@ -93,35 +101,36 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
     val app = LocalAppColors.current
     var grammarOpen by rememberSaveable { mutableStateOf<String?>(null) }
 
-    ScreenScaffold("Level $n · ${lv.title}", onBack = onBack) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag(lv.cefr); Tag("${lv.units.size} units") }
+    ScreenScaffold(stringResource(R.string.level_title, n, lv.title), onBack = onBack) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag(lv.cefr); Tag(plural(R.plurals.level_units, lv.units.size, lv.units.size)) }
         lv.description?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
-        if (lv.goals.isNotEmpty()) SectionCard("You'll be able to") { lv.goals.forEach { Text("✓ $it") } }
+        if (lv.goals.isNotEmpty()) SectionCard(stringResource(R.string.level_goals)) { lv.goals.forEach { Text(stringResource(R.string.level_goal_item, it)) } }
 
         lv.units.forEachIndexed { ui, u ->
-            SectionCard("Unit ${ui + 1} · ${u.title}") {
+            SectionCard(stringResource(R.string.level_unit, ui + 1, u.title.orEmpty())) {
                 u.description?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                u.tip?.let { Text("💡 $it", style = MaterialTheme.typography.bodyMedium) }
+                u.tip?.let { Text(stringResource(R.string.tip_line, it), style = MaterialTheme.typography.bodyMedium) }
                 if (u.grammar.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                    u.grammar.forEach { gid -> a.grammar[gid]?.let { g -> AssistChip(onClick = { grammarOpen = gid }, label = { Text("📖 ${g.title}") }) } }
+                    u.grammar.forEach { gid -> a.grammar[gid]?.let { g -> AssistChip(onClick = { grammarOpen = gid }, label = { Text(stringResource(R.string.level_grammar_chip, g.title.orEmpty())) }) } }
                 }
                 HorizontalDivider()
                 u.lessons.forEach { k ->
                     val st = prog.lessonState(k.id, state)
                     val best = vm.lessonBest(k.id)
                     val enabled = st != NodeState.LOCKED
+                    val kind = stringResource(kindName(k.kind))
+                    val title = k.title ?: kind
+                    val a11y = stringResource(when (st) { NodeState.COMPLETED -> R.string.lesson_state_completed; NodeState.AVAILABLE -> R.string.lesson_state_available; NodeState.LOCKED -> R.string.lesson_state_locked }, title)
                     Row(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(enabled = enabled) { startSession(vm.startLesson(k.id)) }
-                            .padding(vertical = Space.s).semantics {
-                                contentDescription = "${k.title ?: ""}, ${when (st) { NodeState.COMPLETED -> "completed"; NodeState.AVAILABLE -> "available"; NodeState.LOCKED -> "locked" }}"
-                            },
+                            .padding(vertical = Space.s).semantics { contentDescription = a11y },
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.m),
                     ) {
                         Text(if (st == NodeState.LOCKED) "🔒" else kindLabel(k.kind), style = MaterialTheme.typography.titleLarge)
                         Column(Modifier.weight(1f)) {
-                            Text(k.title ?: k.kind.name.lowercase(), style = MaterialTheme.typography.titleMedium,
+                            Text(title, style = MaterialTheme.typography.titleMedium,
                                 color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(k.kind.name.lowercase().replaceFirstChar { it.uppercase() } + (best?.let { " · best $it%" } ?: ""),
+                            Text(best?.let { stringResource(R.string.lesson_best, kind, it) } ?: kind,
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if (st == NodeState.COMPLETED) Text("✓", color = app.success, style = MaterialTheme.typography.titleLarge)
@@ -131,24 +140,24 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
         }
 
         val testState = prog.levelTestState(n, state)
-        SectionCard("Level test", container = if (testState == NodeState.COMPLETED) app.successContainer else null) {
+        SectionCard(stringResource(R.string.level_test), container = if (testState == NodeState.COMPLETED) app.successContainer else null) {
             Text(when (testState) {
-                NodeState.COMPLETED -> "Passed. You can retake it any time for practice."
-                NodeState.AVAILABLE -> "${lv.test.passMark}% to pass. It mixes everything from this level."
-                NodeState.LOCKED -> "Finish all lessons of this level to take the test."
+                NodeState.COMPLETED -> stringResource(R.string.level_test_passed)
+                NodeState.AVAILABLE -> stringResource(R.string.level_test_available, lv.test.passMark)
+                NodeState.LOCKED -> stringResource(R.string.level_test_locked)
             })
-            ChunkyButton(if (testState == NodeState.COMPLETED) "Retake test" else "Take the test", { startSession(vm.startLevelTest(n)) },
+            ChunkyButton(stringResource(if (testState == NodeState.COMPLETED) R.string.level_test_retake else R.string.home_take_test), { startSession(vm.startLevelTest(n)) },
                 Modifier.fillMaxWidth(), enabled = testState != NodeState.LOCKED,
                 style = if (testState == NodeState.COMPLETED) ButtonStyle.OUTLINE else ButtonStyle.PRIMARY)
         }
 
-        if (lv.scenarios.isNotEmpty()) SectionCard("Real-life conversations") {
+        if (lv.scenarios.isNotEmpty()) SectionCard(stringResource(R.string.level_conversations)) {
             lv.scenarios.mapNotNull { a.scenarios[it] }.forEach { sc ->
-                TextButton(onClick = { onScenario(sc.id) }) { Text("💬 ${sc.title}") }
+                TextButton(onClick = { onScenario(sc.id) }) { Text(stringResource(R.string.level_scenario_item, sc.title)) }
             }
         }
 
-        SectionCard("Vocabulary in this level") {
+        SectionCard(stringResource(R.string.level_vocab)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                 lv.test.vocab.mapNotNull { a.vocab[it] }.forEach { v ->
                     AssistChip(onClick = { onVocab(v.id) }, label = { Text((v.emoji?.let { "$it " } ?: "") + v.text) })
@@ -163,7 +172,7 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
             onDismissRequest = { grammarOpen = null },
             title = { Text(g?.title ?: "") },
             text = { Column(Modifier) { MarkdownText(g?.body ?: "") } },
-            confirmButton = { TextButton(onClick = { grammarOpen = null }) { Text("Got it") } },
+            confirmButton = { TextButton(onClick = { grammarOpen = null }) { Text(stringResource(R.string.action_got_it)) } },
         )
     }
 }

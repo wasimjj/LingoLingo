@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.home
 
+import com.multilingo.app.R
+import androidx.compose.ui.res.stringResource
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.speech.tts.TextToSpeech
@@ -54,32 +56,33 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     var textScale by remember(s.textScale) { mutableFloatStateOf(s.textScale) }
     var rate by remember(s.speechRate) { mutableFloatStateOf(s.speechRate) }
 
-    ScreenScaffold("Settings", onBack = onBack) {
+    ScreenScaffold(stringResource(R.string.settings_title), onBack = onBack) {
         run {
-            Section("Daily goal") {
+            Section(stringResource(R.string.settings_goal)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GoalOptions.forEach { (xp, label, _) ->
-                        FilterChip(selected = s.dailyGoalXp == xp, onClick = { vm.updateSettings { it.copy(dailyGoalXp = xp) } }, label = { Text("$label · $xp XP") })
+                        FilterChip(selected = s.dailyGoalXp == xp, onClick = { vm.updateSettings { it.copy(dailyGoalXp = xp) } }, label = { Text(stringResource(R.string.goal_option, stringResource(label), xp)) })
                     }
                 }
             }
 
-            Section("Sound and speech") {
-                ToggleRow("Sound effects", null, s.sound) { v -> vm.updateSettings { it.copy(sound = v) } }
-                ToggleRow("Haptic feedback", "Vibrate on right and wrong answers", s.haptics) { v -> vm.updateSettings { it.copy(haptics = v) } }
-                ToggleRow("Listening exercises", "Tap-what-you-hear exercises", s.listeningExercises) { v -> vm.updateSettings { it.copy(listeningExercises = v) } }
-                ToggleRow("Play audio automatically", "Speak prompts when they appear", s.autoPlayAudio) { v -> vm.updateSettings { it.copy(autoPlayAudio = v) } }
-                Text("Speech rate: ${"%.1f".format(rate)}×", style = MaterialTheme.typography.titleMedium)
+            Section(stringResource(R.string.settings_sound)) {
+                ToggleRow(stringResource(R.string.settings_sfx), null, s.sound) { v -> vm.updateSettings { it.copy(sound = v) } }
+                ToggleRow(stringResource(R.string.settings_haptics), stringResource(R.string.settings_haptics_sub), s.haptics) { v -> vm.updateSettings { it.copy(haptics = v) } }
+                ToggleRow(stringResource(R.string.settings_listening), stringResource(R.string.settings_listening_sub), s.listeningExercises) { v -> vm.updateSettings { it.copy(listeningExercises = v) } }
+                ToggleRow(stringResource(R.string.settings_autoplay), stringResource(R.string.settings_autoplay_sub), s.autoPlayAudio) { v -> vm.updateSettings { it.copy(autoPlayAudio = v) } }
+                Text(stringResource(R.string.settings_rate, "%.1f".format(rate)), style = MaterialTheme.typography.titleMedium)
+                val rateA11y = stringResource(R.string.a11y_times, "%.1f".format(rate))
                 Slider(
                     value = rate, onValueChange = { rate = it }, valueRange = 0.5f..1.5f, steps = 9,
                     onValueChangeFinished = { vm.updateSettings { it.copy(speechRate = rate) }; vm.speak(vm.active?.course?.lessons?.firstOrNull()?.words?.firstOrNull()?.target ?: "") },
-                    modifier = Modifier.semantics { stateDescription = "${"%.1f".format(rate)} times" },
+                    modifier = Modifier.semantics { stateDescription = rateA11y },
                 )
                 val statusText = when (vm.speaker.status) {
-                    SpeechStatus.INITIALIZING -> "Starting the speech engine…"
-                    SpeechStatus.READY -> "A voice is available for ${vm.active?.course?.title}."
-                    SpeechStatus.LANGUAGE_MISSING -> "No ${vm.active?.course?.title} voice is installed. Listening exercises are skipped."
-                    SpeechStatus.UNAVAILABLE -> "Text-to-speech isn't available on this device. Listening exercises are skipped."
+                    SpeechStatus.INITIALIZING -> stringResource(R.string.tts_starting)
+                    SpeechStatus.READY -> stringResource(R.string.tts_ready, vm.active?.course?.title.orEmpty())
+                    SpeechStatus.LANGUAGE_MISSING -> stringResource(R.string.tts_missing, vm.active?.course?.title.orEmpty())
+                    SpeechStatus.UNAVAILABLE -> stringResource(R.string.tts_unavailable)
                 }
                 Text(statusText, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (vm.speaker.status == SpeechStatus.LANGUAGE_MISSING || vm.speaker.status == SpeechStatus.UNAVAILABLE) {
@@ -87,39 +90,38 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                         try {
                             context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         } catch (_: ActivityNotFoundException) { }
-                    }) { Text("Install voice data") }
+                    }) { Text(stringResource(R.string.tts_install)) }
                 }
             }
 
-            Section("Display and accessibility") {
-                Text("Theme", style = MaterialTheme.typography.titleMedium)
+            Section(stringResource(R.string.settings_display)) {
+                Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ThemeMode.entries.forEach { mode ->
                         FilterChip(
                             selected = s.theme == mode,
                             onClick = { vm.updateSettings { it.copy(theme = mode) } },
-                            label = { Text(mode.name.lowercase().replaceFirstChar { c -> c.uppercase() }) },
+                            label = { Text(stringResource(when (mode) { ThemeMode.SYSTEM -> R.string.theme_system; ThemeMode.LIGHT -> R.string.theme_light; ThemeMode.DARK -> R.string.theme_dark })) },
                         )
                     }
                 }
-                Text("Text size: ${(textScale * 100).toInt()}%", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.settings_text_size, (textScale * 100).toInt()), style = MaterialTheme.typography.titleMedium)
+                val scaleA11y = stringResource(R.string.a11y_percent, (textScale * 100).toInt())
                 Slider(
                     value = textScale, onValueChange = { textScale = it }, valueRange = 0.85f..1.5f, steps = 12,
                     onValueChangeFinished = { vm.updateSettings { it.copy(textScale = textScale) } },
-                    modifier = Modifier.semantics { stateDescription = "${(textScale * 100).toInt()} percent" },
+                    modifier = Modifier.semantics { stateDescription = scaleA11y },
                 )
-                ToggleRow("High contrast", "Stronger colors and outlines", s.highContrast) { v -> vm.updateSettings { it.copy(highContrast = v) } }
-                ToggleRow("Reduce motion", "Turn off non-essential animation", s.reduceMotion) { v -> vm.updateSettings { it.copy(reduceMotion = v) } }
+                ToggleRow(stringResource(R.string.settings_contrast), stringResource(R.string.settings_contrast_sub), s.highContrast) { v -> vm.updateSettings { it.copy(highContrast = v) } }
+                ToggleRow(stringResource(R.string.settings_motion), stringResource(R.string.settings_motion_sub), s.reduceMotion) { v -> vm.updateSettings { it.copy(reduceMotion = v) } }
             }
 
-            Section("About") {
+            Section(stringResource(R.string.settings_about)) {
                 Text(
-                    "All lessons are bundled with the app and work without an internet connection. " +
-                        "An account is optional: it syncs progress and enables the AI tutor. " +
-                        "Audio comes from your device's text-to-speech voices, not recordings.",
+                    stringResource(R.string.settings_about_body),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                ChunkyButton("Reset all progress", { confirmReset = true }, Modifier.fillMaxWidth(), style = ButtonStyle.DANGER)
+                ChunkyButton(stringResource(R.string.settings_reset), { confirmReset = true }, Modifier.fillMaxWidth(), style = ButtonStyle.DANGER)
             }
         }
     }
@@ -127,10 +129,10 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     if (confirmReset) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
-            title = { Text("Reset all progress?") },
-            text = { Text("This deletes your XP, streak, mistakes and lesson progress for every course. It can't be undone.") },
-            confirmButton = { TextButton(onClick = { confirmReset = false; vm.resetProgress() }) { Text("Reset", color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Cancel") } },
+            title = { Text(stringResource(R.string.settings_reset_title)) },
+            text = { Text(stringResource(R.string.settings_reset_body)) },
+            confirmButton = { TextButton(onClick = { confirmReset = false; vm.resetProgress() }) { Text(stringResource(R.string.settings_reset_confirm), color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

@@ -7,7 +7,7 @@ import com.multilingo.app.data.ScenarioTurn
 /** How well a free-text answer matched an expected reply. */
 enum class MatchQuality { EXACT, CLOSE, LOOSE, NONE }
 
-data class ReplyMatch(val reply: ScenarioReply?, val quality: MatchQuality, val suggestion: String?, val note: String?)
+data class ReplyMatch(val reply: ScenarioReply?, val quality: MatchQuality, val suggestion: String?, val note: GradeNote?)
 
 /**
  * Matches what the learner typed or said against a turn's expected replies. Language-neutral:
@@ -59,7 +59,7 @@ object ScenarioMatcher {
 /** One line in the conversation log. */
 sealed interface ScenarioLine {
     data class Character(val characterId: String, val text: String, val translation: String?, val isRetry: Boolean = false) : ScenarioLine
-    data class Learner(val text: String, val quality: MatchQuality, val suggestion: String?, val note: String?) : ScenarioLine
+    data class Learner(val text: String, val quality: MatchQuality, val suggestion: String?, val note: GradeNote?) : ScenarioLine
 }
 
 data class ScenarioScore(val percent: Int, val stars: Int, val objectivesMet: Int, val objectivesTotal: Int, val hintsUsed: Int, val firstTryTurns: Int, val turns: Int)

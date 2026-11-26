@@ -27,6 +27,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.R
+import com.multilingo.app.i18n.resolve
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -40,7 +43,7 @@ import com.multilingo.app.ui.components.Space
 import com.multilingo.app.ui.components.SpeakerButton
 import com.multilingo.app.ui.theme.LocalAppColors
 
-private val MODES = listOf("learning" to "Learning", "immersion" to "Immersion", "interview" to "Interview")
+private val MODES = listOf("learning" to R.string.tutor_mode_learning, "immersion" to R.string.tutor_mode_immersion, "interview" to R.string.tutor_mode_interview)
 
 /**
  * AI tutor chat. Learning mode explains and corrects; immersion mode keeps the conversation flowing.
@@ -55,21 +58,21 @@ fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit) {
     LaunchedEffect(vm.tutorLines.size) { if (vm.tutorLines.isNotEmpty()) listState.animateScrollToItem(vm.tutorLines.size - 1) }
     val target = vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target
 
-    ScreenScaffold("AI tutor", onBack = null, scroll = false, actions = {
-        if (vm.tutorLines.isNotEmpty()) TextButton(onClick = { vm.clearTutor() }) { Text("New chat") }
+    ScreenScaffold(stringResource(R.string.tutor_title), onBack = null, scroll = false, actions = {
+        if (vm.tutorLines.isNotEmpty()) TextButton(onClick = { vm.clearTutor() }) { Text(stringResource(R.string.tutor_new_chat)) }
     }) {
         Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-            MODES.forEach { (id, label) -> FilterChip(vm.tutorMode == id, { vm.tutorMode = id }, label = { Text(label) }) }
+            MODES.forEach { (id, label) -> FilterChip(vm.tutorMode == id, { vm.tutorMode = id }, label = { Text(stringResource(label)) }) }
         }
         if (!signedIn) {
-            SectionCard("Sign in to chat with the tutor") {
-                Text("The tutor runs on the MultiLingo server, so it needs a free account. Your lessons work without one.")
-                ChunkyButton("Account settings", onAccount, Modifier.fillMaxWidth())
+            SectionCard(stringResource(R.string.tutor_sign_in_title)) {
+                Text(stringResource(R.string.tutor_sign_in_body))
+                ChunkyButton(stringResource(R.string.tutor_account_settings), onAccount, Modifier.fillMaxWidth())
             }
         } else if (vm.tutorLines.isEmpty()) {
-            SectionCard("Ask anything") {
-                Text("The tutor is an AI. It knows your current lesson and the words you often get wrong.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                listOf("When do I use tu or vous?", "Bonjour ! Je voudrais pratiquer.", "What's the difference between le and la?").forEach { q ->
+            SectionCard(stringResource(R.string.tutor_ask_anything)) {
+                Text(stringResource(R.string.tutor_intro), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                listOf(R.string.tutor_starter_1, R.string.tutor_starter_2, R.string.tutor_starter_3).map { stringResource(it) }.forEach { q ->
                     AssistChip(onClick = { vm.sendTutor(q) }, label = { Text(q) })
                 }
             }
@@ -79,10 +82,10 @@ fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit) {
         }
         Row(Modifier.imePadding(), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
             OutlinedTextField(input, { input = it.take(1000) }, Modifier.weight(1f), enabled = signedIn, singleLine = true,
-                placeholder = { Text("Write in $target or ask a question") },
+                placeholder = { Text(stringResource(R.string.tutor_placeholder, target)) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                 keyboardActions = KeyboardActions(onSend = { vm.sendTutor(input); input = "" }))
-            ChunkyButton(if (vm.aiBusy) "…" else "Send", { vm.sendTutor(input); input = "" }, enabled = signedIn && input.isNotBlank() && !vm.aiBusy)
+            ChunkyButton(if (vm.aiBusy) "…" else stringResource(R.string.action_send), { vm.sendTutor(input); input = "" }, enabled = signedIn && input.isNotBlank() && !vm.aiBusy)
         }
     }
 }
@@ -98,20 +101,20 @@ private fun Line(vm: AppViewModel, l: ChatLine) {
                 .padding(Space.m),
             verticalArrangement = Arrangement.spacedBy(Space.xs),
         ) {
-            if (!l.fromLearner && !l.error) Text("AI tutor" + (l.model?.takeIf { it.isNotBlank() }?.let { " · $it" } ?: ""),
+            if (!l.fromLearner && !l.error) Text(l.model?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.tutor_speaker_model, it) } ?: stringResource(R.string.tutor_speaker),
                 style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
-            Text(l.text, style = MaterialTheme.typography.bodyLarge)
+            Text(l.notice?.resolve() ?: l.text, style = MaterialTheme.typography.bodyLarge)
             l.corrections.forEach { c ->
                 Column(Modifier.clip(RoundedCornerShape(8.dp)).background(if (c.verified) app.successContainer else scheme.surface).padding(Space.s)) {
-                    Text(if (c.verified) "✓ Correction (checked against the course)" else "AI suggestion · may be wrong",
+                    Text(stringResource(if (c.verified) R.string.tutor_correction_verified else R.string.tutor_correction_ai),
                         style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-                    Text("${c.said} → ${c.better}")
-                    c.why?.let { why -> Text(when (why) { "accents" -> "Watch the accents."; "typo" -> "Small spelling mistake."; else -> why },
+                    Text(stringResource(R.string.tutor_correction_line, c.said, c.better))
+                    c.why?.let { why -> Text(when (why) { "accents" -> stringResource(R.string.tutor_why_accents); "typo" -> stringResource(R.string.tutor_why_typo); else -> why },
                         style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant) }
                 }
             }
-            l.newWords.forEach { (w, m) -> Text("🆕 $w = $m", style = MaterialTheme.typography.bodyMedium) }
-            if (!l.fromLearner && !l.error) SpeakerButton({ vm.speak(l.text) }, size = 36.dp, label = "Read aloud")
+            l.newWords.forEach { (w, m) -> Text(stringResource(R.string.tutor_new_word, w, m), style = MaterialTheme.typography.bodyMedium) }
+            if (!l.fromLearner && !l.error) SpeakerButton({ vm.speak(l.text) }, size = 36.dp, label = stringResource(R.string.action_read_aloud))
         }
     }
 }

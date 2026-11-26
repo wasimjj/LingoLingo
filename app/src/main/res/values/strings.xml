@@ -1,6 +1,12 @@
 <resources>
+    <!--
+      Interface strings (English base). Course content (words, sentences, scenarios, grammar) is NOT here:
+      it comes from the content packs in the learner's explanation language.
+      Placeholders are numbered (%1$s, %2$d) so translations can reorder them. Counts use <plurals>.
+    -->
     <string name="app_name">MultiLingo</string>
-    <!-- Design-system accessibility labels (WP2). Screen copy moves to resources in WP9. -->
+
+    <!-- Design-system accessibility labels -->
     <string name="a11y_stars">%1$d of %2$d stars</string>
     <string name="a11y_progress_percent">%1$d percent complete</string>
     <string name="a11y_node_locked">%1$s, locked</string>
@@ -8,5 +14,481 @@
     <string name="a11y_node_current">%1$s, start here</string>
     <string name="a11y_node_completed">%1$s, completed, %2$d of 3 stars</string>
     <string name="a11y_character">%1$s</string>
+    <string name="a11y_working">Working</string>
+    <plurals name="a11y_streak_days">
+        <item quantity="one">%1$d day streak</item>
+        <item quantity="other">%1$d day streak</item>
+    </plurals>
+    <string name="a11y_xp_today">%1$d XP today</string>
+    <string name="a11y_quit_lesson">Quit lesson</string>
+    <string name="a11y_your_answer">Your answer: %1$s</string>
+    <string name="a11y_blank_sentence">%1$s blank %2$s</string>
+    <string name="a11y_stat">%1$s %2$s</string>
+    <string name="a11y_week_chart">XP in the last 7 days: %1$s</string>
+    <string name="a11y_day_xp">%1$s %2$d XP</string>
+    <string name="a11y_times">%1$s times</string>
+    <string name="a11y_percent">%1$d percent</string>
     <string name="kami_name">Kami</string>
+
+    <!-- Navigation and shared actions -->
+    <string name="tab_home">Home</string>
+    <string name="tab_learn">Learn</string>
+    <string name="tab_practice">Practice</string>
+    <string name="tab_tutor">Tutor</string>
+    <string name="tab_me">Me</string>
+    <string name="action_back">Back</string>
+    <string name="action_try_again">Try again</string>
+    <string name="action_play_audio">Play audio</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_got_it">Got it</string>
+    <string name="action_done">Done</string>
+    <string name="action_send">Send</string>
+    <string name="action_switch">Switch</string>
+    <string name="action_play">Play</string>
+    <string name="action_play_item">Play %1$s</string>
+    <string name="action_play_example">Play example</string>
+    <string name="action_read_aloud">Read aloud</string>
+    <string name="a11y_hear">Hear: %1$s</string>
+    <string name="a11y_play_sentence">Play sentence</string>
+    <string name="a11y_play_slowly">Play slowly</string>
+    <string name="a11y_remove_word">Remove %1$s</string>
+    <string name="a11y_add_word">Add %1$s</string>
+    <string name="error_generic">Something went wrong</string>
+    <string name="loading_lessons">Loading lessons…</string>
+    <string name="loading_finishing">Finishing up…</string>
+    <string name="tag_level">Level %1$d</string>
+    <string name="list_separator">, </string>
+
+    <!-- Daily goal -->
+    <string name="goal_option">%1$s · %2$d XP</string>
+    <string name="goal_casual">Casual</string>
+    <string name="goal_casual_hint">About 5 min a day</string>
+    <string name="goal_regular">Regular</string>
+    <string name="goal_regular_hint">About 10 min a day</string>
+    <string name="goal_serious">Serious</string>
+    <string name="goal_serious_hint">About 15 min a day</string>
+    <string name="goal_intense">Intense</string>
+    <string name="goal_intense_hint">About 25 min a day</string>
+
+    <!-- Load errors (view model) -->
+    <string name="error_bundled_lessons">Could not read the lessons bundled with the app.</string>
+    <string name="error_course_missing">Course %1$s is not available.</string>
+    <string name="error_course_languages">This course isn\'t available in your languages yet.</string>
+    <string name="error_open_course">Could not open the course.</string>
+
+    <!-- Network and server errors (shown to the learner) -->
+    <string name="net_not_signed_in">Not signed in</string>
+    <string name="net_sign_in_again">Please sign in again</string>
+    <string name="net_unexpected_response">Unexpected server response</string>
+    <string name="net_not_configured">Online features are not set up in this build.</string>
+    <string name="net_timeout">The server took too long to answer.</string>
+    <string name="net_unreachable">Can\'t reach the MultiLingo server.</string>
+    <string name="net_rate_limited">Too many attempts. Try again in a minute.</string>
+    <string name="net_server_error">The server had a problem. Try again later.</string>
+    <string name="net_request_failed">Request failed (%1$d).</string>
+    <string name="tutor_sign_in_needed">Sign in (Me → Account) to use the AI tutor.</string>
+
+    <!-- Home dashboard -->
+    <string name="home_greeting_named">Hi, %1$s!</string>
+    <string name="home_greeting">Welcome back!</string>
+    <string name="home_course_picker">%1$s %2$s  ▾</string>
+    <string name="home_goal_reached">Daily goal reached! 🎯</string>
+    <string name="home_goal_today">Today\'s goal</string>
+    <string name="home_goal_progress">%1$d / %2$d XP</string>
+    <string name="home_continue">Continue learning</string>
+    <string name="home_start_lesson">Start lesson</string>
+    <string name="home_level_test">Level %1$d test</string>
+    <string name="home_level_test_body">Pass it to unlock the next level. You can retry as often as you like.</string>
+    <string name="home_take_test">Take the test</string>
+    <string name="home_course_done">🏆 You\'ve finished every level available so far.</string>
+    <string name="home_course_done_body">Keep your memory fresh with daily reviews and scenarios.</string>
+    <string name="home_daily_review">Daily review</string>
+    <plurals name="home_due">
+        <item quantity="one">%1$d word or phrase is ready to review, timed so you don\'t forget it.</item>
+        <item quantity="other">%1$d words and phrases are ready to review, timed so you don\'t forget them.</item>
+    </plurals>
+    <string name="home_review_now">Review now</string>
+    <string name="home_nothing_due">Nothing to review right now. Items you learn come back here just before you\'d forget them.</string>
+    <string name="home_mistakes">Mistake notebook</string>
+    <plurals name="home_mistakes_count">
+        <item quantity="one">%1$d item to practise. Answer it right to clear it.</item>
+        <item quantity="other">%1$d items to practise. Answer them right to clear them.</item>
+    </plurals>
+    <string name="home_mistake_line">• %1$s  ×%2$d</string>
+    <string name="home_practise_mistakes">Practise mistakes</string>
+    <string name="home_try_conversation">Try a real conversation</string>
+    <string name="home_ask_tutor">Ask your AI tutor</string>
+    <string name="home_ask_tutor_body">Questions about grammar, words or culture? Practise a free conversation.</string>
+
+    <!-- Learning path and level -->
+    <string name="path_title">Your path</string>
+    <string name="path_completed">Completed</string>
+    <string name="path_unlock_hint">Pass the level %1$d test to unlock</string>
+    <string name="path_percent_done">%1$d%% done</string>
+    <string name="level_title">Level %1$d · %2$s</string>
+    <plurals name="level_units">
+        <item quantity="one">%1$d unit</item>
+        <item quantity="other">%1$d units</item>
+    </plurals>
+    <string name="level_goals">You\'ll be able to</string>
+    <string name="level_goal_item">✓ %1$s</string>
+    <string name="level_unit">Unit %1$d · %2$s</string>
+    <string name="tip_line">💡 %1$s</string>
+    <string name="level_grammar_chip">📖 %1$s</string>
+    <string name="lesson_state_completed">%1$s, completed</string>
+    <string name="lesson_state_available">%1$s, available</string>
+    <string name="lesson_state_locked">%1$s, locked</string>
+    <string name="lesson_best">%1$s · best %2$d%%</string>
+    <string name="kind_learn">Learn</string>
+    <string name="kind_practice">Practice</string>
+    <string name="kind_listening">Listening</string>
+    <string name="kind_speaking">Speaking</string>
+    <string name="kind_review">Review</string>
+    <string name="kind_checkpoint">Checkpoint</string>
+    <string name="level_test">Level test</string>
+    <string name="level_test_passed">Passed. You can retake it any time for practice.</string>
+    <string name="level_test_available">%1$d%% to pass. It mixes everything from this level.</string>
+    <string name="level_test_locked">Finish all lessons of this level to take the test.</string>
+    <string name="level_test_retake">Retake test</string>
+    <string name="level_conversations">Real-life conversations</string>
+    <string name="level_scenario_item">💬 %1$s</string>
+    <string name="level_vocab">Vocabulary in this level</string>
+
+    <!-- Lesson -->
+    <string name="lesson_combo">🔥 %1$d</string>
+    <string name="lesson_previous_mistake">⟲ Previous mistake</string>
+    <string name="lesson_cant_speak">Can\'t speak now</string>
+    <string name="lesson_cant_listen">Can\'t listen now</string>
+    <string name="lesson_check">Check</string>
+    <string name="lesson_quit_title">Quit this lesson?</string>
+    <string name="lesson_quit_body">Your progress in this lesson won\'t be saved.</string>
+    <string name="lesson_quit">Quit</string>
+    <string name="lesson_keep_learning">Keep learning</string>
+    <string name="feedback_skipped">Skipped. We\'ll keep listening practice for later.</string>
+    <string name="feedback_pairs_perfect">Perfect matching!</string>
+    <string name="feedback_pairs_done">All matched!</string>
+    <string name="feedback_nice">Nice!</string>
+    <string name="feedback_great">Great job!</string>
+    <string name="feedback_correct">Correct!</string>
+    <string name="feedback_excellent">Excellent!</string>
+    <string name="feedback_not_quite">Not quite</string>
+    <string name="feedback_correct_answer">Correct answer:</string>
+
+    <!-- Exercise instructions (domain codes → text) -->
+    <string name="ex_picture_select">Which one is “%1$s”?</string>
+    <string name="ex_meaning">What does this mean?</string>
+    <string name="ex_say_in_target">How do you say this?</string>
+    <string name="ex_speak">Say this sentence</string>
+    <string name="ex_match_pairs">Tap the matching pairs</string>
+    <string name="ex_translate">Translate this sentence</string>
+    <string name="ex_write_translation">Write the translation</string>
+    <string name="ex_listen_tap">Tap what you hear</string>
+    <string name="ex_fill_blank">Fill in the blank</string>
+    <string name="ex_type_hint">Type the translation</string>
+    <string name="ex_slow_hint">Tap the small button to hear it slowly</string>
+    <string name="ex_no_audio">Audio isn\'t available on this device for this language. Tap “Can\'t listen now” to skip.</string>
+    <string name="ex_tap_speak">🎤  Tap and speak</string>
+    <string name="ex_speak_again">🎤  Try again</string>
+    <string name="ex_heard">Heard: “%1$s”</string>
+    <string name="ex_no_recognizer">Speech recognition isn\'t available on this device. Tap “Can\'t speak now” to skip.</string>
+
+    <!-- Grading notes (domain codes → text) -->
+    <string name="grade_accents">Watch the accents: %1$s</string>
+    <string name="grade_typo">You have a typo: %1$s</string>
+    <string name="grade_almost">Almost: %1$s</string>
+    <string name="grade_pairs">Keep practicing those pairs</string>
+
+    <!-- Results -->
+    <string name="result_test_passed">Level test passed!</string>
+    <string name="result_test_failed">Not quite yet</string>
+    <string name="result_course_complete">Course complete!</string>
+    <string name="result_lesson_complete">Lesson complete!</string>
+    <string name="result_review_complete">Review complete!</string>
+    <string name="result_practice_complete">Practice complete!</string>
+    <string name="result_total_xp">Total XP</string>
+    <string name="result_accuracy">Accuracy</string>
+    <string name="result_time">Time</string>
+    <string name="result_xp_value">+%1$d</string>
+    <string name="result_percent_value">%1$d%%</string>
+    <string name="result_combo">Best combo: %1$d in a row 🔥</string>
+    <plurals name="result_streak">
+        <item quantity="one">%1$d day streak!</item>
+        <item quantity="other">%1$d day streak!</item>
+    </plurals>
+    <plurals name="result_freezes_used">
+        <item quantity="one">%1$d streak freeze saved your streak.</item>
+        <item quantity="other">%1$d streak freezes saved your streak.</item>
+    </plurals>
+    <string name="result_freeze_earned">You earned a streak freeze! ❄️</string>
+    <string name="result_come_back">Come back tomorrow to keep it going.</string>
+    <plurals name="result_missed">
+        <item quantity="one">%1$d item added to your Review list.</item>
+        <item quantity="other">%1$d items added to your Review list.</item>
+    </plurals>
+    <string name="result_pass_mark">You need %1$d%% to pass. Review the level and try again — there\'s no limit.</string>
+    <plurals name="result_new_achievements">
+        <item quantity="one">🏅 New achievement!</item>
+        <item quantity="other">🏅 New achievements!</item>
+    </plurals>
+    <string name="result_review_mistakes">Review mistakes now</string>
+
+    <!-- Vocabulary -->
+    <string name="vocab_word">Word</string>
+    <string name="vocab_missing">This word isn\'t in the course.</string>
+    <string name="vocab_draft">draft content</string>
+    <string name="vocab_also">Also: %1$s</string>
+    <string name="vocab_pronunciation">Pronunciation</string>
+    <string name="vocab_guide_for">Guide for %1$s speakers</string>
+    <string name="vocab_not_available">Not available yet</string>
+    <string name="vocab_ipa">IPA: /%1$s/</string>
+    <string name="vocab_ipa_missing">IPA: not available yet</string>
+    <string name="vocab_syllables">Syllables: %1$s</string>
+    <string name="vocab_stress">Stress: on “%1$s” (the CAPITALS).</string>
+    <string name="vocab_normal">▶ Normal</string>
+    <string name="vocab_slow">🐢 Slow</string>
+    <string name="vocab_tts_note">Audio uses your device\'s text-to-speech voice, not a recording.</string>
+    <string name="vocab_forms">Forms</string>
+    <string name="vocab_gender">Gender: %1$s</string>
+    <string name="gender_m">masculine</string>
+    <string name="gender_f">feminine</string>
+    <string name="gender_both">masculine or feminine</string>
+    <string name="vocab_feminine">Feminine: %1$s</string>
+    <string name="vocab_plural">Plural: %1$s</string>
+    <string name="vocab_usage">Usage</string>
+    <string name="vocab_formal">Formal: use it with people you call “vous”.</string>
+    <string name="vocab_informal">Informal: friends, family, people your age.</string>
+    <string name="vocab_examples">Examples</string>
+    <string name="vocab_related">Related words</string>
+    <string name="vocab_chip">%1$s · %2$s</string>
+    <string name="vocab_memory">Your memory</string>
+    <string name="vocab_learned">Learned ✓</string>
+    <string name="vocab_learning">Still learning</string>
+    <string name="vocab_next_review">Next review: %1$s</string>
+    <plurals name="vocab_lapses">
+        <item quantity="one">Forgotten %1$d time</item>
+        <item quantity="other">Forgotten %1$d times</item>
+    </plurals>
+    <string name="register_formal">formal</string>
+    <string name="register_informal">informal</string>
+    <string name="pos_noun">noun</string>
+    <string name="pos_verb">verb</string>
+    <string name="pos_adjective">adjective</string>
+    <string name="pos_adverb">adverb</string>
+    <string name="pos_pronoun">pronoun</string>
+    <string name="pos_determiner">determiner</string>
+    <string name="pos_preposition">preposition</string>
+    <string name="pos_conjunction">conjunction</string>
+    <string name="pos_interjection">interjection</string>
+    <string name="pos_number">number</string>
+    <string name="pos_phrase">phrase</string>
+    <string name="pos_expression">expression</string>
+
+    <!-- Practice and scenarios -->
+    <string name="practice_title">Practice</string>
+    <string name="practice_mistakes">Mistakes</string>
+    <string name="practice_no_scenarios">This course has no conversations yet.</string>
+    <string name="cat_greetings">👋 Meeting people</string>
+    <string name="cat_cafe">☕ Cafés and restaurants</string>
+    <string name="cat_shopping">🛍️ Shopping</string>
+    <string name="cat_transport">🚆 Getting around</string>
+    <string name="cat_hotel">🏨 Hotels</string>
+    <string name="cat_everyday">🏠 Everyday life</string>
+    <string name="cat_work">💼 Work</string>
+    <string name="cat_problems">⚠️ Unexpected situations</string>
+    <string name="scenario_unlocks_at">Unlocks at level %1$d</string>
+    <string name="scenario_best">%1$s  best %2$d%%</string>
+    <string name="scenario_situation">The situation</string>
+    <string name="scenario_goals">Your goals</string>
+    <string name="scenario_goal_item">☐ %1$s</string>
+    <string name="scenario_useful_words">Useful words</string>
+    <string name="scenario_how_to_play">How to play</string>
+    <string name="scenario_scripted">Scripted (offline)</string>
+    <string name="scenario_ai">AI character</string>
+    <string name="scenario_ai_body">An AI plays the character and can react to anything you say. AI can make mistakes; your goals are checked against reviewed answers. Needs sign-in and the server.</string>
+    <string name="scenario_scripted_body">A written conversation with several possible paths. Type or tap your answers; it works offline.</string>
+    <string name="scenario_start">Start conversation</string>
+    <string name="scenario_hide_translation">Hide translation</string>
+    <string name="scenario_translate">Translate</string>
+    <string name="scenario_goals_line">Goals: %1$s</string>
+    <string name="scenario_ai_tag">AI character · may make mistakes</string>
+    <string name="scenario_close">✓ %1$s</string>
+    <string name="scenario_loose">✓ Understood. Another way to say it: %1$s</string>
+    <string name="scenario_none">Not understood — try again or ask for a hint.</string>
+    <string name="scenario_ai_speaker">%1$s · AI (%2$s)</string>
+    <string name="scenario_complete">Conversation complete!</string>
+    <string name="scenario_score">Score %1$d%% · goals %2$d/%3$d · hints %4$d</string>
+    <string name="scenario_play_again">Play again</string>
+    <string name="scenario_answer_in">Your answer in %1$s</string>
+    <string name="scenario_need_hint">💡 Need a hint?</string>
+    <string name="scenario_hint">Hint</string>
+    <string name="scenario_finish">Finish and save</string>
+
+    <!-- AI tutor -->
+    <string name="tutor_title">AI tutor</string>
+    <string name="tutor_new_chat">New chat</string>
+    <string name="tutor_mode_learning">Learning</string>
+    <string name="tutor_mode_immersion">Immersion</string>
+    <string name="tutor_mode_interview">Interview</string>
+    <string name="tutor_sign_in_title">Sign in to chat with the tutor</string>
+    <string name="tutor_sign_in_body">The tutor runs on the MultiLingo server, so it needs a free account. Your lessons work without one.</string>
+    <string name="tutor_account_settings">Account settings</string>
+    <string name="tutor_ask_anything">Ask anything</string>
+    <string name="tutor_intro">The tutor is an AI. It knows your current lesson and the words you often get wrong.</string>
+    <string name="tutor_placeholder">Write in %1$s or ask a question</string>
+    <string name="tutor_speaker">AI tutor</string>
+    <string name="tutor_speaker_model">AI tutor · %1$s</string>
+    <string name="tutor_correction_verified">✓ Correction (checked against the course)</string>
+    <string name="tutor_correction_ai">AI suggestion · may be wrong</string>
+    <string name="tutor_correction_line">%1$s → %2$s</string>
+    <string name="tutor_why_accents">Watch the accents.</string>
+    <string name="tutor_why_typo">Small spelling mistake.</string>
+    <string name="tutor_new_word">🆕 %1$s = %2$s</string>
+    <!-- Starter prompts are sent to the tutor; they stay in the course language pair, so they are examples, not UI. -->
+    <string name="tutor_starter_1">When do I use tu or vous?</string>
+    <string name="tutor_starter_2">Bonjour ! Je voudrais pratiquer.</string>
+    <string name="tutor_starter_3">What\'s the difference between le and la?</string>
+
+    <!-- Me, progress, profile -->
+    <string name="me_title">Me</string>
+    <string name="me_day_streak">day streak</string>
+    <string name="me_total_xp">total XP</string>
+    <string name="me_words_learned">words learned</string>
+    <string name="me_progress">Progress and achievements</string>
+    <string name="me_progress_body">Statistics, weekly chart, CEFR progress, achievements</string>
+    <string name="me_profile">Profile and languages</string>
+    <string name="me_profile_body">Name, languages, courses, account and sync</string>
+    <string name="me_settings_body">Daily goal, sound, speech, display and accessibility</string>
+    <string name="progress_title">Progress</string>
+    <string name="stat_current_streak">current streak</string>
+    <string name="stat_longest_streak">longest streak</string>
+    <string name="stat_freezes">streak freezes</string>
+    <string name="stat_lessons">lessons</string>
+    <string name="stat_levels">levels passed</string>
+    <string name="stat_conversations">conversations</string>
+    <string name="progress_week">This week</string>
+    <string name="progress_cefr">CEFR progress</string>
+    <plurals name="progress_band">
+        <item quantity="one">%1$s · %2$d/%3$d level</item>
+        <item quantity="other">%1$s · %2$d/%3$d levels</item>
+    </plurals>
+    <string name="progress_cefr_note">Levels map to CEFR bands as described in each level; MultiLingo is not an official CEFR exam.</string>
+    <string name="progress_achievements">Achievements · %1$d/%2$d</string>
+    <string name="achievement_got">🏅 %1$s</string>
+    <string name="achievement_todo">◻️ %1$s</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_you">You</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_languages">Languages</string>
+    <string name="profile_languages_body">Each role can be a different language. Explanations fall back to another language if a course isn\'t translated yet.</string>
+    <string name="lang_native">Native language</string>
+    <string name="lang_ui">App interface</string>
+    <string name="lang_ui_note">The app\'s own text is available in: %1$s. Other choices are saved and used when a translation arrives.</string>
+    <string name="lang_translation">Explanations and translations</string>
+    <string name="lang_pronunciation">Pronunciation guides</string>
+    <string name="lang_option">%1$s · %2$s</string>
+    <string name="profile_explained_in">Current course is explained in: %1$s</string>
+    <string name="profile_courses">Courses</string>
+    <string name="profile_current">%1$s  (current)</string>
+    <string name="profile_account">Account &amp; sync</string>
+
+    <!-- Achievements -->
+    <string name="ach_first_lesson">First steps · finish a lesson</string>
+    <string name="ach_lessons_10">Getting going · 10 lessons</string>
+    <string name="ach_lessons_50">Dedicated · 50 lessons</string>
+    <string name="ach_perfect_1">Flawless · a perfect lesson</string>
+    <string name="ach_perfect_10">Precision · 10 perfect lessons</string>
+    <string name="ach_checkpoint_1">Checkpoint · pass a checkpoint</string>
+    <string name="ach_level_1">Level up · pass a level test</string>
+    <string name="ach_level_5">Five levels · pass 5 level tests</string>
+    <string name="ach_streak_3">On a roll · 3-day streak</string>
+    <string name="ach_streak_7">One week · 7-day streak</string>
+    <string name="ach_streak_30">Habit · 30-day streak</string>
+    <string name="ach_words_50">Word collector · 50 words learned</string>
+    <string name="ach_words_200">Lexicon · 200 words learned</string>
+    <string name="ach_xp_500">500 XP</string>
+    <string name="ach_scenario_1">Conversation starter · a scenario</string>
+    <string name="ach_scenario_10">Social · 10 scenarios</string>
+    <string name="ach_tutor_1">Curious · chat with the tutor</string>
+    <string name="ach_speaker_20">Speaker · 20 speaking exercises</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_goal">Daily goal</string>
+    <string name="settings_sound">Sound and speech</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_haptics_sub">Vibrate on right and wrong answers</string>
+    <string name="settings_listening">Listening exercises</string>
+    <string name="settings_listening_sub">Tap-what-you-hear exercises</string>
+    <string name="settings_autoplay">Play audio automatically</string>
+    <string name="settings_autoplay_sub">Speak prompts when they appear</string>
+    <string name="settings_rate">Speech rate: %1$s×</string>
+    <string name="tts_starting">Starting the speech engine…</string>
+    <string name="tts_ready">A voice is available for %1$s.</string>
+    <string name="tts_missing">No %1$s voice is installed. Listening exercises are skipped.</string>
+    <string name="tts_unavailable">Text-to-speech isn\'t available on this device. Listening exercises are skipped.</string>
+    <string name="tts_install">Install voice data</string>
+    <string name="settings_display">Display and accessibility</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_text_size">Text size: %1$d%%</string>
+    <string name="settings_contrast">High contrast</string>
+    <string name="settings_contrast_sub">Stronger colors and outlines</string>
+    <string name="settings_motion">Reduce motion</string>
+    <string name="settings_motion_sub">Turn off non-essential animation</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_body">All lessons are bundled with the app and work without an internet connection. An account is optional: it syncs progress and enables the AI tutor. Audio comes from your device\'s text-to-speech voices, not recordings.</string>
+    <string name="settings_reset">Reset all progress</string>
+    <string name="settings_reset_title">Reset all progress?</string>
+    <string name="settings_reset_body">This deletes your XP, streak, mistakes and lesson progress for every course. It can\'t be undone.</string>
+    <string name="settings_reset_confirm">Reset</string>
+
+    <!-- Account and sync -->
+    <string name="account_no_server">This build has no server set up. Everything works offline.</string>
+    <string name="account_checking">Checking the server…</string>
+    <string name="account_unreachable">Server not reachable. Lessons still work offline.</string>
+    <string name="account_ai_ready">Server connected · AI tutor ready (%1$s)</string>
+    <string name="account_ai_offline">Server connected · AI tutor offline</string>
+    <string name="account_ai_offline_reason">Server connected · AI tutor offline: %1$s</string>
+    <string name="account_pitch">Create a free account to back up your progress and use it on other devices. It\'s optional.</string>
+    <string name="account_sign_in">Sign in</string>
+    <string name="account_create">Create account</string>
+    <string name="account_create_confirm">Create</string>
+    <string name="account_signed_in_as">Signed in as %1$s</string>
+    <string name="account_not_synced">Not synced yet</string>
+    <string name="account_last_synced">Last synced %1$s</string>
+    <string name="account_sync_failed">Last sync failed: %1$s</string>
+    <string name="account_sync_now">Sync now</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_signed_out">Signed out. Your progress stays on this device.</string>
+    <string name="account_synced">Progress synced.</string>
+    <string name="account_email">Email</string>
+    <string name="account_password">Password</string>
+    <string name="account_password_hint">At least 10 characters</string>
+    <string name="account_explanations_in">Explanations in</string>
+
+    <!-- Onboarding -->
+    <string name="onb_pitch">Learn the language people really speak: short lessons, real-life conversations and a patient AI tutor.</string>
+    <string name="onb_learn_title">What do you want to learn?</string>
+    <plurals name="onb_levels">
+        <item quantity="one">%1$s · %2$d level</item>
+        <item quantity="other">%1$s · %2$d levels</item>
+    </plurals>
+    <string name="onb_native_title">What is your native language?</string>
+    <string name="onb_native_body">Explanations use your language when this course has them; otherwise English.</string>
+    <string name="onb_explained">%1$s · explanations available</string>
+    <string name="onb_later">%1$s · coming later</string>
+    <string name="onb_level_title">Where do you want to start?</string>
+    <string name="onb_level_body">Earlier levels stay open, and each level ends with a test you can take any time to skip ahead.</string>
+    <string name="onb_new">I\'m new to it</string>
+    <string name="onb_new_sub">Begin with the very first lesson</string>
+    <string name="onb_start_at">Start at level %1$d</string>
+    <string name="onb_start_at_sub">I already know some of the basics</string>
+    <string name="onb_goal_title">Pick a daily goal</string>
+    <string name="onb_name">Your name (optional)</string>
+    <string name="onb_get_started">Get started</string>
+    <string name="onb_start_learning">Start learning</string>
 </resources>

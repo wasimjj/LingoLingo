@@ -1,4 +1,5 @@
 package com.multilingo.app.data.records
+import com.multilingo.app.i18n.UiText
 
 import com.multilingo.app.net.ApiClient
 import com.multilingo.app.net.ApiResult
@@ -7,7 +8,7 @@ import org.json.JSONObject
 
 sealed interface RecordSyncResult {
     data class Done(val pushed: Int, val pulled: Int) : RecordSyncResult
-    data class Failed(val message: String, val offline: Boolean) : RecordSyncResult
+    data class Failed(val message: UiText, val offline: Boolean) : RecordSyncResult
 }
 
 /**

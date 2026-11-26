@@ -28,7 +28,7 @@ class AnswerCheckerTest {
     @Test fun smallTypoAcceptedWithNote() {
         val g = AnswerChecker.check("Thank you, goodbey", accepted)
         assertTrue(g.correct)
-        assertTrue(g.note!!.contains("typo"))
+        assertEquals(com.multilingo.app.domain.GradeNote.TYPO, g.note)
     }
 
     @Test fun shortWordsHaveNoTypoTolerance() = assertFalse(AnswerChecker.check("rad", listOf("red")).correct)

@@ -22,6 +22,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.R
+import androidx.annotation.StringRes
+import com.multilingo.app.i18n.AppLocale
+import com.multilingo.app.i18n.plural
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -44,41 +49,42 @@ import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
 
-/** Achievement names (interface language strings; English for now). */
-fun achievementTitle(id: String): String = when (id) {
-    "first_lesson" -> "First steps · finish a lesson"
-    "lessons_10" -> "Getting going · 10 lessons"
-    "lessons_50" -> "Dedicated · 50 lessons"
-    "perfect_1" -> "Flawless · a perfect lesson"
-    "perfect_10" -> "Precision · 10 perfect lessons"
-    "checkpoint_1" -> "Checkpoint · pass a checkpoint"
-    "level_1" -> "Level up · pass a level test"
-    "level_5" -> "Five levels · pass 5 level tests"
-    "streak_3" -> "On a roll · 3-day streak"
-    "streak_7" -> "One week · 7-day streak"
-    "streak_30" -> "Habit · 30-day streak"
-    "words_50" -> "Word collector · 50 words learned"
-    "words_200" -> "Lexicon · 200 words learned"
-    "xp_500" -> "500 XP"
-    "scenario_1" -> "Conversation starter · a scenario"
-    "scenario_10" -> "Social · 10 scenarios"
-    "tutor_1" -> "Curious · chat with the tutor"
-    "speaker_20" -> "Speaker · 20 speaking exercises"
-    else -> id
+/** Achievement id (domain code) → title resource in the interface language. */
+@StringRes
+fun achievementTitle(id: String): Int = when (id) {
+    "first_lesson" -> R.string.ach_first_lesson
+    "lessons_10" -> R.string.ach_lessons_10
+    "lessons_50" -> R.string.ach_lessons_50
+    "perfect_1" -> R.string.ach_perfect_1
+    "perfect_10" -> R.string.ach_perfect_10
+    "checkpoint_1" -> R.string.ach_checkpoint_1
+    "level_1" -> R.string.ach_level_1
+    "level_5" -> R.string.ach_level_5
+    "streak_3" -> R.string.ach_streak_3
+    "streak_7" -> R.string.ach_streak_7
+    "streak_30" -> R.string.ach_streak_30
+    "words_50" -> R.string.ach_words_50
+    "words_200" -> R.string.ach_words_200
+    "xp_500" -> R.string.ach_xp_500
+    "scenario_1" -> R.string.ach_scenario_1
+    "scenario_10" -> R.string.ach_scenario_10
+    "tutor_1" -> R.string.ach_tutor_1
+    "speaker_20" -> R.string.ach_speaker_20
+    else -> error("No title for achievement $id")
 }
 
 @Composable
 fun MeScreen(vm: AppViewModel, go: (String) -> Unit) {
     val stats = vm.stats()
-    ScreenScaffold(vm.profile.name.ifBlank { "Me" }, onBack = null) {
+    ScreenScaffold(vm.profile.name.ifBlank { stringResource(R.string.me_title) }, onBack = null) {
         Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-            StatTile(vm.displayedStreak.toString(), "day streak", Modifier.weight(1f), "🔥")
-            StatTile(vm.totalXp.toString(), "total XP", Modifier.weight(1f), "⚡")
-            StatTile(stats.wordsLearned.toString(), "words learned", Modifier.weight(1f), "📚")
+            StatTile(vm.displayedStreak.toString(), stringResource(R.string.me_day_streak), Modifier.weight(1f), "🔥")
+            StatTile(vm.totalXp.toString(), stringResource(R.string.me_total_xp), Modifier.weight(1f), "⚡")
+            StatTile(stats.wordsLearned.toString(), stringResource(R.string.me_words_learned), Modifier.weight(1f), "📚")
         }
-        SectionCard("Progress and achievements", onClick = { go(Routes.PROGRESS) }) { Text("Statistics, weekly chart, CEFR progress, achievements") }
-        SectionCard("Profile and languages", onClick = { go(Routes.PROFILE) }) { Text("Name, languages, courses, account and sync") }
-        SectionCard("Settings", onClick = { go(Routes.SETTINGS) }) { Text("Daily goal, sound, speech, display and accessibility") }
+        SectionCard(stringResource(R.string.me_progress), onClick = { go(Routes.PROGRESS) }) { Text(stringResource(R.string.me_progress_body)) }
+        SectionCard(stringResource(R.string.me_profile), onClick = { go(Routes.PROFILE) }) { Text(stringResource(R.string.me_profile_body)) }
+        SectionCard(stringResource(R.string.settings_title), onClick = { go(Routes.SETTINGS) }) { Text(stringResource(R.string.me_settings_body)) }
     }
 }
 
@@ -90,32 +96,32 @@ fun ProgressScreen(vm: AppViewModel, onBack: () -> Unit) {
     val streak = vm.streakState
     val app = LocalAppColors.current
     val unlocked = vm.unlockedAchievements()
-    ScreenScaffold("Progress", onBack = onBack) {
+    ScreenScaffold(stringResource(R.string.progress_title), onBack = onBack) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s), verticalArrangement = Arrangement.spacedBy(Space.s), maxItemsInEachRow = 3) {
-            StatTile("${vm.displayedStreak}", "current streak", Modifier.weight(1f), "🔥")
-            StatTile("${streak.longest}", "longest streak", Modifier.weight(1f), "🏆")
-            StatTile("${streak.freezes}", "streak freezes", Modifier.weight(1f), "❄️")
-            StatTile("${stats.lessonsCompleted}", "lessons", Modifier.weight(1f), "📘")
-            StatTile("${stats.levelsPassed}", "levels passed", Modifier.weight(1f), "🎓")
-            StatTile("${stats.scenariosCompleted}", "conversations", Modifier.weight(1f), "💬")
+            StatTile(vm.displayedStreak.toString(), stringResource(R.string.stat_current_streak), Modifier.weight(1f), "🔥")
+            StatTile(streak.longest.toString(), stringResource(R.string.stat_longest_streak), Modifier.weight(1f), "🏆")
+            StatTile(streak.freezes.toString(), stringResource(R.string.stat_freezes), Modifier.weight(1f), "❄️")
+            StatTile(stats.lessonsCompleted.toString(), stringResource(R.string.stat_lessons), Modifier.weight(1f), "📘")
+            StatTile(stats.levelsPassed.toString(), stringResource(R.string.stat_levels), Modifier.weight(1f), "🎓")
+            StatTile(stats.scenariosCompleted.toString(), stringResource(R.string.stat_conversations), Modifier.weight(1f), "💬")
         }
-        SectionCard("This week") { WeekChart(vm.xpByDay(), vm.profile.settings.dailyGoalXp) }
-        SectionCard("CEFR progress") {
+        SectionCard(stringResource(R.string.progress_week)) { WeekChart(vm.xpByDay(), vm.profile.settings.dailyGoalXp) }
+        SectionCard(stringResource(R.string.progress_cefr)) {
             val prog = vm.progression
             val state = vm.courseState()
             a.levels.groupBy { it.cefr.substringBefore('.') }.forEach { (band, levels) ->
                 val done = levels.count { prog?.levelCompleted(it.ordinal, state) == true }
-                Text("$band · $done/${levels.size} level${if (levels.size > 1) "s" else ""}", style = MaterialTheme.typography.titleSmall)
+                Text(plural(R.plurals.progress_band, levels.size, band, done, levels.size), style = MaterialTheme.typography.titleSmall)
                 ProgressBar(done.toFloat() / levels.size, color = app.success, height = 10.dp)
             }
-            Text("Levels map to CEFR bands as described in each level; MultiLingo is not an official CEFR exam.",
+            Text(stringResource(R.string.progress_cefr_note),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        SectionCard("Achievements · ${unlocked.size}/${Achievements.all.size}") {
+        SectionCard(stringResource(R.string.progress_achievements, unlocked.size, Achievements.all.size)) {
             Achievements.all.forEach { ach ->
                 val got = ach.id in unlocked
                 Column {
-                    Text((if (got) "🏅 " else "◻️ ") + achievementTitle(ach.id), fontWeight = if (got) FontWeight.Bold else FontWeight.Normal)
+                    Text(stringResource(if (got) R.string.achievement_got else R.string.achievement_todo, stringResource(achievementTitle(ach.id))), fontWeight = if (got) FontWeight.Bold else FontWeight.Normal)
                     if (!got) ProgressBar(ach.progress(stats).toFloat() / ach.target, height = 6.dp)
                 }
             }
@@ -130,8 +136,11 @@ private fun WeekChart(xpByDay: Map<LocalDate, Int>, goal: Int) {
     val max = maxOf(goal, values.maxOrNull() ?: 0, 1)
     val bar = MaterialTheme.colorScheme.primary
     val goalColor = LocalAppColors.current.xp
-    val desc = days.zip(values).joinToString { (d, v) -> "${d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())} $v XP" }
-    Canvas(Modifier.fillMaxWidth().height(120.dp).semantics { contentDescription = "XP in the last 7 days: $desc" }) {
+    val dayTemplate = stringResource(R.string.a11y_day_xp)
+    val sep = stringResource(R.string.list_separator)
+    val desc = days.zip(values).joinToString(sep) { (d, v) -> dayTemplate.format(d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()), v) }
+    val a11y = stringResource(R.string.a11y_week_chart, desc)
+    Canvas(Modifier.fillMaxWidth().height(120.dp).semantics { contentDescription = a11y }) {
         val w = size.width / 7
         values.forEachIndexed { i, v ->
             val h = size.height * v / max
@@ -150,43 +159,49 @@ private fun WeekChart(xpByDay: Map<LocalDate, Int>, goal: Int) {
 fun ProfileScreen(vm: AppViewModel, onBack: () -> Unit) {
     var name by rememberSaveable { mutableStateOf(vm.profile.name) }
     val langs = vm.profile.languages
-    ScreenScaffold("Profile", onBack = onBack) {
-        SectionCard("You") {
-            OutlinedTextField(name, { name = it.take(40); vm.setName(name) }, label = { Text("Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+    ScreenScaffold(stringResource(R.string.profile_title), onBack = onBack) {
+        SectionCard(stringResource(R.string.profile_you)) {
+            OutlinedTextField(name, { name = it.take(40); vm.setName(name) }, label = { Text(stringResource(R.string.profile_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         }
-        SectionCard("Languages") {
-            Text("Each role can be a different language. Explanations fall back to another language if a course isn't translated yet.",
+        SectionCard(stringResource(R.string.profile_languages)) {
+            Text(stringResource(R.string.profile_languages_body),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            LangPicker(vm, "Native language", langs.native) { c -> vm.updateLanguages { it.copy(native = c) } }
-            LangPicker(vm, "App interface", langs.ui, note = "The app's own text is English for now.") { c -> vm.updateLanguages { it.copy(ui = c) } }
-            LangPicker(vm, "Explanations and translations", langs.translationLang) { c -> vm.updateLanguages { it.copy(translation = c) } }
-            LangPicker(vm, "Pronunciation guides", langs.pronunciationLang) { c -> vm.updateLanguages { it.copy(pronunciation = c) } }
-            vm.active?.let { a -> Text("Current course is explained in: " + (vm.registry[a.explain]?.displayName(langs.ui) ?: a.explain), fontWeight = FontWeight.Bold) }
+            LangPicker(vm, stringResource(R.string.lang_native), langs.native) { c -> vm.updateLanguages { it.copy(native = c) } }
+            LangPicker(vm, stringResource(R.string.lang_ui), langs.ui, extra = AppLocale.pseudo,
+                note = stringResource(R.string.lang_ui_note, AppLocale.translated.joinToString(stringResource(R.string.list_separator)) { vm.registry[it]?.nativeName ?: it })) { c ->
+                vm.updateLanguages { it.copy(ui = c) } // interface only: course, progress and learning language are unchanged
+            }
+            LangPicker(vm, stringResource(R.string.lang_translation), langs.translationLang) { c -> vm.updateLanguages { it.copy(translation = c) } }
+            LangPicker(vm, stringResource(R.string.lang_pronunciation), langs.pronunciationLang) { c -> vm.updateLanguages { it.copy(pronunciation = c) } }
+            vm.active?.let { a -> Text(stringResource(R.string.profile_explained_in, vm.registry[a.explain]?.displayName(langs.ui) ?: a.explain), fontWeight = FontWeight.Bold) }
         }
-        SectionCard("Courses") {
+        SectionCard(stringResource(R.string.profile_courses)) {
             vm.courses.forEach { c ->
                 val current = vm.active?.course?.id == c.id
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text((vm.registry[c.target]?.displayName(langs.ui) ?: c.target) + if (current) "  (current)" else "", Modifier.weight(1f))
-                    if (!current) OutlinedButton(onClick = { vm.switchCourse(c.id) }) { Text("Switch") }
+                    Text((vm.registry[c.target]?.displayName(langs.ui) ?: c.target).let { if (current) stringResource(R.string.profile_current, it) else it }, Modifier.weight(1f))
+                    if (!current) OutlinedButton(onClick = { vm.switchCourse(c.id) }) { Text(stringResource(R.string.action_switch)) }
                 }
             }
         }
-        SectionCard("Account & sync") { AccountSection(vm) }
+        SectionCard(stringResource(R.string.profile_account)) { AccountSection(vm) }
     }
 }
 
 @Composable
-private fun LangPicker(vm: AppViewModel, label: String, value: String, note: String? = null, onPick: (String) -> Unit) {
+private fun LangPicker(vm: AppViewModel, label: String, value: String, note: String? = null, extra: List<String> = emptyList(), onPick: (String) -> Unit) {
+    val optionText = stringResource(R.string.lang_option)
     var open by remember { mutableStateOf(false) }
     Column {
         Text(label, style = MaterialTheme.typography.titleSmall)
-        OutlinedButton(onClick = { open = true }) { Text(vm.registry[value]?.let { "${it.nativeName} · ${it.displayName(vm.profile.languages.ui)}" } ?: value) }
+        OutlinedButton(onClick = { open = true }) { Text(vm.registry[value]?.let { optionText.format(it.nativeName, it.displayName(vm.profile.languages.ui)) } ?: value) }
         note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             vm.registry.all.forEach { l ->
-                DropdownMenuItem(text = { Text("${l.nativeName} · ${l.displayName(vm.profile.languages.ui)}") }, onClick = { open = false; onPick(l.code) })
+                DropdownMenuItem(text = { Text(optionText.format(l.nativeName, l.displayName(vm.profile.languages.ui))) }, onClick = { open = false; onPick(l.code) })
             }
+            // Debug builds: pseudo-locales for localisation testing (never shown in release builds).
+            extra.forEach { tag -> DropdownMenuItem(text = { Text(tag) }, onClick = { open = false; onPick(tag) }) }
         }
     }
 }

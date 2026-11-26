@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.lesson
 
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.R
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import com.multilingo.app.ui.components.ChunkyButton
@@ -97,7 +99,7 @@ fun ExerciseContent(
                     onAnswerChange(if (it.isBlank()) null else UserAnswer.Text(it))
                 },
                 enabled = grade == null,
-                label = { Text("Type the translation") },
+                label = { Text(stringResource(R.string.ex_type_hint)) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done, autoCorrectEnabled = false),
                 keyboardActions = KeyboardActions(onDone = { if (text.isNotBlank() && grade == null) onSubmitNow(UserAnswer.Text(text)) }),
@@ -109,10 +111,11 @@ fun ExerciseContent(
                     grade != null -> exercise.options[exercise.correctIndex]
                     else -> "_____"
                 }
+                val blankA11y = stringResource(R.string.a11y_blank_sentence, exercise.before, exercise.after)
                 Text(
                     listOf(exercise.before, blank, exercise.after).filter { it.isNotBlank() }.joinToString(" "),
                     style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.semantics { contentDescription = "${exercise.before} blank ${exercise.after}" },
+                    modifier = Modifier.semantics { contentDescription = blankA11y },
                 )
                 Text(exercise.hint, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -125,7 +128,7 @@ fun ExerciseContent(
 @Composable
 private fun PromptCard(vm: AppViewModel, text: String, speakable: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (speakable) SpeakerButton({ vm.speak(text) }, label = "Hear: $text", enabled = vm.speaker.canSpeak)
+        if (speakable) SpeakerButton({ vm.speak(text) }, label = stringResource(R.string.a11y_hear, text), enabled = vm.speaker.canSpeak)
         Box(
             Modifier.weight(1f)
                 .border(2.dp, LocalAppColors.current.outlineStrong, RoundedCornerShape(14.dp))
@@ -141,13 +144,13 @@ private fun ListenPrompt(vm: AppViewModel, text: String, revealed: Boolean) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (vm.speaker.canSpeak) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                SpeakerButton({ vm.speak(text) }, size = 96.dp, label = "Play sentence")
-                SpeakerButton({ vm.speak(text, slow = true) }, size = 64.dp, label = "Play slowly")
+                SpeakerButton({ vm.speak(text) }, size = 96.dp, label = stringResource(R.string.a11y_play_sentence))
+                SpeakerButton({ vm.speak(text, slow = true) }, size = 64.dp, label = stringResource(R.string.a11y_play_slowly))
             }
-            Text("Tap the small button to hear it slowly", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.ex_slow_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             Text(
-                "Audio isn't available on this device for this language. Tap “Can't listen now” to skip.",
+                stringResource(R.string.ex_no_audio),
                 style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error,
             )
         }
@@ -233,18 +236,19 @@ private fun TileBuilder(
     }
     fun publish() = onAnswerChange(if (chosen.isEmpty()) null else UserAnswer.Tokens(chosen.map { bank[it] }))
     val app = LocalAppColors.current
+    val answerA11y = stringResource(R.string.a11y_your_answer, chosen.joinToString(" ") { bank[it] })
 
     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         FlowRow(
             Modifier.fillMaxWidth().heightIn(min = 112.dp)
                 .border(2.dp, app.outlineStrong, RoundedCornerShape(14.dp))
                 .padding(10.dp)
-                .semantics { contentDescription = "Your answer: " + chosen.joinToString(" ") { bank[it] } },
+                .semantics { contentDescription = answerA11y },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             chosen.toList().forEach { idx ->
-                Tile(bank[idx], enabled = grade == null, label = "Remove ${bank[idx]}") {
+                Tile(bank[idx], enabled = grade == null, label = stringResource(R.string.a11y_remove_word, bank[idx])) {
                     chosen.remove(idx); publish()
                 }
             }
@@ -256,7 +260,7 @@ private fun TileBuilder(
         ) {
             bank.forEachIndexed { i, word ->
                 val used = i in chosen
-                Tile(word, enabled = grade == null && !used, ghost = used, label = "Add $word") {
+                Tile(word, enabled = grade == null && !used, ghost = used, label = stringResource(R.string.a11y_add_word, word)) {
                     chosen.add(i); publish()
                     speakTiles?.invoke(word)
                 }
@@ -370,11 +374,11 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
     Text(exercise.translation, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Spacer(Modifier.height(16.dp))
     if (available) {
-        ChunkyButton(if (heard == null) "🎤  Tap and speak" else "🎤  Try again", { launcher.launch(intent) },
+        ChunkyButton(stringResource(if (heard == null) R.string.ex_tap_speak else R.string.ex_speak_again), { launcher.launch(intent) },
             Modifier.fillMaxWidth(), enabled = grade == null)
-        heard?.let { Text("Heard: “$it”", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp)) }
+        heard?.let { Text(stringResource(R.string.ex_heard, it), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp)) }
     } else {
-        Text("Speech recognition isn't available on this device. Tap “Can't speak now” to skip.",
+        Text(stringResource(R.string.ex_no_recognizer),
             color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

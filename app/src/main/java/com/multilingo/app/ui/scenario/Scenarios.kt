@@ -32,6 +32,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.R
+import com.multilingo.app.i18n.resolve
+import com.multilingo.app.ui.lesson.gradeNoteText
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -52,10 +56,11 @@ import com.multilingo.app.ui.components.SpeakerButton
 import com.multilingo.app.ui.components.Tag
 import com.multilingo.app.ui.theme.LocalAppColors
 
+/** Scenario category codes from the content → interface labels (in display order). */
 private val CATEGORY = linkedMapOf(
-    "greetings" to "👋 Meeting people", "cafe" to "☕ Cafés and restaurants", "shopping" to "🛍️ Shopping",
-    "transport" to "🚆 Getting around", "hotel" to "🏨 Hotels", "everyday" to "🏠 Everyday life",
-    "work" to "💼 Work", "problems" to "⚠️ Unexpected situations",
+    "greetings" to R.string.cat_greetings, "cafe" to R.string.cat_cafe, "shopping" to R.string.cat_shopping,
+    "transport" to R.string.cat_transport, "hotel" to R.string.cat_hotel, "everyday" to R.string.cat_everyday,
+    "work" to R.string.cat_work, "problems" to R.string.cat_problems,
 )
 
 /** Practice tab: real-life scenarios by category, plus quick reviews. */
@@ -63,17 +68,17 @@ private val CATEGORY = linkedMapOf(
 fun ScenarioListScreen(vm: AppViewModel, onScenario: (String) -> Unit, startSession: (Boolean) -> Unit) {
     val a = vm.active ?: return
     val records = vm.scenarioRecords()
-    ScreenScaffold("Practice", onBack = null) {
+    ScreenScaffold(stringResource(R.string.practice_title), onBack = null) {
         Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-            ChunkyButton("Daily review", { startSession(vm.startDailyReview()) }, Modifier.weight(1f), enabled = vm.dueCount() > 0, style = ButtonStyle.SECONDARY)
-            ChunkyButton("Mistakes", { startSession(vm.startMistakesReview()) }, Modifier.weight(1f), enabled = vm.mistakes().isNotEmpty(), style = ButtonStyle.OUTLINE)
+            ChunkyButton(stringResource(R.string.home_daily_review), { startSession(vm.startDailyReview()) }, Modifier.weight(1f), enabled = vm.dueCount() > 0, style = ButtonStyle.SECONDARY)
+            ChunkyButton(stringResource(R.string.practice_mistakes), { startSession(vm.startMistakesReview()) }, Modifier.weight(1f), enabled = vm.mistakes().isNotEmpty(), style = ButtonStyle.OUTLINE)
         }
-        Text("Real-life conversations", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        if (a.scenarios.isEmpty()) Text("This course has no conversations yet.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.level_conversations), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        if (a.scenarios.isEmpty()) Text(stringResource(R.string.practice_no_scenarios), color = MaterialTheme.colorScheme.onSurfaceVariant)
         CATEGORY.forEach { (cat, label) ->
             val list = a.scenarios.values.filter { it.category == cat }.sortedBy { it.unlockLevel }
             if (list.isEmpty()) return@forEach
-            Text(label, style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
             list.forEach { sc ->
                 val unlocked = vm.scenarioUnlocked(sc)
                 val rec = records[sc.id]
@@ -82,12 +87,12 @@ fun ScenarioListScreen(vm: AppViewModel, onScenario: (String) -> Unit, startSess
                         Column(Modifier.weight(1f)) {
                             Text(sc.title, style = MaterialTheme.typography.titleMedium,
                                 color = if (unlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(if (unlocked) sc.description ?: "" else "Unlocks at level ${sc.unlockLevel}",
+                            Text(if (unlocked) sc.description ?: "" else stringResource(R.string.scenario_unlocks_at, sc.unlockLevel),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Tag(sc.cefr)
                     }
-                    if (rec != null) Text("★".repeat(rec.stars) + "☆".repeat(3 - rec.stars) + "  best ${rec.best}%", color = LocalAppColors.current.xp)
+                    if (rec != null) Text(stringResource(R.string.scenario_best, "★".repeat(rec.stars) + "☆".repeat(3 - rec.stars), rec.best), color = LocalAppColors.current.xp)
                 }
             }
         }
@@ -113,24 +118,23 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
 
     if (!started) {
         ScreenScaffold(sc.title, onBack = onBack) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag(sc.cefr); Tag(CATEGORY[sc.category] ?: sc.category) }
-            SectionCard("The situation") { Text(sc.context ?: sc.description ?: "") }
-            SectionCard("Your goals") { sc.objectives.forEach { Text("☐ ${it.text ?: it.id}") } }
-            SectionCard("Useful words") {
+            Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag(sc.cefr); Tag(CATEGORY[sc.category]?.let { stringResource(it) } ?: sc.category) }
+            SectionCard(stringResource(R.string.scenario_situation)) { Text(sc.context ?: sc.description ?: "") }
+            SectionCard(stringResource(R.string.scenario_goals)) { sc.objectives.forEach { Text(stringResource(R.string.scenario_goal_item, it.text ?: it.id)) } }
+            SectionCard(stringResource(R.string.scenario_useful_words)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                    sc.vocab.mapNotNull { a.vocab[it] }.forEach { v -> AssistChip(onClick = { onVocab(v.id) }, label = { Text("${v.text} · ${v.gloss.firstOrNull() ?: ""}") }) }
+                    sc.vocab.mapNotNull { a.vocab[it] }.forEach { v -> AssistChip(onClick = { onVocab(v.id) }, label = { Text(stringResource(R.string.vocab_chip, v.text, v.gloss.firstOrNull() ?: "")) }) }
                 }
             }
-            SectionCard("How to play") {
+            SectionCard(stringResource(R.string.scenario_how_to_play)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                    FilterChip(!aiMode, { aiMode = false }, label = { Text("Scripted (offline)") })
-                    FilterChip(aiMode, { aiMode = true }, label = { Text("AI character") })
+                    FilterChip(!aiMode, { aiMode = false }, label = { Text(stringResource(R.string.scenario_scripted)) })
+                    FilterChip(aiMode, { aiMode = true }, label = { Text(stringResource(R.string.scenario_ai)) })
                 }
-                Text(if (aiMode) "An AI plays the character and can react to anything you say. AI can make mistakes; your goals are checked against reviewed answers. Needs sign-in and the server."
-                    else "A written conversation with several possible paths. Type or tap your answers; it works offline.",
+                Text(stringResource(if (aiMode) R.string.scenario_ai_body else R.string.scenario_scripted_body),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            ChunkyButton("Start conversation", { vm.startScenario(id); started = true }, Modifier.fillMaxWidth())
+            ChunkyButton(stringResource(R.string.scenario_start), { vm.startScenario(id); started = true }, Modifier.fillMaxWidth())
         }
         return
     }
@@ -146,40 +150,41 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
     }
 
     ScreenScaffold(sc.title, onBack = onBack, scroll = false, actions = {
-        TextButton(onClick = { showTr = !showTr }) { Text(if (showTr) "Hide translation" else "Translate") }
+        TextButton(onClick = { showTr = !showTr }) { Text(stringResource(if (showTr) R.string.scenario_hide_translation else R.string.scenario_translate)) }
     }) {
-        Text("Goals: " + sc.objectives.joinToString("  ") { (if (it.id in met) "✅ " else "⬜ ") + (it.text ?: it.id) },
+        Text(stringResource(R.string.scenario_goals_line, sc.objectives.joinToString("  ") { (if (it.id in met) "✅ " else "⬜ ") + (it.text ?: it.id) }),
             style = MaterialTheme.typography.bodySmall)
-        if (aiMode) Tag("AI character · may make mistakes", app.xp.copy(alpha = 0.3f), MaterialTheme.colorScheme.onSurface)
+        if (aiMode) Tag(stringResource(R.string.scenario_ai_tag), app.xp.copy(alpha = 0.3f), MaterialTheme.colorScheme.onSurface)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, verticalArrangement = Arrangement.spacedBy(Space.s)) {
             if (!aiMode) items(s.lines) { line ->
                 when (line) {
                     is ScenarioLine.Character -> Bubble(false, "${names[line.characterId]}", line.text, if (showTr) line.translation else null, onSpeak = { vm.speak(line.text) })
                     is ScenarioLine.Learner -> Bubble(true, null, line.text, when (line.quality) {
                         MatchQuality.EXACT -> null
-                        MatchQuality.CLOSE -> "✓ ${line.note ?: ""}"
-                        MatchQuality.LOOSE -> "✓ Understood. Another way to say it: ${line.suggestion}"
-                        MatchQuality.NONE -> "Not understood — try again or ask for a hint."
+                        MatchQuality.CLOSE -> stringResource(R.string.scenario_close, gradeNoteText(line.note, line.suggestion.orEmpty()).orEmpty())
+                        MatchQuality.LOOSE -> stringResource(R.string.scenario_loose, line.suggestion.orEmpty())
+                        MatchQuality.NONE -> stringResource(R.string.scenario_none)
                     })
                 }
             } else {
                 item { Bubble(false, names[sc.turns.getValue(sc.start).by], sc.turns.getValue(sc.start).say, if (showTr) sc.turns.getValue(sc.start).tr else null, onSpeak = { vm.speak(sc.turns.getValue(sc.start).say) }) }
                 items(vm.aiScenarioLines) { l: ChatLine ->
-                    Bubble(l.fromLearner, if (l.fromLearner) null else names[sc.characters.first().id] + (l.model?.takeIf { it.isNotBlank() }?.let { " · AI ($it)" } ?: ""),
-                        l.text, null, error = l.error, onSpeak = if (!l.fromLearner && !l.error) ({ vm.speak(l.text) }) else null)
+                    val who = names[sc.characters.first().id].orEmpty()
+                    Bubble(l.fromLearner, if (l.fromLearner) null else l.model?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.scenario_ai_speaker, who, it) } ?: who,
+                        l.notice?.resolve() ?: l.text, null, error = l.error, onSpeak = if (!l.fromLearner && !l.error) ({ vm.speak(l.text) }) else null)
                 }
             }
         }
-        hint?.let { Text("💡 $it", Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        hint?.let { Text(stringResource(R.string.tip_line, it), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         if (finished) {
             val score = s.score()
-            SectionCard("Conversation complete!", container = app.successContainer) {
+            SectionCard(stringResource(R.string.scenario_complete), container = app.successContainer) {
                 Text("★".repeat(score.stars) + "☆".repeat(3 - score.stars), style = MaterialTheme.typography.headlineSmall, color = app.xp)
-                Text("Score ${score.percent}% · goals ${score.objectivesMet}/${score.objectivesTotal} · hints ${score.hintsUsed}")
-                sc.reviewNote?.let { Text("💡 $it") }
+                Text(stringResource(R.string.scenario_score, score.percent, score.objectivesMet, score.objectivesTotal, score.hintsUsed))
+                sc.reviewNote?.let { Text(stringResource(R.string.tip_line, it)) }
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                    ChunkyButton("Play again", { vm.startScenario(id); hint = null }, Modifier.weight(1f), style = ButtonStyle.OUTLINE)
-                    ChunkyButton("Done", onBack, Modifier.weight(1f))
+                    ChunkyButton(stringResource(R.string.scenario_play_again), { vm.startScenario(id); hint = null }, Modifier.weight(1f), style = ButtonStyle.OUTLINE)
+                    ChunkyButton(stringResource(R.string.action_done), onBack, Modifier.weight(1f))
                 }
             }
         } else {
@@ -189,17 +194,17 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
                 }
             }
             Row(Modifier.imePadding().navigationBarsPadding(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                OutlinedTextField(input, { input = it.take(300) }, Modifier.weight(1f), singleLine = true, placeholder = { Text("Your answer in ${vm.registry[a.target]?.displayName(vm.profile.languages.ui)}") },
+                OutlinedTextField(input, { input = it.take(300) }, Modifier.weight(1f), singleLine = true, placeholder = { Text(stringResource(R.string.scenario_answer_in, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target)) },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = {
                         if (aiMode) vm.sendAiScenario(input) else vm.answerScenario(input); input = ""; hint = null
                     }))
-                ChunkyButton("Send", { if (aiMode) vm.sendAiScenario(input) else vm.answerScenario(input); input = ""; hint = null },
+                ChunkyButton(stringResource(R.string.action_send), { if (aiMode) vm.sendAiScenario(input) else vm.answerScenario(input); input = ""; hint = null },
                     enabled = input.isNotBlank() && !vm.aiBusy)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                if (!aiMode) TextButton(onClick = { hint = vm.scenarioHint() }) { Text(if (s.shouldOfferHint) "💡 Need a hint?" else "Hint") }
-                if (aiMode) TextButton(onClick = { vm.finishAiScenario(); onBack() }) { Text("Finish and save") }
+                if (!aiMode) TextButton(onClick = { hint = vm.scenarioHint() }) { Text(stringResource(if (s.shouldOfferHint) R.string.scenario_need_hint else R.string.scenario_hint)) }
+                if (aiMode) TextButton(onClick = { vm.finishAiScenario(); onBack() }) { Text(stringResource(R.string.scenario_finish)) }
                 if (vm.aiBusy) Text("…", style = MaterialTheme.typography.titleLarge)
             }
         }
@@ -219,6 +224,6 @@ private fun Bubble(mine: Boolean, who: String?, text: String, sub: String?, erro
             Text(text, style = MaterialTheme.typography.bodyLarge)
             sub?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant) }
         }
-        onSpeak?.let { SpeakerButton(it, size = 40.dp, label = "Play") }
+        onSpeak?.let { SpeakerButton(it, size = 40.dp, label = stringResource(R.string.action_play)) }
     }
 }

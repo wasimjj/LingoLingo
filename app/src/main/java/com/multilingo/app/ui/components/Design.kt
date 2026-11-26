@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.components
 
+import com.multilingo.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -50,11 +52,12 @@ object Space {
     val xl = 24.dp
 }
 
+/** Daily goal choices: XP, label and hint as string resources. */
 val GoalOptions = listOf(
-    Triple(10, "Casual", "About 5 min a day"),
-    Triple(20, "Regular", "About 10 min a day"),
-    Triple(30, "Serious", "About 15 min a day"),
-    Triple(50, "Intense", "About 25 min a day"),
+    Triple(10, R.string.goal_casual, R.string.goal_casual_hint),
+    Triple(20, R.string.goal_regular, R.string.goal_regular_hint),
+    Triple(30, R.string.goal_serious, R.string.goal_serious_hint),
+    Triple(50, R.string.goal_intense, R.string.goal_intense_hint),
 )
 
 /** A full screen with a top bar (title + optional back) and a scrollable, width-limited body. */
@@ -62,7 +65,7 @@ val GoalOptions = listOf(
 fun ScreenScaffold(title: String, onBack: (() -> Unit)?, scroll: Boolean = true, actions: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Space.s, vertical = Space.xs), verticalAlignment = Alignment.CenterVertically) {
-            if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+            if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
             else Spacer(Modifier.width(Space.l))
             Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).semantics { heading() })
@@ -79,10 +82,12 @@ fun ScreenScaffold(title: String, onBack: (() -> Unit)?, scroll: Boolean = true,
 
 @Composable
 fun SectionCard(title: String? = null, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, container: Color? = null, content: @Composable ColumnScope.() -> Unit) {
+    // White card, 1 dp hairline border, no elevation: the clean "feed card" look.
     Card(
-        modifier.fillMaxWidth().then(if (onClick != null) Modifier.clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick) else Modifier),
-        shape = RoundedCornerShape(16.dp),
-        colors = if (container != null) CardDefaults.cardColors(containerColor = container) else CardDefaults.cardColors(),
+        modifier.fillMaxWidth().then(if (onClick != null) Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick) else Modifier),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = container ?: MaterialTheme.colorScheme.surface),
+        border = if (container == null) androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline) else null,
     ) {
         Column(Modifier.padding(Space.l), verticalArrangement = Arrangement.spacedBy(Space.s)) {
             if (title != null) Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
@@ -93,7 +98,8 @@ fun SectionCard(title: String? = null, modifier: Modifier = Modifier, onClick: (
 
 @Composable
 fun StatTile(value: String, label: String, modifier: Modifier = Modifier, emoji: String? = null) {
-    Card(modifier, shape = RoundedCornerShape(16.dp)) {
+    Card(modifier, shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
         Column(Modifier.padding(Space.m).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (emoji != null) Text(emoji, style = MaterialTheme.typography.titleLarge)
             Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -114,7 +120,7 @@ fun Badge(text: String, color: Color, onColor: Color, modifier: Modifier = Modif
 @Composable
 fun Tag(text: String, color: Color = MaterialTheme.colorScheme.secondaryContainer, onColor: Color = MaterialTheme.colorScheme.onSecondaryContainer) {
     Text(text, style = MaterialTheme.typography.labelMedium, color = onColor,
-        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(color).padding(horizontal = Space.s, vertical = 2.dp))
+        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(color).padding(horizontal = Space.s, vertical = 2.dp))
 }
 
 @Composable

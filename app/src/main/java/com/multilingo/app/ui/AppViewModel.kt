@@ -1,4 +1,6 @@
 package com.multilingo.app.ui
+import com.multilingo.app.i18n.UiText
+import com.multilingo.app.R
 
 import android.app.Application
 import androidx.compose.runtime.getValue
@@ -53,7 +55,7 @@ import kotlin.random.Random
 
 sealed interface LoadState {
     data object Loading : LoadState
-    data class Error(val message: String) : LoadState
+    data class Error(val message: UiText) : LoadState
     data object Ready : LoadState
 }
 
@@ -62,11 +64,11 @@ data class AccountUi(
     val configured: Boolean,
     val email: String? = null,
     val busy: Boolean = false,
-    val message: String? = null,
+    val message: UiText? = null,
     val lastSyncedAt: Long = 0L,
     val server: ServerStatus? = null,
     /** Set when a background sync fails, so problems are visible instead of silent. */
-    val syncError: String? = null,
+    val syncError: UiText? = null,
 )
 
 /** What the current lesson session is for, so finishing it writes the right records. */
@@ -86,7 +88,10 @@ data class ResultSummary(
     val goalJustReached: Boolean,
     val courseCompleted: Boolean,
     val xp: Int = result.xp,
+    /** Lesson title from the course content; null for tests and reviews. */
     val title: String? = null,
+    /** Set for level tests: the level number (the UI writes "Level n test"). */
+    val testLevel: Int? = null,
     val levelTestPassed: Boolean? = null,
     val passMark: Int? = null,
     val achievements: List<String> = emptyList(),
@@ -100,6 +105,8 @@ data class ChatLine(
     val newWords: List<Pair<String, String>> = emptyList(),
     val model: String? = null,
     val error: Boolean = false,
+    /** App-generated message (errors); shown instead of [text] and never sent to the AI. */
+    val notice: UiText? = null,
 )
 
 data class Correction(val said: String, val better: String, val why: String?, val verified: Boolean)
@@ -155,7 +162,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     if (p.onboarded && courseId.isNotBlank()) openCourse(courseId) else loadState = LoadState.Ready
                     if (c.api.session != null) syncNow(quiet = true)
                 },
-                onFailure = { loadState = LoadState.Error(it.message ?: "Could not read the lessons bundled with the app.") },
+                onFailure = { loadState = LoadState.Error(it.message?.let(UiText::Raw) ?: UiText.res(R.string.error_bundled_lessons)) },
             )
         }
     }
@@ -196,9 +203,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Opens a course in the best available explanation language for this learner. */
     fun openCourse(courseId: String) {
-        val info = courses.firstOrNull { it.id == courseId } ?: run { loadState = LoadState.Error("Course $courseId is not available."); return }
+        val info = courses.firstOrNull { it.id == courseId } ?: run { loadState = LoadState.Error(UiText.res(R.string.error_course_missing, courseId)); return }
         val explain = profile.languages.explainLangFor(info.explainLangs, info.target)
-            ?: run { loadState = LoadState.Error("This course isn't available in your languages yet."); return }
+            ?: run { loadState = LoadState.Error(UiText.res(R.string.error_course_languages)); return }
         viewModelScope.launch {
             val loaded = withContext(Dispatchers.IO) { runCatching { c.packs.load(courseId, explain) } }
             loaded.fold(
@@ -207,7 +214,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     speaker.setLanguage(it.packs.first().ttsLocale)
                     loadState = LoadState.Ready
                 },
-                onFailure = { loadState = LoadState.Error(it.message ?: "Could not open the course.") },
+                onFailure = { loadState = LoadState.Error(it.message?.let(UiText::Raw) ?: UiText.res(R.string.error_open_course)) },
             )
         }
     }
@@ -247,9 +254,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun updateLanguages(transform: (LanguagePrefs) -> LanguagePrefs) {
-        profile = profile.copy(languages = transform(profile.languages))
+        val before = profile.languages
+        val after = transform(before)
+        profile = profile.copy(languages = after)
         writeProfile()
-        active?.course?.id?.let { openCourse(it) } // the explanation language may have changed
+        // The interface language only changes the app's own text (MainActivity applies it). Course data,
+        // progress and the learning language stay as they are; reopen the course only when a role that
+        // can change the explanation language changed.
+        val explainBefore = active?.let { before.explainLangFor(courses.firstOrNull { c -> c.id == it.course.id }?.explainLangs.orEmpty(), it.target) }
+        val explainAfter = active?.let { after.explainLangFor(courses.firstOrNull { c -> c.id == it.course.id }?.explainLangs.orEmpty(), it.target) }
+        if (before.copy(ui = after.ui) != after || explainBefore != explainAfter) active?.course?.id?.let { openCourse(it) }
     }
 
     fun setName(name: String) {
@@ -391,6 +405,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
 
         var title: String? = null
+        var testLevel: Int? = null
         var passed: Boolean? = null
         var passMark: Int? = null
         val xp = when (act) {
@@ -404,7 +419,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val lv = a.levels.first { it.ordinal == act.level }
                 passMark = lv.test.passMark
                 passed = LevelTests.passed(lv, r.accuracy)
-                title = "Level ${act.level} test"
+                testLevel = act.level
                 if (passed) { c.repo.passLevelTest(course, act.level, r.accuracy); Rewards.LEVEL_TEST } else Rewards.REVIEW
             }
             Activity.DailyReview, Activity.Mistakes -> Rewards.REVIEW
@@ -422,7 +437,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             streakExtended = streakAfter.lastActive == today && streakBefore.lastActive != today,
             freezeEarned = streakAfter.freezes > streakBefore.freezes,
             freezesUsed = if (streakAfter.lastActive == today && streakBefore.lastActive != today) maxOf(0, streakBefore.freezes - streakAfter.freezes) else 0,
-            goalJustReached = xpBefore < goal && xpBefore + xp >= goal, courseCompleted = courseDone, xp = xp, title = title,
+            goalJustReached = xpBefore < goal && xpBefore + xp >= goal, courseCompleted = courseDone, xp = xp, title = title, testLevel = testLevel,
             levelTestPassed = passed, passMark = passMark, achievements = newAch.map { it.id },
         )
         session = null
@@ -494,8 +509,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     d.optString("hint").takeIf { it.isNotBlank() && it != "null" }?.let { aiScenarioLines += ChatLine(false, "💡 $it") }
                     aiScenarioMet = d.optJSONArray("objectives_met")?.let { arr -> (0 until arr.length()).map { arr.getString(it) }.toSet() } ?: aiScenarioMet
                 }
-                is ApiResult.Failure -> aiScenarioLines += ChatLine(false, r.message, error = true)
-                is ApiResult.Offline -> aiScenarioLines += ChatLine(false, r.message, error = true)
+                is ApiResult.Failure -> aiScenarioLines += ChatLine(false, "", error = true, notice = r.message)
+                is ApiResult.Offline -> aiScenarioLines += ChatLine(false, "", error = true, notice = r.message)
             }
             aiBusy = false
         }
@@ -537,8 +552,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         .map { it.optString("text") to it.optString("meaning") }
                     tutorLines += ChatLine(false, d.optString("reply"), corr, words, d.optString("model"))
                 }
-                is ApiResult.Failure -> tutorLines += ChatLine(false, if (r.status == 401) "Sign in (Me → Account) to use the AI tutor." else r.message, error = true)
-                is ApiResult.Offline -> tutorLines += ChatLine(false, r.message, error = true)
+                is ApiResult.Failure -> tutorLines += ChatLine(false, "", error = true, notice = if (r.status == 401) UiText.res(R.string.tutor_sign_in_needed) else r.message)
+                is ApiResult.Offline -> tutorLines += ChatLine(false, "", error = true, notice = r.message)
             }
             aiBusy = false
         }
@@ -570,7 +585,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { c.api.logout() }
         c.records.setCursor(0)
         c.tokens.lastSyncedAt = 0
-        account = account.copy(email = null, message = "Signed out. Your progress stays on this device.", lastSyncedAt = 0)
+        account = account.copy(email = null, message = UiText.res(R.string.account_signed_out), lastSyncedAt = 0)
     }
 
     private var syncing = false
@@ -587,7 +602,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     c.tokens.lastSyncedAt = now
                     if (r.pulled > 0) profile = readProfile()
                     progressTick++
-                    account = account.copy(busy = false, lastSyncedAt = now, syncError = null, message = if (quiet) account.message else "Progress synced.")
+                    account = account.copy(busy = false, lastSyncedAt = now, syncError = null, message = if (quiet) account.message else UiText.res(R.string.account_synced))
                 }
                 is RecordSyncResult.Failed -> {
                     val out = c.api.session == null

@@ -7,7 +7,8 @@ sealed interface Exercise {
     val items: List<ItemRef>
     /** Whether a wrong answer sends this exercise back to the end of the lesson. */
     val requeueOnMistake: Boolean get() = true
-    val instruction: String
+    /** What to do, as a code; the UI shows it in the interface language. */
+    val instruction: Instruction
 
     /** Pick the target-language word that matches a native word; options show emoji pictures. */
     data class PictureSelect(
@@ -17,7 +18,7 @@ sealed interface Exercise {
         val correctIndex: Int,
     ) : Exercise {
         override val items get() = listOf(item)
-        override val instruction get() = "Which one is “$prompt”?"
+        override val instruction get() = Instruction.PICTURE_SELECT
     }
 
     data class PictureOption(val emoji: String, val target: String)
@@ -31,7 +32,7 @@ sealed interface Exercise {
         val correctIndex: Int,
     ) : Exercise {
         override val items get() = listOf(item)
-        override val instruction get() = if (fromTarget) "What does this mean?" else "How do you say this?"
+        override val instruction get() = if (fromTarget) Instruction.MEANING else Instruction.SAY_IN_TARGET
     }
 
     /**
@@ -47,7 +48,7 @@ sealed interface Exercise {
     ) : Exercise {
         override val items get() = listOf(item)
         override val requeueOnMistake get() = false
-        override val instruction get() = "Say this sentence"
+        override val instruction get() = Instruction.SPEAK
     }
 
     /** Tap target/native pairs. Wrong pairings are recorded but the exercise never repeats. */
@@ -59,7 +60,7 @@ sealed interface Exercise {
     ) : Exercise {
         override val items get() = refs
         override val requeueOnMistake get() = false
-        override val instruction get() = "Tap the matching pairs"
+        override val instruction get() = Instruction.MATCH_PAIRS
     }
 
     /** Build a sentence from tiles. [buildTarget] = answer is in the learned language. */
@@ -71,7 +72,7 @@ sealed interface Exercise {
         val accepted: List<String>,
     ) : Exercise {
         override val items get() = listOf(item)
-        override val instruction get() = "Translate this sentence"
+        override val instruction get() = Instruction.TRANSLATE
     }
 
     /** Type the native translation of a target-language prompt. */
@@ -81,7 +82,7 @@ sealed interface Exercise {
         val accepted: List<String>,
     ) : Exercise {
         override val items get() = listOf(item)
-        override val instruction get() = "Write the translation"
+        override val instruction get() = Instruction.WRITE_TRANSLATION
     }
 
     /** Hear a sentence via text-to-speech and rebuild it from tiles. */
@@ -92,7 +93,7 @@ sealed interface Exercise {
         val accepted: List<String>,
     ) : Exercise {
         override val items get() = listOf(item)
-        override val instruction get() = "Tap what you hear"
+        override val instruction get() = Instruction.LISTEN_TAP
     }
 
     /** A target sentence with one word missing. */
@@ -106,9 +107,12 @@ sealed interface Exercise {
         val fullSentence: String,
     ) : Exercise {
         override val items get() = listOf(item)
-        override val instruction get() = "Fill in the blank"
+        override val instruction get() = Instruction.FILL_BLANK
     }
 }
+
+/** Exercise instructions as codes (no interface text in the domain layer). */
+enum class Instruction { PICTURE_SELECT, MEANING, SAY_IN_TARGET, SPEAK, MATCH_PAIRS, TRANSLATE, WRITE_TRANSLATION, LISTEN_TAP, FILL_BLANK }
 
 /** What the learner submitted. */
 sealed interface UserAnswer {
@@ -132,7 +136,7 @@ object Grader {
         is Exercise.Speak -> speak((answer as? UserAnswer.Text)?.value.orEmpty(), exercise.accepted)
         is Exercise.MatchPairs -> {
             val bad = (answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty()
-            Grade(bad.isEmpty(), "", if (bad.isEmpty()) null else "Keep practicing those pairs")
+            Grade(bad.isEmpty(), "", if (bad.isEmpty()) null else GradeNote.PAIRS)
         }
     }
 
@@ -143,7 +147,7 @@ object Grader {
         val h = AnswerChecker.stripDiacritics(AnswerChecker.normalize(heard))
         val best = accepted.maxByOrNull { similarity(h, AnswerChecker.stripDiacritics(AnswerChecker.normalize(it))) }!!
         val sim = similarity(h, AnswerChecker.stripDiacritics(AnswerChecker.normalize(best)))
-        return if (sim >= 0.8) Grade(true, best, note = "Almost: $best") else Grade(false, best)
+        return if (sim >= 0.8) Grade(true, best, note = GradeNote.ALMOST) else Grade(false, best)
     }
 
     private fun similarity(a: String, b: String): Double {

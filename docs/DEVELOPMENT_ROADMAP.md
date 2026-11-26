@@ -63,19 +63,50 @@ Scope changed by the owner's M2 brief: five complete French levels, 30 scenarios
 | WP8 QA and release | Server 44, content 10, Android 50 tests; migrations tested on SQLite and Postgres; docs updated | `m2` tag |
 
 Known limits carried forward:
-- App interface strings are English (`ui_lang` is stored but not used yet).
+- App interface strings are English (`ui_lang` is stored but not used yet). *Fixed in M3 WP9a: all strings are resources and `ui_lang` drives the interface; English is still the only translation.*
 - Urdu overlays and guides are not written.
 - Recorded native audio is not available; audio uses device TTS.
 - Speaking needs a device speech recognizer.
 - Scenario and tutor screens need the server for AI mode.
 - Spanish and German have no IPA or pronunciation guides yet.
 
-### M3 — Real-life scenarios · L
-- **Scenario engine.** Objectives, branches, success criteria and scoring.
-- **Scripted demo mode** that works offline and is labelled as scripted.
-- **AI roleplay** through the orchestrator with structured turns, plus dynamic difficulty A1–B1.
-- **Voice turns.** Device STT → SSE → TTS.
-- **The 30 MVP scenarios,** all reviewed.
+### M3 — Clean redesign, characters and localisation · L · in progress
+The owner's M3 brief (2026-11-26) replaced the original M3 scope: the scenario engine, scripted mode, AI roleplay and
+the 30 scenarios already shipped in M2. Full plan and audit: [M3_PLAN.md](M3_PLAN.md).
+
+Owner decisions: clean, modern Facebook/LinkedIn-style UI in light and dark themes; five generic stickman characters
+(Tina, Sarah, James, David, Lucas) drawn by one rig; Kami stays as the brand mascot; the full character library waits for
+approval of the comparison sheet.
+
+| Order | WP | Status | Evidence |
+|---|---|---|---|
+| 1 | WP1 Serious M2 fixes (monotonic sync merge, QA isolation, scenario XP) | ✅ `8a3e563` | two-device merge tests |
+| 2 | WP2 Design system (light/dark tokens, components, contrast test) | ✅ code; previews shown | `ThemeContrastTest`, `docs/design-preview/` |
+| 3 | WP9a Localisation foundation | ✅ | see below |
+| 4 | WP5 Stickman comparison sheet + Kami | ⏳ **waiting for owner approval** | `docs/design-preview/characters.jpg` |
+| 5 | WP5 Expression and pose library | blocked on approval | — |
+| 6 | WP3 Home dashboard redesign | next | — |
+| 7 | WP4 Learning map and level progression | — | — |
+| 8 | WP7 Lesson and conversation redesign | — | — |
+| 9 | WP9b Interface translations, reviewer mode | — | — |
+| 10 | WP10 Regression, tablet/landscape, docs, tag `m3` | — | — |
+
+**WP9a delivered:**
+- Every interface string is an Android resource: 404 strings and 11 plurals, with numbered placeholders.
+- The domain layer returns codes, not English. `Instruction` and `GradeNote` codes cover exercise instructions and
+  grading notes; achievements are ids mapped to resources.
+- Network, sync and view-model messages are `UiText`, resolved when shown. Messages the server writes are shown as sent.
+- Per-app interface language comes from `LanguagePrefs.ui` and is applied in `attachBaseContext` by `AppLocale`; no
+  AppCompat. It is applied only when translations exist (today: English), so an untranslated choice never half-switches
+  the app. Debug builds offer the `en-XA` and `ar-XB` pseudo-locales.
+- The learning language, native language, explanation language and pronunciation-guide language stay independent.
+  Changing the interface language reloads nothing: no course data, no progress.
+- Tests:
+  - `HardcodedStringsTest` scans all app code with a baseline of 0;
+  - `LocalizationTest` covers placeholders, plurals, unused resources, fallback, language-role independence and
+    persistence;
+  - `tools/qa/locale_check.py` switches to `en-XA` on the emulator, restarts the app, and checks that course data and
+    progress are unchanged.
 
 ### M4 — AI tutor · L
 - **Chat tutor.** Text, voice messages and live voice. Learning, immersion and interview modes.

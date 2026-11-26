@@ -67,7 +67,7 @@ class ApiClientTest {
             422 to """{"detail":[{"msg":"String should have at least 10 characters"}]}"""
         })
         val r = invalid.register("a@b.c", "short", "A", "en") as ApiResult.Failure
-        assertEquals("String should have at least 10 characters", r.message)
+        assertEquals(com.multilingo.app.i18n.UiText.Raw("String should have at least 10 characters"), r.message)
         assertTrue(ApiClient("", MemoryTokens()).login("a", "b") is ApiResult.Offline)
     }
 }

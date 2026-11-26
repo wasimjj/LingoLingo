@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.components
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -53,7 +54,10 @@ import com.multilingo.app.ui.theme.LocalReduceMotion
 
 enum class ButtonStyle { PRIMARY, SECONDARY, SUCCESS, DANGER, OUTLINE }
 
-/** A raised button with a solid "lip" under it that sinks when pressed. */
+/**
+ * The app's main button: flat, 12 dp corners, sentence case. Pressing darkens it slightly.
+ * (The name is kept from M2 so existing screens keep working.)
+ */
 @Composable
 fun ChunkyButton(
     text: String,
@@ -65,38 +69,30 @@ fun ChunkyButton(
     val scheme = MaterialTheme.colorScheme
     val app = LocalAppColors.current
     val (face, content) = when {
-        !enabled -> scheme.surfaceVariant to scheme.onSurfaceVariant.copy(alpha = 0.6f)
+        !enabled -> scheme.surfaceVariant to scheme.onSurfaceVariant.copy(alpha = 0.7f)
         style == ButtonStyle.PRIMARY -> scheme.primary to scheme.onPrimary
         style == ButtonStyle.SECONDARY -> scheme.secondary to scheme.onSecondary
         style == ButtonStyle.SUCCESS -> app.success to app.onSuccess
         style == ButtonStyle.DANGER -> app.danger to app.onDanger
         else -> scheme.surface to scheme.primary
     }
-    val lip = if (style == ButtonStyle.OUTLINE || !enabled) app.outlineStrong else lerp(face, Color.Black, 0.28f)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val depth = 4.dp
+    val shape = RoundedCornerShape(12.dp)
+    val bg = if (pressed && enabled) lerp(face, if (style == ButtonStyle.OUTLINE) scheme.primary else Color.Black, 0.12f) else face
     Box(
         modifier
-            .heightIn(min = 52.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(lip)
-            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
+            .heightIn(min = 48.dp)
+            .clip(shape)
+            .background(bg)
+            .then(if (style == ButtonStyle.OUTLINE) Modifier.border(1.dp, scheme.outline, shape) else Modifier)
+            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        contentAlignment = Alignment.Center,
         // Fills the width only when the caller asks (e.g. Modifier.fillMaxWidth()); otherwise wraps its label.
         propagateMinConstraints = true,
     ) {
-        Box(
-            Modifier
-                .padding(bottom = if (pressed) 0.dp else depth)
-                .offset(y = if (pressed) depth else 0.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(face)
-                .then(if (style == ButtonStyle.OUTLINE) Modifier.border(2.dp, app.outlineStrong, RoundedCornerShape(16.dp)) else Modifier)
-                .padding(horizontal = 20.dp, vertical = 14.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(text.uppercase(), color = content, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
-        }
+        Text(text, color = content, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 
@@ -115,7 +111,7 @@ fun OptionCard(
     val scheme = MaterialTheme.colorScheme
     val app = LocalAppColors.current
     val (border, bg) = when (state) {
-        OptionState.IDLE -> app.outlineStrong to scheme.surface
+        OptionState.IDLE -> scheme.outline to scheme.surface
         OptionState.SELECTED -> scheme.primary to scheme.primaryContainer
         OptionState.CORRECT -> app.success to app.successContainer
         OptionState.WRONG -> app.danger to app.dangerContainer
@@ -124,11 +120,11 @@ fun OptionCard(
     Surface(
         modifier = modifier
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(enabled = state != OptionState.DISABLED, role = role, onClick = onClick),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(12.dp),
         color = bg,
-        border = BorderStroke(2.dp, border),
+        border = BorderStroke(if (state == OptionState.IDLE) 1.dp else 2.dp, border),
     ) {
         Box(Modifier.padding(contentPadding), contentAlignment = Alignment.Center, content = content)
     }
@@ -136,7 +132,8 @@ fun OptionCard(
 
 /** Animated horizontal progress bar. */
 @Composable
-fun ProgressBar(progress: Float, modifier: Modifier = Modifier, color: Color = LocalAppColors.current.success, height: Dp = 16.dp) {
+fun ProgressBar(progress: Float, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary, height: Dp = 8.dp) {
+    val a11y = stringResource(R.string.a11y_progress_percent, (progress.coerceIn(0f, 1f) * 100).toInt())
     val reduce = LocalReduceMotion.current
     val p by animateFloatAsState(progress.coerceIn(0f, 1f), if (reduce) snap() else tween(400), label = "progress")
     Box(
@@ -144,7 +141,7 @@ fun ProgressBar(progress: Float, modifier: Modifier = Modifier, color: Color = L
             .height(height)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceVariant)
-            .semantics { contentDescription = "${(progress * 100).toInt()} percent complete" },
+            .semantics { contentDescription = a11y },
     ) {
         Box(Modifier.fillMaxWidth(p).height(height).clip(CircleShape).background(color))
     }
@@ -152,11 +149,12 @@ fun ProgressBar(progress: Float, modifier: Modifier = Modifier, color: Color = L
 
 /** Round button that speaks text aloud. */
 @Composable
-fun SpeakerButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 56.dp, label: String = "Play audio", enabled: Boolean = true) {
+fun SpeakerButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 48.dp, label: String? = null, enabled: Boolean = true) {
+    val label = label ?: stringResource(R.string.action_play_audio)
     Box(
         modifier
             .size(size)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(CircleShape)
             .background(if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
             .clickable(enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick)
             .semantics { contentDescription = label },
@@ -179,7 +177,7 @@ fun StatPill(iconRes: Int, value: String, tint: Color, description: String, modi
     ) {
         Icon(painterResource(iconRes), null, tint = tint, modifier = Modifier.size(24.dp))
         Spacer(Modifier.size(4.dp))
-        Text(value, color = tint, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleMedium)
+        Text(value, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleMedium)
     }
 }
 
@@ -209,7 +207,7 @@ fun MessageState(
 }
 
 @Composable
-fun LoadingState(label: String = "Loading lessons…") {
+fun LoadingState(label: String = stringResource(R.string.loading_lessons)) {
     Column(
         Modifier.fillMaxSize().semantics(mergeDescendants = true) { contentDescription = label },
         verticalArrangement = Arrangement.Center,

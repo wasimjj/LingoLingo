@@ -19,6 +19,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.i18n.plural
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
@@ -51,32 +53,35 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                 Text(if (summary.courseCompleted) "🏆" else if (r.accuracy == 100) "🌟" else "🎉", style = MaterialTheme.typography.displayLarge)
                 Text(
                     when {
-                        summary.levelTestPassed == true -> "Level test passed!"
-                        summary.levelTestPassed == false -> "Not quite yet"
-                        summary.courseCompleted -> "Course complete!"
-                        r.kind == SessionKind.LESSON -> "Lesson complete!"
-                        r.kind == SessionKind.MISTAKES -> "Review complete!"
-                        else -> "Practice complete!"
+                        summary.levelTestPassed == true -> stringResource(R.string.result_test_passed)
+                        summary.levelTestPassed == false -> stringResource(R.string.result_test_failed)
+                        summary.courseCompleted -> stringResource(R.string.result_course_complete)
+                        r.kind == SessionKind.LESSON -> stringResource(R.string.result_lesson_complete)
+                        r.kind == SessionKind.MISTAKES -> stringResource(R.string.result_review_complete)
+                        else -> stringResource(R.string.result_practice_complete)
                     },
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.semantics { heading() },
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                    ResultStat("Total XP", "+${r.xp}", app.xp, Modifier.weight(1f))
-                    ResultStat("Accuracy", "${r.accuracy}%", app.success, Modifier.weight(1f))
-                    ResultStat("Time", formatDuration(r.durationMillis), MaterialTheme.colorScheme.primary, Modifier.weight(1f))
+                    ResultStat(stringResource(R.string.result_total_xp), stringResource(R.string.result_xp_value, r.xp), app.xp, Modifier.weight(1f))
+                    ResultStat(stringResource(R.string.result_accuracy), stringResource(R.string.result_percent_value, r.accuracy), app.success, Modifier.weight(1f))
+                    ResultStat(stringResource(R.string.result_time), formatDuration(r.durationMillis), MaterialTheme.colorScheme.primary, Modifier.weight(1f))
                 }
-                if (r.bestCombo >= 3) Text("Best combo: ${r.bestCombo} in a row 🔥", style = MaterialTheme.typography.titleMedium)
+                if (r.bestCombo >= 3) Text(stringResource(R.string.result_combo, r.bestCombo), style = MaterialTheme.typography.titleMedium)
                 if (summary.streakExtended) {
                     Card(colors = CardDefaults.cardColors(containerColor = app.streak.copy(alpha = 0.15f)), modifier = Modifier.fillMaxWidth()) {
                         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(painterResource(R.drawable.ic_flame), null, tint = app.streak, modifier = Modifier.size(40.dp))
                             Column(Modifier.padding(start = 12.dp)) {
-                                Text("${summary.streak} day streak!", style = MaterialTheme.typography.titleLarge, color = app.streak)
+                                Text(plural(R.plurals.result_streak, summary.streak, summary.streak), style = MaterialTheme.typography.titleLarge, color = app.streak)
+                                val used = plural(R.plurals.result_freezes_used, summary.freezesUsed, summary.freezesUsed)
+                                val earned = stringResource(R.string.result_freeze_earned)
+                                val comeBack = stringResource(R.string.result_come_back)
                                 val extra = buildList {
-                                    if (summary.freezesUsed > 0) add("${summary.freezesUsed} streak freeze${if (summary.freezesUsed > 1) "s" else ""} saved your streak.")
-                                    if (summary.freezeEarned) add("You earned a streak freeze! ❄️")
-                                    if (isEmpty()) add("Come back tomorrow to keep it going.")
+                                    if (summary.freezesUsed > 0) add(used)
+                                    if (summary.freezeEarned) add(earned)
+                                    if (isEmpty()) add(comeBack)
                                 }
                                 extra.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
                             }
@@ -84,11 +89,11 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                     }
                 }
                 if (summary.goalJustReached) {
-                    Text("Daily goal reached! 🎯", style = MaterialTheme.typography.titleMedium, color = app.success)
+                    Text(stringResource(R.string.home_goal_reached), style = MaterialTheme.typography.titleMedium, color = app.success)
                 }
                 if (r.missed.isNotEmpty()) {
                     Text(
-                        "${r.missed.size} item${if (r.missed.size > 1) "s" else ""} added to your Review list.",
+                        plural(R.plurals.result_missed, r.missed.size, r.missed.size),
                         style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                     )
                 }
@@ -97,21 +102,21 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
         Centered {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (summary.levelTestPassed == false) {
-                    Text("You need ${summary.passMark}% to pass. Review the level and try again — there's no limit.",
+                    Text(stringResource(R.string.result_pass_mark, summary.passMark ?: 0),
                         textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                summary.title?.let { Text(it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center) }
+                (summary.testLevel?.let { stringResource(R.string.home_level_test, it) } ?: summary.title)?.let { Text(it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center) }
                 if (summary.achievements.isNotEmpty()) {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("🏅 New achievement" + if (summary.achievements.size > 1) "s!" else "!", style = MaterialTheme.typography.titleMedium)
-                            summary.achievements.forEach { Text(com.multilingo.app.ui.me.achievementTitle(it)) }
+                            Text(plural(R.plurals.result_new_achievements, summary.achievements.size), style = MaterialTheme.typography.titleMedium)
+                            summary.achievements.forEach { Text(stringResource(com.multilingo.app.ui.me.achievementTitle(it))) }
                         }
                     }
                 }
-                ChunkyButton("Continue", onContinue, Modifier.fillMaxWidth())
+                ChunkyButton(stringResource(R.string.action_continue), onContinue, Modifier.fillMaxWidth())
                 if (r.missed.isNotEmpty()) {
-                    ChunkyButton("Review mistakes now", { onReviewMistakes() }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
+                    ChunkyButton(stringResource(R.string.result_review_mistakes), { onReviewMistakes() }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
                 }
             }
         }
@@ -120,8 +125,9 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
 
 @Composable
 private fun ResultStat(label: String, value: String, color: Color, modifier: Modifier) {
+    val a11y = stringResource(R.string.a11y_stat, label, value)
     Card(
-        modifier.semantics(mergeDescendants = true) { contentDescription = "$label $value" },
+        modifier.semantics(mergeDescendants = true) { contentDescription = a11y },
         colors = CardDefaults.cardColors(containerColor = color),
     ) {
         Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {

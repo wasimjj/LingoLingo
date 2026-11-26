@@ -1,4 +1,6 @@
 package com.multilingo.app.net
+import com.multilingo.app.i18n.UiText
+import com.multilingo.app.R
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -14,9 +16,9 @@ import java.net.URL
 /** Result of a server call. Messages are safe to show to the learner. */
 sealed interface ApiResult<out T> {
     data class Ok<T>(val value: T) : ApiResult<T>
-    data class Failure(val status: Int, val message: String, val body: JSONObject? = null) : ApiResult<Nothing>
+    data class Failure(val status: Int, val message: UiText, val body: JSONObject? = null) : ApiResult<Nothing>
     /** No connection, timeout or server not running. */
-    data class Offline(val message: String) : ApiResult<Nothing>
+    data class Offline(val message: UiText) : ApiResult<Nothing>
 }
 
 data class Session(val accountId: String, val email: String, val profileId: String, val profileName: String,
@@ -74,20 +76,20 @@ class ApiClient(
     }
 
     suspend fun getProgress(): ApiResult<Snapshot> {
-        val pid = session?.profileId ?: return ApiResult.Failure(401, "Not signed in")
+        val pid = session?.profileId ?: return ApiResult.Failure(401, UiText.res(R.string.net_not_signed_in))
         return authed("GET", "/v1/profiles/$pid/progress").map(::snapshot)
     }
 
     /** Conflicts come back as Failure(409) with the server copy in [ApiResult.Failure.body]. */
     suspend fun putProgress(baseVersion: Int, schema: String, data: JSONObject): ApiResult<Snapshot> {
-        val pid = session?.profileId ?: return ApiResult.Failure(401, "Not signed in")
+        val pid = session?.profileId ?: return ApiResult.Failure(401, UiText.res(R.string.net_not_signed_in))
         val body = JSONObject().put("base_version", baseVersion).put("schema", schema).put("data", data)
         return authed("PUT", "/v1/profiles/$pid/progress", body).map(::snapshot)
     }
 
     /** Granular progress sync (see server api/sync.py). */
     suspend fun syncRecords(since: Long, changes: JSONArray): ApiResult<JSONObject> {
-        val pid = session?.profileId ?: return ApiResult.Failure(401, "Not signed in")
+        val pid = session?.profileId ?: return ApiResult.Failure(401, UiText.res(R.string.net_not_signed_in))
         return authed("POST", "/v1/profiles/$pid/sync", JSONObject().put("since", since).put("changes", changes))
     }
 
@@ -101,7 +103,7 @@ class ApiClient(
     private suspend fun authCall(path: String, body: JSONObject): ApiResult<Session> =
         when (val r = call("POST", path, body)) {
             is ApiResult.Ok -> parseSession(r.value)?.let { setSession(it); ApiResult.Ok(it) }
-                ?: ApiResult.Failure(500, "Unexpected server response")
+                ?: ApiResult.Failure(500, UiText.res(R.string.net_unexpected_response))
             is ApiResult.Failure -> r
             is ApiResult.Offline -> r
         }
@@ -119,10 +121,10 @@ class ApiClient(
     }
 
     private suspend fun authed(method: String, path: String, body: JSONObject? = null): ApiResult<JSONObject> {
-        val before = session ?: return ApiResult.Failure(401, "Not signed in")
+        val before = session ?: return ApiResult.Failure(401, UiText.res(R.string.net_not_signed_in))
         val first = call(method, path, body, before.accessToken)
         if (first !is ApiResult.Failure || first.status != 401) return first
-        if (!refresh(before)) return ApiResult.Failure(401, "Please sign in again")
+        if (!refresh(before)) return ApiResult.Failure(401, UiText.res(R.string.net_sign_in_again))
         return call(method, path, body, session?.accessToken)
     }
 
@@ -137,29 +139,30 @@ class ApiClient(
     }
 
     private suspend fun call(method: String, path: String, body: JSONObject? = null, bearer: String? = null): ApiResult<JSONObject> {
-        if (!isConfigured) return ApiResult.Offline("Online features are not set up in this build.")
+        if (!isConfigured) return ApiResult.Offline(UiText.res(R.string.net_not_configured))
         return withContext(Dispatchers.IO) {
             try {
                 val (code, text) = transport.send(method, baseUrl.trimEnd('/') + path, body?.toString(), bearer)
                 val json = text.takeIf { it.isNotBlank() }?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
                 if (code in 200..299) ApiResult.Ok(json) else ApiResult.Failure(code, errorMessage(code, json), json)
             } catch (e: SocketTimeoutException) {
-                ApiResult.Offline("The server took too long to answer.")
+                ApiResult.Offline(UiText.res(R.string.net_timeout))
             } catch (e: IOException) {
-                ApiResult.Offline("Can't reach the MultiLingo server.")
+                ApiResult.Offline(UiText.res(R.string.net_unreachable))
             }
         }
     }
 
-    private fun errorMessage(code: Int, json: JSONObject): String {
+    /** Server-written messages (validation, auth) are shown as sent; local fallbacks are resources. */
+    private fun errorMessage(code: Int, json: JSONObject): UiText {
         when (val d = json.opt("detail")) {
-            is String -> return d
-            is JSONArray -> d.optJSONObject(0)?.optString("msg")?.takeIf { it.isNotBlank() }?.let { return it.removePrefix("Value error, ") }
+            is String -> return UiText.Raw(d)
+            is JSONArray -> d.optJSONObject(0)?.optString("msg")?.takeIf { it.isNotBlank() }?.let { return UiText.Raw(it.removePrefix("Value error, ")) }
         }
         return when (code) {
-            429 -> "Too many attempts. Try again in a minute."
-            in 500..599 -> "The server had a problem. Try again later."
-            else -> "Request failed ($code)."
+            429 -> UiText.res(R.string.net_rate_limited)
+            in 500..599 -> UiText.res(R.string.net_server_error)
+            else -> UiText.res(R.string.net_request_failed, code)
         }
     }
 }

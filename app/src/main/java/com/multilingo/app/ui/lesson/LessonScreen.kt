@@ -32,6 +32,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.R
+import com.multilingo.app.domain.GradeNote
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -57,7 +60,7 @@ fun LessonScreen(vm: AppViewModel, onQuit: () -> Unit) {
     @Suppress("UNUSED_VARIABLE") val tick = vm.sessionTick // subscribe to session changes
     val exercise = session?.current
     if (session == null || exercise == null) {
-        LoadingState("Finishing up…")
+        LoadingState(stringResource(R.string.loading_finishing))
         return
     }
     val turn = session.turn
@@ -79,10 +82,10 @@ fun LessonScreen(vm: AppViewModel, onQuit: () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
         Centered {
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { confirmQuit = true }) { Icon(Icons.Filled.Close, contentDescription = "Quit lesson") }
+                IconButton(onClick = { confirmQuit = true }) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_quit_lesson)) }
                 ProgressBar(session.progress, Modifier.weight(1f))
                 if (session.combo >= 3) {
-                    Text("🔥 ${session.combo}", color = app.streak, style = MaterialTheme.typography.titleMedium,
+                    Text(stringResource(R.string.lesson_combo, session.combo), color = app.streak, style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(start = 8.dp).semantics { liveRegion = LiveRegionMode.Polite })
                 } else Spacer(Modifier.size(16.dp))
             }
@@ -93,9 +96,9 @@ fun LessonScreen(vm: AppViewModel, onQuit: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 if (session.isRetry) {
-                    Text("⟲ Previous mistake", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.lesson_previous_mistake), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelLarge)
                 }
-                Text(exercise.instruction, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Text(instructionText(exercise), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 ExerciseContent(
                     vm = vm,
                     exercise = exercise,
@@ -111,12 +114,12 @@ fun LessonScreen(vm: AppViewModel, onQuit: () -> Unit) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (exercise is Exercise.ListenTap || exercise is Exercise.Speak) {
                         TextButton(onClick = { vm.submit(UserAnswer.Skip) }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                            Text(if (exercise is Exercise.Speak) "Can't speak now" else "Can't listen now")
+                            Text(stringResource(if (exercise is Exercise.Speak) R.string.lesson_cant_speak else R.string.lesson_cant_listen))
                         }
                     }
                     if (exercise !is Exercise.MatchPairs && exercise !is Exercise.Speak) {
                         ChunkyButton(
-                            "Check",
+                            stringResource(R.string.lesson_check),
                             onClick = { pending?.let { vm.submit(it) } },
                             modifier = Modifier.fillMaxWidth(),
                             enabled = pending != null,
@@ -133,18 +136,20 @@ fun LessonScreen(vm: AppViewModel, onQuit: () -> Unit) {
     if (confirmQuit) {
         AlertDialog(
             onDismissRequest = { confirmQuit = false },
-            title = { Text("Quit this lesson?") },
-            text = { Text("Your progress in this lesson won't be saved.") },
-            confirmButton = { TextButton(onClick = { confirmQuit = false; onQuit() }) { Text("Quit", color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text("Keep learning") } },
+            title = { Text(stringResource(R.string.lesson_quit_title)) },
+            text = { Text(stringResource(R.string.lesson_quit_body)) },
+            confirmButton = { TextButton(onClick = { confirmQuit = false; onQuit() }) { Text(stringResource(R.string.lesson_quit), color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text(stringResource(R.string.lesson_keep_learning)) } },
         )
     }
 }
 
+private val PRAISE = listOf(R.string.feedback_nice, R.string.feedback_great, R.string.feedback_correct, R.string.feedback_excellent)
+
 @Composable
 private fun FeedbackPanel(grade: Grade, exercise: Exercise, onContinue: () -> Unit) {
     val app = LocalAppColors.current
-    val skipped = grade.note == "Skipped"
+    val skipped = grade.note == GradeNote.SKIPPED
     val bg = when {
         skipped -> MaterialTheme.colorScheme.surfaceVariant
         grade.correct -> app.successContainer
@@ -161,20 +166,20 @@ private fun FeedbackPanel(grade: Grade, exercise: Exercise, onContinue: () -> Un
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             val title = when {
-                skipped -> "Skipped. We'll keep listening practice for later."
-                exercise is Exercise.MatchPairs && grade.correct -> "Perfect matching!"
-                exercise is Exercise.MatchPairs -> "All matched!"
-                grade.correct -> listOf("Nice!", "Great job!", "Correct!", "Excellent!")[grade.correctAnswer.length % 4]
-                else -> "Not quite"
+                skipped -> stringResource(R.string.feedback_skipped)
+                exercise is Exercise.MatchPairs && grade.correct -> stringResource(R.string.feedback_pairs_perfect)
+                exercise is Exercise.MatchPairs -> stringResource(R.string.feedback_pairs_done)
+                grade.correct -> stringResource(PRAISE[grade.correctAnswer.length % PRAISE.size])
+                else -> stringResource(R.string.feedback_not_quite)
             }
             Text(title, style = MaterialTheme.typography.titleLarge, color = fg)
             if (!grade.correct && grade.correctAnswer.isNotBlank()) {
-                Text("Correct answer:", style = MaterialTheme.typography.titleSmall, color = fg)
+                Text(stringResource(R.string.feedback_correct_answer), style = MaterialTheme.typography.titleSmall, color = fg)
                 Text(grade.correctAnswer, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
             }
-            if (grade.note != null && !skipped) Text(grade.note, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+            if (!skipped) gradeNoteText(grade)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface) }
             ChunkyButton(
-                "Continue", onContinue, Modifier.fillMaxWidth().padding(top = 6.dp),
+                stringResource(R.string.action_continue), onContinue, Modifier.fillMaxWidth().padding(top = 6.dp),
                 style = if (grade.correct) ButtonStyle.SUCCESS else ButtonStyle.DANGER,
             )
         }

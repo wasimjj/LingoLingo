@@ -23,6 +23,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.R
+import com.multilingo.app.i18n.resolve
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -43,39 +46,40 @@ fun AccountSection(vm: AppViewModel) {
     LaunchedEffect(Unit) { vm.refreshServerStatus() }
 
     if (!a.configured) {
-        Text("This build has no server set up. Everything works offline.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.account_no_server), color = MaterialTheme.colorScheme.onSurfaceVariant)
         return
     }
 
     val server = a.server
+    val working = stringResource(R.string.a11y_working)
     val serverText = when {
-        server == null -> "Checking the server…"
-        !server.reachable -> "Server not reachable. Lessons still work offline."
-        server.aiAvailable -> "Server connected · AI tutor ready (${server.aiProvider})"
-        else -> "Server connected · AI tutor offline" + (server.aiReason?.let { ": $it" } ?: "")
+        server == null -> stringResource(R.string.account_checking)
+        !server.reachable -> stringResource(R.string.account_unreachable)
+        server.aiAvailable -> stringResource(R.string.account_ai_ready, server.aiProvider)
+        else -> server.aiReason?.let { stringResource(R.string.account_ai_offline_reason, it) } ?: stringResource(R.string.account_ai_offline)
     }
     Text(serverText, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
     if (a.email == null) {
-        Text("Create a free account to back up your progress and use it on other devices. It's optional.")
+        Text(stringResource(R.string.account_pitch))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { dialog = AuthMode.SIGN_IN }, enabled = !a.busy) { Text("Sign in") }
-            OutlinedButton(onClick = { dialog = AuthMode.CREATE }, enabled = !a.busy) { Text("Create account") }
+            OutlinedButton(onClick = { dialog = AuthMode.SIGN_IN }, enabled = !a.busy) { Text(stringResource(R.string.account_sign_in)) }
+            OutlinedButton(onClick = { dialog = AuthMode.CREATE }, enabled = !a.busy) { Text(stringResource(R.string.account_create)) }
         }
     } else {
-        Text("Signed in as ${a.email}")
-        val synced = if (a.lastSyncedAt == 0L) "Not synced yet" else
-            "Last synced " + DateUtils.getRelativeTimeSpanString(a.lastSyncedAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+        Text(stringResource(R.string.account_signed_in_as, a.email))
+        val synced = if (a.lastSyncedAt == 0L) stringResource(R.string.account_not_synced) else
+            stringResource(R.string.account_last_synced, DateUtils.getRelativeTimeSpanString(a.lastSyncedAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString())
         Text(synced, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        a.syncError?.let { Text("Last sync failed: $it", color = MaterialTheme.colorScheme.error) }
+        a.syncError?.let { Text(stringResource(R.string.account_sync_failed, it.resolve()), color = MaterialTheme.colorScheme.error) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(onClick = { vm.syncNow() }, enabled = !a.busy) { Text("Sync now") }
-            OutlinedButton(onClick = { vm.signOut() }, enabled = !a.busy) { Text("Sign out") }
-            if (a.busy) CircularProgressIndicator(Modifier.size(24.dp).semantics { contentDescription = "Working" })
+            OutlinedButton(onClick = { vm.syncNow() }, enabled = !a.busy) { Text(stringResource(R.string.account_sync_now)) }
+            OutlinedButton(onClick = { vm.signOut() }, enabled = !a.busy) { Text(stringResource(R.string.account_sign_out)) }
+            if (a.busy) CircularProgressIndicator(Modifier.size(24.dp).semantics { contentDescription = working })
         }
     }
     a.message?.let {
-        Text(it, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        Text(it.resolve(), color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     }
 
     dialog?.let { mode ->
@@ -93,44 +97,45 @@ private fun AuthDialog(mode: AuthMode, vm: AppViewModel, onDismiss: () -> Unit) 
     var name by rememberSaveable { mutableStateOf(vm.profile.name) }
     var nativeLang by rememberSaveable { mutableStateOf("en") }
     val create = mode == AuthMode.CREATE
+    val working = stringResource(R.string.a11y_working)
     val emailOk = email.trim().let { it.contains('@') && it.length >= 5 }
     val passwordOk = if (create) password.length >= 10 else password.isNotEmpty()
     val nameOk = !create || name.isNotBlank()
 
     AlertDialog(
         onDismissRequest = { if (!a.busy) onDismiss() },
-        title = { Text(if (create) "Create account" else "Sign in") },
+        title = { Text(stringResource(if (create) R.string.account_create else R.string.account_sign_in)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (create) OutlinedTextField(name, { name = it.take(60) }, label = { Text("Name") }, singleLine = true,
+                if (create) OutlinedTextField(name, { name = it.take(60) }, label = { Text(stringResource(R.string.profile_name)) }, singleLine = true,
                     modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(email, { email = it.take(320) }, label = { Text("Email") }, singleLine = true,
+                OutlinedTextField(email, { email = it.take(320) }, label = { Text(stringResource(R.string.account_email)) }, singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                     modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(password, { password = it.take(200) }, label = { Text("Password") }, singleLine = true,
+                OutlinedTextField(password, { password = it.take(200) }, label = { Text(stringResource(R.string.account_password)) }, singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-                    supportingText = if (create) ({ Text("At least 10 characters") }) else null,
+                    supportingText = if (create) ({ Text(stringResource(R.string.account_password_hint)) }) else null,
                     modifier = Modifier.fillMaxWidth())
                 if (create) {
-                    Text("Explanations in", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.account_explanations_in), style = MaterialTheme.typography.titleSmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(nativeLang == "en", { nativeLang = "en" }, label = { Text("English") })
-                        FilterChip(nativeLang == "ur", { nativeLang = "ur" }, label = { Text("اردو Urdu") })
+                        FilterChip(nativeLang == "en", { nativeLang = "en" }, label = { Text(vm.registry["en"]?.nativeName ?: "English") })
+                        FilterChip(nativeLang == "ur", { nativeLang = "ur" }, label = { Text(vm.registry["ur"]?.nativeName ?: "اردو") })
                     }
                 }
                 a.message?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                    Text(it.resolve(), color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                 }
-                if (a.busy) CircularProgressIndicator(Modifier.size(24.dp).semantics { contentDescription = "Working" })
+                if (a.busy) CircularProgressIndicator(Modifier.size(24.dp).semantics { contentDescription = working })
             }
         },
         confirmButton = {
             TextButton(
                 onClick = { vm.signIn(email, password, if (create) name else null, nativeLang) },
                 enabled = emailOk && passwordOk && nameOk && !a.busy,
-            ) { Text(if (create) "Create" else "Sign in") }
+            ) { Text(stringResource(if (create) R.string.account_create_confirm else R.string.account_sign_in)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss, enabled = !a.busy) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !a.busy) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

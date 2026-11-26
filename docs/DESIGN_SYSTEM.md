@@ -1,83 +1,96 @@
-# MultiLingo design system (M3 · WP2, Style B)
+# MultiLingo design system (M3)
 
-**Status: proposal for owner approval.** Tokens and components are in code. Existing screens still use the
-M2 layouts and will be moved over in WP3, WP4 and WP7 once this direction is approved.
+**Status:** the code implements the owner's M3 direction (2026-11-26): a clean, modern interface inspired by
+Facebook and LinkedIn. The characters bring the personality; the UI brings clarity. Light and dark themes share one
+component set. The stickman characters are **waiting for approval** of the comparison sheet
+([design-preview/characters.jpg](design-preview/characters.jpg)).
 
-Direction: **Style B, the warm storybook game.** It uses friendly rounded shapes, a soft cream canvas, saturated
-"game button" accents with a solid lip, and hand-painted characters (see
-[character-preview/README.md](character-preview/README.md)). Kami, the violet-and-teal chameleon with an apricot
-scarf, supplies the three brand hues.
+> This replaces the earlier "Style B, warm storybook" proposal from WP2 (commit `e1ea385`), which the owner did not take forward.
 
-## 1. Tokens: `ui/theme/Tokens.kt`
+## 1. Colour tokens: `ui/theme/Tokens.kt` and `Theme.kt`
 
-| Role | Light | Dark | Notes |
+| Role | Light | Dark | Use |
 |---|---|---|---|
-| primary | Violet600 `#5B3FD0` | Violet300 `#B9A8FF` | Kami's body; main actions, current node |
-| secondary | Teal700 `#0E7377` | Teal300 `#6ED6D2` | Kami's belly; listening and speaking accents |
-| tertiary | Apricot400 `#FFA45C` | `#FFC08A` | Kami's scarf; highlights and character rings |
-| background | Cream50 `#FFF9F1` | Night950 `#13101F` | |
-| surface / variant | White / Lilac100 | Night900 / Night800 | |
-| success | Leaf700 `#1E7A4B` | Leaf300 | Correct answers, completed nodes |
-| danger | Rose600 `#C92A52` | Rose300 (+ `onDanger`) | Wrong answers, quit |
-| xp (text) | Gold700 `#9A6A00` | Gold400 | Readable as text on cream and white |
-| star (fill) | Gold400 `#FFC53D` | Gold400 | Decorative only, never used for text |
-| streak | Flame500 | `#FF8F4D` | Icon only |
-| locked | Stone300 | Stone700 | |
+| background | Canvas `#F4F6F9` (very light neutral) | Ink950 `#13171C` (charcoal) | App canvas |
+| surface | White | Ink900 `#1B2027` | Cards, sheets, top and bottom bars |
+| surfaceVariant | Grey50 `#F0F2F5` | Ink800 `#29303A` | Inputs, light fills, progress tracks |
+| outline | Grey200 `#DDE1E6` | Ink700 `#353D48` | 1 dp hairline borders |
+| text | Grey900 `#1F2933` | Ink100 `#E7EAEE` | Body and headings |
+| muted text | Grey600 `#5B6472` | Ink300 `#A9B2BE` | Secondary text, captions |
+| primary | Blue600 `#2B65D9` | Blue300 `#7FAAFF` | Main actions, current lesson |
+| secondary | Green700 `#1C7A52` | Green300 `#63CF9C` | Success, positive progress |
+| tertiary | Violet600 `#6548D6` | Violet300 `#BBA9FF` | Kami: tips, guide, achievements |
+| tertiaryContainer (tip card) | Violet50 `#F0ECFD` | Violet800d `#2B2747` | **Dark tip card fixed: muted violet, no longer muddy brown** |
+| danger | Red600 | Red300 | Wrong answers, destructive actions |
+| xp / star / streak | Amber700 / Amber300 / Orange500 `#E8640E` | Amber300 / Amber300 / `#FF9150` | Icons and XP text |
 
-- **High contrast** (Settings) swaps in black and white text and darker or brighter accents, and requires 7:1 for body text.
-- **Spacing:** 2 · 4 · 8 · 12 · 16 · 24 · 32 · 48 dp (`Spacing.xxs … xxxl`).
-- **Radius:** 4 · 8 · 12 · 16 · 24 dp, plus pill (`Radius.xs … xl`).
-- **Motion:** 150 / 250 / 400 ms, with a 1.2 s pulse. Every animation is skipped when *Reduce motion* is on (`LocalReduceMotion`).
-- **Sizes:**
-  - 48 dp minimum touch target;
-  - 4 dp button lip;
-  - 72 dp map node;
-  - portraits at 40, 64 and 120 dp.
-- **Type:** Material 3 scale with heavier headline and title weights, and a bold, letter-spaced button label. Text follows the
-  system font scale multiplied by the in-app text size.
-
-**Contrast is enforced by a test.** `ThemeContrastTest` checks every text and background pair in light, dark, light+HC and dark+HC
-against WCAG AA: 4.5:1 for body text, or 7:1 in HC, and 3:1 for icons. A palette change that breaks contrast fails the build's
-unit tests.
+- **High contrast** (Settings) uses black and white text and stronger accents.
+- **Contrast is tested.** `ThemeContrastTest` checks every text and background pair in light, dark, light+HC and dark+HC.
+  Body text must reach 4.5:1 (7:1 in HC) and icons 3:1. In M3 the streak orange was darkened from `#F2711C` to
+  `#E8640E` to reach 3:1 on white.
+- **Spacing:** 2 · 4 · 8 · 12 · 16 · 24 · 32 · 48 dp.
+- **Radius:** 4 · 8 · 12 · 16 · 24 dp. Cards and buttons use 12 dp: rounded, but not too much.
+- **Motion:** 150 / 250 / 400 ms. All of it is skipped when *Reduce motion* is on.
+- **Type:** the Material 3 scale with semibold headings and sentence-case buttons. It follows the system font scale
+  multiplied by the in-app text size.
 
 ## 2. Components
 
-| Component | File | Use |
+| Component | File | Notes |
 |---|---|---|
-| `ChunkyButton` (primary, secondary, success, danger, outline) | components/Components.kt | Main actions; the lip sinks when pressed |
-| `OptionCard` | Components.kt | Answer choices (idle, selected, correct, wrong) |
-| `StarRating` | components/Game.kt | 0–3 stars; announced as "2 of 3 stars" |
-| `ProgressRing` | Game.kt | Level progress, session counters; animated unless reduce-motion |
-| `LessonNode` | Game.kt | Map stop: locked, available, current (pulses), completed + stars |
-| `LevelBanner` | Game.kt | Level header on the map: "Level 3 · A1.1", title, progress ring |
-| `CharacterFrame` | Game.kt | Round portrait; shows a coloured initial until the asset exists |
-| `SpeechBubble` | Game.kt | Character (start side, with portrait) and learner (end side); mirrors in RTL |
-| `KamiMessage` | Game.kt | Empty, error and tip states with Kami |
-| `StatChip` | Game.kt | Streak and XP chips in the dashboard header |
-| `ScreenScaffold`, `SectionCard`, `StatTile`, `Badge`, `Tag`, `ToggleRow` | components/Design.kt | Unchanged from M2 |
+| `ChunkyButton` (primary, secondary, success, danger, outline) | components/Components.kt | Flat, 12 dp, sentence case. The name is kept from M2. |
+| `OptionCard`, `ProgressBar`, `SpeakerButton`, `StatPill`, `MessageState`, `LoadingState` | Components.kt | |
+| `ScreenScaffold`, `SectionCard`, `StatTile`, `Badge`, `Tag`, `ToggleRow` | components/Design.kt | White "feed card" with a hairline border and no elevation |
+| `StarRating`, `ProgressRing`, `LessonNode`, `LevelBanner`, `SpeechBubble`, `KamiMessage`, `StatChip` | components/Game.kt | Used by the map, lessons and conversations |
+| `Stickman`, `CharacterAvatar`, `Kami`, `KamiAvatar` | characters/Stickman.kt | See §3 |
 
-Rules for components:
+Rules:
+- **No interface text in components.** Visible text is a parameter, and accessibility phrases are resources (`a11y_*`).
+  `HardcodedStringsTest` fails the build if an English literal appears in any UI parameter or user-facing message (§4).
+- **Colour never carries meaning alone.** State also changes the icon and the TalkBack label.
+- **Use start and end, never left and right,** so RTL interfaces mirror correctly.
+- **Everyday screens stay simple.** The learning map may be more visual. Characters support a screen; they don't take
+  it over.
 
-- **Components contain no user-facing English.** Visible text is a parameter, so the screen supplies it, localised in WP9.
-  Accessibility phrases come from `res/values/strings.xml` (`a11y_*`).
-- **Colour never carries meaning alone.** Node state also changes the icon (lock, book, check) and the TalkBack label. Correct
-  and wrong answers also change icon and text.
-- **Layouts use start and end, never left and right,** so Urdu (RTL) mirrors correctly.
+## 3. Characters (pending approval)
 
-## 3. Gallery (debug builds only)
+One code-drawn rig serves every human character, with no image assets. The parts are a head, a torso, two-segment arms
+and legs, flat fills, and a clean outline. Body type, height, hair, clothes and accessories are parameters (`Look`).
+Expressions (7) and poses (6) are data, so outfits for professions are new parameters, not new artwork.
 
-`app/src/debug/.../DesignGalleryActivity.kt` shows every token and component. It is not included in release builds.
+| Character | Build | Notes |
+|---|---|---|
+| Tina | Slim | Curly hair in a puff, round glasses, mustard top |
+| Sarah | Average | Blonde bob, coral top, skirt |
+| James | Slim, tall | Ginger hair, short beard, light blue top |
+| David | Heavier | Short grey hair, teal top |
+| Lucas | Child | Messy dark hair, green top, shorts |
+| Kami | Mascot | Violet chameleon, teal belly, apricot scarf; poses: sit, wave, cheer |
+
+- **Expressions:** neutral, happy, sad, confused, thinking, surprised, encouraging.
+- **Poses:** idle, wave, talk, explain, think, celebrate.
+
+**The full expression and pose library is not produced until the owner approves the comparison sheet.**
+
+## 4. Localisation rules (WP9a)
+
+- **Interface text** lives in `res/values/strings.xml`. Placeholders are numbered (`%1$s`) and counts use `<plurals>`.
+- **Course content** (words, sentences, grammar, scenarios) comes from the content packs, in the explanation language.
+  It is never in `strings.xml`.
+- **Code outside the UI returns codes or `UiText`, never English:**
+  - the domain layer returns `Instruction`, `GradeNote` and achievement ids;
+  - the network, sync and view-model layers return `UiText`.
+- **Interface language:** `LanguagePrefs.ui` is applied by `AppLocale` in `MainActivity.attachBaseContext`. It is
+  independent of the learning, native, explanation and pronunciation languages.
+- **Pseudo-locales** (debug builds only): pick `en-XA` (long accented text) or `ar-XB` (RTL) as the app interface
+  language in Profile.
+
+## 5. Previews (debug builds only)
+
+`DesignGalleryActivity` shows the tokens, the components, the character sheet and static mock-ups of the redesigned
+screens:
 
 ```
-adb shell am start -n com.multilingo.app/.debug.DesignGalleryActivity -e theme light   # or: -e theme dark  -e hc true
+adb shell am start -n com.multilingo.app/.debug.DesignGalleryActivity -e theme light|dark -e screen gallery|characters|home|map|lesson|vocab|conversation|tutor|profile
+.tools/comfy_env/.venv/Scripts/python tools/qa/design_previews.py [screen ...]   # light+dark sheets → docs/design-preview/
 ```
-
-Review screenshots are saved locally in `qa-evidence/m3-wp2/` (git-ignored).
-
-## 4. Open points for approval
-
-1. **Palette:** violet primary, teal secondary, apricot accents, and a cream canvas in light mode.
-2. **Dark mode:** a deep indigo canvas with pastel accents. The "tip" card in dark mode (a brown apricot container) may be
-   tuned after review.
-3. **Kami in `KamiMessage`:** it currently shows a placeholder "K". It will use Kami's artwork after the character preview is
-   approved.

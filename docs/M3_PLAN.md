@@ -44,6 +44,11 @@ Severity:
 
 ## 3. Design direction (Style B)
 
+> **Superseded (2026-11-26, owner's final M3 decisions):** clean, modern Facebook/LinkedIn-style UI with light and dark
+> themes; simple stickman characters drawn in code; Kami kept and simplified. See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and the
+> status table in [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md#m3--clean-redesign-characters-and-localisation--l--in-progress).
+> The text below is kept as the record of the earlier proposal.
+
 - **Identity:** "warm storybook game". It takes Direction B's violet, teal and apricot palette:
   - primary violet `#6A4FD8`;
   - teal `#1FA3A3`;

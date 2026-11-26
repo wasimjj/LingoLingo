@@ -20,6 +20,8 @@ android {
 
     buildTypes {
         debug {
+            // en-XA / ar-XB pseudo-locales: prove no interface text is hardcoded (see AppLocale).
+            isPseudoLocalesEnabled = true
             // The emulator reaches the PC's localhost at 10.0.2.2. For a USB device run
             // `adb reverse tcp:8000 tcp:8000` and build with -PapiBaseUrl=http://127.0.0.1:8000
             val url = (project.findProperty("apiBaseUrl") as String?) ?: "http://10.0.2.2:8000"

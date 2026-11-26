@@ -18,6 +18,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.i18n.plural
 import androidx.compose.ui.text.font.FontWeight
 import com.multilingo.app.R
 import com.multilingo.app.domain.NextStep
@@ -39,15 +41,15 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     val app = LocalAppColors.current
     val goal = vm.profile.settings.dailyGoalXp
     var menu by remember { mutableStateOf(false) }
-    val greeting = vm.profile.name.takeIf { it.isNotBlank() }?.let { "Hi, $it!" } ?: "Welcome back!"
+    val greeting = vm.profile.name.takeIf { it.isNotBlank() }?.let { stringResource(R.string.home_greeting_named, it) } ?: stringResource(R.string.home_greeting)
 
     ScreenScaffold(greeting, onBack = null, actions = {
-        StatPill(R.drawable.ic_flame, vm.displayedStreak.toString(), app.streak, "${vm.displayedStreak} day streak")
-        StatPill(R.drawable.ic_bolt, vm.todayXp.toString(), app.xp, "${vm.todayXp} XP today")
+        StatPill(R.drawable.ic_flame, vm.displayedStreak.toString(), app.streak, plural(R.plurals.a11y_streak_days, vm.displayedStreak, vm.displayedStreak))
+        StatPill(R.drawable.ic_bolt, vm.todayXp.toString(), app.xp, stringResource(R.string.a11y_xp_today, vm.todayXp))
     }) {
         Box {
             TextButton(onClick = { menu = true }) {
-                Text("${a.packs.first().flag} ${vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target}  ▾",
+                Text(stringResource(R.string.home_course_picker, a.packs.first().flag, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target),
                     style = MaterialTheme.typography.titleMedium)
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -58,71 +60,71 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
             }
         }
 
-        SectionCard(if (vm.todayXp >= goal) "Daily goal reached! 🎯" else "Today's goal") {
+        SectionCard(stringResource(if (vm.todayXp >= goal) R.string.home_goal_reached else R.string.home_goal_today)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ProgressBar(vm.todayXp.toFloat() / goal, Modifier.weight(1f), color = app.xp)
-                Text("  ${vm.todayXp} / $goal XP", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.home_goal_progress, vm.todayXp, goal), Modifier.padding(start = Space.s), fontWeight = FontWeight.Bold)
             }
         }
 
         val next = vm.nextStep()
-        SectionCard("Continue learning", container = MaterialTheme.colorScheme.primaryContainer) {
+        SectionCard(stringResource(R.string.home_continue), container = MaterialTheme.colorScheme.primaryContainer) {
             when (next) {
                 is NextStep.Lesson -> {
                     val lesson = a.course.lesson(next.lessonId)
                     val level = a.levels.first { it.ordinal == next.levelOrdinal }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                        Tag("Level ${level.ordinal}"); Tag(level.cefr)
+                        Tag(stringResource(R.string.tag_level, level.ordinal)); Tag(level.cefr)
                     }
                     Text(lesson?.title ?: "", style = MaterialTheme.typography.titleLarge)
                     Text(level.title, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ChunkyButton("Start lesson", { startSession(vm.startLesson(next.lessonId)) }, Modifier.fillMaxWidth())
+                    ChunkyButton(stringResource(R.string.home_start_lesson), { startSession(vm.startLesson(next.lessonId)) }, Modifier.fillMaxWidth())
                 }
                 is NextStep.LevelTest -> {
-                    Text("Level ${next.levelOrdinal} test", style = MaterialTheme.typography.titleLarge)
-                    Text("Pass it to unlock the next level. You can retry as often as you like.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ChunkyButton("Take the test", { startSession(vm.startLevelTest(next.levelOrdinal)) }, Modifier.fillMaxWidth())
+                    Text(stringResource(R.string.home_level_test, next.levelOrdinal), style = MaterialTheme.typography.titleLarge)
+                    Text(stringResource(R.string.home_level_test_body), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    ChunkyButton(stringResource(R.string.home_take_test), { startSession(vm.startLevelTest(next.levelOrdinal)) }, Modifier.fillMaxWidth())
                 }
                 NextStep.CourseComplete, null -> {
-                    Text("🏆 You've finished every level available so far.", style = MaterialTheme.typography.titleMedium)
-                    Text("Keep your memory fresh with daily reviews and scenarios.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.home_course_done), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.home_course_done_body), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
 
         val due = vm.dueCount()
-        SectionCard("Daily review") {
+        SectionCard(stringResource(R.string.home_daily_review)) {
             if (due > 0) {
-                Text("$due word${if (due == 1) "" else "s"} and phrase${if (due == 1) "" else "s"} are ready to review, timed so you don't forget them.")
-                ChunkyButton("Review now", { startSession(vm.startDailyReview()) }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
+                Text(plural(R.plurals.home_due, due, due))
+                ChunkyButton(stringResource(R.string.home_review_now), { startSession(vm.startDailyReview()) }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
             } else {
-                Text("Nothing to review right now. Items you learn come back here just before you'd forget them.",
+                Text(stringResource(R.string.home_nothing_due),
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
         val mistakes = vm.mistakes()
         if (mistakes.isNotEmpty()) {
-            SectionCard("Mistake notebook") {
-                Text("${mistakes.size} item${if (mistakes.size == 1) "" else "s"} to practise. Answer them right to clear them.")
+            SectionCard(stringResource(R.string.home_mistakes)) {
+                Text(plural(R.plurals.home_mistakes_count, mistakes.size, mistakes.size))
                 mistakes.take(3).forEach { m ->
                     val text = a.vocab[m.itemId]?.text ?: a.sentences[m.itemId]?.text ?: m.itemId
-                    Text("• $text  ×${m.count}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.home_mistake_line, text, m.count), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                ChunkyButton("Practise mistakes", { startSession(vm.startMistakesReview()) }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
+                ChunkyButton(stringResource(R.string.home_practise_mistakes), { startSession(vm.startMistakesReview()) }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
             }
         }
 
         val done = vm.scenarioRecords()
         a.scenarios.values.filter { vm.scenarioUnlocked(it) && it.id !in done }.minByOrNull { it.unlockLevel }?.let { sc ->
-            SectionCard("Try a real conversation", onClick = { go(Routes.scenario(sc.id)) }) {
+            SectionCard(stringResource(R.string.home_try_conversation), onClick = { go(Routes.scenario(sc.id)) }) {
                 Text(sc.title, style = MaterialTheme.typography.titleMedium)
                 Text(sc.description ?: "", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
-        SectionCard("Ask your AI tutor", onClick = { onTab(Routes.TUTOR) }) {
-            Text("Questions about grammar, words or culture? Practise a free conversation.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SectionCard(stringResource(R.string.home_ask_tutor), onClick = { onTab(Routes.TUTOR) }) {
+            Text(stringResource(R.string.home_ask_tutor_body), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

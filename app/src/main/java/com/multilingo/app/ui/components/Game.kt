@@ -52,6 +52,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
+import com.multilingo.app.ui.characters.Expression
+import com.multilingo.app.ui.characters.Kami
+import com.multilingo.app.ui.characters.KamiAvatar
+import com.multilingo.app.ui.characters.KamiPose
 import com.multilingo.app.ui.theme.LocalAppColors
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.Motion
@@ -179,7 +183,7 @@ fun LevelBanner(
     ringCenter: String? = null,
 ) {
     Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.xl)).background(color).padding(Spacing.l),
+        modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.l)).background(color).padding(Spacing.l),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
@@ -258,29 +262,44 @@ fun SpeechBubble(
 }
 
 /**
- * Empty, error and tip states with Kami. [kami] is Kami's artwork once approved; until then the
- * frame shows a placeholder.
+ * Kami's tips, empty and error states. [stacked] = large centred layout for empty screens; otherwise a
+ * compact card row (tips on the dashboard and in lessons). Muted brand-violet container in both themes.
  */
 @Composable
 fun KamiMessage(
     title: String,
     body: String?,
     modifier: Modifier = Modifier,
-    kami: Painter? = null,
-    tone: Color = MaterialTheme.colorScheme.tertiaryContainer,
+    stacked: Boolean = false,
+    expression: Expression = Expression.HAPPY,
     action: (@Composable () -> Unit)? = null,
 ) {
-    Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.xl)).background(tone).padding(Spacing.xl),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.m),
-    ) {
-        CharacterFrame(stringResource(R.string.kami_name), kami, size = Sizes.portraitL,
-            ring = MaterialTheme.colorScheme.primary, placeholder = MaterialTheme.colorScheme.surface)
-        Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onTertiaryContainer)
-        body?.let { Text(it, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onTertiaryContainer) }
-        action?.invoke()
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(Radius.m)
+    if (stacked) {
+        Column(
+            modifier.fillMaxWidth().padding(Spacing.xl),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            Kami(Modifier.size(112.dp), expression, KamiPose.WAVE)
+            Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, color = scheme.onBackground)
+            body?.let { Text(it, textAlign = TextAlign.Center, color = scheme.onSurfaceVariant) }
+            action?.invoke()
+        }
+    } else {
+        Row(
+            modifier.fillMaxWidth().clip(shape).background(scheme.tertiaryContainer).padding(Spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            KamiAvatar(size = 44.dp, expression = expression, background = scheme.surface)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                Text(title, style = MaterialTheme.typography.titleSmall, color = scheme.onTertiaryContainer)
+                body?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onTertiaryContainer) }
+                action?.invoke()
+            }
+        }
     }
 }
 
@@ -296,6 +315,6 @@ fun StatChip(iconRes: Int, value: String, tint: Color, description: String, modi
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Icon(painterResource(iconRes), null, Modifier.size(20.dp), tint = tint)
-        Text(value, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onSurface)
+        Text(value, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
     }
 }

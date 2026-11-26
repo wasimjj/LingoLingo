@@ -68,7 +68,7 @@ class LessonSession(
         check(lastGrade == null) { "Call advance() before submitting again" }
         val entry = queue.first()
         if (answer is UserAnswer.Skip) {
-            return Grade(true, "", "Skipped").also { lastGrade = it }
+            return Grade(true, "", GradeNote.SKIPPED).also { lastGrade = it }
         }
         val grade = Grader.grade(entry.exercise, answer)
         if (entry.firstSeen) {

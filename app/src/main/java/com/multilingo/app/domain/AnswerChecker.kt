@@ -7,9 +7,12 @@ data class Grade(
     val correct: Boolean,
     /** The best answer to show the learner (the first accepted answer, or the one closest to the input). */
     val correctAnswer: String,
-    /** Optional extra feedback, e.g. about a typo or missing accent. */
-    val note: String? = null,
+    /** Optional extra feedback, e.g. about a typo or missing accent; the UI words it using [correctAnswer]. */
+    val note: GradeNote? = null,
 )
+
+/** Feedback codes attached to a grade. The UI turns them into text in the interface language. */
+enum class GradeNote { ACCENTS, TYPO, ALMOST, PAIRS, SKIPPED }
 
 /**
  * Lenient answer comparison: case, punctuation and extra spaces are ignored; a missing accent or a
@@ -40,7 +43,7 @@ object AnswerChecker {
 
         val givenPlain = stripDiacritics(given)
         accepted.firstOrNull { stripDiacritics(normalize(it)) == givenPlain }?.let {
-            return Grade(true, it, note = "Watch the accents: $it")
+            return Grade(true, it, note = GradeNote.ACCENTS)
         }
 
         var best: String? = null
@@ -56,7 +59,7 @@ object AnswerChecker {
             else -> 0
         }
         return if (bestDistance <= allowed) {
-            Grade(true, target, note = "You have a typo: $target")
+            Grade(true, target, note = GradeNote.TYPO)
         } else {
             Grade(false, accepted.first())
         }
