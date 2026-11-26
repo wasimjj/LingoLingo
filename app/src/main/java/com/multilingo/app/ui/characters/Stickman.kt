@@ -23,21 +23,22 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import com.multilingo.app.R
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.multilingo.app.R
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
 /*
- * M3 · WP5 character rig. Every human character is the same simple skeleton (head, torso, two-segment
- * arms, legs) drawn as flat shapes with a clean outline. Build, height, hair, clothes and accessories
- * are parameters, and expressions and poses are data, so one animation system serves every body type
- * and outfits for professions are new parameters, not new artwork. Kami is drawn in the same language.
+ * M3 · WP5 characters. Every human is the same jointed skeleton (see Rig.kt) drawn as flat shapes with a
+ * clean outline. Build, height, hair, clothes and accessories are parameters ([Look]); poses are joint
+ * angles ([Joints]) and animations are functions of time ([Motion]). Outfits for professions are new
+ * parameters, not new artwork. Kami has a small rig of its own in the same visual language.
  */
 
 enum class Build(val shoulder: Float, val waist: Float, val bulge: Float, val limb: Float) {
@@ -50,7 +51,7 @@ enum class Hair { PUFF, BOB, SHORT, CROP, MESSY }
 enum class Bottom { TROUSERS, SKIRT, SHORTS }
 enum class Expression { NEUTRAL, HAPPY, SAD, CONFUSED, THINKING, SURPRISED, ENCOURAGING }
 
-/** Arm angles in degrees: shoulder from straight down (outward positive), forearm bend added on top. */
+/** Static arm poses (shoulder angle, elbow bend) kept from M2; converted to [Joints] by `Pose.joints`. */
 enum class Pose(val left: Pair<Float, Float>, val right: Pair<Float, Float>) {
     IDLE(12f to -4f, 12f to -4f),
     WAVE(12f to -4f, 140f to 25f),
@@ -97,14 +98,32 @@ object Cast {
 private val Outline = Color(0xFF2B2F36)
 private val Blush = Color(0x59FF7A8A)
 
-/** Full-body character. The figure stands on the bottom edge, centred, scaled to the box height. */
+/** Full-body character in a static pose. Stands on the bottom edge, centred, scaled to the box. */
 @Composable
 fun Stickman(look: Look, modifier: Modifier = Modifier, expression: Expression = Expression.NEUTRAL, pose: Pose = Pose.IDLE,
-             widthUnits: Float = 62f) {
+             widthUnits: Float = 62f) = StickmanFrame(look, modifier, expression, pose.joints, widthUnits = widthUnits)
+
+/**
+ * Full-body character playing a shared [motion]. The same motion code drives every body type; only the
+ * proportions differ. Shows the motion's key pose when Reduce motion is on. [frozenTime] pins the clock
+ * (previews and screenshots).
+ */
+@Composable
+fun AnimatedStickman(look: Look, motion: Motion, modifier: Modifier = Modifier, expression: Expression = Expression.HAPPY,
+                     widthUnits: Float = 62f, frozenTime: Float? = null) {
+    val playing = animate(frozenTime)
+    val t = if (playing) animationTime(frozenTime) else 0f
+    StickmanFrame(look, modifier, expression, if (playing) motion.at(t) else motion.still, playing && blinkAt(t, look.id.hashCode()), widthUnits)
+}
+
+/** One frame of a character: a pose ([Joints]) plus face state. The building block for poses and animation. */
+@Composable
+fun StickmanFrame(look: Look, modifier: Modifier = Modifier, expression: Expression = Expression.NEUTRAL, joints: Joints = Joints(),
+                  blink: Boolean = false, widthUnits: Float = 62f) {
     // widthUnits: horizontal room the figure needs; 62 fits every pose, ~46 is enough for IDLE.
     Canvas(modifier.semantics { contentDescription = look.name }) {
-        val u = minOf(size.height / 112f, size.width / widthUnits)
-        drawFigure(look, expression, pose, u, Offset(size.width / 2, size.height - 2 * u))
+        val u = minOf(size.height / 116f, size.width / widthUnits)
+        drawFigure(look, expression, joints, u, Offset(size.width / 2, size.height - 4 * u), blink)
     }
 }
 
@@ -116,36 +135,53 @@ fun CharacterAvatar(look: Look, modifier: Modifier = Modifier, size: Dp = 40.dp,
         .semantics { contentDescription = look.name }) {
         Canvas(Modifier.fillMaxSize()) {
             val u = this.size.height / 36f
-            val headY = look.height - headRadius(look)
+            val p = Proportions.of(look)
+            val headY = look.height - p.headR
             // Put the head centre at 42 % height; the rest of the body falls outside the circle.
-            drawFigure(look, expression, Pose.IDLE, u, Offset(this.size.width / 2, this.size.height * 0.42f + headY * u))
+            drawFigure(look, expression, Joints(), u, Offset(this.size.width / 2, this.size.height * 0.42f + headY * u))
         }
     }
 }
 
-private fun headRadius(look: Look) = if (look.child) 12f else 12.5f
-
-private fun DrawScope.drawFigure(look: Look, ex: Expression, pose: Pose, u: Float, ground: Offset) {
+/**
+ * Draws the skeleton with forward kinematics. Rig units: y up from the ground, x from the centre line.
+ * Order: leg outlines → upper-body outlines → leg fills → upper body (torso, arms, head) fills, so the
+ * outer silhouette has one clean outline. The upper body is drawn rotated by [Joints.lean] around the hips
+ * and the head by [Joints.neck] around the neck pivot.
+ */
+private fun DrawScope.drawFigure(look: Look, ex: Expression, j: Joints, u: Float, ground: Offset, blink: Boolean = false) {
+    val p = Proportions.of(look)
     val cx = ground.x
-    fun y(h: Float) = ground.y - h * u          // height above ground -> canvas y
+    fun y(h: Float) = ground.y - (h + j.bob) * u   // height above ground -> canvas y (whole figure bobs)
     fun x(dx: Float) = cx + dx * u
-    val r = headRadius(look)
-    val k = if (look.child) 0.82f else 1f        // children: narrower body
-    val ow = 1.7f * u                            // outline width
-    val sw = look.build.shoulder * k
-    val hw = look.build.waist * k
-    val limb = look.build.limb * (if (look.child) 0.9f else 1f) * u
-    val headCy = look.height - r
-    val ys = look.height - 2 * r - 1.5f          // shoulders (height)
-    val legLen = 0.46f * (look.height - 2 * r)
-    val yh = legLen                              // hips (height)
+    fun pt(dx: Float, h: Float) = Offset(x(dx), y(h))
+    val ow = 1.7f * u                               // outline width
+    val sw = p.shoulderHalf
+    val hw = p.waistHalf
+    val limb = p.limbWidth * u
+    val ys = p.shoulderY
+    val yh = p.hipY
+    val hipPivot = pt(0f, yh)
+    val neckPivot = pt(0f, ys + 0.5f)
 
-    // ---- legs, shoes and torso: outline pass, then fill pass (clean outer silhouette) ----
-    val footSpread = hw * 0.5f + 1f
-    val shortsEnd = yh - legLen * 0.35f
-    val skirtEnd = yh - legLen * 0.48f
+    // ---- legs: hip → knee → foot, from joint angles (0° = straight down, + = outward) ----
+    val shortsEnd = yh - p.thigh * 0.7f
+    val skirtEnd = yh - p.thigh * 0.96f
+    val legColor = if (look.bottom == Bottom.TROUSERS) look.bottomColor else look.skin
+    data class Leg(val hip: Offset, val knee: Offset, val foot: Offset, val side: Float)
+    val legs = listOf(-1f to (j.hipL to j.kneeL), 1f to (j.hipR to j.kneeR)).map { (s, a) ->
+        val hip = pt(s * hw * 0.5f, yh - 1f)
+        val t1 = Math.toRadians(a.first.toDouble()); val t2 = Math.toRadians((a.first + a.second).toDouble())
+        val knee = hip + Offset((s * sin(t1)).toFloat() * p.thigh * u, cos(t1).toFloat() * p.thigh * u)
+        val foot = knee + Offset((s * sin(t2)).toFloat() * p.shin * u, cos(t2).toFloat() * p.shin * u)
+        Leg(hip, knee, foot, s)
+    }
+    fun shoe(l: Leg) = RoundRect(Rect(l.foot.x - 3.2f * u + l.side * 1.5f * u, l.foot.y - 1.2f * u,
+        l.foot.x + 3.2f * u + l.side * 1.5f * u, l.foot.y + 3f * u), CornerRadius(2.2f * u))
+
+    // Torso and hips are built in an upright frame and drawn rotated by the lean.
+    val bulge = p.bulge
     val torso = Path().apply {
-        val bulge = look.build.bulge
         moveTo(x(-sw + 3), y(ys)); quadraticTo(x(-sw), y(ys), x(-sw), y(ys - 3))
         cubicTo(x(-sw - bulge), y(ys - (ys - yh) * 0.45f), x(-hw - bulge * 0.7f), y(yh + 4), x(-hw), y(yh))
         lineTo(x(hw), y(yh))
@@ -159,45 +195,52 @@ private fun DrawScope.drawFigure(look: Look, ex: Expression, pose: Pose, u: Floa
             Bottom.TROUSERS -> addRoundRect(RoundRect(Rect(x(-hw), y(yh + 1), x(hw), y(yh - 5)), CornerRadius(2 * u)))
         }
     }
-    val legColor = if (look.bottom == Bottom.TROUSERS) look.bottomColor else look.skin
-    val legTop = when (look.bottom) { Bottom.TROUSERS -> yh - 2; Bottom.SHORTS -> shortsEnd + 1; Bottom.SKIRT -> skirtEnd + 1 }
-    val legs = listOf(-1f, 1f).map { s -> Offset(x(s * hw * 0.5f), y(legTop)) to Offset(x(s * footSpread), y(3f)) }
-    val shoes = listOf(-1f, 1f).map { s ->
-        RoundRect(Rect(x(s * footSpread - 3.2f + s * 1.5f), y(4.2f), x(s * footSpread + 3.2f + s * 1.5f), y(0f)), CornerRadius(2.2f * u))
+    fun drawLeg(l: Leg, c: Color, w: Float) {
+        drawLine(c, l.hip, l.knee, w, StrokeCap.Round); drawLine(c, l.knee, l.foot, w, StrokeCap.Round)
     }
+
     // outline pass
-    legs.forEach { (a, b) -> drawLine(Outline, a, b, limb * 1.2f + 2 * ow, StrokeCap.Round) }
-    shoes.forEach { drawPath(Path().apply { addRoundRect(it) }, Outline, style = Stroke(2 * ow)) }
-    drawPath(hips, Outline, style = Stroke(2 * ow, join = StrokeJoin.Round))
-    drawPath(torso, Outline, style = Stroke(2 * ow, join = StrokeJoin.Round))
-    // fill pass
-    legs.forEach { (a, b) -> drawLine(legColor, a, b, limb * 1.2f, StrokeCap.Round) }
-    shoes.forEach { drawPath(Path().apply { addRoundRect(it) }, look.shoes) }
-    drawPath(hips, look.bottomColor)
-    drawPath(torso, look.top)
+    legs.forEach { drawLeg(it, Outline, limb * 1.2f + 2 * ow); drawPath(Path().apply { addRoundRect(shoe(it)) }, Outline, style = Stroke(2 * ow)) }
+    rotate(j.lean, hipPivot) {
+        drawPath(hips, Outline, style = Stroke(2 * ow, join = StrokeJoin.Round))
+        drawPath(torso, Outline, style = Stroke(2 * ow, join = StrokeJoin.Round))
+    }
+    // fill pass: legs (skin under shorts and skirts), shoes, then the upper body
+    legs.forEach { drawLeg(it, legColor, limb * 1.2f); drawPath(Path().apply { addRoundRect(shoe(it)) }, look.shoes) }
+    if (look.bottom != Bottom.TROUSERS) legs.forEach { l ->
+        // trouser-coloured upper thigh under shorts, so the leg reads as one piece when it bends
+        val end = if (look.bottom == Bottom.SHORTS) 0.55f else 0.2f
+        drawLine(look.bottomColor, l.hip, l.hip + (l.knee - l.hip) * end, limb * 1.2f, StrokeCap.Round)
+    }
+    rotate(j.lean, hipPivot) {
+        drawPath(hips, look.bottomColor)
+        drawPath(torso, look.top)
 
-    // ---- arms (own pass so they read in front of the torso) ----
-    val upper = 0.215f * (look.height - 2 * r)
-    val fore = 0.2f * (look.height - 2 * r)
-    val arms = listOf(-1f to pose.left, 1f to pose.right).map { (s, ang) ->
-        val sh = Offset(x(s * (sw - 1.5f)), y(ys - 3))
-        val a = Math.toRadians(ang.first.toDouble()); val f = Math.toRadians((ang.first + ang.second).toDouble())
-        val el = sh + Offset((s * sin(a)).toFloat() * upper * u, cos(a).toFloat() * upper * u)
-        val hand = el + Offset((s * sin(f)).toFloat() * fore * u, cos(f).toFloat() * fore * u)
-        Triple(sh, el, hand)
-    }
-    arms.forEach { (sh, el, hand) ->
-        drawLine(Outline, sh, el, limb + 2 * ow, StrokeCap.Round); drawLine(Outline, el, hand, limb + 2 * ow, StrokeCap.Round)
-        drawCircle(Outline, limb * 0.62f + ow, hand)
-    }
-    arms.forEach { (sh, el, hand) ->
-        drawLine(look.top, sh, el, limb, StrokeCap.Round); drawLine(look.top, el, hand, limb, StrokeCap.Round)
-        drawCircle(look.skin, limb * 0.62f, hand)
-    }
+        // ---- arms: shoulder → elbow → hand ----
+        val arms = listOf(-1f to (j.shoulderL to j.elbowL), 1f to (j.shoulderR to j.elbowR)).map { (s, a) ->
+            val sh = pt(s * (sw - 1.5f), ys - 3)
+            val t1 = Math.toRadians(a.first.toDouble()); val t2 = Math.toRadians((a.first + a.second).toDouble())
+            val el = sh + Offset((s * sin(t1)).toFloat() * p.upperArm * u, cos(t1).toFloat() * p.upperArm * u)
+            val hand = el + Offset((s * sin(t2)).toFloat() * p.forearm * u, cos(t2).toFloat() * p.forearm * u)
+            Triple(sh, el, hand)
+        }
+        arms.forEach { (sh, el, hand) ->
+            drawLine(Outline, sh, el, limb + 2 * ow, StrokeCap.Round); drawLine(Outline, el, hand, limb + 2 * ow, StrokeCap.Round)
+            drawCircle(Outline, limb * 0.62f + ow, hand)
+        }
+        arms.forEach { (sh, el, hand) ->
+            drawLine(look.top, sh, el, limb, StrokeCap.Round); drawLine(look.top, el, hand, limb, StrokeCap.Round)
+            drawCircle(look.skin, limb * 0.62f, hand)
+        }
 
-    // ---- head group: back hair + ears + head, outline then fill ----
-    val c = Offset(cx, y(headCy))
-    val ru = r * u
+        rotate(j.neck, neckPivot) { drawHead(look, ex, p, pt(0f, look.height - p.headR), u, ow, blink) }
+    }
+}
+
+/** Head: back hair, ears, face, hair cap, beard, then the face parts. [c] is the head centre in px. */
+private fun DrawScope.drawHead(look: Look, ex: Expression, p: Proportions, c: Offset, u: Float, ow: Float, blink: Boolean) {
+    val cx = c.x
+    val ru = p.headR * u
     val head = Path().apply { addOval(Rect(c, ru)) }
     val back = Path().apply {
         when (look.hair) {
@@ -236,11 +279,14 @@ private fun DrawScope.drawFigure(look: Look, ex: Expression, pose: Pose, u: Floa
             drawRect(look.hairColor, Offset(cx + ru * 0.84f, c.y - ru * 0.3f), Size(ru * 0.16f, ru * 0.9f))
         }
     }
-    drawFace(c, ru, u, ex, look.child, look.glasses, look.beard)
+    drawFace(c, ru, u, ex, look.child, look.glasses, blink)
 }
 
-/** Eyes, brows, mouth and cheeks; shared by people and Kami. [s] is the head radius in px. */
-private fun DrawScope.drawFace(c: Offset, s: Float, u: Float, ex: Expression, bigEyes: Boolean, glasses: Boolean, beard: Boolean) {
+/**
+ * Eyes, brows, mouth and cheeks: interchangeable parts chosen by [ex], shared by people and Kami.
+ * [s] is the head radius in px. [blink] closes the eyes (a short line) without changing the expression.
+ */
+private fun DrawScope.drawFace(c: Offset, s: Float, u: Float, ex: Expression, bigEyes: Boolean, glasses: Boolean, blink: Boolean = false) {
     val eyeDx = s * 0.38f
     val eyeY = c.y + s * 0.02f
     val eyeR = (if (bigEyes) 1.85f else 1.6f) * u
@@ -252,12 +298,13 @@ private fun DrawScope.drawFace(c: Offset, s: Float, u: Float, ex: Expression, bi
         when {
             ex == Expression.HAPPY || wink -> drawArc(Outline, 200f, 140f, false, Offset(e.x - eyeR * 1.4f, e.y - eyeR * 0.6f),
                 Size(eyeR * 2.8f, eyeR * 2.4f), style = Stroke(line * 1.2f, cap = StrokeCap.Round))
+            blink -> drawLine(Outline, e + Offset(-eyeR * 1.1f, 0f), e + Offset(eyeR * 1.1f, 0f), line * 1.2f, StrokeCap.Round)
             ex == Expression.SURPRISED -> { drawCircle(Outline, eyeR * 1.35f, e); drawCircle(Color.White, eyeR * 0.45f, e + Offset(-eyeR * 0.4f, -eyeR * 0.4f)) }
             ex == Expression.THINKING -> drawCircle(Outline, eyeR, e + Offset(eyeR * 0.5f, -eyeR * 0.6f))
             ex == Expression.SAD -> drawCircle(Outline, eyeR * 0.9f, e + Offset(0f, eyeR * 0.3f))
             else -> drawCircle(Outline, eyeR, e)
         }
-        if (!(ex == Expression.HAPPY || wink)) drawCircle(Color.White, eyeR * 0.32f, e + Offset(eyeR * 0.3f, -eyeR * 0.35f))
+        if (!(ex == Expression.HAPPY || wink || blink)) drawCircle(Color.White, eyeR * 0.32f, e + Offset(eyeR * 0.3f, -eyeR * 0.35f))
         // brows: (inner, outer) lift in units; negative = up
         val (inner, outer) = when (ex) {
             Expression.HAPPY -> -0.6f to -0.6f
@@ -295,7 +342,7 @@ private fun DrawScope.drawFace(c: Offset, s: Float, u: Float, ex: Expression, bi
 }
 
 // ------------------------------------------------------------------------------------------------
-// Kami, the chameleon mascot, in the same flat, outlined language.
+// Kami, the chameleon mascot, in the same flat, outlined language, with its own small rig (KamiJoints).
 
 object KamiColors {
     val body = Color(0xFF7A5BE0)
@@ -304,15 +351,29 @@ object KamiColors {
     val eyeRing = Color(0xFF3CC0B4)
 }
 
-enum class KamiPose { SIT, WAVE, CHEER }
+enum class KamiPose(val joints: KamiJoints) {
+    SIT(KamiMotion.SIT.still), WAVE(KamiMotion.WAVE.still), CHEER(KamiMotion.CHEER.still)
+}
 
 /** Kami, full body, sitting on the bottom edge and facing right. */
 @Composable
-fun Kami(modifier: Modifier = Modifier, expression: Expression = Expression.HAPPY, pose: KamiPose = KamiPose.SIT) {
+fun Kami(modifier: Modifier = Modifier, expression: Expression = Expression.HAPPY, pose: KamiPose = KamiPose.SIT) =
+    KamiFrame(modifier, expression, pose.joints)
+
+/** Kami playing [motion] (sit with breathing and tail, wave, cheer), with blinking. Still when Reduce motion is on. */
+@Composable
+fun AnimatedKami(motion: KamiMotion, modifier: Modifier = Modifier, expression: Expression = Expression.HAPPY, frozenTime: Float? = null) {
+    val playing = animate(frozenTime)
+    val t = if (playing) animationTime(frozenTime) else 0f
+    KamiFrame(modifier, expression, if (playing) motion.at(t) else motion.still, playing && blinkAt(t, 7))
+}
+
+@Composable
+fun KamiFrame(modifier: Modifier = Modifier, expression: Expression = Expression.HAPPY, joints: KamiJoints = KamiJoints(), blink: Boolean = false) {
     val name = stringResource(R.string.kami_name)
     Canvas(modifier.semantics { contentDescription = name }) {
-        val u = minOf(size.height / 64f, size.width / 64f)
-        drawKami(expression, pose, u, Offset(size.width / 2, size.height - 2 * u))
+        val u = minOf(size.height / 66f, size.width / 64f)
+        drawKami(expression, joints, u, Offset(size.width / 2, size.height - 2 * u), blink)
     }
 }
 
@@ -325,71 +386,80 @@ fun KamiAvatar(modifier: Modifier = Modifier, size: Dp = 40.dp, expression: Expr
         Canvas(Modifier.fillMaxSize()) {
             // Frame the head (centre at 50 %, crest inside the circle); the scarf sits at the bottom edge.
             val u = this.size.height / 40f
-            drawKami(expression, KamiPose.SIT, u, Offset(this.size.width / 2 - 5 * u, this.size.height / 2 + 37 * u))
+            drawKami(expression, KamiJoints(), u, Offset(this.size.width / 2 - 5 * u, this.size.height / 2 + 37 * u))
         }
     }
 }
 
-private fun DrawScope.drawKami(ex: Expression, pose: KamiPose, u: Float, g: Offset) {
+/**
+ * Kami's rig: tail (wags around its root), legs, body, two single-segment arms from the shoulders, and a
+ * head that tilts around the neck. [KamiJoints.bob] lifts everything above the feet.
+ */
+private fun DrawScope.drawKami(ex: Expression, j: KamiJoints, u: Float, g: Offset, blink: Boolean = false) {
     val ow = 1.7f * u
     fun p(x: Float, y: Float) = Offset(g.x + x * u, g.y - y * u)
+    fun pb(x: Float, y: Float) = p(x, y + j.bob)   // body parts that bob
     // tail: a spiral behind the body
     val tail = Path().apply {
-        val centre = p(-19f, 13f)
+        val centre = pb(-19f, 13f)
         var first = true
         var t = 0.0
         while (t <= 2.6 * PI) {
             val rad = (9.5 - t * 1.0) * u
             val pt = centre + Offset((cos(t + PI) * rad).toFloat(), (sin(t + PI) * rad).toFloat() * -1f)
-            if (first) { moveTo(p(-8f, 10f).x, p(-8f, 10f).y); lineTo(pt.x, pt.y); first = false } else lineTo(pt.x, pt.y)
+            if (first) { moveTo(pb(-8f, 10f).x, pb(-8f, 10f).y); lineTo(pt.x, pt.y); first = false } else lineTo(pt.x, pt.y)
             t += 0.15
         }
     }
     val tailW = 5.5f * u
-    val body = Path().apply { addOval(Rect(p(-14f, 26f), p(14f, 2f))) }
-    val belly = Path().apply { addOval(Rect(p(-4f, 20f), p(11f, 4f))) }
-    val head = Offset(p(5f, 37f).x, p(5f, 37f).y)
+    val body = Path().apply { addOval(Rect(pb(-14f, 26f), pb(14f, 2f))) }
+    val belly = Path().apply { addOval(Rect(pb(-4f, 20f), pb(11f, 4f))) }
+    val head = pb(5f, 37f)
     val hr = 13f * u
     val crest = Path().apply { addOval(Rect(Offset(head.x - 2f * u, head.y - hr * 0.92f), 5f * u)) }
-    val legs = listOf(p(-8f, 6f) to p(-10f, 0.5f), p(8f, 6f) to p(10f, 0.5f))
-    val arm = when (pose) {
-        KamiPose.SIT -> p(8f, 15f) to p(13f, 9f)
-        KamiPose.WAVE -> p(9f, 17f) to p(17f, 30f)
-        KamiPose.CHEER -> p(9f, 17f) to p(15f, 33f)
+    val legs = listOf(pb(-8f, 6f) to p(-10f, 0.5f), pb(8f, 6f) to p(10f, 0.5f))
+    fun arm(side: Float, angle: Float, len: Float): Pair<Offset, Offset> {
+        val sh = if (side > 0) pb(8.5f, 16f) else pb(-8.5f, 16f)
+        val a = Math.toRadians(angle.toDouble())
+        return sh to sh + Offset((side * sin(a)).toFloat() * len * u, cos(a).toFloat() * len * u) // 0° = down, canvas y grows downward
     }
-    val arm2 = if (pose == KamiPose.CHEER) p(-9f, 17f) to p(-15f, 33f) else p(-8f, 15f) to p(-12f, 9f)
+    val armR = arm(1f, j.armR, j.armLenR)
+    val armL = arm(-1f, j.armL, j.armLenL)
+    val tailRoot = pb(-8f, 10f)
     // outline pass
-    drawPath(tail, Color(0xFF2B2F36), style = Stroke(tailW + 2 * ow, cap = StrokeCap.Round, join = StrokeJoin.Round))
-    legs.forEach { (a, b) -> drawLine(Color(0xFF2B2F36), a, b, 5f * u + 2 * ow, StrokeCap.Round) }
-    drawPath(body, Color(0xFF2B2F36), style = Stroke(2 * ow))
-    drawPath(crest, Color(0xFF2B2F36), style = Stroke(2 * ow))
-    drawCircle(Color(0xFF2B2F36), hr + ow, head)
+    rotate(j.tail, tailRoot) { drawPath(tail, Outline, style = Stroke(tailW + 2 * ow, cap = StrokeCap.Round, join = StrokeJoin.Round)) }
+    legs.forEach { (a, b) -> drawLine(Outline, a, b, 5f * u + 2 * ow, StrokeCap.Round) }
+    drawPath(body, Outline, style = Stroke(2 * ow))
     // fill pass
-    drawPath(tail, KamiColors.body, style = Stroke(tailW, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    rotate(j.tail, tailRoot) { drawPath(tail, KamiColors.body, style = Stroke(tailW, cap = StrokeCap.Round, join = StrokeJoin.Round)) }
     legs.forEach { (a, b) -> drawLine(KamiColors.body, a, b, 5f * u, StrokeCap.Round) }
     drawPath(body, KamiColors.body)
     drawPath(belly, KamiColors.belly)
-    drawPath(crest, KamiColors.body)
-    drawCircle(KamiColors.body, hr, head)
-    // lighter jaw
-    clipPath(Path().apply { addOval(Rect(head, hr)) }) {
-        drawOval(KamiColors.belly, Offset(head.x - hr * 0.55f, head.y + hr * 0.38f), Size(hr * 1.5f, hr))
+    // head group tilts around the neck
+    rotate(j.headTilt, pb(5f, 26f)) {
+        drawPath(crest, Outline, style = Stroke(2 * ow))
+        drawCircle(Outline, hr + ow, head)
+        drawPath(crest, KamiColors.body)
+        drawCircle(KamiColors.body, hr, head)
+        clipPath(Path().apply { addOval(Rect(head, hr)) }) {
+            drawOval(KamiColors.belly, Offset(head.x - hr * 0.55f, head.y + hr * 0.38f), Size(hr * 1.5f, hr))
+        }
+        // turret eyes: teal ring around a white eye; a blink draws the lid over the eye
+        for (side in listOf(-1f, 1f)) {
+            val e = Offset(head.x + side * hr * 0.42f, head.y - hr * 0.12f)
+            drawCircle(Outline, 5.6f * u + ow * 0.6f, e)
+            drawCircle(KamiColors.eyeRing, 5.6f * u, e)
+            drawCircle(if (blink) KamiColors.body else Color.White, 4.1f * u, e)
+        }
+        drawFace(Offset(head.x, head.y - hr * 0.12f + 0.1f), hr * 1.1f, u * 1.05f, ex, bigEyes = true, glasses = false, blink = blink)
     }
     // scarf
-    val scarf = RoundRect(Rect(p(-9f, 27.5f), p(16f, 22.5f)), CornerRadius(2.5f * u))
-    val flap = Path().apply { moveTo(p(-6f, 24f).x, p(-6f, 24f).y); lineTo(p(-13f, 16f).x, p(-13f, 16f).y); lineTo(p(-7.5f, 15f).x, p(-7.5f, 15f).y); lineTo(p(-2f, 23f).x, p(-2f, 23f).y); close() }
-    drawPath(flap, Color(0xFF2B2F36), style = Stroke(2 * ow, join = StrokeJoin.Round)); drawPath(flap, KamiColors.scarf)
-    drawPath(Path().apply { addRoundRect(scarf) }, Color(0xFF2B2F36), style = Stroke(2 * ow)); drawPath(Path().apply { addRoundRect(scarf) }, KamiColors.scarf)
+    val scarf = RoundRect(Rect(pb(-9f, 27.5f), pb(16f, 22.5f)), CornerRadius(2.5f * u))
+    val flap = Path().apply { moveTo(pb(-6f, 24f).x, pb(-6f, 24f).y); lineTo(pb(-13f, 16f).x, pb(-13f, 16f).y); lineTo(pb(-7.5f, 15f).x, pb(-7.5f, 15f).y); lineTo(pb(-2f, 23f).x, pb(-2f, 23f).y); close() }
+    drawPath(flap, Outline, style = Stroke(2 * ow, join = StrokeJoin.Round)); drawPath(flap, KamiColors.scarf)
+    drawPath(Path().apply { addRoundRect(scarf) }, Outline, style = Stroke(2 * ow)); drawPath(Path().apply { addRoundRect(scarf) }, KamiColors.scarf)
     // arms in front
-    for ((a, b) in listOf(arm2, arm)) { drawLine(Color(0xFF2B2F36), a, b, 4.2f * u + 2 * ow, StrokeCap.Round); drawCircle(Color(0xFF2B2F36), 2.6f * u + ow, b) }
-    for ((a, b) in listOf(arm2, arm)) { drawLine(KamiColors.body, a, b, 4.2f * u, StrokeCap.Round); drawCircle(KamiColors.body, 2.6f * u, b) }
-    // turret eyes: teal ring around a white eye
-    for (side in listOf(-1f, 1f)) {
-        val e = Offset(head.x + side * hr * 0.42f, head.y - hr * 0.12f)
-        drawCircle(Color(0xFF2B2F36), 5.6f * u + ow * 0.6f, e)
-        drawCircle(KamiColors.eyeRing, 5.6f * u, e)
-        drawCircle(Color.White, 4.1f * u, e)
-    }
-    // face (pupils, brows, mouth) using the shared face, scaled to Kami's head
-    drawFace(Offset(head.x, head.y - hr * 0.12f + 0.1f), hr * 1.1f, u * 1.05f, ex, bigEyes = true, glasses = false, beard = false)
+    for ((a, b) in listOf(armL, armR)) { drawLine(Outline, a, b, 4.2f * u + 2 * ow, StrokeCap.Round); drawCircle(Outline, 2.6f * u + ow, b) }
+    for ((a, b) in listOf(armL, armR)) { drawLine(KamiColors.body, a, b, 4.2f * u, StrokeCap.Round); drawCircle(KamiColors.body, 2.6f * u, b) }
 }
+

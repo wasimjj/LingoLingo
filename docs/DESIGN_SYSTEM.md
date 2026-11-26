@@ -72,6 +72,28 @@ Expressions (7) and poses (6) are data, so outfits for professions are new param
 
 **The full expression and pose library is not produced until the owner approves the comparison sheet.**
 
+### Animation rig (`characters/Rig.kt`)
+
+Animation-friendliness is a core requirement. There is one rig for all humans and a small one for Kami. Nothing is
+built per character.
+
+| Part | How it works |
+|---|---|
+| Skeleton | Head ─[neck]─ torso ─[shoulder]─ upper arm ─[elbow]─ forearm; torso ─[hip]─ thigh ─[knee]─ shin ─ shoe |
+| `Joints` | Angles at the pivots (0° = straight down, + = outward, the same on both sides), upper-body `lean` around the hips, head tilt around the `neck`, and `bob` |
+| `Proportions` | Limb lengths and widths computed from height, build and the child flag with one formula. Slim, average, heavier and child bodies share all motion code. |
+| `Motion` | A pure function from time to `Joints`. Today: `IDLE` (breathing, head sway), `WALK` (front-view step cycle), `WAVE`. They loop seamlessly (`RigTest`). |
+| Face | Interchangeable eyes, brows and mouth chosen by `Expression`; `blinkAt` adds staggered blinks |
+| Kami | `KamiJoints`: two single-segment arms, head tilt, tail wag, body bob, blink. `KamiMotion`: `SIT`, `WAVE`, `CHEER`. |
+| Accessibility | With *Reduce motion* on, each motion shows its still key pose |
+
+- **API:** `AnimatedStickman(look, Motion.WALK)`, `StickmanFrame(look, joints = …)`, `AnimatedKami(KamiMotion.CHEER)`.
+- **No image assets:** everything is drawn with Canvas, so the cost is a few dozen draw calls per character.
+- **Still to come, after approval:** listen, talk (mouth cycle), think, celebrate and the full expression set in motion.
+  These are new `Motion` entries, not new artwork.
+- **Debug demos:** `screen=animation` plays the motions live (`t=<s>` freezes the clock), and `screen=frames` shows six
+  frames per cycle. `tools/qa/animation_capture.py` records an MP4 and looping GIFs.
+
 ## 4. Localisation rules (WP9a)
 
 - **Interface text** lives in `res/values/strings.xml`. Placeholders are numbered (`%1$s`) and counts use `<plurals>`.

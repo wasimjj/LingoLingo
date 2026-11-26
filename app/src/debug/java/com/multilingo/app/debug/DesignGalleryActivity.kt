@@ -32,7 +32,12 @@ import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.data.Settings
 import com.multilingo.app.data.ThemeMode
+import com.multilingo.app.ui.characters.AnimatedKami
+import com.multilingo.app.ui.characters.AnimatedStickman
 import com.multilingo.app.ui.characters.Cast
+import com.multilingo.app.ui.characters.KamiMotion
+import com.multilingo.app.ui.characters.Motion
+import com.multilingo.app.ui.characters.StickmanFrame
 import com.multilingo.app.ui.characters.CharacterAvatar
 import com.multilingo.app.ui.characters.Expression
 import com.multilingo.app.ui.characters.Kami
@@ -58,7 +63,8 @@ import com.multilingo.app.ui.theme.Spacing
 
 /**
  * Debug-only design previews for owner review (never in release builds; sample copy is developer text).
- * Extras: theme=light|dark, hc=true|false, screen=gallery|characters|home|map|lesson|vocab|conversation|tutor|profile.
+ * Extras: theme=light|dark, hc=true|false, screen=gallery|characters|animation|frames|home|map|lesson|vocab|conversation|tutor|profile,
+ * t=<seconds> freezes the animation clock (exact frames for screenshots).
  */
 class DesignGalleryActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,11 +73,14 @@ class DesignGalleryActivity : ComponentActivity() {
         val dark = intent.getStringExtra("theme") == "dark"
         val hc = intent.getStringExtra("hc") == "true"
         val screen = intent.getStringExtra("screen") ?: "gallery"
+        val frozen = intent.getStringExtra("t")?.toFloatOrNull()
         val settings = Settings(theme = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, highContrast = hc)
         setContent {
             MultiLingoTheme(settings) {
                 when (screen) {
                     "characters" -> CharacterSheet()
+                    "animation" -> AnimationDemo(frozen)
+                    "frames" -> FrameStrips()
                     "gallery" -> Gallery()
                     else -> ScreenPreview(screen)
                 }
@@ -169,6 +178,64 @@ private fun CharacterSheet() {
                 Kami(Modifier.size(100.dp), Expression.NEUTRAL, KamiPose.SIT)
                 Kami(Modifier.size(100.dp), Expression.HAPPY, KamiPose.WAVE)
                 Kami(Modifier.size(100.dp), Expression.SURPRISED, KamiPose.CHEER)
+            }
+        }
+    }
+}
+
+/** Live demo: one shared motion on three body types, plus Kami's own rig. [frozen] pins the clock. */
+@Composable
+private fun AnimationDemo(frozen: Float?) {
+    val s = MaterialTheme.colorScheme
+    val trio = listOf(Cast.james, Cast.david, Cast.lucas)
+    Column(
+        Modifier.fillMaxSize().background(s.background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        Text("Animation · one rig, every body type", style = MaterialTheme.typography.titleLarge, color = s.onBackground)
+        listOf(Motion.WALK to "Walk", Motion.WAVE to "Wave").forEach { (m, label) ->
+            SectionCard(label) {
+                Row(Modifier.fillMaxWidth().height(130.dp), verticalAlignment = Alignment.Bottom) {
+                    trio.forEach { AnimatedStickman(it, m, Modifier.weight(1f).height(130.dp), frozenTime = frozen) }
+                }
+                Row(Modifier.fillMaxWidth()) {
+                    listOf("James · slim, tall", "David · heavier", "Lucas · child").forEach {
+                        Text(it, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = s.onSurfaceVariant, textAlign = TextAlign.Center)
+                    }
+                }
+            }
+        }
+        SectionCard("Idle (breathing, blinking)") {
+            Row(Modifier.fillMaxWidth().height(96.dp), verticalAlignment = Alignment.Bottom) {
+                Cast.all.forEach { AnimatedStickman(it, Motion.IDLE, Modifier.weight(1f).height(96.dp), widthUnits = 46f, frozenTime = frozen) }
+            }
+        }
+        SectionCard("Kami · sit · wave · cheer") {
+            Row(Modifier.fillMaxWidth().height(96.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
+                KamiMotion.entries.forEach { AnimatedKami(it, Modifier.size(96.dp), frozenTime = frozen) }
+            }
+        }
+    }
+}
+
+/** Six evenly spaced frames of each motion, side by side: the joint movement at a glance. */
+@Composable
+private fun FrameStrips() {
+    val s = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxSize().background(s.background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        Text("Walk and wave · 6 frames per cycle", style = MaterialTheme.typography.titleLarge, color = s.onBackground)
+        listOf(Motion.WALK, Motion.WAVE).forEach { m ->
+            SectionCard(m.name.lowercase()) {
+                listOf(Cast.james, Cast.david, Cast.lucas).forEach { look ->
+                    Row(Modifier.fillMaxWidth().height(96.dp), verticalAlignment = Alignment.Bottom) {
+                        (0 until 6).forEach { k ->
+                            StickmanFrame(look, Modifier.weight(1f).height(96.dp), Expression.HAPPY, m.at(k * m.period / 6))
+                        }
+                    }
+                }
             }
         }
     }
