@@ -1,211 +1,330 @@
-# Learning engine plan (M4): learning path, word-level SRS, challenges
+# Learning engine plan — Phase 0 audit and design
 
-Status: **plan for owner approval. No code yet.** Written 2026-11-27 after auditing M2/M3.
+Status: **Phase 0 (audit and design). No code changed.** Updated 2026-11-27 with the owner's decisions D1–D12.
 
-Product principle: optimise for what learners can remember, understand and use, not for lessons completed.
+Goal: every word a learner studies enters a personal memory model and returns at the right time, in exercise formats that test real recall.
 
 ---
 
-## 1. Architecture audit: what exists and what is reused
+## 1. Audit of the current project
 
-| Area | What exists today | Reuse |
+### 1.1 Content and hierarchy
+
+| Layer | Today | Ids |
 |---|---|---|
-| Hierarchy | `Course → Level (fr.l01) → Unit (fr.l01.u1) → Lesson (fr.l01.u1.k1)` in `content/fr/levels/*.yaml`; 5 levels, 19 units, 88 lessons | **Keep every id.** Learning Path = course + enrollment; Levels stay as path sections; Unit and Lesson unchanged; Challenge is new, below Lesson |
-| Content | ~222 vocab and ~172 sentences (French only) + English overlay (gloss, tr, usage, unit title/description/tip, level goals); `review: draft_ai…published` flag; scenarios; grammar | Unit facts (lesson count, new words) computed from this content; unit outcomes need one new overlay field |
-| Exercises | `Exercise` sealed interface (`domain/Exercises.kt`): PictureSelect, SelectTranslation, Speak, MatchPairs, word-bank Translate, WriteTranslation, ListenTap, FillBlank. Each lists the `ItemRef`s it tests. `ExerciseGenerator` builds them per lesson kind | Become the first challenge *formats*; add a recall-strength tag to each |
-| Session/grading | `LessonSession`: first-try accuracy, requeue on mistake, `missed`/`mastered` item sets; `AnswerChecker` with accent/typo tolerance | Kept; it will emit per-item outcomes instead of only two sets |
-| SRS | `domain/Srs.kt`: SM-2 style (ease, interval, reps, lapses, due), one **`srs` record per item, last-writer-wins**. Applied once per session per item. "Learned" = reps ≥ 2. Daily review = due items, max 15 | Replaced behind an interface; old records migrated, never deleted |
-| Progress storage | `RecordStore` (plain SQLite, one `record` table: kind, key, JSON, tombstone, ts, dirty); `ProgressRepo` typed access; totals derived, never stored | Same store; new record kinds only, **no table migration needed** |
-| Sync | `RecordSync` ↔ `server/api/sync.py`: per-record changes, cursor pull, tombstones, merged kinds (max/OR), append-only `xp` with UUID keys (duplicates ignored) | Review history uses the proven append-only pattern |
-| UI | Home dashboard, Learn path, Lesson, Result, Vocab bank (shows SRS card), Scenarios, Tutor, Me; M3 design system + characters | Restyled/extended in Phase B, not rewritten |
+| Course | `content/fr/course.yaml` (learning language fr, explanation overlay en; ur deferred) | `fr` |
+| Level | 5 files `levels/level-0N.yaml`; each has a CEFR band, scenarios and a level test | `fr.l01`…`fr.l05` |
+| Unit | 19 units (3 + 4 + 4 + 4 + 4); each with grammar topics; title/description/tip in `i18n/en/structure.yaml` | `fr.l01.u1` |
+| Lesson | 88 lessons, all titled; kinds learn, practice, listening, speaking, review, checkpoint | `fr.l01.u1.k1` |
+| Challenge | **does not exist** | — |
+| Exercise | generated at runtime by `ExerciseGenerator` | — |
+| Items | ≈222 vocab, ≈172 sentences; IPA, syllables, examples; `review: draft_ai…published` flag | `fr.v.bonjour`, `fr.s.…` |
 
-### Gaps found (relevant to the new requirements)
+All content is compiled into packs per (course, explanation language, stage) by `tools/content/compile.py` (format 3).
 
-1. **Two devices reviewing offline lose reviews.** `srs` is one snapshot per item; the newer write replaces the other device's review.
-2. **One session = one SRS update**, with grade derived only from "first try / eventually / missed". A single correct multiple-choice answer schedules the item like a typed answer.
-3. **Reset can resurrect.** `resetProgress()` signs out and clears the phone only; the server keeps the records, so signing in again brings them back.
-4. Units have no outcomes, word counts or time estimates; no challenge level between lesson and exercise.
-5. No crossword, spelling-from-meaning, story or listening-in-context formats. Speech feedback is recogniser text only (no phoneme data).
+### 1.2 Exercises and sessions
 
----
+- `domain/Exercises.kt`: 8 types — PictureSelect, SelectTranslation, Speak, MatchPairs, Translate (word bank), WriteTranslation, ListenTap, FillBlank. Each lists the `ItemRef`s it tests.
+- `LessonSession`: first-try accuracy, wrong answers requeued, produces `missed` and `mastered` item sets.
+- `AnswerChecker`: accent/typo tolerance, notes (ACCENTS, TYPO, ALMOST…). Can already tell a spelling slip from a wrong word.
+- Speech: Android `RecognizerIntent` (transcript only). TTS is device TTS, labelled as such.
 
-## 2. Unit → Lesson → Challenge model
+### 1.3 Review data today
 
-```
-LearningPath   = (course "fr", explanation language "en", start level)   ← existing enrollment record
-  Section      = Level fr.l01 … (CEFR band, level test)                  ← existing, unchanged ids
-    Unit       fr.l01.u1                                                  ← existing
-      Lesson   fr.l01.u1.k1                                               ← existing
-        Challenge fr.l01.u1.k1.c1 …                                       ← NEW (derived ids)
-          Exercise (generated at runtime)                                 ← existing types + new ones
-```
+- `domain/Srs.kt`: SM-2 style card (interval, ease, reps, lapses, due date). Grade = GOOD if right first try, HARD if right after retry, AGAIN if missed.
+- Applied **once per finished session** to every item in it (`AppViewModel.finish`).
+- Stored as one `srs` record per (course, item) — **last writer wins**.
+- "Learned" = reps ≥ 2. Daily review = due cards, max 15.
 
-**Unit facts (computed, never typed by hand)** — by the content compiler, stored in the pack:
+### 1.4 Storage and sync
 
-| Field | Source |
-|---|---|
-| lessons | count of lessons in the unit |
-| newWords | vocab ids whose **first** appearance in course order is in this unit (re-used words are not counted twice) |
-| newPhrases | same for sentences |
-| situations | scenarios with `unlock_level` of the level and shared vocab; grammar topic titles |
-| estimatedMinutes | **hidden until measured.** Phase F computes it from real session durations (median per challenge format). Until then the UI shows nothing rather than a guess |
-| outcomes | NEW overlay field `goals` on units (list of can-do statements, e.g. "Order bread and ask the price"). Written with AI help → `draft_ai`, shown only after review, or marked draft in debug |
+- One SQLite table `record(kind, key, data JSON, deleted, ts, dirty)` (`SqliteRecordStore`, db version 1) + `meta`. Kinds: lesson, level_test, xp, srs, mistake, achievement, scenario, pref, enrollment.
+- Server `progress_record` mirrors it per profile. `sync.py` + `Merge.kt`: newer timestamp wins; progress kinds merged (max/OR); tombstones; **`xp` append-only with UUID keys (duplicates ignored)**.
+- Totals (XP, streak, stats) are derived from records, never stored.
 
-**Challenge** = one objective inside a lesson, 3–8 exercises, with its own instruction line and result.
+### 1.5 Problems found
 
-```kotlin
-data class ChallengeSpec(val id: String, val format: ChallengeFormat, val objective: Objective, val items: List<String>)
-enum class Objective { DISCOVER, UNDERSTAND, RECOGNISE, RECALL, SPELL, LISTEN, USE_IN_CONTEXT, CONVERSE, RETRIEVE }
-```
+| # | Problem | Effect |
+|---|---|---|
+| P1 | `srs` snapshot is last-writer-wins | Reviews done offline on two devices: one device's reviews are lost |
+| P2 | Grade ignores exercise type | One multiple-choice success schedules a word like a typed answer |
+| P3 | One update per session, not per day | Two lessons on the same day update a word twice |
+| P4 | `resetProgress()` signs out and clears only the phone | Signing in again brings everything back; there is no account-wide reset |
+| P5 | No challenge layer, no saved position inside a lesson | Leaving a lesson loses it |
+| P6 | Level cards show the CEFR tag next to the level number (`HomeDashboard.kt:77`, `Learn.kt:70`) | Suggests app level = CEFR level, which you asked to avoid |
+| P7 | Unit outcomes, new-word counts, situations not shown | Learner can't see what a unit gives them |
 
-- Default: a `LessonPlanner` derives challenges from the lesson kind and items (e.g. learn lesson → Discover → Understand examples → Match → Spell → Listen → Short retrieval). Deterministic ids `<lessonId>.c<n>`.
-- Optional later: authored `challenges:` list in level YAML overrides the default plan (compiler-validated).
-- Planner also mixes in due review items of the same unit (retrieval) and skips formats the learner has seen too often.
-- **Lesson completion stays the existing `lesson` record** (merged max/OR), so all M2 progress, stars and unlocks keep working. Mid-lesson resume: optional `challenge` record (merged, max) — decision D7.
+Everything else (content compiler, packs, records, sync protocol, exercise types, design system, characters) is reused.
 
 ---
 
-## 3. Word-level SRS
+## 2. Learning hierarchy
 
-### Evaluation: FSRS
+```
+Course  fr  (+ explanation language = learning path, from the enrollment record)
+└ Level   fr.l01          kept; shown as a path section. CEFR only as small "covers parts of A1" info, never as the level name
+  └ Unit    fr.l01.u1      kept
+    └ Lesson  fr.l01.u1.k1  kept; lesson record unchanged
+      └ Challenge fr.l01.u1.k1.discover   NEW, stable slug ids
+        └ Exercise                         generated, existing types + new formats
+```
 
-| Question | Finding |
-|---|---|
-| What it is | Free Spaced Repetition Scheduler, open-source (open-spaced-repetition org), used by Anki. Models each item with **difficulty, stability, retrievability**; schedules the next review when predicted recall falls to a *desired retention* (e.g. 90 %) |
-| Licence | Reference implementations are **MIT** (py-fsrs, java-fsrs on Maven Central, older Kotlin android-fsrs). One third-party Kotlin library (fsrskt) is **GPL-3 — not to be used** |
-| Maintained Kotlin library | android-fsrs is FSRS v4 and last updated 2023; a newer community FSRS-6 Kotlin port exists but its licence/maintenance is unverified |
-| Suitability | Good: works offline, deterministic, tiny (≈150 lines), language-agnostic, reviews from any exercise map to its four ratings (Again/Hard/Good/Easy). Default parameters fit the average learner; per-learner optimisation needs a few hundred reviews and is a later, optional step |
-
-**Recommendation:** port FSRS-6 scheduling into a pure-Kotlin `FsrsScheduler` (MIT, with attribution in `THIRD_PARTY_NOTICES`), no new dependency, and verify it against **golden test vectors produced with py-fsrs on the dev machine** (free, dev-only, `server/.venv`). If the port proves unreliable, the fallback is java-fsrs (MIT) as a dependency. SM-2 stays available as `Sm2Scheduler` for comparison and rollback.
+### 2.1 Challenges
 
 ```kotlin
-interface Scheduler {
-    val id: String                                    // "fsrs6", "sm2" — stored on every review event
-    fun initial(item: String): MemoryState
-    fun next(state: MemoryState, rating: Rating, at: Instant): MemoryState
-    fun retrievability(state: MemoryState, at: Instant): Double
-}
+enum class Objective { DISCOVER, RECOGNISE, RECALL, SPELL, LISTEN, CONTEXT, SPEAK, RETRIEVE }
+data class ChallengePlan(val id: String, val lessonId: String, val objective: Objective, val items: List<String>, val formats: List<String>)
 ```
 
-### Data model
+- `LessonPlanner` (pure Kotlin) turns lesson kind + items into 3–6 challenges, each with 2–6 exercises. Example for a *learn* lesson: Discover → Recognise (match) → Listen → Spell → Context → Retrieve.
+- **Ids are `<lessonId>.<objective slug>`**, not positions, so a future content change does not shift saved progress. If an objective is used twice: `.spell2`.
+- Planner input includes the learner's review history, so later lessons can add due words of the same unit into Retrieve.
+- Optional later: an authored `challenges:` list in level YAML overrides the plan (validated by the compiler).
+- Checkpoint, review and level-test lessons get one or two Retrieve challenges.
 
-**Source of truth = append-only review events**, same proven pattern as XP (UUID key, first write wins, duplicates ignored on server and phone):
+### 2.2 Challenge progress and resume
 
-```
-kind "review", key <uuid>
-{ course, item: "fr.v.bonjour", at: <ms>, day: "2026-11-27",
-  rating: again|hard|good|easy, evidence: recognition|recall|production|listening|speaking,
-  format: "spell", dir: "native→target", firstTry: true, hints: 0, ms: 4200,
-  source: lesson|review|test|story|scenario|migrated, sched: "fsrs6" }
-```
-
-**Card state is derived** by replaying an item's events in (at, key) order — identical on every device, nothing to conflict. A local, non-synced cache table holds the replay result (rebuilt any time):
-
-| Tracked (per learner × item) | From |
-|---|---|
-| first learned, last reviewed, next due, interval | replay |
-| difficulty, stability, retrievability | FSRS state |
-| consecutive successes, total successes/failures (lapses) | replay |
-| recent formats and results (last 5) | events |
-| status: `new · learning · review · relearning · mastered · suspended` | replay + mastery rule |
-
-**Mastered** requires all of: stability ≥ 21 days, ≥ 3 successful reviews on different days, and ≥ 1 successful **production** recall (typed, spelled or spoken). Seeing or selecting a word never masters it.
-
-### Rating from exercise evidence (no self-grading)
-
-| Evidence | Wrong | Correct after retry/hint | Correct first try |
+| Record | Key | Data | Sync rule |
 |---|---|---|---|
-| Recognition (MCQ, matching, picture) | Again | Hard | **Hard** for cards still learning, Good otherwise (cannot grow the interval like production) |
-| Recall / production (spell, type, fill blank, crossword) | Again | Hard | Good (Easy only if fast *and* stability already high) |
-| Listening / speaking | Again | Hard | Good — but speech-recogniser failures are logged as `ungraded`, never Again |
+| `challenge` (new) | `fr|fr.l01.u1.k1.spell` | `n`, `best`, `last` | merged like `lesson` (max/latest) |
+| `lesson_run` (new) | `fr|fr.l01.u1.k1` | `run` (uuid), `done` (challenge ids), `plan` (content version) | newer wins; tombstone on lesson completion |
 
-- At most **one scheduling review per item per day**; extra same-day results are stored (for history and analytics) but marked `sameDay`, so a 7-exercise lesson cannot push a word weeks ahead.
-- New words: first event `learning` → early reviews after ~1 day and ~3 days (FSRS short-term steps), then FSRS intervals.
-- Completing a unit **does not** change any card.
+- A challenge is saved the moment it is finished. Review evidence is saved **per exercise** as it happens (§3.4), so nothing answered is lost even if the learner quits mid-challenge.
+- Resume opens the lesson at the first challenge not in `done`. If the plan changed since (content update), already-done challenges with the same id stay done.
+- Lessons completed before this change keep their `lesson` record and count as fully done. **No migration writes** are needed for challenges.
+- XP stays awarded on lesson completion as today (keeps M2 balance); per-challenge XP is a later decision.
 
-### Review queue
+### 2.3 Unit information
 
-`ReviewQueue.build(cards, now, budget)`:
-1. Priority = lowest current retrievability first (overdue *and* at-risk), with lapses as tie-break; leeches (≥ 6 lapses) flagged for a different explanation instead of endless drilling.
-2. Interleave formats: never the same format three times in a row; choose formats by card status (new → recognition, learning → recall, review → production/context).
-3. Size from the learner's time budget; the dashboard shows "N words due".
-4. "Why is this back?" line per item from its last event: *missed 2 days ago*, *scheduled: memory fading (≈85 %)*, *new word, first check*.
+Computed by the content compiler (pack format 4; the app keeps reading format 3):
 
-### Sync, reset and multi-device
+| Shown | Source | Status |
+|---|---|---|
+| What you'll learn | unit title + description (exist) | published |
+| New words | vocab ids whose **first appearance in course order** is in this unit | computed |
+| Main grammar | unit `grammar` ids → topic titles (exist) | published |
+| After this unit you can… | NEW overlay field `goals` (list) | AI drafts are `draft_ai`. **Draft goals are hidden in release builds** until marked reviewed; shown with a "Draft" label in debug for your review |
+| Situations | scenarios unlocked at the level that share vocabulary with the unit, + optional `situations` overlay text | computed + draft |
+| Time | **not shown.** Session durations are measured (§5.4) | later |
 
-- Events never conflict (unique keys); replay makes both devices agree.
-- **Reset that sticks:** new merged record `kind "epoch", key <course>`, `{since: <ms>}` (max-merge). Replay ignores events before `since`. Reset writes the epoch and syncs it *before* signing out (or offers "reset on this phone only"). Deleted history can therefore never be resurrected by another device or a later sign-in. Same fix extends to lesson/XP reset (decision D6).
-- Server: add `review` (append-only) and `epoch` (merged max) to `Kind`; mirror the merge rule in `sync.py` and `Merge.kt`; size/rate limits; no server-side scheduling needed.
-- Volume: ~20–100 events/day; JSON rows ≈ 250 B → fine for SQLite and the existing paged sync. Old events can later be compacted into a signed snapshot if needed.
+Shown on a Unit overview screen before the first lesson, and in each unit card on the path.
 
 ---
 
-## 4. Migration without data loss
+## 3. FSRS design
 
-| Existing data | Migration |
+### 3.1 Algorithm and version
+
+- **FSRS-6**, as implemented by the reference library **py-fsrs 6.3.3** (MIT, open-spaced-repetition). Our Kotlin code is an independent implementation of the published formulas; attribution in `THIRD_PARTY_NOTICES`.
+- Default parameters w0–w20 (21 values, decay w20 = 0.1542), desired retention **0.90**, maximum interval 36500 days, stability min 0.001, difficulty clamp [1, 10].
+- Formulas used exactly as the reference: retrievability `R = (1 + F·t/S)^(−w20)` with `F = 0.9^(1/−w20) − 1`; next interval `round(S/F · (r^(1/−w20) − 1))` clamped ≥ 1; initial stability `w[G−1]`; initial difficulty `w4 − e^(w5(G−1)) + 1`; difficulty with linear damping and mean reversion (w6, w7); recall stability (w8–w10, hard penalty w15, easy bonus w16); forget stability `min(w11·D^−w12·((S+1)^w13 − 1)·e^((1−R)w14), S/e^(w17·w18))`; same-day stability (w17–w19, ≥ 1 for Hard/Good/Easy).
+- Ratings: Again 1, Hard 2, Good 3, Easy 4.
+
+### 3.2 Configuration choices (not deviations — all supported by the reference)
+
+| Setting | Our value | Why |
+|---|---|---|
+| learning steps / relearning steps | **empty** (reference allows this: cards go straight to Review) | D4: at most one scheduling update per word per day. Minute-level steps would need several same-day updates. In-lesson repetition is the exercise engine's job, not the scheduler's |
+| Fuzz | on, reference ranges (2.5–7 d ±15 %, 7–20 d ±10 %, > 20 d ±5 %) but **seeded from the review event id** | Every device replaying the same history must get the same due date. The reference uses an unseeded random; seeding is the only deviation, documented |
+| Elapsed time | whole days from the stored instants, as in the reference | — |
+| Parameter optimisation | not in this milestone; parameters stored per profile so it can be added later | needs hundreds of reviews per learner |
+
+### 3.3 Tests against the reference
+
+Golden cases copied from py-fsrs `tests/test_basic.py` (fuzz off unless stated):
+- 13 ratings G G G G G G A A G G G G G from 2022-11-29 12:30 UTC → intervals `[0, 2, 11, 46, 163, 498, 0, 0, 2, 4, 7, 12, 21]` (reference uses 1 m/10 m steps; we run this test in a "reference mode" with steps to prove the maths, plus our own vectors with empty steps).
+- A G G G G G at +0, 0, 1, 3, 8, 21 days → S ≈ 53.62691, D ≈ 6.3574867 (±1e-4).
+- 10 × Easy → D = 1.0. Same-day Hard does not reduce S. Stability never below 0.001 after 1000 Again. Maximum interval respected. Fuzz edges (interval 10 → 8…12).
+- Extra vectors with our configuration generated **once** with py-fsrs in `server/.venv` (free, dev-only) and committed as JSON fixtures, so the Android tests run without Python.
+
+### 3.4 Evidence → rating mapping (explicit layer)
+
+Each exercise produces evidence per item:
+`Evidence(item, format, strength, correct, firstTry, hint, revealed, note=TYPO/ACCENTS…, ms)`
+
+| Strength | Formats |
 |---|---|
-| `srs` records (SM-2) | Left **untouched** (read-only, allows rollback). On first launch with the new engine, each card produces one seed event `source: migrated` with a **deterministic key** `mig|<course>|<item>` (two devices migrating create the same key → no duplicate). FSRS state seeded from it: stability ≈ current interval, difficulty from ease, lapses carried over, due date kept |
-| `mistake` records | Kept as they are (notebook). Mistakes from now on also produce Again events |
-| `lesson`, `level_test`, `xp`, `achievement`, `scenario` | Unchanged. Unlocks, stars, streaks and level tests behave exactly as now |
-| Content ids | Unchanged. New: optional unit `goals` in overlays, computed unit facts in packs (pack format 3 → 4, app still reads 3) |
-| Guard | Migration is idempotent and versioned (`pref "engine"`); unit tests replay an M2 store snapshot and compare every lesson/XP/streak value before and after |
+| **production** (strong) | typed spelling from memory, write translation, crossword answer, fill-blank typed |
+| **recall** (medium) | listen-and-type, word-bank sentence build, speaking (transcript match) |
+| **recognition** (weak) | multiple choice, picture select, matching, listening selection |
 
----
+Per exercise:
 
-## 5. Challenge framework
+| Result | production | recall | recognition |
+|---|---|---|---|
+| wrong, or answer revealed | Again | Again | Again |
+| right after a hint or retry | Hard | Hard | Hard |
+| right with accent/typo note | Hard | Good | — |
+| right, first try, no hint | **Good** | Good | **Hard** |
 
-```kotlin
-interface ChallengeFormat {
-    val id: String                        // "match", "spell", "crossword", "listen-select", "complete", "story"…
-    val evidence: Evidence                // what a correct answer proves
-    val minItems: Int
-    fun canBuild(items: List<ContentItem>, ctx: LearnerContext): Boolean   // e.g. audio available, level allowed
-    fun build(items: List<ContentItem>, ctx: LearnerContext, rnd: Random): List<Exercise>
-}
-// Every Exercise reports per-item outcomes: ItemOutcome(item, correct, firstTry, hintsUsed, ms, evidence)
+- Easy is never given automatically in this milestone (only by a later explicit "too easy" button, if approved).
+- Speech-recogniser failures (no match, no audio) are `ungraded` — never Again.
+
+**Daily aggregation (D4)** — one scheduling update per word per local calendar day:
+1. Group the item's evidence by the `day` stored on each event (the device's local date when it happened, with its time zone id).
+2. Day rating = Again if any production/recall evidence failed, or if only recognition evidence exists and it failed; otherwise the **best** rating among production/recall evidence; otherwise Hard (recognition only).
+3. The update is applied at the instant of the day's **first** evidence (stable elapsed time).
+4. Words that weren't due still get the update (FSRS handles early reviews via R); repeated recognition-only days can only add "Hard" steps and can never reach Strong/Mastered (§3.5).
+
+Time zones: the day key is written once, on the device, at event time, so travel never re-sorts old history. "Due today" and daily limits use the device's current zone. Tests cover midnight, DST change and a flight across the date line.
+
+### 3.5 Learner-facing states (D5)
+
+Separate from FSRS's internal state. All derived by replay, all unit-tested:
+
+| State | Rule |
+|---|---|
+| **New** | in the vocabulary bank, no successful review yet |
+| **Learning** | ≥ 1 successful day, stability < 7 days |
+| **Review** | stability ≥ 7 days |
+| **Strong** | stability ≥ 21 days **and** ≥ 2 successful production/recall days |
+| **Mastered** | stability ≥ 90 days **and** ≥ 3 successful **production** days (on different days, ≥ 1 of them with interval ≥ 21 days) **and** no lapse in the last 2 scheduled days |
+| (lapse) | an Again day moves Strong/Mastered back to Learning or Review by stability; lapses counted |
+
+Recognition-only words stop at **Review**.
+
+### 3.6 Data model
+
+**Source of truth: append-only evidence events** (same pattern as XP).
+
+```
+record kind "review", key <uuid v4, created once on the device>
+{ c: "fr", g: 0,                         course + reset generation (§4.2)
+  item: "fr.v.bonjour",
+  at: 1764240000000, day: "2026-11-27", tz: "Europe/Paris",
+  fmt: "spell", str: "production", ok: true, first: true, hint: false, rev: false, note: "ACCENTS", ms: 4200,
+  src: "lesson|review|test|story|scenario|migrated", ctx: "fr.l01.u1.k1.spell",
+  explain: "en", alg: "fsrs6-1" }
 ```
 
-- A **registry** of formats; adding a format = one class + one Compose view + tests. Existing 8 exercise types are wrapped first.
-- Feedback rule for all formats: on a wrong answer, show a hint (first letter, gloss, audio, example) and let the learner try again; the answer is revealed only after the second miss or on request.
-- **Crossword**: generator places 5–10 due/learned words on a small grid (deterministic seed, validated: every word crosses another, no accidental words, fits 8×8 on phone). Clues from **verified** content only: gloss, or the item's example sentence with a blank (target-language clues from A2 on). Letter-reveal hint costs a "Hard". Accent-tolerant checking.
-- **Spelling**: from audio or meaning, typed with accent keyboard; grows in share as level rises.
-- **Listening selection**: TTS sentence, choose meaning or missing word, slow replay.
-- **Sentence completion**: example sentence with blank, choose then (later) type.
-- **Stories/audio stories**: Phase E (see below). **Pronunciation**: Android speech recogniser gives words, not phonemes, so feedback stays word-level and is labelled so. Phoneme-level scoring only after a free, local, tested engine is found (decision D9).
-- Every result is tagged verified course content vs AI-generated (`source` + `review` flag) so AI material never silently feeds mastery.
+- User = the profile that owns the record (server `profile_id`); learning pair = course + `explain`. Memory is per **learning item**, so switching explanation language keeps it (stated in docs).
+- **Derived cache** (local only, rebuilt from events, never synced): new table `review_card` in SQLite v2 — item, course, gen, state, FSRS state, stability, difficulty, last review, due instant, review days, lapses, successes by strength, last formats, status, `alg`. Additive `onUpgrade` (create table) — **no existing table changes**.
+- Volume: ≈ 50–200 events per active day, ≈ 250 B each. Paged sync already handles it; compaction into a signed snapshot can come later.
+- Server: add `review` to `APPEND_ONLY` and the `Kind` list, plus size limits. No schema migration (generic `progress_record`). Server never schedules; it stores and returns events.
+
+### 3.7 Module layout (no Android or server code inside the core)
+
+```
+domain/memory/   Fsrs.kt (pure maths)  Scheduler.kt (interface)  RatingMap.kt  DayAggregator.kt  MemoryState.kt  Mastery.kt
+domain/review/   ReviewQueue.kt  FormatRotation.kt
+domain/plan/     LessonPlanner.kt  DailyPlanner.kt
+data/records/    ReviewEvents.kt (record I/O)  ReviewCardCache.kt
+```
 
 ---
 
-## 6. Phased plan
+## 4. Migration and reset
 
-Each phase: inspect → explain → implement in small commits → unit tests, server tests, lint → emulator journey → light/dark screenshots (few, to spare the emulator) → roadmap/docs.
+### 4.1 Migration of existing progress (non-destructive)
 
-| Phase | Work packages (one commit each) | Depends on | Tests | Acceptance |
-|---|---|---|---|---|
-| **A** Characters | A1 Kami Concept B moved to `ui/characters` with final look; side-by-side with five humans, light/dark + short preview **for approval**. A2 human expressions/poses (listen, talk, think, celebrate). A3 Kami library (idle, wave, think, cheer + 4 moods). A4 swap app usages | Owner approves A1 before A2–A4 | RigTest (loops, limits), Reduce Motion stills, screenshot sanity | Owner sign-off; no frame jumps; 24 dp legible; Reduce Motion static |
-| **B** Path & UI | B1 compiler: unit facts + `goals` overlay field + pack v4. B2 app model `UnitInfo`, `LessonPlanner` (challenges). B3 Learning path + Unit overview screens. B4 Lesson overview (challenge list). B5 Home dashboard "what next" | A done (characters on screens) | Compiler tests (counts on fixture course), planner tests, M2 regression (all progress identical) | Counts match content; old progress unchanged; screenshots approved |
-| **C** SRS foundation | C1 `Scheduler` + `FsrsScheduler` + golden vectors from py-fsrs. C2 review events, replay, cache, mastery rule. C3 migration from SM-2. C4 server kinds `review`/`epoch` + Alembic-free (no schema change) tests. C5 reset epoch | B2 (item ids per challenge) | Scheduling (good/again/repeated/overdue), same-day rule, two-device offline merge, duplicate push, reset non-resurrection, migration equality | All tests green; no UI change except due counts |
-| **D** Review engine & formats | D1 `ChallengeFormat` registry wrapping current types + per-item outcomes. D2 spelling, listening selection, sentence completion. D3 crossword generator/validator + view. D4 Daily review session + "why it's back" | C | Format unit tests, crossword validity property tests, outcome→rating tests, emulator journey | Every exercise writes correct review events; crossword never shows invalid grids |
-| **E** Stories & context | E1 story content format (source, licence, CEFR, `draft_ai`), compiler checks. E2 story reader with highlighted words + "add to vocabulary". E3 audio stories via TTS + transcript. E4 conversation practice from course vocab, AI corrections labelled | D | Validator tests (licence required, level ≤ learner), reader tests | Only licensed, level-appropriate stories; added words enter SRS as `new` |
-| **F** Progress & adaptive day | F1 `DailyPlanner` (reviews first; new words 0–8 by review load and time budget). F2 retention progress (words remembered, at risk, mastered, per unit). F3 session-duration measurement → unit time estimates. F4 summary screen | C, D | Planner tests (heavy backlog → no new words), metric tests | Dashboard says the next action; XP/streak kept but secondary |
+| Data | What happens |
+|---|---|
+| `srs` records | **Left untouched** (rollback possible). For each, one seed event `src: migrated`, key **`mig|fr|<item>`** (same key on every device → no duplicate). Seed = FSRS state with S = old interval (min 1), D from ease (2.5 → 5, 1.3 → 9, linear), lapses copied, due kept. |
+| `mistake` | Unchanged notebook. New mistakes also create Again evidence. |
+| lesson, level_test, xp, achievement, scenario, enrollment, pref | Unchanged. |
+| Content ids | Unchanged. |
+| Guard | Versioned and idempotent (`pref "engine" = 2`). A test loads a captured M2 store, migrates twice and checks every lesson/XP/streak/stars/unlock value is identical. |
 
-Not started in any phase without approval: Urdu course content, paid services, phoneme scoring.
+### 4.2 Reset (D6)
+
+Requirement: reset a chosen course on all devices, never another course or the account, never resurrected by an offline device.
+
+**All devices** — *reset generation*:
+- New merged record `epoch`, key `<course>`, `{g: n, at}` (max-merge on both sides).
+- Every course-scoped key gets the generation: gen 0 keeps today's keys (`fr|…`), gen 1 uses `fr~1|…`; review events carry `g`.
+- Reset = write `epoch g+1` and sync it. Records of older generations are ignored everywhere. An offline device that syncs later learns the new generation; anything it recorded under the old one is ignored (explained in the confirmation dialog).
+- Nothing is deleted on the server (safe, reversible by support if needed); a later approved admin task can purge old generations.
+- Scope options in the dialog: *course progress and reviews* (default) or *reviews only*. XP history, achievements and streak are account-wide and kept (decision R2).
+
+**This phone only** — ⚠ technical conflict with D6, needs your choice (R1):
+- If the phone stays signed in, the next sync downloads the server progress again, so a "local reset" would undo itself within seconds.
+- Options:
+  - **(a, recommended)** Phone-only reset = clear this course's data on this phone **and turn off sync on this phone** (signed out). Server progress stays intact; signing in again brings it back (the dialog says so).
+  - (b) Phone-only reset only re-downloads: wipe local data and pull the server copy again (a "repair" action, not a fresh start).
+- Both explain the consequences before confirming, and require typing or tapping the course name.
 
 ---
 
-## 7. Decisions for the owner
+## 5. Review engine and daily planner
 
-| # | Decision | Recommendation |
+### 5.1 Review queue
+- Due = due instant ≤ now (device zone). Priority: lowest current R first (overdue and at-risk), then lapses, then oldest.
+- Leeches (≥ 6 lapses) are flagged; they get a different explanation/format instead of endless drilling.
+- "Why is this back?" from the last day: *missed on Tuesday*, *memory fading (≈ 85 %)*, *new word — first check*.
+
+### 5.2 Format rotation (independent from FSRS)
+Chooses a format per item from: state (New/Learning → recognition then recall; Review → recall/production; Strong → production/context), last 2 formats used for the item, recent mistakes (spelling slip → spelling again; wrong meaning → context), and available content (audio needs TTS voice for the language; picture needs emoji; context needs an example sentence). Never 3 in a row of the same format in a session.
+
+### 5.3 New formats
+- **Spelling**: type from meaning or audio; accent bar for the learning language (from `languages.yaml`); typo/accent detection from `AnswerChecker`; hint = first letter, then letter count.
+- **Matching**: warm-up and a quick mode with optional timer (off by default; recognition strength).
+- **Listening selection**: device TTS (labelled "device voice"); select or type what you heard; slow replay.
+- **Context**: fill the gap in an example sentence, choose the right expression, complete a short exchange (from scenario turns).
+- **Crossword**: 4–8 due words, generator with fixed seed; validated: every word crosses another, no unintended adjacent words, fits on a phone (≤ 9×9), unique solution under the clues. Clues = verified gloss, or the word's example sentence with the word blanked (target-language clues from level 3 on). Wrong cell feedback: mark the word, offer a letter, reveal only after 2 attempts (revealed → Again).
+
+### 5.4 Daily planner (D12)
+- Inputs: due count, time setting (5/10/15/20/30 min, user-set), new-word goal (default 5–8, user-set), today's evidence.
+- **> 40 due → 0 new words**, backlog mode ("clear 20 more to unlock new words"). ≤ 40 due → new words up to the goal within the remaining time.
+- Time is used only to **order and cap** activities, using a provisional cost per exercise until real durations exist. Measured: start/end of each challenge (active time, pauses excluded) stored as a `pref` aggregate per format; no estimate is shown until ≥ 20 samples per format exist.
+- Dashboard: reviews due, backlog, new words available, words learned today, daily goal progress, streak (smaller than retention numbers).
+
+---
+
+## 6. Stories (D10) and pronunciation (D9)
+
+- Stories: new content type `stories/*.yaml` (learning language) + overlay; fields `level`, `source: original`, `licence`, `review` flag, vocab ids used. Compiler rejects unknown vocab above the learner's level beyond a small allowance, and any external source without a recorded compatible licence. Stories I write are AI-written → `draft_ai`, shown in debug for your review first.
+- Reader: highlighted course words → tap for meaning + device-voice audio → "add to my words" creates a **New** entry and an encounter event (`src: story`, recognition, never more than Hard).
+- Pronunciation: three clearly separate UI labels — *Listen (device voice)*, *Speech recognised as "…"*, and no "pronunciation score" anywhere. Word-level result only: which words were recognised. Interface `PronunciationAssessor` reserved for future phoneme engines.
+
+---
+
+## 7. Kami and visuals (D1)
+
+Concept B goes into `ui/characters` (two big eyes, curled tail, casque hint, mood colour), sharing the timing system with the five humans. Roles: lesson intro, review reminder, progress, achievements, encouragement, mistake explanations — small, never covering exercise content. Reduce Motion gives still poses.
+
+---
+
+## 8. Phases, work packages and acceptance
+
+One commit per package; after each: Android unit tests, server tests, lint, a short emulator journey with few launches.
+
+| Phase | Packages | Key tests | Done when |
+|---|---|---|---|
+| **1 Hierarchy** | 1a compiler: unit facts, `goals`, pack v4 · 1b `LessonPlanner` + challenge ids · 1c `challenge`/`lesson_run` records + server kinds · 1d lesson flow by challenge + resume · 1e Unit overview + path (levels as sections, CEFR as info) | multiple units/lessons/challenges, resume after quit/restart, ids stable, M2 progress identical | Light/dark screenshots approved |
+| **2 FSRS** | 2a `Fsrs` + golden tests · 2b rating map + day aggregator · 2c events, cache, mastery states · 2d SM-2 migration · 2e sync (`review` append-only) · 2f reset generations + both resets | reference cases, ratings by evidence, one update/day, time zones, offline two-device replay, duplicate push, reset non-resurrection, other course untouched | All green; due counts visible |
+| **3 Review engine** | 3a format registry wrapping 8 types · 3b spelling, matching quick mode, listening selection, context · 3c crossword · 3d review queue + rotation + "why back" | format tests, crossword validity (property tests), rotation never repeats 3× | Review session on emulator |
+| **4 Daily planner** | 4a planner + settings · 4b dashboard · 4c time measurement | 5–8 default, configurable, > 40 → 0, empty queue, time setting | Dashboard approved |
+| **5 Stories** | 5a format + validator · 5b reader + add word · 5c 3–5 original A1 stories (draft) | vocab links, licence rule, level rule | Owner review of drafts |
+| **6 Pronunciation + Kami** | 6a word-level feedback labels · 6b Kami B final + library · 6c human expression/pose library | Rig tests, Reduce Motion | Owner sign-off |
+| **7 QA** | full journeys, offline/resume, resets on 2 emulator profiles, RTL pseudo-locale, accessibility, clean checkout build | — | Report |
+
+Order note: Kami moved to Phase 6 as in your brief; human/Kami expression work does not block phases 1–5.
+
+---
+
+## 9. Risks to existing progress
+
+| Risk | Mitigation |
+|---|---|
+| Losing M2 progress in migration | No existing record is modified or deleted; seed events only; before/after equality test |
+| Duplicate events from retries | UUID created once; server and phone ignore known keys (as XP today) |
+| Old app versions on another device writing `srs` | Still accepted; new engine re-seeds only items without events |
+| Reset hitting another course | Generation is per course; tests assert other course records unchanged |
+| Reset undone by an offline device | Generation filter; covered by test |
+| Clock skew between devices | Ordering by (at, key); day key stored at event time; FSRS uses whole days |
+| Event volume | Paged sync; local cache; compaction later |
+| Lessons getting longer | Planner caps exercises per lesson at today's average (+20 %) |
+| Emulator overload | Few launches; screenshots only at phase ends |
+
+---
+
+## 10. Questions before Phase 1
+
+| # | Question | Recommendation |
 |---|---|---|
-| D1 | Approve Kami Concept B (Big-Eyed Buddy) as the base, keeping chameleon cues (curled tail, casque hint, colour shift) | Yes |
-| D2 | FSRS-6 ported in-house (MIT, tested against py-fsrs) vs java-fsrs dependency | In-house port |
-| D3 | Desired retention | 90 % (fewer reviews: 85 %) |
-| D4 | Rating rules in §3 (recognition can't push intervals like production; one scheduling review per item per day) | Approve as written |
-| D5 | Mastery rule (stability ≥ 21 d, 3 successes on different days, ≥ 1 production) | Approve |
-| D6 | Reset: synced "epoch" so reset applies on all devices, plus a "this phone only" option | Yes, including lessons/XP |
-| D7 | Save progress per challenge (resume mid-lesson) | Yes, small merged record |
-| D8 | Unit outcomes written with AI help as `draft_ai` for owner review; time estimate hidden until measured | Yes |
-| D9 | Pronunciation: word-level feedback only for now; research free local phoneme engines later | Yes |
-| D10 | Stories: start with adapted, self-written (`draft_ai`→reviewed) stories; authentic material only with a compatible licence (e.g. CC BY) recorded per story | Yes |
-| D11 | Keep "Level" visible as path sections (with CEFR), Units as the main cards | Yes |
-| D12 | New-word budget per day (default 5–8, 0 when > 40 reviews due) and a daily time setting (5/10/15/20 min) | Yes |
+| R1 | "This phone only" reset meaning (conflict in §4.2) | (a) clear this course here and turn off sync on this phone |
+| R2 | Should "all devices" reset also remove XP, streak and achievements? | No — keep account history; reset course progress and reviews |
+| R3 | Mastery thresholds (§3.5: Strong 21 d, Mastered 90 d + 3 production days) | Approve |
+| R4 | Recognition-only first-try success = Hard (§3.4) | Approve |
+| R5 | Show draft unit goals only in debug builds until reviewed | Yes |
+| R6 | CEFR shown as small info ("covers parts of A1") instead of a tag beside the level | Yes |

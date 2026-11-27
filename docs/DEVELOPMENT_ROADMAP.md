@@ -116,10 +116,10 @@ approval of the comparison sheet.
   - `tools/qa/locale_check.py` switches to `en-XA` on the emulator, restarts the app, and checks that course data and
     progress are unchanged.
 
-### M3+ — Learning path, word-level SRS and challenges · XL · plan awaiting owner approval
+### M3+ — Learning path, FSRS review system and challenges · XL · Phase 0 plan awaiting owner review
 - Full plan, audit, data models, migration and decisions: [LEARNING_ENGINE_PLAN.md](LEARNING_ENGINE_PLAN.md).
-- Phases: A characters (Kami Concept B) → B learning path, units, lessons, challenges → C FSRS review events and
-  sync → D challenge formats and daily review → E stories and context → F adaptive daily flow and retention progress.
+- Decisions D1–D12 confirmed 2026-11-27. Phases: 1 hierarchy and challenge resume → 2 FSRS-6 → 3 review engine →
+  4 daily planner → 5 stories → 6 pronunciation and Kami B → 7 QA. Open questions R1–R6 in the plan.
 - Nothing implemented yet; existing ids, records and M2 progress stay unchanged.
 
 ### M4 — AI tutor · L
