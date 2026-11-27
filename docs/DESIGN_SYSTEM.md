@@ -82,9 +82,11 @@ built per character.
 | Skeleton | Head ─[neck]─ torso ─[shoulder]─ upper arm ─[elbow]─ forearm; torso ─[hip]─ thigh ─[knee]─ shin ─ shoe |
 | `Joints` | Angles at the pivots (0° = straight down, + = outward, the same on both sides), upper-body `lean` around the hips, head tilt around the `neck`, and `bob` |
 | `Proportions` | Limb lengths and widths computed from height, build and the child flag with one formula. Slim, average, heavier and child bodies share all motion code. |
-| `Motion` | A pure function from time to `Joints`. Today: `IDLE` (breathing, head sway), `WALK` (front-view step cycle), `WAVE`. They loop seamlessly (`RigTest`). |
+| `Motion` | A pure function from time to `Joints`. Today: `IDLE` (breathing, weight shift, head sway), `WALK` (front-view step cycle), `WAVE`. They loop seamlessly (`RigTest`). |
+| Natural movement | Linked parts follow each other with small delays (forearm after upper arm, head after body), and lifts ease in and out. Every term is a whole number of cycles per loop, so there is no jump when the loop restarts. |
+| `MotionStyle` | Amplitudes per body, derived from the look: heavier bodies sway and settle more; children bounce and swing more. The code and timing are the same for everyone. |
 | Face | Interchangeable eyes, brows and mouth chosen by `Expression`; `blinkAt` adds staggered blinks |
-| Kami | `KamiJoints`: two single-segment arms, head tilt, tail wag, body bob, blink. `KamiMotion`: `SIT`, `WAVE`, `CHEER`. |
+| Kami (current, **not final**) | `KamiJoints`: two single-segment arms, head tilt, tail wag, body bob, blink. `KamiMotion`: `SIT`, `WAVE`, `CHEER`. Being redesigned (below). |
 | Accessibility | With *Reduce motion* on, each motion shows its still key pose |
 
 - **API:** `AnimatedStickman(look, Motion.WALK)`, `StickmanFrame(look, joints = …)`, `AnimatedKami(KamiMotion.CHEER)`.
@@ -93,6 +95,23 @@ built per character.
   These are new `Motion` entries, not new artwork.
 - **Debug demos:** `screen=animation` plays the motions live (`t=<s>` freezes the clock), and `screen=frames` shows six
   frames per cycle. `tools/qa/animation_capture.py` records an MP4 and looping GIFs.
+
+### Kami redesign: three concepts (owner review, debug builds only)
+
+The owner asked for a stronger mascot. Three concepts are in `debug/KamiConcepts.kt`. They share one small pose
+model (`KamiPose`: bob, squash and stretch, head tilt, gaze, eyelids, two arms, tail wag) and three animations
+(`KamiAnim`: an idle with breathing, glances, blinks and a trailing tail; a wave; a cheer with crouch, jump and land).
+Each concept has only its own drawing. Moods: happy, encouraging, curious, confused.
+
+| Concept | Look | Strengths | Risks |
+|---|---|---|---|
+| A · Classic | 3/4 view; violet and teal; apricot head crest; two big eyes; curled tail | Keeps today's identity, simplified | Busiest silhouette of the three |
+| B · Big-eyed | Front-facing; large head and very large eyes; casque bumps; colour shifts with mood (a chameleon trait) | Clearest expressions; readable at 24 dp | Less obviously a chameleon from far away |
+| C · Minimal | Flat profile without outlines, in app blue; one apricot-ringed eye; casque; spiral tail | Fits the professional UI; logo-like | Less expressive; one eye limits emotion |
+
+- **Review screens:** `screen=kami` (all three beside the people, with avatars at 24, 40 and 56 dp and the moods) and
+  `screen=kamianim&concept=A|B|C`.
+- **Next:** the chosen concept moves to `ui/characters` and replaces the current Kami.
 
 ## 4. Localisation rules (WP9a)
 

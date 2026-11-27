@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -37,6 +39,7 @@ import com.multilingo.app.ui.characters.AnimatedStickman
 import com.multilingo.app.ui.characters.Cast
 import com.multilingo.app.ui.characters.KamiMotion
 import com.multilingo.app.ui.characters.Motion
+import com.multilingo.app.ui.characters.MotionStyle
 import com.multilingo.app.ui.characters.StickmanFrame
 import com.multilingo.app.ui.characters.CharacterAvatar
 import com.multilingo.app.ui.characters.Expression
@@ -63,7 +66,7 @@ import com.multilingo.app.ui.theme.Spacing
 
 /**
  * Debug-only design previews for owner review (never in release builds; sample copy is developer text).
- * Extras: theme=light|dark, hc=true|false, screen=gallery|characters|animation|frames|home|map|lesson|vocab|conversation|tutor|profile,
+ * Extras: theme=light|dark, hc=true|false, screen=gallery|characters|animation|frames|kami|kamianim (concept=A|B|C)|home|map|lesson|vocab|conversation|tutor|profile,
  * t=<seconds> freezes the animation clock (exact frames for screenshots).
  */
 class DesignGalleryActivity : ComponentActivity() {
@@ -74,6 +77,7 @@ class DesignGalleryActivity : ComponentActivity() {
         val hc = intent.getStringExtra("hc") == "true"
         val screen = intent.getStringExtra("screen") ?: "gallery"
         val frozen = intent.getStringExtra("t")?.toFloatOrNull()
+        val concept = when (intent.getStringExtra("concept")) { "B" -> KamiConcept.BIG_EYES; "C" -> KamiConcept.MINIMAL; else -> KamiConcept.CLASSIC }
         val settings = Settings(theme = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, highContrast = hc)
         setContent {
             MultiLingoTheme(settings) {
@@ -81,6 +85,8 @@ class DesignGalleryActivity : ComponentActivity() {
                     "characters" -> CharacterSheet()
                     "animation" -> AnimationDemo(frozen)
                     "frames" -> FrameStrips()
+                    "kami" -> KamiComparison(frozen)
+                    "kamianim" -> KamiConceptDemo(concept, frozen)
                     "gallery" -> Gallery()
                     else -> ScreenPreview(screen)
                 }
@@ -232,10 +238,68 @@ private fun FrameStrips() {
                 listOf(Cast.james, Cast.david, Cast.lucas).forEach { look ->
                     Row(Modifier.fillMaxWidth().height(96.dp), verticalAlignment = Alignment.Bottom) {
                         (0 until 6).forEach { k ->
-                            StickmanFrame(look, Modifier.weight(1f).height(96.dp), Expression.HAPPY, m.at(k * m.period / 6))
+                            StickmanFrame(look, Modifier.weight(1f).height(96.dp), Expression.HAPPY, m.at(k * m.period / 6, MotionStyle.of(look)))
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** All three Kami concepts beside the people at the same scale, at avatar sizes, and in four moods. */
+@Composable
+private fun KamiComparison(frozen: Float?) {
+    val s = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxSize().background(s.background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        Text("Kami · three concepts", style = MaterialTheme.typography.titleLarge, color = s.onBackground)
+        KamiConcept.entries.forEach { c ->
+            SectionCard {
+                Text(c.title, style = MaterialTheme.typography.titleSmall, color = s.onSurface)
+                Text(c.note, style = MaterialTheme.typography.labelSmall, color = s.onSurfaceVariant)
+                // Same scale as the people: 116 rig units per box height.
+                Row(Modifier.fillMaxWidth().height(92.dp), verticalAlignment = Alignment.Bottom) {
+                    Cast.all.forEach { StickmanFrame(it, Modifier.weight(1f).height(92.dp), Expression.HAPPY, widthUnits = 46f) }
+                    KamiConceptFigure(c, Modifier.weight(1.3f).height(92.dp), anim = KamiAnim.IDLE, frozen = frozen, units = 116f)
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    listOf(24.dp, 40.dp, 56.dp).forEach { KamiConceptAvatar(c, it, background = s.tertiaryContainer) }
+                    Spacer(Modifier.width(Spacing.s))
+                    KamiMood.entries.forEach { KamiConceptAvatar(c, 40.dp, it, background = s.surfaceVariant) }
+                }
+            }
+        }
+        Text("Avatars at 24 · 40 · 56 dp, then moods: happy · encouraging · curious · confused", style = MaterialTheme.typography.labelSmall, color = s.onSurfaceVariant)
+    }
+}
+
+/** One concept large: idle, wave and cheer animated, and the four moods. */
+@Composable
+private fun KamiConceptDemo(c: KamiConcept, frozen: Float?) {
+    val s = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxSize().background(s.background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        Text(c.title, style = MaterialTheme.typography.titleLarge, color = s.onBackground)
+        SectionCard("Idle · wave · cheer") {
+            Row(Modifier.fillMaxWidth().height(150.dp), verticalAlignment = Alignment.Bottom) {
+                KamiAnim.entries.forEach { KamiConceptFigure(c, Modifier.weight(1f).height(150.dp), anim = it, frozen = frozen) }
+            }
+        }
+        SectionCard("Moods · happy · encouraging · curious · confused") {
+            Row(Modifier.fillMaxWidth().height(110.dp), verticalAlignment = Alignment.Bottom) {
+                KamiMood.entries.forEach { KamiConceptFigure(c, Modifier.weight(1f).height(110.dp), mood = it, anim = KamiAnim.IDLE, frozen = frozen) }
+            }
+        }
+        SectionCard("Beside the people (same scale)") {
+            Row(Modifier.fillMaxWidth().height(120.dp), verticalAlignment = Alignment.Bottom) {
+                listOf(Cast.sarah, Cast.lucas).forEach { AnimatedStickman(it, Motion.IDLE, Modifier.weight(1f).height(120.dp), widthUnits = 46f, frozenTime = frozen) }
+                KamiConceptFigure(c, Modifier.weight(1.2f).height(120.dp), anim = KamiAnim.WAVE, frozen = frozen, units = 116f)
+                AnimatedStickman(Cast.david, Motion.WAVE, Modifier.weight(1.2f).height(120.dp), frozenTime = frozen)
             }
         }
     }

@@ -83,7 +83,8 @@ approval of the comparison sheet.
 | 1 | WP1 Serious M2 fixes (monotonic sync merge, QA isolation, scenario XP) | ✅ `8a3e563` | two-device merge tests |
 | 2 | WP2 Design system (light/dark tokens, components, contrast test) | ✅ code; previews shown | `ThemeContrastTest`, `docs/design-preview/` |
 | 3 | WP9a Localisation foundation | ✅ | see below |
-| 4 | WP5 Stickman comparison sheet + Kami | ⏳ **waiting for owner approval** | `docs/design-preview/characters.jpg` |
+| 4 | WP5 Stickman comparison sheet + shared rig | Humans provisionally approved (keep the shared rig); motions made more natural | `characters.jpg`, `RigTest` |
+| 4b | WP5 Kami redesign: 3 concepts | ⏳ **waiting for owner choice** | `screen=kami` / `kamianim` |
 | 5 | WP5 Expression and pose library | blocked on approval | — |
 | 6 | WP3 Home dashboard redesign | next | — |
 | 7 | WP4 Learning map and level progression | — | — |
