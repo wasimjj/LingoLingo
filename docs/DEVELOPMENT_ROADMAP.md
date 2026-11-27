@@ -116,6 +116,12 @@ approval of the comparison sheet.
   - `tools/qa/locale_check.py` switches to `en-XA` on the emulator, restarts the app, and checks that course data and
     progress are unchanged.
 
+### M3+ — Learning path, word-level SRS and challenges · XL · plan awaiting owner approval
+- Full plan, audit, data models, migration and decisions: [LEARNING_ENGINE_PLAN.md](LEARNING_ENGINE_PLAN.md).
+- Phases: A characters (Kami Concept B) → B learning path, units, lessons, challenges → C FSRS review events and
+  sync → D challenge formats and daily review → E stories and context → F adaptive daily flow and retention progress.
+- Nothing implemented yet; existing ids, records and M2 progress stay unchanged.
+
 ### M4 — AI tutor · L
 - **Chat tutor.** Text, voice messages and live voice. Learning, immersion and interview modes.
 - **Personalization.** Learner memory, corrections fed into the notebook, personalized exercises and next-lesson recommendations.
