@@ -138,6 +138,8 @@ fr.l01.u1:
 - Only `reviewed` and `published` outcomes may appear in release builds. `compile.py --release` leaves the others out of the packs completely; debug builds may show drafts marked as unapproved.
 - Packs carry `outcomes: [{text, review}]` for levels and units. The level's plain `goals` list (read by older app versions) holds approved outcomes only.
 - `compile.py --report` lists every outcome still waiting for review.
+- Release builds compile their own packs (`content-packs/release`, pack header `release: true`). Gradle then runs `compile.py --verify-release` on the folder it bundles and fails the build on any unapproved outcome. The app also drops unapproved outcomes from every pack it loads in a release build. A production server must serve `content-packs/release`, not the development packs in `content-packs/build`.
+- A level with no grammar topics has no CEFR coverage (`coverage: []`). The app then shows no CEFR label for it.
 
 ## Computed unit and level facts
 
@@ -153,7 +155,7 @@ The compiler warns when a level's hand-written `cefr` band is not among its comp
 
 ## Validation
 
-`server\.venv\Scripts\python tools\content\compile.py [--check] [--report] [--release]`
+`server\.venv\Scripts\python tools\content\compile.py [--check] [--report] [--release] [--verify-release DIR]`
 
 | Rule | Severity |
 |---|---|

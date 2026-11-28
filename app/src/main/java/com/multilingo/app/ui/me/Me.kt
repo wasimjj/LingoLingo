@@ -109,12 +109,14 @@ fun ProgressScreen(vm: AppViewModel, onBack: () -> Unit) {
         SectionCard(stringResource(R.string.progress_cefr)) {
             val prog = vm.progression
             val state = vm.courseState()
-            a.levels.groupBy { it.cefr.substringBefore('.') }.forEach { (band, levels) ->
+            val classified = a.levels.filter { it.coverage.isNotEmpty() } // no grammar data = no CEFR claim
+            if (classified.isEmpty()) Text(stringResource(R.string.progress_cefr_unavailable))
+            classified.groupBy { it.cefr.substringBefore('.') }.forEach { (band, levels) ->
                 val done = levels.count { prog?.levelCompleted(it.ordinal, state) == true }
                 Text(plural(R.plurals.progress_band, levels.size, band, done, levels.size), style = MaterialTheme.typography.titleSmall)
                 ProgressBar(done.toFloat() / levels.size, color = app.success, height = 10.dp)
             }
-            Text(stringResource(R.string.progress_cefr_note),
+            if (classified.isNotEmpty()) Text(stringResource(R.string.progress_cefr_note),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         SectionCard(stringResource(R.string.progress_achievements, unlocked.size, Achievements.all.size)) {

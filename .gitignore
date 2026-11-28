@@ -30,6 +30,7 @@ comfyui*.log
 *.bin
 assets-src/
 content-packs/build/
+content-packs/release/
 
 # Python
 __pycache__/

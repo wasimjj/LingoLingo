@@ -323,3 +323,45 @@ def test_real_course_unit_facts_and_cefr_coverage():
     assert lvl2["id"] == "fr.l02" and lvl2["cefr"] == "A1.1" and len(lvl2["units"]) == 4
     first_v, _ = fr.first_units()
     assert set(first_v) == {v for lv in fr.levels for u in lv["units"] for k in u["lessons"] for v in k.get("vocab", [])}
+
+
+def test_release_check_rejects_drafts_and_debug_packs(content, tmp_path):
+    """The release build gate: a debug pack, a draft outcome or an unapproved goal string fails it; a --release pack passes."""
+    goals = [{"text": "Greet people", "review": "draft_ai"}, {"text": "Say goodbye", "review": "reviewed"}]
+    make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units(goals_u1=goals, goals_level=goals)},
+                level=_two_unit_level(), grammar=_grammar())
+    _, dev = _pack(content, tmp_path, name="dev")
+    _, rel = _pack(content, tmp_path, release=True, name="rel")
+    assert dev["pack"]["release"] is False and rel["pack"]["release"] is True
+    assert cc.verify_release(tmp_path / "rel") == []
+    assert cc.main(["--verify-release", str(tmp_path / "rel")]) == 0
+    problems = "\n".join(cc.verify_release(tmp_path / "dev"))
+    assert "not built with --release" in problems
+    assert "fr.l01: outcome in state 'draft_ai': Greet people" in problems
+    assert "fr.l01.u1: outcome in state 'draft_ai': Greet people" in problems
+    assert cc.main(["--verify-release", str(tmp_path / "dev")]) == 1
+    # A hand-edited release pack that smuggles a draft back in (as an outcome or as a plain goal string) is caught too.
+    f = tmp_path / "rel" / "fr-en-s01.json"
+    tampered = json.loads(f.read_text(encoding="utf-8"))
+    tampered["levels"][0]["goals"].append("Greet people")
+    tampered["levels"][0]["units"][1]["outcomes"] = [{"text": "Count", "review": "draft_human"}]
+    f.write_text(json.dumps(tampered), encoding="utf-8")
+    problems = "\n".join(cc.verify_release(tmp_path / "rel"))
+    assert "goal without an approved outcome: Greet people" in problems and "state 'draft_human': Count" in problems
+    assert cc.verify_release(tmp_path / "missing") != []  # an empty or missing folder is never a valid release
+
+
+def test_levels_without_grammar_report_cefr_coverage_as_unavailable():
+    """The de/es demo courses teach no grammar topics: coverage is empty (unavailable), never derived from the label."""
+    rep, loaded = cc.Report(), []
+    cc.compile_all(REPO / "content", None, rep, loaded=loaded)
+    for cid in ("de", "es"):
+        c = next(x for x in loaded if x.id == cid)
+        assert c.grammar == {} and all(c.level_coverage(lv) == [] for lv in c.levels)
+        assert all(lv["cefr"] in cc.CEFR for lv in c.levels)  # the hand-written label exists but is not used as coverage
+    unavailable = [w for w in rep.warnings if "CEFR coverage unavailable" in w]
+    assert sorted(w.split(":")[0] for w in unavailable) == [
+        "de/levels/level-01.yaml", "de/levels/level-02.yaml",
+        "es/levels/level-01.yaml", "es/levels/level-02.yaml", "es/levels/level-03.yaml"]
+    table = cc.coverage_markdown(loaded)
+    assert "| 1 | Pre-A1 | — | Unavailable (no grammar topics; no CEFR line) |" in table

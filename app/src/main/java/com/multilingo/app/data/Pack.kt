@@ -2,6 +2,7 @@ package com.multilingo.app.data
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Locale
 
 /**
  * A compiled content pack (format 3): one course (learning language) for one explanation language and
@@ -37,7 +38,10 @@ data class LevelPack(
     val cefr: String,
     val title: String,
     val description: String?,
-    val goals: List<String>,
+    /** What the learner will be able to do, with its review state. Release builds only ever hold approved ones. */
+    val outcomes: List<Outcome>,
+    /** CEFR bands of the grammar the level teaches. Empty = unavailable: never replaced by the hand-written [cefr]. */
+    val coverage: List<String>,
     val units: List<UnitPack>,
     val scenarios: List<String>,
     val test: LevelTest,
@@ -52,7 +56,35 @@ data class UnitPack(
     val tip: String?,
     val grammar: List<String>,
     val lessons: List<LessonPack>,
+    val outcomes: List<Outcome>,
+    /** Items that appear for the first time in the course in this unit. */
+    val newVocab: List<String>,
+    val newSentences: List<String>,
+    /** Scenarios of the level that use the unit's words. */
+    val situations: List<String>,
 )
+
+/** Who has checked a learning outcome. An unknown or missing state counts as an unreviewed draft. */
+enum class ReviewState(val approved: Boolean) {
+    DRAFT_AI(false), DRAFT_HUMAN(false), REVIEWED(true), PUBLISHED(true);
+
+    companion object {
+        fun of(code: String?): ReviewState = entries.firstOrNull { it.name.lowercase(Locale.ROOT) == code } ?: DRAFT_AI
+    }
+}
+
+data class Outcome(val text: String, val review: ReviewState)
+
+/** The rule that keeps unapproved outcomes away from learners: only builds that allow drafts may hold them. */
+object OutcomeFilter {
+    fun apply(pack: CoursePack, allowDrafts: Boolean): CoursePack = if (allowDrafts) pack else pack.copy(
+        levels = pack.levels.map { l ->
+            l.copy(outcomes = approved(l.outcomes), units = l.units.map { it.copy(outcomes = approved(it.outcomes)) })
+        },
+    )
+
+    private fun approved(all: List<Outcome>) = all.filter { it.review.approved }
+}
 
 enum class LessonKind { LEARN, PRACTICE, LISTENING, SPEAKING, REVIEW, CHECKPOINT }
 
@@ -156,7 +188,8 @@ object PackParser {
         return LevelPack(
             id = l.getString("id"), ordinal = l.getInt("ordinal"), stage = l.getInt("stage"), cefr = l.optString("cefr"),
             title = l.str("title") ?: l.getString("id"), description = l.str("description"),
-            goals = l.optJSONArray("goals").strings(),
+            outcomes = levelOutcomes(l),
+            coverage = l.optJSONArray("coverage").strings(),
             units = l.getJSONArray("units").objects().map { u ->
                 UnitPack(
                     id = u.getString("id"), title = u.str("title") ?: u.getString("id"), description = u.str("description"),
@@ -168,12 +201,24 @@ object PackParser {
                             title = k.str("title"), vocab = k.optJSONArray("vocab").strings(), sentences = k.optJSONArray("sentences").strings(),
                         )
                     },
+                    outcomes = outcomes(u.optJSONArray("outcomes")),
+                    newVocab = u.optJSONArray("new_vocab").strings(),
+                    newSentences = u.optJSONArray("new_sentences").strings(),
+                    situations = u.optJSONArray("situations").strings(),
                 )
             },
             scenarios = l.optJSONArray("scenarios").strings(),
             test = LevelTest(test.optInt("pass_mark", 80), test.optJSONArray("vocab").strings(), test.optJSONArray("sentences").strings()),
         )
     }
+
+    private fun outcomes(a: JSONArray?): List<Outcome> =
+        a?.objects().orEmpty().mapNotNull { o -> o.str("text")?.let { Outcome(it, ReviewState.of(o.str("review"))) } }
+
+    /** Packs built before review states existed have plain `goals` only. Nobody approved those, so they are drafts. */
+    private fun levelOutcomes(l: JSONObject): List<Outcome> =
+        if (l.has("outcomes")) outcomes(l.optJSONArray("outcomes"))
+        else l.optJSONArray("goals").strings().map { Outcome(it, ReviewState.DRAFT_AI) }
 
     private fun scenario(id: String, s: JSONObject) = ScenarioPack(
         id = id, category = s.optString("category"), cefr = s.optString("cefr"), unlockLevel = s.optInt("unlock_level", 1),

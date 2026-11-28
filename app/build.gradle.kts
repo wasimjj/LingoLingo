@@ -57,8 +57,41 @@ val bundleContentPacks by tasks.registering(Copy::class) {
     into(packsDir.map { it.dir("packs") })
     includeEmptyDirs = false
 }
-android.sourceSets["main"].assets.srcDir(packsDir)
-tasks.named("preBuild") { dependsOn(bundleContentPacks) }
+// Debug builds bundle the development packs, which include draft learning outcomes (labelled as drafts in the app).
+android.sourceSets["debug"].assets.srcDir(packsDir)
+
+// Release builds never reuse those: they compile their own packs with --release, and the build fails if the exact folder
+// being bundled contains a pack not built in release mode, or any outcome that is not Reviewed or Published.
+val python: String = listOf("server/.venv/Scripts/python.exe", "server/.venv/bin/python")
+    .map { rootProject.file(it) }.firstOrNull { it.exists() }?.path ?: "python"
+val compiler: String = rootProject.file("tools/content/compile.py").path
+val releaseSrc = rootProject.file("content-packs/release")
+val releasePacksDir = layout.buildDirectory.dir("generated/packs-release")
+val compileReleasePacks by tasks.registering(Exec::class) {
+    workingDir = rootProject.projectDir
+    commandLine(python, compiler, "--release", "--quiet", "--out", releaseSrc.path)
+}
+val bundleReleasePacks by tasks.registering(Sync::class) {
+    dependsOn(compileReleasePacks)
+    from(releaseSrc) { include("*.json") }
+    from(rootProject.file("content")) { include("*/v1-map.json"); eachFile { path = "packs/v1-map-" + file.parentFile.name + ".json" } }
+    eachFile { if (!path.startsWith("packs/")) path = "packs/$path" }
+    into(releasePacksDir)
+    includeEmptyDirs = false
+}
+val verifyReleasePacks by tasks.registering(Exec::class) {
+    dependsOn(bundleReleasePacks)
+    workingDir = rootProject.projectDir
+    commandLine(python, compiler, "--verify-release", releasePacksDir.get().dir("packs").asFile.path)
+}
+android.sourceSets["release"].assets.srcDir(releasePacksDir)
+
+tasks.configureEach {
+    when (name) {
+        "preDebugBuild" -> dependsOn(bundleContentPacks)
+        "preReleaseBuild" -> dependsOn(verifyReleasePacks)
+    }
+}
 
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2024.09.03")

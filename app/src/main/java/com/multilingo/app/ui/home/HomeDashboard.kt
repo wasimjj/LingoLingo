@@ -74,7 +74,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                     val lesson = a.course.lesson(next.lessonId)
                     val level = a.levels.first { it.ordinal == next.levelOrdinal }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                        Tag(stringResource(R.string.tag_level, level.ordinal)); Tag(level.cefr)
+                        Tag(stringResource(R.string.tag_level, level.ordinal)); if (level.coverage.isNotEmpty()) Tag(level.cefr)
                     }
                     Text(lesson?.title ?: "", style = MaterialTheme.typography.titleLarge)
                     Text(level.title, color = MaterialTheme.colorScheme.onSurfaceVariant)

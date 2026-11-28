@@ -1,6 +1,7 @@
 package com.multilingo.app.data
 
 import android.content.Context
+import com.multilingo.app.BuildConfig
 import com.multilingo.app.data.records.V1Map
 import org.json.JSONArray
 import org.json.JSONObject
@@ -54,6 +55,8 @@ class PackRepository(private val context: Context) {
             .filter { it.getString("course") == courseId && it.getString("explain") == explain }
             .sortedBy { it.optInt("stage") }
             .map { PackParser.parse(read(it.getString("file")) ?: error("Missing pack ${it.getString("file")}")) }
+            // Every pack passes here, bundled or downloaded, so a release build cannot hold an unapproved outcome.
+            .map { OutcomeFilter.apply(it, allowDrafts = BuildConfig.DEBUG) }
         if (packs.isEmpty()) throw PackFormatException("No content for $courseId in $explain")
         return LoadedCourse(packs, PackAdapter.toCourse(packs))
     }

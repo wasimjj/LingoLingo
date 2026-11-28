@@ -144,6 +144,7 @@
         <item quantity="other">%1$d units</item>
     </plurals>
     <string name="level_goals">You\'ll be able to</string>
+    <string name="outcome_draft">Draft</string>
     <string name="level_goal_item">✓ %1$s</string>
     <string name="level_unit" tools:ignore="PluralsCandidate">Unit %1$d · %2$s</string>
     <string name="tip_line">💡 %1$s</string>
@@ -384,6 +385,7 @@
         <item quantity="one">%1$s · %2$d/%3$d level</item>
         <item quantity="other">%1$s · %2$d/%3$d levels</item>
     </plurals>
+    <string name="progress_cefr_unavailable">CEFR coverage is not available for this course.</string>
     <string name="progress_cefr_note">Levels map to CEFR bands as described in each level; MultiLingo is not an official CEFR exam.</string>
     <string name="progress_achievements">Achievements · %1$d/%2$d</string>
     <string name="achievement_got">🏅 %1$s</string>

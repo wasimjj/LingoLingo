@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.data.LessonKind
+import com.multilingo.app.data.Outcome
 import com.multilingo.app.domain.NodeState
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.components.Badge
@@ -67,7 +68,7 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit) {
                         if (done) app.success else if (!unlocked) app.locked else MaterialTheme.colorScheme.primary,
                         if (done) app.onSuccess else MaterialTheme.colorScheme.onPrimary)
                     Column(Modifier.weight(1f)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag(stringResource(R.string.tag_level, lv.ordinal)); Tag(lv.cefr) }
+                        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag(stringResource(R.string.tag_level, lv.ordinal)); if (lv.coverage.isNotEmpty()) Tag(lv.cefr) }
                         Text(lv.title, style = MaterialTheme.typography.titleLarge)
                         lv.description?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
@@ -77,6 +78,15 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit) {
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+    }
+}
+
+/** Learning outcomes. Drafts exist only in debug builds (see OutcomeFilter) and always carry a visible label. */
+@Composable
+private fun Outcomes(outcomes: List<Outcome>) = outcomes.forEach { o ->
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+        Text(if (o.review.approved) stringResource(R.string.level_goal_item, o.text) else o.text, Modifier.weight(1f))
+        if (!o.review.approved) Tag(stringResource(R.string.outcome_draft))
     }
 }
 
@@ -102,14 +112,15 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
     var grammarOpen by rememberSaveable { mutableStateOf<String?>(null) }
 
     ScreenScaffold(stringResource(R.string.level_title, n, lv.title), onBack = onBack) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag(lv.cefr); Tag(plural(R.plurals.level_units, lv.units.size, lv.units.size)) }
+        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { if (lv.coverage.isNotEmpty()) Tag(lv.cefr); Tag(plural(R.plurals.level_units, lv.units.size, lv.units.size)) }
         lv.description?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
-        if (lv.goals.isNotEmpty()) SectionCard(stringResource(R.string.level_goals)) { lv.goals.forEach { Text(stringResource(R.string.level_goal_item, it)) } }
+        if (lv.outcomes.isNotEmpty()) SectionCard(stringResource(R.string.level_goals)) { Outcomes(lv.outcomes) }
 
         lv.units.forEachIndexed { ui, u ->
             SectionCard(stringResource(R.string.level_unit, ui + 1, u.title.orEmpty())) {
                 u.description?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 u.tip?.let { Text(stringResource(R.string.tip_line, it), style = MaterialTheme.typography.bodyMedium) }
+                Outcomes(u.outcomes)
                 if (u.grammar.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                     u.grammar.forEach { gid -> a.grammar[gid]?.let { g -> AssistChip(onClick = { grammarOpen = gid }, label = { Text(stringResource(R.string.level_grammar_chip, g.title.orEmpty())) }) } }
                 }
