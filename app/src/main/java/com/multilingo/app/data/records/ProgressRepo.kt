@@ -103,6 +103,9 @@ class ProgressRepo(
         startLevel = enrollments().firstOrNull { it.courseId == courseId }?.startLevel ?: 1,
     )
 
+    fun lessonBests(courseId: String): Map<String, Int> = store.all("lesson", includeDeleted = true)
+        .filter { it.key.startsWith("$courseId|") }.associate { it.key.substringAfter('|') to it.data.optInt("best") }
+
     fun lessonBest(courseId: String, lessonId: String): Int? = store.get("lesson", "$courseId|$lessonId")?.data?.optInt("best")
 
     fun xpByDay(): Map<LocalDate, Int> = store.all("xp").groupBy { LocalDate.parse(it.data.optString("day")) }
@@ -112,7 +115,7 @@ class ProgressRepo(
     fun xpOn(day: LocalDate): Int = xpByDay()[day] ?: 0
 
     /** Streak replayed from the days with activity (freezes are re-derived the same way on every device). */
-    fun streak(): StreakState = xpByDay().keys.sorted().fold(StreakState()) { s, d -> StreakCalculator.onActivity(s, d).state }
+    fun streak(xpByDay: Map<LocalDate, Int> = xpByDay()): StreakState = xpByDay.keys.sorted().fold(StreakState()) { s, d -> StreakCalculator.onActivity(s, d).state }
 
     fun mistakes(courseId: String? = null): List<MistakeEntry> = store.all("mistake")
         .filter { courseId == null || it.key.startsWith("$courseId|") }
@@ -120,29 +123,32 @@ class ProgressRepo(
             runCatching { LocalDate.parse(it.data.optString("last")) }.getOrDefault(today()), it.data.optString("skill", "vocabulary")) }
         .sortedWith(compareByDescending<MistakeEntry> { it.lastDay }.thenByDescending { it.count })
 
-    fun srsCards(courseId: String): List<SrsCard> = store.all("srs").filter { it.key.startsWith("$courseId|") }.map {
-        val d = it.data
-        SrsCard(it.key.substringAfter('|'), d.optInt("interval"), d.optDouble("ease", Srs.START_EASE), d.optInt("reps"), d.optInt("lapses"),
+    fun srsCards(courseId: String): List<SrsCard> = store.all("srs").filter { it.key.startsWith("$courseId|") }.map(::card)
+
+    fun srsCard(courseId: String, itemId: String): SrsCard? =
+        store.get("srs", "$courseId|$itemId")?.takeIf { !it.deleted }?.let(::card)
+
+    private fun card(r: Record): SrsCard {
+        val d = r.data
+        return SrsCard(r.key.substringAfter('|'), d.optInt("interval"), d.optDouble("ease", Srs.START_EASE), d.optInt("reps"), d.optInt("lapses"),
             LocalDate.parse(d.optString("due", today().toString())), d.optString("last", "").takeIf { s -> s.isNotBlank() }?.let(LocalDate::parse))
     }
-
-    fun srsCard(courseId: String, itemId: String): SrsCard? = srsCards(courseId).firstOrNull { it.itemId == itemId }
 
     fun achievements(): Set<String> = store.all("achievement").map { it.key }.toSet()
 
     fun scenarios(courseId: String): Map<String, ScenarioRecord> = store.all("scenario").filter { it.key.startsWith("$courseId|") }
         .associate { val id = it.key.substringAfter('|'); id to ScenarioRecord(courseId, id, it.data.optInt("best"), it.data.optInt("stars")) }
 
-    fun stats(): LearnerStats {
+    fun stats(streak: StreakState = streak(), xp: Int = totalXp()): LearnerStats {
         val lessons = store.all("lesson")
         return LearnerStats(
             lessonsCompleted = lessons.size,
             perfectLessons = lessons.count { it.data.optInt("best") == 100 },
             checkpointsPassed = lessons.count { ".k" in it.key && it.data.optBoolean("checkpoint") },
             levelsPassed = store.all("level_test").count { it.data.optBoolean("passed") },
-            longestStreak = streak().longest,
+            longestStreak = streak.longest,
             wordsLearned = store.all("srs").count { it.data.optInt("reps") >= 2 },
-            totalXp = totalXp(),
+            totalXp = xp,
             scenariosCompleted = store.all("scenario").size,
             tutorConversations = pref("tutor")?.optInt("conversations") ?: 0,
             speakingExercises = pref("speaking")?.optInt("count") ?: 0,

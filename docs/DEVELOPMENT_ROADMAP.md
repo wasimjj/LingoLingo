@@ -166,6 +166,12 @@ approval of the comparison sheet.
 - **Infrastructure.** Hosting chosen with the owner, backups, monitoring.
 - **Release.** Release signing, Play listing, privacy policy and GDPR flows.
 
+### M4 — Stability, characters and UI redesign
+
+- M4.0 stability: done; cause, fixes and evidence in `M4_STABILITY.md`. M3+ Phase 2 (FSRS) stays paused; outcomes still await review.
+- M4.1 design system: waits for the owner. Previews come first (real Compose UI, own characters); references are inspiration only.
+- M4.2 characters · M4.3 path and progress · M4.4 screens · M4.5 QA: not started.
+
 ## Dependencies
 
 ```

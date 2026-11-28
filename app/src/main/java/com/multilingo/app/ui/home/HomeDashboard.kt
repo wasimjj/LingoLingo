@@ -78,12 +78,12 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                     }
                     Text(lesson?.title ?: "", style = MaterialTheme.typography.titleLarge)
                     Text(level.title, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ChunkyButton(stringResource(R.string.home_start_lesson), { startSession(vm.startLesson(next.lessonId)) }, Modifier.fillMaxWidth())
+                    ChunkyButton(stringResource(R.string.home_start_lesson), { vm.startLesson(next.lessonId, startSession) }, Modifier.fillMaxWidth())
                 }
                 is NextStep.LevelTest -> {
                     Text(stringResource(R.string.home_level_test, next.levelOrdinal), style = MaterialTheme.typography.titleLarge)
                     Text(stringResource(R.string.home_level_test_body), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ChunkyButton(stringResource(R.string.home_take_test), { startSession(vm.startLevelTest(next.levelOrdinal)) }, Modifier.fillMaxWidth())
+                    ChunkyButton(stringResource(R.string.home_take_test), { vm.startLevelTest(next.levelOrdinal, startSession) }, Modifier.fillMaxWidth())
                 }
                 NextStep.CourseComplete, null -> {
                     Text(stringResource(R.string.home_course_done), style = MaterialTheme.typography.titleMedium)
@@ -96,7 +96,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
         SectionCard(stringResource(R.string.home_daily_review)) {
             if (due > 0) {
                 Text(plural(R.plurals.home_due, due, due))
-                ChunkyButton(stringResource(R.string.home_review_now), { startSession(vm.startDailyReview()) }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
+                ChunkyButton(stringResource(R.string.home_review_now), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
             } else {
                 Text(stringResource(R.string.home_nothing_due),
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -111,7 +111,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                     val text = a.vocab[m.itemId]?.text ?: a.sentences[m.itemId]?.text ?: m.itemId
                     Text(stringResource(R.string.home_mistake_line, text, m.count), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                ChunkyButton(stringResource(R.string.home_practise_mistakes), { startSession(vm.startMistakesReview()) }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
+                ChunkyButton(stringResource(R.string.home_practise_mistakes), { vm.startMistakesReview(startSession) }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
             }
         }
 

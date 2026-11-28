@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -43,7 +45,7 @@ import com.multilingo.app.ui.components.Badge
 import com.multilingo.app.ui.components.ButtonStyle
 import com.multilingo.app.ui.components.ChunkyButton
 import com.multilingo.app.ui.components.ProgressBar
-import com.multilingo.app.ui.components.ScreenScaffold
+import com.multilingo.app.ui.components.LazyScreen
 import com.multilingo.app.ui.components.SectionCard
 import com.multilingo.app.ui.components.Space
 import com.multilingo.app.ui.components.Tag
@@ -56,9 +58,9 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit) {
     val prog = vm.progression ?: return
     val state = vm.courseState()
     val app = LocalAppColors.current
-    ScreenScaffold(stringResource(R.string.path_title), onBack = null) {
-        Text(a.packs.first().stage.title ?: "", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        a.levels.forEach { lv ->
+    LazyScreen(stringResource(R.string.path_title), onBack = null) {
+        item { Text(a.packs.first().stage.title ?: "", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        items(a.levels, key = { it.id }) { lv ->
             val unlocked = prog.levelUnlocked(lv.ordinal, state)
             val done = prog.levelCompleted(lv.ordinal, state)
             val progress = prog.levelProgress(lv.ordinal, state)
@@ -111,12 +113,12 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
     val app = LocalAppColors.current
     var grammarOpen by rememberSaveable { mutableStateOf<String?>(null) }
 
-    ScreenScaffold(stringResource(R.string.level_title, n, lv.title), onBack = onBack) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { if (lv.coverage.isNotEmpty()) Tag(lv.cefr); Tag(plural(R.plurals.level_units, lv.units.size, lv.units.size)) }
-        lv.description?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
-        if (lv.outcomes.isNotEmpty()) SectionCard(stringResource(R.string.level_goals)) { Outcomes(lv.outcomes) }
+    LazyScreen(stringResource(R.string.level_title, n, lv.title), onBack = onBack) {
+        item { Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { if (lv.coverage.isNotEmpty()) Tag(lv.cefr); Tag(plural(R.plurals.level_units, lv.units.size, lv.units.size)) } }
+        lv.description?.let { item { Text(it, style = MaterialTheme.typography.bodyLarge) } }
+        if (lv.outcomes.isNotEmpty()) item { SectionCard(stringResource(R.string.level_goals)) { Outcomes(lv.outcomes) } }
 
-        lv.units.forEachIndexed { ui, u ->
+        itemsIndexed(lv.units, key = { _, u -> u.id }) { ui, u ->
             SectionCard(stringResource(R.string.level_unit, ui + 1, u.title.orEmpty())) {
                 u.description?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 u.tip?.let { Text(stringResource(R.string.tip_line, it), style = MaterialTheme.typography.bodyMedium) }
@@ -133,7 +135,7 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
                     val title = k.title ?: kind
                     val a11y = stringResource(when (st) { NodeState.COMPLETED -> R.string.lesson_state_completed; NodeState.AVAILABLE -> R.string.lesson_state_available; NodeState.LOCKED -> R.string.lesson_state_locked }, title)
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(enabled = enabled) { startSession(vm.startLesson(k.id)) }
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(enabled = enabled) { vm.startLesson(k.id, startSession) }
                             .padding(vertical = Space.s).semantics { contentDescription = a11y },
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.m),
                     ) {
@@ -151,30 +153,30 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
         }
 
         val testState = prog.levelTestState(n, state)
-        SectionCard(stringResource(R.string.level_test), container = if (testState == NodeState.COMPLETED) app.successContainer else null) {
+        item { SectionCard(stringResource(R.string.level_test), container = if (testState == NodeState.COMPLETED) app.successContainer else null) {
             Text(when (testState) {
                 NodeState.COMPLETED -> stringResource(R.string.level_test_passed)
                 NodeState.AVAILABLE -> stringResource(R.string.level_test_available, lv.test.passMark)
                 NodeState.LOCKED -> stringResource(R.string.level_test_locked)
             })
-            ChunkyButton(stringResource(if (testState == NodeState.COMPLETED) R.string.level_test_retake else R.string.home_take_test), { startSession(vm.startLevelTest(n)) },
+            ChunkyButton(stringResource(if (testState == NodeState.COMPLETED) R.string.level_test_retake else R.string.home_take_test), { vm.startLevelTest(n, startSession) },
                 Modifier.fillMaxWidth(), enabled = testState != NodeState.LOCKED,
                 style = if (testState == NodeState.COMPLETED) ButtonStyle.OUTLINE else ButtonStyle.PRIMARY)
-        }
+        } }
 
-        if (lv.scenarios.isNotEmpty()) SectionCard(stringResource(R.string.level_conversations)) {
+        if (lv.scenarios.isNotEmpty()) item { SectionCard(stringResource(R.string.level_conversations)) {
             lv.scenarios.mapNotNull { a.scenarios[it] }.forEach { sc ->
                 TextButton(onClick = { onScenario(sc.id) }) { Text(stringResource(R.string.level_scenario_item, sc.title)) }
             }
-        }
+        } }
 
-        SectionCard(stringResource(R.string.level_vocab)) {
+        item { SectionCard(stringResource(R.string.level_vocab)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                 lv.test.vocab.mapNotNull { a.vocab[it] }.forEach { v ->
                     AssistChip(onClick = { onVocab(v.id) }, label = { Text((v.emoji?.let { "$it " } ?: "") + v.text) })
                 }
             }
-        }
+        } }
     }
 
     grammarOpen?.let { gid ->
@@ -189,6 +191,8 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
 }
 
 
+private val TABLE_RULE = Regex("^\\|[-| :]+\\|$")
+
 /** Minimal Markdown for grammar notes: paragraphs, bullet lists, **bold**, *italic* and simple tables. */
 @Composable
 fun MarkdownText(md: String) {
@@ -197,7 +201,7 @@ fun MarkdownText(md: String) {
             val line = raw.trimEnd()
             when {
                 line.isBlank() -> {}
-                line.matches(Regex("^\\|[-| :]+\\|$")) -> {} // table separator
+                TABLE_RULE.matches(line) -> {} // table separator
                 line.startsWith("|") -> Text(inline(line.trim('|').split("|").joinToString("   ") { it.trim() }),
                     style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
                 line.startsWith("- ") -> Text(inline("• " + line.removePrefix("- ")))

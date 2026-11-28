@@ -49,6 +49,7 @@ import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.ChatLine
 import com.multilingo.app.ui.components.ButtonStyle
 import com.multilingo.app.ui.components.ChunkyButton
+import com.multilingo.app.ui.components.LazyScreen
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.SectionCard
 import com.multilingo.app.ui.components.Space
@@ -68,18 +69,21 @@ private val CATEGORY = linkedMapOf(
 fun ScenarioListScreen(vm: AppViewModel, onScenario: (String) -> Unit, startSession: (Boolean) -> Unit) {
     val a = vm.active ?: return
     val records = vm.scenarioRecords()
-    ScreenScaffold(stringResource(R.string.practice_title), onBack = null) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-            ChunkyButton(stringResource(R.string.home_daily_review), { startSession(vm.startDailyReview()) }, Modifier.weight(1f), enabled = vm.dueCount() > 0, style = ButtonStyle.SECONDARY)
-            ChunkyButton(stringResource(R.string.practice_mistakes), { startSession(vm.startMistakesReview()) }, Modifier.weight(1f), enabled = vm.mistakes().isNotEmpty(), style = ButtonStyle.OUTLINE)
-        }
-        Text(stringResource(R.string.level_conversations), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        if (a.scenarios.isEmpty()) Text(stringResource(R.string.practice_no_scenarios), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val lists = androidx.compose.runtime.remember(a) {
+        CATEGORY.mapValues { (cat, _) -> a.scenarios.values.filter { it.category == cat }.sortedBy { it.unlockLevel } }
+    }
+    LazyScreen(stringResource(R.string.practice_title), onBack = null) {
+        item { Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+            ChunkyButton(stringResource(R.string.home_daily_review), { vm.startDailyReview(startSession) }, Modifier.weight(1f), enabled = vm.dueCount() > 0, style = ButtonStyle.SECONDARY)
+            ChunkyButton(stringResource(R.string.practice_mistakes), { vm.startMistakesReview(startSession) }, Modifier.weight(1f), enabled = vm.mistakes().isNotEmpty(), style = ButtonStyle.OUTLINE)
+        } }
+        item { Text(stringResource(R.string.level_conversations), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
+        if (a.scenarios.isEmpty()) item { Text(stringResource(R.string.practice_no_scenarios), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         CATEGORY.forEach { (cat, label) ->
-            val list = a.scenarios.values.filter { it.category == cat }.sortedBy { it.unlockLevel }
+            val list = lists.getValue(cat)
             if (list.isEmpty()) return@forEach
-            Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
-            list.forEach { sc ->
+            item { Text(stringResource(label), style = MaterialTheme.typography.titleMedium) }
+            items(list, key = { it.id }) { sc ->
                 val unlocked = vm.scenarioUnlocked(sc)
                 val rec = records[sc.id]
                 SectionCard(onClick = if (unlocked) ({ onScenario(sc.id) }) else null) {

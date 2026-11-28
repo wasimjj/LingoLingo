@@ -23,6 +23,12 @@ class MainActivity : ComponentActivity() {
     /** Applies the saved interface language before any view or string is created. */
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
 
+    /** A new day changes what is due, today's XP and the streak. */
+    override fun onResume() {
+        super.onResume()
+        vm.refresh()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

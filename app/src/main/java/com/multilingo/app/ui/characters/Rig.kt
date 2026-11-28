@@ -1,6 +1,7 @@
 package com.multilingo.app.ui.characters
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.withFrameNanos
@@ -208,6 +209,19 @@ fun animationTime(frozen: Float? = null): Float {
         while (true) withFrameNanos { value = (it - start) / 1_000_000_000f }
     }
     return t
+}
+
+/**
+ * Animation clock for drawing: read it inside a draw block, so a tick redraws the figure and recomposes nothing. Ticks at
+ * most 30 times a second, and stops when the figure leaves the screen or the app goes to the background.
+ */
+@Composable
+fun animationClock(running: Boolean, frozen: Float? = null): State<Float> = produceState(frozen ?: 0f, running, frozen) {
+    if (frozen != null) { value = frozen; return@produceState }
+    if (!running) return@produceState
+    val start = withFrameNanos { it }
+    var last = start
+    while (true) withFrameNanos { if (it - last >= 30_000_000L) { last = it; value = (it - start) / 1_000_000_000f } }
 }
 
 /** True when animation should play: off with Reduce motion, and when a frozen time is given. */

@@ -17,6 +17,9 @@ sealed interface RecordSyncResult {
  * overwrite a local change that is newer and not yet pushed.
  */
 class RecordSync(private val api: ApiClient, private val store: RecordStore) {
+    /** Applies one answer from the server. A cached store saves it as a single unit and keeps other writers out meanwhile. */
+    private fun <T> together(block: () -> T): T = (store as? CachedRecordStore)?.batch(block) ?: block()
+
     suspend fun sync(): RecordSyncResult {
         var pushed = 0
         var pulled = 0
@@ -31,14 +34,16 @@ class RecordSync(private val api: ApiClient, private val store: RecordStore) {
                 is ApiResult.Offline -> return RecordSyncResult.Failed(res.message, offline = true)
                 is ApiResult.Failure -> return RecordSyncResult.Failed(res.message, offline = false)
                 is ApiResult.Ok -> {
-                    store.markClean(outgoing)
-                    pushed += outgoing.size
                     val changes = res.value.optJSONArray("changes") ?: JSONArray()
-                    for (i in 0 until changes.length()) {
-                        val c = changes.getJSONObject(i)
-                        if (applyRemote(c)) pulled++
+                    together {
+                        store.markClean(outgoing)
+                        pushed += outgoing.size
+                        for (i in 0 until changes.length()) {
+                            val c = changes.getJSONObject(i)
+                            if (applyRemote(c)) pulled++
+                        }
+                        store.setCursor(res.value.optLong("seq", store.cursor()))
                     }
-                    store.setCursor(res.value.optLong("seq", store.cursor()))
                     if (!res.value.optBoolean("more") && store.dirty(1).isEmpty()) return RecordSyncResult.Done(pushed, pulled)
                 }
             }

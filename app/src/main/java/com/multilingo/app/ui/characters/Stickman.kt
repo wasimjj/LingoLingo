@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
@@ -112,8 +113,14 @@ fun Stickman(look: Look, modifier: Modifier = Modifier, expression: Expression =
 fun AnimatedStickman(look: Look, motion: Motion, modifier: Modifier = Modifier, expression: Expression = Expression.HAPPY,
                      widthUnits: Float = 62f, frozenTime: Float? = null) {
     val playing = animate(frozenTime)
-    val t = if (playing) animationTime(frozenTime) else 0f
-    StickmanFrame(look, modifier, expression, if (playing) motion.at(t, MotionStyle.of(look)) else motion.still, playing && blinkAt(t, look.id.hashCode()), widthUnits)
+    val clock = animationClock(playing, frozenTime)
+    val style = remember(look) { MotionStyle.of(look) }
+    Canvas(modifier.semantics { contentDescription = look.name }) {
+        val u = minOf(size.height / 116f, size.width / widthUnits)
+        val t = if (playing) clock.value else 0f
+        drawFigure(look, expression, if (playing) motion.at(t, style) else motion.still, u, Offset(size.width / 2, size.height - 4 * u),
+            playing && blinkAt(t, look.id.hashCode()))
+    }
 }
 
 /** One frame of a character: a pose ([Joints]) plus face state. The building block for poses and animation. */
@@ -364,8 +371,13 @@ fun Kami(modifier: Modifier = Modifier, expression: Expression = Expression.HAPP
 @Composable
 fun AnimatedKami(motion: KamiMotion, modifier: Modifier = Modifier, expression: Expression = Expression.HAPPY, frozenTime: Float? = null) {
     val playing = animate(frozenTime)
-    val t = if (playing) animationTime(frozenTime) else 0f
-    KamiFrame(modifier, expression, if (playing) motion.at(t) else motion.still, playing && blinkAt(t, 7))
+    val clock = animationClock(playing, frozenTime)
+    val name = stringResource(R.string.kami_name)
+    Canvas(modifier.semantics { contentDescription = name }) {
+        val u = minOf(size.height / 66f, size.width / 64f)
+        val t = if (playing) clock.value else 0f
+        drawKami(expression, if (playing) motion.at(t) else motion.still, u, Offset(size.width / 2, size.height - 2 * u), playing && blinkAt(t, 7))
+    }
 }
 
 @Composable

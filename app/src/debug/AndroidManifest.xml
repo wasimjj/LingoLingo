@@ -3,5 +3,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <activity android:name=".debug.DesignGalleryActivity" android:exported="true" android:label="Design gallery" />
+        <provider android:name=".debug.QaProbe" android:authorities="${applicationId}.qaprobe" android:exported="false" />
     </application>
 </manifest>

@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
+import java.util.concurrent.Executors
 
 enum class SpeechStatus { INITIALIZING, READY, LANGUAGE_MISSING, UNAVAILABLE }
 
@@ -16,21 +17,24 @@ enum class SpeechStatus { INITIALIZING, READY, LANGUAGE_MISSING, UNAVAILABLE }
  * device's TTS voices. If a language is missing, [status] reports it and the UI offers a skip.
  */
 class Speaker(context: Context) {
+    private val worker = Executors.newSingleThreadExecutor { Thread(it, "speaker") }
+    private fun run(block: () -> Unit) { if (!worker.isShutdown) worker.execute { runCatching(block) } }
+
     var status by mutableStateOf(SpeechStatus.INITIALIZING)
         private set
 
-    private var engineReady = false
-    private var currentLocale: Locale? = null
+    @Volatile private var engineReady = false
+    @Volatile private var currentLocale: Locale? = null
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { code ->
         engineReady = code == TextToSpeech.SUCCESS
         status = if (engineReady) SpeechStatus.READY else SpeechStatus.UNAVAILABLE
-        currentLocale?.let { applyLocale(it) }
+        currentLocale?.let { l -> run { applyLocale(l) } }
     }
 
     fun setLanguage(tag: String) {
         val locale = Locale.forLanguageTag(tag)
         currentLocale = locale
-        if (engineReady) applyLocale(locale)
+        if (engineReady) run { applyLocale(locale) }
     }
 
     private fun applyLocale(locale: Locale) {
@@ -45,28 +49,33 @@ class Speaker(context: Context) {
 
     fun speak(text: String, rate: Float = 1f) {
         if (!canSpeak) return
-        tts.setSpeechRate(rate)
-        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString())
+        run {
+            tts.setSpeechRate(rate)
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString())
+        }
     }
 
     fun shutdown() {
-        runCatching { tts.stop(); tts.shutdown() }
+        run { tts.stop(); tts.shutdown() }
+        worker.shutdown()
     }
 }
 
 /** Short tones made by the system tone generator, so no sound assets are needed. */
 class SoundEffects {
-    private val tone: ToneGenerator? = runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 55) }.getOrNull()
+    private val worker = Executors.newSingleThreadExecutor { Thread(it, "tones") }
+    private val tone: ToneGenerator? by lazy { runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 55) }.getOrNull() }
 
     fun correct() = play(ToneGenerator.TONE_PROP_ACK, 120)
     fun wrong() = play(ToneGenerator.TONE_PROP_NACK, 200)
     fun complete() = play(ToneGenerator.TONE_CDMA_CONFIRM, 400)
 
     private fun play(type: Int, ms: Int) {
-        runCatching { tone?.startTone(type, ms) }
+        if (!worker.isShutdown) worker.execute { runCatching { tone?.startTone(type, ms) } }
     }
 
     fun release() {
-        runCatching { tone?.release() }
+        worker.execute { runCatching { tone?.release() } }
+        worker.shutdown()
     }
 }

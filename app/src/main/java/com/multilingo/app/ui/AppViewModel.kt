@@ -27,6 +27,7 @@ import com.multilingo.app.data.records.LegacyMigration
 import com.multilingo.app.data.records.RecordSyncResult
 import com.multilingo.app.domain.Achievements
 import com.multilingo.app.domain.CourseState
+import com.multilingo.app.domain.CourseTexts
 import com.multilingo.app.domain.ExerciseGenerator
 import com.multilingo.app.domain.GeneratorOptions
 import com.multilingo.app.domain.Grade
@@ -34,6 +35,7 @@ import com.multilingo.app.domain.ItemIndex
 import com.multilingo.app.domain.LessonSession
 import com.multilingo.app.domain.LevelTests
 import com.multilingo.app.domain.NextStep
+import com.multilingo.app.domain.ProgressSnapshot
 import com.multilingo.app.domain.Progression
 import com.multilingo.app.domain.Rewards
 import com.multilingo.app.domain.ScenarioSession
@@ -46,9 +48,13 @@ import com.multilingo.app.domain.UserAnswer
 import com.multilingo.app.net.ApiResult
 import com.multilingo.app.net.ServerStatus
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import java.time.LocalDate
 import kotlin.random.Random
@@ -128,8 +134,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Settings, language roles and name. Persisted as "pref" records so they sync. */
     var profile by mutableStateOf(UserProfile())
         private set
-    /** Bumped after every progress write so derived UI recomposes. */
-    var progressTick by mutableIntStateOf(0)
+    /** What the screens show about progress. Recomputed off the main thread after every change (see [refresh]). */
+    var progress by mutableStateOf(ProgressSnapshot())
+        private set
+    /** True while a lesson, test or review is being prepared; further taps are ignored. */
+    var starting by mutableStateOf(false)
         private set
     var account by mutableStateOf(AccountUi(c.api.isConfigured, c.api.session?.email, lastSyncedAt = c.tokens.lastSyncedAt))
         private set
@@ -141,11 +150,26 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     init { load() }
 
+    private val changes = Channel<Unit>(Channel.CONFLATED)
+
+    init {
+        viewModelScope.launch { for (c in changes) progress = snapshot() }
+    }
+
+    /** Asks for a new [progress]. Many requests in a row cost one recomputation. */
+    fun refresh() { changes.trySend(Unit) }
+
+    private suspend fun snapshot(): ProgressSnapshot {
+        val course = active?.course?.id
+        return withContext(Dispatchers.Default) { ProgressSnapshot.of(c.repo, course, today) }
+    }
+
     fun load() {
         loadState = LoadState.Loading
         viewModelScope.launch {
             val outcome = withContext(Dispatchers.IO) {
                 runCatching {
+                    c.records.load()
                     val reg = c.packs.registry()
                     val list = c.packs.courses()
                     // One-time move of M1 progress (SharedPreferences document) into records.
@@ -198,7 +222,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         c.repo.setPref("langs", JSONObject().put("native", p.languages.native).put("ui", p.languages.ui)
             .put("translation", p.languages.translation ?: "").put("pronunciation", p.languages.pronunciation ?: ""))
         c.repo.setPref("profile", JSONObject().put("name", p.name).put("onboarded", p.onboarded).put("active_course", active?.course?.id ?: ""))
-        progressTick++
     }
 
     /** Opens a course in the best available explanation language for this learner. */
@@ -207,11 +230,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val explain = profile.languages.explainLangFor(info.explainLangs, info.target)
             ?: run { loadState = LoadState.Error(UiText.res(R.string.error_course_languages)); return }
         viewModelScope.launch {
-            val loaded = withContext(Dispatchers.IO) { runCatching { c.packs.load(courseId, explain) } }
+            val loaded = withContext(Dispatchers.IO) {
+                runCatching {
+                    val pack = c.packs.load(courseId, explain)
+                    Triple(pack, Prepared(pack), ProgressSnapshot.of(c.repo, courseId, today))
+                }
+            }
             loaded.fold(
-                onSuccess = {
-                    active = it
-                    speaker.setLanguage(it.packs.first().ttsLocale)
+                onSuccess = { (pack, ready, snap) ->
+                    prepared = ready
+                    progress = snap
+                    active = pack
+                    speaker.setLanguage(pack.packs.first().ttsLocale)
                     loadState = LoadState.Ready
                 },
                 onFailure = { loadState = LoadState.Error(it.message?.let(UiText::Raw) ?: UiText.res(R.string.error_open_course)) },
@@ -278,27 +308,36 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         profile = UserProfile()
         active = null
         session = null
-        progressTick++
+        refresh()
     }
 
     // --- derived progress ---------------------------------------------------------------------------
 
-    val progression: Progression? get() = active?.let { Progression(it.levels) }
-    fun courseState(): CourseState { progressTick; return active?.let { c.repo.courseState(it.course.id) } ?: CourseState() }
+    /** Derived from the course once, when it is opened, on a background thread. */
+    private class Prepared(course: LoadedCourse) {
+        val progression = Progression(course.levels)
+        val index = ItemIndex(course.course)
+        val texts = CourseTexts(course.course).also { t -> t.words.forEach { t.norm(it.target); t.norm(it.native) }; t.blankPool }
+        init { course.vocab; course.sentences; course.grammar; course.scenarios } // lazy maps
+    }
+    private var prepared: Prepared? = null
+
+    val progression: Progression? get() = active?.let { prepared?.progression }
+    fun courseState(): CourseState = progress.courseState
     fun nextStep(): NextStep? = progression?.next(courseState())
-    val todayXp: Int get() { progressTick; return c.repo.xpOn(today) }
-    val totalXp: Int get() { progressTick; return c.repo.totalXp() }
-    val streakState: StreakState get() { progressTick; return c.repo.streak() }
+    val todayXp: Int get() = progress.todayXp
+    val totalXp: Int get() = progress.totalXp
+    val streakState: StreakState get() = progress.streak
     val displayedStreak: Int get() = StreakCalculator.displayed(streakState, today)
     val practicedToday: Boolean get() = StreakCalculator.practicedToday(streakState, today)
-    fun xpByDay(): Map<LocalDate, Int> { progressTick; return c.repo.xpByDay() }
-    fun mistakes() = active?.let { progressTick; c.repo.mistakes(it.course.id) }.orEmpty()
-    fun dueCount(): Int = active?.let { progressTick; Srs.dueQueue(c.repo.srsCards(it.course.id), today).size } ?: 0
-    fun stats() = run { progressTick; c.repo.stats() }
-    fun unlockedAchievements(): Set<String> { progressTick; return c.repo.achievements() }
-    fun scenarioRecords() = active?.let { progressTick; c.repo.scenarios(it.course.id) }.orEmpty()
-    fun srsCard(itemId: String) = active?.let { c.repo.srsCard(it.course.id, itemId) }
-    fun lessonBest(lessonId: String) = active?.let { progressTick; c.repo.lessonBest(it.course.id, lessonId) }
+    fun xpByDay(): Map<LocalDate, Int> = progress.xpByDay
+    fun mistakes() = progress.mistakes
+    fun dueCount(): Int = progress.dueCount
+    fun stats() = progress.stats
+    fun unlockedAchievements(): Set<String> = progress.achievements
+    fun scenarioRecords() = progress.scenarios
+    fun srsCard(itemId: String) = progress.cards[itemId]
+    fun lessonBest(lessonId: String) = progress.lessonBest[lessonId]
 
     // --- lesson sessions ----------------------------------------------------------------------------
 
@@ -315,45 +354,69 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         listening = profile.settings.listeningExercises && speaker.status != SpeechStatus.UNAVAILABLE && speaker.status != SpeechStatus.LANGUAGE_MISSING,
     )
 
-    private fun generator() = ExerciseGenerator(active!!.course, Random(System.nanoTime()))
+    private class Plan(val act: Activity, val kind: SessionKind, val lessonId: String?, val exercises: List<com.multilingo.app.domain.Exercise>)
 
-    fun startLesson(lessonId: String): Boolean {
-        val a = active ?: return false
-        val lesson = a.course.lesson(lessonId) ?: return false
-        val level = a.levels.first { lv -> lv.units.any { u -> u.lessons.any { it.id == lessonId } } }.ordinal
-        return begin(Activity.Lesson(level, lessonId, lesson.kind), SessionKind.LESSON, lessonId, generator().forLesson(lesson, options()))
+    /**
+     * Prepares a session on a background thread, then reports on the main thread whether it started. While one is being
+     * prepared (or is already open) further taps do nothing, so a double tap can never start two.
+     */
+    private fun start(onReady: (Boolean) -> Unit, plan: (LoadedCourse, ItemIndex, ExerciseGenerator, GeneratorOptions) -> Plan?) {
+        val a = active ?: return onReady(false)
+        val p = prepared ?: return onReady(false)
+        if (starting || session?.isFinished == false) return
+        starting = true
+        val o = options()
+        startJob = viewModelScope.launch {
+            val s = try {
+                withContext(Dispatchers.Default) {
+                    plan(a, p.index, ExerciseGenerator(a.course, Random(System.nanoTime()), p.texts), o)
+                        ?.let { it to LessonSession(it.kind, a.course.id, it.lessonId, it.exercises) }
+                }?.takeIf { !it.second.isFinished && active === a }
+            } finally { starting = false }
+            if (s != null) {
+                lastResult = null
+                activity = s.first.act
+                session = s.second
+                sessionTick++
+            }
+            onReady(s != null)
+        }
     }
 
-    fun startLevelTest(level: Int): Boolean {
-        val a = active ?: return false
-        val lv = a.levels.firstOrNull { it.ordinal == level } ?: return false
-        val items = LevelTests.items(lv, ItemIndex(a.course), Random(System.nanoTime()))
-        return begin(Activity.LevelTest(level), SessionKind.PRACTICE, null, generator().forItems(items, options().copy(maxReviewItems = items.size)))
+    private var startJob: Job? = null
+
+    /**
+     * The learner moved to another screen: a session still being prepared must not open over it, and an abandoned one must
+     * not stop the next from starting. A finished session is left alone, because it is being saved.
+     */
+    fun screenChanged(inSession: Boolean) {
+        if (inSession) return
+        startJob?.cancel()
+        if (session?.isFinished == false) quitSession()
     }
 
-    fun startDailyReview(): Boolean {
-        val a = active ?: return false
-        val index = ItemIndex(a.course)
+    fun startLesson(lessonId: String, onReady: (Boolean) -> Unit) = start(onReady) { a, _, gen, o ->
+        a.course.lesson(lessonId)?.let { lesson ->
+            val level = a.levels.first { lv -> lv.units.any { u -> u.lessons.any { it.id == lessonId } } }.ordinal
+            Plan(Activity.Lesson(level, lessonId, lesson.kind), SessionKind.LESSON, lessonId, gen.forLesson(lesson, o))
+        }
+    }
+
+    fun startLevelTest(level: Int, onReady: (Boolean) -> Unit) = start(onReady) { a, index, gen, o ->
+        a.levels.firstOrNull { it.ordinal == level }?.let { lv ->
+            val items = LevelTests.items(lv, index, Random(System.nanoTime()))
+            Plan(Activity.LevelTest(level), SessionKind.PRACTICE, null, gen.forItems(items, o.copy(maxReviewItems = items.size)))
+        }
+    }
+
+    fun startDailyReview(onReady: (Boolean) -> Unit) = start(onReady) { a, index, gen, o ->
         val due = Srs.dueQueue(c.repo.srsCards(a.course.id), today, limit = 15).mapNotNull { index.ref(it.itemId) }
-        if (due.isEmpty()) return false
-        return begin(Activity.DailyReview, SessionKind.PRACTICE, null, generator().forItems(due, options().copy(maxReviewItems = due.size)))
+        if (due.isEmpty()) null else Plan(Activity.DailyReview, SessionKind.PRACTICE, null, gen.forItems(due, o.copy(maxReviewItems = due.size)))
     }
 
-    fun startMistakesReview(): Boolean {
-        val a = active ?: return false
-        val index = ItemIndex(a.course)
+    fun startMistakesReview(onReady: (Boolean) -> Unit) = start(onReady) { a, index, gen, o ->
         val refs = c.repo.mistakes(a.course.id).take(12).mapNotNull { index.ref(it.itemId) }
-        if (refs.isEmpty()) return false
-        return begin(Activity.Mistakes, SessionKind.MISTAKES, null, generator().forItems(refs, options().copy(maxReviewItems = refs.size)))
-    }
-
-    private fun begin(act: Activity, kind: SessionKind, lessonId: String?, exercises: List<com.multilingo.app.domain.Exercise>): Boolean {
-        val s = LessonSession(kind, active!!.course.id, lessonId, exercises)
-        if (s.isFinished) return false
-        activity = act
-        session = s
-        sessionTick++
-        return true
+        if (refs.isEmpty()) null else Plan(Activity.Mistakes, SessionKind.MISTAKES, null, gen.forItems(refs, o.copy(maxReviewItems = refs.size)))
     }
 
     fun submit(answer: UserAnswer): Grade? {
@@ -386,12 +449,31 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun finish(s: LessonSession) {
         val a = active ?: return
         val act = activity ?: return
+        val index = prepared?.index ?: return
         val r = s.result()
+        val goal = profile.settings.dailyGoalXp
+        if (profile.settings.sound) sfx.complete()
+        viewModelScope.launch {
+            // Saving must complete even if the screen is closed meanwhile, and the result appears only once it is on disk.
+            val (summary, snap) = withContext(NonCancellable + Dispatchers.Default) {
+                val done = c.records.batch { record(a, act, index, r, goal) }
+                c.records.flush()
+                done to ProgressSnapshot.of(c.repo, a.course.id, today)
+            }
+            progress = snap
+            if (session === s) {
+                lastResult = summary
+                session = null
+            }
+            if (c.api.session != null) syncNow(quiet = true)
+        }
+    }
+
+    /** Writes everything a finished session changes. Runs off the main thread, as one unit. */
+    private fun record(a: LoadedCourse, act: Activity, index: ItemIndex, r: SessionResult, goal: Int): ResultSummary {
         val course = a.course.id
-        val index = ItemIndex(a.course)
         val streakBefore = c.repo.streak()
         val xpBefore = c.repo.xpOn(today)
-        val goal = profile.settings.dailyGoalXp
         val stateBefore = c.repo.courseState(course)
 
         // Mistakes and spaced repetition, by stable content id.
@@ -428,11 +510,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val streakAfter = c.repo.streak()
         val newAch = Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements())
         newAch.forEach { c.repo.unlockAchievement(it.id) }
-        if (profile.settings.sound) sfx.complete()
         val stateAfter = c.repo.courseState(course)
         val prog = Progression(a.levels)
         val courseDone = prog.next(stateAfter) == NextStep.CourseComplete && prog.next(stateBefore) != NextStep.CourseComplete
-        lastResult = ResultSummary(
+        return ResultSummary(
             result = r.copy(xp = xp), streak = streakAfter.current,
             streakExtended = streakAfter.lastActive == today && streakBefore.lastActive != today,
             freezeEarned = streakAfter.freezes > streakBefore.freezes,
@@ -440,9 +521,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             goalJustReached = xpBefore < goal && xpBefore + xp >= goal, courseCompleted = courseDone, xp = xp, title = title, testLevel = testLevel,
             levelTestPassed = passed, passMark = passMark, achievements = newAch.map { it.id },
         )
-        session = null
-        progressTick++
-        if (c.api.session != null) syncNow(quiet = true)
     }
 
     fun closeResult() { lastResult = null; activity = null }
@@ -483,12 +561,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun saveScenario(percent: Int, stars: Int) {
         val a = active ?: return
         val sc = scenario?.scenario ?: return
-        val previous = c.repo.scenarios(a.course.id)[sc.id]?.best
-        c.repo.saveScenario(a.course.id, sc.id, percent, stars)
-        c.repo.addXp(a.course.id, Rewards.scenarioXp(previous, percent, stars), "scenario")
-        Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements()).forEach { c.repo.unlockAchievement(it.id) }
-        progressTick++
-        if (c.api.session != null) syncNow(quiet = true)
+        viewModelScope.launch {
+            withContext(NonCancellable + Dispatchers.Default) {
+                c.records.batch {
+                    val previous = c.repo.scenarios(a.course.id)[sc.id]?.best
+                    c.repo.saveScenario(a.course.id, sc.id, percent, stars)
+                    c.repo.addXp(a.course.id, Rewards.scenarioXp(previous, percent, stars), "scenario")
+                    Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements()).forEach { c.repo.unlockAchievement(it.id) }
+                }
+                c.records.flush()
+            }
+            refresh()
+            if (c.api.session != null) syncNow(quiet = true)
+        }
     }
 
     fun sendAiScenario(text: String) {
@@ -595,13 +680,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         syncing = true
         if (!quiet) account = account.copy(busy = true, message = null)
         viewModelScope.launch {
-            val r = withContext(Dispatchers.IO) { c.recordSync.sync() }
+            val r = try {
+                withContext(Dispatchers.IO) { c.recordSync.sync() }
+            } catch (e: JSONException) {
+                RecordSyncResult.Failed(UiText.res(R.string.net_unexpected_response), offline = false)
+            }
             when (r) {
                 is RecordSyncResult.Done -> {
                     val now = System.currentTimeMillis()
                     c.tokens.lastSyncedAt = now
-                    if (r.pulled > 0) profile = readProfile()
-                    progressTick++
+                    if (r.pulled > 0) profile = withContext(Dispatchers.IO) { readProfile() }
+                    refresh()
                     account = account.copy(busy = false, lastSyncedAt = now, syncError = null, message = if (quiet) account.message else UiText.res(R.string.account_synced))
                 }
                 is RecordSyncResult.Failed -> {

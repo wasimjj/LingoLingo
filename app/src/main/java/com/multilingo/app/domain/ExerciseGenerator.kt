@@ -6,6 +6,7 @@ import com.multilingo.app.data.ItemRef
 import com.multilingo.app.data.Lesson
 import com.multilingo.app.data.Sentence
 import com.multilingo.app.data.Word
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.random.Random
 
 data class GeneratorOptions(
@@ -17,15 +18,34 @@ data class GeneratorOptions(
 )
 
 /**
+ * Comparison forms of a course's texts, worked out once and shared by every generator of that course. Before this, each
+ * multiple-choice question normalised every word of the course again (2 s on the main thread: the M4.0 "not responding").
+ */
+class CourseTexts(course: Course) {
+    val allWords: List<Pair<ItemRef, Word>> = course.lessons.flatMap { l ->
+        l.words.mapIndexed { i, w -> ItemRef(l.id, ItemKind.WORD, i) to w }
+    }
+    val words: List<Word> = allWords.map { it.second }
+    val allSentences: List<Sentence> = course.lessons.flatMap { it.sentences }
+    private val norm = ConcurrentHashMap<String, String>()
+    private val tokens = ConcurrentHashMap<String, List<String>>()
+
+    fun norm(s: String): String = norm.getOrPut(s) { AnswerChecker.normalize(s) }
+    fun tokens(s: String): List<String> = tokens.getOrPut(s) { AnswerChecker.tokenize(s) }
+
+    /** All words of sentences, then of vocabulary, of at least 3 letters: the pool for fill-in-the-blank. */
+    val blankPool: List<String> by lazy {
+        (allSentences.flatMap { tokens(it.target) } + allWords.flatMap { tokens(it.second.target) }).filter { it.length >= 3 }
+    }
+}
+
+/**
  * Builds exercises from lesson data. Generation is deterministic for a given [Random] seed,
  * which keeps tests stable.
  */
-class ExerciseGenerator(private val course: Course, private val random: Random = Random.Default) {
+class ExerciseGenerator(private val course: Course, private val random: Random = Random.Default, private val texts: CourseTexts = CourseTexts(course)) {
 
-    private val allWords: List<Pair<ItemRef, Word>> = course.lessons.flatMap { l ->
-        l.words.mapIndexed { i, w -> ItemRef(l.id, ItemKind.WORD, i) to w }
-    }
-    private val allSentences: List<Sentence> = course.lessons.flatMap { it.sentences }
+    private val allSentences: List<Sentence> get() = texts.allSentences
 
     /** A full lesson: introduce each word, match pairs, then sentence work in a mixed order. */
     fun forLesson(lesson: Lesson, options: GeneratorOptions = GeneratorOptions()): List<Exercise> {
@@ -100,7 +120,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
     // --- Builders -------------------------------------------------------------------------------
 
     private fun pictureSelect(ref: ItemRef, w: Word): Exercise? {
-        val distractors = allWords.map { it.second }
+        val distractors = texts.words
             .filter { it.emoji != null && it.emoji != w.emoji && !same(it.target, w.target) }
             .distinctBy { it.emoji }
             .shuffled(random).take(3)
@@ -115,9 +135,12 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
     }
 
     private fun selectTranslation(ref: ItemRef, w: Word, fromTarget: Boolean): Exercise {
-        val pool = allWords.map { it.second }.filter { !same(it.target, w.target) && !same(it.native, w.native) }
+        val target = texts.norm(w.target)
+        val native = texts.norm(w.native)
+        val pool = texts.words.filter { texts.norm(it.target) != target && texts.norm(it.native) != native }
+        val poolSet = pool.toHashSet()
         // Prefer distractors from the same lesson, then from the rest of the course.
-        val sameLesson = course.lesson(ref.lessonId)?.words.orEmpty().filter { it in pool }
+        val sameLesson = course.lesson(ref.lessonId)?.words.orEmpty().filter { it in poolSet }
         val distractors = (sameLesson.shuffled(random) + pool.shuffled(random))
             .distinctBy { if (fromTarget) it.native.lowercase() else it.target.lowercase() }
             .take(3)
@@ -146,7 +169,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         val answer = if (buildTarget) s.target else s.native
         val tokens = AnswerChecker.tokenize(answer)
         val lowered = tokens.map { it.lowercase() }.toSet()
-        val distractorSource = allSentences.filter { it != s }.flatMap { AnswerChecker.tokenize(if (buildTarget) it.target else it.native) }
+        val distractorSource = allSentences.filter { it != s }.flatMap { texts.tokens(if (buildTarget) it.target else it.native) }
         val distractors = distractorSource.filter { it.lowercase() !in lowered }.distinctBy { it.lowercase() }
             .shuffled(random).take(if (tokens.size <= 3) 3 else 4)
         return Exercise.WordBank(
@@ -164,7 +187,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
     private fun listenTap(ref: ItemRef, s: Sentence): Exercise {
         val tokens = AnswerChecker.tokenize(s.target)
         val lowered = tokens.map { it.lowercase() }.toSet()
-        val distractors = allSentences.filter { it != s }.flatMap { AnswerChecker.tokenize(it.target) }
+        val distractors = allSentences.filter { it != s }.flatMap { texts.tokens(it.target) }
             .filter { it.lowercase() !in lowered }.distinctBy { it.lowercase() }.shuffled(random).take(3)
         return Exercise.ListenTap(ref, s.target, (tokens + distractors).shuffled(random), s.acceptedTarget)
     }
@@ -178,8 +201,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         val answerToken = AnswerChecker.tokenize(raw[idx]).first()
         val trailing = raw[idx].substringAfter(answerToken, "")
         val leading = raw[idx].substringBefore(answerToken, "")
-        val pool = allSentences.flatMap { AnswerChecker.tokenize(it.target) } + allWords.flatMap { AnswerChecker.tokenize(it.second.target) }
-        val distractors = pool.filter { it.length >= 3 && !same(it, answerToken) }.distinctBy { it.lowercase() }
+        val distractors = texts.blankPool.filter { !same(it, answerToken) }.distinctBy { it.lowercase() }
             .shuffled(random).take(2)
         if (distractors.size < 2) return null
         val opts = (distractors + answerToken).shuffled(random)
@@ -194,5 +216,5 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         )
     }
 
-    private fun same(a: String, b: String) = AnswerChecker.normalize(a) == AnswerChecker.normalize(b)
+    private fun same(a: String, b: String) = texts.norm(a) == texts.norm(b)
 }

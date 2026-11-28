@@ -90,9 +90,10 @@ private fun MainNav(vm: AppViewModel) {
     val entry by nav.currentBackStackEntryAsState()
     val current = entry?.destination?.route
     val showBar = tabs.any { it.route == current }
+    LaunchedEffect(current) { current?.let { vm.screenChanged(inSession = it == Routes.SESSION) } }
     val go: (String) -> Unit = { nav.navigate(it) }
     val back: () -> Unit = { nav.popBackStack() }
-    val startSession: (Boolean) -> Unit = { started -> if (started) nav.navigate(Routes.SESSION) }
+    val startSession: (Boolean) -> Unit = { started -> if (started) nav.navigate(Routes.SESSION) { launchSingleTop = true } }
 
     Scaffold(bottomBar = {
         if (showBar) NavigationBar {
@@ -120,7 +121,7 @@ private fun MainNav(vm: AppViewModel) {
                         vm.session != null -> LessonScreen(vm, onQuit = { vm.quitSession(); back() })
                         result != null -> ResultScreen(vm, result,
                             onContinue = { vm.closeResult(); back() },
-                            onReviewMistakes = { vm.closeResult(); if (!vm.startMistakesReview()) back() })
+                            onReviewMistakes = { vm.startMistakesReview { ok -> if (!ok) { vm.closeResult(); back() } } })
                         else -> LaunchedEffect(Unit) { back() }
                     }
                 }

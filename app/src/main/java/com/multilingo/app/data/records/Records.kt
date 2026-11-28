@@ -32,6 +32,10 @@ interface RecordStore {
     fun cursor(): Long
     fun setCursor(seq: Long)
     fun clear()
+    /** Every row of every kind, deleted ones included. */
+    fun everything(): List<Record>
+    /** Runs [block] as one unit: after a crash, all of its changes exist or none do. */
+    fun atomically(block: () -> Unit) = block()
 }
 
 class InMemoryRecordStore : RecordStore {
@@ -48,6 +52,7 @@ class InMemoryRecordStore : RecordStore {
     @Synchronized override fun cursor() = seq
     @Synchronized override fun setCursor(seq: Long) { this.seq = seq }
     @Synchronized override fun clear() { rows.clear(); seq = 0 }
+    @Synchronized override fun everything() = rows.values.toList()
 }
 
 /** SQLite implementation using the platform database (no extra libraries). */
@@ -85,6 +90,10 @@ class SqliteRecordStore(context: Context) : RecordStore {
             put("deleted", if (record.deleted) 1 else 0); put("ts", record.ts); put("dirty", if (record.dirty) 1 else 0)
         }, SQLiteDatabase.CONFLICT_REPLACE)
     }
+
+    override fun everything() = query("SELECT kind,key,data,deleted,ts,dirty FROM record")
+
+    override fun atomically(block: () -> Unit) = db.transaction { block() }
 
     override fun dirty(limit: Int) = query("SELECT kind,key,data,deleted,ts,dirty FROM record WHERE dirty=1 LIMIT $limit")
 
