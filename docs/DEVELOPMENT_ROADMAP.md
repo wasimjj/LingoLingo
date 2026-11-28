@@ -119,7 +119,7 @@ approval of the comparison sheet.
 ### M3+ — Learning path, FSRS review system and challenges · XL · Phase 0 plan awaiting owner review
 - Full plan, audit, data models, migration and decisions: [LEARNING_ENGINE_PLAN.md](LEARNING_ENGINE_PLAN.md).
 - Decisions D1–D12 confirmed 2026-11-27. Phases: 1 hierarchy and challenge resume → 2 FSRS-6 → 3 review engine →
-  4 daily planner → 5 stories → 6 pronunciation and Kami B → 7 QA. Open questions R1–R6 in the plan.
+  4 daily planner → 5 stories → 6 pronunciation and Kami B → 7 QA. R1–R6 approved 2026-11-28; Phase 1 plan in §10, open questions Q1–Q3.
 - Nothing implemented yet; existing ids, records and M2 progress stay unchanged.
 
 ### M4 — AI tutor · L
