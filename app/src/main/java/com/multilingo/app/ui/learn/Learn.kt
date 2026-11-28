@@ -84,8 +84,8 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit) {
 /** Learning outcomes. Drafts exist only in debug builds (see OutcomeFilter) and always carry a visible label. */
 @Composable
 private fun Outcomes(outcomes: List<Outcome>) = outcomes.forEach { o ->
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-        Text(if (o.review.approved) stringResource(R.string.level_goal_item, o.text) else o.text, Modifier.weight(1f))
+    Column(Modifier.fillMaxWidth()) {
+        Text(if (o.review.approved) stringResource(R.string.level_goal_item, o.text) else o.text)
         if (!o.review.approved) Tag(stringResource(R.string.outcome_draft))
     }
 }

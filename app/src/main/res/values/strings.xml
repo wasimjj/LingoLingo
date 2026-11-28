@@ -144,7 +144,7 @@
         <item quantity="other">%1$d units</item>
     </plurals>
     <string name="level_goals">You\'ll be able to</string>
-    <string name="outcome_draft">Draft</string>
+    <string name="outcome_draft">Draft — not reviewed</string>
     <string name="level_goal_item">✓ %1$s</string>
     <string name="level_unit" tools:ignore="PluralsCandidate">Unit %1$d · %2$s</string>
     <string name="tip_line">💡 %1$s</string>
