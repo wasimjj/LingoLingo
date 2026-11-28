@@ -13,13 +13,16 @@ fr.l01:
   title: Bonjour!
   description: Greet people, introduce yourself and survive your first conversation.
   goals:
-    - Greet people and say goodbye at any time of day
-    - Say your name and ask for someone else's
-    - Say how you are and ask someone to repeat or slow down
+    - {id: g1, review: draft_ai, text: "Greet people and say goodbye at any time of day", suggest: "Greet people and say goodbye, formally or casually", why: "The level teaches formal and casual greetings, but no bonne nuit or bonne soirée, so \"any time of day\" claims too much."}
+    - {id: g2, review: draft_ai, text: "Say your name and ask for someone else's"}
+    - {id: g3, review: draft_ai, text: "Say how you are and ask someone to repeat or slow down"}
 fr.l01.u1:
   title: Hello and goodbye
   description: Greetings, thanks and polite words.
   tip: French has two words for "you". Use "vous" with strangers and adults you don't know, "tu" with friends and children.
+  goals:
+    - {id: g1, review: draft_ai, text: "Greet people and say goodbye, formally or casually"}
+    - {id: g2, review: draft_ai, text: "Say please, thank you and excuse me"}
 fr.l01.u1.k1: {title: "Saying hello"}
 fr.l01.u1.k2: {title: "Please and thank you"}
 fr.l01.u1.k3: {title: "Excuse me"}
@@ -29,6 +32,9 @@ fr.l01.u2:
   title: Who are you?
   description: Names, introductions and "to be".
   tip: In questions, French often just raises the voice at the end, like "Vous parlez anglais ?"
+  goals:
+    - {id: g1, review: draft_ai, text: "Say your name and ask for someone else's"}
+    - {id: g2, review: draft_ai, text: "Say who you are with je suis, and introduce a friend"}
 fr.l01.u2.k1: {title: "My name is…"}
 fr.l01.u2.k2: {title: "I am, you are"}
 fr.l01.u2.k3: {title: "Friends"}
@@ -38,6 +44,9 @@ fr.l01.u3:
   title: How are you?
   description: Feelings and phrases that rescue a conversation.
   tip: '"Ne … pas" wraps around the verb to make it negative: je ne comprends pas.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how you are and ask how someone is"}
+    - {id: g2, review: draft_ai, text: "Say you don't understand, and ask someone to repeat or slow down"}
 fr.l01.u3.k1: {title: "How are you?"}
 fr.l01.u3.k2: {title: "Help! Say it again"}
 fr.l01.u3.k3: {title: "Languages"}

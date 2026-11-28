@@ -3,13 +3,16 @@ fr.l03:
   title: Family and friends
   description: Talk about your family, the people around you and what they are like.
   goals:
-    - Present the members of your family
-    - Say what people are like (tall, kind, funny…)
-    - Describe hair and eyes
+    - {id: g1, review: draft_ai, text: "Present the members of your family", suggest: "Introduce the members of your family", why: "\"Present\" is a literal translation of the French présenter."}
+    - {id: g2, review: draft_ai, text: "Say what people are like (tall, kind, funny…)"}
+    - {id: g3, review: draft_ai, text: "Describe hair and eyes"}
 fr.l03.u1:
   title: My family
   description: Parents, brothers, sisters, children.
   tip: 'mon, ma, mes = my. They agree with the thing owned, not with the owner: a man says "ma mère" too.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Name the members of your family"}
+    - {id: g2, review: draft_ai, text: "Use mon, ma and mes to say who is yours"}
 fr.l03.u1.k1: {title: "Parents"}
 fr.l03.u1.k2: {title: "Brothers, sisters, children"}
 fr.l03.u1.k3: {title: "Husband, wife, grandparents"}
@@ -19,6 +22,9 @@ fr.l03.u2:
   title: People
   description: He is, she is, they are, there is.
   tip: '"C''est" introduces someone (C''est mon père). "Il est" describes him (Il est grand).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say who someone is, using c'est and il s'appelle"}
+    - {id: g2, review: draft_ai, text: "Talk about other people with il est, elle est and ils sont"}
 fr.l03.u2.k1: {title: "Men, women, children"}
 fr.l03.u2.k2: {title: "He is, she is"}
 fr.l03.u2.k3: {title: "This is, there is"}
@@ -28,6 +34,9 @@ fr.l03.u3:
   title: What are they like?
   description: Size, age and personality.
   tip: Most adjectives add -e for a woman and -s for several people.
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe someone's size, age and personality"}
+    - {id: g2, review: draft_ai, text: "Match adjectives to the person, as in grand and grande"}
 fr.l03.u3.k1: {title: "Tall, small, young, old"}
 fr.l03.u3.k2: {title: "Personality"}
 fr.l03.u3.k3: {title: "Review"}
@@ -36,6 +45,8 @@ fr.l03.u4:
   title: Hair and eyes
   description: Describe how people look.
   tip: 'French uses avoir and "les": J''ai les cheveux longs (I have long hair).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe someone's hair and eyes"}
 fr.l03.u4.k1: {title: "Hair"}
 fr.l03.u4.k2: {title: "Colours"}
 fr.l03.u4.k3: {title: "Describe someone"}

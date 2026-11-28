@@ -130,14 +130,17 @@ Levels and units can list learning outcomes ("After this unit you can…"). Each
 fr.l01.u1:
   title: Hello and goodbye
   goals:
-    - {text: "Greet people and say goodbye politely", review: draft_ai}
-    - {text: "Thank someone and answer a thank-you", review: reviewed}
+    - {id: g1, review: draft_ai, text: "Greet people", suggest: "Greet people and say goodbye", why: "Covers the whole unit"}
+    - {id: g2, review: reviewed, approved: "<hash of the approved text>", text: "Thank someone"}
 ```
 
 - States: `draft_ai`, `draft_human`, `reviewed`, `published`. A plain string, or a goal without `review`, counts as `draft_ai`, so unreviewed text is never published by default.
 - Only `reviewed` and `published` outcomes may appear in release builds. `compile.py --release` leaves the others out of the packs completely; debug builds may show drafts marked as unapproved.
 - Packs carry `outcomes: [{text, review}]` for levels and units. The level's plain `goals` list (read by older app versions) holds approved outcomes only.
 - `compile.py --report` lists every outcome still waiting for review.
+- Review: `tools/content/outcomes.py page` writes `docs/outcome-review.html`, where the owner decides each outcome separately. `outcomes.py approve|publish|withdraw REF` applies one decision to one outcome, only on the owner's explicit instruction.
+- A REF contains a hash of the wording the owner saw; a different wording is refused. An approved outcome stores that hash in `approved`, so editing its text, or typing `review: reviewed` by hand, is a compile error.
+- Each outcome stays on one line and keeps its `id`. `suggest` and `why` are for the review only and never reach a pack.
 - Release builds compile their own packs (`content-packs/release`, pack header `release: true`). Gradle then runs `compile.py --verify-release` on the folder it bundles and fails the build on any unapproved outcome. The app also drops unapproved outcomes from every pack it loads in a release build. A production server must serve `content-packs/release`, not the development packs in `content-packs/build`.
 - A level with no grammar topics has no CEFR coverage (`coverage: []`). The app then shows no CEFR label for it.
 

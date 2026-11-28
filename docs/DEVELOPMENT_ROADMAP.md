@@ -121,6 +121,8 @@ approval of the comparison sheet.
 - Decisions D1–D12 confirmed 2026-11-27. Phases: 1 hierarchy and challenge resume → 2 FSRS-6 → 3 review engine →
   4 daily planner → 5 stories → 6 pronunciation and Kami B → 7 QA. R1–R6 approved 2026-11-28; Phase 1 plan in §10, Q1–Q3 approved 2026-11-28.
 - WP1a done (`6095091`): unit facts, outcome review states, CEFR coverage, level 2 → A1.1. Existing ids, records and progress unchanged.
+- WP1b done (`550f59b`): the app reads unit facts and review states; release packs and the release gate.
+- WP1c prepared: 15 level goals and 36 unit outcomes, all `draft_ai`, wait for the owner in `docs/outcome-review.html`. Nothing is approved.
 
 ### M4 — AI tutor · L
 - **Chat tutor.** Text, voice messages and live voice. Learning, immersion and interview modes.

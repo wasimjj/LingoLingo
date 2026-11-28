@@ -3,13 +3,15 @@ fr.l04:
   title: Eating and shopping
   description: Order in a café or restaurant, say what you like, and buy things in shops and markets.
   goals:
-    - Order drinks and food politely
-    - Say what you like, don't like and don't eat
-    - Ask for the bill, ask prices and pay by card
+    - {id: g1, review: draft_ai, text: "Order drinks and food politely"}
+    - {id: g2, review: draft_ai, text: "Say what you like, don't like and don't eat"}
+    - {id: g3, review: draft_ai, text: "Ask for the bill, ask prices and pay by card"}
 fr.l04.u1:
   title: At the café
   description: Coffee, tea and breakfast.
   tip: '"Je voudrais" (I would like) is the polite way to order. "Je prends" (I''ll have) is also fine.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Order drinks and breakfast politely"}
 fr.l04.u1.k1: {title: "Drinks"}
 fr.l04.u1.k2: {title: "Breakfast"}
 fr.l04.u1.k3: {title: "Order out loud"}
@@ -18,6 +20,9 @@ fr.l04.u2:
   title: Food I like
   description: Meals, likes and dislikes.
   tip: 'After aimer, use le/la/les (J''aime le fromage). When eating or buying an amount, use du/de la/des (Je mange du pain).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you like, don't like and don't eat"}
+    - {id: g2, review: draft_ai, text: "Say you are hungry or thirsty"}
 fr.l04.u2.k1: {title: "Cheese, cake and more"}
 fr.l04.u2.k2: {title: "Meat, fish, chips"}
 fr.l04.u2.k3: {title: "Eat, drink, love"}
@@ -27,6 +32,9 @@ fr.l04.u3:
   title: At the restaurant
   description: Table, menu, bill.
   tip: 'In France you ask for the bill: "L''addition, s''il vous plaît." The waiter won''t bring it before you ask.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask for a table and the menu"}
+    - {id: g2, review: draft_ai, text: "Ask for the bill and whether you can pay by card"}
 fr.l04.u3.k1: {title: "A table for two"}
 fr.l04.u3.k2: {title: "The bill"}
 fr.l04.u3.k3: {title: "Order a meal"}
@@ -35,6 +43,9 @@ fr.l04.u4:
   title: Shopping
   description: Prices, shops and the market.
   tip: 'Prices: "Ça coûte trois euros" or simply "C''est trois euros". Euro has no capital in French.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask the price and say if something is expensive"}
+    - {id: g2, review: draft_ai, text: "Ask for items in a bakery or at a market"}
 fr.l04.u4.k1: {title: "How much is it?"}
 fr.l04.u4.k2: {title: "Bakery and market"}
 fr.l04.u4.k3: {title: "Review"}

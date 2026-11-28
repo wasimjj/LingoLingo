@@ -3,13 +3,16 @@ fr.l02:
   title: Numbers and dates
   description: Count, give your age, your address and phone number, and talk about days and months.
   goals:
-    - Count from 0 to 31
-    - Say your age, where you live and your phone number
-    - Name the days of the week and the months, and say a date
+    - {id: g1, review: draft_ai, text: "Count from 0 to 31", suggest: "Say the numbers 0 to 12, 15, 20 and 30", why: "13, 14, 16 to 19 and 21 to 29 are not taught as words; 14, 25 and 31 appear only inside date sentences."}
+    - {id: g2, review: draft_ai, text: "Say your age, where you live and your phone number"}
+    - {id: g3, review: draft_ai, text: "Name the days of the week and the months, and say a date", suggest: "Name the days of the week and the months, and say simple dates", why: "Only some day numbers are taught, so learners cannot yet say every date."}
 fr.l02.u1:
   title: Numbers
   description: From zero to thirty.
   tip: The final consonant of six, huit and dix is pronounced when the number stands alone, but not before a consonant (six cafés = "see ka-FAY").
+  goals:
+    - {id: g1, review: draft_ai, text: "Say the numbers 0 to 12, 15, 20 and 30"}
+    - {id: g2, review: draft_ai, text: "Say how many, as in two coffees or three children"}
 fr.l02.u1.k1: {title: "Zero to five"}
 fr.l02.u1.k2: {title: "Six to ten"}
 fr.l02.u1.k3: {title: "Bigger numbers"}
@@ -19,6 +22,9 @@ fr.l02.u2:
   title: About me
   description: Age, home town, address and phone number.
   tip: 'French says "I have 20 years" for age: J''ai vingt ans. Never "je suis vingt".'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say your age and ask someone's"}
+    - {id: g2, review: draft_ai, text: "Say which city you live in, and ask for an address or phone number"}
 fr.l02.u2.k1: {title: "How old are you?"}
 fr.l02.u2.k2: {title: "Where do you live?"}
 fr.l02.u2.k3: {title: "Phone numbers"}
@@ -28,6 +34,9 @@ fr.l02.u3:
   title: Days of the week
   description: Today, tomorrow, yesterday.
   tip: Days and months have no capital letter in French.
+  goals:
+    - {id: g1, review: draft_ai, text: "Name the days of the week"}
+    - {id: g2, review: draft_ai, text: "Talk about today, tomorrow and yesterday"}
 fr.l02.u3.k1: {title: "Monday to Thursday"}
 fr.l02.u3.k2: {title: "The weekend"}
 fr.l02.u3.k3: {title: "Today and tomorrow"}
@@ -37,6 +46,9 @@ fr.l02.u4:
   title: Months and birthdays
   description: The twelve months and important dates.
   tip: 'Dates use "le" + number + month: le trois mars. The first day is "le premier".'
+  goals:
+    - {id: g1, review: draft_ai, text: "Name the twelve months"}
+    - {id: g2, review: draft_ai, text: "Say simple dates and when your birthday is"}
 fr.l02.u4.k1: {title: "January to April"}
 fr.l02.u4.k2: {title: "May to August"}
 fr.l02.u4.k3: {title: "September to December"}

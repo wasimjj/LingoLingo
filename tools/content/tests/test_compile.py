@@ -232,6 +232,10 @@ def _overlay_two_units(goals_u1=None, goals_level=None):
     return ov
 
 
+def _approved(text, review="reviewed"):
+    return {"text": text, "review": review, "approved": cc.text_hash(text)}
+
+
 def _pack(content, tmp_path, release=False, name="out"):
     rep = cc.Report()
     cc.compile_all(content, tmp_path / name, rep, release)
@@ -276,7 +280,7 @@ def test_plain_string_goals_are_unreviewed_drafts(content, tmp_path):
 
 def test_release_packs_keep_only_reviewed_and_published_outcomes(content, tmp_path):
     goals = [{"text": "Greet people", "review": "draft_ai"}, {"text": "Say thank you", "review": "draft_human"},
-             {"text": "Say goodbye", "review": "reviewed"}, {"text": "Introduce yourself", "review": "published"}]
+             _approved("Say goodbye"), _approved("Introduce yourself", "published")]
     make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units(goals_u1=goals, goals_level=goals)},
                 level=_two_unit_level(), grammar=_grammar())
     _, dev = _pack(content, tmp_path, name="dev")
@@ -284,8 +288,9 @@ def test_release_packs_keep_only_reviewed_and_published_outcomes(content, tmp_pa
     assert [g["review"] for g in dev["levels"][0]["units"][0]["outcomes"]] == ["draft_ai", "draft_human", "reviewed", "published"]
     for pack in (dev, rel):
         assert pack["levels"][0]["goals"] == ["Say goodbye", "Introduce yourself"]
-    assert rel["levels"][0]["units"][0]["outcomes"] == goals[2:]
-    assert rel["levels"][0]["outcomes"] == goals[2:]
+    kept = [{"text": g["text"], "review": g["review"]} for g in goals[2:]]
+    assert rel["levels"][0]["units"][0]["outcomes"] == kept
+    assert rel["levels"][0]["outcomes"] == kept
     text = (tmp_path / "rel" / "fr-en-s01.json").read_text(encoding="utf-8")
     assert "Greet people" not in text and "Say thank you" not in text  # no draft text anywhere in a release pack
 
@@ -301,7 +306,7 @@ def test_invalid_goal_states_are_rejected(content):
 
 def test_review_sheet_and_coverage_table(content, tmp_path):
     make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units(
-        goals_u1=[{"text": "Greet people", "review": "draft_ai"}, {"text": "Done", "review": "published"}])},
+        goals_u1=[{"text": "Greet people", "review": "draft_ai"}, _approved("Done", "published")])},
         level=_two_unit_level(cefr="A1.1"), grammar=_grammar())
     loaded = []
     cc.compile_all(content, None, cc.Report(), loaded=loaded)
@@ -327,7 +332,7 @@ def test_real_course_unit_facts_and_cefr_coverage():
 
 def test_release_check_rejects_drafts_and_debug_packs(content, tmp_path):
     """The release build gate: a debug pack, a draft outcome or an unapproved goal string fails it; a --release pack passes."""
-    goals = [{"text": "Greet people", "review": "draft_ai"}, {"text": "Say goodbye", "review": "reviewed"}]
+    goals = [{"text": "Greet people", "review": "draft_ai"}, _approved("Say goodbye")]
     make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units(goals_u1=goals, goals_level=goals)},
                 level=_two_unit_level(), grammar=_grammar())
     _, dev = _pack(content, tmp_path, name="dev")

@@ -41,6 +41,7 @@ REPO = Path(__file__).resolve().parents[2]
 FORMAT = 3  # source and pack format. New pack fields are additive, so installed apps keep reading the packs.
 CEFR = ["Pre-A1", "A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "C1.1", "C1.2", "C2"]
 REVIEW = ["draft_ai", "draft_human", "reviewed", "published"]
+STATE_NAMES = {"draft_ai": "Draft (AI)", "draft_human": "Draft", "reviewed": "Reviewed", "published": "Published"}
 APPROVED = ("reviewed", "published")  # learning outcomes in these states may appear in release builds
 LESSON_KINDS = ["learn", "practice", "listening", "speaking", "review", "checkpoint"]
 POS = ["noun", "verb", "adjective", "adverb", "pronoun", "determiner", "preposition", "conjunction",
@@ -68,8 +69,13 @@ def cefr_band(code: str) -> str:
     return code if code == "Pre-A1" else code.split(".")[0]
 
 
+def text_hash(text: str) -> str:
+    return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()[:12]
+
+
 def normalise_goals(raw, where: str, rep: "Report") -> list[dict]:
-    """Learning outcomes as [{text, review}]. A plain string is an unreviewed draft, never published by default."""
+    """Learning outcomes as [{id, text, review, ...}]. A plain string is an unreviewed draft, never published by default.
+    An approved outcome stores the hash of the wording that was approved, so a later edit cannot keep the approval."""
     if raw is None:
         return []
     if not isinstance(raw, list):
@@ -79,14 +85,21 @@ def normalise_goals(raw, where: str, rep: "Report") -> list[dict]:
     for i, g in enumerate(raw, start=1):
         if isinstance(g, str):
             g = {"text": g, "review": "draft_ai"}
-        if not isinstance(g, dict) or set(g) - {"text", "review"} or not isinstance(g.get("text"), str) or not g["text"].strip():
+        if not isinstance(g, dict) or set(g) - {"id", "text", "review", "approved", "suggest", "why"} or not isinstance(g.get("text"), str) or not g["text"].strip():
             rep.err(where, f"goal {i} must be text or {{text, review}}")
             continue
         review = g.get("review", "draft_ai")
         if review not in REVIEW:
             rep.err(where, f"goal {i}: review must be one of {REVIEW}")
             continue
-        out.append({"text": g["text"].strip(), "review": review})
+        gid = str(g.get("id", f"g{i}"))
+        if not re.fullmatch(r"[a-z0-9]+", gid) or any(x["id"] == gid for x in out):
+            rep.err(where, f"goal {i}: id '{gid}' must be unique, in lowercase letters and digits")
+            continue
+        if review in APPROVED and g.get("approved") != text_hash(g["text"]):
+            rep.err(where, f"goal {i}: its wording is not the approved one; approve it with tools/content/outcomes.py")
+            continue
+        out.append({**g, "id": gid, "text": g["text"].strip(), "review": review})
     return out
 
 
@@ -430,7 +443,7 @@ class Course:
 
     def outcomes(self, iid: str, ov: dict) -> list[dict]:
         goals = normalise_goals(ov.get(iid, {}).get("goals"), iid, Report())
-        return [g for g in goals if g["review"] in APPROVED] if self.release else goals
+        return [{"text": g["text"], "review": g["review"]} for g in goals if not self.release or g["review"] in APPROVED]
 
     # --- packing ---------------------------------------------------------------------------------
     def build_packs(self, lang: str) -> list[tuple[str, dict]]:
