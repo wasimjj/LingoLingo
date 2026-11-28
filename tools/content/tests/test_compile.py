@@ -201,3 +201,125 @@ def test_scenario_structure_errors(content):
                      "turn 'orphan' is unreachable", "reply ids must be unique snake_case strings",
                      "hints.t1 is not translated"):
         assert expected in text, expected
+
+
+# --- M3+ Phase 1a: unit facts, learning-outcome review states, CEFR coverage ---------------------------------
+
+
+def _two_unit_level(cid="fr", cefr="Pre-A1"):
+    return {"id": f"{cid}.l01", "ordinal": 1, "stage": 1, "cefr": cefr, "units": [
+        {"id": f"{cid}.l01.u1", "grammar": [f"{cid}.g.1"], "lessons": [
+            {"id": f"{cid}.l01.u1.k1", "kind": "learn", "vocab": [f"{cid}.v.a", f"{cid}.v.b"], "sentences": [f"{cid}.s.1"]},
+            {"id": f"{cid}.l01.u1.k2", "kind": "review"}]},
+        {"id": f"{cid}.l01.u2", "grammar": [f"{cid}.g.2"], "lessons": [
+            # fr.v.b and fr.s.1 are re-used here; only fr.v.c is new in unit 2
+            {"id": f"{cid}.l01.u2.k1", "kind": "learn", "vocab": [f"{cid}.v.b", f"{cid}.v.c"], "sentences": [f"{cid}.s.1"]}]}],
+        "test": {"pass_mark": 80}}
+
+
+def _grammar(cid="fr", second="A1.2"):
+    return [{"id": f"{cid}.g.1", "cefr": "A1.1", "examples": [f"{cid}.s.1"]}, {"id": f"{cid}.g.2", "cefr": second}]
+
+
+def _overlay_two_units(goals_u1=None, goals_level=None):
+    ov = full_overlay("fr", "en")
+    ov["fr.l01.u2"] = {"title": "en unit 2"}
+    ov["fr.g.2"] = {"title": "G2", "body": "b"}
+    if goals_u1 is not None:
+        ov["fr.l01.u1"]["goals"] = goals_u1
+    if goals_level is not None:
+        ov["fr.l01"]["goals"] = goals_level
+    return ov
+
+
+def _pack(content, tmp_path, release=False, name="out"):
+    rep = cc.Report()
+    cc.compile_all(content, tmp_path / name, rep, release)
+    assert rep.errors == [], rep.errors
+    return rep, json.loads((tmp_path / name / "fr-en-s01.json").read_text(encoding="utf-8"))
+
+
+def test_unit_new_words_count_first_appearance_only(content, tmp_path):
+    make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units()}, level=_two_unit_level(), grammar=_grammar())
+    _, pack = _pack(content, tmp_path)
+    u1, u2 = pack["levels"][0]["units"]
+    assert u1["new_vocab"] == ["fr.v.a", "fr.v.b"] and u1["new_sentences"] == ["fr.s.1"]
+    assert u2["new_vocab"] == ["fr.v.c"] and u2["new_sentences"] == []  # re-used items are not counted twice
+    assert len(u1["lessons"]) == 2 and u1["grammar"] == ["fr.g.1"]
+
+
+def test_level_coverage_collapses_sub_bands_and_warns_on_mismatch(content, tmp_path):
+    make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units()}, level=_two_unit_level(cefr="Pre-A1"),
+                grammar=_grammar(second="A1.2"))
+    rep, pack = _pack(content, tmp_path)
+    assert pack["levels"][0]["coverage"] == ["A1"]  # A1.1 + A1.2 -> A1
+    assert any("cefr 'Pre-A1' does not match the grammar it teaches (covers parts of A1)" in w for w in rep.warnings)
+
+
+def test_level_coverage_lists_several_bands_in_cefr_order(content, tmp_path):
+    make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units()}, level=_two_unit_level(cefr="A1.1"),
+                grammar=[{"id": "fr.g.1", "cefr": "A2.1", "examples": ["fr.s.1"]}, {"id": "fr.g.2", "cefr": "A1.2"}])
+    rep, pack = _pack(content, tmp_path)
+    assert pack["levels"][0]["coverage"] == ["A1", "A2"]
+    assert not any("does not match" in w for w in rep.warnings)
+
+
+def test_plain_string_goals_are_unreviewed_drafts(content, tmp_path):
+    """Existing level goals (plain strings) must never be published just because earlier builds showed them (Q1)."""
+    make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units(goals_level=["Say hello"])},
+                level=_two_unit_level(), grammar=_grammar())
+    _, pack = _pack(content, tmp_path)
+    lvl = pack["levels"][0]
+    assert lvl["outcomes"] == [{"text": "Say hello", "review": "draft_ai"}]
+    assert lvl["goals"] == []  # the plain field older apps read shows approved outcomes only
+
+
+def test_release_packs_keep_only_reviewed_and_published_outcomes(content, tmp_path):
+    goals = [{"text": "Greet people", "review": "draft_ai"}, {"text": "Say thank you", "review": "draft_human"},
+             {"text": "Say goodbye", "review": "reviewed"}, {"text": "Introduce yourself", "review": "published"}]
+    make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units(goals_u1=goals, goals_level=goals)},
+                level=_two_unit_level(), grammar=_grammar())
+    _, dev = _pack(content, tmp_path, name="dev")
+    _, rel = _pack(content, tmp_path, release=True, name="rel")
+    assert [g["review"] for g in dev["levels"][0]["units"][0]["outcomes"]] == ["draft_ai", "draft_human", "reviewed", "published"]
+    for pack in (dev, rel):
+        assert pack["levels"][0]["goals"] == ["Say goodbye", "Introduce yourself"]
+    assert rel["levels"][0]["units"][0]["outcomes"] == goals[2:]
+    assert rel["levels"][0]["outcomes"] == goals[2:]
+    text = (tmp_path / "rel" / "fr-en-s01.json").read_text(encoding="utf-8")
+    assert "Greet people" not in text and "Say thank you" not in text  # no draft text anywhere in a release pack
+
+
+def test_invalid_goal_states_are_rejected(content):
+    make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units(
+        goals_u1=[{"text": "x", "review": "approved"}, {"text": " "}, {"text": "y", "extra": 1}], goals_level="not a list")},
+        level=_two_unit_level(), grammar=_grammar())
+    text = "\n".join(run(content)[0].errors)
+    assert "goal 1: review must be one of" in text and "goal 2 must be text" in text and "goal 3 must be text" in text
+    assert "goals must be a list" in text
+
+
+def test_review_sheet_and_coverage_table(content, tmp_path):
+    make_course(content, "fr", "fr", ["en"], {"en": _overlay_two_units(
+        goals_u1=[{"text": "Greet people", "review": "draft_ai"}, {"text": "Done", "review": "published"}])},
+        level=_two_unit_level(cefr="A1.1"), grammar=_grammar())
+    loaded = []
+    cc.compile_all(content, None, cc.Report(), loaded=loaded)
+    sheet = cc.review_sheet(loaded[0])
+    assert "fr.l01.u1 (draft_ai): Greet people" in sheet and "Done" not in sheet and "1 outcome(s) not yet reviewed" in sheet
+    table = cc.coverage_markdown(loaded)
+    assert "| 1 | A1.1 | 1 × A1.1, 1 × A1.2 | Covers parts of A1 |" in table
+
+
+def test_real_course_unit_facts_and_cefr_coverage():
+    rep, loaded = cc.Report(), []
+    cc.compile_all(REPO / "content", None, rep, loaded=loaded)
+    assert rep.errors == []
+    fr = next(c for c in loaded if c.id == "fr")
+    assert {lv["ordinal"]: fr.level_coverage(lv) for lv in fr.levels} == {
+        1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"]}
+    assert not [w for w in rep.warnings if "does not match the grammar" in w]  # after the level 2 fix (Q3)
+    lvl2 = next(lv for lv in fr.levels if lv["ordinal"] == 2)
+    assert lvl2["id"] == "fr.l02" and lvl2["cefr"] == "A1.1" and len(lvl2["units"]) == 4
+    first_v, _ = fr.first_units()
+    assert set(first_v) == {v for lv in fr.levels for u in lv["units"] for k in u["lessons"] for v in k.get("vocab", [])}

@@ -91,7 +91,7 @@ Keys are content ids. Only the fields listed are allowed.
 | course `fr` | title, description | – |
 | stage `fr.s01` | title, description | title |
 | level `fr.l01` | title, description, goals | title |
-| unit `fr.l01.u1` | title, description, tip | title |
+| unit `fr.l01.u1` | title, description, tip, goals | title |
 | lesson `fr.l01.u1.k1` | title | – |
 | vocab | gloss (list; first = main), note, usage | gloss |
 | sentence | tr, alt (list of other accepted translations), note | tr |
@@ -122,9 +122,38 @@ The full schema is documented at the top of `tools/content/scenarios.py`. The va
 
 Scenarios attach automatically to the level given in `unlock_level`.
 
+## Learning outcomes (`goals`) and review states
+
+Levels and units can list learning outcomes ("After this unit you can…"). Each outcome has its own review state:
+
+```yaml
+fr.l01.u1:
+  title: Hello and goodbye
+  goals:
+    - {text: "Greet people and say goodbye politely", review: draft_ai}
+    - {text: "Thank someone and answer a thank-you", review: reviewed}
+```
+
+- States: `draft_ai`, `draft_human`, `reviewed`, `published`. A plain string, or a goal without `review`, counts as `draft_ai`, so unreviewed text is never published by default.
+- Only `reviewed` and `published` outcomes may appear in release builds. `compile.py --release` leaves the others out of the packs completely; debug builds may show drafts marked as unapproved.
+- Packs carry `outcomes: [{text, review}]` for levels and units. The level's plain `goals` list (read by older app versions) holds approved outcomes only.
+- `compile.py --report` lists every outcome still waiting for review.
+
+## Computed unit and level facts
+
+The compiler derives these from the content; they are never typed by hand:
+
+| Pack field | Meaning |
+|---|---|
+| unit `new_vocab`, `new_sentences` | Items whose **first** appearance in course order is in this unit (re-used items are not counted again) |
+| unit `situations` | Scenarios of the unit's level that use at least one of the unit's words |
+| level `coverage` | CEFR bands of the grammar topics the level teaches (A1.1 and A1.2 → A1), in CEFR order. The app says "Covers parts of …"; a level is never presented as a CEFR level. Practice scenarios are not counted |
+
+The compiler warns when a level's hand-written `cefr` band is not among its computed coverage. `--report` regenerates [CEFR_COVERAGE.md](CEFR_COVERAGE.md).
+
 ## Validation
 
-`server\.venv\Scripts\python tools\content\compile.py [--check] [--report]`
+`server\.venv\Scripts\python tools\content\compile.py [--check] [--report] [--release]`
 
 | Rule | Severity |
 |---|---|

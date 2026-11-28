@@ -1,7 +1,7 @@
 id: fr.l02
 ordinal: 2
 stage: 1
-cefr: Pre-A1
+cefr: A1.1
 units:
   - id: fr.l02.u1
     grammar: [fr.g.numbers-liaison]

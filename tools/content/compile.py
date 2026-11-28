@@ -18,7 +18,8 @@ plus index.json (languages, courses with per-pair coverage, packs).
 
     server/.venv/Scripts/python tools/content/compile.py           # validate + build
     server/.venv/Scripts/python tools/content/compile.py --check   # validate only
-    server/.venv/Scripts/python tools/content/compile.py --report  # per-pair coverage report
+    server/.venv/Scripts/python tools/content/compile.py --report  # coverage, CEFR coverage, outcomes awaiting review
+    server/.venv/Scripts/python tools/content/compile.py --release # leave unreviewed learning outcomes out of the packs
 
 Errors fail the build. Shipping languages (course.yaml `explain_langs`) must be fully translated;
 other languages build as `complete: false` packs and only warn.
@@ -36,9 +37,10 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parents[2]
-FORMAT = 3
+FORMAT = 3  # source and pack format. New pack fields are additive, so installed apps keep reading the packs.
 CEFR = ["Pre-A1", "A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "C1.1", "C1.2", "C2"]
 REVIEW = ["draft_ai", "draft_human", "reviewed", "published"]
+APPROVED = ("reviewed", "published")  # learning outcomes in these states may appear in release builds
 LESSON_KINDS = ["learn", "practice", "listening", "speaking", "review", "checkpoint"]
 POS = ["noun", "verb", "adjective", "adverb", "pronoun", "determiner", "preposition", "conjunction",
        "interjection", "number", "phrase", "expression"]
@@ -50,7 +52,7 @@ I18N_FIELDS = {
     "course": ({"title", "description"}, set()),
     "stage": ({"title", "description"}, {"title"}),
     "level": ({"title", "description", "goals"}, {"title"}),
-    "unit": ({"title", "description", "tip"}, {"title"}),
+    "unit": ({"title", "description", "tip", "goals"}, {"title"}),
     "lesson": ({"title"}, set()),
     "vocab": ({"gloss", "note", "usage"}, {"gloss"}),
     "sentence": ({"tr", "alt", "note"}, {"tr"}),
@@ -58,6 +60,33 @@ I18N_FIELDS = {
     "scenario": ({"title", "description", "context", "objectives", "hints", "turns", "characters", "review_note"},  # see scenarios.py
                  {"title", "description"}),
 }
+
+
+def cefr_band(code: str) -> str:
+    """A1.1 and A1.2 -> A1; Pre-A1 stays Pre-A1. Used for 'Covers parts of …', never for 'this level is A1'."""
+    return code if code == "Pre-A1" else code.split(".")[0]
+
+
+def normalise_goals(raw, where: str, rep: "Report") -> list[dict]:
+    """Learning outcomes as [{text, review}]. A plain string is an unreviewed draft, never published by default."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        rep.err(where, "goals must be a list")
+        return []
+    out = []
+    for i, g in enumerate(raw, start=1):
+        if isinstance(g, str):
+            g = {"text": g, "review": "draft_ai"}
+        if not isinstance(g, dict) or set(g) - {"text", "review"} or not isinstance(g.get("text"), str) or not g["text"].strip():
+            rep.err(where, f"goal {i} must be text or {{text, review}}")
+            continue
+        review = g.get("review", "draft_ai")
+        if review not in REVIEW:
+            rep.err(where, f"goal {i}: review must be one of {REVIEW}")
+            continue
+        out.append({"text": g["text"].strip(), "review": review})
+    return out
 
 
 @dataclass
@@ -113,8 +142,9 @@ def _load_list_dir(d: Path, kind: str, rep: Report, into: dict[str, dict], cours
 class Course:
     """Loaded, validated course. Holds source entities and per-language overlays."""
 
-    def __init__(self, course_dir: Path, registry: dict, rep: Report):
+    def __init__(self, course_dir: Path, registry: dict, rep: Report, release: bool = False):
         self.dir = course_dir
+        self.release = release  # release packs carry only reviewed/published learning outcomes
         self.rep = rep
         self.registry = registry
         self.meta = _load(course_dir / "course.yaml")
@@ -337,6 +367,8 @@ class Course:
                 for f in fields:
                     if f not in allowed:
                         rep.err(self.where(f"i18n/{lang}"), f"'{iid}': field '{f}' not allowed for {kind}")
+                if kind in ("level", "unit") and "goals" in fields:
+                    normalise_goals(fields["goals"], self.where(f"i18n/{lang}") + f" '{iid}'", rep)
                 if kind == "vocab" and "gloss" in fields and not (
                         isinstance(fields["gloss"], list) and fields["gloss"] and all(isinstance(g, str) and g.strip() for g in fields["gloss"])):
                     rep.err(self.where(f"i18n/{lang}"), f"'{iid}': gloss must be a non-empty list of strings")
@@ -366,6 +398,38 @@ class Course:
         required = sum(len(I18N_FIELDS[k][1]) for k in self.kinds.values())
         return 1.0 if required == 0 else round(1 - len(self.missing_for(lang)) / required, 4)
 
+    # --- derived facts (computed from content, never typed by hand) ------------------------------
+    def level_coverage(self, lvl: dict) -> list[str]:
+        """CEFR bands of the grammar topics the level teaches, in CEFR order."""
+        bands = {cefr_band(self.grammar[g]["cefr"]) for u in lvl.get("units", []) for g in u.get("grammar", []) if g in self.grammar}
+        return [b for b in dict.fromkeys(cefr_band(c) for c in CEFR) if b in bands]
+
+    def check_coverage(self) -> None:
+        for lvl in self.levels:
+            cov = self.level_coverage(lvl)
+            where = self.where(f"levels/{lvl['_file']}")
+            if not cov:
+                self.rep.warn(where, "no grammar topics, so CEFR coverage is unknown (no CEFR line is shown)")
+            elif lvl.get("cefr") in CEFR and cefr_band(lvl["cefr"]) not in cov:
+                self.rep.warn(where, f"cefr '{lvl['cefr']}' does not match the grammar it teaches (covers parts of {', '.join(cov)})")
+
+    def first_units(self) -> tuple[dict[str, str], dict[str, str]]:
+        """The unit where each vocab item and sentence first appears, in course order (lesson lists as authored)."""
+        first_v: dict[str, str] = {}
+        first_s: dict[str, str] = {}
+        for lvl in self.levels:
+            for u in lvl.get("units", []):
+                for les in u.get("lessons", []):
+                    for v in les.get("vocab", []):
+                        first_v.setdefault(v, u["id"])
+                    for s in les.get("sentences", []):
+                        first_s.setdefault(s, u["id"])
+        return first_v, first_s
+
+    def outcomes(self, iid: str, ov: dict) -> list[dict]:
+        goals = normalise_goals(ov.get(iid, {}).get("goals"), iid, Report())
+        return [g for g in goals if g["review"] in APPROVED] if self.release else goals
+
     # --- packing ---------------------------------------------------------------------------------
     def build_packs(self, lang: str) -> list[tuple[str, dict]]:
         ov = self.overlays.get(lang, {})
@@ -374,6 +438,7 @@ class Course:
         reg = self.registry[self.meta["target"]]
         complete = not self.missing_for(lang)
         packs = []
+        first_v, first_s = self.first_units()
         for stage in self.meta["stages"]:
             levels = [lv for lv in self.levels if lv["stage"] == stage["ordinal"]]
             if not levels:
@@ -399,14 +464,24 @@ class Course:
                     level_vocab += seen_v
                     level_sent += seen_s
                     units.append({"id": u["id"], "title": t(u["id"], "title"), "description": t(u["id"], "description"),
-                                  "tip": t(u["id"], "tip"), "grammar": u.get("grammar", []), "lessons": lessons})
+                                  "tip": t(u["id"], "tip"), "grammar": u.get("grammar", []), "lessons": lessons,
+                                  "outcomes": self.outcomes(u["id"], ov),
+                                  "new_vocab": [v for v in dict.fromkeys(seen_v) if first_v.get(v) == u["id"]],
+                                  "new_sentences": [x for x in dict.fromkeys(seen_s) if first_s.get(x) == u["id"]]})
                 level_scen = sorted(set(lv.get("scenarios", [])) | {sid for sid, sc in self.scenarios.items()
                                                                      if sc.get("unlock_level") == lv["ordinal"]})
+                for unit in units:  # practice situations: this level's scenarios that use the unit's words
+                    words = {v for les in unit["lessons"] for v in les["vocab"]}
+                    unit["situations"] = [sid for sid in level_scen if words & set(self.scenarios[sid].get("vocab", []))]
                 scen_ids.update(level_scen)
                 test = lv.get("test") or {}
                 out_levels.append({
                     "id": lv["id"], "ordinal": lv["ordinal"], "stage": lv["stage"], "cefr": lv["cefr"],
-                    "title": t(lv["id"], "title"), "description": t(lv["id"], "description"), "goals": t(lv["id"], "goals", []),
+                    "title": t(lv["id"], "title"), "description": t(lv["id"], "description"),
+                    # `goals` (plain strings, read by older apps) holds approved outcomes only; `outcomes` adds the review
+                    # state, so debug builds can show drafts marked as unapproved.
+                    "goals": [g["text"] for g in self.outcomes(lv["id"], ov) if g["review"] in APPROVED],
+                    "outcomes": self.outcomes(lv["id"], ov), "coverage": self.level_coverage(lv),
                     "units": units, "scenarios": level_scen,
                     "test": {"pass_mark": int(test.get("pass_mark", 80)),
                              "vocab": list(dict.fromkeys(level_vocab)), "sentences": list(dict.fromkeys(level_sent))},
@@ -460,11 +535,12 @@ class Course:
             return {"source": sc, "i18n": {f: t(sid, f) for f in I18N_FIELDS["scenario"][0]}}
 
 
-def compile_all(content_dir: Path, out_dir: Path | None, rep: Report) -> dict:
+def compile_all(content_dir: Path, out_dir: Path | None, rep: Report, release: bool = False,
+                loaded: list | None = None) -> dict:
     registry = load_registry(content_dir, rep)
     courses, packs = [], []
     for course_dir in sorted(p for p in content_dir.iterdir() if p.is_dir() and (p / "course.yaml").exists()):
-        c = Course(course_dir, registry, rep)
+        c = Course(course_dir, registry, rep, release)
         before = len(rep.errors)
         c.load()
         if len(rep.errors) > before:
@@ -472,6 +548,9 @@ def compile_all(content_dir: Path, out_dir: Path | None, rep: Report) -> dict:
         c.validate()
         if len(rep.errors) > before:
             continue
+        c.check_coverage()
+        if loaded is not None:
+            loaded.append(c)
         langs = sorted(set(c.meta["explain_langs"]) | set(c.overlays))
         courses.append({"id": c.id, "target": c.meta["target"], "version": c.meta["version"],
                         "levels": [lv["ordinal"] for lv in c.levels],
@@ -498,6 +577,37 @@ def compile_all(content_dir: Path, out_dir: Path | None, rep: Report) -> dict:
     return index
 
 
+def review_sheet(c: Course) -> str:
+    """Learning outcomes per level and unit that still need the owner's review."""
+    lines = [f"Learning outcomes awaiting review, course {c.id}:"]
+    for lang in sorted(c.overlays):
+        ov, pending = c.overlays[lang], 0
+        for lvl in c.levels:
+            for iid in [lvl["id"]] + [u["id"] for u in lvl.get("units", [])]:
+                for g in normalise_goals(ov.get(iid, {}).get("goals"), iid, Report()):
+                    if g["review"] not in APPROVED:
+                        pending += 1
+                        lines.append(f"  [{lang}] {iid} ({g['review']}): {g['text']}")
+        lines.append(f"  [{lang}] {pending} outcome(s) not yet reviewed")
+    return "\n".join(lines)
+
+
+def coverage_markdown(courses: list[Course]) -> str:
+    out = ["# CEFR coverage by level", "",
+           "Generated by `tools/content/compile.py --report` from the CEFR label of the grammar topics each level teaches.",
+           'App levels are not CEFR levels: the app only says "Covers parts of …". Practice scenarios are not counted.', ""]
+    for c in courses:
+        out += [f"## Course `{c.id}`", "", "| Level | Written band | Grammar topics | Shown in the app |", "|---|---|---|---|"]
+        for lvl in c.levels:
+            grams = [c.grammar[g]["cefr"] for u in lvl.get("units", []) for g in u.get("grammar", []) if g in c.grammar]
+            counts = ", ".join(f"{grams.count(x)} × {x}" for x in sorted(set(grams), key=CEFR.index))
+            cov = c.level_coverage(lvl)
+            out.append(f"| {lvl['ordinal']} | {lvl.get('cefr')} | {counts or '—'} | "
+                       f"{'Covers parts of ' + ' and '.join(cov) if cov else '(no CEFR line)'} |")
+        out.append("")
+    return "\n".join(out)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--content", type=Path, default=REPO / "content")
@@ -505,10 +615,12 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true", help="validate only")
     ap.add_argument("--report", action="store_true", help="print per-pair coverage")
     ap.add_argument("--quiet", action="store_true", help="do not list warnings")
+    ap.add_argument("--release", action="store_true", help="leave unreviewed learning outcomes out of the packs")
     args = ap.parse_args(argv)
     rep = Report()
+    loaded: list[Course] = []
     try:
-        index = compile_all(args.content, None if args.check else args.out, rep)
+        index = compile_all(args.content, None if args.check else args.out, rep, args.release, loaded)
     except yaml.YAMLError as e:
         print("error: invalid YAML: " + " ".join(str(e).split()), file=sys.stderr)
         return 1
@@ -522,6 +634,11 @@ def main(argv=None) -> int:
             for e in c["explain"]:
                 print(f"{c['id']} explained in {e['lang']}: {e['coverage'] * 100:.1f}% "
                       f"{'complete' if e['complete'] else 'incomplete'}{' (shipping)' if e['shipping'] else ''}")
+        for c in loaded:
+            print(review_sheet(c))
+        if loaded and args.content.resolve() == (REPO / "content").resolve():
+            (REPO / "docs" / "CEFR_COVERAGE.md").write_text(coverage_markdown(loaded), encoding="utf-8")
+            print("wrote docs/CEFR_COVERAGE.md")
     print(f"{len(index['packs'])} pack(s), {len(rep.errors)} error(s), {len(rep.warnings)} warning(s)")
     return 1 if rep.errors else 0
 
