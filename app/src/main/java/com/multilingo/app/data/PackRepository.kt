@@ -6,7 +6,6 @@ import com.multilingo.app.data.records.V1Map
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.security.MessageDigest
 
 /** A course as listed in the content index, with the explanation languages that are complete. */
 data class CourseInfo(val id: String, val target: String, val explainLangs: List<String>, val levels: List<Int>)
@@ -27,13 +26,13 @@ data class LoadedCourse(val packs: List<CoursePack>, val course: Course) {
  * (newer versions, checked against their SHA-256) take precedence when present.
  */
 class PackRepository(private val context: Context) {
-    private val downloaded = File(context.filesDir, "packs").apply { mkdirs() }
+    private val downloaded = PackFiles(File(context.filesDir, "packs").apply { mkdirs() })
 
     private fun readBundled(name: String): String? = runCatching {
         context.assets.open("packs/$name").bufferedReader(Charsets.UTF_8).use { it.readText() }
     }.getOrNull()
 
-    private fun read(name: String): String? = File(downloaded, name).takeIf { it.isFile }?.readText(Charsets.UTF_8) ?: readBundled(name)
+    private fun read(name: String): String? = downloaded.read(name) ?: readBundled(name)
 
     fun index(): JSONObject = JSONObject(read("index.json") ?: readBundled("index.json") ?: error("No content index bundled"))
 
@@ -65,15 +64,11 @@ class PackRepository(private val context: Context) {
         readBundled("v1-map-$id.json")?.let { id to V1Map.parse(it) }
     }.toMap()
 
-    /** Saves a downloaded file only if its SHA-256 matches the index entry. */
-    fun storeDownloaded(name: String, bytes: ByteArray, sha256: String): Boolean {
-        val digest = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
-        if (!digest.equals(sha256, ignoreCase = true)) return false
-        File(downloaded, "$name.tmp").apply { writeBytes(bytes); renameTo(File(downloaded, name)) }
-        return true
-    }
+    /** Saves a downloaded pack only if its size (when known) and SHA-256 match the index entry. */
+    fun storeDownloaded(name: String, bytes: ByteArray, sha256: String, size: Long? = null): Boolean =
+        downloaded.storeVerified(name, bytes, sha256, size)
 
-    fun storeIndex(json: String) = File(downloaded, "index.json").writeText(json, Charsets.UTF_8)
+    fun storeIndex(json: String): Boolean = downloaded.replace("index.json", json.toByteArray(Charsets.UTF_8))
 
     /** Packs whose server checksum differs from what we have. */
     fun outdated(serverIndex: JSONObject): List<JSONObject> {
