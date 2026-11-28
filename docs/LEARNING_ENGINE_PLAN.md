@@ -126,7 +126,7 @@ fr.l01.u1:
   2. **App:** `OutcomeFilter.visible(goals, debug = BuildConfig.DEBUG)` shows `reviewed`/`published` in release; debug builds also show drafts with a "Draft — not reviewed" label.
 - Approving goals means changing `review:` in YAML; `compile.py --report` lists every draft goal for review.
 - Tests: the filter (release vs debug), the compiler's release mode drops drafts, and a release-build check that no draft text is in the packaged assets.
-- Existing **level** goals (`fr.l01: goals`) are plain strings without a status and **are shown today** on the level screen (`Learn.kt:107`). Applying R5 to them would hide them in release until reviewed, which changes current behaviour, so they stay as they are until you decide (question Q1).
+- **Existing level goals (Q1, approved):** `fr.l0N: goals` use the same `{text, review}` form and the same rules. They are converted in 1c, and **every existing level goal is marked `draft_ai`** (none is published just because earlier builds showed it). Until you approve them, release builds show no level goals; the level screen (`Learn.kt:107`) hides the section when it is empty. Debug builds show them marked "Draft — not reviewed". The compiler accepts the old plain-string form only as `draft_ai`, so no unreviewed goal can slip into a release.
 
 ### 2.5 CEFR coverage (R6)
 
@@ -137,12 +137,12 @@ fr.l01.u1:
 | Level | Hand-written band | Grammar topics (CEFR) | Shown |
 |---|---|---|---|
 | 1 | Pre-A1 | 4 × Pre-A1 | Covers parts of Pre-A1 |
-| 2 | Pre-A1 | 5 × A1.1 | Covers parts of A1 |
+| 2 | Pre-A1 → **A1.1** (fixed in 1a, Q3) | 5 × A1.1 | Covers parts of A1 |
 | 3 | A1.1 | 5 × A1.1 | Covers parts of A1 |
 | 4 | A1.2 | 5 × A1.2 | Covers parts of A1 |
 | 5 | A2.1 | 4 × A1.2, 2 × A2.1 | Covers parts of A1 and A2 |
 
-- The compiler writes this coverage into the pack and **warns** when the hand-written band disagrees with the computed coverage (level 2 today). The authored band stays in YAML and is still used for tutor prompts. The mapping table is regenerated into `docs/CEFR_COVERAGE.md` by `compile.py --report`.
+- The compiler writes this coverage into the pack and **warns** when the hand-written band disagrees with the computed coverage. After the Q3 fix (level 2 `cefr: A1.1`, nothing else changed — same id, lessons and progress) there are no warnings. The authored band stays in YAML and is still used for tutor prompts. The mapping table is regenerated into `docs/CEFR_COVERAGE.md` by `compile.py --report`.
 - The wording is always "covers parts of"; no screen says that a level is or completes a CEFR level.
 
 ---
@@ -224,12 +224,14 @@ Status rules read the scheduler's actual result; they never change a due date (R
 | **Strong** | interval ≥ 21 days |
 | **Mastered** | interval ≥ 90 days **and** `typedRecallDays ≥ 3` |
 
-`typedRecallDays` = number of **distinct calendar days** (the stored `day` key) on which the word had at least one typed answer that was right on the first try, without a hint or reveal, without a typo/accent note, and that day's rating was not Again. Several such answers on one day count once. Typed formats: spelling, write translation, typed fill-blank, crossword entry (without revealed letters).
+`typedRecallDays` = number of **distinct calendar days** (the stored `day` key) on which the word had at least one typed answer that was an **exact match** (Q2: correctly accented, no typo note; case and surrounding punctuation are ignored as today), right on the first try, without a hint or reveal, and that day's rating was not Again.
+
+**Acceptance vs. mastery evidence (Q2).** `AnswerChecker` keeps deciding whether an answer is *accepted* (accent-tolerant, as in M2). The evidence carries the match quality separately: `match = EXACT | ACCENTS | TYPO`. An accepted answer with missing or wrong accents is correct, rated **Hard**, and never counts for `typedRecallDays`. The rule works for any language: `ACCENTS` means the answer equals the expected text only after removing diacritics (Unicode NFD, strip combining marks), so it covers French é/è/ç, Spanish ñ/á, German ü, Vietnamese tones and others. For text without diacritics, `ACCENTS` can never occur, so only the exact rule applies. Apostrophe variants (' and ’) and letter case are normalised before comparing and are not accent errors. Several such answers on one day count once. Typed formats: spelling, write translation, typed fill-blank, crossword entry (without revealed letters).
 
 - A lapse (Again) shortens the interval through FSRS, so the status falls by itself; `typedRecallDays` keeps its history (R3 counts days ever, not since the last lapse).
 - A word with ≥ 90 days but fewer than 3 typed days stays **Strong**.
 - Words practised only by multiple choice get Hard each day, so their intervals grow slowly. They can reach Strong eventually, but **never Mastered**.
-- Tests: the threshold edges (6/7, 20/21, 89/90 days), two typed successes on the same day = 1, a typed success on an Again day = 0, multiple-choice-only words never Mastered, and a lapse dropping the status.
+- Tests: the threshold edges (6/7, 20/21, 89/90 days), two typed successes on the same day = 1, a typed success on an Again day = 0, multiple-choice-only words never Mastered, a lapse dropping the status; **Q2:** "cafe" for "café" accepted → Hard, `match = ACCENTS`, 0 typed days; "café" → Good, 1 day; "Café" and "café" (decomposed accent) count as exact; Spanish "nino"/"niño", German "uber"/"über" behave the same; a word without diacritics ("merci") is exact or wrong, never `ACCENTS`.
 
 ### 3.6 Data model
 
@@ -425,9 +427,9 @@ Scope: hierarchy, unit information, challenge progress and resume, and the CEFR 
 
 | WP | Change | Modules / files | Tests | Acceptance |
 |---|---|---|---|---|
-| **1a** Content facts | Compiler: per-unit `newWords`, `newPhrases`, `grammar` titles, `situations`; per-level `coverage` (§2.5) with a warning on a band mismatch; overlay `goals: [{text, review}]` with validation; `--release` drops drafts; `--report` lists draft goals and writes `docs/CEFR_COVERAGE.md`. Pack format 4, which **adds fields only** | `tools/content/compile.py`, `docs/CONTENT_FORMAT.md`, fixtures | Compiler tests on a small fixture course: first-appearance counting, re-used words not counted twice, coverage collapse (A1.1+A1.2 → A1), release strips drafts, invalid status rejected | Real course: 19 units with counts; coverage table as in §2.5; warning for level 2 only |
+| **1a** Content facts | Compiler: per-unit `newWords`, `newPhrases`, `grammar` titles, `situations`; per-level `coverage` (§2.5) with a warning on a band mismatch; `goals: [{text, review}]` for **units and levels** (plain strings read as `draft_ai`); `--release` drops drafts; `--report` lists draft goals and writes `docs/CEFR_COVERAGE.md`. Pack format 4, which **adds fields only**. **Q3:** `level-02.yaml` `cefr: Pre-A1` → `A1.1` (one line) | `tools/content/compile.py`, `docs/CONTENT_FORMAT.md`, fixtures | Compiler tests on a small fixture course: first-appearance counting, re-used words not counted twice, coverage collapse (A1.1+A1.2 → A1), mismatch warning, release strips unit **and level** drafts, plain-string goals become `draft_ai`, invalid status rejected; real course: no coverage warnings, level 2 id/lessons unchanged | Real course: 19 units with counts; coverage table as in §2.5; no warnings |
 | **1b** App model | `Pack.kt` reads format 3 and 4 (missing fields → empty); `UnitInfo`, `LevelCoverage`, `OutcomeFilter` | `data/Pack.kt`, `data/Models.kt`, new `domain/path/UnitInfo.kt` | Parsing both formats; filter in release vs debug | Old packs still load |
-| **1c** Unit outcome drafts | AI-written goals for the 19 units, all `review: draft_ai`, as a separate content commit for your review | `content/fr/i18n/en/structure.yaml` | Compiler validation | Visible in debug only |
+| **1c** Outcome review set | AI-written goals for the 19 units **and** the existing level goals converted to `{text, review: draft_ai}` (text unchanged), as one content commit; `compile.py --report` prints a review sheet (level → units → goals) | `content/fr/i18n/en/structure.yaml` | Compiler validation; release pack contains no goals until approved; debug shows the Draft label | Your review; nothing visible in release until approved |
 | **1d** Lesson planner | `LessonPlanner`: lesson kind + items → 3–6 challenges with slug ids (§2.1); uses existing `ExerciseGenerator` per challenge; caps total exercises at today's lesson length + 20 % | new `domain/path/LessonPlanner.kt`, `ExerciseGenerator.kt` (extracted helpers, unchanged output) | Every lesson kind gets ≥ 2 challenges (learn ≥ 3); ids stable and unique; same seed → same plan; exercise count cap; every lesson item is covered | Plans for all 88 lessons pass in a test |
 | **1e** Challenge progress | New kinds `challenge` (merged: max `n`/`best`, latest `last`) and `lesson_run` (newer wins, tombstone on completion), in the app **and** in `sync.py` (`Kind`, merge rules) | `data/records/ProgressRepo.kt`, `Merge.kt`, `server/…/api/sync.py`, server tests | Merge rules are the same on both sides; sync round-trip; a completed lesson clears `lesson_run`; existing kinds untouched | Server and Android tests green |
 | **1f** Lesson flow + resume | `LessonSession` runs one challenge at a time; challenge intro line and result; save on each challenge completion; "Continue from challenge 3 of 5" on resume (also after an app restart); the `lesson` record, XP and unlocks written exactly as today at the end | `domain/LessonSession.kt`, `ui/lesson/*`, `AppViewModel.kt`, strings | Resume after quit and after process death (store re-opened); plan changed → done ids kept; lesson completion writes the same records as M2 (golden comparison) | Emulator: quit at challenge 3, relaunch, resume |
@@ -446,7 +448,7 @@ Order: 1a → 1b → (1c ‖ 1d) → 1e → 1f → 1g → 1h. One commit per WP.
 | Server rejecting new kinds before it is updated | Server update (1e) deployed before the app uses the kinds; the app keeps unsynced records dirty until accepted |
 | Pack format change | Format 4 only adds fields; the app reads 3 and 4; a test loads both |
 | Longer lessons | Exercise cap (1d) |
-| Draft outcomes leaking to release | Compiler release mode + app filter + packaged-asset check |
+| Draft outcomes leaking to release | Compiler release mode + app filter + packaged-asset check. **Visible change:** release builds lose the level goals section until you approve the goals (Q1, intended) |
 | SQLite schema | **Unchanged in Phase 1.** The `review_card` cache table (db v2, additive `CREATE TABLE`) comes in Phase 2 |
 | Deferred to Phase 2 (with their own approval) | SM-2 → FSRS seed migration (§4.1), reset generations (§4.3), sync-disable (§4.4). None of them deletes or rewrites existing records |
 
@@ -466,10 +468,10 @@ Order: 1a → 1b → (1c ‖ 1d) → 1e → 1f → 1g → 1h. One commit per WP.
 | D11 · **R6** levels as sections, content-based CEFR line | §2, §2.5 |
 | D12 daily planner | §5.4 |
 
-### Open questions
+### Clarifications (approved 2026-11-28)
 
-| # | Question | Recommendation |
+| # | Decision | Where |
 |---|---|---|
-| Q1 | Existing **level** goals (shown today, no review status): treat them like unit goals (hidden in release until reviewed), or mark them `published` as they are? | Mark them `draft_ai` and review them together with the unit goals in 1c. They disappear from release builds until you approve them |
-| Q2 | Typed answers with only a missing accent (e.g. "cafe" for "café"): count as a typed recall day for Mastered? | No (strict); they still count as a correct answer rated Hard |
-| Q3 | Level 2's hand-written band says Pre-A1 but its grammar is A1: correct the YAML band to A1.1? | Yes, a one-line content fix in 1a |
+| Q1 | Existing level goals get Draft/Reviewed/Published states, all start as `draft_ai`, are reviewed with unit outcomes in 1c, and are hidden in release until approved | §2.4, WP 1a/1c |
+| Q2 | Missing accents: accepted and rated Hard, but never a typed recall day for Mastered; only exact, correctly accented answers count; the same rule for every language with diacritics | §3.5, Phase 2 (rating map + mastery tests) |
+| Q3 | Level 2 CEFR label → A1.1, one line in 1a; id, lessons and progress unchanged | §2.5, WP 1a |
