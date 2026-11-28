@@ -120,7 +120,7 @@ approval of the comparison sheet.
 - Full plan, audit, data models, migration and decisions: [LEARNING_ENGINE_PLAN.md](LEARNING_ENGINE_PLAN.md).
 - Decisions D1–D12 confirmed 2026-11-27. Phases: 1 hierarchy and challenge resume → 2 FSRS-6 → 3 review engine →
   4 daily planner → 5 stories → 6 pronunciation and Kami B → 7 QA. R1–R6 approved 2026-11-28; Phase 1 plan in §10, Q1–Q3 approved 2026-11-28.
-- Nothing implemented yet; existing ids, records and M2 progress stay unchanged.
+- WP1a done (`6095091`): unit facts, outcome review states, CEFR coverage, level 2 → A1.1. Existing ids, records and progress unchanged.
 
 ### M4 — AI tutor · L
 - **Chat tutor.** Text, voice messages and live voice. Learning, immersion and interview modes.
