@@ -2,7 +2,14 @@ package com.multilingo.app.ui.soft
 
 import android.graphics.BlurMaskFilter
 import android.os.Build
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -261,16 +268,23 @@ enum class StepState { DONE, CURRENT, NEXT, LOCKED }
 @Composable
 fun StepMarker(state: StepState, number: String, progress: Float, check: Painter, lock: Painter, size: Dp = 44.dp) {
     val c = LocalSoft.current
-    when (state) {
-        StepState.DONE -> Box(Modifier.size(size).clip(CircleShape).background(c.done), contentAlignment = Alignment.Center) {
-            Icon(check, null, Modifier.size(size * .5f), tint = c.onDone)
-        }
-        StepState.CURRENT -> SoftRing(progress, size = size, stroke = 4.dp) { Text(number, style = SoftType.strong, color = c.accent) }
-        StepState.NEXT -> Box(Modifier.size(size).border(2.dp, c.accent, CircleShape), contentAlignment = Alignment.Center) {
-            Text(number, style = SoftType.strong, color = c.accent)
-        }
-        StepState.LOCKED -> Box(Modifier.size(size).clip(CircleShape).background(c.inset).border(1.dp, c.line, CircleShape), contentAlignment = Alignment.Center) {
-            Icon(lock, null, Modifier.size(size * .38f), tint = c.muted)
+    val reduce = LocalReduceMotion.current
+    // A new state pops in gently; progress inside the current state glides by itself.
+    AnimatedContent(state, Modifier.size(size), transitionSpec = {
+        if (reduce) EnterTransition.None togetherWith ExitTransition.None
+        else (scaleIn(tween(350), initialScale = .6f) + fadeIn(tween(250))) togetherWith fadeOut(tween(150))
+    }) { st ->
+        when (st) {
+            StepState.DONE -> Box(Modifier.size(size).clip(CircleShape).background(c.done), contentAlignment = Alignment.Center) {
+                Icon(check, null, Modifier.size(size * .5f), tint = c.onDone)
+            }
+            StepState.CURRENT -> SoftRing(progress, size = size, stroke = 4.dp) { Text(number, style = SoftType.strong, color = c.accent) }
+            StepState.NEXT -> Box(Modifier.size(size).border(2.dp, c.accent, CircleShape), contentAlignment = Alignment.Center) {
+                Text(number, style = SoftType.strong, color = c.accent)
+            }
+            StepState.LOCKED -> Box(Modifier.size(size).clip(CircleShape).background(c.inset).border(1.dp, c.line, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(lock, null, Modifier.size(size * .38f), tint = c.muted)
+            }
         }
     }
 }

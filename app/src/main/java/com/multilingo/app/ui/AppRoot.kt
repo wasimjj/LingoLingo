@@ -1,6 +1,7 @@
 package com.multilingo.app.ui
 
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Density
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -13,11 +14,13 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import com.multilingo.app.i18n.resolve
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -107,17 +110,22 @@ private fun MainNav(vm: AppViewModel) {
                     selected = current == t.route,
                     onClick = { nav.switchTab(t.route) },
                     icon = { Icon(painterResource(t.icon), contentDescription = null) },
-                    label = { Text(stringResource(t.label)) },
+                    label = {
+                        // Five labels share the width: they grow with the text size only as far as a word still fits on one line.
+                        val d = LocalDensity.current
+                        CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(1.2f))) { Text(stringResource(t.label), maxLines = 1, softWrap = false) }
+                    },
                 )
             }
         }
     }) { padding ->
         NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Routes.HOME) { HomeDashboard(vm, go, startSession, onTab = { nav.switchTab(it) }) }
-            composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }) }
+            composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, startSession = startSession) }
             composable(Routes.LEVEL) { e ->
                 val n = e.arguments?.getString("n")?.toIntOrNull() ?: 1
-                LevelScreen(vm, n, onBack = back, onVocab = { go(Routes.vocab(it)) }, onScenario = { go(Routes.scenario(it)) }, startSession = startSession)
+                LevelScreen(vm, n, onBack = back, onVocab = { go(Routes.vocab(it)) }, onScenario = { go(Routes.scenario(it)) },
+                    onLevel = { nav.navigate(Routes.level(it)) { popUpTo(Routes.LEVEL) { inclusive = true } } }, startSession = startSession)
             }
             composable(Routes.SESSION) {
                 Column(Modifier.fillMaxSize()) {

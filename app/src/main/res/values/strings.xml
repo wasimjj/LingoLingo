@@ -190,9 +190,46 @@
     <!-- Learning path and level -->
     <string name="path_title">Your path</string>
     <string name="path_completed">Completed</string>
-    <string name="path_unlock_hint" tools:ignore="PluralsCandidate">Pass the level %1$d test to unlock</string>
+    <string name="path_here">You are here</string>
+    <string name="path_now">Now</string>
+    <string name="path_open">Open</string>
+    <string name="path_next">Next</string>
+    <string name="path_later">Later</string>
+    <string name="path_opens_after" tools:ignore="PluralsCandidate">Opens after the level %1$d test</string>
+    <string name="path_skipped">You started further on. Open it whenever you like.</string>
+    <plurals name="path_lessons">
+        <item quantity="one">%1$d lesson</item>
+        <item quantity="other">%1$d lessons</item>
+    </plurals>
+    <plurals name="path_talks">
+        <item quantity="one">%1$d conversation</item>
+        <item quantity="other">%1$d conversations</item>
+    </plurals>
+    <plurals name="path_lessons_open">
+        <item quantity="one">Test passed. %1$d lesson is still open to you.</item>
+        <item quantity="other">Test passed. %1$d lessons are still open to you.</item>
+    </plurals>
+    <string name="path_test_opens" tools:ignore="PluralsCandidate">The level test opens level %1$d · %2$s</string>
+    <plurals name="path_test_opens_talks">
+        <item quantity="one">The level test opens level %1$d · %2$s, with %3$d conversation</item>
+        <item quantity="other">The level test opens level %1$d · %2$s, with %3$d conversations</item>
+    </plurals>
+    <string name="path_last_level">This is the last level available so far.</string>
+    <string name="path_level_done" tools:ignore="PluralsCandidate">Level %1$d is complete</string>
+    <string name="path_level_opened" tools:ignore="PluralsCandidate">Level %1$d · %2$s is open now.</string>
+    <string name="level_units_done">%1$d of %2$d units complete</string>
+    <string name="level_unit_number">Unit %1$d</string>
+    <string name="level_unit_open">Lessons shown</string>
+    <string name="level_unit_closed">Lessons hidden</string>
+    <string name="level_opens_heading">What opens next</string>
+    <string name="level_go_current">Go to level %1$d</string>
+    <plurals name="level_all_words">
+        <item quantity="one">Show %1$d word</item>
+        <item quantity="other">Show all %1$d words</item>
+    </plurals>
+    <string name="level_fewer_words">Show fewer</string>
+    <string name="action_show_more">Show more</string>
     <string name="path_percent_done">%1$d%% done</string>
-    <string name="level_title" tools:ignore="PluralsCandidate">Level %1$d · %2$s</string>
     <plurals name="level_units">
         <item quantity="one">%1$d unit</item>
         <item quantity="other">%1$d units</item>
@@ -219,7 +256,6 @@
     <string name="level_test_locked">Finish all lessons of this level to take the test.</string>
     <string name="level_test_retake">Retake test</string>
     <string name="level_conversations">Real-life conversations</string>
-    <string name="level_scenario_item">💬 %1$s</string>
     <string name="level_vocab">Vocabulary in this level</string>
 
     <!-- Lesson -->

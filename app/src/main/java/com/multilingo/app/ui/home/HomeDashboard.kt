@@ -36,6 +36,7 @@ import com.multilingo.app.ui.soft.SoftCard
 import com.multilingo.app.ui.soft.SoftHeading
 import com.multilingo.app.ui.soft.SoftRing
 import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.soft.withText
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
@@ -90,7 +91,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
         // Today: a separate, warm, round thing that opens its own screen.
         SoftCard(onClick = { go(Routes.GOAL) }) {
             SoftRow(gap = Spacing.l) {
-                SoftRing(goal.fraction, size = 64.dp, stroke = 7.dp, color = if (goal.reached) c.done else c.warm) {
+                SoftRing(goal.fraction, size = 64.dp.withText(), stroke = 7.dp, color = if (goal.reached) c.done else c.warm) {
                     Text(stringResource(R.string.result_percent_value, goal.percent), style = SoftType.label, color = if (goal.reached) c.done else c.warm)
                 }
                 Column(Modifier.weight(1f)) {

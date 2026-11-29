@@ -37,7 +37,7 @@ screens writes a record, awards XP or touches achievements.
 
 ## Found during the audit
 
-- **Release builds store a shortened class name as an XP event's source** (`Lesson` becomes `c`), because the code saves a class name and the
-  release build renames classes. Totals are right; the field cannot be used to tell activities apart. Not changed: it needs a decision.
+- **Release builds stored a shortened class name as an XP event's source** (`Lesson` became `c`). Fixed for new records on 2026-11-29 with the
+  owner's approval; stored records are unchanged. See `M4_PATH.md`.
 - Packs list a conversation's goals alphabetically. The screens now order them by the dialogue (display only).
 - An empty progress bar had no visible track, and the clock was invisible when the app was dark and the phone light. Both fixed.

@@ -42,7 +42,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.data.LevelPack
+import com.multilingo.app.domain.CourseMap
 import com.multilingo.app.domain.CourseState
+import com.multilingo.app.domain.PathNews
+import com.multilingo.app.domain.StepStatus
 import com.multilingo.app.domain.Progression
 import com.multilingo.app.domain.SessionKind
 import com.multilingo.app.i18n.plural
@@ -52,6 +55,9 @@ import com.multilingo.app.ui.characters.Buddy
 import com.multilingo.app.ui.characters.BuddyAnim
 import com.multilingo.app.ui.characters.BuddyMood
 import com.multilingo.app.ui.components.Centered
+import com.multilingo.app.ui.learn.Marker
+import com.multilingo.app.ui.learn.newsNext
+import com.multilingo.app.ui.learn.newsTitle
 import com.multilingo.app.ui.me.achievementTitle
 import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.QuietButton
@@ -61,6 +67,7 @@ import com.multilingo.app.ui.soft.SoftProgress
 import com.multilingo.app.ui.soft.SoftRing
 import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.soft.UnitSegments
+import com.multilingo.app.ui.soft.withText
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftLayer
@@ -98,7 +105,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                 ) {
                     when (page) {
                         RewardPage.RESULT -> ResultPage(summary)
-                        RewardPage.LEVEL -> vm.active?.levels?.firstOrNull { it.ordinal == summary.level }?.let { l -> LevelPage(summary, l, vm.progression) }
+                        RewardPage.LEVEL -> vm.active?.levels?.let { all -> all.firstOrNull { it.ordinal == summary.level }?.let { l -> LevelPage(summary, all, l, vm.progression) } }
                         RewardPage.MILESTONES -> MilestonePage(summary)
                     }
                 }
@@ -188,7 +195,7 @@ private fun Figure(value: String, label: String, color: Color, modifier: Modifie
 }
 
 @Composable
-private fun LevelPage(s: ResultSummary, level: LevelPack, prog: Progression?) {
+private fun LevelPage(s: ResultSummary, levels: List<LevelPack>, level: LevelPack, prog: Progression?) {
     val c = LocalSoft.current
     val shown = arrived()
     val st = if (shown) s.after else s.before
@@ -196,8 +203,11 @@ private fun LevelPage(s: ResultSummary, level: LevelPack, prog: Progression?) {
     val lessons = level.units.flatMap { it.lessons }
     val unit = level.units.indices.firstOrNull { i -> done(i, s.before) != done(i, s.after) }
     val part = prog?.levelProgress(level.ordinal, st) ?: 0f
-    Title(stringResource(R.string.reward_level_heading))
-    SoftRing(part, size = 132.dp, stroke = 10.dp, color = if (part >= 1f) c.done else c.accent) {
+    val news = remember(s) { CourseMap.news(levels, s.before, s.after) }
+    val levelDone = news as? PathNews.LevelDone
+    if (levelDone != null) Buddy(Modifier.size(120.dp), anim = BuddyAnim.CHEER, playing = greeting())
+    Title(if (levelDone != null) newsTitle(levelDone) else stringResource(R.string.reward_level_heading))
+    SoftRing(part, size = (if (levelDone != null) 96.dp else 132.dp).withText(), stroke = 10.dp, color = if (part >= 1f) c.done else c.accent) {
         Text(stringResource(R.string.result_percent_value, (part * 100).toInt()), style = SoftType.learn, color = c.text)
     }
     SoftCard {
@@ -207,8 +217,13 @@ private fun LevelPage(s: ResultSummary, level: LevelPack, prog: Progression?) {
         unit?.let { i ->
             val n = done(i, s.after)
             val total = level.units[i].lessons.size
-            Text(if (n == total) stringResource(R.string.reward_unit_complete, level.units[i].title) else stringResource(R.string.reward_unit_progress, level.units[i].title, n, total),
-                style = SoftType.strong, color = if (n == total) c.done else c.text)
+            SoftRow {
+                // The unit fills, then becomes a check.
+                val unitNow = done(i, st)
+                (if (unitNow == total) StepStatus.DONE else StepStatus.CURRENT).Marker(i + 1, unitNow.toFloat() / total.coerceAtLeast(1), 36.dp)
+                Text(if (n == total) stringResource(R.string.reward_unit_complete, level.units[i].title) else stringResource(R.string.reward_unit_progress, level.units[i].title, n, total),
+                    Modifier.weight(1f), style = SoftType.strong, color = if (n == total) c.done else c.text)
+            }
         }
         val left = lessons.count { it.id !in s.after.completedLessons }
         val tested = level.ordinal in s.after.passedLevelTests
@@ -216,6 +231,11 @@ private fun LevelPage(s: ResultSummary, level: LevelPack, prog: Progression?) {
             lessons.first { it.id !in s.after.completedLessons }.title?.let { Text(stringResource(R.string.reward_next, it), style = SoftType.body, color = c.accent) }
             if (!tested) Muted(plural(R.plurals.reward_lessons_left, left, left))
         } else if (!tested) Text(stringResource(R.string.reward_next_test), style = SoftType.body, color = c.accent)
+        // A passed test opens the next level: its lock turns into its number.
+        if (levelDone != null) SoftRow {
+            levelDone.opened?.let { (if (shown) StepStatus.OPEN else StepStatus.LOCKED).Marker(it.ordinal, 0f, 36.dp) }
+            Text(newsNext(levelDone), Modifier.weight(1f), style = SoftType.strong, color = c.accent)
+        }
     }
 }
 

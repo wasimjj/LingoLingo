@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -29,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -44,6 +47,7 @@ import com.multilingo.app.ui.Routes
 import com.multilingo.app.ui.characters.Buddy
 import com.multilingo.app.ui.characters.BuddyAnim
 import com.multilingo.app.ui.components.ScreenScaffold
+import com.multilingo.app.ui.soft.MoreBelow
 import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftButton
@@ -55,6 +59,8 @@ import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.soft.SoftTag
 import com.multilingo.app.ui.soft.Tone
 import com.multilingo.app.ui.soft.UnitSegments
+import com.multilingo.app.ui.soft.largeText
+import com.multilingo.app.ui.soft.withText
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
@@ -89,12 +95,20 @@ fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, 
     val next = nextAction(vm, position, startSession)
     val due = vm.dueCount()
     ScreenScaffold(stringResource(R.string.goal_title), onBack = onBack, scroll = false) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            TodayCard(goal)
-            Text(stringResource(R.string.goal_counts_twice), Modifier.padding(horizontal = Spacing.s), style = SoftType.small, color = LocalSoft.current.muted)
-            position?.let { CourseCard(it) }
-            Muted(stringResource(R.string.goal_meaning) + if (vm.progress.enrolled > 1) " " + stringResource(R.string.goal_all_languages) else "", Modifier.padding(horizontal = Spacing.s))
-            QuietButton(stringResource(R.string.goal_change), { go(Routes.SETTINGS) })
+        val scroll = rememberScrollState()
+        val review: (@Composable () -> Unit)? = if (next != null && due > 0) ({ QuietButton(plural(R.plurals.home_review_count, due, due), { vm.startDailyReview(startSession) }) }) else null
+        // On a small screen or with large text only the main action stays fixed; the second one scrolls with the rest.
+        val cramped = largeText() || LocalConfiguration.current.screenHeightDp < 640
+        Box(Modifier.weight(1f)) {
+            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                TodayCard(goal)
+                Text(stringResource(R.string.goal_counts_twice), Modifier.padding(horizontal = Spacing.s), style = SoftType.small, color = LocalSoft.current.muted)
+                position?.let { CourseCard(it) }
+                Muted(stringResource(R.string.goal_meaning) + if (vm.progress.enrolled > 1) " " + stringResource(R.string.goal_all_languages) else "", Modifier.padding(horizontal = Spacing.s))
+                if (cramped) review?.invoke()
+                QuietButton(stringResource(R.string.goal_change), { go(Routes.SETTINGS) })
+            }
+            MoreBelow(scroll, Modifier.align(Alignment.BottomCenter))
         }
         // Always in view: one main action. After the goal it invites, it doesn't push.
         Column(Modifier.fillMaxWidth().padding(bottom = Spacing.s), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -102,7 +116,7 @@ fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, 
                 next.lessonTitle?.let { stringResource(if (goal.reached) R.string.goal_continue_optional else R.string.goal_continue, it) } ?: stringResource(R.string.goal_take_test),
                 next.start, Modifier.fillMaxWidth(),
             ) else if (due > 0) SoftButton(plural(R.plurals.home_review_count, due, due), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth())
-            if (next != null && due > 0) QuietButton(plural(R.plurals.home_review_count, due, due), { vm.startDailyReview(startSession) })
+            if (!cramped) review?.invoke()
         }
     }
 }
@@ -111,16 +125,15 @@ fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, 
 private fun TodayCard(goal: DailyGoal) {
     val c = LocalSoft.current
     SoftCard(gap = Spacing.s) {
-        SoftRow {
-            SoftHeading(stringResource(R.string.goal_today), Modifier.weight(1f))
-            SoftTag(stringResource(R.string.goal_resets), Tone.WARM)
-        }
-        SoftRow(gap = Spacing.l) {
+        TitleAndTag(stringResource(R.string.goal_today), stringResource(R.string.goal_resets), Tone.WARM)
+        val figure = @Composable {
             if (goal.reached) Buddy(Modifier.size(96.dp), anim = BuddyAnim.CHEER, playing = openingMotion())
-            else SoftRing(goal.fraction, size = 88.dp, stroke = 9.dp, color = c.warm) {
+            else SoftRing(goal.fraction, size = 88.dp.withText(), stroke = 9.dp, color = c.warm) {
                 Text(stringResource(R.string.result_percent_value, goal.percent), style = SoftType.title, color = c.warm)
             }
-            Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        }
+        val words = @Composable { m: Modifier ->
+            Column(m.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 if (goal.reached) {
                     Text(stringResource(R.string.goal_done_title), style = SoftType.title, color = c.done)
                     Text(stringResource(R.string.goal_xp_of, goal.xp, goal.target), style = SoftType.strong, color = c.text)
@@ -133,15 +146,34 @@ private fun TodayCard(goal: DailyGoal) {
                 }
             }
         }
+        if (largeText()) { figure(); words(Modifier) } else SoftRow(gap = Spacing.l) { figure(); words(Modifier.weight(1f)) }
         HorizontalDivider(color = c.line)
         Text(stringResource(if (goal.reached) R.string.goal_achieved else R.string.goal_done_so_far), style = SoftType.label, color = c.muted)
         if (goal.activities == 0) Muted(stringResource(R.string.goal_nothing_yet))
-        else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        else if (largeText()) {
+            FactLine(goal.activities, plural(R.plurals.goal_activities, goal.activities))
+            FactLine(goal.lessons, plural(R.plurals.goal_lessons, goal.lessons))
+            FactLine(goal.items, plural(R.plurals.goal_items, goal.items))
+        } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             Fact(goal.activities, plural(R.plurals.goal_activities, goal.activities), Modifier.weight(1f))
             Fact(goal.lessons, plural(R.plurals.goal_lessons, goal.lessons), Modifier.weight(1f))
             Fact(goal.items, plural(R.plurals.goal_items, goal.items), Modifier.weight(1f))
         }
     }
+}
+
+@Composable
+private fun FactLine(n: Int, label: String) = SoftRow(Modifier.semantics(mergeDescendants = true) {}) {
+    Text(n.toString(), style = SoftType.title, color = LocalSoft.current.warm)
+    Text(label, Modifier.weight(1f), style = SoftType.small, color = LocalSoft.current.muted)
+}
+
+/** A title with its label beside it, or below it when the text is large. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TitleAndTag(title: String, tag: String, tone: Tone) = FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    SoftHeading(title, Modifier.padding(end = Spacing.m))
+    SoftTag(tag, tone)
 }
 
 @Composable
@@ -155,10 +187,7 @@ private fun Fact(n: Int, label: String, modifier: Modifier) = Column(modifier.se
 private fun CourseCard(p: CoursePosition) {
     val c = LocalSoft.current
     SoftCard(gap = Spacing.s) {
-        SoftRow {
-            SoftHeading(stringResource(R.string.course_title), Modifier.weight(1f))
-            SoftTag(stringResource(R.string.course_never_resets), Tone.ACCENT)
-        }
+        TitleAndTag(stringResource(R.string.course_title), stringResource(R.string.course_never_resets), Tone.ACCENT)
         Column {
             val unit = p.unit
             if (unit != null && p.lesson != null) {

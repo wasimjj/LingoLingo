@@ -346,6 +346,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     val goal: DailyGoal get() = progress.let { DailyGoal(profile.settings.dailyGoalXp, it.todayXp, it.todayActivities, it.todayLessons, it.todayItems) }
     val position: CoursePosition? get() = active?.let { a -> progression?.let { CoursePosition.of(a.levels, it, progress.courseState) } }
+    /** What the path screens last showed, so progress made since is seen to happen. Memory only. */
+    val seen = HashMap<String, CourseState>()
     fun nextStep(): NextStep? = progression?.next(courseState())
     val todayXp: Int get() = progress.todayXp
     val totalXp: Int get() = progress.totalXp

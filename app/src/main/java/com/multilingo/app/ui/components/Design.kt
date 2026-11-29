@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -42,7 +44,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import com.multilingo.app.ui.soft.MoreBelow
 import com.multilingo.app.ui.soft.raised
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /** Spacing scale used across screens. */
@@ -74,10 +78,18 @@ fun ScreenScaffold(title: String, onBack: (() -> Unit)?, scroll: Boolean = true,
 
 /** Like [ScreenScaffold] for long screens: only the visible items are composed. */
 @Composable
-fun LazyScreen(title: String, onBack: (() -> Unit)?, content: LazyListScope.() -> Unit) =
+fun LazyScreen(title: String, onBack: (() -> Unit)?, state: LazyListState = rememberLazyListState(), gap: Dp = Space.m,
+               bottom: (@Composable ColumnScope.() -> Unit)? = null, content: LazyListScope.() -> Unit) =
     ScreenFrame(title, onBack) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = Space.l, vertical = Space.s),
-            verticalArrangement = Arrangement.spacedBy(Space.m), content = content)
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f)) {
+                LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(horizontal = Space.l, vertical = Space.s),
+                    verticalArrangement = Arrangement.spacedBy(gap), content = content)
+                if (bottom != null) MoreBelow(state, Modifier.align(Alignment.BottomCenter))
+            }
+            // Always in view, however long the list or large the text.
+            if (bottom != null) Column(Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.s), content = bottom)
+        }
     }
 
 @Composable
@@ -86,7 +98,7 @@ private fun ScreenFrame(title: String, onBack: (() -> Unit)?, actions: @Composab
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Space.s, vertical = Space.xs), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
             else Spacer(Modifier.width(Space.l))
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).semantics { heading() })
             actions()
         }

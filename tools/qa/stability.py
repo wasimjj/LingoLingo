@@ -163,13 +163,13 @@ def sequence(r: Run):
     for tab in ("Learn", "Practice", "Tutor", "Me", "Home"):
         r.tap(tab)
     # level screen and lesson start: where the recorded ANR happened
-    r.tap("Learn"); r.tap("Getting around", scroll=4); r.swipe(); r.swipe(False)
+    r.tap("Learn"); r.tap("Getting around", exact=False, scroll=4); r.swipe(); r.swipe(False)
     r.tap("Stations and streets", scroll=4); time.sleep(1.5)
     if r.find("Check") is None and r.find("CHECK") is None and r.find("Quit lesson") is None:
         r.problems.append("lesson did not open")
     home()
     # vocabulary
-    r.tap("Learn"); [r.swipe(False) for _ in range(4)]; r.tap("Bonjour!"); [r.swipe() for _ in range(9)]
+    r.tap("Learn"); [r.swipe(False) for _ in range(4)]; r.tap("Level 1 · Bonjour!"); [r.swipe() for _ in range(9)]
     r.tap("merci", exact=False); r.swipe(); home()
     # conversation
     r.tap("Practice"); r.tap("First French class", scroll=2); r.swipe(); r.tap("Start", exact=False, scroll=2); time.sleep(1); home()

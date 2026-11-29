@@ -115,14 +115,14 @@ def main():
     for name, setup, steps, pages in (
         ("home", lambda c: today(c, [5], 0, 4), lambda: None, 2),
         ("path", n, lambda: r.tap("Learn"), 1),
-        ("level", n, lambda: (r.tap("Learn"), r.tap("Bonjour!")), 1),
+        ("level", n, lambda: (r.tap("Learn"), r.tap("Level 1 · Bonjour!")), 1),
         ("practice", n, lambda: r.tap("Practice"), 1),
         ("me", n, lambda: r.tap("Me"), 1),
         ("progress", n, lambda: (r.tap("Me"), r.tap("Progress and achievements")), 1),
         ("settings", n, lambda: (r.tap("Me"), r.tap("Settings")), 1),
         ("tutor", n, lambda: r.tap("Tutor"), 1),
         ("lesson", n, lambda: (r.tap("Start lesson", scroll=2), time.sleep(2)), 1),
-        ("word", n, lambda: (r.tap("Learn"), r.tap("Bonjour!"), [r.swipe() for _ in range(9)], r.tap("merci", exact=False)), 1),
+        ("word", n, lambda: (r.tap("Learn"), r.tap("Level 1 · Bonjour!"), [r.swipe() for _ in range(9)], r.tap("merci", exact=False)), 1),
     ):
         items = shots(name, setup, steps, pages=pages)
         if items:
