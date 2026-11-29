@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 
 os.environ["MSYS_NO_PATHCONV"] = "1"
 sys.stdout.reconfigure(encoding="utf-8")
@@ -134,6 +135,7 @@ def main(check_devices=True):
             answer = s["tr"] if s else (pack["vocab"].get(next((k for k, v in pack["vocab"].items() if norm(v["text"]) == norm(prompt)), ""), {}).get("gloss") or ["?"])[0]
             field = next(n for n in nodes if n["edit"])
             tap(field)
+            answer = unicodedata.normalize("NFKD", answer.replace("’", "'")).encode("ascii", "ignore").decode()  # adb types ASCII only
             adb("shell", "input", "text", answer.replace(" ", "%s").replace("'", "\\'"))
             adb("shell", "input", "keyevent", "111")
         elif instr.startswith("Fill in the blank"):

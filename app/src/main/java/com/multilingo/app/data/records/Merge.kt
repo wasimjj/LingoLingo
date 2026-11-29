@@ -7,12 +7,14 @@ import org.json.JSONObject
  * Mirrors server/multilingo_server/api/sync.py (merge_data); keep both in step.
  */
 object RecordMerge {
-    private val maxFields = mapOf("lesson" to listOf("n", "best"), "level_test" to listOf("best"), "scenario" to listOf("best", "stars", "runs"))
+    private val maxFields = mapOf("lesson" to listOf("n", "best"), "level_test" to listOf("best"), "scenario" to listOf("best", "stars", "runs"),
+        "enrollment" to listOf("start"))
     private val orFields = mapOf("lesson" to listOf("checkpoint", "migrated"), "level_test" to listOf("passed"))
     private val latestFields = mapOf("lesson" to listOf("last"))
 
     fun isMerged(kind: String) = kind in maxFields || kind == "achievement"
 
+    /** [old] and [new] by timestamp: fields without a rule take the value of [new]. */
     fun merge(kind: String, old: JSONObject, new: JSONObject): JSONObject {
         if (kind == "achievement") {
             return if (old.optString("at", "~") <= new.optString("at", "~")) old else new // earliest unlock

@@ -96,17 +96,17 @@ fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, 
     val due = vm.dueCount()
     ScreenScaffold(stringResource(R.string.goal_title), onBack = onBack, scroll = false) {
         val scroll = rememberScrollState()
-        val review: (@Composable () -> Unit)? = if (next != null && due > 0) ({ QuietButton(plural(R.plurals.home_review_count, due, due), { vm.startDailyReview(startSession) }) }) else null
+        val review: (@Composable () -> Unit)? = if (next != null && due > 0) ({ QuietButton(plural(R.plurals.home_review_count, due, due), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth()) }) else null
         // On a small screen or with large text only the main action stays fixed; the second one scrolls with the rest.
         val cramped = largeText() || LocalConfiguration.current.screenHeightDp < 640
         Box(Modifier.weight(1f)) {
             Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 TodayCard(goal)
-                Text(stringResource(R.string.goal_counts_twice), Modifier.padding(horizontal = Spacing.s), style = SoftType.small, color = LocalSoft.current.muted)
+                Text(stringResource(R.string.goal_counts_twice), style = SoftType.small, color = LocalSoft.current.muted)
                 position?.let { CourseCard(it) }
-                Muted(stringResource(R.string.goal_meaning) + if (vm.progress.enrolled > 1) " " + stringResource(R.string.goal_all_languages) else "", Modifier.padding(horizontal = Spacing.s))
+                Muted(stringResource(R.string.goal_meaning) + if (vm.progress.enrolled > 1) " " + stringResource(R.string.goal_all_languages) else "")
                 if (cramped) review?.invoke()
-                QuietButton(stringResource(R.string.goal_change), { go(Routes.SETTINGS) })
+                QuietButton(stringResource(R.string.goal_change), { go(Routes.SETTINGS) }, Modifier.fillMaxWidth())
             }
             MoreBelow(scroll, Modifier.align(Alignment.BottomCenter))
         }

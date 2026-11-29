@@ -1,6 +1,12 @@
 package com.multilingo.app.ui.lesson
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -14,12 +20,12 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,7 +47,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
+import com.multilingo.app.data.Course
 import com.multilingo.app.data.LevelPack
+import com.multilingo.app.data.Sentence
+import com.multilingo.app.data.Word
+import com.multilingo.app.domain.UserAnswer
 import com.multilingo.app.domain.CourseMap
 import com.multilingo.app.domain.CourseState
 import com.multilingo.app.domain.PathNews
@@ -63,6 +73,7 @@ import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftButton
 import com.multilingo.app.ui.soft.SoftCard
+import com.multilingo.app.ui.soft.SoftHeading
 import com.multilingo.app.ui.soft.SoftProgress
 import com.multilingo.app.ui.soft.SoftRing
 import com.multilingo.app.ui.soft.SoftRow
@@ -89,22 +100,26 @@ fun rewardPages(s: ResultSummary): List<RewardPage> = buildList {
  * works at once on every page. Back leaves straight away.
  */
 @Composable
-fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onReviewMistakes: () -> Unit) = SoftLayer(vm.profile.settings) {
+fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onPractise: () -> Unit) = SoftLayer(vm.profile.settings) {
     val c = LocalSoft.current
     val pages = remember(summary) { rewardPages(summary) }
     var at by rememberSaveable { mutableIntStateOf(0) }
+    val offer = if (summary.practised == null) summary.result.questionsToPractise else 0
     val page = pages[at.coerceIn(pages.indices)]
+    val reduce = LocalReduceMotion.current
     BackHandler { onContinue() }
 
     Column(Modifier.fillMaxSize().drawBehind { drawRect(c.ground, Offset(0f, -size.height), Size(size.width, size.height * 3)) }.safeDrawingPadding()) {
         Centered(Modifier.weight(1f)) {
-            key(page) {
+            AnimatedContent(page, transitionSpec = {
+                if (reduce) EnterTransition.None togetherWith ExitTransition.None else fadeIn(tween(220)) togetherWith fadeOut(tween(220))
+            }) { shown ->
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = 20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l, Alignment.CenterVertically),
                 ) {
-                    when (page) {
-                        RewardPage.RESULT -> ResultPage(summary)
+                    when (shown) {
+                        RewardPage.RESULT -> ResultPage(summary, vm.active?.course)
                         RewardPage.LEVEL -> vm.active?.levels?.let { all -> all.firstOrNull { it.ordinal == summary.level }?.let { l -> LevelPage(summary, all, l, vm.progression) } }
                         RewardPage.MILESTONES -> MilestonePage(summary)
                     }
@@ -112,9 +127,9 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
             }
         }
         Centered {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
                 SoftButton(stringResource(R.string.action_continue), { if (at < pages.lastIndex) at++ else onContinue() }, Modifier.fillMaxWidth())
-                if (page == RewardPage.RESULT && summary.result.missed.isNotEmpty()) QuietButton(stringResource(R.string.result_review_mistakes), onReviewMistakes)
+                if (page == RewardPage.RESULT && offer > 0) QuietButton(plural(R.plurals.result_practise, offer, offer), onPractise, Modifier.fillMaxWidth())
             }
         }
     }
@@ -131,7 +146,7 @@ private fun greeting(): Boolean {
 /** False on the first frame, then true: progress starts from where it was and glides to where it is now. */
 @Composable
 private fun arrived(): Boolean {
-    var on by remember { mutableStateOf(false) }
+    var on by rememberSaveable { mutableStateOf(false) } // turning the phone does not start it again
     LaunchedEffect(Unit) { delay(250); on = true }
     return on || LocalReduceMotion.current
 }
@@ -141,7 +156,7 @@ private fun Title(text: String) = Text(text, Modifier.semantics { heading(); liv
     color = LocalSoft.current.text, textAlign = TextAlign.Center)
 
 @Composable
-private fun ResultPage(s: ResultSummary) {
+private fun ResultPage(s: ResultSummary, course: Course?) {
     val c = LocalSoft.current
     val r = s.result
     val good = r.accuracy >= 70
@@ -166,7 +181,8 @@ private fun ResultPage(s: ResultSummary) {
         },
         style = SoftType.body, color = c.muted, textAlign = TextAlign.Center,
     )
-    val shown = arrived()
+    // Back from mistake practice: nothing was earned, so nothing counts up again.
+    val shown = arrived() || s.practised != null
     val xp by animateIntAsState(if (shown) s.xp else 0, if (LocalReduceMotion.current) snap() else tween(700), label = "xp")
     SoftCard {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -182,7 +198,25 @@ private fun ResultPage(s: ResultSummary) {
         }
     }
     if (r.bestCombo >= 3) Muted(stringResource(R.string.result_combo, r.bestCombo))
-    if (r.missed.isNotEmpty()) Muted(plural(R.plurals.result_missed, r.missed.size, r.missed.size))
+    if (r.mistakes.isNotEmpty() && course != null) SoftCard(gap = Spacing.s) {
+        SoftHeading(stringResource(R.string.result_mistakes))
+        r.mistakes.forEach { m ->
+            val refs = (m.answer as? UserAnswer.MatchResult)?.mismatchedRefs ?: m.exercise.items
+            refs.forEach { ref ->
+                val (target, native) = when (val item = course.resolve(ref)) { is Word -> item.target to item.native; is Sentence -> item.target to item.native; else -> return@forEach }
+                Column(Modifier.fillMaxWidth()) {
+                    Text(target, style = SoftType.strong, color = c.text)
+                    Muted(native)
+                    answerText(m.exercise, m.answer)?.let { Muted(stringResource(R.string.result_you_answered, it)) }
+                }
+            }
+        }
+        HorizontalDivider(color = c.line)
+        val p = s.practised
+        Text(if (p == null) stringResource(R.string.result_practise_question) else plural(R.plurals.result_practised, p.second, p.second, p.first, r.accuracy),
+            style = SoftType.strong, color = if (p == null) c.text else c.accent)
+        if (r.missed.isNotEmpty()) Muted(plural(R.plurals.result_missed, r.missed.size, r.missed.size))
+    }
 }
 
 @Composable

@@ -3,10 +3,7 @@ package com.multilingo.app.ui.learn
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -18,7 +15,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.domain.CourseMap
-import com.multilingo.app.domain.CourseState
 import com.multilingo.app.domain.LevelView
 import com.multilingo.app.domain.PathNews
 import com.multilingo.app.domain.Progression
@@ -33,13 +29,11 @@ import com.multilingo.app.ui.soft.StepMarker
 import com.multilingo.app.ui.soft.StepState
 import com.multilingo.app.ui.soft.UnitSegments
 import com.multilingo.app.ui.soft.withText
-import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.LocalSoft
-import kotlinx.coroutines.delay
 
 /**
- * What a path screen draws: first what it showed the last time it was open, then, shortly after, how things are now. So progress made
- * in between is seen to happen. Memory only; buttons always use the real state.
+ * What a path screen draws: always the stored progress. Each screen used to replay from its own last visit, so after the reward page
+ * had shown 7 of 15 lessons the next screen went back to 6. What was finished since the last visit is only mentioned.
  */
 @Composable
 internal fun courseMapArriving(vm: AppViewModel, place: String, prog: Progression): Pair<CourseMap, PathNews?> {
@@ -47,16 +41,9 @@ internal fun courseMapArriving(vm: AppViewModel, place: String, prog: Progressio
     val now = vm.courseState()
     val key = vm.active?.course?.id + "|" + place
     val start = remember(key) { vm.seen[key] ?: now }
-    var late by remember(key) { mutableStateOf(start) }
-    val reduce = LocalReduceMotion.current
-    LaunchedEffect(key, now) {
-        if (late != now) delay(650) // after the screen has faded in
-        late = now
-        vm.seen[key] = now
-    }
-    val shown: CourseState = if (reduce) now else late
-    val map = remember(levels, prog, shown) { CourseMap.of(levels, prog, shown) }
-    return Pair(map, remember(start, shown) { CourseMap.news(levels, start, shown) })
+    LaunchedEffect(key, now) { vm.seen[key] = now }
+    val map = remember(levels, prog, now) { CourseMap.of(levels, prog, now) }
+    return Pair(map, remember(start, now) { CourseMap.news(levels, start, now) })
 }
 
 @Composable

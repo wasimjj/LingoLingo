@@ -3,7 +3,18 @@ package com.multilingo.app.domain
 import com.multilingo.app.data.records.MistakeEntry
 import com.multilingo.app.data.records.ProgressRepo
 import com.multilingo.app.data.records.ScenarioRecord
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
+
+/**
+ * Reads and shows one after the other. Without it a slow read that began before a lesson was saved could finish after
+ * a newer one and put older progress back on the screen.
+ */
+class InOrder {
+    private val lock = Mutex()
+    suspend fun <T> run(read: suspend () -> T, show: (T) -> Unit) = lock.withLock { show(read()) }
+}
 
 /**
  * Everything the screens show about progress, worked out once per change on a background thread. Screens only read it, so

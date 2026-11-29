@@ -31,7 +31,8 @@ APPEND_ONLY = {"xp"}
 
 # Progress that must never go backwards: merged field by field instead of last-writer-wins.
 # Same rules as the app (data/records/Merge.kt).
-MAX_FIELDS = {"lesson": ("n", "best"), "level_test": ("best",), "scenario": ("best", "stars", "runs")}
+MAX_FIELDS = {"lesson": ("n", "best"), "level_test": ("best",), "scenario": ("best", "stars", "runs"),
+              "enrollment": ("start",)}  # a placement never moves back, so it cannot lock levels again
 OR_FIELDS = {"lesson": ("checkpoint", "migrated"), "level_test": ("passed",)}
 LATEST_FIELDS = {"lesson": ("last",)}  # ISO dates: later wins
 
@@ -109,7 +110,8 @@ def sync(profile_id: uuid.UUID, body: SyncIn, account: Account = Depends(current
     for c in body.changes:
         row = db.get(ProgressRecord, (profile_id, c.kind, c.key))
         if row is not None and c.kind in MERGED and not row.deleted and not c.deleted:
-            merged = merge_data(c.kind, row.data or {}, c.data)
+            old, new = (row.data or {}, c.data) if c.ts >= row.client_ts else (c.data, row.data or {})
+            merged = merge_data(c.kind, old, new)
             if merged == row.data:
                 ignored += 1
                 continue

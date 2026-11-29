@@ -3,6 +3,7 @@ package com.multilingo.app.ui.home
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
@@ -57,7 +58,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     }) {
         SoftRow {
             Box(Modifier.weight(1f)) {
-                TextButton(onClick = { menu = true }) {
+                TextButton(onClick = { menu = true }, contentPadding = PaddingValues(0.dp)) {
                     Text(stringResource(R.string.home_course_picker, a.packs.first().flag, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), style = SoftType.strong)
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -108,7 +109,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
             SoftHeading(stringResource(R.string.home_daily_review))
             if (due > 0) {
                 Muted(plural(R.plurals.home_due, due, due))
-                QuietButton(stringResource(R.string.home_review_now), { vm.startDailyReview(startSession) })
+                QuietButton(stringResource(R.string.home_review_now), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth())
             } else Muted(stringResource(R.string.home_nothing_due))
             val mistakes = vm.mistakes()
             if (mistakes.isNotEmpty()) {
@@ -118,7 +119,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                 mistakes.take(3).forEach { m ->
                     Muted(stringResource(R.string.home_mistake_line, a.vocab[m.itemId]?.text ?: a.sentences[m.itemId]?.text ?: m.itemId, m.count))
                 }
-                QuietButton(stringResource(R.string.home_practise_mistakes), { vm.startMistakesReview(startSession) })
+                QuietButton(stringResource(R.string.home_practise_mistakes), { vm.startMistakesReview(startSession) }, Modifier.fillMaxWidth())
             }
         }
 

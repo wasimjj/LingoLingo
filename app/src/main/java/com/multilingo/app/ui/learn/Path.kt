@@ -75,7 +75,7 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit, startSession: (Boolean)
 @Composable
 private fun Summary(map: CourseMap, stage: String?) {
     val c = LocalSoft.current
-    Column(Modifier.padding(horizontal = Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (!stage.isNullOrBlank()) Text(stage, style = SoftType.heading, color = c.text)
         SoftProgress(if (map.lessons == 0) 0f else (map.lessonsDone + map.levelsDone).toFloat() / (map.lessons + map.levels.size))
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {

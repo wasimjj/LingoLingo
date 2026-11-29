@@ -4,6 +4,9 @@ import com.multilingo.app.data.ItemRef
 
 enum class SessionKind { LESSON, MISTAKES, PRACTICE }
 
+/** A question answered wrong the first time, with what the learner answered. */
+data class FirstMistake(val exercise: Exercise, val answer: UserAnswer)
+
 data class SessionResult(
     val kind: SessionKind,
     val courseId: String,
@@ -15,7 +18,15 @@ data class SessionResult(
     val bestCombo: Int,
     val missed: Set<ItemRef>,
     val mastered: Set<ItemRef>,
-)
+    /** Exactly the questions that cost accuracy. Later tries never add or remove one. */
+    val mistakes: List<FirstMistake> = emptyList(),
+) {
+    /** How many questions mistake practice asks (see ExerciseGenerator.forMistakes). */
+    val questionsToPractise: Int get() = mistakes.filter { it.exercise !is Exercise.MatchPairs }.let { same ->
+        val asked = same.flatMap { it.exercise.items }.toSet()
+        same.size + mistakes.flatMap { (it.answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty() }.distinct().count { it !in asked }
+    }
+}
 
 /**
  * The lesson state machine: a queue of exercises. A wrong answer sends the exercise back to the end of
@@ -38,11 +49,15 @@ class LessonSession(
     private data class Entry(val exercise: Exercise, val attempt: Int, val firstSeen: Boolean)
 
     private val queue = ArrayDeque(exercises.map { Entry(it, 0, true) })
+    /** Questions asked, not counting repeats, and the content they cover. */
+    val size = exercises.size
+    val items: Set<ItemRef> = exercises.flatMap { it.items }.toSet()
     private val startedAt = clock()
     private var finishedCount = 0
     private var firstTryCorrect = 0
     private var firstTryTotal = 0
     private val missed = LinkedHashSet<ItemRef>()
+    private val firstMistakes = ArrayList<FirstMistake>()
     private val seenCorrect = LinkedHashSet<ItemRef>()
 
     /** Increments every time a new exercise is shown; use it as a UI key. */
@@ -59,6 +74,8 @@ class LessonSession(
     val isRetry: Boolean get() = queue.firstOrNull()?.firstSeen == false
     val isFinished: Boolean get() = queue.isEmpty()
     val awaitingContinue: Boolean get() = lastGrade != null
+    /** Never rises: a wrong answer moves to the end instead of adding a step. */
+    val stepsLeft: Int get() = queue.size
     val progress: Float get() {
         val total = finishedCount + queue.size
         return if (total == 0) 1f else finishedCount.toFloat() / total
@@ -73,7 +90,7 @@ class LessonSession(
         val grade = Grader.grade(entry.exercise, answer)
         if (entry.firstSeen) {
             firstTryTotal++
-            if (grade.correct) firstTryCorrect++
+            if (grade.correct) firstTryCorrect++ else firstMistakes += FirstMistake(entry.exercise, answer)
         }
         if (entry.exercise is Exercise.MatchPairs) {
             val bad = (answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty()
@@ -118,6 +135,7 @@ class LessonSession(
             bestCombo = bestCombo,
             missed = missed.toSet(),
             mastered = (seenCorrect - missed).toSet(),
+            mistakes = firstMistakes.toList(),
         )
     }
 }

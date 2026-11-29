@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -31,9 +33,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -46,6 +50,7 @@ import com.multilingo.app.data.LessonKind
 import com.multilingo.app.data.LessonPack
 import com.multilingo.app.data.LoadedCourse
 import com.multilingo.app.data.Outcome
+import com.multilingo.app.domain.LessonSteps
 import com.multilingo.app.domain.LevelView
 import com.multilingo.app.domain.NodeState
 import com.multilingo.app.domain.StepStatus
@@ -117,10 +122,10 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
         item(key = "head") { Head(l) }
         news?.let { item(key = "news") { NewsNote(it) } }
         item(key = "progress") { Progress(l) }
-        items(l.units, key = { it.unit.id }) { u -> UnitCard(vm, a, u, { grammarOpen = it }, startSession) }
+        items(l.units, key = { it.unit.id }) { u -> UnitCard(vm, a, u, n, { grammarOpen = it }, startSession) }
         item(key = "test") { TestCard(vm, l, startSession) }
         item(key = "opens") {
-            Column(Modifier.padding(horizontal = Spacing.s)) {
+            Column(Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.level_opens_heading), style = SoftType.label, color = LocalSoft.current.muted)
                 val after = map.after(n)
                 Text(when {
@@ -133,14 +138,16 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
         if (lv.scenarios.isNotEmpty()) {
             item(key = "talks") { SoftHeading(stringResource(R.string.level_conversations)) }
             items(lv.scenarios.mapNotNull { a.scenarios[it] }, key = { it.id }) { sc ->
-                SoftCard(onClick = { onScenario(sc.id) }, padding = Spacing.m, depth = 3.dp) {
-                    SoftRow {
-                        sc.characters.firstNotNullOfOrNull { ch -> vm.roles.castFor(sc.id, ch.id)?.let(Cast::byId) }?.let {
+                val open = vm.scenarioUnlocked(sc)
+                SoftCard(onClick = if (open) ({ onScenario(sc.id) }) else null, depth = if (open) 3.dp else 0.dp) {
+                    SoftRow(Modifier.semantics(mergeDescendants = true) {}) {
+                        // Every row has the same slot in front, so titles line up whoever is drawn there.
+                        Box(Modifier.size(44.dp).clip(CircleShape).background(LocalSoft.current.inset), contentAlignment = Alignment.Center) { if (!open) Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(17.dp), tint = LocalSoft.current.muted) else sc.characters.firstNotNullOfOrNull { ch -> vm.roles.castFor(sc.id, ch.id)?.let(Cast::byId) }?.let {
                             CharacterAvatar(it, size = 44.dp, expression = Expression.HAPPY, ring = LocalSoft.current.line, background = LocalSoft.current.inset)
-                        }
+                        } ?: Icon(painterResource(R.drawable.ic_speaker), null, Modifier.size(20.dp), tint = LocalSoft.current.accent) }
                         Column(Modifier.weight(1f)) {
-                            Text(sc.title, style = SoftType.strong, color = LocalSoft.current.text)
-                            sc.characters.firstOrNull()?.name?.let { Muted(it) }
+                            Text(sc.title, style = SoftType.strong, color = if (open) LocalSoft.current.text else LocalSoft.current.muted)
+                            if (!open) Muted(stringResource(R.string.scenario_unlocks_at, sc.unlockLevel)) else sc.characters.firstOrNull()?.name?.let { Muted(it) }
                         }
                     }
                 }
@@ -154,7 +161,7 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     (if (allWords) words else words.take(WORDS)).forEach { v -> AssistChip(onClick = { onVocab(v.id) }, label = { Text((v.emoji?.let { "$it " } ?: "") + v.text) }) }
                 }
-                if (words.size > WORDS) QuietButton(if (allWords) stringResource(R.string.level_fewer_words) else plural(R.plurals.level_all_words, words.size, words.size), { allWords = !allWords })
+                if (words.size > WORDS) QuietButton(if (allWords) stringResource(R.string.level_fewer_words) else plural(R.plurals.level_all_words, words.size, words.size), { allWords = !allWords }, Modifier.fillMaxWidth())
             }
         }
     }
@@ -174,7 +181,7 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
 @Composable
 private fun Head(l: LevelView) {
     val c = LocalSoft.current
-    Column(Modifier.padding(horizontal = Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Text(l.level.title, Modifier.semantics { heading() }, style = SoftType.title, color = c.text)
         l.level.description?.let { Text(it, style = SoftType.body, color = c.muted) }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -218,7 +225,7 @@ private fun StepCard(here: Boolean, content: @Composable ColumnScope.() -> Unit)
     // The card itself grows and shrinks, not the space around it, so nothing below is left waiting.
     Column(
         Modifier.fillMaxWidth().raised(depth = if (here) 5.dp else 0.dp, color = if (here) c.surface else c.ground, border = if (here) hereEdge() else c.line)
-            .then(if (LocalReduceMotion.current) Modifier else Modifier.animateContentSize(tween(250))).padding(Spacing.m),
+            .then(if (LocalReduceMotion.current) Modifier else Modifier.animateContentSize(tween(250))).padding(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.s), content = content,
     )
 }
@@ -226,7 +233,7 @@ private fun StepCard(here: Boolean, content: @Composable ColumnScope.() -> Unit)
 /** A unit: its state and progress always, its lessons when open. The current unit starts open; any unit can be opened to look inside. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, onGrammar: (String) -> Unit, startSession: (Boolean) -> Unit) {
+private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, level: Int, onGrammar: (String) -> Unit, startSession: (Boolean) -> Unit) {
     val c = LocalSoft.current
     val here = u.status == StepStatus.CURRENT
     var chosen by rememberSaveable(u.unit.id, here) { mutableStateOf<Boolean?>(null) }
@@ -246,7 +253,7 @@ private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, onGrammar: 
         }
         if (here) SoftProgress(u.share, height = 8.dp)
         if (open) {
-            u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, startSession) }
+            u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, level, startSession) }
             HorizontalDivider(color = c.line)
             u.unit.description?.let { Muted(it) }
             u.unit.tip?.let { Text(stringResource(R.string.tip_line, it), style = SoftType.small, color = c.text) }
@@ -259,7 +266,7 @@ private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, onGrammar: 
 }
 
 @Composable
-private fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, startSession: (Boolean) -> Unit) {
+private fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, startSession: (Boolean) -> Unit) {
     val c = LocalSoft.current
     val prog = vm.progression ?: return
     val st = prog.lessonState(k.id, vm.courseState())
@@ -277,7 +284,8 @@ private fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, startSession
         status.Marker(number, 0f, 30.dp)
         Column(Modifier.weight(1f)) {
             Text(title, style = SoftType.strong, color = if (now) c.onAccentSoft else if (st == NodeState.LOCKED) c.muted else c.text)
-            Text(best?.let { stringResource(R.string.lesson_best, kind, it) } ?: kind, style = SoftType.small, color = if (now) c.onAccentSoft else c.muted)
+            val size = vm.active?.course?.lesson(k.id)?.let { LessonSteps.count(it, level) }?.let { " · " + plural(R.plurals.lesson_steps, it, it) }.orEmpty()
+            Text((best?.let { stringResource(R.string.lesson_best, kind, it) } ?: kind) + size, style = SoftType.small, color = if (now) c.onAccentSoft else c.muted)
         }
         if (now && !largeText()) Text(stringResource(R.string.path_now), style = SoftType.label, color = c.onAccentSoft)
     }
@@ -301,6 +309,6 @@ private fun TestCard(vm: AppViewModel, l: LevelView, startSession: (Boolean) -> 
         }
         // When the test is the next step, the main button at the bottom starts it.
         if (l.test != NodeState.LOCKED && !here) QuietButton(stringResource(if (l.test == NodeState.COMPLETED) R.string.level_test_retake else R.string.home_take_test),
-            { vm.startLevelTest(l.number, startSession) })
+            { vm.startLevelTest(l.number, startSession) }, Modifier.fillMaxWidth())
     }
 }

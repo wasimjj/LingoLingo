@@ -37,7 +37,8 @@ private class FakeSyncServer {
             val k = c.getString("kind") to c.getString("key")
             val row = rows[k]
             if (row != null && !row.deleted && !c.optBoolean("deleted") && RecordMerge.isMerged(k.first)) {
-                val merged = RecordMerge.merge(k.first, row.data, c.getJSONObject("data"))
+                val (old, new) = if (c.getLong("ts") >= row.ts) row.data to c.getJSONObject("data") else c.getJSONObject("data") to row.data
+                val merged = RecordMerge.merge(k.first, old, new)
                 if (!RecordMerge.same(merged, row.data)) { seq++; rows[k] = Row(merged, false, maxOf(row.ts, c.getLong("ts")), seq) }
                 continue
             }
@@ -113,6 +114,26 @@ class RecordSyncTest {
         phone.syncNow(); tablet.syncNow(); phone.syncNow()
         assertEquals(95, phone.repo.lessonBest("fr", "fr.l01.u1.k2"))
         assertEquals(95, tablet.repo.lessonBest("fr", "fr.l01.u1.k2"))
+    }
+
+    /** A new phone starts at level 1 and signs in: the levels the account had opened stay open, on both devices. */
+    @Test fun aPlacementNeverMovesBack() {
+        val phone = Device(1_000)
+        phone.repo.enroll("fr", "en", 4)
+        phone.syncNow()
+        val tablet = Device(9_000)
+        tablet.repo.enroll("fr", "ur", 1)
+        tablet.syncNow(); phone.syncNow(); tablet.syncNow()
+        for (d in listOf(phone, tablet)) {
+            assertEquals(4, d.repo.courseState("fr").startLevel)
+            assertEquals("ur", d.repo.enrollments().single().explainLang) // everything else: the newer one
+        }
+        // An older change that arrives late does not replace newer settings either.
+        val old = Device(500)
+        old.repo.enroll("fr", "de", 2)
+        old.syncNow(); phone.syncNow()
+        assertEquals(listOf("ur", 4), phone.repo.enrollments().single().let { listOf(it.explainLang, it.startLevel) })
+        assertEquals(listOf("ur", 4), old.repo.enrollments().single().let { listOf(it.explainLang, it.startLevel) })
     }
 
     @Test fun syncingTwiceChangesNothing() {

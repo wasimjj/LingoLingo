@@ -72,6 +72,16 @@ class ProgressRepo(
             .put("lapses", card.lapses).put("due", card.due.toString()).apply { card.lastReview?.let { put("last", it.toString()) } })
     }
 
+    /**
+     * Optional practice after a session. Its own counter: no XP, score, completion, notebook or review schedule.
+     * shortcut: a plain counter, so of two offline devices the newer one stays; make it an event log if it ever matters.
+     */
+    fun addMistakePractice(questions: Int, right: Int) {
+        val old = pref("mistake_practice") ?: JSONObject()
+        setPref("mistake_practice", JSONObject().put("sessions", old.optInt("sessions") + 1).put("questions", old.optInt("questions") + questions)
+            .put("right", old.optInt("right") + right).put("last", today().toString()))
+    }
+
     fun unlockAchievement(id: String) {
         if (store.get("achievement", id) == null) write("achievement", id, JSONObject().put("at", today().toString()))
     }

@@ -264,6 +264,29 @@
     <string name="lesson_cant_speak">Can\'t speak now</string>
     <string name="lesson_cant_listen">Can\'t listen now</string>
     <string name="lesson_check">Check</string>
+    <plurals name="lesson_steps_left">
+        <item quantity="one">%1$d step left</item>
+        <item quantity="other">%1$d steps left</item>
+    </plurals>
+    <plurals name="lesson_words">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <plurals name="lesson_sentences">
+        <item quantity="one">%1$d sentence</item>
+        <item quantity="other">%1$d sentences</item>
+    </plurals>
+    <plurals name="lesson_steps">
+        <item quantity="one">%1$d step</item>
+        <item quantity="other">%1$d steps</item>
+    </plurals>
+    <string name="lesson_intro_learn">You will learn</string>
+    <string name="lesson_intro_repeat">You will practise</string>
+    <string name="lesson_begin">Start</string>
+    <string name="practice_session">Mistake practice · your result does not change</string>
+    <string name="practice_quit_title">Stop practising?</string>
+    <string name="practice_quit_body">Your result stays as it is.</string>
+    <string name="practice_quit">Stop</string>
     <string name="lesson_quit_title">Quit this lesson?</string>
     <string name="lesson_quit_body">Your progress in this lesson won\'t be saved.</string>
     <string name="lesson_quit">Quit</string>
@@ -351,7 +374,17 @@
         <item quantity="one">🏅 New achievement!</item>
         <item quantity="other">🏅 New achievements!</item>
     </plurals>
-    <string name="result_review_mistakes">Review mistakes now</string>
+    <string name="result_mistakes">Answered wrong the first time</string>
+    <string name="result_you_answered">You answered: %1$s</string>
+    <string name="result_practise_question">Would you like to practise your mistakes?</string>
+    <plurals name="result_practise">
+        <item quantity="one">Practise %1$d mistake</item>
+        <item quantity="other">Practise %1$d mistakes</item>
+    </plurals>
+    <plurals name="result_practised">
+        <item quantity="one">Mistake practice: %2$d of %1$d right. Your accuracy stays %3$d%%, from your first answers.</item>
+        <item quantity="other">Mistake practice: %2$d of %1$d right. Your accuracy stays %3$d%%, from your first answers.</item>
+    </plurals>
 
     <!-- Vocabulary -->
     <string name="vocab_word">Word</string>

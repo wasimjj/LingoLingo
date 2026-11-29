@@ -192,6 +192,8 @@ def motion(db):
                 continue
             # Level screen first, so it remembers what it showed; then the lesson; then back on it.
             open_(db, course(theme=theme, reduceMotion=reduce, listening=False, **setup), "Learn", TITLE[1], start)
+            if button("Start"):
+                st.Run().tap("Start")  # what the lesson teaches, before its first question
             play_right()
             for _ in range(12):
                 if any("complete" in n["t"].lower() or "passed" in n["t"].lower() for n in st.nodes()) and button("Continue"):
@@ -225,6 +227,7 @@ def main():
     st.adb("uninstall", st.PKG); time.sleep(5); st.adb("install", apk, check=True)
     st.adb("logcat", "-c")
     ma.launch()
+    time.sleep(8)  # the QA app fills its database on first start
     db = ma.Db()
     for w in want:
         {"states": states, "sizes": sizes, "motion": motion}[w](db)

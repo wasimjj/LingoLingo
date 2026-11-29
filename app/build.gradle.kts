@@ -30,6 +30,7 @@ android {
             buildConfigField("String", "API_BASE_URL", "\"$url\"")
         }
         release {
+            if (project.hasProperty("qaApp")) applicationIdSuffix = ".qa" // the same build, testable without touching the real app's data
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Signed with the debug key so `assembleRelease` produces an installable APK locally.

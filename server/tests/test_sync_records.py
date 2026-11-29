@@ -90,3 +90,13 @@ def test_best_scores_never_go_down_across_devices(client):
     # Re-sending the same data is a no-op.
     again = _sync(client, t, r["seq"], [ch("level_test", "fr|1", 500, {"passed": True, "best": 85})])
     assert again["applied"] == 0 and again["changes"] == []
+
+
+def test_a_placement_never_moves_back(client):
+    t = register(client)
+    _sync(client, t, 0, [ch("enrollment", "fr", 100, {"explain": "en", "start": 4, "active": True})])
+    r = _sync(client, t, 0, [ch("enrollment", "fr", 200, {"explain": "ur", "start": 1, "active": True})])
+    want = {"explain": "ur", "start": 4, "active": True}
+    assert next(c for c in r["changes"] if c["kind"] == "enrollment")["data"] == want
+    r = _sync(client, t, 0, [ch("enrollment", "fr", 50, {"explain": "de", "start": 2, "active": False})])  # an old change arriving late
+    assert next(c for c in r["changes"] if c["kind"] == "enrollment")["data"] == want

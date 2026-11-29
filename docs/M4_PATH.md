@@ -32,8 +32,8 @@ Every state is also a word, so nothing depends on colour or on an icon.
 
 - After a session the reward page shows the unit filling and turning into a check. Passing a level test shows Kami, the level and the next level's
   lock turning into its number.
-- Back on the path or level screen, progress made since the last visit glides in, the finished unit folds and the next one opens. Kami comments on a finished
-  unit or level. This memory lives only while the app runs (`AppViewModel.seen`); buttons always use the real state.
+- The path and level screens always show the stored progress. They used to replay from their own last visit, which looked like progress going back
+  (M4_FIXES.md). Kami still comments on a unit or level finished since the last visit (`AppViewModel.seen`, memory only).
 - Reduced motion shows the final state at once. Frames: [unit, reward](design-preview/m4/m43-motion-unit-light-reward.jpg) ·
   [unit, light](design-preview/m4/m43-motion-unit-light-screen.jpg) · [unit, dark](design-preview/m4/m43-motion-unit-dark-screen.jpg) ·
   [unit, reduced motion](design-preview/m4/m43-motion-unit-reduced-screen.jpg) · [level, reward](design-preview/m4/m43-motion-level-light-reward.jpg) ·
@@ -55,6 +55,5 @@ New XP events store `Lesson`, `LevelTest`, `DailyReview`, `Mistakes` or `scenari
 
 ## Open
 
-- A conversation of a locked level can be opened from the level screen although Practice locks it. It was so before and is unchanged.
 - Level 2 unit 1 says "From zero to thirty"; the content does not teach all of it. Unchanged.
 - Character roles: proposed in `character-roles-review.html`; only David as Marc is applied.

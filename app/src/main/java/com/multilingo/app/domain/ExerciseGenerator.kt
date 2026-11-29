@@ -4,6 +4,7 @@ import com.multilingo.app.data.Course
 import com.multilingo.app.data.ItemKind
 import com.multilingo.app.data.ItemRef
 import com.multilingo.app.data.Lesson
+import com.multilingo.app.data.LessonKind
 import com.multilingo.app.data.Sentence
 import com.multilingo.app.data.Word
 import java.util.concurrent.ConcurrentHashMap
@@ -15,7 +16,24 @@ data class GeneratorOptions(
     val maxReviewItems: Int = 10,
     /** Include speaking exercises (needs a speech recognizer on the device). */
     val speaking: Boolean = true,
+    /** The most steps a lesson may take (see [LessonSteps]). */
+    val maxSteps: Int = Int.MAX_VALUE,
 )
+
+/** How long a lesson is: 10 steps in level 1, one more per level, 15 at most. */
+object LessonSteps {
+    fun budget(level: Int) = (9 + level).coerceAtMost(15)
+
+    /** Lessons that introduce content always ask every item once; the others only repeat, so they may take a sample. */
+    fun teaches(kind: LessonKind) = kind == LessonKind.LEARN || kind == LessonKind.PRACTICE || kind == LessonKind.SPEAKING
+
+    fun count(l: Lesson, level: Int): Int {
+        val w = l.words.size
+        val s = l.sentences.size
+        val full = if (l.kind == LessonKind.SPEAKING) 2 * s + w else w + (if (w >= 3) 1 else 0) + 2 * s + minOf(2, w)
+        return minOf(full, if (teaches(l.kind)) maxOf(budget(level), w + s) else budget(level))
+    }
+}
 
 /**
  * Comparison forms of a course's texts, worked out once and shared by every generator of that course. Before this, each
@@ -47,9 +65,25 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
 
     private val allSentences: List<Sentence> get() = texts.allSentences
 
+    fun forLesson(lesson: Lesson, options: GeneratorOptions = GeneratorOptions()): List<Exercise> = shorten(lesson, full(lesson, options), options.maxSteps)
+
+    /** Keeps the order. Every item keeps one question before any item gets a second one. */
+    private fun shorten(lesson: Lesson, all: List<Exercise>, max: Int): List<Exercise> {
+        if (all.size <= max) return all
+        val single = all.indices.filter { all[it] !is Exercise.MatchPairs }
+        val first = (if (lesson.kind == LessonKind.LISTENING) single.sortedBy { all[it] !is Exercise.ListenTap } else single).distinctBy { all[it].items.single() }
+        val keep = if (LessonSteps.teaches(lesson.kind)) first else {
+            val (words, sentences) = first.shuffled(random).partition { all[it].items.single().kind == ItemKind.WORD }
+            val s = sentences.take(maxOf(max / 2, max - words.size))
+            s + words.take(max - s.size)
+        }
+        val kept = (keep + (all.indices - keep.toSet()).take(maxOf(0, max - keep.size))).toSet()
+        return all.filterIndexed { i, _ -> i in kept }
+    }
+
     /** A full lesson: introduce each word, match pairs, then sentence work in a mixed order. */
-    fun forLesson(lesson: Lesson, options: GeneratorOptions = GeneratorOptions()): List<Exercise> {
-        if (lesson.kind == com.multilingo.app.data.LessonKind.SPEAKING) return forSpeaking(lesson, options)
+    private fun full(lesson: Lesson, options: GeneratorOptions): List<Exercise> {
+        if (lesson.kind == LessonKind.SPEAKING) return forSpeaking(lesson, options)
         val intro = ArrayList<Exercise>()
         val wordRefs = lesson.words.indices.map { ItemRef(lesson.id, ItemKind.WORD, it) }
         wordRefs.forEachIndexed { i, ref ->
@@ -115,6 +149,14 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
             }
         }
         return out.shuffled(random)
+    }
+
+    /** The questions answered wrong the first time and nothing else. Of a matching exercise only the pairs that were wrong. */
+    fun forMistakes(mistakes: List<FirstMistake>): List<Exercise> {
+        val same = mistakes.map { it.exercise }.filter { it !is Exercise.MatchPairs }
+        val asked = same.flatMap { it.items }.toSet()
+        val pairs = mistakes.flatMap { (it.answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty() }.distinct().filter { it !in asked }
+        return same + pairs.mapNotNull { ref -> (course.resolve(ref) as? Word)?.let { selectTranslation(ref, it, fromTarget = true) } }
     }
 
     // --- Builders -------------------------------------------------------------------------------

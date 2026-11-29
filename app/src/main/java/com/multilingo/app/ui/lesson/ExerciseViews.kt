@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -217,6 +219,7 @@ private fun PictureSelectView(vm: AppViewModel, ex: Exercise.PictureSelect, turn
                 }
             }
         }
+        if (ex.options.size % 2 == 1) Spacer(Modifier.weight(1f)) // a last card on its own keeps the column's width
     }
 }
 
@@ -309,9 +312,11 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
     }
     LaunchedEffect(wrongFlash) { if (wrongFlash != null) { delay(600); wrongFlash = null } }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            ex.leftOrder.forEach { i ->
+    // Row by row, so both sides stay level when a text needs two lines.
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        ex.leftOrder.indices.forEach { row ->
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                val i = ex.leftOrder[row]
                 val state = when {
                     i in matched -> OptionState.DISABLED
                     wrongFlash?.first == i -> OptionState.WRONG
@@ -320,23 +325,20 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
                 }
                 OptionCard(state, onClick = {
                     if (grade == null && i !in matched) { leftSel = i; vm.speak(ex.pairs[i].first); tryMatch() }
-                }, modifier = Modifier.fillMaxWidth().semantics { selected = leftSel == i }) {
+                }, modifier = Modifier.weight(1f).fillMaxHeight().semantics { selected = leftSel == i }) {
                     Text(ex.pairs[i].first, style = MaterialTheme.typography.titleMedium)
                 }
-            }
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            ex.rightOrder.forEach { i ->
-                val state = when {
-                    i in matched -> OptionState.DISABLED
-                    wrongFlash?.second == i -> OptionState.WRONG
-                    rightSel == i -> OptionState.SELECTED
+                val j = ex.rightOrder[row]
+                val right = when {
+                    j in matched -> OptionState.DISABLED
+                    wrongFlash?.second == j -> OptionState.WRONG
+                    rightSel == j -> OptionState.SELECTED
                     else -> OptionState.IDLE
                 }
-                OptionCard(state, onClick = {
-                    if (grade == null && i !in matched) { rightSel = i; tryMatch() }
-                }, modifier = Modifier.fillMaxWidth().semantics { selected = rightSel == i }) {
-                    Text(ex.pairs[i].second, style = MaterialTheme.typography.titleMedium)
+                OptionCard(right, onClick = {
+                    if (grade == null && j !in matched) { rightSel = j; tryMatch() }
+                }, modifier = Modifier.weight(1f).fillMaxHeight().semantics { selected = rightSel == j }) {
+                    Text(ex.pairs[j].second, style = MaterialTheme.typography.titleMedium)
                 }
             }
         }

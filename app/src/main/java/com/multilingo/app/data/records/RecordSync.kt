@@ -59,7 +59,7 @@ class RecordSync(private val api: ApiClient, private val store: RecordStore) {
         val local = store.get(kind, key)
         val remoteData = c.optJSONObject("data") ?: JSONObject()
         if (local != null && !local.deleted && !c.optBoolean("deleted") && RecordMerge.isMerged(kind)) {
-            val merged = RecordMerge.merge(kind, local.data, remoteData)
+            val merged = if (ts >= local.ts) RecordMerge.merge(kind, local.data, remoteData) else RecordMerge.merge(kind, remoteData, local.data)
             if (RecordMerge.same(merged, local.data)) {
                 // Nothing new for us; if we hold better values than the server, make sure they get pushed.
                 if (!RecordMerge.same(merged, remoteData) && !local.dirty) store.put(local.copy(dirty = true))

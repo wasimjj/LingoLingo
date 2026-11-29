@@ -5,7 +5,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -87,9 +90,9 @@ fun ScenarioListScreen(vm: AppViewModel, onScenario: (String) -> Unit, startSess
         CATEGORY.mapValues { (cat, _) -> a.scenarios.values.filter { it.category == cat }.sortedBy { it.unlockLevel } }
     }
     LazyScreen(stringResource(R.string.practice_title), onBack = null) {
-        item { Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-            ChunkyButton(stringResource(R.string.home_daily_review), { vm.startDailyReview(startSession) }, Modifier.weight(1f), enabled = vm.dueCount() > 0, style = ButtonStyle.SECONDARY)
-            ChunkyButton(stringResource(R.string.practice_mistakes), { vm.startMistakesReview(startSession) }, Modifier.weight(1f), enabled = vm.mistakes().isNotEmpty(), style = ButtonStyle.OUTLINE)
+        item { Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+            ChunkyButton(stringResource(R.string.home_daily_review), { vm.startDailyReview(startSession) }, Modifier.weight(1f).fillMaxHeight(), enabled = vm.dueCount() > 0, style = ButtonStyle.SECONDARY)
+            ChunkyButton(stringResource(R.string.practice_mistakes), { vm.startMistakesReview(startSession) }, Modifier.weight(1f).fillMaxHeight(), enabled = vm.mistakes().isNotEmpty(), style = ButtonStyle.OUTLINE)
         } }
         item { Text(stringResource(R.string.level_conversations), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
         if (a.scenarios.isEmpty()) item { Text(stringResource(R.string.practice_no_scenarios), color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -122,6 +125,7 @@ fun ScenarioListScreen(vm: AppViewModel, onScenario: (String) -> Unit, startSess
 fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (String) -> Unit) {
     val a = vm.active ?: return
     val sc = a.scenarios[id] ?: return
+    if (!vm.scenarioUnlocked(sc)) return ScreenScaffold(sc.title, onBack = onBack) { Text(stringResource(R.string.scenario_unlocks_at, sc.unlockLevel)) }
     LaunchedEffect(id) { if (vm.scenario?.scenario?.id != id) vm.startScenario(id) }
     val s = vm.scenario?.takeIf { it.scenario.id == id } ?: return
     @Suppress("UNUSED_VARIABLE") val tick = vm.scenarioTick

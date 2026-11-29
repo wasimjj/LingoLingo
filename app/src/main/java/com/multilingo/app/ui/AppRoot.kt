@@ -1,5 +1,10 @@
 package com.multilingo.app.ui
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import androidx.compose.foundation.layout.Box
@@ -18,6 +23,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import com.multilingo.app.i18n.resolve
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -29,6 +35,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.multilingo.app.R
+import com.multilingo.app.domain.LessonSession
 import com.multilingo.app.ui.components.LoadingState
 import com.multilingo.app.ui.components.MessageState
 import com.multilingo.app.ui.home.DailyGoalScreen
@@ -44,6 +51,8 @@ import com.multilingo.app.ui.me.ProgressScreen
 import com.multilingo.app.ui.onboarding.OnboardingFlow
 import com.multilingo.app.ui.scenario.ScenarioListScreen
 import com.multilingo.app.ui.scenario.ScenarioScreen
+import com.multilingo.app.ui.theme.LocalReduceMotion
+import com.multilingo.app.ui.theme.Motion
 import com.multilingo.app.ui.tutor.TutorScreen
 import com.multilingo.app.ui.vocab.VocabScreen
 
@@ -96,6 +105,8 @@ private fun MainNav(vm: AppViewModel) {
     val current = entry?.destination?.route
     val showBar = tabs.any { it.route == current }
     LaunchedEffect(current) { current?.let { vm.screenChanged(inSession = it == Routes.SESSION) } }
+    val reduce = LocalReduceMotion.current
+    val fade = if (reduce) EnterTransition.None to ExitTransition.None else fadeIn(tween(Motion.MEDIUM)) to fadeOut(tween(Motion.MEDIUM))
     val go: (String) -> Unit = { nav.navigate(it) }
     // Never pops the last screen: an empty back stack is a blank page under the tab bar.
     val back: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
@@ -119,7 +130,8 @@ private fun MainNav(vm: AppViewModel) {
             }
         }
     }) { padding ->
-        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
+        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+            enterTransition = { fade.first }, exitTransition = { fade.second }, popEnterTransition = { fade.first }, popExitTransition = { fade.second }) {
             composable(Routes.HOME) { HomeDashboard(vm, go, startSession, onTab = { nav.switchTab(it) }) }
             composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, startSession = startSession) }
             composable(Routes.LEVEL) { e ->
@@ -129,13 +141,21 @@ private fun MainNav(vm: AppViewModel) {
             }
             composable(Routes.SESSION) {
                 Column(Modifier.fillMaxSize()) {
+                    val session = vm.session
                     val result = vm.lastResult
+                    // This screen fades out while the next one fades in, so it keeps drawing what it showed. Clearing the result or
+                    // the session before leaving left an empty screen for that time.
+                    val held = remember { arrayOfNulls<LessonSession>(1) }
+                    if (session != null) held[0] = session
                     when {
-                        vm.session != null -> LessonScreen(vm, onQuit = { vm.quitSession(); leaveSession() })
-                        result != null -> ResultScreen(vm, result,
-                            onContinue = { vm.closeResult(); leaveSession() },
-                            onReviewMistakes = { vm.startMistakesReview { ok -> if (!ok) { vm.closeResult(); leaveSession() } } })
-                        else -> LaunchedEffect(Unit) { leaveSession() }
+                        session == null && result != null -> ResultScreen(vm, result, onContinue = leaveSession, onPractise = { vm.startMistakePractice() })
+                        else -> held[0]?.let { s ->
+                            LessonScreen(vm, s, onQuit = {
+                                val practice = vm.activity == Activity.MistakePractice
+                                vm.quitSession()
+                                if (!practice) leaveSession()
+                            })
+                        } ?: LaunchedEffect(Unit) { leaveSession() }
                     }
                 }
             }

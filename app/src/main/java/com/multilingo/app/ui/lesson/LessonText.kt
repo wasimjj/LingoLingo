@@ -7,6 +7,7 @@ import com.multilingo.app.domain.Exercise
 import com.multilingo.app.domain.Grade
 import com.multilingo.app.domain.GradeNote
 import com.multilingo.app.domain.Instruction
+import com.multilingo.app.domain.UserAnswer
 
 /** The exercise instruction in the interface language. */
 @Composable
@@ -20,6 +21,19 @@ fun instructionText(e: Exercise): String = when (e.instruction) {
     Instruction.WRITE_TRANSLATION -> stringResource(R.string.ex_write_translation)
     Instruction.LISTEN_TAP -> stringResource(R.string.ex_listen_tap)
     Instruction.FILL_BLANK -> stringResource(R.string.ex_fill_blank)
+}
+
+/** What the learner answered, as it stood on the screen. Null for matching pairs: the pair itself says it. */
+fun answerText(e: Exercise, a: UserAnswer): String? = when (a) {
+    is UserAnswer.Choice -> when (e) {
+        is Exercise.PictureSelect -> e.options.getOrNull(a.index)?.target
+        is Exercise.SelectTranslation -> e.options.getOrNull(a.index)
+        is Exercise.FillBlank -> e.options.getOrNull(a.index)
+        else -> null
+    }
+    is UserAnswer.Text -> a.value
+    is UserAnswer.Tokens -> a.tokens.joinToString(" ")
+    is UserAnswer.MatchResult, UserAnswer.Skip -> null
 }
 
 /** Extra feedback for a grade note; [answer] is the accepted answer the note refers to. Null when there is nothing to add. */
