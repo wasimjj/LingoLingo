@@ -114,6 +114,11 @@ class ProgressRepo(
     fun totalXp(): Int = store.all("xp").sumOf { it.data.optInt("xp") }
     fun xpOn(day: LocalDate): Int = xpByDay()[day] ?: 0
 
+    /** Finished activities, lessons and practised items of one day, over all courses. Derived from existing records only. */
+    fun activitiesOn(day: LocalDate): Int = store.all("xp").count { it.data.optString("day") == day.toString() && !it.key.startsWith("legacy|") }
+    fun lessonsOn(day: LocalDate): Int = store.all("lesson").count { it.data.optString("last") == day.toString() }
+    fun itemsOn(day: LocalDate): Int = store.all("srs").count { it.data.optString("last") == day.toString() }
+
     /** Streak replayed from the days with activity (freezes are re-derived the same way on every device). */
     fun streak(xpByDay: Map<LocalDate, Int> = xpByDay()): StreakState = xpByDay.keys.sorted().fold(StreakState()) { s, d -> StreakCalculator.onActivity(s, d).state }
 

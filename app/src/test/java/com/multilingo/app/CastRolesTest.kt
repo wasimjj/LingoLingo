@@ -1,0 +1,65 @@
+package com.multilingo.app
+
+import com.multilingo.app.data.PackParser
+import com.multilingo.app.domain.CastRoles
+import com.multilingo.app.domain.SrsCard
+import com.multilingo.app.ui.characters.BuddyAnim
+import com.multilingo.app.ui.characters.Cast
+import com.multilingo.app.ui.characters.buddyArm
+import com.multilingo.app.ui.vocab.MemoryLabel
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+import java.time.LocalDate
+import kotlin.math.hypot
+
+/** M4.2: roles are data, Kami's wave is visible, and vocabulary labels never touch the stored review state. */
+class CastRolesTest {
+    private val roles = CastRoles.parse(File("src/main/assets/character-roles.json").readText())
+    private val pack = PackParser.parse(File("../content-packs/build/fr-en-s01.json").readText())
+
+    @Test fun davidPlaysMarcAndTheScenarioKeepsItsName() {
+        assertEquals("david", roles.castFor("fr.sc.cafe-coffee", "waiter"))
+        assertEquals("Marc, the waiter", pack.scenarios.getValue("fr.sc.cafe-coffee").characters.single { it.id == "waiter" }.name)
+        assertEquals("David", Cast.byId("david")!!.name)
+    }
+
+    @Test fun everyRoleNamesARealScenarioCharacterAndCastMember() = roles.entries.forEach { (s, c, cast) ->
+        assertTrue("$s/$c", pack.scenarios.getValue(s).characters.any { it.id == c })
+        assertNotNull(cast, Cast.byId(cast))
+    }
+
+    @Test fun oneCastMemberCanPlaySeveralPeople() {
+        val r = CastRoles.parse("""{"roles":{"a":{"x":"david"},"b":{"y":"david"}}}""")
+        assertEquals("david", r.castFor("a", "x"))
+        assertEquals("david", r.castFor("b", "y"))
+        assertNull(r.castFor("a", "y"))
+    }
+
+    @Test fun aDamagedFileOnlyCostsThePortraits() = assertNull(CastRoles.parse("{nonsense").castFor("fr.sc.cafe-coffee", "waiter"))
+
+    @Test fun noScreenHardcodesARole() = File("src/main/java").walkTopDown().filter { it.extension == "kt" && it.name != "Stickman.kt" }
+        .forEach { assertTrue(it.name, "cafe-coffee" !in it.readText()) }
+
+    @Test fun kamisRaisedHandIsAlwaysBesideTheHead() {
+        for (anim in listOf(BuddyAnim.WAVE, BuddyAnim.CHEER)) for (i in 0..100) {
+            val pose = if (i == 100) anim.still else anim.at(anim.period * i / 100)
+            val arm = buddyArm(pose.armL)
+            assertTrue("$anim $i", arm.raised == 1f && hypot(arm.handX, arm.handY - 30f) > 16.4f && arm.handX + 3.5f < 28f)
+        }
+    }
+
+    @Test fun hangingArmsAreAsApproved() = buddyArm(28f).let { assertTrue(it.raised == 0f && it.x == 8f && it.y == 14f && it.length == 8f) }
+
+    @Test fun labelsAreDisplayOnly() {
+        val card = SrsCard("fr.v.x", intervalDays = 45, ease = 2.1, reps = 5, lapses = 1, due = LocalDate.of(2026, 12, 1))
+        val before = card.copy()
+        assertEquals(MemoryLabel.LEARNED, MemoryLabel.of(card))
+        assertEquals(MemoryLabel.LEARNING, MemoryLabel.of(card.copy(reps = 1)))
+        assertNull(MemoryLabel.of(null))
+        assertEquals(before, card)
+    }
+}

@@ -22,6 +22,10 @@ data class ProgressSnapshot(
     val scenarios: Map<String, ScenarioRecord> = emptyMap(),
     val cards: Map<String, SrsCard> = emptyMap(),
     val lessonBest: Map<String, Int> = emptyMap(),
+    val todayActivities: Int = 0,
+    val todayLessons: Int = 0,
+    val todayItems: Int = 0,
+    val enrolled: Int = 0,
 ) {
     companion object {
         fun of(repo: ProgressRepo, courseId: String?, today: LocalDate): ProgressSnapshot {
@@ -29,7 +33,8 @@ data class ProgressSnapshot(
             val streak = repo.streak(xp)
             val total = xp.values.sum()
             val base = ProgressSnapshot(todayXp = xp[today] ?: 0, totalXp = total, streak = streak, xpByDay = xp,
-                stats = repo.stats(streak, total), achievements = repo.achievements())
+                stats = repo.stats(streak, total), achievements = repo.achievements(),
+                todayActivities = repo.activitiesOn(today), todayLessons = repo.lessonsOn(today), todayItems = repo.itemsOn(today), enrolled = repo.enrollments().size)
             if (courseId == null) return base
             val cards = repo.srsCards(courseId)
             return base.copy(

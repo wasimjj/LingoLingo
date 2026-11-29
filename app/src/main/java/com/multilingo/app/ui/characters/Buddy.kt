@@ -26,7 +26,8 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /*
- * Kami, the approved Concept B (big-eyed buddy): the drawing, moods and motions of debug/KamiConcepts.kt, unchanged.
+ * Kami, the approved Concept B (big-eyed buddy): the drawing, moods and motions of debug/KamiConcepts.kt,
+ * except that a raised arm is longer and drawn in front of the head, so a wave is visible (owner approval, 2026-11-29).
  * The older Kami in Stickman.kt stays until the screens that use it are redesigned.
  */
 
@@ -71,7 +72,7 @@ enum class BuddyAnim(val period: Float) {
                 bob = 0.8f * (1 - cos(2 * p)) / 2,
                 headTilt = -7f + 3f * sin(2 * p - 0.9f),
                 lookX = 0.35f, lid = blinks(x * period, listOf(0.9f)),
-                armL = 24f, armR = 150f + 22f * sin(2 * p),
+                armL = 125f + 22f * sin(2 * p), armR = 24f, // the side without the tail
                 tail = 12f * sin(2 * p - 1.2f),
             )
             // Cheer: crouch (anticipation), jump with arms up and a stretch, squash on landing, settle.
@@ -84,7 +85,7 @@ enum class BuddyAnim(val period: Float) {
                     squash = 0.12f * crouch - 0.08f * air + 0.1f * land,
                     headTilt = 3f * sin(p),
                     lookY = 0.5f * air,
-                    armL = 120f + 45f * air + 10f * sin(2 * p), armR = 120f + 45f * air + 10f * sin(2 * p + 0.5f),
+                    armL = 112f + 26f * air + 8f * sin(2 * p), armR = 112f + 26f * air + 8f * sin(2 * p + 0.5f),
                     tail = 18f * air - 8f * land,
                 )
             }
@@ -93,8 +94,8 @@ enum class BuddyAnim(val period: Float) {
 
     val still: BuddyPose get() = when (this) {
         IDLE -> BuddyPose()
-        WAVE -> BuddyPose(headTilt = -7f, armR = 150f, lookX = 0.35f)
-        CHEER -> BuddyPose(armL = 160f, armR = 160f, bob = 3f)
+        WAVE -> BuddyPose(headTilt = -7f, armL = 128f, lookX = 0.35f)
+        CHEER -> BuddyPose(armL = 136f, armR = 136f, bob = 3f)
     }
 }
 
@@ -215,8 +216,12 @@ private fun DrawScope.bigEyes(pose: BuddyPose, mood: BuddyMood, k: BuddyRig) {
     val c = b(0f, 10.5f)
     drawCircle(Ink, 10f * u + ow, c); drawCircle(body, 10f * u, c)
     drawOval(light, b(-6f, 15f), Size(12f * u, 12f * u))
-    limb(b(-8f, 14f), pose.armL, 8f, -1f, k, 3.6f, body, true)
-    limb(b(8f, 14f), pose.armR, 8f, 1f, k, 3.6f, body, true)
+    val arms = listOf(-1f to buddyArm(pose.armL), 1f to buddyArm(pose.armR))
+    fun arm(side: Float, a: BuddyArm) {
+        limb(b(side * a.x, a.y), a.angle, a.length, side, k, 3.6f, body, true)
+        if (a.raised > 0f) b(side * a.handX, a.handY).let { drawCircle(Ink, 2.3f * u + ow * a.raised, it); drawCircle(body, 2.3f * u, it) }
+    }
+    arms.filter { it.second.raised < 0.5f }.forEach { (s, a) -> arm(s, a) }
     rotate(pose.headTilt, b(0f, 18f)) {
         // casque: three soft bumps on top, the chameleon cue
         listOf(-6f to 43f, 0f to 46f, 6f to 43f).forEach { (x, y) -> drawCircle(Ink, 3.6f * u + ow, b(x, y)); drawCircle(body, 3.6f * u, b(x, y)) }
@@ -231,7 +236,19 @@ private fun DrawScope.bigEyes(pose: BuddyPose, mood: BuddyMood, k: BuddyRig) {
         if (mood == BuddyMood.HAPPY || mood == BuddyMood.ENCOURAGING) listOf(-10.5f, 10.5f).forEach { drawCircle(Blush, 2.2f * u, b(it, 23.5f)) }
         mouth(b(0f, 22f), 3.4f, mood, k)
     }
+    arms.filter { it.second.raised >= 0.5f }.forEach { (s, a) -> arm(s, a) } // raised arms in front of the head
 }
+
+/** One arm in rig units on the positive side. Hanging arms are as in the concept; raising one lengthens it. */
+internal class BuddyArm(val angle: Float, val raised: Float) {
+    val x = 8f + 2f * raised
+    val y = 14f - raised
+    val length = 8f + 6f * raised
+    val handX = x + sin(Math.toRadians(angle.toDouble())).toFloat() * length
+    val handY = y - cos(Math.toRadians(angle.toDouble())).toFloat() * length
+}
+
+internal fun buddyArm(angle: Float) = BuddyArm(angle, ((angle - 60f) / 40f).coerceIn(0f, 1f))
 
 /** Kami, full body. [anim] plays while [playing]; otherwise its resting pose is shown. Redraws only, never recomposes. */
 @Composable

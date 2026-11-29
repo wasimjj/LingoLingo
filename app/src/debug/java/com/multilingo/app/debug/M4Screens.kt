@@ -135,7 +135,8 @@ private fun brief(ms: Long = 2400): Boolean {
 /** Kami, Concept B. Moves only while [anim] is given. */
 @Composable
 private fun Buddy(size: Dp, mood: KamiMood = KamiMood.HAPPY, anim: KamiAnim? = null, still: KamiAnim? = null) =
-    KamiConceptFigure(KamiConcept.BIG_EYES, Modifier.size(size).semantics { contentDescription = "Kami" }, mood, anim, still = still?.still)
+    com.multilingo.app.ui.characters.Buddy(Modifier.size(size), com.multilingo.app.ui.characters.BuddyMood.valueOf(mood.name),
+        com.multilingo.app.ui.characters.BuddyAnim.valueOf((anim ?: still ?: KamiAnim.IDLE).name), playing = anim != null)
 
 @Composable
 private fun BuddyHead(size: Dp, mood: KamiMood = KamiMood.HAPPY, background: Color = LocalSoft.current.surface) =

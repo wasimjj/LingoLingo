@@ -64,6 +64,14 @@ class Progression(private val levels: List<LevelPack>) {
         return NextStep.CourseComplete
     }
 
+    /** Fraction of the whole course done, counted like a level: every lesson and every level test is one step. */
+    fun courseProgress(s: CourseState): Float {
+        val lessons = ordered.flatMap { l -> l.units.flatMap { it.lessons } }
+        val steps = lessons.size + ordered.size
+        val done = lessons.count { it.id in s.completedLessons } + ordered.count { it.ordinal in s.passedLevelTests }
+        return if (steps == 0) 0f else done.toFloat() / steps
+    }
+
     /** Fraction of a level done: lessons plus the level test counted as one step. */
     fun levelProgress(level: Int, s: CourseState): Float {
         val lv = ordered.firstOrNull { it.ordinal == level } ?: return 0f

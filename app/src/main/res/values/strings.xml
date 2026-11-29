@@ -219,6 +219,8 @@
     <string name="result_lesson_complete">Lesson complete!</string>
     <string name="result_review_complete">Review complete!</string>
     <string name="result_practice_complete">Practice complete!</string>
+    <string name="memory_learning">Learning</string>
+    <string name="memory_learned">Learned</string>
     <string name="reward_perfect">Every answer right the first time.</string>
     <string name="reward_good">Well done. You got most of it right.</string>
     <string name="reward_keep_going">You kept going. The words you missed will come back soon.</string>
@@ -290,8 +292,6 @@
     <string name="vocab_related">Related words</string>
     <string name="vocab_chip">%1$s · %2$s</string>
     <string name="vocab_memory">Your memory</string>
-    <string name="vocab_learned">Learned ✓</string>
-    <string name="vocab_learning">Still learning</string>
     <string name="vocab_next_review">Next review: %1$s</string>
     <plurals name="vocab_lapses">
         <item quantity="one">Forgotten %1$d time</item>

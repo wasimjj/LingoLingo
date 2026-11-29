@@ -26,7 +26,10 @@ import com.multilingo.app.data.UserProfile
 import com.multilingo.app.data.records.LegacyMigration
 import com.multilingo.app.data.records.RecordSyncResult
 import com.multilingo.app.domain.Achievements
+import com.multilingo.app.domain.CastRoles
+import com.multilingo.app.domain.CoursePosition
 import com.multilingo.app.domain.CourseState
+import com.multilingo.app.domain.DailyGoal
 import com.multilingo.app.domain.CourseTexts
 import com.multilingo.app.domain.ExerciseGenerator
 import com.multilingo.app.domain.GeneratorOptions
@@ -176,6 +179,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val outcome = withContext(Dispatchers.IO) {
                 runCatching {
                     c.records.load()
+                    val cast = runCatching { getApplication<Application>().assets.open("character-roles.json").bufferedReader().use { it.readText() } }.getOrDefault("")
+                    val parsed = CastRoles.parse(cast)
+                    withContext(Dispatchers.Main) { roles = parsed }
                     val reg = c.packs.registry()
                     val list = c.packs.courses()
                     // One-time move of M1 progress (SharedPreferences document) into records.
@@ -330,6 +336,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     val progression: Progression? get() = active?.let { prepared?.progression }
     fun courseState(): CourseState = progress.courseState
+    /** Who plays whom in the conversations (assets/character-roles.json). */
+    var roles by mutableStateOf(CastRoles())
+        private set
+    val goal: DailyGoal get() = progress.let { DailyGoal(profile.settings.dailyGoalXp, it.todayXp, it.todayActivities, it.todayLessons, it.todayItems) }
+    val position: CoursePosition? get() = active?.let { a -> progression?.let { CoursePosition.of(a.levels, it, progress.courseState) } }
     fun nextStep(): NextStep? = progression?.next(courseState())
     val todayXp: Int get() = progress.todayXp
     val totalXp: Int get() = progress.totalXp

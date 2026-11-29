@@ -58,6 +58,7 @@ fun VocabScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (Stri
         Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
             Tag(POS_LABEL[v.pos]?.let { stringResource(it) } ?: v.pos)
             if (v.register != "neutral") Tag(REGISTER_LABEL[v.register]?.let { stringResource(it) } ?: v.register, app.xp.copy(alpha = 0.25f), MaterialTheme.colorScheme.onSurface)
+            MemoryLabel.of(vm.srsCard(v.id))?.let { Tag(stringResource(it.text)) }
             if (v.review.startsWith("draft")) Tag(stringResource(R.string.vocab_draft))
         }
         if (v.gloss.size > 1) Text(stringResource(R.string.vocab_also, v.gloss.drop(1).joinToString(stringResource(R.string.list_separator))), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -121,7 +122,7 @@ fun VocabScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (Stri
 
         vm.srsCard(v.id)?.let { card ->
             SectionCard(stringResource(R.string.vocab_memory)) {
-                Text(stringResource(if (card.reps >= 2) R.string.vocab_learned else R.string.vocab_learning), fontWeight = FontWeight.Bold)
+                MemoryLabel.of(card)?.let { Text(stringResource(it.text), fontWeight = FontWeight.Bold) }
                 Text(stringResource(R.string.vocab_next_review, card.due.toString()), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (card.lapses > 0) Text(plural(R.plurals.vocab_lapses, card.lapses, card.lapses))
             }
