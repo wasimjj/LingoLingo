@@ -219,7 +219,22 @@
     <string name="result_lesson_complete">Lesson complete!</string>
     <string name="result_review_complete">Review complete!</string>
     <string name="result_practice_complete">Practice complete!</string>
-    <string name="result_total_xp">Total XP</string>
+    <string name="reward_perfect">Every answer right the first time.</string>
+    <string name="reward_good">Well done. You got most of it right.</string>
+    <string name="reward_keep_going">You kept going. The words you missed will come back soon.</string>
+    <string name="reward_today">%1$d of %2$d XP today</string>
+    <string name="reward_level">Level %1$d · %2$s</string>
+    <string name="reward_level_heading">Your progress</string>
+    <string name="reward_unit_complete">“%1$s” complete</string>
+    <string name="reward_unit_progress">%1$s: %2$d of %3$d lessons</string>
+    <string name="reward_next">Next: %1$s</string>
+    <string name="reward_next_test">Next: the level test</string>
+    <plurals name="reward_lessons_left">
+        <item quantity="one">%1$d lesson left, then the level test</item>
+        <item quantity="other">%1$d lessons left, then the level test</item>
+    </plurals>
+    <string name="reward_milestones">New milestones</string>
+    <string name="result_total_xp">XP earned</string>
     <string name="result_accuracy">Accuracy</string>
     <string name="result_time">Time</string>
     <string name="result_xp_value">+%1$d</string>

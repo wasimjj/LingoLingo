@@ -18,7 +18,7 @@ import java.time.LocalDate
 import kotlin.concurrent.thread
 
 /**
- * Debug builds only (never in release). Started before the app by the manifest:
+ * QA app only (`-PqaApp`); does nothing in the normal debug app. Started before the app by the manifest:
  * - logs main-thread stalls over [STALL_MS] with the stack that caused them (tag QaStall);
  * - logs disk and network access on the main thread (StrictMode);
  * - in the separate QA app only (`-PqaApp`, package ending in ".qa"), fills an EMPTY database with a heavy user's
@@ -28,7 +28,8 @@ import kotlin.concurrent.thread
 class QaProbe : ContentProvider() {
     override fun onCreate(): Boolean {
         val ctx = context ?: return false
-        if (ctx.packageName.endsWith(".qa")) seed(ctx)
+        if (!ctx.packageName.endsWith(".qa")) return true
+        seed(ctx)
         StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectNetwork().penaltyLog().build())
         watchMainThread()
         return true

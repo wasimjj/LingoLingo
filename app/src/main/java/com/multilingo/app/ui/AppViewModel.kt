@@ -101,6 +101,12 @@ data class ResultSummary(
     val levelTestPassed: Boolean? = null,
     val passMark: Int? = null,
     val achievements: List<String> = emptyList(),
+    /** The level this session belongs to, and progress before and after it. Null for reviews. */
+    val level: Int? = null,
+    val before: CourseState = CourseState(),
+    val after: CourseState = CourseState(),
+    val todayXp: Int = 0,
+    val goalXp: Int = 0,
 )
 
 /** One message in the tutor chat. */
@@ -520,6 +526,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             freezesUsed = if (streakAfter.lastActive == today && streakBefore.lastActive != today) maxOf(0, streakBefore.freezes - streakAfter.freezes) else 0,
             goalJustReached = xpBefore < goal && xpBefore + xp >= goal, courseCompleted = courseDone, xp = xp, title = title, testLevel = testLevel,
             levelTestPassed = passed, passMark = passMark, achievements = newAch.map { it.id },
+            level = when (act) { is Activity.Lesson -> act.level; is Activity.LevelTest -> act.level; else -> null },
+            before = stateBefore, after = stateAfter, todayXp = xpBefore + xp, goalXp = goal,
         )
     }
 

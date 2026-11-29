@@ -1,6 +1,9 @@
 package com.multilingo.app.ui.lesson
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,129 +14,232 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.multilingo.app.i18n.plural
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
+import com.multilingo.app.data.LevelPack
+import com.multilingo.app.domain.CourseState
+import com.multilingo.app.domain.Progression
 import com.multilingo.app.domain.SessionKind
+import com.multilingo.app.i18n.plural
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.ResultSummary
-import com.multilingo.app.ui.components.ButtonStyle
+import com.multilingo.app.ui.characters.Buddy
+import com.multilingo.app.ui.characters.BuddyAnim
+import com.multilingo.app.ui.characters.BuddyMood
 import com.multilingo.app.ui.components.Centered
-import com.multilingo.app.ui.components.ChunkyButton
-import com.multilingo.app.ui.theme.LocalAppColors
+import com.multilingo.app.ui.me.achievementTitle
+import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.soft.SoftButton
+import com.multilingo.app.ui.soft.SoftCard
+import com.multilingo.app.ui.soft.SoftProgress
+import com.multilingo.app.ui.soft.SoftRing
+import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.soft.UnitSegments
+import com.multilingo.app.ui.theme.LocalReduceMotion
+import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftLayer
+import com.multilingo.app.ui.theme.SoftType
+import com.multilingo.app.ui.theme.Spacing
+import kotlinx.coroutines.delay
 
+/** The pages after a session: the result always, then only what there is something to say about. */
+enum class RewardPage { RESULT, LEVEL, MILESTONES }
+
+fun rewardPages(s: ResultSummary): List<RewardPage> = buildList {
+    add(RewardPage.RESULT)
+    if (s.level != null && s.levelTestPassed != false) add(RewardPage.LEVEL)
+    if (s.streakExtended || s.achievements.isNotEmpty()) add(RewardPage.MILESTONES)
+}
+
+/**
+ * Shown once everything is saved. It only displays [summary]: no page awards, records or waits for anything, and Continue
+ * works at once on every page. Back leaves straight away.
+ */
 @Composable
-fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onReviewMistakes: () -> Unit) {
-    val r = summary.result
-    val app = LocalAppColors.current
+fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onReviewMistakes: () -> Unit) = SoftLayer(vm.profile.settings) {
+    val c = LocalSoft.current
+    val pages = remember(summary) { rewardPages(summary) }
+    var at by rememberSaveable { mutableIntStateOf(0) }
+    val page = pages[at.coerceIn(pages.indices)]
     BackHandler { onContinue() }
 
-    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+    Column(Modifier.fillMaxSize().drawBehind { drawRect(c.ground, Offset(0f, -size.height), Size(size.width, size.height * 3)) }.safeDrawingPadding()) {
         Centered(Modifier.weight(1f)) {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Text(if (summary.courseCompleted) "🏆" else if (r.accuracy == 100) "🌟" else "🎉", style = MaterialTheme.typography.displayLarge)
-                Text(
-                    when {
-                        summary.levelTestPassed == true -> stringResource(R.string.result_test_passed)
-                        summary.levelTestPassed == false -> stringResource(R.string.result_test_failed)
-                        summary.courseCompleted -> stringResource(R.string.result_course_complete)
-                        r.kind == SessionKind.LESSON -> stringResource(R.string.result_lesson_complete)
-                        r.kind == SessionKind.MISTAKES -> stringResource(R.string.result_review_complete)
-                        else -> stringResource(R.string.result_practice_complete)
-                    },
-                    style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.semantics { heading() },
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                    ResultStat(stringResource(R.string.result_total_xp), stringResource(R.string.result_xp_value, r.xp), app.xp, Modifier.weight(1f))
-                    ResultStat(stringResource(R.string.result_accuracy), stringResource(R.string.result_percent_value, r.accuracy), app.success, Modifier.weight(1f))
-                    ResultStat(stringResource(R.string.result_time), formatDuration(r.durationMillis), MaterialTheme.colorScheme.primary, Modifier.weight(1f))
-                }
-                if (r.bestCombo >= 3) Text(stringResource(R.string.result_combo, r.bestCombo), style = MaterialTheme.typography.titleMedium)
-                if (summary.streakExtended) {
-                    Card(colors = CardDefaults.cardColors(containerColor = app.streak.copy(alpha = 0.15f)), modifier = Modifier.fillMaxWidth()) {
-                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(painterResource(R.drawable.ic_flame), null, tint = app.streak, modifier = Modifier.size(40.dp))
-                            Column(Modifier.padding(start = 12.dp)) {
-                                Text(plural(R.plurals.result_streak, summary.streak, summary.streak), style = MaterialTheme.typography.titleLarge, color = app.streak)
-                                val used = plural(R.plurals.result_freezes_used, summary.freezesUsed, summary.freezesUsed)
-                                val earned = stringResource(R.string.result_freeze_earned)
-                                val comeBack = stringResource(R.string.result_come_back)
-                                val extra = buildList {
-                                    if (summary.freezesUsed > 0) add(used)
-                                    if (summary.freezeEarned) add(earned)
-                                    if (isEmpty()) add(comeBack)
-                                }
-                                extra.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
-                            }
-                        }
+            key(page) {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l, Alignment.CenterVertically),
+                ) {
+                    when (page) {
+                        RewardPage.RESULT -> ResultPage(summary)
+                        RewardPage.LEVEL -> vm.active?.levels?.firstOrNull { it.ordinal == summary.level }?.let { l -> LevelPage(summary, l, vm.progression) }
+                        RewardPage.MILESTONES -> MilestonePage(summary)
                     }
-                }
-                if (summary.goalJustReached) {
-                    Text(stringResource(R.string.home_goal_reached), style = MaterialTheme.typography.titleMedium, color = app.success)
-                }
-                if (r.missed.isNotEmpty()) {
-                    Text(
-                        plural(R.plurals.result_missed, r.missed.size, r.missed.size),
-                        style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
-                    )
                 }
             }
         }
         Centered {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (summary.levelTestPassed == false) {
-                    Text(stringResource(R.string.result_pass_mark, summary.passMark ?: 0),
-                        textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                (summary.testLevel?.let { stringResource(R.string.home_level_test, it) } ?: summary.title)?.let { Text(it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center) }
-                if (summary.achievements.isNotEmpty()) {
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(plural(R.plurals.result_new_achievements, summary.achievements.size), style = MaterialTheme.typography.titleMedium)
-                            summary.achievements.forEach { Text(stringResource(com.multilingo.app.ui.me.achievementTitle(it))) }
-                        }
-                    }
-                }
-                ChunkyButton(stringResource(R.string.action_continue), onContinue, Modifier.fillMaxWidth())
-                if (r.missed.isNotEmpty()) {
-                    ChunkyButton(stringResource(R.string.result_review_mistakes), { onReviewMistakes() }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
-                }
+            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
+                SoftButton(stringResource(R.string.action_continue), { if (at < pages.lastIndex) at++ else onContinue() }, Modifier.fillMaxWidth())
+                if (page == RewardPage.RESULT && summary.result.missed.isNotEmpty()) QuietButton(stringResource(R.string.result_review_mistakes), onReviewMistakes)
             }
         }
     }
 }
 
+/** True for a short moment after a page opens; never with reduced motion. */
 @Composable
-private fun ResultStat(label: String, value: String, color: Color, modifier: Modifier) {
-    val a11y = stringResource(R.string.a11y_stat, label, value)
-    Card(
-        modifier.semantics(mergeDescendants = true) { contentDescription = a11y },
-        colors = CardDefaults.cardColors(containerColor = color),
-    ) {
-        Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = Color.White)
-            Card(Modifier.fillMaxWidth().padding(3.dp)) {
-                Text(value, style = MaterialTheme.typography.titleLarge, color = color, modifier = Modifier.fillMaxWidth().padding(10.dp), textAlign = TextAlign.Center)
+private fun greeting(): Boolean {
+    var on by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) { delay(2400); on = false }
+    return on && !LocalReduceMotion.current
+}
+
+/** False on the first frame, then true: progress starts from where it was and glides to where it is now. */
+@Composable
+private fun arrived(): Boolean {
+    var on by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(250); on = true }
+    return on || LocalReduceMotion.current
+}
+
+@Composable
+private fun Title(text: String) = Text(text, Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite }, style = SoftType.title,
+    color = LocalSoft.current.text, textAlign = TextAlign.Center)
+
+@Composable
+private fun ResultPage(s: ResultSummary) {
+    val c = LocalSoft.current
+    val r = s.result
+    val good = r.accuracy >= 70
+    Buddy(Modifier.size(150.dp), if (good) BuddyMood.HAPPY else BuddyMood.ENCOURAGING, if (good) BuddyAnim.CHEER else BuddyAnim.IDLE, greeting())
+    Title(
+        when {
+            s.levelTestPassed == true -> stringResource(R.string.result_test_passed)
+            s.levelTestPassed == false -> stringResource(R.string.result_test_failed)
+            s.courseCompleted -> stringResource(R.string.result_course_complete)
+            r.kind == SessionKind.LESSON -> stringResource(R.string.result_lesson_complete)
+            r.kind == SessionKind.MISTAKES -> stringResource(R.string.result_review_complete)
+            else -> stringResource(R.string.result_practice_complete)
+        },
+    )
+    (s.testLevel?.let { stringResource(R.string.home_level_test, it) } ?: s.title)?.let { Muted(it) }
+    Text(
+        when {
+            s.levelTestPassed == false -> stringResource(R.string.result_pass_mark, s.passMark ?: 0)
+            r.accuracy == 100 -> stringResource(R.string.reward_perfect)
+            good -> stringResource(R.string.reward_good)
+            else -> stringResource(R.string.reward_keep_going)
+        },
+        style = SoftType.body, color = c.muted, textAlign = TextAlign.Center,
+    )
+    val shown = arrived()
+    val xp by animateIntAsState(if (shown) s.xp else 0, if (LocalReduceMotion.current) snap() else tween(700), label = "xp")
+    SoftCard {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Figure(stringResource(R.string.result_xp_value, xp), stringResource(R.string.result_total_xp), c.warm, Modifier.weight(1f), stringResource(R.string.result_xp_value, s.xp))
+            Figure(stringResource(R.string.result_percent_value, r.accuracy), stringResource(R.string.result_accuracy), c.done, Modifier.weight(1f))
+            Figure(formatDuration(r.durationMillis), stringResource(R.string.result_time), c.accent, Modifier.weight(1f))
+        }
+        if (s.goalXp > 0) {
+            val before = (s.todayXp - s.xp).toFloat() / s.goalXp
+            SoftProgress(if (shown) s.todayXp.toFloat() / s.goalXp else before, color = c.warm)
+            Text(stringResource(if (s.goalJustReached) R.string.home_goal_reached else R.string.reward_today, s.todayXp, s.goalXp), style = SoftType.label,
+                color = if (s.goalJustReached) c.done else c.muted)
+        }
+    }
+    if (r.bestCombo >= 3) Muted(stringResource(R.string.result_combo, r.bestCombo))
+    if (r.missed.isNotEmpty()) Muted(plural(R.plurals.result_missed, r.missed.size, r.missed.size))
+}
+
+@Composable
+private fun Figure(value: String, label: String, color: Color, modifier: Modifier, spoken: String = value) {
+    val a11y = stringResource(R.string.a11y_stat, label, spoken)
+    Column(modifier.semantics(mergeDescendants = true) { contentDescription = a11y }, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(value, style = SoftType.title, color = color)
+        Text(label, style = SoftType.label, color = LocalSoft.current.muted, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun LevelPage(s: ResultSummary, level: LevelPack, prog: Progression?) {
+    val c = LocalSoft.current
+    val shown = arrived()
+    val st = if (shown) s.after else s.before
+    fun done(i: Int, of: CourseState) = level.units[i].lessons.count { it.id in of.completedLessons }
+    val lessons = level.units.flatMap { it.lessons }
+    val unit = level.units.indices.firstOrNull { i -> done(i, s.before) != done(i, s.after) }
+    val part = prog?.levelProgress(level.ordinal, st) ?: 0f
+    Title(stringResource(R.string.reward_level_heading))
+    SoftRing(part, size = 132.dp, stroke = 10.dp, color = if (part >= 1f) c.done else c.accent) {
+        Text(stringResource(R.string.result_percent_value, (part * 100).toInt()), style = SoftType.learn, color = c.text)
+    }
+    SoftCard {
+        Text(stringResource(R.string.reward_level, level.ordinal, level.title), style = SoftType.heading, color = c.text)
+        val label = plural(R.plurals.a11y_progress_percent, (part * 100).toInt(), (part * 100).toInt())
+        UnitSegments(level.units.indices.map { i -> done(i, st).toFloat() / level.units[i].lessons.size.coerceAtLeast(1) }, level.units.map { it.lessons.size }, label)
+        unit?.let { i ->
+            val n = done(i, s.after)
+            val total = level.units[i].lessons.size
+            Text(if (n == total) stringResource(R.string.reward_unit_complete, level.units[i].title) else stringResource(R.string.reward_unit_progress, level.units[i].title, n, total),
+                style = SoftType.strong, color = if (n == total) c.done else c.text)
+        }
+        val left = lessons.count { it.id !in s.after.completedLessons }
+        val tested = level.ordinal in s.after.passedLevelTests
+        if (left > 0) {
+            lessons.first { it.id !in s.after.completedLessons }.title?.let { Text(stringResource(R.string.reward_next, it), style = SoftType.body, color = c.accent) }
+            if (!tested) Muted(plural(R.plurals.reward_lessons_left, left, left))
+        } else if (!tested) Text(stringResource(R.string.reward_next_test), style = SoftType.body, color = c.accent)
+    }
+}
+
+@Composable
+private fun MilestonePage(s: ResultSummary) {
+    val c = LocalSoft.current
+    Buddy(Modifier.size(120.dp), anim = BuddyAnim.WAVE, playing = greeting())
+    Title(stringResource(R.string.reward_milestones))
+    if (s.streakExtended) SoftCard {
+        SoftRow {
+            Icon(painterResource(R.drawable.ic_flame), null, Modifier.size(40.dp), tint = c.warm)
+            Column(Modifier.weight(1f)) {
+                Text(plural(R.plurals.result_streak, s.streak, s.streak), style = SoftType.heading, color = c.text)
+                if (s.freezesUsed > 0) Muted(plural(R.plurals.result_freezes_used, s.freezesUsed, s.freezesUsed))
+                Muted(stringResource(if (s.freezeEarned) R.string.result_freeze_earned else R.string.result_come_back))
+            }
+        }
+    }
+    if (s.achievements.isNotEmpty()) SoftCard {
+        Muted(plural(R.plurals.result_new_achievements, s.achievements.size))
+        s.achievements.forEach {
+            SoftRow {
+                Icon(painterResource(R.drawable.ic_star), null, Modifier.size(24.dp), tint = c.guide)
+                Text(stringResource(achievementTitle(it)), Modifier.weight(1f), style = SoftType.strong, color = c.text)
             }
         }
     }

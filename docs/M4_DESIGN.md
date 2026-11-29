@@ -1,6 +1,6 @@
 # M4.1 — "Soft" design system and screen previews
 
-**Status: proposed, waiting for the owner's approval.** No existing screen uses it; `SoftThemeTest` fails if one does.
+**Status: proposed, waiting for the owner's approval.** Only the reward pages use it; `SoftThemeTest` fails if another screen does.
 Screenshots are real Compose UI from the emulator (GPU rendering): [overview](design-preview/m4/overview.jpg) ·
 [design system](design-preview/m4/system.jpg) · [states and accessibility](design-preview/m4/variants.jpg).
 
@@ -44,6 +44,12 @@ from the real `Progression` rules. XP, streak, review state and chat lines are s
 
     gradlew assembleDebug -PqaApp
     .tools/comfy_env/.venv/Scripts/python tools/qa/m4_previews.py <apk>      # read-only emulator
+
+## Reward pages (in the app, at the owner's request of 2026-11-29)
+
+After a session: **result** (XP, accuracy, time, today's goal), **progress** (level ring and unit segments gliding from before to after, what
+comes next) and, only when there is something new, **milestones** (streak, achievements). They display what was already saved and
+award nothing; Continue works at once. `ui/lesson/ResultScreen.kt`, `tools/qa/finish_flow.py`.
 
 ## Open points for M4.2
 

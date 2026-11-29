@@ -64,6 +64,14 @@ input is sent only while that app has focus.
 
 Debug builds log freezes over 200 ms (logcat tag `QaStall`) and main-thread disk or network use (StrictMode).
 
+## Blank page after a session (phone, 2026-11-29)
+
+Leaving a session went back twice: once on the tap, once from the fading session screen, which removed Home. The tab bar stayed over an empty
+page. `stability.py` missed it because it taps a tab next, which repairs the page. Now leaving is idempotent and the last screen cannot be
+popped. `finish_flow.py`: old build blank in 3 of 3, new build 0 blank (quit ×3, triple Back, full review, full lesson).
+
+The freeze detector now runs in the QA app only; it caused most of the 8.5 % idle CPU measured on the phone.
+
 ## Known limits
 
 - Debug cold start still blocks for 0.4 s while Compose draws its first screen.

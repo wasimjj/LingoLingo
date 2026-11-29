@@ -152,7 +152,8 @@ private fun Page(title: String?, back: Painter? = null, trailing: @Composable Ro
             SoftHeading(title, Modifier.weight(1f))
             trailing()
         }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = Spacing.s, bottom = Spacing.xl),
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = Spacing.s, bottom = Spacing.xl)
+            .then(if (tab == null && bottom == null) Modifier.navigationBarsPadding() else Modifier),
             verticalArrangement = Arrangement.spacedBy(gap), content = body)
         bottom?.let { Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.m).then(if (tab == null) Modifier.navigationBarsPadding() else Modifier)) { it() } }
         tab?.let { Tabs(it) }
@@ -257,7 +258,8 @@ private fun Milestone(icon: Painter, bg: Color, fg: Color, title: String, sub: S
 private fun PathScreen(s: Sample) {
     val c = LocalSoft.current
     val total = s.pack.levels.map { s.prog.levelProgress(it.ordinal, s.state) }.average().toFloat()
-    Page("French", trailing = { SoftTag("5 days", Tone.WARM, painterResource(R.drawable.ic_flame)) }, tab = 1, gap = 0.dp) {
+    Page("French", trailing = { SoftTag("5 days", Tone.WARM, painterResource(R.drawable.ic_flame)) }, tab = 1, gap = 0.dp,
+        bottom = { SoftButton("Continue: ${s.unit.lessons.last().title}", {}, Modifier.fillMaxWidth()) }) {
         SoftRow(Modifier.padding(bottom = Spacing.l)) {
             SoftProgress(total, Modifier.weight(1f))
             Text("3 of ${s.pack.levels.size} levels done", style = SoftType.label, color = c.muted)
@@ -306,7 +308,6 @@ private fun CurrentLevel(s: Sample, l: LevelPack) {
             }
         }
         Muted("$left lessons and the level test to go")
-        SoftButton("Continue", {}, Modifier.fillMaxWidth())
     }
 }
 

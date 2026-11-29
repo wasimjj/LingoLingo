@@ -18,8 +18,8 @@ import androidx.compose.ui.unit.sp
 import com.multilingo.app.data.Settings
 
 /*
- * M4.1 design system "Soft": calm surfaces with subtle neumorphism. Proposed, waiting for the owner's approval: no existing
- * screen uses it yet. One set of roles for both themes; a component never asks which theme it is in. See docs/M4_DESIGN.md.
+ * M4.1 design system "Soft": calm surfaces with subtle neumorphism. Proposed, waiting for the owner's approval; so far only the
+ * reward pages after a session use it (the owner asked for those). One set of roles for both themes; a component never asks which theme it is in. See docs/M4_DESIGN.md.
  */
 
 @Immutable
@@ -109,7 +109,11 @@ val LocalSoft = staticCompositionLocalOf { softLight(false) }
 
 /** Wraps the app's theme, so settings (theme, contrast, text size, motion) and every existing component keep working inside. */
 @Composable
-fun SoftTheme(settings: Settings, content: @Composable () -> Unit) = MultiLingoTheme(settings) {
+fun SoftTheme(settings: Settings, content: @Composable () -> Unit) = MultiLingoTheme(settings) { SoftLayer(settings, content) }
+
+/** For one Soft screen inside the app, which already applies [MultiLingoTheme]. */
+@Composable
+fun SoftLayer(settings: Settings, content: @Composable () -> Unit) {
     val dark = LocalDarkTheme.current
     val c = remember(dark, settings.highContrast) { if (dark) softDark(settings.highContrast) else softLight(settings.highContrast) }
     val resolver = LocalContext.current.contentResolver

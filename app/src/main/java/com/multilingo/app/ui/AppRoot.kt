@@ -92,7 +92,10 @@ private fun MainNav(vm: AppViewModel) {
     val showBar = tabs.any { it.route == current }
     LaunchedEffect(current) { current?.let { vm.screenChanged(inSession = it == Routes.SESSION) } }
     val go: (String) -> Unit = { nav.navigate(it) }
-    val back: () -> Unit = { nav.popBackStack() }
+    // Never pops the last screen: an empty back stack is a blank page under the tab bar.
+    val back: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
+    // Leaves the session screen, once. It stays composed while it fades out, so it may ask again; that must do nothing.
+    val leaveSession: () -> Unit = { nav.popBackStack(Routes.SESSION, inclusive = true) }
     val startSession: (Boolean) -> Unit = { started -> if (started) nav.navigate(Routes.SESSION) { launchSingleTop = true } }
 
     Scaffold(bottomBar = {
@@ -118,11 +121,11 @@ private fun MainNav(vm: AppViewModel) {
                 Column(Modifier.fillMaxSize()) {
                     val result = vm.lastResult
                     when {
-                        vm.session != null -> LessonScreen(vm, onQuit = { vm.quitSession(); back() })
+                        vm.session != null -> LessonScreen(vm, onQuit = { vm.quitSession(); leaveSession() })
                         result != null -> ResultScreen(vm, result,
-                            onContinue = { vm.closeResult(); back() },
-                            onReviewMistakes = { vm.startMistakesReview { ok -> if (!ok) { vm.closeResult(); back() } } })
-                        else -> LaunchedEffect(Unit) { back() }
+                            onContinue = { vm.closeResult(); leaveSession() },
+                            onReviewMistakes = { vm.startMistakesReview { ok -> if (!ok) { vm.closeResult(); leaveSession() } } })
+                        else -> LaunchedEffect(Unit) { leaveSession() }
                     }
                 }
             }
