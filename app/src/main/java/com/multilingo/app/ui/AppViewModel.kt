@@ -82,10 +82,15 @@ data class AccountUi(
 
 /** What the current lesson session is for, so finishing it writes the right records. */
 sealed interface Activity {
-    data class Lesson(val level: Int, val lessonId: String, val kind: LessonKind) : Activity
-    data class LevelTest(val level: Int) : Activity
-    data object DailyReview : Activity
-    data object Mistakes : Activity
+    /** Stored with the XP event. Written out, because a release build renames classes. Never change a value: records keep it. */
+    val source: String
+
+    data class Lesson(val level: Int, val lessonId: String, val kind: LessonKind) : Activity { override val source get() = "Lesson" }
+    data class LevelTest(val level: Int) : Activity { override val source get() = "LevelTest" }
+    data object DailyReview : Activity { override val source get() = "DailyReview" }
+    data object Mistakes : Activity { override val source get() = "Mistakes" }
+
+    companion object { const val SCENARIO = "scenario" }
 }
 
 data class ResultSummary(
@@ -523,7 +528,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
             Activity.DailyReview, Activity.Mistakes -> Rewards.REVIEW
         }
-        c.repo.addXp(course, xp, act::class.simpleName ?: "session")
+        c.repo.addXp(course, xp, act.source)
         val streakAfter = c.repo.streak()
         val newAch = Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements())
         newAch.forEach { c.repo.unlockAchievement(it.id) }
@@ -585,7 +590,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 c.records.batch {
                     val previous = c.repo.scenarios(a.course.id)[sc.id]?.best
                     c.repo.saveScenario(a.course.id, sc.id, percent, stars)
-                    c.repo.addXp(a.course.id, Rewards.scenarioXp(previous, percent, stars), "scenario")
+                    c.repo.addXp(a.course.id, Rewards.scenarioXp(previous, percent, stars), Activity.SCENARIO)
                     Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements()).forEach { c.repo.unlockAchievement(it.id) }
                 }
                 c.records.flush()
