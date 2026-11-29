@@ -24,7 +24,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.multilingo.app.ui.characters.animationTime
+import com.multilingo.app.ui.characters.animationClock
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
@@ -142,10 +142,10 @@ private class K(val u: Float, val g: Offset) {
 /** Full-body concept. [units] is the vertical rig units the box shows (116 = same scale as the people). */
 @Composable
 fun KamiConceptFigure(concept: KamiConcept, modifier: Modifier = Modifier, mood: KamiMood = KamiMood.HAPPY, anim: KamiAnim? = null,
-                      frozen: Float? = null, units: Float = 58f) {
-    val t = if (anim != null) animationTime(frozen) else 0f
-    val pose = anim?.at(t) ?: KamiPose()
+                      frozen: Float? = null, units: Float = 58f, still: KamiPose? = null) {
+    val clock = animationClock(anim != null, frozen) // read while drawing: no recomposition per frame
     Canvas(modifier) {
+        val pose = anim?.at(clock.value) ?: still ?: KamiPose()
         val u = min(size.height / units, size.width / 56f)
         drawConcept(concept, pose, mood, K(u, Offset(size.width / 2, size.height - 2 * u)))
     }
