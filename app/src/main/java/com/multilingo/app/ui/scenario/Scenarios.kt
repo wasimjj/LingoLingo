@@ -25,6 +25,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,6 +50,19 @@ import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.ChatLine
 import com.multilingo.app.ui.components.ButtonStyle
 import com.multilingo.app.ui.components.ChunkyButton
+import androidx.compose.foundation.layout.size
+import com.multilingo.app.data.ScenarioPack
+import com.multilingo.app.domain.goalsInOrder
+import com.multilingo.app.ui.characters.Cast
+import com.multilingo.app.ui.characters.CharacterAvatar
+import com.multilingo.app.ui.characters.Expression
+import com.multilingo.app.ui.characters.Look
+import com.multilingo.app.ui.characters.Stickman
+import com.multilingo.app.ui.soft.SoftProgress
+import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.soft.raised
+import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.components.LazyScreen
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.SectionCard
@@ -116,6 +130,7 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
     var input by rememberSaveable(id) { mutableStateOf("") }
     var showTr by rememberSaveable { mutableStateOf(true) }
     var hint by rememberSaveable(id) { mutableStateOf<String?>(null) }
+    val castOf: (String) -> Look? = { id -> vm.roles.castFor(sc.id, id)?.let(Cast::byId) }
     val names = sc.characters.associate { it.id to (it.name ?: it.id) }
     val app = LocalAppColors.current
     val listState = rememberLazyListState()
@@ -123,8 +138,13 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
     if (!started) {
         ScreenScaffold(sc.title, onBack = onBack) {
             Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) { Tag(sc.cefr); Tag(CATEGORY[sc.category]?.let { stringResource(it) } ?: sc.category) }
-            SectionCard(stringResource(R.string.scenario_situation)) { Text(sc.context ?: sc.description ?: "") }
-            SectionCard(stringResource(R.string.scenario_goals)) { sc.objectives.forEach { Text(stringResource(R.string.scenario_goal_item, it.text ?: it.id)) } }
+            SectionCard(stringResource(R.string.scenario_situation)) {
+                SoftRow {
+                    sc.characters.firstNotNullOfOrNull { castOf(it.id) }?.let { Stickman(it, Modifier.size(72.dp, 104.dp), Expression.HAPPY, widthUnits = 46f) }
+                    Text(sc.context ?: sc.description ?: "", Modifier.weight(1f))
+                }
+            }
+            SectionCard(stringResource(R.string.scenario_goals)) { sc.goalsInOrder().forEach { Text(stringResource(R.string.scenario_goal_item, it.text ?: it.id)) } }
             SectionCard(stringResource(R.string.scenario_useful_words)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                     sc.vocab.mapNotNull { a.vocab[it] }.forEach { v -> AssistChip(onClick = { onVocab(v.id) }, label = { Text(stringResource(R.string.vocab_chip, v.text, v.gloss.firstOrNull() ?: "")) }) }
@@ -156,13 +176,12 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
     ScreenScaffold(sc.title, onBack = onBack, scroll = false, actions = {
         TextButton(onClick = { showTr = !showTr }) { Text(stringResource(if (showTr) R.string.scenario_hide_translation else R.string.scenario_translate)) }
     }) {
-        Text(stringResource(R.string.scenario_goals_line, sc.objectives.joinToString("  ") { (if (it.id in met) "✅ " else "⬜ ") + (it.text ?: it.id) }),
-            style = MaterialTheme.typography.bodySmall)
+        Scene(vm, sc, met, finished)
         if (aiMode) Tag(stringResource(R.string.scenario_ai_tag), app.xp.copy(alpha = 0.3f), MaterialTheme.colorScheme.onSurface)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, verticalArrangement = Arrangement.spacedBy(Space.s)) {
             if (!aiMode) items(s.lines) { line ->
                 when (line) {
-                    is ScenarioLine.Character -> Bubble(false, "${names[line.characterId]}", line.text, if (showTr) line.translation else null, onSpeak = { vm.speak(line.text) })
+                    is ScenarioLine.Character -> Bubble(false, "${names[line.characterId]}", line.text, if (showTr) line.translation else null, onSpeak = { vm.speak(line.text) }, cast = castOf(line.characterId))
                     is ScenarioLine.Learner -> Bubble(true, null, line.text, when (line.quality) {
                         MatchQuality.EXACT -> null
                         MatchQuality.CLOSE -> stringResource(R.string.scenario_close, gradeNoteText(line.note, line.suggestion.orEmpty()).orEmpty())
@@ -171,11 +190,11 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
                     })
                 }
             } else {
-                item { Bubble(false, names[sc.turns.getValue(sc.start).by], sc.turns.getValue(sc.start).say, if (showTr) sc.turns.getValue(sc.start).tr else null, onSpeak = { vm.speak(sc.turns.getValue(sc.start).say) }) }
+                item { Bubble(false, names[sc.turns.getValue(sc.start).by], sc.turns.getValue(sc.start).say, if (showTr) sc.turns.getValue(sc.start).tr else null, onSpeak = { vm.speak(sc.turns.getValue(sc.start).say) }, cast = castOf(sc.turns.getValue(sc.start).by)) }
                 items(vm.aiScenarioLines) { l: ChatLine ->
                     val who = names[sc.characters.first().id].orEmpty()
                     Bubble(l.fromLearner, if (l.fromLearner) null else l.model?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.scenario_ai_speaker, who, it) } ?: who,
-                        l.notice?.resolve() ?: l.text, null, error = l.error, onSpeak = if (!l.fromLearner && !l.error) ({ vm.speak(l.text) }) else null)
+                        l.notice?.resolve() ?: l.text, null, error = l.error, onSpeak = if (!l.fromLearner && !l.error) ({ vm.speak(l.text) }) else null, cast = if (l.fromLearner || l.error) null else castOf(sc.characters.first().id))
                 }
             }
         }
@@ -215,13 +234,32 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
     }
 }
 
+/** Who you are talking to (the scenario's name; its cast member only lends the picture) and how far you are. */
 @Composable
-private fun Bubble(mine: Boolean, who: String?, text: String, sub: String?, error: Boolean = false, onSpeak: (() -> Unit)? = null) {
+private fun Scene(vm: AppViewModel, sc: ScenarioPack, met: Set<String>, finished: Boolean) {
+    val c = LocalSoft.current
+    SectionCard {
+        SoftRow {
+            val person = sc.characters.first()
+            vm.roles.castFor(sc.id, person.id)?.let(Cast::byId)?.let { CharacterAvatar(it, size = 48.dp, expression = Expression.HAPPY, ring = c.line, background = c.inset) }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+                Text(person.name ?: person.id, style = SoftType.strong, color = c.text)
+                SoftProgress(if (sc.objectives.isEmpty()) 0f else met.size.toFloat() / sc.objectives.size, height = 8.dp, color = c.done)
+                Text(stringResource(R.string.conversation_goals, met.size, sc.objectives.size), style = SoftType.label, color = c.muted)
+                if (!finished) remember(sc) { sc.goalsInOrder() }.firstOrNull { it.id !in met }?.text?.let { Text(stringResource(R.string.conversation_now, it), style = SoftType.label, color = c.accent) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Bubble(mine: Boolean, who: String?, text: String, sub: String?, error: Boolean = false, onSpeak: (() -> Unit)? = null, cast: Look? = null) {
     val scheme = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth(), horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start, verticalAlignment = Alignment.Bottom) {
+        if (!mine && cast != null) CharacterAvatar(cast, Modifier.padding(end = Space.s), 36.dp, Expression.HAPPY, LocalSoft.current.line, LocalSoft.current.inset)
         Column(
-            Modifier.widthIn(max = 320.dp).clip(RoundedCornerShape(16.dp))
-                .background(when { error -> scheme.errorContainer; mine -> scheme.primaryContainer; else -> scheme.surfaceVariant })
+            Modifier.weight(1f, fill = false).widthIn(max = 300.dp)
+                .then(if (mine || error) Modifier.clip(RoundedCornerShape(18.dp)).background(if (error) scheme.errorContainer else scheme.primaryContainer) else Modifier.padding(start = 2.dp, bottom = 4.dp).raised(18.dp, 3.dp))
                 .padding(Space.m),
         ) {
             who?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant) }

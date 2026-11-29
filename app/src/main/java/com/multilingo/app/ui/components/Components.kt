@@ -30,7 +30,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,13 +49,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
+import com.multilingo.app.ui.soft.raised
 import com.multilingo.app.ui.theme.LocalAppColors
 import com.multilingo.app.ui.theme.LocalReduceMotion
 
 enum class ButtonStyle { PRIMARY, SECONDARY, SUCCESS, DANGER, OUTLINE }
 
 /**
- * The app's main button: flat, 12 dp corners, sentence case. Pressing darkens it slightly.
+ * The app's main button: softly raised, sentence case. Pressing darkens it and lets it settle into the surface.
  * (The name is kept from M2 so existing screens keep working.)
  */
 @Composable
@@ -79,14 +79,11 @@ fun ChunkyButton(
     }
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val shape = RoundedCornerShape(12.dp)
     val bg = if (pressed && enabled) lerp(face, if (style == ButtonStyle.OUTLINE) scheme.primary else Color.Black, 0.12f) else face
     Box(
         modifier
             .heightIn(min = 48.dp)
-            .clip(shape)
-            .background(bg)
-            .then(if (style == ButtonStyle.OUTLINE) Modifier.border(1.dp, scheme.outline, shape) else Modifier)
+            .raised(14.dp, if (pressed || !enabled || style == ButtonStyle.OUTLINE) 0.dp else 3.dp, bg, if (style == ButtonStyle.OUTLINE) scheme.outline else bg)
             .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
@@ -118,16 +115,16 @@ fun OptionCard(
         OptionState.WRONG -> app.danger to app.dangerContainer
         OptionState.DISABLED -> app.outlineStrong.copy(alpha = 0.4f) to scheme.surfaceVariant
     }
-    Surface(
-        modifier = modifier
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(enabled = state != OptionState.DISABLED, role = role, onClick = onClick),
-        shape = RoundedCornerShape(12.dp),
-        color = bg,
-        border = BorderStroke(if (state == OptionState.IDLE) 1.dp else 2.dp, border),
+            .then(if (state == OptionState.IDLE) Modifier.raised(14.dp, 3.dp) else Modifier.clip(shape).background(bg).border(BorderStroke(2.dp, border), shape))
+            .clickable(enabled = state != OptionState.DISABLED, role = role, onClick = onClick)
+            .padding(contentPadding),
+        contentAlignment = Alignment.Center, propagateMinConstraints = true,
     ) {
-        Box(Modifier.padding(contentPadding), contentAlignment = Alignment.Center, content = content)
+        Box(contentAlignment = Alignment.Center, content = content)
     }
 }
 
@@ -139,9 +136,11 @@ fun ProgressBar(progress: Float, modifier: Modifier = Modifier, color: Color = M
     val p by animateFloatAsState(progress.coerceIn(0f, 1f), if (reduce) snap() else tween(400), label = "progress")
     Box(
         modifier
+            .fillMaxWidth() // without it an empty bar had no track at all
             .height(height)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceVariant)
+            .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
             .semantics { contentDescription = a11y },
     ) {
         Box(Modifier.fillMaxWidth(p).height(height).clip(CircleShape).background(color))

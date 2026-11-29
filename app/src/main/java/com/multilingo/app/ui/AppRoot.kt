@@ -28,6 +28,7 @@ import androidx.navigation.compose.rememberNavController
 import com.multilingo.app.R
 import com.multilingo.app.ui.components.LoadingState
 import com.multilingo.app.ui.components.MessageState
+import com.multilingo.app.ui.home.DailyGoalScreen
 import com.multilingo.app.ui.home.HomeDashboard
 import com.multilingo.app.ui.home.SettingsScreen
 import com.multilingo.app.ui.learn.LevelScreen
@@ -58,6 +59,7 @@ object Routes {
     const val PROGRESS = "progress"
     const val PROFILE = "profile"
     const val SETTINGS = "settings"
+    const val GOAL = "goal"
     fun level(n: Int) = "level/$n"
     fun vocab(id: String) = "vocab/$id"
     fun scenario(id: String) = "scenario/$id"
@@ -136,6 +138,7 @@ private fun MainNav(vm: AppViewModel) {
             composable(Routes.ME) { MeScreen(vm, go) }
             composable(Routes.PROGRESS) { ProgressScreen(vm, onBack = back) }
             composable(Routes.PROFILE) { ProfileScreen(vm, onBack = back) }
+            composable(Routes.GOAL) { DailyGoalScreen(vm, onBack = back, go = go, startSession = startSession) }
             composable(Routes.SETTINGS) { SettingsScreen(vm, onBack = back) }
         }
     }

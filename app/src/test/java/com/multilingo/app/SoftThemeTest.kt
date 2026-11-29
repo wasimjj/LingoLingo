@@ -6,9 +6,8 @@ import com.multilingo.app.ui.theme.softDark
 import com.multilingo.app.ui.theme.softLight
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
-/** M4.1: readable contrast in every theme, and the proposal stays out of all real screens but the reward pages until it is approved. */
+/** The approved design: readable contrast in every theme. */
 class SoftThemeTest {
     @Test fun everyTextPairIsReadable() {
         val bad = ArrayList<String>()
@@ -36,12 +35,5 @@ class SoftThemeTest {
             if (hc) check("line", c.line, c.surface, 3.0)
         }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
-    }
-
-    @Test fun onlyTheRewardPagesUseTheProposal() {
-        val root = File("src/main/java/com/multilingo/app")
-        val users = root.walkTopDown().filter { it.extension == "kt" && it.name != "Soft.kt" && it.parentFile.name != "soft" }
-            .filter { f -> f.readText().let { "ui.soft" in it || "SoftTheme" in it || "LocalSoft" in it } }.map { it.name }.toList()
-        assertTrue("used by $users before the owner approved it", users == listOf("ResultScreen.kt")) // the owner asked for the reward pages
     }
 }

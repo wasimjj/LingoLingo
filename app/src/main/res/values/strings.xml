@@ -28,7 +28,6 @@
         <item quantity="one">%1$d day streak</item>
         <item quantity="other">%1$d day streak</item>
     </plurals>
-    <string name="a11y_xp_today">%1$d XP today</string>
     <string name="a11y_quit_lesson">Quit lesson</string>
     <string name="a11y_your_answer">Your answer: %1$s</string>
     <string name="a11y_blank_sentence">%1$s blank %2$s</string>
@@ -107,8 +106,63 @@
     <string name="home_course_picker">%1$s %2$s  ▾</string>
     <string name="home_goal_reached">Daily goal reached! 🎯</string>
     <string name="home_goal_today">Today\'s goal</string>
-    <string name="home_goal_progress">%1$d / %2$d XP</string>
-    <string name="home_continue">Continue learning</string>
+    <string name="goal_xp_of">%1$d of %2$d XP</string>
+    <string name="goal_title">Daily goal</string>
+    <string name="goal_today">Today</string>
+    <string name="goal_resets">Starts again tomorrow</string>
+    <string name="goal_left">%1$d XP to go</string>
+    <plurals name="goal_enough">
+        <item quantity="one">%1$d lesson is enough, or a few reviews.</item>
+        <item quantity="other">%1$d lessons are enough, or a mix of lessons and reviews.</item>
+    </plurals>
+    <string name="goal_done_title">Today\'s goal is done</string>
+    <string name="goal_done_body">Anything more today is a bonus, not a must.</string>
+    <string name="goal_extra">%1$d XP above your goal</string>
+    <string name="goal_done_so_far">Done so far</string>
+    <string name="goal_achieved">What you did today</string>
+    <string name="goal_nothing_yet">Nothing yet today. Your first activity counts right away.</string>
+    <plurals name="goal_activities">
+        <item quantity="one">activity finished</item>
+        <item quantity="other">activities finished</item>
+    </plurals>
+    <plurals name="goal_lessons">
+        <item quantity="one">lesson</item>
+        <item quantity="other">lessons</item>
+    </plurals>
+    <plurals name="goal_items">
+        <item quantity="one">word or phrase practised</item>
+        <item quantity="other">words and phrases practised</item>
+    </plurals>
+    <string name="goal_meaning">Your goal is the amount you chose for a day. Your streak only needs one finished activity.</string>
+    <string name="goal_all_languages">XP from all your languages counts.</string>
+    <string name="goal_change">Change goal</string>
+    <string name="goal_counts_twice">A lesson counts twice: XP for today and one step in your course. Reviews and conversations give XP only.</string>
+    <string name="course_title">Your course</string>
+    <string name="course_never_resets">Never starts over</string>
+    <string name="course_next_lesson">Next lesson</string>
+    <string name="course_next_step">Next step</string>
+    <string name="course_lesson_of">Lesson %1$d of %2$d</string>
+    <string name="course_unit">Unit %1$d of %2$d</string>
+    <string name="course_unit_lessons">%1$d of %2$d lessons</string>
+    <string name="course_level">Level %1$d of %2$d</string>
+    <plurals name="course_lessons_left">
+        <item quantity="one">%1$d lesson left, then the level test</item>
+        <item quantity="other">%1$d lessons left, then the level test</item>
+    </plurals>
+    <string name="course_test_left">Only the level test is left</string>
+    <string name="course_course">Course</string>
+    <string name="course_levels_done">%1$d of %2$d levels complete</string>
+    <string name="course_where">Unit %1$d · lesson %2$d of %3$d</string>
+    <string name="goal_continue">Continue: %1$s</string>
+    <string name="goal_continue_optional">Keep going: %1$s</string>
+    <string name="goal_take_test">Take the level test</string>
+    <string name="home_details">See how it counts</string>
+    <plurals name="home_review_count">
+        <item quantity="one">Review %1$d word or phrase</item>
+        <item quantity="other">Review %1$d words and phrases</item>
+    </plurals>
+    <string name="conversation_goals">%1$d of %2$d goals</string>
+    <string name="conversation_now">Now: %1$s</string>
     <string name="home_start_lesson">Start lesson</string>
     <string name="home_level_test" tools:ignore="PluralsCandidate">Level %1$d test</string>
     <string name="home_level_test_body">Pass it to unlock the next level. You can retry as often as you like.</string>
@@ -338,7 +392,6 @@
     <string name="scenario_start">Start conversation</string>
     <string name="scenario_hide_translation">Hide translation</string>
     <string name="scenario_translate">Translate</string>
-    <string name="scenario_goals_line">Goals: %1$s</string>
     <string name="scenario_ai_tag">AI character · may make mistakes</string>
     <string name="scenario_close">✓ %1$s</string>
     <string name="scenario_loose">✓ Understood. Another way to say it: %1$s</string>

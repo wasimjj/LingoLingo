@@ -18,8 +18,7 @@ import androidx.compose.ui.unit.sp
 import com.multilingo.app.data.Settings
 
 /*
- * M4.1 design system "Soft": calm surfaces with subtle neumorphism. Proposed, waiting for the owner's approval; so far only the
- * reward pages after a session use it (the owner asked for those). One set of roles for both themes; a component never asks which theme it is in. See docs/M4_DESIGN.md.
+ * M4.1 design system "Soft": calm surfaces with subtle neumorphism. Approved by the owner on 2026-11-29 and used by the whole app. One set of roles for both themes; a component never asks which theme it is in. See docs/M4_DESIGN.md.
  */
 
 @Immutable
@@ -121,10 +120,17 @@ fun SoftLayer(settings: Settings, content: @Composable () -> Unit) {
     val systemOff = remember(resolver) { Global.getFloat(resolver, Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
     MaterialTheme(
         colorScheme = MaterialTheme.colorScheme.copy(background = c.ground, surface = c.surface, surfaceVariant = c.inset, outline = c.line,
-            onBackground = c.text, onSurface = c.text, onSurfaceVariant = c.muted, primary = c.accent, onPrimary = c.onAccent),
+            onBackground = c.text, onSurface = c.text, onSurfaceVariant = c.muted, primary = c.accent, onPrimary = c.onAccent,
+            primaryContainer = c.accentSoft, onPrimaryContainer = c.onAccentSoft, secondary = c.done, onSecondary = c.onDone,
+            secondaryContainer = c.accentSoft, onSecondaryContainer = c.onAccentSoft, tertiary = c.guide,
+            tertiaryContainer = c.guideSoft, onTertiaryContainer = c.onGuideSoft, outlineVariant = c.line, error = c.danger,
+            surfaceBright = c.surface, surfaceDim = c.ground, surfaceContainerLowest = c.surface, surfaceContainerLow = c.surface,
+            surfaceContainer = c.surface, surfaceContainerHigh = c.surface, surfaceContainerHighest = c.surface),
     ) {
         CompositionLocalProvider(
             LocalSoft provides c, LocalContentColor provides c.text,
+            LocalAppColors provides LocalAppColors.current.copy(success = c.done, onSuccess = c.onDone, successContainer = c.doneSoft, danger = c.danger,
+                streak = c.warm, xp = c.warm, locked = c.inset),
             LocalReduceMotion provides (settings.reduceMotion || systemOff), content = content,
         )
     }

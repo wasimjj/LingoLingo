@@ -3,6 +3,7 @@ package com.multilingo.app
 import com.multilingo.app.data.PackParser
 import com.multilingo.app.domain.CastRoles
 import com.multilingo.app.domain.SrsCard
+import com.multilingo.app.domain.goalsInOrder
 import com.multilingo.app.ui.characters.BuddyAnim
 import com.multilingo.app.ui.characters.Cast
 import com.multilingo.app.ui.characters.buddyArm
@@ -25,6 +26,11 @@ class CastRolesTest {
         assertEquals("david", roles.castFor("fr.sc.cafe-coffee", "waiter"))
         assertEquals("Marc, the waiter", pack.scenarios.getValue("fr.sc.cafe-coffee").characters.single { it.id == "waiter" }.name)
         assertEquals("David", Cast.byId("david")!!.name)
+    }
+
+    @Test fun goalsFollowTheDialogueAndNoneIsLost() {
+        assertEquals(listOf("Order a drink", "Answer about sugar", "Finish your order", "Pay"), pack.scenarios.getValue("fr.sc.cafe-coffee").goalsInOrder().map { it.text })
+        pack.scenarios.values.forEach { assertEquals(it.objectives.toSet(), it.goalsInOrder().toSet()) }
     }
 
     @Test fun everyRoleNamesARealScenarioCharacterAndCastMember() = roles.entries.forEach { (s, c, cast) ->

@@ -3,12 +3,11 @@ package com.multilingo.app.ui.home
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -16,115 +15,131 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.multilingo.app.i18n.plural
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
-import com.multilingo.app.domain.NextStep
+import com.multilingo.app.i18n.plural
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.Routes
-import com.multilingo.app.ui.components.ButtonStyle
-import com.multilingo.app.ui.components.ChunkyButton
-import com.multilingo.app.ui.components.ProgressBar
+import com.multilingo.app.ui.characters.Buddy
+import com.multilingo.app.ui.characters.BuddyAnim
+import com.multilingo.app.ui.characters.Cast
+import com.multilingo.app.ui.characters.CharacterAvatar
+import com.multilingo.app.ui.characters.Expression
 import com.multilingo.app.ui.components.ScreenScaffold
-import com.multilingo.app.ui.components.SectionCard
-import com.multilingo.app.ui.components.Space
 import com.multilingo.app.ui.components.StatPill
-import com.multilingo.app.ui.components.Tag
-import com.multilingo.app.ui.theme.LocalAppColors
+import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.soft.SoftButton
+import com.multilingo.app.ui.soft.SoftCard
+import com.multilingo.app.ui.soft.SoftHeading
+import com.multilingo.app.ui.soft.SoftRing
+import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftType
+import com.multilingo.app.ui.theme.Spacing
 
+/** Home: where you are in the course (blue, with the one main action) and today's goal (warm). The goal screen explains both. */
 @Composable
 fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean) -> Unit, onTab: (String) -> Unit) {
     val a = vm.active ?: return
-    val app = LocalAppColors.current
-    val goal = vm.profile.settings.dailyGoalXp
+    val c = LocalSoft.current
+    val goal = vm.goal
+    val position = vm.position
+    val next = nextAction(vm, position, startSession)
     var menu by remember { mutableStateOf(false) }
     val greeting = vm.profile.name.takeIf { it.isNotBlank() }?.let { stringResource(R.string.home_greeting_named, it) } ?: stringResource(R.string.home_greeting)
 
     ScreenScaffold(greeting, onBack = null, actions = {
-        StatPill(R.drawable.ic_flame, vm.displayedStreak.toString(), app.streak, plural(R.plurals.a11y_streak_days, vm.displayedStreak, vm.displayedStreak))
-        StatPill(R.drawable.ic_bolt, vm.todayXp.toString(), app.xp, stringResource(R.string.a11y_xp_today, vm.todayXp))
+        StatPill(R.drawable.ic_flame, vm.displayedStreak.toString(), c.warm, plural(R.plurals.a11y_streak_days, vm.displayedStreak, vm.displayedStreak))
     }) {
-        Box {
-            TextButton(onClick = { menu = true }) {
-                Text(stringResource(R.string.home_course_picker, a.packs.first().flag, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target),
-                    style = MaterialTheme.typography.titleMedium)
-            }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                vm.courses.forEach { c ->
-                    DropdownMenuItem(text = { Text(vm.registry[c.target]?.displayName(vm.profile.languages.ui) ?: c.target) },
-                        onClick = { menu = false; vm.switchCourse(c.id) })
+        SoftRow {
+            Box(Modifier.weight(1f)) {
+                TextButton(onClick = { menu = true }) {
+                    Text(stringResource(R.string.home_course_picker, a.packs.first().flag, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), style = SoftType.strong)
                 }
-            }
-        }
-
-        SectionCard(stringResource(if (vm.todayXp >= goal) R.string.home_goal_reached else R.string.home_goal_today)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ProgressBar(vm.todayXp.toFloat() / goal, Modifier.weight(1f), color = app.xp)
-                Text(stringResource(R.string.home_goal_progress, vm.todayXp, goal), Modifier.padding(start = Space.s), fontWeight = FontWeight.Bold)
-            }
-        }
-
-        val next = vm.nextStep()
-        SectionCard(stringResource(R.string.home_continue), container = MaterialTheme.colorScheme.primaryContainer) {
-            when (next) {
-                is NextStep.Lesson -> {
-                    val lesson = a.course.lesson(next.lessonId)
-                    val level = a.levels.first { it.ordinal == next.levelOrdinal }
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                        Tag(stringResource(R.string.tag_level, level.ordinal)); if (level.coverage.isNotEmpty()) Tag(level.cefr)
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    vm.courses.forEach { course ->
+                        DropdownMenuItem(text = { Text(vm.registry[course.target]?.displayName(vm.profile.languages.ui) ?: course.target) },
+                            onClick = { menu = false; vm.switchCourse(course.id) })
                     }
-                    Text(lesson?.title ?: "", style = MaterialTheme.typography.titleLarge)
-                    Text(level.title, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ChunkyButton(stringResource(R.string.home_start_lesson), { vm.startLesson(next.lessonId, startSession) }, Modifier.fillMaxWidth())
                 }
-                is NextStep.LevelTest -> {
-                    Text(stringResource(R.string.home_level_test, next.levelOrdinal), style = MaterialTheme.typography.titleLarge)
-                    Text(stringResource(R.string.home_level_test_body), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ChunkyButton(stringResource(R.string.home_take_test), { vm.startLevelTest(next.levelOrdinal, startSession) }, Modifier.fillMaxWidth())
+            }
+            Buddy(Modifier.size(76.dp), anim = BuddyAnim.WAVE, playing = openingMotion())
+        }
+
+        // The course: what comes next and where that is.
+        SoftCard {
+            if (position != null && next != null) {
+                Column {
+                    Text(stringResource(R.string.reward_level, position.levelNumber, position.level.title), style = SoftType.label, color = c.accent)
+                    Text(next.lessonTitle ?: stringResource(R.string.home_level_test, position.levelNumber), style = SoftType.title, color = c.text)
+                    val unit = position.unit
+                    if (unit != null) Muted(unit.title + " · " + stringResource(R.string.course_where, position.unitNumber, position.lessonNumber, unit.lessons.size))
+                    else Muted(stringResource(R.string.home_level_test_body))
                 }
-                NextStep.CourseComplete, null -> {
-                    Text(stringResource(R.string.home_course_done), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.home_course_done_body), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                LevelSegments(position)
+                SoftButton(stringResource(if (next.lessonTitle != null) R.string.home_start_lesson else R.string.home_take_test), next.start, Modifier.fillMaxWidth())
+            } else {
+                Text(stringResource(R.string.home_course_done), style = SoftType.heading, color = c.text)
+                Muted(stringResource(R.string.home_course_done_body))
+            }
+        }
+
+        // Today: a separate, warm, round thing that opens its own screen.
+        SoftCard(onClick = { go(Routes.GOAL) }) {
+            SoftRow(gap = Spacing.l) {
+                SoftRing(goal.fraction, size = 64.dp, stroke = 7.dp, color = if (goal.reached) c.done else c.warm) {
+                    Text(stringResource(R.string.result_percent_value, goal.percent), style = SoftType.label, color = if (goal.reached) c.done else c.warm)
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.home_goal_today), style = SoftType.label, color = c.muted)
+                    Text(if (goal.reached) stringResource(R.string.goal_done_title) else stringResource(R.string.goal_left, goal.remaining), style = SoftType.heading, color = c.text)
+                    Muted(stringResource(R.string.goal_xp_of, goal.xp, goal.target))
+                    Text(stringResource(R.string.home_details), style = SoftType.label, color = c.accent)
                 }
             }
         }
 
         val due = vm.dueCount()
-        SectionCard(stringResource(R.string.home_daily_review)) {
+        SoftCard(gap = Spacing.s) {
+            SoftHeading(stringResource(R.string.home_daily_review))
             if (due > 0) {
-                Text(plural(R.plurals.home_due, due, due))
-                ChunkyButton(stringResource(R.string.home_review_now), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth(), style = ButtonStyle.SECONDARY)
-            } else {
-                Text(stringResource(R.string.home_nothing_due),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-
-        val mistakes = vm.mistakes()
-        if (mistakes.isNotEmpty()) {
-            SectionCard(stringResource(R.string.home_mistakes)) {
-                Text(plural(R.plurals.home_mistakes_count, mistakes.size, mistakes.size))
+                Muted(plural(R.plurals.home_due, due, due))
+                QuietButton(stringResource(R.string.home_review_now), { vm.startDailyReview(startSession) })
+            } else Muted(stringResource(R.string.home_nothing_due))
+            val mistakes = vm.mistakes()
+            if (mistakes.isNotEmpty()) {
+                HorizontalDivider(color = c.line)
+                Text(stringResource(R.string.home_mistakes), style = SoftType.strong, color = c.text)
+                Muted(plural(R.plurals.home_mistakes_count, mistakes.size, mistakes.size))
                 mistakes.take(3).forEach { m ->
-                    val text = a.vocab[m.itemId]?.text ?: a.sentences[m.itemId]?.text ?: m.itemId
-                    Text(stringResource(R.string.home_mistake_line, text, m.count), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Muted(stringResource(R.string.home_mistake_line, a.vocab[m.itemId]?.text ?: a.sentences[m.itemId]?.text ?: m.itemId, m.count))
                 }
-                ChunkyButton(stringResource(R.string.home_practise_mistakes), { vm.startMistakesReview(startSession) }, Modifier.fillMaxWidth(), style = ButtonStyle.OUTLINE)
+                QuietButton(stringResource(R.string.home_practise_mistakes), { vm.startMistakesReview(startSession) })
             }
         }
 
         val done = vm.scenarioRecords()
         a.scenarios.values.filter { vm.scenarioUnlocked(it) && it.id !in done }.minByOrNull { it.unlockLevel }?.let { sc ->
-            SectionCard(stringResource(R.string.home_try_conversation), onClick = { go(Routes.scenario(sc.id)) }) {
-                Text(sc.title, style = MaterialTheme.typography.titleMedium)
-                Text(sc.description ?: "", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SoftCard(onClick = { go(Routes.scenario(sc.id)) }) {
+                SoftRow {
+                    sc.characters.firstNotNullOfOrNull { ch -> vm.roles.castFor(sc.id, ch.id)?.let(Cast::byId) }?.let {
+                        CharacterAvatar(it, size = 48.dp, expression = Expression.HAPPY, ring = c.line, background = c.inset)
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Text(stringResource(R.string.home_try_conversation), style = SoftType.label, color = c.muted)
+                        Text(sc.title, style = SoftType.strong, color = c.text)
+                        sc.description?.let { Muted(it) }
+                    }
+                }
             }
         }
 
-        SectionCard(stringResource(R.string.home_ask_tutor), onClick = { onTab(Routes.TUTOR) }) {
-            Text(stringResource(R.string.home_ask_tutor_body), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SoftCard(onClick = { onTab(Routes.TUTOR) }, gap = Spacing.xs) {
+            Text(stringResource(R.string.home_ask_tutor), style = SoftType.strong, color = c.text)
+            Muted(stringResource(R.string.home_ask_tutor_body))
         }
     }
 }

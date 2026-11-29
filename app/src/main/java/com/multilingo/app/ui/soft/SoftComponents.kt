@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.toArgb
@@ -78,6 +79,7 @@ fun Modifier.raised(radius: Dp = SoftShape.card, depth: Dp = 5.dp, color: Color 
     val shape = RoundedCornerShape(radius)
     val edge = border?.let { Brush.verticalGradient(listOf(it, it)) } ?: Brush.verticalGradient(listOf(c.edgeTop, c.edgeBottom))
     return this
+        .graphicsLayer() // its own layer: scrolling moves it, and something animating nearby does not redraw its shadow
         .drawWithCache {
             // Blurred rounded rectangles are hardware-accelerated from API 28; older devices keep the edge only.
             val on = c.depth && depth > 0.dp && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
@@ -89,9 +91,10 @@ fun Modifier.raised(radius: Dp = SoftShape.card, depth: Dp = 5.dp, color: Color 
             }
             val shade = paint(c.shade)
             val light = paint(c.light)
+            val highlight = c.light.alpha > .2f // the dark theme's highlight is the edge line
             onDrawBehind {
                 if (on) drawIntoCanvas {
-                    it.nativeCanvas.drawRoundRect(-d * .5f, -d * .6f, size.width - d * .5f, size.height - d * .6f, r, r, light)
+                    if (highlight) it.nativeCanvas.drawRoundRect(-d * .5f, -d * .6f, size.width - d * .5f, size.height - d * .6f, r, r, light)
                     it.nativeCanvas.drawRoundRect(d * .3f, d * .8f, size.width, size.height + d * .6f, r, r, shade)
                 }
             }
@@ -227,7 +230,7 @@ fun SoftRing(value: Float, modifier: Modifier = Modifier, size: Dp = 52.dp, stro
     val v = animateFloatAsState(value.coerceIn(0f, 1f), motion(), label = "ring")
     val percent = (value.coerceIn(0f, 1f) * 100).toInt()
     val label = plural(R.plurals.a11y_progress_percent, percent, percent)
-    Box(modifier.size(size).semantics { contentDescription = label }.drawBehind {
+    Box(modifier.size(size).semantics { contentDescription = label }.graphicsLayer().drawBehind {
         val w = stroke.toPx()
         val box = Size(this.size.width - w, this.size.height - w)
         drawArc(c.inset, 0f, 360f, false, Offset(w / 2, w / 2), box, style = Stroke(w))

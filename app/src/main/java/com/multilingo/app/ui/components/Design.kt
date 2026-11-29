@@ -27,8 +27,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +42,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import com.multilingo.app.ui.soft.raised
 import androidx.compose.ui.unit.dp
 
 /** Spacing scale used across screens. */
@@ -97,24 +96,20 @@ private fun ScreenFrame(title: String, onBack: (() -> Unit)?, actions: @Composab
 
 @Composable
 fun SectionCard(title: String? = null, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, container: Color? = null, content: @Composable ColumnScope.() -> Unit) {
-    // White card, 1 dp hairline border, no elevation: the clean "feed card" look.
-    Card(
-        modifier.fillMaxWidth().then(if (onClick != null) Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick) else Modifier),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = container ?: MaterialTheme.colorScheme.surface),
-        border = if (container == null) androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline) else null,
+    // A soft raised surface; tinted containers stay flat, because tint already sets them apart.
+    Column(
+        modifier.fillMaxWidth().raised(depth = if (container == null) 4.dp else 0.dp, color = container ?: MaterialTheme.colorScheme.surface, border = container)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(Space.l),
+        verticalArrangement = Arrangement.spacedBy(Space.s),
     ) {
-        Column(Modifier.padding(Space.l), verticalArrangement = Arrangement.spacedBy(Space.s)) {
-            if (title != null) Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
-            content()
-        }
+        if (title != null) Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+        content()
     }
 }
 
 @Composable
 fun StatTile(value: String, label: String, modifier: Modifier = Modifier, emoji: String? = null) {
-    Card(modifier, shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
+    Box(modifier.raised(16.dp, 3.dp)) {
         Column(Modifier.padding(Space.m).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (emoji != null) Text(emoji, style = MaterialTheme.typography.titleLarge)
             Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)

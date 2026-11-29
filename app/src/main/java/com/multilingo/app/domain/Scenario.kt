@@ -68,6 +68,18 @@ data class ScenarioScore(val percent: Int, val stars: Int, val objectivesMet: In
  * Deterministic, offline conversation engine. Character lines are scripted content: never presented
  * as AI-generated. (The AI-voiced mode in the tutor feature is a separate, labelled path.)
  */
+/** A scenario's goals in the order its dialogue reaches them (packs list them alphabetically). Display only. */
+fun ScenarioPack.goalsInOrder(): List<com.multilingo.app.data.ScenarioObjective> {
+    val order = LinkedHashSet<String>()
+    val seen = HashSet<String>()
+    val queue = ArrayDeque(listOf(start))
+    while (queue.isNotEmpty()) {
+        val turn = queue.removeFirst().takeIf(seen::add)?.let(turns::get) ?: continue
+        turn.replies.forEach { r -> r.objective?.let(order::add); queue.addLast(r.next) }
+    }
+    return objectives.sortedBy { o -> order.indexOf(o.id).takeIf { it >= 0 } ?: Int.MAX_VALUE }
+}
+
 class ScenarioSession(val scenario: ScenarioPack) {
     private val log = ArrayList<ScenarioLine>()
     private val met = LinkedHashSet<String>()

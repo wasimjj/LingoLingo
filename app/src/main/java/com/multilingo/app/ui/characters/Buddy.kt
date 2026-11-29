@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -255,7 +256,7 @@ internal fun buddyArm(angle: Float) = BuddyArm(angle, ((angle - 60f) / 40f).coer
 fun Buddy(modifier: Modifier = Modifier, mood: BuddyMood = BuddyMood.HAPPY, anim: BuddyAnim = BuddyAnim.IDLE, playing: Boolean = false) {
     val clock = animationClock(playing)
     val name = stringResource(R.string.kami_name)
-    Canvas(modifier.semantics { contentDescription = name }) {
+    Canvas(modifier.semantics { contentDescription = name }.graphicsLayer()) { // redraws alone while it moves
         val u = min(size.height / 58f, size.width / 56f)
         val pose = if (playing) anim.at(clock.value) else anim.still
         val rig = BuddyRig(u, Offset(size.width / 2, size.height - 2 * u))

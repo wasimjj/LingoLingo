@@ -3,6 +3,7 @@ package com.multilingo.app
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -15,7 +16,8 @@ import com.multilingo.app.i18n.AppLocale
 import com.multilingo.app.ui.AppRoot
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.LoadState
-import com.multilingo.app.ui.theme.MultiLingoTheme
+import com.multilingo.app.ui.theme.LocalDarkTheme
+import com.multilingo.app.ui.theme.SoftTheme
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
@@ -40,7 +42,14 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(uiLang, loaded) {
                 if (loaded && AppLocale.save(this@MainActivity, uiLang)) recreate()
             }
-            MultiLingoTheme(vm.profile.settings) {
+            SoftTheme(vm.profile.settings) {
+                // Clock and battery follow the app's theme, which can differ from the phone's.
+                val dark = LocalDarkTheme.current
+                LaunchedEffect(dark) {
+                    val t = android.graphics.Color.TRANSPARENT
+                    val bars = if (dark) SystemBarStyle.dark(t) else SystemBarStyle.light(t, t)
+                    enableEdgeToEdge(bars, bars)
+                }
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     AppRoot(vm)
                 }
