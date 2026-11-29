@@ -2,6 +2,8 @@ package com.multilingo.app.data.records
 
 import com.multilingo.app.domain.CourseState
 import com.multilingo.app.domain.LearnerStats
+import com.multilingo.app.domain.PartScore
+import com.multilingo.app.domain.Rewards
 import com.multilingo.app.domain.Srs
 import com.multilingo.app.domain.SrsCard
 import com.multilingo.app.domain.StreakCalculator
@@ -9,6 +11,8 @@ import com.multilingo.app.domain.StreakState
 import org.json.JSONObject
 import java.time.LocalDate
 import java.util.UUID
+
+data class LessonDone(val accuracy: Int, val xp: Int, val millis: Long)
 
 /** A mistake in the notebook, by stable content id. */
 data class MistakeEntry(val courseId: String, val itemId: String, val count: Int, val lastDay: LocalDate, val skill: String)
@@ -42,6 +46,49 @@ class ProgressRepo(
             .put("last", today().toString()))
     }
 
+    // A finished part of a lesson is a record of its own, so parts finished on two devices add up and none is ever lost. They are "pref"
+    // records, which every server and app version already accepts. The number of parts is in the key: after a content change that
+    // cuts the lesson differently, old parts simply no longer apply.
+    private fun partKey(courseId: String, lessonId: String, of: Int, part: Int) = "part|$courseId|$lessonId|$of|$part"
+
+    /** The first answers of a part count: while the lesson runs, a part that is already finished keeps its score. */
+    fun finishPart(courseId: String, lessonId: String, of: Int, part: Int, score: PartScore) {
+        if (part in parts(courseId, lessonId, of)) return
+        write("pref", partKey(courseId, lessonId, of, part), JSONObject().put("correct", score.correct).put("total", score.total).put("ms", score.millis))
+    }
+
+    fun parts(courseId: String, lessonId: String, of: Int): Map<Int, PartScore> = (0 until of).mapNotNull { i ->
+        pref(partKey(courseId, lessonId, of, i))?.let { i to PartScore(it.optInt("correct"), it.optInt("total"), it.optLong("ms")) }
+    }.toMap()
+
+    /** After the last part: repeating the lesson starts at part 1 again. */
+    fun clearParts(courseId: String, lessonId: String, of: Int) =
+        (0 until of).forEach { i -> partKey(courseId, lessonId, of, i).let { k -> if (pref(k) != null) write("pref", k, JSONObject(), deleted = true) } }
+
+    /** Lessons begun and not finished: the parts that are done. Key: lesson id and number of parts. */
+    fun openParts(courseId: String): Map<Pair<String, Int>, Set<Int>> = store.all("pref").filter { it.key.startsWith("part|$courseId|") }
+        .map { it.key.split('|') }.groupBy({ it[2] to it[3].toInt() }, { it[4].toInt() }).mapValues { it.value.toSet() }
+
+    /**
+     * Saves a finished part. With the last one the lesson is complete: accuracy from the first answers of all parts, and the completion
+     * XP, once. Repeating a completed lesson earns 0 XP; the event still counts as an activity, so the streak rules are unchanged.
+     * Null while parts are missing.
+     */
+    fun finishLessonPart(courseId: String, lessonId: String, of: Int, part: Int, score: PartScore, checkpoint: Boolean, source: String): LessonDone? {
+        finishPart(courseId, lessonId, of, part, score)
+        val done = parts(courseId, lessonId, of)
+        if (done.size < of) return null
+        val total = done.values.sumOf { it.total }
+        val accuracy = if (total == 0) 100 else done.values.sumOf { it.correct } * 100 / total
+        val first = store.get("lesson", "$courseId|$lessonId")?.deleted != false
+        val xp = if (!first) 0 else (if (checkpoint) Rewards.CHECKPOINT else Rewards.LESSON) + if (accuracy == 100) Rewards.PERFECT_BONUS else 0
+        completeLesson(courseId, lessonId, accuracy)
+        if (checkpoint) markCheckpoint(courseId, lessonId)
+        clearParts(courseId, lessonId, of)
+        if (first) addXp(courseId, xp, source, key = "lesson|$courseId|$lessonId") else addXp(courseId, 0, source)
+        return LessonDone(accuracy, xp, done.values.sumOf { it.millis })
+    }
+
     fun passLevelTest(courseId: String, level: Int, accuracy: Int) {
         val key = "$courseId|$level"
         val best = maxOf(store.get("level_test", key)?.data?.optInt("best") ?: 0, accuracy)
@@ -49,8 +96,9 @@ class ProgressRepo(
     }
 
     /** XP is an append-only event log; each award has a unique key. */
-    fun addXp(courseId: String, xp: Int, source: String, day: LocalDate = today()): String {
-        val key = UUID.randomUUID().toString()
+    /** [key] makes an award happen once only: a second one under the same key changes nothing, on any device. */
+    fun addXp(courseId: String, xp: Int, source: String, day: LocalDate = today(), key: String = UUID.randomUUID().toString()): String {
+        if (store.get("xp", key) != null) return key
         write("xp", key, JSONObject().put("xp", xp).put("day", day.toString()).put("source", source).put("course", courseId))
         return key
     }

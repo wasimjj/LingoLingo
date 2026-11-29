@@ -1,0 +1,137 @@
+{
+ "about": "Character voices: PROPOSAL, waiting for the owner. 'id' is stable and belongs to the cast member, never to a scenario name: Paul played by James speaks with james.v1. The voice is the reference recording made from 'design'; every line is spoken from that recording.",
+ "voices": {
+  "tina": {
+   "id": "tina.v1",
+   "gender": "f",
+   "age": "mid twenties",
+   "personality": "lively, quick, witty",
+   "design": "A woman in her mid twenties, native French speaker from Paris. Light, bright mezzo voice with a clear, slightly crisp timbre. Lively, quick rhythm and playful, expressive intonation that rises easily. Natural everyday conversation, close microphone.",
+   "pitch_hz": [
+    185,
+    255
+   ],
+   "reference": "tools/voice/references/tina.v1.wav",
+   "made_with": {
+    "design": "openbmb/VoxCPM2@7936080b, seed 44",
+    "lines": "openbmb/VoxCPM2@7936080b",
+    "languages_tested": [
+     "fr",
+     "en",
+     "es",
+     "de"
+    ]
+   }
+  },
+  "sarah": {
+   "id": "sarah.v1",
+   "gender": "f",
+   "age": "late thirties",
+   "personality": "warm, calm, attentive",
+   "design": "A woman in her late thirties, native French speaker. Warm, soft and slightly breathy alto voice with a round, velvety timbre. Calm, unhurried rhythm and gentle, reassuring intonation. Natural everyday conversation, close microphone.",
+   "pitch_hz": [
+    155,
+    210
+   ],
+   "reference": "tools/voice/references/sarah.v1.wav",
+   "made_with": {
+    "design": "openbmb/VoxCPM2@7936080b, seed 55",
+    "lines": "openbmb/VoxCPM2@7936080b",
+    "languages_tested": [
+     "fr",
+     "en",
+     "es",
+     "de"
+    ]
+   }
+  },
+  "james": {
+   "id": "james.v1",
+   "gender": "m",
+   "age": "late twenties",
+   "personality": "relaxed, friendly, a little dry",
+   "design": "A man in his late twenties, native French speaker. Light, clear tenor voice with a smooth, youthful and slightly nasal timbre. Relaxed, friendly rhythm with an easy smile in the voice. Natural everyday conversation, close microphone.",
+   "pitch_hz": [
+    115,
+    160
+   ],
+   "reference": "tools/voice/references/james.v1.wav",
+   "made_with": {
+    "design": "openbmb/VoxCPM2@7936080b, seed 44",
+    "lines": "openbmb/VoxCPM2@7936080b",
+    "languages_tested": [
+     "fr",
+     "en",
+     "es",
+     "de"
+    ]
+   }
+  },
+  "david": {
+   "id": "david.v1",
+   "gender": "m",
+   "age": "about sixty-five",
+   "personality": "experienced, patient, kind",
+   "design": "A man about sixty-five years old, native French speaker. Deep, resonant bass voice with a rough, gravelly, aged timbre. Slow, measured rhythm and patient, dignified, kind intonation. Natural everyday conversation, close microphone.",
+   "pitch_hz": [
+    70,
+    115
+   ],
+   "reference": "tools/voice/references/david.v1.wav",
+   "made_with": {
+    "design": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb673, seed 55",
+    "lines": "openbmb/VoxCPM2@7936080b",
+    "languages_tested": [
+     "fr",
+     "en",
+     "es",
+     "de"
+    ]
+   }
+  },
+  "lucas": {
+   "id": "lucas.v1",
+   "gender": "m",
+   "age": "ten",
+   "personality": "curious, open, cheerful",
+   "design": "A ten year old boy, native French speaker. A natural child's voice, light and clear, unbroken, a little breathless. Curious, cheerful, spontaneous intonation with a child's uneven rhythm. Natural everyday conversation, not a cartoon.",
+   "pitch_hz": [
+    220,
+    320
+   ],
+   "reference": "tools/voice/references/lucas.v1.wav",
+   "made_with": {
+    "design": "openbmb/VoxCPM2@7936080b, seed 44",
+    "lines": "openbmb/VoxCPM2@7936080b",
+    "languages_tested": [
+     "fr",
+     "en",
+     "es",
+     "de"
+    ]
+   }
+  },
+  "kami": {
+   "id": "kami.v1",
+   "gender": "n",
+   "age": "ageless",
+   "personality": "friendly guide, encouraging, a little mischievous",
+   "design": "A friendly mascot: an ageless, androgynous, slightly husky voice with a warm, distinctive reedy timbre. Bouncy, musical rhythm, smiling and encouraging, a little mischievous. Native French speaker, natural delivery, never shrill and never a cartoon.",
+   "pitch_hz": [
+    165,
+    235
+   ],
+   "reference": "tools/voice/references/kami.v1.wav",
+   "made_with": {
+    "design": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb673, seed 33",
+    "lines": "openbmb/VoxCPM2@7936080b",
+    "languages_tested": [
+     "fr",
+     "en",
+     "es",
+     "de"
+    ]
+   }
+  }
+ }
+}

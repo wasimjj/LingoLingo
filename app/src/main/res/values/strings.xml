@@ -280,6 +280,17 @@
         <item quantity="one">%1$d step</item>
         <item quantity="other">%1$d steps</item>
     </plurals>
+    <plurals name="lesson_parts">
+        <item quantity="one">%1$d part</item>
+        <item quantity="other">%1$d parts</item>
+    </plurals>
+    <string name="part_number">Part %1$d</string>
+    <string name="part_of">Part %1$d of %2$d</string>
+    <string name="part_of_done" tools:ignore="PluralsCandidate">%1$d of %2$d parts done</string>
+    <string name="part_complete">Part %1$d of %2$d complete</string>
+    <string name="part_continue">Continue to part %1$d</string>
+    <string name="part_later">Later</string>
+    <string name="part_xp_later">The XP comes when the whole lesson is complete. Finished parts are saved.</string>
     <string name="lesson_intro_learn">You will learn</string>
     <string name="lesson_intro_repeat">You will practise</string>
     <string name="lesson_begin">Start</string>
@@ -288,7 +299,7 @@
     <string name="practice_quit_body">Your result stays as it is.</string>
     <string name="practice_quit">Stop</string>
     <string name="lesson_quit_title">Quit this lesson?</string>
-    <string name="lesson_quit_body">Your progress in this lesson won\'t be saved.</string>
+    <string name="lesson_quit_body">This part will not be saved. Finished parts are kept.</string>
     <string name="lesson_quit">Quit</string>
     <string name="lesson_keep_learning">Keep learning</string>
     <string name="feedback_skipped">Skipped. We\'ll keep listening practice for later.</string>

@@ -50,7 +50,7 @@ import com.multilingo.app.data.LessonKind
 import com.multilingo.app.data.LessonPack
 import com.multilingo.app.data.LoadedCourse
 import com.multilingo.app.data.Outcome
-import com.multilingo.app.domain.LessonSteps
+import com.multilingo.app.domain.LessonParts
 import com.multilingo.app.domain.LevelView
 import com.multilingo.app.domain.NodeState
 import com.multilingo.app.domain.StepStatus
@@ -284,7 +284,13 @@ private fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, 
         status.Marker(number, 0f, 30.dp)
         Column(Modifier.weight(1f)) {
             Text(title, style = SoftType.strong, color = if (now) c.onAccentSoft else if (st == NodeState.LOCKED) c.muted else c.text)
-            val size = vm.active?.course?.lesson(k.id)?.let { LessonSteps.count(it, level) }?.let { " · " + plural(R.plurals.lesson_steps, it, it) }.orEmpty()
+            val (parts, done) = vm.lessonParts(k.id, level)
+            val steps = vm.active?.course?.lesson(k.id)?.let { l -> parts.indices.sumOf { LessonParts.count(l, parts, it) } } ?: 0
+            val size = " · " + when {
+                parts.size < 2 -> plural(R.plurals.lesson_steps, steps, steps)
+                done.isEmpty() -> plural(R.plurals.lesson_parts, parts.size, parts.size)
+                else -> stringResource(R.string.part_of_done, done.size, parts.size)
+            }
             Text((best?.let { stringResource(R.string.lesson_best, kind, it) } ?: kind) + size, style = SoftType.small, color = if (now) c.onAccentSoft else c.muted)
         }
         if (now && !largeText()) Text(stringResource(R.string.path_now), style = SoftType.label, color = c.onAccentSoft)

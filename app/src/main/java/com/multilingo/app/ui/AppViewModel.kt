@@ -24,6 +24,7 @@ import com.multilingo.app.data.Settings
 import com.multilingo.app.data.ThemeMode
 import com.multilingo.app.data.UserProfile
 import com.multilingo.app.data.records.LegacyMigration
+import com.multilingo.app.data.records.LessonDone
 import com.multilingo.app.data.records.RecordSyncResult
 import com.multilingo.app.domain.Achievements
 import com.multilingo.app.domain.CastRoles
@@ -37,7 +38,9 @@ import com.multilingo.app.domain.Grade
 import com.multilingo.app.domain.InOrder
 import com.multilingo.app.domain.ItemIndex
 import com.multilingo.app.domain.LessonSession
-import com.multilingo.app.domain.LessonSteps
+import com.multilingo.app.domain.LessonPart
+import com.multilingo.app.domain.LessonParts
+import com.multilingo.app.domain.PartScore
 import com.multilingo.app.domain.LevelTests
 import com.multilingo.app.domain.NextStep
 import com.multilingo.app.domain.ProgressSnapshot
@@ -87,7 +90,7 @@ sealed interface Activity {
     /** Stored with the XP event. Written out, because a release build renames classes. Never change a value: records keep it. */
     val source: String
 
-    data class Lesson(val level: Int, val lessonId: String, val kind: LessonKind) : Activity { override val source get() = "Lesson" }
+    data class Lesson(val level: Int, val lessonId: String, val kind: LessonKind, val part: LessonPart, val parts: Int) : Activity { override val source get() = "Lesson" }
     data class LevelTest(val level: Int) : Activity { override val source get() = "LevelTest" }
     data object DailyReview : Activity { override val source get() = "DailyReview" }
     data object Mistakes : Activity { override val source get() = "Mistakes" }
@@ -122,7 +125,14 @@ data class ResultSummary(
     val goalXp: Int = 0,
     /** Set after optional mistake practice: right first time, of how many. [result] stays what it was. */
     val practised: Pair<Int, Int>? = null,
-)
+    /** Lesson parts: the one just finished (from 1) and how many there are. */
+    val lessonId: String? = null,
+    val part: Int = 1,
+    val parts: Int = 1,
+) {
+    /** More parts to come: the lesson is not complete and nothing is earned yet. */
+    val partial: Boolean get() = part < parts
+}
 
 /** One message in the tutor chat. */
 data class ChatLine(
@@ -267,6 +277,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }) { loaded -> loaded.fold(
                 onSuccess = { (pack, ready, snap) ->
                     prepared = ready
+                    partsCache.clear()
                     progress = snap
                     active = pack
                     speaker.setLanguage(pack.packs.first().ttsLocale)
@@ -433,7 +444,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun startLesson(lessonId: String, onReady: (Boolean) -> Unit) = start(onReady) { a, _, gen, o ->
         a.course.lesson(lessonId)?.let { lesson ->
             val level = a.levels.first { lv -> lv.units.any { u -> u.lessons.any { it.id == lessonId } } }.ordinal
-            Plan(Activity.Lesson(level, lessonId, lesson.kind), SessionKind.LESSON, lessonId, gen.forLesson(lesson, o.copy(maxSteps = LessonSteps.budget(level))))
+            val parts = LessonParts.of(lesson, level)
+            val done = c.repo.parts(a.course.id, lessonId, parts.size)
+            val at = parts.indices.firstOrNull { it !in done } ?: parts.lastIndex
+            Plan(Activity.Lesson(level, lessonId, lesson.kind, parts[at], parts.size), SessionKind.LESSON, lessonId, gen.forLesson(lesson, o, parts, at))
         }
     }
 
@@ -516,6 +530,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Parts of a lesson and which of them are done (all, once the lesson is completed and not begun again). */
+    fun lessonParts(lessonId: String, level: Int): Pair<List<LessonPart>, Set<Int>> {
+        val parts = active?.course?.lesson(lessonId)?.let { l -> partsCache.getOrPut(lessonId) { LessonParts.of(l, level) } }.orEmpty()
+        return parts to progress.openParts[lessonId to parts.size].orEmpty()
+    }
+    private val partsCache = HashMap<String, List<LessonPart>>()
+
     /** Writes everything a finished session changes. Runs off the main thread, as one unit. */
     private fun record(a: LoadedCourse, act: Activity, index: ItemIndex, r: SessionResult, goal: Int): ResultSummary {
         val course = a.course.id
@@ -528,7 +549,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val mastered = r.mastered.mapNotNull(index::id).toSet()
         for (id in missed) c.repo.recordMistake(course, id, if (id.contains(".s.")) "sentences" else "vocabulary")
         for (id in mastered - missed) c.repo.clearMistake(course, id)
+        // A matching exercise may repeat words of earlier parts; those were scheduled then, and are not scheduled twice in one lesson.
+        val own = (act as? Activity.Lesson)?.let { l -> l.part.items(l.lessonId).mapNotNull(index::id).toSet() }
         for (id in missed + mastered) {
+            if (own != null && id !in own) continue
             val card = c.repo.srsCard(course, id) ?: Srs.newCard(id, today)
             c.repo.saveSrs(course, Srs.review(card, Srs.recallFor(id !in missed, id in mastered), today))
         }
@@ -537,12 +561,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         var testLevel: Int? = null
         var passed: Boolean? = null
         var passMark: Int? = null
+        var lessonDone: LessonDone? = null
         val xp = when (act) {
             is Activity.Lesson -> {
-                c.repo.completeLesson(course, act.lessonId, r.accuracy)
-                if (act.kind == LessonKind.CHECKPOINT) c.repo.markCheckpoint(course, act.lessonId)
                 title = a.course.lesson(act.lessonId)?.title
-                (if (act.kind == LessonKind.CHECKPOINT) Rewards.CHECKPOINT else Rewards.LESSON) + if (r.accuracy == 100) Rewards.PERFECT_BONUS else 0
+                lessonDone = c.repo.finishLessonPart(course, act.lessonId, act.parts, act.part.index, PartScore(r.firstTryCorrect, r.firstTryTotal, r.durationMillis),
+                    act.kind == LessonKind.CHECKPOINT, act.source)
+                lessonDone?.xp ?: 0
             }
             is Activity.LevelTest -> {
                 val lv = a.levels.first { it.ordinal == act.level }
@@ -554,7 +579,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             Activity.DailyReview, Activity.Mistakes -> Rewards.REVIEW
             Activity.MistakePractice -> error("practice records nothing")
         }
-        c.repo.addXp(course, xp, act.source)
+        if (act !is Activity.Lesson) c.repo.addXp(course, xp, act.source) // a lesson awards its own, once
         val streakAfter = c.repo.streak()
         val newAch = Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements())
         newAch.forEach { c.repo.unlockAchievement(it.id) }
@@ -562,7 +587,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val prog = Progression(a.levels)
         val courseDone = prog.next(stateAfter) == NextStep.CourseComplete && prog.next(stateBefore) != NextStep.CourseComplete
         return ResultSummary(
-            result = r.copy(xp = xp), streak = streakAfter.current,
+            result = r.copy(xp = xp, accuracy = lessonDone?.accuracy ?: r.accuracy, durationMillis = lessonDone?.millis ?: r.durationMillis), streak = streakAfter.current,
             streakExtended = streakAfter.lastActive == today && streakBefore.lastActive != today,
             freezeEarned = streakAfter.freezes > streakBefore.freezes,
             freezesUsed = if (streakAfter.lastActive == today && streakBefore.lastActive != today) maxOf(0, streakBefore.freezes - streakAfter.freezes) else 0,
@@ -570,6 +595,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             levelTestPassed = passed, passMark = passMark, achievements = newAch.map { it.id },
             level = when (act) { is Activity.Lesson -> act.level; is Activity.LevelTest -> act.level; else -> null },
             before = stateBefore, after = stateAfter, todayXp = xpBefore + xp, goalXp = goal,
+            lessonId = (act as? Activity.Lesson)?.lessonId, parts = (act as? Activity.Lesson)?.parts ?: 1,
+            part = (act as? Activity.Lesson)?.let { if (lessonDone != null) it.parts else it.part.index + 1 } ?: 1,
         )
     }
 

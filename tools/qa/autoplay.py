@@ -76,7 +76,7 @@ def main(check_devices=True):
         nodes = dump()
         texts = [n["text"] for n in nodes if n["text"]]
         joined = " | ".join(texts)
-        if any(k in joined for k in ("complete!", "test passed", "Not quite yet")):
+        if any(k in joined for k in ("complete!", "test passed", "Not quite yet")) or re.search(r"Part \d+ of \d+ complete", joined):
             print("RESULT:", joined[:300])
             return
         if (c := find(nodes, "CONTINUE")):

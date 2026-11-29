@@ -6,7 +6,7 @@
 | Screens show old progress again | Path and level replayed from their own last visit (level screen: 0 %, after the reward page had shown 6 %) | They draw stored progress only (`PathParts`) |
 | An older reading could replace a newer one | Two background reads could finish in the other order | One reader at a time (`InOrder`) |
 | A placement could move back | Enrollment sync was newest-wins: a new phone at level 1 locked levels of an account placed at 4 | `start` is merged to the highest, in the app and the server; other fields stay newest-wins |
-| Lessons too long | Every item asked two or three times, checkpoints over the whole unit | `LessonSteps` (M4_SUBLEVELS.md) |
+| Lessons too long | Every item asked two or three times, checkpoints over the whole unit | first a step limit, replaced in M4.3b by lesson parts (M4_SUBLEVELS.md) |
 | Practising mistakes | It opened the mistake notebook: other items, 5 XP, changed the schedule, and showed a new result | `Activity.MistakePractice`: only the wrong questions; writes one counter (`pref` `mistake_practice`) and returns to the same result |
 | Blank page after the last reward page, or after quitting | The result and the session were cleared before the screen had faded out | The screen keeps what it showed until it has gone (`AppRoot`); pages cross-fade; reduced motion: no fade |
 | Locked conversations open | Only Practice and Home checked | Level screen, conversation screen and `startScenario` use the same rule |

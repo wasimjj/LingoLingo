@@ -48,7 +48,7 @@ import com.multilingo.app.data.Sentence
 import com.multilingo.app.data.Word
 import com.multilingo.app.domain.Grade
 import com.multilingo.app.domain.LessonSession
-import com.multilingo.app.domain.LessonSteps
+import com.multilingo.app.domain.LessonParts
 import com.multilingo.app.domain.SessionKind
 import com.multilingo.app.i18n.plural
 import com.multilingo.app.ui.soft.Muted
@@ -61,7 +61,12 @@ import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 import com.multilingo.app.domain.UserAnswer
+import com.multilingo.app.domain.StepStatus
+import com.multilingo.app.ui.Activity
 import com.multilingo.app.ui.AppViewModel
+import com.multilingo.app.ui.learn.Marker
+import com.multilingo.app.ui.learn.word
+import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.components.ButtonStyle
 import com.multilingo.app.ui.components.Centered
 import com.multilingo.app.ui.components.ChunkyButton
@@ -80,7 +85,7 @@ fun LessonScreen(vm: AppViewModel, session: LessonSession, onQuit: () -> Unit) {
     last[0] = now
     val (exercise, turn, grade, isRetry) = now
     val practice = session.kind == SessionKind.MISTAKES && vm.lastResult != null
-    var begun by rememberSaveable(session.lessonId) { mutableStateOf(false) }
+    var begun by rememberSaveable(session.lessonId, (vm.activity as? Activity.Lesson)?.part?.index) { mutableStateOf(false) }
     if (session.kind == SessionKind.LESSON && turn == 0 && !begun) return Intro(vm, session, onStart = { begun = true }, onQuit = onQuit)
     var pending by remember(turn) { mutableStateOf<UserAnswer?>(null) }
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
@@ -106,7 +111,9 @@ fun LessonScreen(vm: AppViewModel, session: LessonSession, onQuit: () -> Unit) {
         // Below the bar, not next to it: the combo used to take width from the bar, so the filled part jumped back and forth.
         Centered {
             Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
-                Text(plural(R.plurals.lesson_steps_left, session.stepsLeft, session.stepsLeft), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+                val act = vm.activity as? Activity.Lesson
+                val part = if (act != null && act.parts > 1) stringResource(R.string.part_of, act.part.index + 1, act.parts) + " · " else ""
+                Text(part + plural(R.plurals.lesson_steps_left, session.stepsLeft, session.stepsLeft), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
                 if (session.combo >= 3) Text(stringResource(R.string.lesson_combo, session.combo), color = app.streak, style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
@@ -174,15 +181,20 @@ private data class Shown(val exercise: Exercise, val turn: Int, val grade: Grade
 private fun Intro(vm: AppViewModel, session: LessonSession, onStart: () -> Unit, onQuit: () -> Unit) {
     val course = vm.active?.course ?: return
     val lesson = session.lessonId?.let(course::lesson) ?: return onStart()
-    val (words, sentences) = session.items.partition { it.kind == ItemKind.WORD }
+    val act = vm.activity as? Activity.Lesson
+    val (words, sentences) = (act?.part?.items(lesson.id) ?: session.items).partition { it.kind == ItemKind.WORD }
     BackHandler(onBack = onQuit)
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.padding(start = 4.dp, top = 8.dp)) { IconButton(onClick = onQuit) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_quit_lesson)) } }
         Centered(Modifier.weight(1f)) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
                 Text(lesson.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                if (act != null && act.parts > 1) SoftCard(gap = Spacing.s) {
+                    PartSteps(act.parts, vm.progress.openParts[lesson.id to act.parts].orEmpty(), act.part.index)
+                    Muted(stringResource(R.string.part_xp_later))
+                }
                 SoftCard {
-                    SoftHeading(stringResource(if (LessonSteps.teaches(lesson.kind)) R.string.lesson_intro_learn else R.string.lesson_intro_repeat))
+                    SoftHeading(stringResource(if (LessonParts.teaches(lesson.kind)) R.string.lesson_intro_learn else R.string.lesson_intro_repeat))
                     Muted(listOfNotNull(
                         words.size.takeIf { it > 0 }?.let { plural(R.plurals.lesson_words, it, it) },
                         sentences.size.takeIf { it > 0 }?.let { plural(R.plurals.lesson_sentences, it, it) },
@@ -196,6 +208,22 @@ private fun Intro(vm: AppViewModel, session: LessonSession, onStart: () -> Unit,
             }
         }
         Centered { SoftButton(stringResource(R.string.lesson_begin), onStart, Modifier.fillMaxWidth().padding(Spacing.l)) }
+    }
+}
+
+/** The parts of a lesson in order: done, now and later, each with its word. */
+@Composable
+internal fun PartSteps(parts: Int, done: Set<Int>, now: Int?) {
+    val c = LocalSoft.current
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        repeat(parts) { i ->
+            val st = when { i in done -> StepStatus.DONE; i == now -> StepStatus.CURRENT; else -> StepStatus.NEXT }
+            SoftRow(Modifier.semantics(mergeDescendants = true) {}, Spacing.s) {
+                (if (st == StepStatus.NEXT) StepStatus.LOCKED else st).Marker(i + 1, 0f, 28.dp)
+                Text(stringResource(R.string.part_number, i + 1), Modifier.weight(1f), style = SoftType.strong, color = if (st == StepStatus.NEXT) c.muted else c.text)
+                Text(st.word(), style = SoftType.label, color = when (st) { StepStatus.DONE -> c.done; StepStatus.CURRENT -> c.accent; else -> c.muted })
+            }
+        }
     }
 }
 

@@ -91,7 +91,7 @@ enum class RewardPage { RESULT, LEVEL, MILESTONES }
 
 fun rewardPages(s: ResultSummary): List<RewardPage> = buildList {
     add(RewardPage.RESULT)
-    if (s.level != null && s.levelTestPassed != false) add(RewardPage.LEVEL)
+    if (!s.partial && s.level != null && s.levelTestPassed != false) add(RewardPage.LEVEL)
     if (s.streakExtended || s.achievements.isNotEmpty()) add(RewardPage.MILESTONES)
 }
 
@@ -100,7 +100,7 @@ fun rewardPages(s: ResultSummary): List<RewardPage> = buildList {
  * works at once on every page. Back leaves straight away.
  */
 @Composable
-fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onPractise: () -> Unit) = SoftLayer(vm.profile.settings) {
+fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onPractise: () -> Unit, onNextPart: () -> Unit) = SoftLayer(vm.profile.settings) {
     val c = LocalSoft.current
     val pages = remember(summary) { rewardPages(summary) }
     var at by rememberSaveable { mutableIntStateOf(0) }
@@ -128,8 +128,11 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
         }
         Centered {
             Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
-                SoftButton(stringResource(R.string.action_continue), { if (at < pages.lastIndex) at++ else onContinue() }, Modifier.fillMaxWidth())
+                val next = page == RewardPage.RESULT && summary.partial
+                SoftButton(if (next) stringResource(R.string.part_continue, summary.part + 1) else stringResource(R.string.action_continue), {
+                    if (next) onNextPart() else if (at < pages.lastIndex) at++ else onContinue() }, Modifier.fillMaxWidth())
                 if (page == RewardPage.RESULT && offer > 0) QuietButton(plural(R.plurals.result_practise, offer, offer), onPractise, Modifier.fillMaxWidth())
+                if (next) QuietButton(stringResource(R.string.part_later), onContinue, Modifier.fillMaxWidth())
             }
         }
     }
@@ -166,6 +169,7 @@ private fun ResultPage(s: ResultSummary, course: Course?) {
             s.levelTestPassed == true -> stringResource(R.string.result_test_passed)
             s.levelTestPassed == false -> stringResource(R.string.result_test_failed)
             s.courseCompleted -> stringResource(R.string.result_course_complete)
+            s.partial -> stringResource(R.string.part_complete, s.part, s.parts)
             r.kind == SessionKind.LESSON -> stringResource(R.string.result_lesson_complete)
             r.kind == SessionKind.MISTAKES -> stringResource(R.string.result_review_complete)
             else -> stringResource(R.string.result_practice_complete)
@@ -186,11 +190,13 @@ private fun ResultPage(s: ResultSummary, course: Course?) {
     val xp by animateIntAsState(if (shown) s.xp else 0, if (LocalReduceMotion.current) snap() else tween(700), label = "xp")
     SoftCard {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            Figure(stringResource(R.string.result_xp_value, xp), stringResource(R.string.result_total_xp), c.warm, Modifier.weight(1f), stringResource(R.string.result_xp_value, s.xp))
+            if (!s.partial) Figure(stringResource(R.string.result_xp_value, xp), stringResource(R.string.result_total_xp), c.warm, Modifier.weight(1f), stringResource(R.string.result_xp_value, s.xp))
             Figure(stringResource(R.string.result_percent_value, r.accuracy), stringResource(R.string.result_accuracy), c.done, Modifier.weight(1f))
             Figure(formatDuration(r.durationMillis), stringResource(R.string.result_time), c.accent, Modifier.weight(1f))
         }
-        if (s.goalXp > 0) {
+        if (s.parts > 1) PartSteps(s.parts, (0 until s.part).toSet(), if (s.partial) s.part else null)
+        if (s.partial) Muted(stringResource(R.string.part_xp_later))
+        if (s.goalXp > 0 && !s.partial) {
             val before = (s.todayXp - s.xp).toFloat() / s.goalXp
             SoftProgress(if (shown) s.todayXp.toFloat() / s.goalXp else before, color = c.warm)
             Text(stringResource(if (s.goalJustReached) R.string.home_goal_reached else R.string.reward_today, s.todayXp, s.goalXp), style = SoftType.label,

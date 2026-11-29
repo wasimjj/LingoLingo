@@ -13,7 +13,8 @@ import com.multilingo.app.domain.ExerciseGenerator
 import com.multilingo.app.domain.GeneratorOptions
 import com.multilingo.app.domain.InOrder
 import com.multilingo.app.domain.LessonSession
-import com.multilingo.app.domain.LessonSteps
+import com.multilingo.app.domain.LessonParts
+import com.multilingo.app.domain.PartScore
 import com.multilingo.app.domain.NextStep
 import com.multilingo.app.domain.Progression
 import com.multilingo.app.domain.ProgressSnapshot
@@ -23,6 +24,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -57,33 +59,95 @@ class SublevelTest {
         assertEquals(1f, bar)
     }
 
-    @Test fun lessonsAreShortAndNothingTaughtIsLost() {
+    /** Every lesson of every course: the parts ask exactly what the whole lesson asks, and every kind of exercise is still there. */
+    @Test fun partsKeepEveryQuestionAndEveryKindOfExercise() {
         for (p in packs) {
             val course = PackAdapter.toCourse(listOf(p))
-            for (lv in p.levels) for (u in lv.units) {
-                val taught = HashSet<String>()
-                for (k in u.lessons) {
-                    val l = course.lesson(k.id)!!
-                    repeat(5) { seed ->
-                        val ex = ExerciseGenerator(course, Random(seed)).forLesson(l, GeneratorOptions(maxSteps = LessonSteps.budget(lv.ordinal)))
-                        assertEquals(k.id, LessonSteps.count(l, lv.ordinal), ex.size)
-                        assertTrue("${k.id}: ${ex.size}", ex.size <= 15)
-                        ex.forEach { ExerciseChecks.assertAcceptsOwnAnswer(k.id, it) }
-                        val covered = ex.flatMap { it.items }.toSet()
-                        if (l.words.size >= 3 && l.kind != LessonKind.SPEAKING && ex.size > l.words.size + l.sentences.size) assertEquals("${k.id}: matching", 1, ex.count { it is Exercise.MatchPairs })
-                        if (LessonSteps.teaches(k.kind)) {
-                            assertEquals(k.id, l.words.size + l.sentences.size, covered.size)
-                            taught += k.vocab + k.sentences
-                        } else assertEquals("${k.id}: an item twice before another once", minOf(ex.size, l.words.size + l.sentences.size),
-                            ex.filter { it !is Exercise.MatchPairs }.flatMap { it.items }.toSet().size)
-                    }
+            for (lv in p.levels) for (u in lv.units) for (k in u.lessons) {
+                val l = course.lesson(k.id)!!
+                val parts = LessonParts.of(l, lv.ordinal)
+                assertEquals(parts, LessonParts.of(l, lv.ordinal))
+                assertEquals(k.id, l.words.indices.toList(), parts.flatMap { it.words }.sorted())
+                assertEquals(k.id, l.sentences.indices.toList(), parts.flatMap { it.sentences }.sorted())
+                val whole = ExerciseGenerator(course, Random(1)).forLesson(l)
+                val split = parts.indices.map { ExerciseGenerator(course, Random(1)).forLesson(l, GeneratorOptions(), parts, it) }
+                split.forEachIndexed { i, ex ->
+                    assertEquals("${k.id} part $i", LessonParts.count(l, parts, i), ex.size)
+                    assertTrue("${k.id} part $i: ${ex.size}", ex.size in 1..18)
+                    if (LessonParts.teaches(k.kind)) assertTrue(k.id, parts[i].items(l.id).size <= LessonParts.items(lv.ordinal))
+                    ex.forEach { ExerciseChecks.assertAcceptsOwnAnswer(k.id, it) }
                 }
-                assertTrue(u.id, taught.containsAll(u.newVocab + u.newSentences))
+                val all = split.flatten()
+                assertEquals(k.id, whole.map { it::class }.toSet(), all.map { it::class }.toSet())
+                assertTrue("${k.id}: matching", l.words.size < 3 || l.kind == LessonKind.SPEAKING || all.any { it is Exercise.MatchPairs })
+                fun perItem(e: List<Exercise>) = e.filter { it !is Exercise.MatchPairs && !(it is Exercise.SelectTranslation && !it.fromTarget) }
+                    .map { it.items.single() to it::class }.groupingBy { it }.eachCount()
+                assertEquals("${k.id}: a question was lost", perItem(whole), perItem(all))
+                assertTrue(all.size >= whole.size)
             }
         }
     }
 
-    @Test fun lengthGrowsWithTheLevel() = assertEquals(listOf(10, 11, 12, 13, 14, 15, 15), (1..7).map(LessonSteps::budget))
+    @Test fun partsGrowWithTheLevel() {
+        assertEquals(listOf(6, 7, 8, 9, 10, 15, 15), listOf(1, 2, 3, 4, 5, 10, 20).map(LessonParts::items))
+        val course = PackAdapter.toCourse(listOf(packs[0]))
+        assertEquals(2, LessonParts.of(course.lesson("fr.l01.u1.k1")!!, 1).size)
+        assertEquals(3, LessonParts.of(course.lesson("fr.l01.u1.k3")!!, 1).size)
+        assertEquals("a short lesson stays whole", 1, LessonParts.of(course.lesson("fr.l01.u2.k4")!!, 1).size)
+    }
+
+    private fun repo(store: InMemoryRecordStore = InMemoryRecordStore()) = ProgressRepo(store, clock = { 1L }, today = { day })
+    private val id = "fr.l01.u1.k1"
+    private fun part(r: ProgressRepo, i: Int, of: Int = 2, right: Int = 5, total: Int = 5) = r.finishLessonPart("fr", id, of, i, PartScore(right, total, 1000), false, "Lesson")
+
+    @Test fun xpComesOnceWithTheLastPart() {
+        val store = InMemoryRecordStore()
+        assertNull(part(repo(store), 0))
+        assertEquals(0, repo(store).totalXp())
+        assertTrue("no activity, no completion yet", repo(store).xpByDay().isEmpty() && repo(store).courseState("fr").completedLessons.isEmpty())
+        assertEquals(mapOf((id to 2) to setOf(0)), repo(store).openParts("fr")) // a new reader, as after the app was closed
+        assertNull("the same part again", part(repo(store), 0, right = 0))
+        val done = part(repo(store), 1)!!
+        assertEquals(listOf(100, 15, 15, 2000), listOf(done.accuracy, done.xp, repo(store).totalXp(), done.millis.toInt()))
+        assertEquals(setOf(id), repo(store).courseState("fr").completedLessons)
+        assertTrue(repo(store).openParts("fr").isEmpty())
+        // The same lesson again: no XP, best accuracy kept, the streak still counts the day.
+        part(repo(store), 0, right = 0); assertEquals(0, part(repo(store), 1, right = 0)!!.xp)
+        assertEquals(15, repo(store).totalXp())
+        assertEquals(100, repo(store).lessonBest("fr", id))
+        assertEquals(1, repo(store).stats().lessonsCompleted)
+    }
+
+    @Test fun accuracyIsTheFirstAnswersOfAllParts() {
+        val r = repo()
+        part(r, 0, right = 3); part(r, 0, right = 5)
+        val done = part(r, 1, right = 5)!!
+        assertEquals(80, done.accuracy); assertEquals(10, done.xp); assertEquals(80, r.lessonBest("fr", id))
+    }
+
+    @Test fun aLessonFinishedBeforePartsExistedStaysFinished() {
+        val store = InMemoryRecordStore()
+        repo(store).completeLesson("fr", id, 90); repo(store).addXp("fr", 10, "Lesson")
+        assertTrue(repo(store).openParts("fr").isEmpty())
+        part(repo(store), 0)
+        assertTrue("begun again, still complete", id in repo(store).courseState("fr").completedLessons)
+        assertEquals(0, part(repo(store), 1)!!.xp)
+        assertEquals(10, repo(store).totalXp())
+    }
+
+    @Test fun partsOfAnOlderCutDoNotCount() {
+        val r = repo()
+        part(r, 0, of = 3)
+        assertTrue(r.parts("fr", id, 2).isEmpty())
+    }
+
+    @Test fun aDayWithOnlyARepeatKeepsTheStreak() {
+        var d = day
+        val r = ProgressRepo(InMemoryRecordStore(), clock = { 1L }, today = { d })
+        part(r, 0); part(r, 1)
+        d = d.plusDays(1); part(r, 0); part(r, 1)
+        assertEquals(2, r.streak().current)
+    }
 
     /** Every lesson and test of the course in order, each lesson also repeated badly, with a "restart" and a second device. */
     @Test fun progressNeverMovesBack() {
@@ -142,7 +206,7 @@ class SublevelTest {
     @Test fun eightyPercentStaysEightyAfterMistakePractice() {
         val course = PackAdapter.toCourse(listOf(packs[0]))
         val gen = ExerciseGenerator(course, Random(3))
-        val s = LessonSession(SessionKind.LESSON, "fr", "fr.l01.u1.k1", gen.forLesson(course.lesson("fr.l01.u1.k1")!!, GeneratorOptions(maxSteps = 10)))
+        val s = LessonSession(SessionKind.LESSON, "fr", "fr.l01.u1.k1", gen.forLesson(course.lesson("fr.l01.u1.k1")!!).take(10))
         assertEquals(10, s.size)
         val asked = ArrayList<Exercise>()
         val plain = { n: Int -> n == 1 || n == 3 }

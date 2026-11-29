@@ -78,6 +78,8 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                     Text(stringResource(R.string.reward_level, position.levelNumber, position.level.title), style = SoftType.label, color = c.accent)
                     Text(next.lessonTitle ?: stringResource(R.string.home_level_test, position.levelNumber), style = SoftType.title, color = c.text)
                     val unit = position.unit
+                    val (parts, partsDone) = position.lesson?.let { vm.lessonParts(it.id, position.levelNumber) } ?: (emptyList<Any>() to emptySet())
+                    if (partsDone.isNotEmpty()) Text(stringResource(R.string.part_of, partsDone.size + 1, parts.size), style = SoftType.label, color = c.accent)
                     if (unit != null) Muted(unit.title + " · " + stringResource(R.string.course_where, position.unitNumber, position.lessonNumber, unit.lessons.size))
                     else Muted(stringResource(R.string.home_level_test_body))
                 }

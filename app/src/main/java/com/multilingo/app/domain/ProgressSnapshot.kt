@@ -37,6 +37,8 @@ data class ProgressSnapshot(
     val todayLessons: Int = 0,
     val todayItems: Int = 0,
     val enrolled: Int = 0,
+    /** Parts done of lessons that are not finished: (lesson id, number of parts) to part positions. */
+    val openParts: Map<Pair<String, Int>, Set<Int>> = emptyMap(),
 ) {
     companion object {
         fun of(repo: ProgressRepo, courseId: String?, today: LocalDate): ProgressSnapshot {
@@ -51,7 +53,7 @@ data class ProgressSnapshot(
             return base.copy(
                 courseState = repo.courseState(courseId), mistakes = repo.mistakes(courseId),
                 dueCount = Srs.dueQueue(cards, today).size, scenarios = repo.scenarios(courseId),
-                cards = cards.associateBy { it.itemId }, lessonBest = repo.lessonBests(courseId),
+                cards = cards.associateBy { it.itemId }, lessonBest = repo.lessonBests(courseId), openParts = repo.openParts(courseId),
             )
         }
     }

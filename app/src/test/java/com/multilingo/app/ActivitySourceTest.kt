@@ -18,7 +18,7 @@ class ActivitySourceTest {
     private val day = LocalDate.of(2026, 11, 29)
     private val store = InMemoryRecordStore()
     private val repo = ProgressRepo(store, clock = { 5 }, today = { day })
-    private val all = LessonKind.entries.map { Activity.Lesson(1, "fr.l01.u1.k1", it) } + listOf(Activity.LevelTest(1), Activity.DailyReview, Activity.Mistakes)
+    private val all = LessonKind.entries.map { Activity.Lesson(1, "fr.l01.u1.k1", it, com.multilingo.app.domain.LessonPart(0, emptyList(), emptyList()), 1) } + listOf(Activity.LevelTest(1), Activity.DailyReview, Activity.Mistakes)
     private fun source(key: String) = store.get("xp", key)!!.data.getString("source")
 
     @Test fun newRecordsCarryTheRightType() {

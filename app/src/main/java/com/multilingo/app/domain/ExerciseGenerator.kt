@@ -16,24 +16,7 @@ data class GeneratorOptions(
     val maxReviewItems: Int = 10,
     /** Include speaking exercises (needs a speech recognizer on the device). */
     val speaking: Boolean = true,
-    /** The most steps a lesson may take (see [LessonSteps]). */
-    val maxSteps: Int = Int.MAX_VALUE,
 )
-
-/** How long a lesson is: 10 steps in level 1, one more per level, 15 at most. */
-object LessonSteps {
-    fun budget(level: Int) = (9 + level).coerceAtMost(15)
-
-    /** Lessons that introduce content always ask every item once; the others only repeat, so they may take a sample. */
-    fun teaches(kind: LessonKind) = kind == LessonKind.LEARN || kind == LessonKind.PRACTICE || kind == LessonKind.SPEAKING
-
-    fun count(l: Lesson, level: Int): Int {
-        val w = l.words.size
-        val s = l.sentences.size
-        val full = if (l.kind == LessonKind.SPEAKING) 2 * s + w else w + (if (w >= 3) 1 else 0) + 2 * s + minOf(2, w)
-        return minOf(full, if (teaches(l.kind)) maxOf(budget(level), w + s) else budget(level))
-    }
-}
 
 /**
  * Comparison forms of a course's texts, worked out once and shared by every generator of that course. Before this, each
@@ -65,37 +48,27 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
 
     private val allSentences: List<Sentence> get() = texts.allSentences
 
-    fun forLesson(lesson: Lesson, options: GeneratorOptions = GeneratorOptions()): List<Exercise> = shorten(lesson, full(lesson, options), options.maxSteps)
-
-    /** Keeps the order. Every item keeps one question before any item gets a second one. */
-    private fun shorten(lesson: Lesson, all: List<Exercise>, max: Int): List<Exercise> {
-        if (all.size <= max) return all
-        val single = all.indices.filter { all[it] !is Exercise.MatchPairs }
-        val first = (if (lesson.kind == LessonKind.LISTENING) single.sortedBy { all[it] !is Exercise.ListenTap } else single).distinctBy { all[it].items.single() }
-        val keep = if (LessonSteps.teaches(lesson.kind)) first else {
-            val (words, sentences) = first.shuffled(random).partition { all[it].items.single().kind == ItemKind.WORD }
-            val s = sentences.take(maxOf(max / 2, max - words.size))
-            s + words.take(max - s.size)
-        }
-        // Matching first: it repeats the most words in one step.
-        val more = (all.indices - keep.toSet()).sortedBy { all[it] !is Exercise.MatchPairs }
-        val kept = (keep + more.take(maxOf(0, max - keep.size))).toSet()
-        return all.filterIndexed { i, _ -> i in kept }
+    /** The whole lesson, or one of its [parts]: the same questions, about the words and sentences of that part only. */
+    fun forLesson(lesson: Lesson, options: GeneratorOptions = GeneratorOptions(), parts: List<LessonPart> = emptyList(), at: Int = 0): List<Exercise> {
+        val part = parts.getOrNull(at) ?: LessonPart(0, lesson.words.indices.toList(), lesson.sentences.indices.toList())
+        val match = if (parts.isEmpty()) part.words.take(5).takeIf { part.words.size >= 3 }.orEmpty() else LessonParts.matchWords(parts, at)
+        return full(lesson, options, part, match)
     }
 
     /** A full lesson: introduce each word, match pairs, then sentence work in a mixed order. */
-    private fun full(lesson: Lesson, options: GeneratorOptions): List<Exercise> {
-        if (lesson.kind == LessonKind.SPEAKING) return forSpeaking(lesson, options)
+    private fun full(lesson: Lesson, options: GeneratorOptions, part: LessonPart, match: List<Int>): List<Exercise> {
+        if (lesson.kind == LessonKind.SPEAKING) return forSpeaking(lesson, options, part)
         val intro = ArrayList<Exercise>()
-        val wordRefs = lesson.words.indices.map { ItemRef(lesson.id, ItemKind.WORD, it) }
-        wordRefs.forEachIndexed { i, ref ->
-            val w = lesson.words[i]
+        val wordRefs = part.words.map { ItemRef(lesson.id, ItemKind.WORD, it) }
+        wordRefs.forEach { ref ->
+            val w = lesson.words[ref.index]
             intro += if (w.emoji != null) pictureSelect(ref, w) ?: selectTranslation(ref, w, fromTarget = true)
             else selectTranslation(ref, w, fromTarget = true)
         }
         val practice = ArrayList<Exercise>()
-        if (lesson.words.size >= 3) practice += matchPairs(wordRefs.zip(lesson.words).take(5))
-        lesson.sentences.forEachIndexed { i, s ->
+        if (match.isNotEmpty()) practice += matchPairs(match.map { ItemRef(lesson.id, ItemKind.WORD, it) to lesson.words[it] })
+        part.sentences.forEach { i ->
+            val s = lesson.sentences[i]
             val ref = ItemRef(lesson.id, ItemKind.SENTENCE, i)
             practice += wordBank(ref, s, buildTarget = true)
             practice += when (i % 3) {
@@ -105,7 +78,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
             }
         }
         // Two reverse checks on random words of this lesson.
-        wordRefs.zip(lesson.words).shuffled(random).take(2).forEach { (ref, w) ->
+        wordRefs.map { it to lesson.words[it.index] }.shuffled(random).take(2).forEach { (ref, w) ->
             practice += selectTranslation(ref, w, fromTarget = false)
         }
         return intro + practice.shuffled(random)
@@ -115,14 +88,16 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
      * Speaking lessons: say each sentence (when speech recognition is available), each followed by a
      * written check of the same sentence so the lesson still teaches if speaking is skipped.
      */
-    private fun forSpeaking(lesson: Lesson, options: GeneratorOptions): List<Exercise> {
+    private fun forSpeaking(lesson: Lesson, options: GeneratorOptions, part: LessonPart): List<Exercise> {
         val out = ArrayList<Exercise>()
-        lesson.sentences.forEachIndexed { i, s ->
+        part.sentences.forEach { i ->
+            val s = lesson.sentences[i]
             val ref = ItemRef(lesson.id, ItemKind.SENTENCE, i)
             if (options.speaking) out += Exercise.Speak(ref, s.target, s.native, s.acceptedTarget)
             out += if (options.listening && i % 2 == 0) listenTap(ref, s) else wordBank(ref, s, buildTarget = true)
         }
-        lesson.words.forEachIndexed { i, w ->
+        part.words.forEach { i ->
+            val w = lesson.words[i]
             val ref = ItemRef(lesson.id, ItemKind.WORD, i)
             if (options.speaking) out += Exercise.Speak(ref, w.target, w.native, listOf(w.target))
         }

@@ -14,6 +14,7 @@ import com.multilingo.app.data.records.RecordSync
 import com.multilingo.app.data.records.RecordSyncResult
 import com.multilingo.app.data.records.V1Map
 import com.multilingo.app.net.ApiClient
+import com.multilingo.app.domain.PartScore
 import com.multilingo.app.net.Session
 import com.multilingo.app.net.TokenStore
 import kotlinx.coroutines.runBlocking
@@ -114,6 +115,22 @@ class RecordSyncTest {
         phone.syncNow(); tablet.syncNow(); phone.syncNow()
         assertEquals(95, phone.repo.lessonBest("fr", "fr.l01.u1.k2"))
         assertEquals(95, tablet.repo.lessonBest("fr", "fr.l01.u1.k2"))
+    }
+
+    /** Parts finished on two phones add up, and both completing the lesson offline award its XP once. */
+    @Test fun partsAddUpAcrossDevicesAndXpIsAwardedOnce() {
+        fun part(d: Device, i: Int) = d.repo.finishLessonPart("fr", "x", 2, i, PartScore(4, 5, 1), false, "Lesson")
+        val phone = Device(1_000); val tablet = Device(2_000)
+        part(phone, 0); phone.syncNow(); tablet.syncNow()
+        assertEquals(setOf(0), tablet.repo.parts("fr", "x", 2).keys)
+        tablet.clock = 3_000; phone.clock = 3_000
+        assertEquals(10, part(tablet, 1)!!.xp); assertEquals(10, part(phone, 1)!!.xp) // both offline
+        repeat(2) { tablet.syncNow(); phone.syncNow() }
+        for (d in listOf(phone, tablet)) {
+            assertEquals(10, d.repo.totalXp())
+            assertEquals(setOf("x"), d.repo.courseState("fr").completedLessons)
+            assertTrue(d.repo.openParts("fr").isEmpty())
+        }
     }
 
     /** A new phone starts at level 1 and signs in: the levels the account had opened stay open, on both devices. */

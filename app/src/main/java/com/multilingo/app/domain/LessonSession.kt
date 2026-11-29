@@ -20,6 +20,8 @@ data class SessionResult(
     val mastered: Set<ItemRef>,
     /** Exactly the questions that cost accuracy. Later tries never add or remove one. */
     val mistakes: List<FirstMistake> = emptyList(),
+    val firstTryCorrect: Int = 0,
+    val firstTryTotal: Int = 0,
 ) {
     /** How many questions mistake practice asks (see ExerciseGenerator.forMistakes). */
     val questionsToPractise: Int get() = mistakes.filter { it.exercise !is Exercise.MatchPairs }.let { same ->
@@ -136,6 +138,8 @@ class LessonSession(
             missed = missed.toSet(),
             mastered = (seenCorrect - missed).toSet(),
             mistakes = firstMistakes.toList(),
+            firstTryCorrect = firstTryCorrect,
+            firstTryTotal = firstTryTotal,
         )
     }
 }
