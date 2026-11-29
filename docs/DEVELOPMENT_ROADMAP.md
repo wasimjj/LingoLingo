@@ -169,8 +169,12 @@ approval of the comparison sheet.
 ### M4 — Stability, characters and UI redesign
 
 - M4.0 stability: done; cause, fixes and evidence in `M4_STABILITY.md`. M3+ Phase 2 (FSRS) stays paused; outcomes still await review.
-- M4.1 design system and seven previews: ready for the owner's review (`M4_DESIGN.md`). Not used by any screen until approved. FSRS stays paused for all of M4.
-- M4.2 characters · M4.3 path and progress · M4.4 screens · M4.5 QA: not started.
+- M4.1 design system: approved 2026-11-29. Reward pages and phone fixes done.
+- M4.2 characters: David plays Marc (roles are data), Kami's visible wave, vocabulary labels. Done.
+- Daily goal and Home: done, waiting for the owner's visual review (`DAILY_GOAL.md`).
+- Shared components and theme on every screen: done.
+- Next, after that review: M4.3 path and level screens, M4.4 lesson, vocabulary, tutor, profile; M4.5 QA.
+- FSRS Phase 2 stays paused for all of M4. The 51 outcomes stay drafts.
 
 ## Dependencies
 

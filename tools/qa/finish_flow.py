@@ -1,7 +1,7 @@
 """Leaving a session must land on a drawn screen, never on a blank one (phone report of 2026-11-29).
 
 Same protections as stability.py. Checks the page itself before touching any tab, because tapping a tab would repair it.
-    python tools/qa/finish_flow.py <apk> [--full]     --full also plays a review and a lesson through the reward pages
+    python tools/qa/finish_flow.py <apk> [--full]     --full also plays a review and a lesson through the reward pages; --lesson only the lesson
 """
 import subprocess
 import sys
@@ -43,7 +43,7 @@ def main():
         bad += b
         print(f"{name}: {'BLANK' if b else 'ok'}", flush=True)
 
-    for i in range(3):
+    for i in range(0 if "--lesson" in sys.argv else 3):
         r = fresh()
         r.tap("Start lesson", scroll=2); time.sleep(2); r.back(); r.tap("Quit")
         report(f"quit lesson {i + 1}", blank())
@@ -54,8 +54,8 @@ def main():
         x, y = (n["b"][0] + n["b"][2]) // 2, (n["b"][1] + n["b"][3]) // 2
         st.adb("shell", f"if {st.FOCUS}; then input tap {x} {y} & input tap {x} {y} & input tap {x} {y}; wait; fi")
         report("triple tap on Back", blank())
-    if "--full" in sys.argv:
-        for what in ("Review now", "Start lesson"):
+    if "--full" in sys.argv or "--lesson" in sys.argv:
+        for what in ("Start lesson",) if "--lesson" in sys.argv else ("Review now", "Start lesson"):
             r = fresh()
             r.tap(what, scroll=2); time.sleep(2)
             if not co.play(r):

@@ -1,6 +1,8 @@
 # M4.1 — "Soft" design system and screen previews
 
-**Status: proposed, waiting for the owner's approval.** Only the reward pages use it; `SoftThemeTest` fails if another screen does.
+**Status: approved by the owner on 2026-11-29** (the reward pages are the reference). The theme and the shared components carry it to every
+screen; Home, Daily goal and Conversation are rebuilt with it. See `DAILY_GOAL.md`. Path, level, lesson, vocabulary and tutor layouts follow in
+M4.3 and M4.4.
 Screenshots are real Compose UI from the emulator (GPU rendering): [overview](design-preview/m4/overview.jpg) ·
 [design system](design-preview/m4/system.jpg) · [states and accessibility](design-preview/m4/variants.jpg).
 
@@ -51,8 +53,9 @@ After a session: **result** (XP, accuracy, time, today's goal), **progress** (le
 comes next) and, only when there is something new, **milestones** (streak, achievements). They display what was already saved and
 award nothing; Continue works at once. `ui/lesson/ResultScreen.kt`, `tools/qa/finish_flow.py`.
 
-## Open points for M4.2
+## M4.2 decisions
 
-- The café scenario's waiter is called Marc in the content; the preview shows David. Rename, or let David play Marc.
-- Kami's raised arms are hidden behind the large head, so a wave reads weakly. Needs a small rig change, with approval.
-- The vocabulary states New, Learning, Review and Strong need FSRS (paused). Until then the app knows only learning and learned.
+- Done: David plays Marc. Who plays whom is data (`assets/character-roles.json`); scenarios keep their own names, and a character can play many people.
+- Done: Kami's raised arms are longer and drawn in front of the head. Hanging arms, face and body are as approved.
+- Done: the labels Learning and Learned (`MemoryLabel`) are display only. Cards keep their full state for the planned FSRS states.
+- Open: everyone else in the conversations has no portrait until the owner assigns a character.
