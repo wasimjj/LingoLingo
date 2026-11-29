@@ -56,4 +56,4 @@ New XP events store `Lesson`, `LevelTest`, `DailyReview`, `Mistakes` or `scenari
 ## Open
 
 - Level 2 unit 1 says "From zero to thirty"; the content does not teach all of it. Unchanged.
-- Character roles: proposed in `character-roles-review.html`; only David as Marc is applied.
+- Character roles: approved by the owner and applied to all 30 conversations (`character-roles.json`).

@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -215,7 +216,7 @@ private fun PictureSelectView(vm: AppViewModel, ex: Exercise.PictureSelect, turn
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(opt.emoji, style = MaterialTheme.typography.displayMedium, modifier = Modifier.semantics { contentDescription = "" })
-                    Text(opt.target, style = MaterialTheme.typography.titleMedium)
+                    Text(opt.target, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -326,7 +327,7 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
                 OptionCard(state, onClick = {
                     if (grade == null && i !in matched) { leftSel = i; vm.speak(ex.pairs[i].first); tryMatch() }
                 }, modifier = Modifier.weight(1f).fillMaxHeight().semantics { selected = leftSel == i }) {
-                    Text(ex.pairs[i].first, style = MaterialTheme.typography.titleMedium)
+                    Text(ex.pairs[i].first, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                 }
                 val j = ex.rightOrder[row]
                 val right = when {
@@ -338,7 +339,7 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
                 OptionCard(right, onClick = {
                     if (grade == null && j !in matched) { rightSel = j; tryMatch() }
                 }, modifier = Modifier.weight(1f).fillMaxHeight().semantics { selected = rightSel == j }) {
-                    Text(ex.pairs[j].second, style = MaterialTheme.typography.titleMedium)
+                    Text(ex.pairs[j].second, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                 }
             }
         }

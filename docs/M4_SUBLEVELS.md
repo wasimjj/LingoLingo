@@ -5,7 +5,7 @@
 A lesson used to ask about everything in it, most things two or three times: up to 49 questions in a checkpoint. Now a lesson has a step budget
 (`LessonSteps`): 10 in level 1, one more per level, 15 at most.
 
-- Lessons that introduce content (learn, practice, speaking) still ask every word and sentence at least once; only second questions are dropped.
+- Lessons that introduce content (learn, practice, speaking) still ask every word and sentence at least once; only second questions are dropped. Matching is kept whenever there is room.
 - Listening, review and checkpoint lessons introduce nothing new. They ask a random, balanced sample; repeating the lesson draws another one.
 - Level tests are unchanged (up to 20 items and one matching exercise). A wrong answer still comes back later in the lesson, up to two times.
 

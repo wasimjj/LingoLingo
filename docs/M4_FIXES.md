@@ -12,7 +12,8 @@
 | Locked conversations open | Only Practice and Home checked | Level screen, conversation screen and `startScenario` use the same rule |
 | Alignment | Insets of 8 to 24 dp side by side; pictures only for some rows; match columns of different height | 16 dp margin, 16 dp inside cards, same picture slot on every row, match rows level |
 
-The owner's alignment screenshot has not been received, so the alignment is **not** checked against it.
+The owner's screenshot (matching exercise) is checked: rows level, same width and height, wrapped text centred
+([light, dark, small with large text](design-preview/m4/m43fix-match.jpg)).
 
 The QA harness for all of this is `tools/qa/m43_fixes.py` (read-only emulator, own app id). Frames:
 [before](design-preview/m4/m43fix-before-reward-light.jpg), [after](design-preview/m4/m43fix-after-reward-light.jpg),

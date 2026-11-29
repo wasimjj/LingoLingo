@@ -200,7 +200,7 @@ def eighty(db):
     ma.launch()
     st.Run().tap("Start lesson", scroll=2)
     time.sleep(1.5)
-    check(press("Start", wait=4) or True, "lesson started")
+    check(press("Start", wait=4), "lesson started")
     miss(2)
     play()
     keep("eighty-result")
@@ -318,6 +318,60 @@ def looks(db):
         time.sleep(2)
 
 
+class Found(Exception):
+    pass
+
+
+def match(db):
+    """The owner's screenshot: the matching exercise of "Please and thank you". Both sides level, equal heights, text centred."""
+    def until():
+        out = dump()
+        if any(n["text"] == "Tap the matching pairs" for n in out):
+            raise Found
+        return out
+    items = []
+    for name, theme, size, font in (("light", "light", None, "1.0"), ("dark", "dark", None, "1.0"), ("small large text", "light", "720x1280", "1.3")):
+        if size:
+            st.adb("shell", "wm", "size", size); st.adb("shell", "wm", "density", "320")
+        st.adb("shell", "settings", "put", "system", "font_scale", font); time.sleep(2)
+        db.write(mq.course(extra=1, theme=theme, listening=False)); ma.launch()
+        mq.R().tap("Start lesson", scroll=4); time.sleep(1.5); press("Start", wait=4)
+        autoplay.adb, autoplay.dump = mq.guarded_adb, until
+        sys.argv = ["autoplay", str(st.ROOT / "content-packs/build/fr-en-s01.json"), "200"]
+        for _ in range(8):
+            try:
+                autoplay.main(check_devices=False)
+                break
+            except Found:
+                break
+            except StopIteration:
+                time.sleep(1)
+        time.sleep(1)
+        items.append((f"match · {name}", keep("match-" + name.replace(" ", "-"))))
+        bar_bottom = max((n["b"][3] for n in st.nodes() if n["t"] == "Tap the matching pairs"), default=0)
+        cards = [n["b"] for n in st.nodes() if n["c"] and n["b"][1] > bar_bottom]
+        half = mq.wh()[0] / 2
+        left, right = [sorted(b for b in cards if cond(b)) for cond in (lambda b: b[2] <= half, lambda b: b[0] >= half)]
+        left.sort(key=lambda b: b[1]); right.sort(key=lambda b: b[1])
+        print("  left ", [(b[1], b[3]) for b in left]); print("  right", [(b[1], b[3]) for b in right])
+        check(len(left) >= 4 and [(b[1], b[3]) for b in left] == [(b[1], b[3]) for b in right], f"{name}: rows level, same height")
+        check(len({b[2] - b[0] for b in left + right}) <= 1, f"{name}: all cards equally wide")
+        st.adb("shell", "wm", "size", "reset"); st.adb("shell", "wm", "density", "reset"); st.adb("shell", "settings", "put", "system", "font_scale", "1.0"); time.sleep(2)
+    mp.sheet("m43fix-match", items, .4)
+
+
+def faces(db):
+    items = []
+    for lv, title in ((4, "Eating and shopping"), (5, "Getting around")):
+        mq.open_(db, mq.course(start=5, theme="light" if lv == 4 else "dark"), "Learn", f"Level {lv} · {title}")
+        to("Real-life conversations"); mq.swipe(.35)
+        items.append((f"level {lv}", keep(f"faces-{lv}")))
+    mq.open_(db, mq.course(start=5), "Practice", "Ordering a meal")
+    items.append(("Ordering a meal", keep("faces-meal")))
+    check("The situation" in texts(), "conversation opens")
+    mp.sheet("m43fix-faces", items, .36)
+
+
 def empty(im):
     """Share of the screen that is one flat colour: a blank page is nearly 1. (Status bar cut off.)"""
     small = im.crop((0, 150, im.width, im.height - 200)).resize((90, 160)).convert("RGB")
@@ -424,7 +478,7 @@ def main():
     for w in want:
         print(f"== {LABEL} {w}", flush=True)
         try:
-            {"bar": bar, "chain": chain, "eighty": eighty, "talks": talks, "looks": looks, "leave": leave, "release": release}[w](db)
+            {"bar": bar, "chain": chain, "eighty": eighty, "talks": talks, "looks": looks, "leave": leave, "release": release, "match": match, "faces": faces}[w](db)
         except (st.Blocked, StopIteration, KeyError) as e:
             check(False, f"{w} stopped: {e!r} {texts()[:12]}")
     log = st.adb("logcat", "-d")

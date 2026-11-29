@@ -1,37 +1,37 @@
-# PROPOSAL, not used by the app. Who could play whom in the conversations; the app reads only app/src/main/assets/character-roles.json.
+# APPROVED by the owner. Not read by the app. Who plays whom in the conversations; the app reads only app/src/main/assets/character-roles.json.
 # Review page: tools/content/roles.py writes docs/character-roles-review.html
 # cast: the proposed character · why: one reason · group: the situation
 roles:
   - {scenario: fr.sc.cafe-coffee, who: waiter, cast: david, approved: true, why: "Already approved."}
-  - {scenario: fr.sc.restaurant-table, who: host, cast: sarah, why: "Greets guests; a different face from the waiter."}
-  - {scenario: fr.sc.restaurant-order, who: waiter, cast: james, why: "Paul appears twice and must stay the same face. Not David, who is Marc."}
-  - {scenario: fr.sc.restaurant-bill, who: waiter, cast: james, why: "The same Paul as in Ordering a meal."}
-  - {scenario: fr.sc.wrong-order, who: waitress, cast: tina, why: "Another restaurant, so a new face."}
-  - {scenario: fr.sc.bakery, who: baker, cast: sarah, why: "Warm, everyday contact."}
-  - {scenario: fr.sc.market-fruit, who: seller, cast: david, why: "Jean is chatty and experienced. David is much older than the other salespeople."}
-  - {scenario: fr.sc.supermarket-help, who: employee, cast: tina, why: "A shop assistant on the floor."}
-  - {scenario: fr.sc.clothes-size, who: assistant, cast: tina, why: "Camille, the salesperson in the clothes shop."}
-  - {scenario: fr.sc.return-item, who: cashier, cast: james, why: "Thomas works at the till, apart from Camille."}
-  - {scenario: fr.sc.lost-way, who: shopkeeper, cast: david, why: "A calm, reassuring face at night."}
-  - {scenario: fr.sc.meet-neighbour, who: claire, cast: sarah, why: "The first conversation of the course: an open, friendly face."}
-  - {scenario: fr.sc.first-class, who: teacher, cast: david, why: "Monsieur Bernard, the experienced teacher."}
-  - {scenario: fr.sc.phone-number-exchange, who: lea, cast: tina, why: "A young classmate."}
-  - {scenario: fr.sc.party-introductions, who: hugo, cast: james, why: "Hugo is 25 and relaxed. Lucas is a child and does not fit."}
-  - {scenario: fr.sc.ask-directions-station, who: passerby, cast: sarah, why: "A passer-by; not the station staff."}
-  - {scenario: fr.sc.train-ticket, who: agent, cast: james, why: "At the counter. Tina is the agent on the platform."}
-  - {scenario: fr.sc.train-delayed, who: agent, cast: tina, why: "A different colleague from the ticket counter."}
-  - {scenario: fr.sc.bus-driver, who: driver, cast: david, why: "An experienced driver."}
-  - {scenario: fr.sc.taxi, who: driver, cast: sarah, why: "Not the bus driver's face."}
-  - {scenario: fr.sc.hotel-check-in, who: receptionist, cast: sarah, why: "Amélie, the day receptionist. Each hotel employee has a different face."}
-  - {scenario: fr.sc.hotel-towels, who: reception, cast: james, why: "The night receptionist of the same hotel."}
-  - {scenario: fr.sc.hotel-problem-room, who: manager, cast: tina, why: "Madame Diallo, the manager of the same hotel."}
-  - {scenario: fr.sc.doctor-appointment, who: secretary, cast: tina, why: "The person on the phone is the secretary, not the doctor."}
-  - {scenario: fr.sc.pharmacy, who: pharmacist, cast: james, why: "Monsieur Lefèvre. Keeps David free for a doctor later."}
-  - {scenario: fr.sc.bank-account, who: advisor, cast: james, why: "Monsieur Petit, formal."}
-  - {scenario: fr.sc.job-interview-basics, who: recruiter, cast: tina, why: "Madame Garnier, the interviewer. Not Sarah, who is the colleague at work."}
-  - {scenario: fr.sc.colleague-first-day, who: colleague, cast: sarah, why: "The colleague is called Sarah too, so any other face would confuse."}
-  - {scenario: fr.sc.schedule-meeting, who: manager, cast: david, why: "Julien, the manager, has another face than the colleague."}
-  - {scenario: fr.sc.lost-wallet, who: officer, cast: david, why: "Calm and serious."}
+  - {scenario: fr.sc.restaurant-table, who: host, cast: sarah, approved: true, why: "Greets guests; a different face from the waiter."}
+  - {scenario: fr.sc.restaurant-order, who: waiter, cast: james, approved: true, why: "Paul appears twice and must stay the same face. Not David, who is Marc."}
+  - {scenario: fr.sc.restaurant-bill, who: waiter, cast: james, approved: true, why: "The same Paul as in Ordering a meal."}
+  - {scenario: fr.sc.wrong-order, who: waitress, cast: tina, approved: true, why: "Another restaurant, so a new face."}
+  - {scenario: fr.sc.bakery, who: baker, cast: sarah, approved: true, why: "Warm, everyday contact."}
+  - {scenario: fr.sc.market-fruit, who: seller, cast: david, approved: true, why: "Jean is chatty and experienced. David is much older than the other salespeople."}
+  - {scenario: fr.sc.supermarket-help, who: employee, cast: tina, approved: true, why: "A shop assistant on the floor."}
+  - {scenario: fr.sc.clothes-size, who: assistant, cast: tina, approved: true, why: "Camille, the salesperson in the clothes shop."}
+  - {scenario: fr.sc.return-item, who: cashier, cast: james, approved: true, why: "Thomas works at the till, apart from Camille."}
+  - {scenario: fr.sc.lost-way, who: shopkeeper, cast: david, approved: true, why: "A calm, reassuring face at night."}
+  - {scenario: fr.sc.meet-neighbour, who: claire, cast: sarah, approved: true, why: "The first conversation of the course: an open, friendly face."}
+  - {scenario: fr.sc.first-class, who: teacher, cast: david, approved: true, why: "Monsieur Bernard, the experienced teacher."}
+  - {scenario: fr.sc.phone-number-exchange, who: lea, cast: tina, approved: true, why: "A young classmate."}
+  - {scenario: fr.sc.party-introductions, who: hugo, cast: james, approved: true, why: "Hugo is 25 and relaxed. Lucas is a child and does not fit."}
+  - {scenario: fr.sc.ask-directions-station, who: passerby, cast: sarah, approved: true, why: "A passer-by; not the station staff."}
+  - {scenario: fr.sc.train-ticket, who: agent, cast: james, approved: true, why: "At the counter. Tina is the agent on the platform."}
+  - {scenario: fr.sc.train-delayed, who: agent, cast: tina, approved: true, why: "A different colleague from the ticket counter."}
+  - {scenario: fr.sc.bus-driver, who: driver, cast: david, approved: true, why: "An experienced driver."}
+  - {scenario: fr.sc.taxi, who: driver, cast: sarah, approved: true, why: "Not the bus driver's face."}
+  - {scenario: fr.sc.hotel-check-in, who: receptionist, cast: sarah, approved: true, why: "Amélie, the day receptionist. Each hotel employee has a different face."}
+  - {scenario: fr.sc.hotel-towels, who: reception, cast: james, approved: true, why: "The night receptionist of the same hotel."}
+  - {scenario: fr.sc.hotel-problem-room, who: manager, cast: tina, approved: true, why: "Madame Diallo, the manager of the same hotel."}
+  - {scenario: fr.sc.doctor-appointment, who: secretary, cast: tina, approved: true, why: "The person on the phone is the secretary, not the doctor."}
+  - {scenario: fr.sc.pharmacy, who: pharmacist, cast: james, approved: true, why: "Monsieur Lefèvre. Keeps David free for a doctor later."}
+  - {scenario: fr.sc.bank-account, who: advisor, cast: james, approved: true, why: "Monsieur Petit, formal."}
+  - {scenario: fr.sc.job-interview-basics, who: recruiter, cast: tina, approved: true, why: "Madame Garnier, the interviewer. Not Sarah, who is the colleague at work."}
+  - {scenario: fr.sc.colleague-first-day, who: colleague, cast: sarah, approved: true, why: "The colleague is called Sarah too, so any other face would confuse."}
+  - {scenario: fr.sc.schedule-meeting, who: manager, cast: david, approved: true, why: "Julien, the manager, has another face than the colleague."}
+  - {scenario: fr.sc.lost-wallet, who: officer, cast: david, approved: true, why: "Calm and serious."}
 
 # Roles the owner asked about that no conversation has yet. Only an idea for later: nothing to assign today.
 later:

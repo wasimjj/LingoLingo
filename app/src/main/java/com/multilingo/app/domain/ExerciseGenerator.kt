@@ -77,7 +77,9 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
             val s = sentences.take(maxOf(max / 2, max - words.size))
             s + words.take(max - s.size)
         }
-        val kept = (keep + (all.indices - keep.toSet()).take(maxOf(0, max - keep.size))).toSet()
+        // Matching first: it repeats the most words in one step.
+        val more = (all.indices - keep.toSet()).sortedBy { all[it] !is Exercise.MatchPairs }
+        val kept = (keep + more.take(maxOf(0, max - keep.size))).toSet()
         return all.filterIndexed { i, _ -> i in kept }
     }
 

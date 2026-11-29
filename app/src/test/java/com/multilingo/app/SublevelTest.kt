@@ -1,6 +1,7 @@
 package com.multilingo.app
 
 import com.multilingo.app.data.ItemKind
+import com.multilingo.app.data.LessonKind
 import com.multilingo.app.data.PackAdapter
 import com.multilingo.app.data.PackParser
 import com.multilingo.app.data.records.InMemoryRecordStore
@@ -69,6 +70,7 @@ class SublevelTest {
                         assertTrue("${k.id}: ${ex.size}", ex.size <= 15)
                         ex.forEach { ExerciseChecks.assertAcceptsOwnAnswer(k.id, it) }
                         val covered = ex.flatMap { it.items }.toSet()
+                        if (l.words.size >= 3 && l.kind != LessonKind.SPEAKING && ex.size > l.words.size + l.sentences.size) assertEquals("${k.id}: matching", 1, ex.count { it is Exercise.MatchPairs })
                         if (LessonSteps.teaches(k.kind)) {
                             assertEquals(k.id, l.words.size + l.sentences.size, covered.size)
                             taught += k.vocab + k.sentences

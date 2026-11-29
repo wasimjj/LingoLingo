@@ -174,10 +174,10 @@ approval of the comparison sheet.
 - Daily goal and Home: approved 2026-11-29 (`DAILY_GOAL.md`).
 - Shared components and theme on every screen: done.
 - M4.3 path and level screens, XP activity type, small screens and large text: done, waiting for the owner's review (`M4_PATH.md`).
-- Character roles: proposal in `character-roles-review.html`, waiting for the owner. Only David as Marc is applied.
+- Character roles: approved and applied to all 30 conversations.
 - Not in M4 (owner, 2026-11-29): Today's plan, passport stamps.
 - M4.3 fixes: lesson length, progress, mistake practice, locked conversations, alignment, transitions: done, waiting for review (`M4_FIXES.md`).
-- Proposed next, each after approval: M4.3b lesson parts of 5–6 new items (`M4_SUBLEVELS.md`) · M4.3c character roles, once approved ·
+- Proposed next, each after approval: M4.3b lesson parts of 5–6 new items (`M4_SUBLEVELS.md`) ·
   M4.4a lesson and exercises · M4.4b vocabulary and conversation · M4.4c tutor, profile, settings, onboarding · M4.5 QA.
 - FSRS Phase 2 stays paused for all of M4. The 51 outcomes stay drafts.
 

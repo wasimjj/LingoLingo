@@ -38,6 +38,13 @@ class CastRolesTest {
         assertNotNull(cast, Cast.byId(cast))
     }
 
+    /** Approved by the owner: every conversation has a face, and Marc's is David's. Lucas, a child, plays nobody yet. */
+    @Test fun everyConversationHasItsApprovedFace() {
+        assertEquals(pack.scenarios.keys, roles.entries.map { it.first }.toSet())
+        assertEquals(30, roles.entries.size)
+        assertTrue(roles.entries.none { it.third == "lucas" })
+    }
+
     @Test fun oneCastMemberCanPlaySeveralPeople() {
         val r = CastRoles.parse("""{"roles":{"a":{"x":"david"},"b":{"y":"david"}}}""")
         assertEquals("david", r.castFor("a", "x"))

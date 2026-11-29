@@ -1,6 +1,35 @@
 {
   "about": "Which cast member plays a scenario character. The scenario keeps its own name (Marc); the cast member (David) can play other people elsewhere. Anyone not listed is shown without a portrait.",
   "roles": {
-    "fr.sc.cafe-coffee": { "waiter": "david" }
+    "fr.sc.cafe-coffee": {"waiter": "david"},
+    "fr.sc.meet-neighbour": {"claire": "sarah"},
+    "fr.sc.first-class": {"teacher": "david"},
+    "fr.sc.party-introductions": {"hugo": "james"},
+    "fr.sc.restaurant-table": {"host": "sarah"},
+    "fr.sc.restaurant-order": {"waiter": "james"},
+    "fr.sc.restaurant-bill": {"waiter": "james"},
+    "fr.sc.bakery": {"baker": "sarah"},
+    "fr.sc.market-fruit": {"seller": "david"},
+    "fr.sc.supermarket-help": {"employee": "tina"},
+    "fr.sc.clothes-size": {"assistant": "tina"},
+    "fr.sc.return-item": {"cashier": "james"},
+    "fr.sc.ask-directions-station": {"passerby": "sarah"},
+    "fr.sc.train-ticket": {"agent": "james"},
+    "fr.sc.bus-driver": {"driver": "david"},
+    "fr.sc.taxi": {"driver": "sarah"},
+    "fr.sc.hotel-check-in": {"receptionist": "sarah"},
+    "fr.sc.hotel-towels": {"reception": "james"},
+    "fr.sc.hotel-problem-room": {"manager": "tina"},
+    "fr.sc.phone-number-exchange": {"lea": "tina"},
+    "fr.sc.doctor-appointment": {"secretary": "tina"},
+    "fr.sc.pharmacy": {"pharmacist": "james"},
+    "fr.sc.bank-account": {"advisor": "james"},
+    "fr.sc.job-interview-basics": {"recruiter": "tina"},
+    "fr.sc.colleague-first-day": {"colleague": "sarah"},
+    "fr.sc.schedule-meeting": {"manager": "david"},
+    "fr.sc.wrong-order": {"waitress": "tina"},
+    "fr.sc.lost-way": {"shopkeeper": "david"},
+    "fr.sc.train-delayed": {"agent": "tina"},
+    "fr.sc.lost-wallet": {"officer": "david"}
   }
 }
