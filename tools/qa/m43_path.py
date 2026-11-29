@@ -119,16 +119,20 @@ def states(db):
     for name, setup, steps in (
         ("path-new", dict(), ["Learn"]), ("path-middle", MID, ["Learn"]), ("path-test-left", dict(extra=15), ["Learn"]),
         ("path-placed", dict(start=4), ["Learn"]), ("path-complete", dict(done_levels=5), ["Learn"])):
+        if os.environ.get("CASES") and name not in os.environ["CASES"]:
+            continue
         items = []
         for t in ("light", "dark"):
             open_(db, course(theme=t, **setup), *steps)
             p = mp.shot(); p.save(mp.RAW / f"m43-{name}-{t}.png"); items.append((f"{name} · {t}", p))
         mp.sheet(f"m43-{name}", items)
         print("captured", name, flush=True)
-    for name, setup, lv, n in (("level-current", MID, 3, 4), ("level-done", MID, 1, 1), ("level-locked", MID, 4, 1), ("level-test", dict(extra=15), 1, 2)):
+    for name, setup, lv, n in (("level-current", MID, 3, 4), ("level-done", MID, 1, 1), ("level-locked", MID, 4, 2), ("level-test", dict(extra=15), 1, 2)):
+        if os.environ.get("CASES") and name not in os.environ["CASES"]:
+            continue
         items = []
         for t in ("light", "dark"):
-            open_(db, course(theme=t, **setup), "Learn", TITLE[lv])
+            open_(db, course(theme=t, **setup), "Learn", f"Level {lv} · {TITLE[lv]}")
             for i in range(n):
                 p = mp.shot(); p.save(mp.RAW / f"m43-{name}-{t}-{i + 1}.png"); items.append((f"{name} · {t} {i + 1}", p))
                 if i < n - 1:
