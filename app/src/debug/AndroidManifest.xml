@@ -4,7 +4,6 @@
     <application>
         <activity android:name=".debug.DesignGalleryActivity" android:exported="true" android:label="Design gallery" />
         <activity android:name=".debug.M4PreviewActivity" android:exported="true" android:label="M4 previews" />
-        <activity android:name=".debug.VoiceDemoActivity" android:exported="true" android:label="Character voices" />
         <provider android:name=".debug.QaProbe" android:authorities="${applicationId}.qaprobe" android:exported="false" />
     </application>
 </manifest>

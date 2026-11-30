@@ -31,6 +31,12 @@ class MainActivity : ComponentActivity() {
         vm.refresh()
     }
 
+    /** Nothing goes on talking after the app has left the screen. Turning the phone is not leaving. */
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) vm.stopAudio()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

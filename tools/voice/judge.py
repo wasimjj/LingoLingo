@@ -37,18 +37,22 @@ def wer(ref, hyp):
 
 
 class Judge:
-    def __init__(self):
+    def __init__(self, gpu=False):
+        if gpu:  # faster-whisper finds its CUDA libraries in PyTorch
+            import os
+            os.add_dll_directory(os.path.join(os.path.dirname(torch.__file__), "lib"))
+            os.environ["PATH"] = os.path.join(os.path.dirname(torch.__file__), "lib") + os.pathsep + os.environ["PATH"]
         from faster_whisper import WhisperModel
         from speechbrain.inference.speaker import EncoderClassifier
         from speechbrain.utils.fetching import LocalStrategy
-        self.asr = WhisperModel("Systran/faster-whisper-large-v3", device="cpu", compute_type="int8", cpu_threads=12)
+        self.asr = WhisperModel("Systran/faster-whisper-large-v3", device="cuda" if gpu else "cpu", compute_type="int8_float16" if gpu else "int8", cpu_threads=12)
         self.spk = EncoderClassifier.from_hparams("speechbrain/spkrec-ecapa-voxceleb", savedir=str(OUT.parents[1] / ".tools" / "voice" / "ecapa"), local_strategy=LocalStrategy.COPY)
 
-    def __call__(self, path, text, lang="fr"):
+    def __call__(self, path, text, lang="fr", detect=True):
         y, sr = librosa.load(path, sr=16000)
         seg, info = self.asr.transcribe(y, language=lang, beam_size=5, condition_on_previous_text=False)
         heard = " ".join(s.text.strip() for s in seg)
-        _, det = self.asr.transcribe(y, beam_size=1)
+        det = self.asr.transcribe(y, beam_size=1)[1] if detect else info
         f0, voiced, _ = librosa.pyin(y, fmin=55, fmax=600, sr=sr)
         f0 = f0[voiced & ~np.isnan(f0)]
         f0 = f0 if len(f0) else np.array([1.0])  # no voice in it: shows as 1 Hz

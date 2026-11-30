@@ -174,7 +174,7 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
         if (n > 0) listState.animateScrollToItem(n - 1)
     }
     LaunchedEffect(s.lines.size) {
-        if (!aiMode && vm.profile.settings.autoPlayAudio) (s.lines.lastOrNull() as? ScenarioLine.Character)?.let { vm.speak(it.text) }
+        if (!aiMode && vm.profile.settings.autoPlayAudio) (s.lines.lastOrNull() as? ScenarioLine.Character)?.let { vm.speakLine(sc.id, it.characterId, it.text) }
     }
 
     ScreenScaffold(sc.title, onBack = onBack, scroll = false, actions = {
@@ -185,7 +185,7 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, verticalArrangement = Arrangement.spacedBy(Space.s)) {
             if (!aiMode) items(s.lines) { line ->
                 when (line) {
-                    is ScenarioLine.Character -> Bubble(false, "${names[line.characterId]}", line.text, if (showTr) line.translation else null, onSpeak = { vm.speak(line.text) }, cast = castOf(line.characterId))
+                    is ScenarioLine.Character -> Bubble(false, "${names[line.characterId]}", line.text, if (showTr) line.translation else null, onSpeak = { vm.speakLine(sc.id, line.characterId, line.text) }, cast = castOf(line.characterId))
                     is ScenarioLine.Learner -> Bubble(true, null, line.text, when (line.quality) {
                         MatchQuality.EXACT -> null
                         MatchQuality.CLOSE -> stringResource(R.string.scenario_close, gradeNoteText(line.note, line.suggestion.orEmpty()).orEmpty())
@@ -194,11 +194,11 @@ fun ScenarioScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
                     })
                 }
             } else {
-                item { Bubble(false, names[sc.turns.getValue(sc.start).by], sc.turns.getValue(sc.start).say, if (showTr) sc.turns.getValue(sc.start).tr else null, onSpeak = { vm.speak(sc.turns.getValue(sc.start).say) }, cast = castOf(sc.turns.getValue(sc.start).by)) }
+                item { Bubble(false, names[sc.turns.getValue(sc.start).by], sc.turns.getValue(sc.start).say, if (showTr) sc.turns.getValue(sc.start).tr else null, onSpeak = { vm.speakTutor(sc.turns.getValue(sc.start).say) }, cast = castOf(sc.turns.getValue(sc.start).by)) }
                 items(vm.aiScenarioLines) { l: ChatLine ->
                     val who = names[sc.characters.first().id].orEmpty()
                     Bubble(l.fromLearner, if (l.fromLearner) null else l.model?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.scenario_ai_speaker, who, it) } ?: who,
-                        l.notice?.resolve() ?: l.text, null, error = l.error, onSpeak = if (!l.fromLearner && !l.error) ({ vm.speak(l.text) }) else null, cast = if (l.fromLearner || l.error) null else castOf(sc.characters.first().id))
+                        l.notice?.resolve() ?: l.text, null, error = l.error, onSpeak = if (!l.fromLearner && !l.error) ({ vm.speakTutor(l.text) }) else null, cast = if (l.fromLearner || l.error) null else castOf(sc.characters.first().id))
                 }
             }
         }

@@ -1,9 +1,38 @@
-# Character voices: investigation and proposal
+# Character voices
 
-**Status (2026-11-30): Tina, Sarah, James, Lucas and Kami approved. David: new options in [character-voices-david.html](character-voices-david.html), waiting for the owner.** Nothing is in the app yet: the release build has no recordings and `audio/Audio.kt` is unchanged.
-Listen and decide in [character-voices.html](character-voices.html).
+| Status | Tina, Sarah, James, David (option D), Lucas, Kami |
+|---|---|
+| Voice chosen by the owner | yes, all six (2026-11-30) |
+| Technically integrated | yes (M4.3d) |
+| Speech-recognition tested | yes |
+| Native French listener reviewed | **no, outstanding** |
+| Finally approved | **no, waits for that review** |
 
-## Audit of today's audio
+**Two different things.** *Word recognition*: a machine understood the right words. It forgives a foreign accent, an odd rhythm or a wrong liaison.
+*Pronunciation quality*: a French person finds sounds, accent, rhythm and naturalness right. Only people can judge that, and nobody has yet.
+[voice-review-fr.html](voice-review-fr.html) is ready for them: every recording, four marks and a remark, answers as a text to send back.
+
+Listen: [what the app plays](character-voices-app.html) · [first proposal](character-voices.html) · [options for David](character-voices-david.html)
+
+## In the app
+
+- `assets/voices/voices.json`: cast member → voice id (tina.v1, sarah.v1, james.v1, **david.v2**, lucas.v1, kami.v1), and who reads the tutor and the lessons
+  (`"device"`: the phone). `assets/voices/fr.json`: cast member + text → file. Another learning language is one more json and folder.
+- `audio/CharacterVoices.kt`: `CharacterVoices` decides (recording of exactly this text by exactly this cast member, else the phone; never another character),
+  `ClipPlayer` plays (own thread, one at a time, only the playing file is open, audio focus, stops with the screen and the app, errors fall back once).
+- Conversations: `castFor(scenario, person)` → voice. The scenario's name plays no part: Paul is James's voice in both of his conversations.
+- AI tutor, AI conversations, lessons, vocabulary: the phone's voice, as before. An AI conversation uses the phone for its first, scripted line too, so nobody
+  changes voice half-way. Lucas and Kami have no scripted lines yet; Settings → Character voices lets all six be heard.
+- No model and no download on the phone: 174 recordings, 1.8 MB of Opus inside the app. The files are the cache.
+- Approved references are locked by SHA-256 in `tools/voice/voices.json` and in a test. A new take is a new id; `david.v1` was never used.
+
+## Making recordings
+
+`tools/voice/record.py make fr`, then `pack fr`; `recordings-fr.json` lists how each line was made and measured. Every take must have a voice in every stretch
+(whispers are rejected), the right words (compared as sounds), and be closest to its own character. 168 of 168 lines have one. Changed or new lines: run it again;
+until then the phone says them, and a test fails if more than 5 % have no recording.
+
+## Audit before M4.3d
 
 - `audio/Audio.kt`: one `Speaker` around Android text-to-speech; one voice per language, chosen by the phone. Every screen calls `AppViewModel.speak`.
 - No recordings ship. Nobody has an identity: a 65-year-old waiter and a child sound the same, and differently on every phone.
@@ -29,7 +58,7 @@ Licence, language and maintenance from each model's own card or repository, read
 1. `voices.json` describes each character (age, timbre, pace, personality). Two engines make five takes each from the description. No real person is copied.
 2. `judge.py` measures every take; `cast.py` picks the six that fit their characters and differ most. Only takes in which every word was understood may be picked.
 3. The six takes are the **voices**: `tools/voice/references/`. VoxCPM2 speaks every further line from them, in every language. Exact model versions are pinned.
-4. A quality gate makes a clip again if it has no voice in it. Nothing ships without it, without speech recognition and without a listener.
+4. Quality gates reject takes (see above). Final quality approval needs a listener.
 
 ## Measured
 
@@ -41,7 +70,7 @@ Results of the final set are in the report to the owner and on the page. What th
 - Single words ("Merci") are the weak spot of every such engine: identity is less stable and takes are sometimes whispered. Words should be recorded inside
   a carrier sentence and cut out, or stay with the phone's voice.
 
-## Proposed architecture (not built; a debug prototype exists)
+## Architecture as proposed
 
 | Part | Design |
 |---|---|
@@ -55,6 +84,5 @@ Results of the final set are in the report to the owner and on the page. What th
 | Label | the model card asks to label AI-made speech: one line in Settings and in the notices |
 
 Size of the French course: 159 conversation lines, 172 sentences and 222 words, about 13,000 characters: an estimated 15–20 minutes of sound, 4–5 MB, and about
-35 minutes of work for this PC. Lessons would use one narrator voice (proposal: Sarah), conversations the cast, tips Kami.
+35 minutes of work for this PC. Lessons keep the phone's voice; a narrator would be one word in voices.json plus recordings, if the owner wants one.
 
-Prototype: `app/src/debug/…/VoiceDemo.kt`, six clips (about 0.2 MB), debug builds only.

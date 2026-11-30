@@ -591,6 +591,9 @@
     <string name="tts_missing">No %1$s voice is installed. Listening exercises are skipped.</string>
     <string name="tts_unavailable">Text-to-speech isn\'t available on this device. Listening exercises are skipped.</string>
     <string name="tts_install">Install voice data</string>
+    <string name="settings_voices">Character voices</string>
+    <string name="settings_voices_body">Every character speaks with their own voice in the conversations. Here all six say the same:</string>
+    <string name="settings_voices_ai">These voices are made by AI. They are not recordings of real people. Lessons and the AI tutor use your phone\'s voice.</string>
     <string name="settings_display">Display and accessibility</string>
     <string name="settings_theme">Theme</string>
     <string name="theme_system">System</string>
@@ -602,7 +605,7 @@
     <string name="settings_motion">Reduce motion</string>
     <string name="settings_motion_sub">Turn off non-essential animation</string>
     <string name="settings_about">About</string>
-    <string name="settings_about_body">All lessons are bundled with the app and work without an internet connection. An account is optional: it syncs progress and enables the AI tutor. Audio comes from your device\'s text-to-speech voices, not recordings.</string>
+    <string name="settings_about_body">All lessons are bundled with the app and work without an internet connection. An account is optional: it syncs progress and enables the AI tutor. Conversations are spoken by AI-made character voices; everything else by your phone\'s voice.</string>
     <string name="settings_reset">Reset all progress</string>
     <string name="settings_reset_title">Reset all progress?</string>
     <string name="settings_reset_body">This deletes your XP, streak, mistakes and lesson progress for every course. It can\'t be undone.</string>

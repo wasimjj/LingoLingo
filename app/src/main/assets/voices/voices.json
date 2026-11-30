@@ -1,0 +1,37 @@
+{
+ "about": "Voice per cast member (tools/voice/voices.json). 'device' is the phone's own voice. tutor: AI replies. lessons: words and sentences of lessons, which no character says.",
+ "tutor": "device",
+ "lessons": "device",
+ "voices": {
+  "tina": {
+   "id": "tina.v1",
+   "engine": "openbmb/VoxCPM2@7936080b",
+   "design": "openbmb/VoxCPM2@7936080b, seed 44"
+  },
+  "sarah": {
+   "id": "sarah.v1",
+   "engine": "openbmb/VoxCPM2@7936080b",
+   "design": "openbmb/VoxCPM2@7936080b, seed 55"
+  },
+  "james": {
+   "id": "james.v1",
+   "engine": "openbmb/VoxCPM2@7936080b",
+   "design": "openbmb/VoxCPM2@7936080b, seed 44"
+  },
+  "david": {
+   "id": "david.v2",
+   "engine": "openbmb/VoxCPM2@7936080b",
+   "design": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb673, seed 1"
+  },
+  "lucas": {
+   "id": "lucas.v1",
+   "engine": "openbmb/VoxCPM2@7936080b",
+   "design": "openbmb/VoxCPM2@7936080b, seed 44"
+  },
+  "kami": {
+   "id": "kami.v1",
+   "engine": "openbmb/VoxCPM2@7936080b",
+   "design": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign@5ecdb673, seed 33"
+  }
+ }
+}

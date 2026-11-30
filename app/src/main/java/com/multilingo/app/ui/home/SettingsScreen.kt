@@ -7,6 +7,8 @@ import android.content.Intent
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -29,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.multilingo.app.i18n.plural
 import androidx.compose.ui.platform.LocalContext
@@ -39,7 +42,13 @@ import androidx.compose.ui.unit.dp
 import com.multilingo.app.audio.SpeechStatus
 import com.multilingo.app.data.ThemeMode
 import com.multilingo.app.ui.AppViewModel
+import com.multilingo.app.ui.characters.Buddy
+import com.multilingo.app.ui.characters.Cast
+import com.multilingo.app.ui.characters.CharacterAvatar
+import com.multilingo.app.ui.characters.Expression
 import com.multilingo.app.ui.components.ButtonStyle
+import com.multilingo.app.ui.components.SpeakerButton
+import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.components.Centered
 import com.multilingo.app.ui.components.ChunkyButton
 import com.multilingo.app.ui.components.GoalOptions
@@ -93,6 +102,22 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                         } catch (_: ActivityNotFoundException) { }
                     }) { Text(stringResource(R.string.tts_install)) }
                 }
+            }
+
+            val voices = vm.voices
+            if (voices.demo.isNotEmpty()) Section(stringResource(R.string.settings_voices)) {
+                Text(stringResource(R.string.settings_voices_body), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(voices.demo, style = MaterialTheme.typography.bodyMedium)
+                voices.all.values.forEach { v ->
+                    val look = Cast.byId(v.character)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        val soft = LocalSoft.current
+                        if (look != null) CharacterAvatar(look, size = 44.dp, expression = Expression.HAPPY, ring = soft.line, background = soft.inset) else Buddy(Modifier.size(44.dp))
+                        Text(look?.name ?: stringResource(R.string.kami_name), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        SpeakerButton({ vm.say(v.character, voices.demo) }, label = stringResource(R.string.a11y_hear, look?.name ?: stringResource(R.string.kami_name)))
+                    }
+                }
+                Text(stringResource(R.string.settings_voices_ai), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
             Section(stringResource(R.string.settings_display)) {

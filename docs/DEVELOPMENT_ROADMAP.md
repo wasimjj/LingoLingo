@@ -177,10 +177,9 @@ approval of the comparison sheet.
 - Character roles: approved and applied to all 30 conversations.
 - Not in M4 (owner, 2026-11-29): Today's plan, passport stamps.
 - M4.3 fixes: lesson length, progress, mistake practice, locked conversations, alignment, transitions: done, waiting for review (`M4_FIXES.md`).
-- M4.3b lesson parts, XP once per lesson: done, waiting for review (`M4_SUBLEVELS.md`).
-- Character voices: investigated and demonstrated, nothing in the app; waiting for the owner (`CHARACTER_VOICES.md`, `character-voices.html`).
-- Proposed next, each after approval: M4.3d character voices (native listener, recordings for level 1, player, then the other levels) ·
-  M4.4a lesson and exercises · M4.4b vocabulary and conversation · M4.4c tutor, profile, settings, onboarding · M4.5 QA.
+- M4.3b lesson parts, XP once per lesson: approved 2026-11-30, acceptance tests pass (`M4_SUBLEVELS.md`).
+- M4.3d character voices in the conversations: done, waiting for review (`CHARACTER_VOICES.md`). Final voice approval waits for a native French listener.
+- Proposed next, each after approval: M4.4a lesson and exercises · M4.4b vocabulary and conversation · M4.4c tutor, profile, settings, onboarding · M4.5 QA.
 - FSRS Phase 2 stays paused for all of M4. The 51 outcomes stay drafts.
 
 ## Dependencies

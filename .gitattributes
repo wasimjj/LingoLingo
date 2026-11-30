@@ -6,3 +6,5 @@
 *.webp binary
 *.jpg binary
 *.jar binary
+*.wav binary
+*.ogg binary

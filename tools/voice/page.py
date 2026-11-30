@@ -1,6 +1,6 @@
-"""Listening page for the owner, and the clips of the debug voice demo. Changes nothing the app uses.
+"""Listening page of the first proposal (history: the owner chose from it) and the Opus encoder. Changes nothing the app uses.
 
-    .tools/comfy_env/.venv/Scripts/python tools/voice/page.py <engine>      # docs/character-voices.html, app/src/debug/assets/voice-demo
+    .tools/comfy_env/.venv/Scripts/python tools/voice/page.py <engine>      # docs/character-voices.html
 
 Every clip is brought to the same loudness and stored as Opus (32 kbit/s, 48 kHz mono), which Android plays from API 21.
 """
@@ -58,15 +58,11 @@ def main():
     for e in logs:
         old = OUT / f"log-{e}-design-1.json"
         logs[e] = {**(json.loads(old.read_text()) if old.exists() else {}), **logs[e]}
-    demo = ROOT / "app" / "src" / "debug" / "assets" / "voice-demo"
-    demo.mkdir(parents=True, exist_ok=True)
-    manifest, cards = {}, []
+    cards = []
     other = "voxcpm" if best == "qwen" else "qwen"
     for c, v in VOICES.items():
         p = OUT / best / chosen[best][c]
         data = opus(p)
-        (demo / f"{c}.ogg").write_bytes(data)
-        manifest[c] = {"id": v["id"], "engine": NAMES[best], "model": "see tools/voice/bench.py MODELS", "languages": ["fr"], "clips": {f"fr|{DEMO}": f"voice-demo/{c}.ogg"}}
         r = rep[best]["ref"][c]
         src = p.resolve().relative_to(OUT).as_posix()
         g = logs[src.split('/')[0]].get(src, {})
@@ -82,7 +78,6 @@ def main():
 <tr><td>{NAMES['kokoro']}: {KOKORO[c]}</td><td>{audio(OUT / 'kokoro' / f'{c}.wav')}</td></tr></table></details>
 <details><summary>Other candidates for {c.title()}</summary><table>{''.join(f'<tr><td>{NAMES[e]} {q.stem.split("-")[-1]}</td><td>{audio(q)}</td></tr>' for e in (best, other) for q in sorted((OUT / e).glob(f'{c}-design-*.wav')) if q.resolve() != p.resolve())}</table></details>
 <fieldset><legend>Your decision</legend><label><input type=radio name={c} value=approve> Approve</label> <label><input type=radio name={c} value=change> Change</label> <input name={c}-note placeholder="note, e.g. deeper, or the name of another candidate" size=44></fieldset></section>""")
-    (demo / "manifest.json").write_text(json.dumps({"about": "Debug demo only. Not approved, not in release builds.", "voices": manifest}, ensure_ascii=False, indent=1), encoding="utf-8")
     pairs = rep[best]["between_characters"]
     table = "".join(f"<tr><td>{k}</td><td>{x}</td></tr>" for k, x in sorted(pairs.items(), key=lambda t: -t[1]))
     page = f"""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width"><title>MultiLingo character voices</title>
@@ -93,7 +88,7 @@ h2 small,.m,.d{{color:#556;font-size:.85rem;font-weight:400}}audio{{width:100%;m
 {''.join(cards)}<section><h2>How alike are they?</h2><p class=m>1.00 = the same voice. Above about 0.5 two voices may be confused.</p><table>{table}</table></section>
 <section><button onclick="t.value=[...document.querySelectorAll('input[type=radio]:checked')].map(r=>'voice '+r.name+' = '+r.value+(document.querySelector('[name='+r.name+'-note]').value?' ('+document.querySelector('[name='+r.name+'-note]').value+')':'')).join('\\n')">Show my decisions</button><p><textarea id=t rows=7 placeholder="Copy this text into the chat"></textarea></section></html>"""
     (ROOT / "docs" / "character-voices.html").write_text(page, encoding="utf-8")
-    print("page", len(page) // 1024, "KB; clips", sum(f.stat().st_size for f in demo.glob("*.ogg")) // 1024, "KB")
+    print("page", len(page) // 1024, "KB")
 
 
 if __name__ == "__main__":

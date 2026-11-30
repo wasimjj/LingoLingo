@@ -114,7 +114,7 @@ private fun Line(vm: AppViewModel, l: ChatLine) {
                 }
             }
             l.newWords.forEach { (w, m) -> Text(stringResource(R.string.tutor_new_word, w, m), style = MaterialTheme.typography.bodyMedium) }
-            if (!l.fromLearner && !l.error) SpeakerButton({ vm.speak(l.text) }, size = 36.dp, label = stringResource(R.string.action_read_aloud))
+            if (!l.fromLearner && !l.error) SpeakerButton({ vm.speakTutor(l.text) }, size = 36.dp, label = stringResource(R.string.action_read_aloud))
         }
     }
 }

@@ -7,14 +7,16 @@ import android.speech.tts.TextToSpeech
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import android.util.Log
+import com.multilingo.app.BuildConfig
 import java.util.Locale
 import java.util.concurrent.Executors
 
 enum class SpeechStatus { INITIALIZING, READY, LANGUAGE_MISSING, UNAVAILABLE }
 
 /**
- * On-device text-to-speech. No audio files ship with the app, so listening exercises depend on the
- * device's TTS voices. If a language is missing, [status] reports it and the UI offers a skip.
+ * The phone's own text-to-speech: lessons, words, AI replies, and every line without a recording (see CharacterVoices).
+ * Listening exercises depend on the device's TTS voices. If a language is missing, [status] reports it and the UI offers a skip.
  */
 class Speaker(context: Context) {
     private val worker = Executors.newSingleThreadExecutor { Thread(it, "speaker") }
@@ -48,12 +50,15 @@ class Speaker(context: Context) {
     val canSpeak: Boolean get() = status == SpeechStatus.READY
 
     fun speak(text: String, rate: Float = 1f) {
+        if (BuildConfig.DEBUG) Log.i("Voice", "phone${if (canSpeak) "" else " (cannot speak)"}: $text")
         if (!canSpeak) return
         run {
             tts.setSpeechRate(rate)
             tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString())
         }
     }
+
+    fun stop() = run { tts.stop() }
 
     fun shutdown() {
         run { tts.stop(); tts.shutdown() }

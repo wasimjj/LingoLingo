@@ -11,9 +11,12 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.multilingo.app.MultiLingoApp
+import com.multilingo.app.audio.CharacterVoices
+import com.multilingo.app.audio.ClipPlayer
 import com.multilingo.app.audio.SoundEffects
 import com.multilingo.app.audio.Speaker
 import com.multilingo.app.audio.SpeechStatus
+import com.multilingo.app.audio.VoiceSource
 import com.multilingo.app.data.CourseInfo
 import com.multilingo.app.data.LanguagePrefs
 import com.multilingo.app.data.LanguageRegistry
@@ -151,6 +154,9 @@ data class Correction(val said: String, val better: String, val why: String?, va
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val c = (app as MultiLingoApp).container
     val speaker = Speaker(app)
+    private val clips = ClipPlayer(app)
+    var voices by mutableStateOf(CharacterVoices())
+        private set
     private val sfx = SoundEffects()
     private val today: LocalDate get() = LocalDate.now()
 
@@ -271,6 +277,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 withContext(Dispatchers.IO) {
                     runCatching {
                         val pack = c.packs.load(courseId, explain)
+                        val v = CharacterVoices.load(getApplication(), info.target)
+                        withContext(Dispatchers.Main) { voices = v }
                         Triple(pack, Prepared(pack), ProgressSnapshot.of(c.repo, courseId, today))
                     }
                 }
@@ -437,6 +445,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun screenChanged(inSession: Boolean) {
         if (inSession) return
+        stopAudio()
         startJob?.cancel()
         if (session?.isFinished == false) quitSession()
     }
@@ -498,7 +507,34 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         activity = null
     }
 
-    fun speak(text: String, slow: Boolean = false) = speaker.speak(text, profile.settings.speechRate * if (slow) 0.6f else 1f)
+    /** Words and sentences of lessons, vocabulary and settings. */
+    fun speak(text: String, slow: Boolean = false) = say(voices.lessons, text, slow)
+
+    /** Replies of the AI tutor and of AI conversations: the phone's voice, apart from the characters. */
+    fun speakTutor(text: String) = say(voices.tutor, text)
+
+    /** A line of a scripted conversation, in the voice of the cast member who plays that person. */
+    fun speakLine(scenarioId: String, personId: String, text: String) = say(roles.castFor(scenarioId, personId), text)
+
+    /** One thing sounds at a time: whatever was playing stops first. Without a recording, or if it fails, the phone says it. */
+    fun say(character: String?, text: String, slow: Boolean = false) {
+        val rate = profile.settings.speechRate * if (slow) 0.6f else 1f
+        when (val s = voices.source(character, text)) {
+            is VoiceSource.Clip -> {
+                speaker.stop()
+                clips.play(s.asset, rate) { speaker.speak(text, rate) }
+            }
+            VoiceSource.Device -> {
+                clips.stop()
+                speaker.speak(text, rate)
+            }
+        }
+    }
+
+    fun stopAudio() {
+        clips.stop()
+        speaker.stop()
+    }
 
     private fun finish(s: LessonSession) {
         val a = active ?: return
@@ -780,6 +816,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         speaker.shutdown()
+        clips.shutdown()
         sfx.release()
     }
 }
