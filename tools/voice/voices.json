@@ -1,5 +1,5 @@
 {
- "about": "Character voices: PROPOSAL, waiting for the owner. 'id' is stable and belongs to the cast member, never to a scenario name: Paul played by James speaks with james.v1. The voice is the reference recording made from 'design'; every line is spoken from that recording.",
+ "about": "Character voices: 'status' is the owner's decision of 2026-11-30. An approved voice never changes: a new take would be a new id. 'id' is stable and belongs to the cast member, never to a scenario name: Paul played by James speaks with james.v1. The voice is the reference recording made from 'design'; every line is spoken from that recording.",
  "voices": {
   "tina": {
    "id": "tina.v1",
@@ -21,7 +21,8 @@
      "es",
      "de"
     ]
-   }
+   },
+   "status": "approved"
   },
   "sarah": {
    "id": "sarah.v1",
@@ -43,7 +44,8 @@
      "es",
      "de"
     ]
-   }
+   },
+   "status": "approved"
   },
   "james": {
    "id": "james.v1",
@@ -65,7 +67,8 @@
      "es",
      "de"
     ]
-   }
+   },
+   "status": "approved"
   },
   "david": {
    "id": "david.v1",
@@ -87,7 +90,8 @@
      "es",
      "de"
     ]
-   }
+   },
+   "status": "change requested"
   },
   "lucas": {
    "id": "lucas.v1",
@@ -109,7 +113,8 @@
      "es",
      "de"
     ]
-   }
+   },
+   "status": "approved"
   },
   "kami": {
    "id": "kami.v1",
@@ -131,7 +136,8 @@
      "es",
      "de"
     ]
-   }
+   },
+   "status": "approved"
   }
  }
 }

@@ -13,10 +13,13 @@ import sys
 import time
 from pathlib import Path
 
-import librosa
-import numpy as np
-import soundfile as sf
-import torch
+try:
+    import librosa
+    import numpy as np
+    import soundfile as sf
+    import torch
+except ImportError:  # the page needs only the texts
+    pass
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "qa-evidence" / "voices"

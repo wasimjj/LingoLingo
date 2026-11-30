@@ -1,6 +1,6 @@
 # Character voices: investigation and proposal
 
-**Status: waiting for the owner.** Nothing is in the app: the release build has no recordings and `audio/Audio.kt` is unchanged.
+**Status (2026-11-30): Tina, Sarah, James, Lucas and Kami approved. David: new options in [character-voices-david.html](character-voices-david.html), waiting for the owner.** Nothing is in the app yet: the release build has no recordings and `audio/Audio.kt` is unchanged.
 Listen and decide in [character-voices.html](character-voices.html).
 
 ## Audit of today's audio
