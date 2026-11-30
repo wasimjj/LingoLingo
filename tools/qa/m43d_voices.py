@@ -84,7 +84,7 @@ def hear(name):
     for step in (0, .15, .15, -.2, -.2, -.2, -.2, .15, .15, .15):
         if step:
             mq.swipe(step)
-        n = next((n for n in st.nodes() if n["d"].endswith(name) and n["d"] != name and n["c"] and n["b"][3] - n["b"][1] > 100), None)  # wholly visible, not under the title bar
+        n = next((n for n in st.nodes() if n["d"].endswith(name) and n["d"] != name and n["c"] and n["b"][3] - n["b"][1] >= 125), None)  # wholly visible, not under the title bar
         if n:
             tap(n)
             return
