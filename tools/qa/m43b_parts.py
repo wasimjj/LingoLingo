@@ -52,7 +52,8 @@ def parts(db):
             break
         f.autoplay_one()
     time.sleep(1.2)
-    check(has("Mistake practice: "), "optional practice done")
+    print("  line in view without scrolling:", has("Mistake practice: "), "| mistakes on the page:", sum("You answered" in t for t in f.texts()))
+    check(f.to("Mistake practice: "), "optional practice done")
     after = records()
     check({k for k in after if after[k] != rows.get(k)} == {("pref", "mistake_practice")}, "mistake practice changes only its counter")
     # interrupted: Later, app closed

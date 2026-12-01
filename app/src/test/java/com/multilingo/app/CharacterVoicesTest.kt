@@ -2,7 +2,11 @@ package com.multilingo.app
 
 import com.multilingo.app.audio.CharacterVoices
 import com.multilingo.app.audio.VoiceSource
+import com.multilingo.app.data.PackAdapter
 import com.multilingo.app.data.PackParser
+import com.multilingo.app.domain.AnswerChecker
+import com.multilingo.app.domain.Exercise
+import com.multilingo.app.domain.ExerciseGenerator
 import com.multilingo.app.domain.CastRoles
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -72,18 +76,70 @@ class CharacterVoicesTest {
         for (c in voices.all.keys) assertEquals(clip(c, voices.demo), again.source(c, voices.demo))
     }
 
-    /** AI tutor and lessons: the phone, even if the text happens to be recorded. */
-    @Test fun theTutorAndTheLessonsKeepThePhonesVoice() {
+    /** The AI tutor: the phone, even if the text happens to be recorded. */
+    @Test fun theTutorKeepsThePhonesVoice() {
         assertNull(voices.tutor)
-        assertNull(voices.lessons)
-        for (t in pack.scenarios.values.flatMap { s -> s.turns.values.map { it.say } } + voices.demo) assertEquals(VoiceSource.Device, voices.source(voices.tutor, t))
+        for (t in pack.scenarios.values.flatMap { s -> s.turns.values.map { it.say } } + pack.vocab.values.map { it.text } + voices.demo)
+            assertEquals(VoiceSource.Device, voices.source(voices.tutor, t))
         val ui = File("src/main/java/com/multilingo/app/ui")
         val tutor = File(ui, "tutor/TutorScreen.kt").readText()
         assertTrue("speakTutor(" in tutor && "speakLine(" !in tutor && "vm.say(" !in tutor && "vm.speak(" !in tutor)
-        // Only the conversation screen speaks for characters, and Settings to let them be heard.
+        // Only the conversation screen speaks for people, and Settings to let them be heard.
         val users = ui.walkTopDown().filter { it.extension == "kt" && it.name != "AppViewModel.kt" && ("vm.speakLine(" in it.readText() || "vm.say(" in it.readText()) }
             .map { it.name }.toSet()
         assertEquals(setOf("Scenarios.kt", "SettingsScreen.kt"), users)
+    }
+
+    private val course = PackAdapter.toCourse(listOf(pack))
+
+    /** Everything a French lesson, the word page or a tile can say: recorded, in the voice of its one narrator. */
+    @Test fun everythingLessonsSayIsNarrated() {
+        val forms = pack.vocab.values.flatMap { listOfNotNull(it.text, it.feminine, it.plural) }
+        val sentences = pack.sentences.values.map { it.text }
+        val tiles = sentences.flatMap(AnswerChecker::tokenize)
+        val all = (forms + sentences + tiles).toSet()
+        val phone = all.filter { voices.narration(it) !is VoiceSource.Clip }
+        assertTrue("${phone.size} of ${all.size} on the phone's voice: $phone", phone.size <= all.size / 50)
+        for (t in all - phone.toSet()) {
+            val c = voices.narration(t) as VoiceSource.Clip
+            assertEquals(approved.getJSONObject(voices.narrator(t)!!).getString("id"), c.voiceId)
+            assertTrue(t, File("src/main/assets/${c.asset}").length() > 800)
+        }
+    }
+
+    /** What the generator really makes, for every lesson: everything it would speak is French and has a narrator. */
+    @Test fun everyExerciseSpeaksWithANarrator() {
+        val gen = ExerciseGenerator(course, kotlin.random.Random(5))
+        val phone = sortedSetOf<String>()
+        for (l in course.lessons) for (e in gen.forLesson(l)) {
+            val said = when (e) {
+                is Exercise.PictureSelect -> e.options.map { it.target }
+                is Exercise.SelectTranslation -> if (e.fromTarget) listOf(e.prompt) else emptyList()
+                is Exercise.MatchPairs -> e.pairs.map { it.first }
+                is Exercise.WordBank -> if (e.buildTarget) e.bank else listOf(e.prompt)
+                is Exercise.TypeAnswer -> listOf(e.prompt)
+                is Exercise.ListenTap -> listOf(e.audioText)
+                is Exercise.FillBlank -> listOf(e.fullSentence)
+                is Exercise.Speak -> listOf(e.text)
+            }
+            for (t in said) if (voices.narrator(t) == null) phone += t.lowercase()
+        }
+        // The recordings that no take was good enough for (docs/CHARACTER_VOICES.md). Anything else missing is a mistake.
+        assertTrue("$phone", phone.all { it in setOf("ans", "cherche", "en", "y", "es", "les", "n'est", "ton", "août") })
+    }
+
+    @Test fun oneTextHasOneNarratorAndCapitalsDoNotMatter() {
+        val n = JSONObject(File(assets, "fr.json").readText()).getJSONObject("narrators")
+        val all = n.keys().asSequence().flatMap { c -> n.getJSONArray(c).let { a -> List(a.length(), a::getString) } }.toList()
+        assertEquals(all.size, all.toSet().size)
+        assertEquals(setOf("sarah", "james", "tina", "david"), n.keys().asSequence().toSet())
+        assertEquals(voices.narration("bonjour"), voices.narration("Bonjour"))
+    }
+
+    /** Spanish and German have no recordings: their lessons keep the phone's voice, and French words are never mixed in. */
+    @Test fun otherLanguagesKeepThePhone() = CharacterVoices.parse(voicesJson, null).let {
+        assertEquals(VoiceSource.Device, it.narration("bonjour"))
+        assertTrue(!it.narrates)
     }
 
     @Test fun theTutorsVoiceIsConfigurable() =

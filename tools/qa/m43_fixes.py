@@ -100,7 +100,7 @@ def miss(n):
         i = ts.index(instr)
         if instr.startswith("What does"):
             good = gl[autoplay.norm(ts[i + 1])]
-            options = [x for x in ns[i + 2:] if x["t"] and not x["t"].isdigit() and x["t"] != "Check"]
+            options = [x for x in ns[i + 2:] if x["t"] and not x["t"].isdigit() and x["t"] not in ("Check", "Slower")]
             wrong = next(x for x in options if autoplay.norm(x["t"]) not in good)
         else:
             want = autoplay.norm(re.search("“(.+)”", instr)[1])

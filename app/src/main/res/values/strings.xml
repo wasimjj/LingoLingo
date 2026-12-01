@@ -62,7 +62,6 @@
     <string name="action_read_aloud">Read aloud</string>
     <string name="a11y_hear">Hear: %1$s</string>
     <string name="a11y_play_sentence">Play sentence</string>
-    <string name="a11y_play_slowly">Play slowly</string>
     <string name="a11y_remove_word">Remove %1$s</string>
     <string name="a11y_add_word">Add %1$s</string>
     <string name="error_generic">Something went wrong</string>
@@ -260,7 +259,6 @@
 
     <!-- Lesson -->
     <string name="lesson_combo">🔥 %1$d</string>
-    <string name="lesson_previous_mistake">⟲ Previous mistake</string>
     <string name="lesson_cant_speak">Can\'t speak now</string>
     <string name="lesson_cant_listen">Can\'t listen now</string>
     <string name="lesson_check">Check</string>
@@ -291,6 +289,17 @@
     <string name="part_continue">Continue to part %1$d</string>
     <string name="part_later">Later</string>
     <string name="part_xp_later">The XP comes when the whole lesson is complete. Finished parts are saved.</string>
+    <string name="vocab_narrator">Spoken by %1$s (AI-made voice)</string>
+    <string name="lesson_slower">Slower</string>
+    <string name="lesson_where">%1$s · lesson %2$d of %3$d</string>
+    <string name="lesson_before">Before you start</string>
+    <string name="lesson_before_learn">Listen to each word once. You will meet them all in a moment.</string>
+    <string name="lesson_before_repeat">Take a quick look. You will answer without this list.</string>
+    <string name="lesson_before_test">Take a quick look. In the checkpoint you answer without this list.</string>
+    <string name="lesson_retry_hint">You had this one before. Take your time.</string>
+    <string name="a11y_selected">Selected</string>
+    <string name="a11y_right">Right answer</string>
+    <string name="a11y_wrong">Wrong answer</string>
     <string name="lesson_intro_learn">You will learn</string>
     <string name="lesson_intro_repeat">You will practise</string>
     <string name="lesson_begin">Start</string>
@@ -323,7 +332,6 @@
     <string name="ex_listen_tap">Tap what you hear</string>
     <string name="ex_fill_blank">Fill in the blank</string>
     <string name="ex_type_hint">Type the translation</string>
-    <string name="ex_slow_hint">Tap the small button to hear it slowly</string>
     <string name="ex_no_audio">Audio isn\'t available on this device for this language. Tap “Can\'t listen now” to skip.</string>
     <string name="ex_tap_speak">🎤  Tap and speak</string>
     <string name="ex_speak_again">🎤  Try again</string>
@@ -411,7 +419,7 @@
     <string name="vocab_stress">Stress: on “%1$s” (the CAPITALS).</string>
     <string name="vocab_normal">▶ Normal</string>
     <string name="vocab_slow">🐢 Slow</string>
-    <string name="vocab_tts_note">Audio uses your device\'s text-to-speech voice, not a recording.</string>
+    <string name="vocab_tts_note">This word has no recording. Your phone\'s voice says it.</string>
     <string name="vocab_forms">Forms</string>
     <string name="vocab_gender">Gender: %1$s</string>
     <string name="gender_m">masculine</string>
@@ -592,8 +600,8 @@
     <string name="tts_unavailable">Text-to-speech isn\'t available on this device. Listening exercises are skipped.</string>
     <string name="tts_install">Install voice data</string>
     <string name="settings_voices">Character voices</string>
-    <string name="settings_voices_body">Every character speaks with their own voice in the conversations. Here all six say the same:</string>
-    <string name="settings_voices_ai">These voices are made by AI. They are not recordings of real people. Lessons and the AI tutor use your phone\'s voice.</string>
+    <string name="settings_voices_body">Every character speaks with their own voice in lessons and conversations. Here all six say the same:</string>
+    <string name="settings_voices_ai">These voices are made by AI. They are not recordings of real people. The AI tutor uses your phone\'s voice.</string>
     <string name="settings_display">Display and accessibility</string>
     <string name="settings_theme">Theme</string>
     <string name="theme_system">System</string>
@@ -605,7 +613,7 @@
     <string name="settings_motion">Reduce motion</string>
     <string name="settings_motion_sub">Turn off non-essential animation</string>
     <string name="settings_about">About</string>
-    <string name="settings_about_body">All lessons are bundled with the app and work without an internet connection. An account is optional: it syncs progress and enables the AI tutor. Conversations are spoken by AI-made character voices; everything else by your phone\'s voice.</string>
+    <string name="settings_about_body">All lessons are bundled with the app and work without an internet connection. An account is optional: it syncs progress and enables the AI tutor. Lessons and conversations are spoken by AI-made character voices where there are recordings; the AI tutor and everything else by your phone\'s voice.</string>
     <string name="settings_reset">Reset all progress</string>
     <string name="settings_reset_title">Reset all progress?</string>
     <string name="settings_reset_body">This deletes your XP, streak, mistakes and lesson progress for every course. It can\'t be undone.</string>

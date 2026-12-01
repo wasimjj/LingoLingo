@@ -17,6 +17,7 @@ import com.multilingo.app.R
 import com.multilingo.app.i18n.plural
 import androidx.compose.ui.text.font.FontWeight
 import com.multilingo.app.ui.AppViewModel
+import com.multilingo.app.ui.characters.Cast
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.SectionCard
 import com.multilingo.app.ui.components.Space
@@ -77,7 +78,8 @@ fun VocabScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (Stri
                 OutlinedButton(onClick = { vm.speak(v.text) }) { Text(stringResource(R.string.vocab_normal)) }
                 OutlinedButton(onClick = { vm.speak(v.text, slow = true) }) { Text(stringResource(R.string.vocab_slow)) }
             }
-            Text(stringResource(R.string.vocab_tts_note), style = MaterialTheme.typography.bodySmall,
+            val narrator = vm.voices.narrator(v.text)?.let { Cast.byId(it)?.name }
+            Text(narrator?.let { stringResource(R.string.vocab_narrator, it) } ?: stringResource(R.string.vocab_tts_note), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 

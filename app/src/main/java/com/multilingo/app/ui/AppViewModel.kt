@@ -405,7 +405,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     private fun options() = GeneratorOptions(
-        listening = profile.settings.listeningExercises && speaker.status != SpeechStatus.UNAVAILABLE && speaker.status != SpeechStatus.LANGUAGE_MISSING,
+        listening = profile.settings.listeningExercises && (voices.narrates || (speaker.status != SpeechStatus.UNAVAILABLE && speaker.status != SpeechStatus.LANGUAGE_MISSING)),
     )
 
     private class Plan(val act: Activity, val kind: SessionKind, val lessonId: String?, val exercises: List<com.multilingo.app.domain.Exercise>)
@@ -508,7 +508,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Words and sentences of lessons, vocabulary and settings. */
-    fun speak(text: String, slow: Boolean = false) = say(voices.lessons, text, slow)
+    fun speak(text: String, slow: Boolean = false) = play(voices.narration(text), text, slow)
+
+    /** False only if neither a recording nor the phone can say it. */
+    fun canSay(text: String) = speaker.canSpeak || voices.narration(text) is VoiceSource.Clip
 
     /** Replies of the AI tutor and of AI conversations: the phone's voice, apart from the characters. */
     fun speakTutor(text: String) = say(voices.tutor, text)
@@ -517,9 +520,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun speakLine(scenarioId: String, personId: String, text: String) = say(roles.castFor(scenarioId, personId), text)
 
     /** One thing sounds at a time: whatever was playing stops first. Without a recording, or if it fails, the phone says it. */
-    fun say(character: String?, text: String, slow: Boolean = false) {
+    fun say(character: String?, text: String, slow: Boolean = false) = play(voices.source(character, text), text, slow)
+
+    private fun play(s: VoiceSource, text: String, slow: Boolean) {
         val rate = profile.settings.speechRate * if (slow) 0.6f else 1f
-        when (val s = voices.source(character, text)) {
+        when (s) {
             is VoiceSource.Clip -> {
                 speaker.stop()
                 clips.play(s.asset, rate) { speaker.speak(text, rate) }

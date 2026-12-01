@@ -1,7 +1,6 @@
 {
- "about": "Voice per cast member (tools/voice/voices.json). 'device' is the phone's own voice. tutor: AI replies. lessons: words and sentences of lessons, which no character says.",
+ "about": "Voice per cast member (tools/voice/voices.json). 'device' is the phone's own voice. tutor: AI replies. Lessons: narrators in the language files.",
  "tutor": "device",
- "lessons": "device",
  "voices": {
   "tina": {
    "id": "tina.v1",

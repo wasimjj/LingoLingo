@@ -1,11 +1,17 @@
 package com.multilingo.app.ui.lesson
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -20,7 +26,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,7 +48,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.domain.Exercise
+import com.multilingo.app.data.Course
 import com.multilingo.app.data.ItemKind
+import com.multilingo.app.data.Lesson
 import com.multilingo.app.data.Sentence
 import com.multilingo.app.data.Word
 import com.multilingo.app.domain.Grade
@@ -51,12 +58,22 @@ import com.multilingo.app.domain.LessonSession
 import com.multilingo.app.domain.LessonParts
 import com.multilingo.app.domain.SessionKind
 import com.multilingo.app.i18n.plural
+import com.multilingo.app.data.LessonKind
+import com.multilingo.app.ui.characters.Buddy
+import com.multilingo.app.ui.characters.BuddyAnim
+import com.multilingo.app.ui.characters.BuddyMood
+import com.multilingo.app.ui.home.openingMotion
+import com.multilingo.app.ui.soft.GuideNote
+import com.multilingo.app.ui.soft.MoreBelow
 import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.withText
+import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.soft.SoftIconButton
+import com.multilingo.app.ui.soft.SoftProgress
+import com.multilingo.app.ui.theme.SoftShape
 import com.multilingo.app.ui.soft.SoftButton
 import com.multilingo.app.ui.soft.SoftCard
 import com.multilingo.app.ui.soft.SoftHeading
-import com.multilingo.app.ui.soft.SoftTag
-import com.multilingo.app.ui.soft.Tone
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
@@ -67,11 +84,8 @@ import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.learn.Marker
 import com.multilingo.app.ui.learn.word
 import com.multilingo.app.ui.soft.SoftRow
-import com.multilingo.app.ui.components.ButtonStyle
 import com.multilingo.app.ui.components.Centered
-import com.multilingo.app.ui.components.ChunkyButton
 import com.multilingo.app.ui.components.LoadingState
-import com.multilingo.app.ui.components.ProgressBar
 import com.multilingo.app.ui.theme.LocalAppColors
 import com.multilingo.app.ui.theme.LocalHapticsEnabled
 
@@ -81,18 +95,24 @@ fun LessonScreen(vm: AppViewModel, session: LessonSession, onQuit: () -> Unit) {
     @Suppress("UNUSED_VARIABLE") val tick = vm.sessionTick // subscribe to session changes
     val last = remember(session) { arrayOfNulls<Any>(1) }
     val now = session.current?.let { Shown(it, session.turn, session.lastGrade, session.isRetry) } ?: last[0] as? Shown
-    if (now == null) return LoadingState(stringResource(R.string.loading_finishing))
     last[0] = now
+    var begun by rememberSaveable(session.lessonId, (vm.activity as? Activity.Lesson)?.part?.index) { mutableStateOf(false) }
+    // One of three pages, each a composable of its own.
+    when {
+        now == null -> LoadingState(stringResource(R.string.loading_finishing))
+        session.kind == SessionKind.LESSON && now.turn == 0 && !begun -> Intro(vm, session, onStart = { begun = true }, onQuit = onQuit)
+        else -> Question(vm, session, now, onQuit)
+    }
+}
+
+@Composable
+private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQuit: () -> Unit) {
     val (exercise, turn, grade, isRetry) = now
     val practice = session.kind == SessionKind.MISTAKES && vm.lastResult != null
-    var begun by rememberSaveable(session.lessonId, (vm.activity as? Activity.Lesson)?.part?.index) { mutableStateOf(false) }
-    if (session.kind == SessionKind.LESSON && turn == 0 && !begun) return Intro(vm, session, onStart = { begun = true }, onQuit = onQuit)
     var pending by remember(turn) { mutableStateOf<UserAnswer?>(null) }
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val hapticsOn = LocalHapticsEnabled.current
-    val app = LocalAppColors.current
-
     BackHandler { confirmQuit = true }
 
     LaunchedEffect(turn, grade) {
@@ -105,29 +125,28 @@ fun LessonScreen(vm: AppViewModel, session: LessonSession, onQuit: () -> Unit) {
         Centered {
             Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = Spacing.l, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { confirmQuit = true }) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_quit_lesson)) }
-                ProgressBar(session.progress, Modifier.weight(1f))
+                SoftProgress(session.progress, Modifier.weight(1f))
             }
         }
         // Below the bar, not next to it: the combo used to take width from the bar, so the filled part jumped back and forth.
         Centered {
-            Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 26.dp.withText()).padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 val act = vm.activity as? Activity.Lesson
                 val part = if (act != null && act.parts > 1) stringResource(R.string.part_of, act.part.index + 1, act.parts) + " · " else ""
-                Text(part + plural(R.plurals.lesson_steps_left, session.stepsLeft, session.stepsLeft), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
-                if (session.combo >= 3) Text(stringResource(R.string.lesson_combo, session.combo), color = app.streak, style = MaterialTheme.typography.labelLarge,
+                Text(part + plural(R.plurals.lesson_steps_left, session.stepsLeft, session.stepsLeft), Modifier.weight(1f), color = LocalSoft.current.muted, style = SoftType.label)
+                if (session.combo >= 3) Text(stringResource(R.string.lesson_combo, session.combo), color = LocalSoft.current.warm, style = SoftType.label,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
         }
         Centered(Modifier.weight(1f)) {
+            val scroll = rememberScrollState()
+            LaunchedEffect(turn) { scroll.scrollTo(0) } // every question starts at its top
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = 8.dp),
+                Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                if (practice) Text(stringResource(R.string.practice_session), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
-                if (isRetry) {
-                    Text(stringResource(R.string.lesson_previous_mistake), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelLarge)
-                }
-                Text(instructionText(exercise), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                if (practice) Text(stringResource(R.string.practice_session), color = LocalSoft.current.accent, style = SoftType.label)
+                SoftHeading(instructionText(exercise))
                 ExerciseContent(
                     vm = vm,
                     exercise = exercise,
@@ -136,28 +155,22 @@ fun LessonScreen(vm: AppViewModel, session: LessonSession, onQuit: () -> Unit) {
                     onAnswerChange = { pending = it },
                     onSubmitNow = { vm.submit(it) },
                 )
+                if (isRetry) GuideNote(stringResource(R.string.lesson_retry_hint)) { Buddy(Modifier.size(44.dp), BuddyMood.ENCOURAGING) }
             }
+            MoreBelow(scroll, Modifier.align(Alignment.BottomCenter))
         }
         Centered {
             if (grade == null) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (exercise is Exercise.ListenTap || exercise is Exercise.Speak) {
-                        TextButton(onClick = { vm.submit(UserAnswer.Skip) }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                            Text(stringResource(if (exercise is Exercise.Speak) R.string.lesson_cant_speak else R.string.lesson_cant_listen))
-                        }
+                        QuietButton(stringResource(if (exercise is Exercise.Speak) R.string.lesson_cant_speak else R.string.lesson_cant_listen), { vm.submit(UserAnswer.Skip) }, Modifier.fillMaxWidth())
                     }
                     if (exercise !is Exercise.MatchPairs && exercise !is Exercise.Speak) {
-                        ChunkyButton(
-                            stringResource(R.string.lesson_check),
-                            onClick = { pending?.let { vm.submit(it) } },
-                            modifier = Modifier.fillMaxWidth(),
-                            enabled = pending != null,
-                            style = ButtonStyle.SUCCESS,
-                        )
+                        SoftButton(stringResource(R.string.lesson_check), { pending?.let { vm.submit(it) } }, Modifier.fillMaxWidth(), enabled = pending != null)
                     }
                 }
             } else {
-                FeedbackPanel(grade, exercise, onContinue = { vm.continueSession() })
+                FeedbackPanel(vm, grade, exercise, onContinue = { vm.continueSession() })
             }
         }
     }
@@ -176,19 +189,31 @@ fun LessonScreen(vm: AppViewModel, session: LessonSession, onQuit: () -> Unit) {
 private data class Shown(val exercise: Exercise, val turn: Int, val grade: Grade?, val isRetry: Boolean)
 
 /** Before the first question: what this lesson is about and how long it is. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Intro(vm: AppViewModel, session: LessonSession, onStart: () -> Unit, onQuit: () -> Unit) {
-    val course = vm.active?.course ?: return
-    val lesson = session.lessonId?.let(course::lesson) ?: return onStart()
+    val course = vm.active?.course
+    val lesson = session.lessonId?.let { course?.lesson(it) }
+    if (course == null || lesson == null) LaunchedEffect(Unit) { onStart() } else IntroPage(vm, session, course, lesson, onStart, onQuit)
+}
+
+@Composable
+private fun IntroPage(vm: AppViewModel, session: LessonSession, course: Course, lesson: Lesson, onStart: () -> Unit, onQuit: () -> Unit) {
     val act = vm.activity as? Activity.Lesson
     val (words, sentences) = (act?.part?.items(lesson.id) ?: session.items).partition { it.kind == ItemKind.WORD }
     BackHandler(onBack = onQuit)
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.padding(start = 4.dp, top = 8.dp)) { IconButton(onClick = onQuit) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_quit_lesson)) } }
         Centered(Modifier.weight(1f)) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                Text(lesson.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            val scroll = rememberScrollState()
+            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+                Column {
+                    vm.active?.levels?.flatMap { it.units }?.firstOrNull { u -> u.lessons.any { it.id == lesson.id } }?.let { u ->
+                        Muted(stringResource(R.string.lesson_where, u.title, u.lessons.indexOfFirst { it.id == lesson.id } + 1, u.lessons.size))
+                    }
+                    Text(lesson.title, Modifier.semantics { heading() }, style = SoftType.title, color = LocalSoft.current.text)
+                }
+                GuideNote(stringResource(if (LessonParts.teaches(lesson.kind)) R.string.lesson_before_learn else if (lesson.kind == LessonKind.CHECKPOINT) R.string.lesson_before_test else R.string.lesson_before_repeat),
+                    title = stringResource(R.string.lesson_before)) { Buddy(Modifier.size(72.dp), BuddyMood.ENCOURAGING, BuddyAnim.IDLE, openingMotion()) }
                 if (act != null && act.parts > 1) SoftCard(gap = Spacing.s) {
                     PartSteps(act.parts, vm.progress.openParts[lesson.id to act.parts].orEmpty(), act.part.index)
                     Muted(stringResource(R.string.part_xp_later))
@@ -200,14 +225,28 @@ private fun Intro(vm: AppViewModel, session: LessonSession, onStart: () -> Unit,
                         sentences.size.takeIf { it > 0 }?.let { plural(R.plurals.lesson_sentences, it, it) },
                         plural(R.plurals.lesson_steps, session.size, session.size),
                     ).joinToString(" · "))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                        words.forEach { ref -> (course.resolve(ref) as? Word)?.let { SoftTag(it.target, Tone.ACCENT) } }
-                    }
-                    sentences.forEach { ref -> (course.resolve(ref) as? Sentence)?.let { Text(it.target, style = SoftType.body, color = LocalSoft.current.text) } }
+                    words.forEach { ref -> (course.resolve(ref) as? Word)?.let { HearRow(vm, it.emoji, it.target, it.native) } }
+                    sentences.forEach { ref -> (course.resolve(ref) as? Sentence)?.let { HearRow(vm, null, it.target, it.native) } }
                 }
             }
+            MoreBelow(scroll, Modifier.align(Alignment.BottomCenter))
         }
         Centered { SoftButton(stringResource(R.string.lesson_begin), onStart, Modifier.fillMaxWidth().padding(Spacing.l)) }
+    }
+}
+
+/** One thing to learn: picture, text, meaning, its sound. */
+@Composable
+private fun HearRow(vm: AppViewModel, emoji: String?, target: String, native: String) {
+    val c = LocalSoft.current
+    HorizontalDivider(color = c.line)
+    SoftRow(Modifier.heightIn(min = 56.dp)) {
+        Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) { if (emoji != null) Text(emoji, style = SoftType.title) else Narrator(vm, target) }
+        Column(Modifier.weight(1f)) {
+            Text(target, style = SoftType.strong, color = c.text)
+            Muted(native)
+        }
+        if (vm.canSay(target)) SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, target), { vm.speak(target) })
     }
 }
 
@@ -230,23 +269,18 @@ internal fun PartSteps(parts: Int, done: Set<Int>, now: Int?) {
 private val PRAISE = listOf(R.string.feedback_nice, R.string.feedback_great, R.string.feedback_correct, R.string.feedback_excellent)
 
 @Composable
-private fun FeedbackPanel(grade: Grade, exercise: Exercise, onContinue: () -> Unit) {
-    val app = LocalAppColors.current
+private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, onContinue: () -> Unit) {
+    val c = LocalSoft.current
     val skipped = grade.note == GradeNote.SKIPPED
-    val bg = when {
-        skipped -> MaterialTheme.colorScheme.surfaceVariant
-        grade.correct -> app.successContainer
-        else -> app.dangerContainer
+    val (bg, fg) = when {
+        skipped -> c.inset to c.muted
+        grade.correct -> c.doneSoft to c.onDoneSoft
+        else -> LocalAppColors.current.dangerContainer to c.danger
     }
-    val fg = when {
-        skipped -> MaterialTheme.colorScheme.onSurfaceVariant
-        grade.correct -> app.success
-        else -> app.danger
-    }
-    Surface(color = bg, modifier = Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Column(
-            Modifier.padding(16.dp).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive },
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.card)).background(bg).padding(Spacing.l).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive },
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
             val title = when {
                 skipped -> stringResource(R.string.feedback_skipped)
@@ -255,16 +289,20 @@ private fun FeedbackPanel(grade: Grade, exercise: Exercise, onContinue: () -> Un
                 grade.correct -> stringResource(PRAISE[grade.correctAnswer.length % PRAISE.size])
                 else -> stringResource(R.string.feedback_not_quite)
             }
-            Text(title, style = MaterialTheme.typography.titleLarge, color = fg)
-            if (!grade.correct && grade.correctAnswer.isNotBlank()) {
-                Text(stringResource(R.string.feedback_correct_answer), style = MaterialTheme.typography.titleSmall, color = fg)
-                Text(grade.correctAnswer, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+            SoftRow(gap = Spacing.s) {
+                if (!skipped) if (grade.correct) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp), tint = fg) else Icon(Icons.Filled.Close, null, Modifier.size(22.dp), tint = fg)
+                Text(title, Modifier.weight(1f), style = SoftType.heading, color = fg)
             }
-            if (!skipped) gradeNoteText(grade)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface) }
-            ChunkyButton(
-                stringResource(R.string.action_continue), onContinue, Modifier.fillMaxWidth().padding(top = 6.dp),
-                style = if (grade.correct) ButtonStyle.SUCCESS else ButtonStyle.DANGER,
-            )
+            if (!grade.correct && grade.correctAnswer.isNotBlank()) {
+                Text(stringResource(R.string.feedback_correct_answer), style = SoftType.label, color = fg)
+                SoftRow {
+                    Text(grade.correctAnswer, Modifier.weight(1f), style = SoftType.body, color = c.text)
+                    // Only French can be heard; the answer may be a translation.
+                    if (vm.voices.narrator(grade.correctAnswer) != null) SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, grade.correctAnswer), { vm.speak(grade.correctAnswer) })
+                }
+            }
+            if (!skipped) gradeNoteText(grade)?.let { Text(it, style = SoftType.small, color = c.text) }
         }
+        SoftButton(stringResource(R.string.action_continue), onContinue, Modifier.fillMaxWidth())
     }
 }

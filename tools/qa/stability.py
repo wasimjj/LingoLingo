@@ -233,6 +233,10 @@ def require_isolated():
                         capture_output=True, text=True).stdout.strip().splitlines()
     if len(ps) != 1 or "-read-only" not in ps[0]:
         sys.exit("Refusing: exactly one emulator, started with -read-only, must be running.")
+    # A run that was stopped half-way may have left a small screen or large text behind.
+    for c in (("wm", "size", "reset"), ("wm", "density", "reset"), ("settings", "put", "system", "font_scale", "1.0")):
+        adb("shell", *c)
+    time.sleep(2)
 
 
 def mem() -> int:

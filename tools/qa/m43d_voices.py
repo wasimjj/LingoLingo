@@ -132,7 +132,7 @@ TALKS = [("fr.sc.cafe-coffee", "waiter"), ("fr.sc.restaurant-order", "waiter"), 
 
 
 def open_talk(db, sid, **kw):
-    db.write(start(**kw)); ma.launch()
+    db.write(start(**kw)); ma.launch(); clear()
     r = mq.R(); r.tap("Practice"); r.tap(PACK["scenarios"][sid]["title"], scroll=16)
     for _ in range(8):
         if press("Start conversation", "Start", wait=1):

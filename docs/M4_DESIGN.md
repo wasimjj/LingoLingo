@@ -59,3 +59,14 @@ award nothing; Continue works at once. `ui/lesson/ResultScreen.kt`, `tools/qa/fi
 - Done: Kami's raised arms are longer and drawn in front of the head. Hanging arms, face and body are as approved.
 - Done: the labels Learning and Learned (`MemoryLabel`) are display only. Cards keep their full state for the planned FSRS states.
 - Open: everyone else in the conversations has no portrait until the owner assigns a character.
+
+## M4.4a: lesson and exercises
+
+Built from the approved previews 4a and 4b (`ui/lesson/LessonScreen.kt`, `ExerciseViews.kt`): [light](design-preview/m4/m44a-light.jpg) · [dark](design-preview/m4/m44a-dark.jpg) ·
+[small screen, large text](design-preview/m4/m44a-small-large.jpg) · [largest text](design-preview/m4/m44a-largest.jpg) · [high contrast, reduced motion](design-preview/m4/m44a-contrast.jpg) · [word page](design-preview/m4/m44a-vocab.jpg).
+
+- Start page: where this lesson is, Kami's note, the parts, then every word and sentence with its meaning and its sound.
+- The question is a raised card with hear, slower and the narrator's face. Answers are raised; what is chosen or typed is sunk or outlined. One filled button per page.
+- Right, wrong and chosen have a mark and a word for screen readers, never only a colour. Nothing moves when an answer is given: places are kept for what appears.
+- A question that comes back is introduced by Kami instead of a red label. Grading, accuracy, XP, parts and review schedule are unchanged.
+- The preview's per-question hint needs content that does not exist, so it is not built.

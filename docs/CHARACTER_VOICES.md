@@ -3,8 +3,8 @@
 | Status | Tina, Sarah, James, David (option D), Lucas, Kami |
 |---|---|
 | Voice chosen by the owner | yes, all six (2026-11-30) |
-| Technically integrated | yes (M4.3d) |
-| Speech-recognition tested | yes |
+| Technically integrated | yes: conversations (M4.3d), French lessons and vocabulary (M4.4a) |
+| Speech-recognition and phoneme tested | yes |
 | Native French listener reviewed | **no, outstanding** |
 | Finally approved | **no, waits for that review** |
 
@@ -21,16 +21,33 @@ Listen: [what the app plays](character-voices-app.html) · [first proposal](char
 - `audio/CharacterVoices.kt`: `CharacterVoices` decides (recording of exactly this text by exactly this cast member, else the phone; never another character),
   `ClipPlayer` plays (own thread, one at a time, only the playing file is open, audio focus, stops with the screen and the app, errors fall back once).
 - Conversations: `castFor(scenario, person)` → voice. The scenario's name plays no part: Paul is James's voice in both of his conversations.
-- AI tutor, AI conversations, lessons, vocabulary: the phone's voice, as before. An AI conversation uses the phone for its first, scripted line too, so nobody
-  changes voice half-way. Lucas and Kami have no scripted lines yet; Settings → Character voices lets all six be heard.
-- No model and no download on the phone: 174 recordings, 1.8 MB of Opus inside the app. The files are the cache.
+- **Lessons:** every French word, form, sentence, example and tile has one narrator, the one of the unit that introduces it, so it always sounds the same. Units take turns:
+  Sarah, James, Tina, David (`narrators` in `tools/voice/voices.json`; the owner can change any). Adults only: a child or a mascot is a poor model of pronunciation.
+  The narrator's face is beside the sound button. Lesson instructions are in the learner's language and are not spoken; there are no stories in the course yet.
+- AI tutor and AI conversations: the phone's voice. An AI conversation uses the phone for its first, scripted line too, so nobody changes voice half-way.
+- No model and no download on the phone: 883 recordings, 3.9 MB of Opus inside the app. The files are the cache.
+- Spanish and German lessons have no recordings and keep the phone's voice.
 - Approved references are locked by SHA-256 in `tools/voice/voices.json` and in a test. A new take is a new id; `david.v1` was never used.
 
 ## Making recordings
 
-`tools/voice/record.py make fr`, then `pack fr`; `recordings-fr.json` lists how each line was made and measured. Every take must have a voice in every stretch
-(whispers are rejected), the right words (compared as sounds), and be closest to its own character. 168 of 168 lines have one. Changed or new lines: run it again;
-until then the phone says them, and a test fails if more than 5 % have no recording.
+`tools/voice/record.py make fr`, then `pack fr`, then `review.py`. `recordings-fr.json` lists how each was made and measured. Several takes are made and the best is kept.
+Checks per take, all by machine: a voice in every stretch (no whispers); the right words by speech recognition; the right sounds by a phoneme recogniser without a
+dictionary (`phonemes.py`); closest to its own character. On words under 0.8 s the speaker measure is unreliable (it calls many voices "Lucas"): there the pitch must fit
+and the own reference must be nearly the closest (24 recordings). Stubborn words are said three times in one take, cut at the pauses, and the best is kept.
+
+The phoneme check, calibrated: approved references 3–12 % of sounds doubted, conversation lines 9 %, Kokoro's English voices reading French 8–15 %, an English engine
+reading French 58 %, the wrong text 87 %. **It does not separate a good accent from a slight foreign one**, and on one or two sounds it is often wrong itself.
+
+### Weaknesses found
+
+- **M4.3d was too optimistic:** speech recognition had passed conversation lines whose sounds were weak ("Oui ? Je peux vous aider ?", "Bonjour, il y a un souci ?").
+  Every line was judged again with the phoneme check, and weak ones were recorded again in the same voices. References untouched.
+- **Very short words** are the weak point of the engine: of 239 judged tiles 86 are exact by the phoneme check, of 307 words 166. Vowels alone (an, en, on, y, au) are hardest.
+- **No take good enough (9), the phone says them:** the tiles ans, cherche, en, y (David), es (James), les, n'est, ton (Tina), and the word août (Tina; both /u/ and /ut/ are French, the check wants /u/).
+- **Doubts that return:** ɔ̃ heard as ɑ̃, ɛ̃ as a or ɑ̃, u as o or y, a dropped ʁ at the end of a word. Some are the recogniser's own errors. A listener should listen for exactly these.
+- **Stress and melody** (the last syllable of a group) and linking between words cannot be measured with these tools.
+- Every weak recording is listed with its sound at the end of [character-voices-app.html](character-voices-app.html).
 
 ## Audit before M4.3d
 

@@ -152,5 +152,29 @@
    "reference": "tools/voice/references/david.v1.wav",
    "status": "not approved, never used"
   }
+ },
+ "narrators": {
+  "about": "Who narrates the lessons of a unit. Adults only: a child or a mascot is a poor model of pronunciation.",
+  "fr": {
+   "fr.l01.u1": "sarah",
+   "fr.l01.u2": "james",
+   "fr.l01.u3": "tina",
+   "fr.l02.u1": "david",
+   "fr.l02.u2": "sarah",
+   "fr.l02.u3": "james",
+   "fr.l02.u4": "tina",
+   "fr.l03.u1": "david",
+   "fr.l03.u2": "sarah",
+   "fr.l03.u3": "james",
+   "fr.l03.u4": "tina",
+   "fr.l04.u1": "david",
+   "fr.l04.u2": "sarah",
+   "fr.l04.u3": "james",
+   "fr.l04.u4": "tina",
+   "fr.l05.u1": "david",
+   "fr.l05.u2": "sarah",
+   "fr.l05.u3": "james",
+   "fr.l05.u4": "tina"
+  }
  }
 }

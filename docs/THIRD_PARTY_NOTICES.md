@@ -40,4 +40,4 @@ The recordings in `app/src/main/assets/voices` are made by AI on the development
 |---|---|---|
 | VoxCPM2 (OpenBMB) | speaking every line; design of Tina, Sarah, James, Lucas | Apache 2.0. The model card asks to label AI speech (Settings → Character voices, About) and forbids impersonation |
 | Qwen3-TTS 1.7B VoiceDesign (Alibaba) | design of David and Kami | Apache 2.0 |
-| Whisper large-v3 (OpenAI), ECAPA-TDNN (SpeechBrain) | checks during production only | MIT, Apache 2.0 |
+| Whisper large-v3 (OpenAI), ECAPA-TDNN (SpeechBrain), wav2vec2-lv-60-espeak-cv-ft (Meta) | checks during production only | MIT, Apache 2.0, Apache 2.0 |
