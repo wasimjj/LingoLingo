@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -99,17 +98,15 @@ fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, 
         val review: (@Composable () -> Unit)? = if (next != null && due > 0) ({ QuietButton(plural(R.plurals.home_review_count, due, due), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth()) }) else null
         // On a small screen or with large text only the main action stays fixed; the second one scrolls with the rest.
         val cramped = largeText() || LocalConfiguration.current.screenHeightDp < 640
-        Box(Modifier.weight(1f)) {
-            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                TodayCard(goal)
-                Text(stringResource(R.string.goal_counts_twice), style = SoftType.small, color = LocalSoft.current.muted)
-                position?.let { CourseCard(it) }
-                Muted(stringResource(R.string.goal_meaning) + if (vm.progress.enrolled > 1) " " + stringResource(R.string.goal_all_languages) else "")
-                if (cramped) review?.invoke()
-                QuietButton(stringResource(R.string.goal_change), { go(Routes.SETTINGS) }, Modifier.fillMaxWidth())
-            }
-            MoreBelow(scroll, Modifier.align(Alignment.BottomCenter))
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            TodayCard(goal)
+            Text(stringResource(R.string.goal_counts_twice), style = SoftType.small, color = LocalSoft.current.muted)
+            position?.let { CourseCard(it) }
+            Muted(stringResource(R.string.goal_meaning) + if (vm.progress.enrolled > 1) " " + stringResource(R.string.goal_all_languages) else "")
+            if (cramped) review?.invoke()
+            QuietButton(stringResource(R.string.goal_change), { go(Routes.SETTINGS) }, Modifier.fillMaxWidth())
         }
+        MoreBelow(scroll)
         // Always in view: one main action. After the goal it invites, it doesn't push.
         Column(Modifier.fillMaxWidth().padding(bottom = Spacing.s), horizontalAlignment = Alignment.CenterHorizontally) {
             if (next != null) SoftButton(

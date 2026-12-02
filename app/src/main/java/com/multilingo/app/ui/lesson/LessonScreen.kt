@@ -74,6 +74,7 @@ import com.multilingo.app.ui.theme.SoftShape
 import com.multilingo.app.ui.soft.SoftButton
 import com.multilingo.app.ui.soft.SoftCard
 import com.multilingo.app.ui.soft.SoftHeading
+import com.multilingo.app.ui.soft.WholeWords
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
@@ -138,8 +139,8 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
         }
+        val scroll = rememberScrollState()
         Centered(Modifier.weight(1f)) {
-            val scroll = rememberScrollState()
             LaunchedEffect(turn) { scroll.scrollTo(0) } // every question starts at its top
             Column(
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l, vertical = 8.dp),
@@ -157,8 +158,8 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                 )
                 if (isRetry) GuideNote(stringResource(R.string.lesson_retry_hint)) { Buddy(Modifier.size(44.dp), BuddyMood.ENCOURAGING) }
             }
-            MoreBelow(scroll, Modifier.align(Alignment.BottomCenter))
         }
+        MoreBelow(scroll)
         Centered {
             if (grade == null) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -203,8 +204,8 @@ private fun IntroPage(vm: AppViewModel, session: LessonSession, course: Course, 
     BackHandler(onBack = onQuit)
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.padding(start = 4.dp, top = 8.dp)) { IconButton(onClick = onQuit) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_quit_lesson)) } }
+        val scroll = rememberScrollState()
         Centered(Modifier.weight(1f)) {
-            val scroll = rememberScrollState()
             Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
                 Column {
                     vm.active?.levels?.flatMap { it.units }?.firstOrNull { u -> u.lessons.any { it.id == lesson.id } }?.let { u ->
@@ -229,8 +230,8 @@ private fun IntroPage(vm: AppViewModel, session: LessonSession, course: Course, 
                     sentences.forEach { ref -> (course.resolve(ref) as? Sentence)?.let { HearRow(vm, null, it.target, it.native) } }
                 }
             }
-            MoreBelow(scroll, Modifier.align(Alignment.BottomCenter))
         }
+        MoreBelow(scroll)
         Centered { SoftButton(stringResource(R.string.lesson_begin), onStart, Modifier.fillMaxWidth().padding(Spacing.l)) }
     }
 }
@@ -243,7 +244,7 @@ private fun HearRow(vm: AppViewModel, emoji: String?, target: String, native: St
     SoftRow(Modifier.heightIn(min = 56.dp)) {
         Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) { if (emoji != null) Text(emoji, style = SoftType.title) else Narrator(vm, target) }
         Column(Modifier.weight(1f)) {
-            Text(target, style = SoftType.strong, color = c.text)
+            WholeWords(target, SoftType.strong)
             Muted(native)
         }
         if (vm.canSay(target)) SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, target), { vm.speak(target) })
@@ -296,7 +297,7 @@ private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, on
             if (!grade.correct && grade.correctAnswer.isNotBlank()) {
                 Text(stringResource(R.string.feedback_correct_answer), style = SoftType.label, color = fg)
                 SoftRow {
-                    Text(grade.correctAnswer, Modifier.weight(1f), style = SoftType.body, color = c.text)
+                    WholeWords(grade.correctAnswer, SoftType.body, Modifier.weight(1f))
                     // Only French can be heard; the answer may be a translation.
                     if (vm.voices.narrator(grade.correctAnswer) != null) SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, grade.correctAnswer), { vm.speak(grade.correctAnswer) })
                 }

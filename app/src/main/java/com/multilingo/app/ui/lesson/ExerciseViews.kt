@@ -42,7 +42,9 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -62,7 +64,9 @@ import com.multilingo.app.ui.components.OptionState
 import com.multilingo.app.ui.characters.Cast
 import com.multilingo.app.ui.characters.CharacterAvatar
 import com.multilingo.app.ui.characters.Expression
+import com.multilingo.app.ui.soft.FitWords
 import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.WholeWords
 import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftButton
 import com.multilingo.app.ui.soft.SoftCard
@@ -137,10 +141,9 @@ fun ExerciseContent(
                     else -> "_____"
                 }
                 val blankA11y = stringResource(R.string.a11y_blank_sentence, exercise.before, exercise.after)
-                Text(
+                WholeWords(
                     listOf(exercise.before, blank, exercise.after).filter { it.isNotBlank() }.joinToString(" ").replace(" .", ".").replace(" ,", ","),
-                    style = SoftType.title, color = LocalSoft.current.text,
-                    modifier = Modifier.semantics { contentDescription = blankA11y },
+                    SoftType.title, on = Modifier.semantics { contentDescription = blankA11y },
                 )
                 Muted(exercise.hint)
                 // The sound gives the word away, so it comes with the answer. The place is kept.
@@ -155,9 +158,8 @@ fun ExerciseContent(
 /** What is asked, with its sound: who says it, again, and slower. Nothing here moves when an answer is given. */
 @Composable
 private fun PromptCard(vm: AppViewModel, text: String, speakable: Boolean) {
-    val c = LocalSoft.current
     SoftCard(padding = Spacing.xl) {
-        Text(text, style = SoftType.title, color = c.text)
+        WholeWords(text, SoftType.title)
         if (speakable) Sound(vm, text)
     }
 }
@@ -188,12 +190,11 @@ private fun ListenPrompt(vm: AppViewModel, text: String, revealed: Boolean) {
         if (!vm.canSay(text)) Text(stringResource(R.string.ex_no_audio), style = SoftType.body, color = c.danger)
         else SoftRow {
             SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_play_sentence), { vm.speak(text) }, size = 72.dp, filled = true)
-            QuietButton(stringResource(R.string.lesson_slower), { vm.speak(text, slow = true) }, Modifier.weight(1f, fill = false))
-            Spacer(Modifier.weight(1f))
+            QuietButton(stringResource(R.string.lesson_slower), { vm.speak(text, slow = true) }, Modifier.weight(1f))
             Narrator(vm, text, 40.dp)
         }
         // Always there, so the tiles below stay where they are when the text appears.
-        Text(if (revealed) text else " ", style = SoftType.title, color = c.text)
+        WholeWords(if (revealed) text else " ", SoftType.title)
     }
 }
 
@@ -201,7 +202,8 @@ private fun ListenPrompt(vm: AppViewModel, text: String, revealed: Boolean) {
 private fun ChoiceList(options: List<String>, correctIndex: Int, turn: Int, grade: Grade?, onAnswerChange: (UserAnswer?) -> Unit) {
     val c = LocalSoft.current
     var selected by rememberSaveable(turn) { mutableIntStateOf(-1) }
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    // A card's padding, its number, its mark and the gaps between them.
+    FitWords(options, SoftType.body, 76.dp + 16.dp * LocalDensity.current.fontScale) { fit, _ -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         options.forEachIndexed { i, opt ->
             val state = optionState(i, selected, correctIndex, grade)
             val ink = when (state) { OptionState.SELECTED -> c.onAccentSoft; OptionState.CORRECT -> c.onDoneSoft; OptionState.WRONG -> c.danger; OptionState.DISABLED -> c.muted; OptionState.IDLE -> c.text }
@@ -212,12 +214,12 @@ private fun ChoiceList(options: List<String>, correctIndex: Int, turn: Int, grad
             ) {
                 SoftRow {
                     Text("${i + 1}", style = SoftType.label, color = if (state == OptionState.IDLE) c.muted else ink)
-                    Text(opt, Modifier.weight(1f), style = SoftType.body, color = ink)
+                    Text(opt, Modifier.weight(1f), style = fit, color = ink)
                     OptionMark(state)
                 }
             }
         }
-    }
+    } }
 }
 
 /** Colour is never the only sign. The place is kept when there is no mark, so a text never wraps differently after a tap. */
@@ -241,17 +243,13 @@ private fun optionState(i: Int, selected: Int, correctIndex: Int, grade: Grade?)
     else -> OptionState.DISABLED
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PictureSelectView(vm: AppViewModel, ex: Exercise.PictureSelect, turn: Int, grade: Grade?, onAnswerChange: (UserAnswer?) -> Unit) {
     var selected by rememberSaveable(turn) { mutableIntStateOf(-1) }
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        maxItemsInEachRow = 2,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        ex.options.forEachIndexed { i, opt ->
+    // All cards are equally high and wide, and their pictures stand on one line, however long the words are.
+    FitWords(ex.options.map { it.target }, SoftType.strong, 16.dp, columns = 2) { fit, height ->
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { ex.options.withIndex().chunked(2).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+          row.forEach { (i, opt) ->
             OptionCard(
                 state = optionState(i, selected, ex.correctIndex, grade),
                 onClick = {
@@ -264,13 +262,14 @@ private fun PictureSelectView(vm: AppViewModel, ex: Exercise.PictureSelect, turn
                 modifier = Modifier.weight(1f).semantics { this.selected = selected == i },
                 contentPadding = PaddingValues(vertical = 20.dp, horizontal = 8.dp),
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(opt.emoji, style = MaterialTheme.typography.displayMedium, modifier = Modifier.semantics { contentDescription = "" })
-                    Text(opt.target, style = SoftType.strong, textAlign = TextAlign.Center)
+                    Box(Modifier.height(height), contentAlignment = Alignment.Center) { Text(opt.target, style = fit, textAlign = TextAlign.Center) }
                 }
             }
         }
-        if (ex.options.size % 2 == 1) Spacer(Modifier.weight(1f)) // a last card on its own keeps the column's width
+          if (row.size == 1) Spacer(Modifier.weight(1f)) // a last card on its own keeps the column's width
+        } } }
     }
 }
 
@@ -291,7 +290,7 @@ private fun TileBuilder(
     fun publish() = onAnswerChange(if (chosen.isEmpty()) null else UserAnswer.Tokens(chosen.map { bank[it] }))
     val answerA11y = stringResource(R.string.a11y_your_answer, chosen.joinToString(" ") { bank[it] })
 
-    Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+    FitWords(bank, SoftType.strong, 50.dp) { fit, _ -> Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         FlowRow(
             Modifier.fillMaxWidth().heightIn(min = 124.dp).sunk().padding(10.dp)
                 .semantics { contentDescription = answerA11y },
@@ -299,7 +298,7 @@ private fun TileBuilder(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             chosen.toList().forEach { idx ->
-                Tile(bank[idx], enabled = grade == null, label = stringResource(R.string.a11y_remove_word, bank[idx])) {
+                Tile(bank[idx], fit, enabled = grade == null, label = stringResource(R.string.a11y_remove_word, bank[idx])) {
                     chosen.remove(idx); publish()
                 }
             }
@@ -311,17 +310,17 @@ private fun TileBuilder(
         ) {
             bank.forEachIndexed { i, word ->
                 val used = i in chosen
-                Tile(word, enabled = grade == null && !used, ghost = used, label = stringResource(R.string.a11y_add_word, word)) {
+                Tile(word, fit, enabled = grade == null && !used, ghost = used, label = stringResource(R.string.a11y_add_word, word)) {
                     chosen.add(i); publish()
                     speakTiles?.invoke(word)
                 }
             }
         }
-    }
+    } }
 }
 
 @Composable
-private fun Tile(text: String, enabled: Boolean, ghost: Boolean = false, label: String, onClick: () -> Unit) {
+private fun Tile(text: String, style: TextStyle, enabled: Boolean, ghost: Boolean = false, label: String, onClick: () -> Unit) {
     OptionCard(
         state = if (ghost) OptionState.DISABLED else OptionState.IDLE,
         onClick = { if (enabled) onClick() },
@@ -331,7 +330,7 @@ private fun Tile(text: String, enabled: Boolean, ghost: Boolean = false, label: 
     ) {
         Text(
             text,
-            style = SoftType.strong,
+            style = style,
             color = if (ghost) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.onSurface,
         )
     }
@@ -360,7 +359,7 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
     LaunchedEffect(wrongFlash) { if (wrongFlash != null) { delay(600); wrongFlash = null } }
 
     // Row by row, so both sides stay level when a text needs two lines.
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    FitWords(ex.pairs.flatMap { listOf(it.first, it.second) }, SoftType.strong, 32.dp, columns = 2) { fit, _ -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         ex.leftOrder.indices.forEach { row ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 val i = ex.leftOrder[row]
@@ -373,7 +372,7 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
                 OptionCard(state, onClick = {
                     if (grade == null && i !in matched) { leftSel = i; vm.speak(ex.pairs[i].first); tryMatch() }
                 }, modifier = Modifier.weight(1f).fillMaxHeight().semantics { selected = leftSel == i }) {
-                    Text(ex.pairs[i].first, style = SoftType.strong, textAlign = TextAlign.Center)
+                    Text(ex.pairs[i].first, style = fit, textAlign = TextAlign.Center)
                 }
                 val j = ex.rightOrder[row]
                 val right = when {
@@ -385,11 +384,11 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
                 OptionCard(right, onClick = {
                     if (grade == null && j !in matched) { rightSel = j; tryMatch() }
                 }, modifier = Modifier.weight(1f).fillMaxHeight().semantics { selected = rightSel == j }) {
-                    Text(ex.pairs[j].second, style = SoftType.strong, textAlign = TextAlign.Center)
+                    Text(ex.pairs[j].second, style = fit, textAlign = TextAlign.Center)
                 }
             }
         }
-    }
+    } }
 }
 
 

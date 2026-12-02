@@ -26,7 +26,7 @@ has = v.has
 FR = json.loads((v.ASSETS / "voices" / "fr.json").read_text(encoding="utf-8"))
 NARRATOR = {t: c for c, ts in FR.get("narrators", {}).items() for t in ts}
 KINDS = ("Which one is", "What does", "How do you", "Tap the matching", "Translate this", "Write the translation", "Fill in the blank", "Tap what you hear", "Say this")
-SHOTS, BOXES = {}, {}
+SHOTS, BOXES, COUNT = {}, {}, {}
 
 
 def watch(tag):
@@ -71,6 +71,16 @@ def watch(tag):
             if head and q != scrolled[0]:
                 BOXES.setdefault((tag, kind), set()).add(head[:2])
             w, h = mq.wh()
+            below = [n for n in out if head and n["b"][1] >= head[3] and n["b"][3] < h * .86]
+            if kind == "Tap the matching":  # a word broken inside itself would need a second line
+                one = {n["b"][3] - n["b"][1] for n in below if n["text"] and " " not in n["text"]}
+                if one and max(one) > min(one) * 1.3:
+                    check(False, f"{tag}: a word is broken {[(n['text'], n['b']) for n in below if n['text']]}")
+            cards = [n["b"] for n in below if n["c"] and n["desc"] != "Show more"] if kind == "Which one is" and not graded and "Show more" not in [n["desc"] for n in out] else []
+            if len(cards) == 4:
+                COUNT[tag] = COUNT.get(tag, 0) + 1
+                if len({b[3] - b[1] for b in cards}) > 1 or len({b[2] - b[0] for b in cards}) > 1 or len({b[0] for b in cards}) != 2 or len({b[1] for b in cards}) != 2:
+                    check(False, f"{tag}: picture tiles differ {cards}")
             for n in out:
                 if n["b"][0] < 0 or n["b"][2] > w:
                     check(False, f"{tag} {kind}: outside the screen {n}")
@@ -114,6 +124,7 @@ def gallery(db):
         # the same heading never moves between questions of a kind, or after an answer
         moved = {k[1]: b for k, b in BOXES.items() if k[0] == tag and len(b) > 1}
         check(not moved, f"{tag}: nothing shifts between questions or after an answer {moved}")
+        check(COUNT.get(tag, 0) > 0 or tag == "small-large", f"{tag}: picture tiles measured {COUNT.get(tag, 0)} times, all equal unless said above")
         items = [(f"{k[1]} {k[2]} · {tag}"[:34], im) for k, im in SHOTS.items() if k[0] == tag]
         mp.sheet(f"m44a-{tag}", items, .32 if not size else .44, 6)
         st.adb("shell", "wm", "size", "reset"); st.adb("shell", "wm", "density", "reset"); st.adb("shell", "settings", "put", "system", "font_scale", "1.0"); time.sleep(2)
@@ -151,7 +162,7 @@ def vocab(db):
                 break
             mq.swipe(.3)
         f.tap(n); time.sleep(1); items.append((f"word · {theme}", keep(f"vocab-{theme}")))
-        v.clear(); press(".*Slow"); e = v.wait(lambda e: any(x[0] == "started" for x in e), 4)
+        v.clear(); press("Play slowly"); e = v.wait(lambda e: any(x[0] == "started" for x in e), 4)
         check(any(x[0] == "started" and x[2] == "bonjour" and x[1] == NARRATOR["bonjour"] for x in e), f"word page, slow: {e[:2]}")
     mp.sheet("m44a-vocab", items, .36)
 

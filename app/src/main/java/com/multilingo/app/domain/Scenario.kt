@@ -59,7 +59,9 @@ object ScenarioMatcher {
 /** One line in the conversation log. */
 sealed interface ScenarioLine {
     data class Character(val characterId: String, val text: String, val translation: String?, val isRetry: Boolean = false) : ScenarioLine
-    data class Learner(val text: String, val quality: MatchQuality, val suggestion: String?, val note: GradeNote?) : ScenarioLine
+    data class Learner(val text: String, val quality: MatchQuality, val suggestion: String?, val note: GradeNote?,
+                       /** The goal this answer reached, if it was open until now. For display. */
+                       val goal: String? = null) : ScenarioLine
 }
 
 data class ScenarioScore(val percent: Int, val stars: Int, val objectivesMet: Int, val objectivesTotal: Int, val hintsUsed: Int, val firstTryTurns: Int, val turns: Int)
@@ -111,7 +113,7 @@ class ScenarioSession(val scenario: ScenarioPack) {
     fun answer(text: String): ReplyMatch {
         check(!isFinished) { "Scenario finished" }
         val m = ScenarioMatcher.match(current, text)
-        log += ScenarioLine.Learner(text, m.quality, m.suggestion, m.note)
+        log += ScenarioLine.Learner(text, m.quality, m.suggestion, m.note, m.reply?.objective?.takeIf { it !in met })
         val reply = m.reply
         if (reply == null) {
             failuresHere++

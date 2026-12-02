@@ -6,10 +6,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -19,7 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,16 +30,25 @@ import androidx.compose.ui.Modifier
 import com.multilingo.app.i18n.plural
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.components.Centered
-import com.multilingo.app.ui.components.ChunkyButton
 import com.multilingo.app.ui.components.GoalOptions
-import com.multilingo.app.ui.components.OptionCard
-import com.multilingo.app.ui.components.OptionState
-import com.multilingo.app.ui.components.ProgressBar
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.LaunchedEffect
+import com.multilingo.app.ui.characters.Buddy
+import com.multilingo.app.ui.characters.BuddyAnim
+import com.multilingo.app.ui.characters.BuddyMood
+import com.multilingo.app.ui.home.openingMotion
+import com.multilingo.app.ui.soft.ChoiceRow
+import com.multilingo.app.ui.soft.MoreBelow
+import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.SoftButton
+import com.multilingo.app.ui.soft.SoftProgress
+import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftType
+import com.multilingo.app.ui.theme.Spacing
 
 private enum class Step { WELCOME, LEARN, NATIVE, LEVEL, GOAL }
 
@@ -67,74 +73,58 @@ fun OnboardingFlow(vm: AppViewModel) {
         if (step != Step.WELCOME) {
             Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
-                ProgressBar(step.ordinal / (Step.entries.size - 1f), Modifier.weight(1f).padding(end = 16.dp))
+                SoftProgress(step.ordinal / (Step.entries.size - 1f), Modifier.weight(1f).padding(end = 16.dp))
             }
         }
+        val scroll = rememberScrollState()
+        LaunchedEffect(step) { scroll.scrollTo(0) }
         Centered(Modifier.weight(1f)) {
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.verticalScroll(scroll).padding(horizontal = Spacing.xl, vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 when (step) {
                     Step.WELCOME -> {
-                        Spacer(Modifier.height(48.dp))
-                        Text("💬", style = MaterialTheme.typography.displayLarge, modifier = Modifier.align(Alignment.CenterHorizontally))
-                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold,
+                        Buddy(Modifier.align(Alignment.CenterHorizontally).padding(top = Spacing.xl).size(168.dp), BuddyMood.HAPPY, BuddyAnim.WAVE, openingMotion())
+                        Text(stringResource(R.string.app_name), style = SoftType.learn,
                             modifier = Modifier.align(Alignment.CenterHorizontally).semantics { heading() })
                         Text(stringResource(R.string.onb_pitch),
-                            textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = SoftType.body, color = LocalSoft.current.muted)
                     }
                     Step.LEARN -> {
                         Heading(stringResource(R.string.onb_learn_title))
                         vm.courses.forEach { c ->
                             val lang = vm.registry[c.target]
-                            OptionCard(if (c.id == courseId) OptionState.SELECTED else OptionState.IDLE, { courseId = c.id }) {
-                                Column {
-                                    Text(lang?.displayName(vm.profile.languages.ui) ?: c.target, style = MaterialTheme.typography.titleLarge)
-                                    Text(plural(R.plurals.onb_levels, c.levels.size, lang?.nativeName ?: "", c.levels.size),
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
+                            ChoiceRow(lang?.displayName(vm.profile.languages.ui) ?: c.target, plural(R.plurals.onb_levels, c.levels.size, lang?.nativeName ?: "", c.levels.size), c.id == courseId, { courseId = c.id })
                         }
                     }
                     Step.NATIVE -> {
                         Heading(stringResource(R.string.onb_native_title))
-                        Text(stringResource(R.string.onb_native_body),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Muted(stringResource(R.string.onb_native_body))
                         vm.registry.all.filter { it.code != course.target }.forEach { lang ->
                             val explained = lang.code in course.explainLangs
-                            OptionCard(if (lang.code == native) OptionState.SELECTED else OptionState.IDLE, { native = lang.code }) {
-                                Column {
-                                    Text(lang.nativeName, style = MaterialTheme.typography.titleLarge)
-                                    Text(stringResource(if (explained) R.string.onb_explained else R.string.onb_later, lang.displayName(vm.profile.languages.ui)),
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
+                            ChoiceRow(lang.nativeName, stringResource(if (explained) R.string.onb_explained else R.string.onb_later, lang.displayName(vm.profile.languages.ui)), lang.code == native, { native = lang.code })
                         }
                     }
                     Step.LEVEL -> {
                         Heading(stringResource(R.string.onb_level_title))
-                        Text(stringResource(R.string.onb_level_body),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Muted(stringResource(R.string.onb_level_body))
                         course.levels.forEach { n ->
                             val label = if (n == 1) stringResource(R.string.onb_new) else stringResource(R.string.onb_start_at, n)
                             val sub = stringResource(if (n == 1) R.string.onb_new_sub else R.string.onb_start_at_sub)
-                            OptionCard(if (n == startLevel) OptionState.SELECTED else OptionState.IDLE, { startLevel = n }) {
-                                Column { Text(label, style = MaterialTheme.typography.titleLarge); Text(sub, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                            }
+                            ChoiceRow(label, sub, n == startLevel, { startLevel = n })
                         }
                     }
                     Step.GOAL -> {
                         Heading(stringResource(R.string.onb_goal_title))
                         GoalOptions.forEach { (xp, label, sub) ->
-                            OptionCard(if (xp == goal) OptionState.SELECTED else OptionState.IDLE, { goal = xp }) {
-                                Column { Text(stringResource(R.string.goal_option, stringResource(label), xp), style = MaterialTheme.typography.titleLarge); Text(stringResource(sub), color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                            }
+                            ChoiceRow(stringResource(R.string.goal_option, stringResource(label), xp), stringResource(sub), xp == goal, { goal = xp })
                         }
                         OutlinedTextField(name, { name = it.take(40) }, label = { Text(stringResource(R.string.onb_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     }
                 }
             }
         }
+        MoreBelow(scroll)
         Centered {
-            ChunkyButton(
+            SoftButton(
                 stringResource(when (step) { Step.WELCOME -> R.string.onb_get_started; Step.GOAL -> R.string.onb_start_learning; else -> R.string.action_continue }),
                 onClick = {
                     if (step == Step.GOAL) vm.completeOnboarding(courseId, native, startLevel, goal, name)
@@ -148,4 +138,4 @@ fun OnboardingFlow(vm: AppViewModel) {
 
 @Composable
 private fun Heading(text: String) =
-    Text(text, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+    Text(text, Modifier.semantics { heading() }, style = SoftType.title)

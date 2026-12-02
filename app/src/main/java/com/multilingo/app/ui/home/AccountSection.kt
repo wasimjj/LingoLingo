@@ -11,7 +11,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -35,6 +34,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.ui.AppViewModel
+import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.soft.SoftButton
 
 private enum class AuthMode { SIGN_IN, CREATE }
 
@@ -58,23 +60,23 @@ fun AccountSection(vm: AppViewModel) {
         server.aiAvailable -> stringResource(R.string.account_ai_ready, server.aiProvider)
         else -> server.aiReason?.let { stringResource(R.string.account_ai_offline_reason, it) } ?: stringResource(R.string.account_ai_offline)
     }
-    Text(serverText, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Muted(serverText)
 
     if (a.email == null) {
         Text(stringResource(R.string.account_pitch))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { dialog = AuthMode.SIGN_IN }, enabled = !a.busy) { Text(stringResource(R.string.account_sign_in)) }
-            OutlinedButton(onClick = { dialog = AuthMode.CREATE }, enabled = !a.busy) { Text(stringResource(R.string.account_create)) }
+            SoftButton(stringResource(R.string.account_create), { dialog = AuthMode.CREATE }, Modifier.weight(1f), enabled = !a.busy)
+            QuietButton(stringResource(R.string.account_sign_in), { if (!a.busy) dialog = AuthMode.SIGN_IN })
         }
     } else {
         Text(stringResource(R.string.account_signed_in_as, a.email))
         val synced = if (a.lastSyncedAt == 0L) stringResource(R.string.account_not_synced) else
             stringResource(R.string.account_last_synced, DateUtils.getRelativeTimeSpanString(a.lastSyncedAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString())
-        Text(synced, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Muted(synced)
         a.syncError?.let { Text(stringResource(R.string.account_sync_failed, it.resolve()), color = MaterialTheme.colorScheme.error) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(onClick = { vm.syncNow() }, enabled = !a.busy) { Text(stringResource(R.string.account_sync_now)) }
-            OutlinedButton(onClick = { vm.signOut() }, enabled = !a.busy) { Text(stringResource(R.string.account_sign_out)) }
+            SoftButton(stringResource(R.string.account_sync_now), { vm.syncNow() }, Modifier.weight(1f), enabled = !a.busy)
+            QuietButton(stringResource(R.string.account_sign_out), { if (!a.busy) vm.signOut() })
             if (a.busy) CircularProgressIndicator(Modifier.size(24.dp).semantics { contentDescription = working })
         }
     }

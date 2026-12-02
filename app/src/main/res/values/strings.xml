@@ -56,9 +56,7 @@
     <string name="action_done">Done</string>
     <string name="action_send">Send</string>
     <string name="action_switch">Switch</string>
-    <string name="action_play">Play</string>
     <string name="action_play_item">Play %1$s</string>
-    <string name="action_play_example">Play example</string>
     <string name="action_read_aloud">Read aloud</string>
     <string name="a11y_hear">Hear: %1$s</string>
     <string name="a11y_play_sentence">Play sentence</string>
@@ -68,7 +66,7 @@
     <string name="loading_lessons">Loading lessons…</string>
     <string name="loading_finishing">Finishing up…</string>
     <string name="tag_level" tools:ignore="PluralsCandidate">Level %1$d</string>
-    <string name="list_separator">, </string>
+    <string name="list_separator">,\u0020</string>
 
     <!-- Daily goal -->
     <string name="goal_option">%1$s · %2$d XP</string>
@@ -410,31 +408,17 @@
     <string name="vocab_missing">This word isn\'t in the course.</string>
     <string name="vocab_draft">draft content</string>
     <string name="vocab_also">Also: %1$s</string>
-    <string name="vocab_pronunciation">Pronunciation</string>
     <string name="vocab_guide_for">Guide for %1$s speakers</string>
     <string name="vocab_not_available">Not available yet</string>
-    <string name="vocab_ipa">IPA: /%1$s/</string>
-    <string name="vocab_ipa_missing">IPA: not available yet</string>
-    <string name="vocab_syllables">Syllables: %1$s</string>
-    <string name="vocab_stress">Stress: on “%1$s” (the CAPITALS).</string>
-    <string name="vocab_normal">▶ Normal</string>
-    <string name="vocab_slow">🐢 Slow</string>
     <string name="vocab_tts_note">This word has no recording. Your phone\'s voice says it.</string>
     <string name="vocab_forms">Forms</string>
-    <string name="vocab_gender">Gender: %1$s</string>
     <string name="gender_m">masculine</string>
     <string name="gender_f">feminine</string>
     <string name="gender_both">masculine or feminine</string>
-    <string name="vocab_feminine">Feminine: %1$s</string>
-    <string name="vocab_plural">Plural: %1$s</string>
-    <string name="vocab_usage">Usage</string>
     <string name="vocab_formal">Formal: use it with people you call “vous”.</string>
     <string name="vocab_informal">Informal: friends, family, people your age.</string>
-    <string name="vocab_examples">Examples</string>
     <string name="vocab_related">Related words</string>
-    <string name="vocab_chip">%1$s · %2$s</string>
     <string name="vocab_memory">Your memory</string>
-    <string name="vocab_next_review">Next review: %1$s</string>
     <plurals name="vocab_lapses">
         <item quantity="one">Forgotten %1$d time</item>
         <item quantity="other">Forgotten %1$d times</item>
@@ -467,10 +451,8 @@
     <string name="cat_work">💼 Work</string>
     <string name="cat_problems">⚠️ Unexpected situations</string>
     <string name="scenario_unlocks_at" tools:ignore="PluralsCandidate">Unlocks at level %1$d</string>
-    <string name="scenario_best">%1$s  best %2$d%%</string>
     <string name="scenario_situation">The situation</string>
     <string name="scenario_goals">Your goals</string>
-    <string name="scenario_goal_item">☐ %1$s</string>
     <string name="scenario_useful_words">Useful words</string>
     <string name="scenario_how_to_play">How to play</string>
     <string name="scenario_scripted">Scripted (offline)</string>
@@ -481,7 +463,6 @@
     <string name="scenario_hide_translation">Hide translation</string>
     <string name="scenario_translate">Translate</string>
     <string name="scenario_ai_tag">AI character · may make mistakes</string>
-    <string name="scenario_close">✓ %1$s</string>
     <string name="scenario_loose">✓ Understood. Another way to say it: %1$s</string>
     <string name="scenario_none">Not understood — try again or ask for a hint.</string>
     <string name="scenario_ai_speaker">%1$s · AI (%2$s)</string>
@@ -489,7 +470,6 @@
     <string name="scenario_score">Score %1$d%% · goals %2$d/%3$d · hints %4$d</string>
     <string name="scenario_play_again">Play again</string>
     <string name="scenario_answer_in">Your answer in %1$s</string>
-    <string name="scenario_need_hint">💡 Need a hint?</string>
     <string name="scenario_hint">Hint</string>
     <string name="scenario_finish">Finish and save</string>
 
@@ -509,7 +489,6 @@
     <string name="tutor_speaker_model">AI tutor · %1$s</string>
     <string name="tutor_correction_verified">✓ Correction (checked against the course)</string>
     <string name="tutor_correction_ai">AI suggestion · may be wrong</string>
-    <string name="tutor_correction_line">%1$s → %2$s</string>
     <string name="tutor_why_accents">Watch the accents.</string>
     <string name="tutor_why_typo">Small spelling mistake.</string>
     <string name="tutor_new_word">🆕 %1$s = %2$s</string>
@@ -544,8 +523,6 @@
     <string name="progress_cefr_unavailable">CEFR coverage is not available for this course.</string>
     <string name="progress_cefr_note">Levels map to CEFR bands as described in each level; MultiLingo is not an official CEFR exam.</string>
     <string name="progress_achievements">Achievements · %1$d/%2$d</string>
-    <string name="achievement_got">🏅 %1$s</string>
-    <string name="achievement_todo">◻️ %1$s</string>
     <string name="profile_title">Profile</string>
     <string name="profile_you">You</string>
     <string name="profile_name">Name</string>
@@ -559,7 +536,6 @@
     <string name="lang_option">%1$s · %2$s</string>
     <string name="profile_explained_in">Current course is explained in: %1$s</string>
     <string name="profile_courses">Courses</string>
-    <string name="profile_current">%1$s  (current)</string>
     <string name="profile_account">Account &amp; sync</string>
 
     <!-- Achievements -->
@@ -664,4 +640,45 @@
     <string name="onb_name">Your name (optional)</string>
     <string name="onb_get_started">Get started</string>
     <string name="onb_start_learning">Start learning</string>
+
+    <!-- M4.4b/c: word, conversation, tutor, me -->
+    <string name="memory_new">New</string>
+    <string name="vocab_say_it">Say it</string>
+    <string name="vocab_ipa_label">IPA</string>
+    <string name="vocab_syllables_label">Syllables</string>
+    <string name="vocab_stress_label">Stress</string>
+    <string name="vocab_slowly">Play slowly</string>
+    <string name="vocab_feminine_form">feminine</string>
+    <string name="vocab_plural_form">plural</string>
+    <string name="vocab_in_sentence">In a sentence</string>
+    <string name="vocab_good_to_know">Good to know</string>
+    <string name="vocab_more_unit">More words from this unit</string>
+    <string name="vocab_not_practised">Not practised yet</string>
+    <string name="vocab_review_today">Next review today</string>
+    <string name="vocab_review_tomorrow">Next review tomorrow</string>
+    <plurals name="vocab_review_days">
+        <item quantity="one">Next review in %1$d day</item>
+        <item quantity="other">Next review in %1$d days</item>
+    </plurals>
+    <string name="practice_review">Review</string>
+    <plurals name="practice_due">
+        <item quantity="one">%1$d item is ready to be reviewed.</item>
+        <item quantity="other">%1$d items are ready to be reviewed.</item>
+    </plurals>
+    <string name="practice_none_due">Nothing to review right now.</string>
+    <string name="scenario_best_score">Best %1$d%%</string>
+    <string name="scenario_offer_hint">Not sure? Tap Hint and I will help.</string>
+    <string name="ai_writing">Writing…</string>
+    <string name="tag_ai">AI</string>
+    <string name="tutor_does_learning">Explains and corrects you</string>
+    <string name="tutor_does_immersion">Keeps the conversation going, like a chat with a friend</string>
+    <string name="tutor_does_interview">Practises an interview with you</string>
+    <string name="tutor_you_wrote">You wrote: %1$s</string>
+    <string name="tutor_better">Better: %1$s</string>
+    <string name="me_kami_open">One finished activity today counts for your streak.</string>
+    <string name="me_kami_done">You have practised today.</string>
+    <string name="progress_goal_line">The line is your daily goal: %1$d XP.</string>
+    <string name="profile_current_tag">Current</string>
+    <string name="a11y_achieved">Achieved</string>
+    <string name="a11y_not_yet">Not yet achieved</string>
 </resources>

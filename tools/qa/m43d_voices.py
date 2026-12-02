@@ -149,7 +149,7 @@ def answer():
     chips = [n for n in ns if n["t"] and n["b"][3] <= field["b"][1] + 10 and n["b"][1] > mq.wh()[1] * .55 and any(n["t"] in SUGG for _ in [0])]
     if not chips:
         return False
-    tap(chips[0])
+    tap(chips[-1])  # the first ones may be the learner's own earlier words
     return press("Send", wait=3)
 
 

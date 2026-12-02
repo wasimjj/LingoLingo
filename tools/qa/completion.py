@@ -40,6 +40,8 @@ def play(r: "st.Run") -> bool:
         low = {n["t"].lower(): n for n in ns if n["t"]}
         if "continue" in low:
             r.point(low["continue"]); time.sleep(0.3)
+        elif "start" in low and "before you start" in low:  # the lesson's start page
+            r.point(low["start"]); time.sleep(1.5)
         elif any(t.startswith("can't") for t in low):
             r.point(next(n for t, n in low.items() if t.startswith("can't"))); time.sleep(0.3)
         elif "check" in low:

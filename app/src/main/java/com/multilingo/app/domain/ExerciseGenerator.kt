@@ -22,7 +22,7 @@ data class GeneratorOptions(
  * Comparison forms of a course's texts, worked out once and shared by every generator of that course. Before this, each
  * multiple-choice question normalised every word of the course again (2 s on the main thread: the M4.0 "not responding").
  */
-class CourseTexts(course: Course) {
+open class CourseTexts(course: Course) {
     val allWords: List<Pair<ItemRef, Word>> = course.lessons.flatMap { l ->
         l.words.mapIndexed { i, w -> ItemRef(l.id, ItemKind.WORD, i) to w }
     }
@@ -33,6 +33,28 @@ class CourseTexts(course: Course) {
 
     fun norm(s: String): String = norm.getOrPut(s) { AnswerChecker.normalize(s) }
     fun tokens(s: String): List<String> = tokens.getOrPut(s) { AnswerChecker.tokenize(s) }
+
+    /** Everything a word may mean, for all entries with the same text. */
+    private val meanings: Map<String, Set<String>> by lazy { words.groupBy({ norm(it.target) }, { w -> w.acceptedNative.map(::norm) }).mapValues { it.value.flatten().toSet() } }
+
+    /** Two words of the course that can mean the same. Offered together, one of two right answers would be marked wrong. */
+    open fun rivals(a: Word, b: Word): Boolean = meanings.getValue(norm(a.target)).let { m -> meanings.getValue(norm(b.target)).any { it in m } }
+
+    private val byTile: Map<String, List<Word>> by lazy { tiles { listOf(it.target) } }
+    private val byNativeTile: Map<String, List<Word>> by lazy { tiles { it.acceptedNative } }
+
+    /** Words by the single word that is their whole text, or all of it after an article. */
+    private fun tiles(texts: (Word) -> List<String>): Map<String, List<Word>> = words.flatMap { w ->
+        texts(w).map { tokens(norm(it)) }.filter { it.size in 1..2 }.map { it.last() to w }
+    }.groupBy({ it.first }, { it.second })
+
+    /** The same for single words of sentences, in the learned language or in the learner's. */
+    open fun rivalTiles(a: String, b: String, native: Boolean): Boolean {
+        val by = if (native) byNativeTile else byTile
+        val one = by[norm(a)] ?: return false
+        val two = by[norm(b)] ?: return false
+        return one.any { x -> two.any { y -> if (native) norm(x.target) == norm(y.target) else rivals(x, y) } }
+    }
 
     /** All words of sentences, then of vocabulary, of at least 3 letters: the pool for fill-in-the-blank. */
     val blankPool: List<String> by lazy {
@@ -142,7 +164,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         val distractors = texts.words
             .filter { it.emoji != null && it.emoji != w.emoji && !same(it.target, w.target) }
             .distinctBy { it.emoji }
-            .shuffled(random).take(3)
+            .shuffled(random).filterNot { texts.rivals(it, w) }.take(3)
         if (distractors.size < 2) return null
         val opts = (distractors + w).shuffled(random)
         return Exercise.PictureSelect(
@@ -161,6 +183,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         // Prefer distractors from the same lesson, then from the rest of the course.
         val sameLesson = course.lesson(ref.lessonId)?.words.orEmpty().filter { it in poolSet }
         val distractors = (sameLesson.shuffled(random) + pool.shuffled(random))
+            .filterNot { texts.rivals(it, w) }
             .distinctBy { if (fromTarget) it.native.lowercase() else it.target.lowercase() }
             .take(3)
         val opts = (distractors + w).shuffled(random)
@@ -175,6 +198,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
 
     private fun matchPairs(words: List<Pair<ItemRef, Word>>): Exercise {
         val pairs = words.distinctBy { it.second.native.lowercase() }.distinctBy { it.second.target.lowercase() }
+            .fold(emptyList<Pair<ItemRef, Word>>()) { kept, p -> if (kept.any { texts.rivals(it.second, p.second) }) kept else kept + p }
         val n = pairs.size
         return Exercise.MatchPairs(
             pairs = pairs.map { it.second.target to it.second.native },
@@ -190,7 +214,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         val lowered = tokens.map { it.lowercase() }.toSet()
         val distractorSource = allSentences.filter { it != s }.flatMap { texts.tokens(if (buildTarget) it.target else it.native) }
         val distractors = distractorSource.filter { it.lowercase() !in lowered }.distinctBy { it.lowercase() }
-            .shuffled(random).take(if (tokens.size <= 3) 3 else 4)
+            .shuffled(random).filterNot { d -> tokens.any { texts.rivalTiles(it, d, native = !buildTarget) } }.take(if (tokens.size <= 3) 3 else 4)
         return Exercise.WordBank(
             item = ref,
             prompt = if (buildTarget) s.native else s.target,
@@ -221,7 +245,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         val trailing = raw[idx].substringAfter(answerToken, "")
         val leading = raw[idx].substringBefore(answerToken, "")
         val distractors = texts.blankPool.filter { !same(it, answerToken) }.distinctBy { it.lowercase() }
-            .shuffled(random).take(2)
+            .shuffled(random).filterNot { texts.rivalTiles(it, answerToken, native = false) }.take(2)
         if (distractors.size < 2) return null
         val opts = (distractors + answerToken).shuffled(random)
         return Exercise.FillBlank(

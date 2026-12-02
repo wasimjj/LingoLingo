@@ -43,8 +43,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.multilingo.app.ui.soft.MoreBelow
+import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.SoftHeading
+import com.multilingo.app.ui.soft.WholeWords
+import com.multilingo.app.ui.soft.largeText
+import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.soft.raised
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -76,6 +82,18 @@ fun ScreenScaffold(title: String, onBack: (() -> Unit)?, scroll: Boolean = true,
         )
     }
 
+/** Like [ScreenScaffold] with something that stays in view below the scrolling part. */
+@Composable
+fun ScrollScreen(title: String, onBack: (() -> Unit)?, actions: @Composable () -> Unit = {}, bottom: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) =
+    ScreenFrame(title, onBack, actions) {
+        Column(Modifier.fillMaxSize()) {
+            val scroll = rememberScrollState()
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = Space.l, vertical = Space.s), verticalArrangement = Arrangement.spacedBy(Space.m), content = content)
+            MoreBelow(scroll)
+            Column(Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.s), content = bottom)
+        }
+    }
+
 /** Like [ScreenScaffold] for long screens: only the visible items are composed. */
 @Composable
 fun LazyScreen(title: String, onBack: (() -> Unit)?, state: LazyListState = rememberLazyListState(), gap: Dp = Space.m,
@@ -85,8 +103,8 @@ fun LazyScreen(title: String, onBack: (() -> Unit)?, state: LazyListState = reme
             Box(Modifier.weight(1f)) {
                 LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(horizontal = Space.l, vertical = Space.s),
                     verticalArrangement = Arrangement.spacedBy(gap), content = content)
-                if (bottom != null) MoreBelow(state, Modifier.align(Alignment.BottomCenter))
             }
+            if (bottom != null) MoreBelow(state)
             // Always in view, however long the list or large the text.
             if (bottom != null) Column(Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.s), content = bottom)
         }
@@ -98,10 +116,10 @@ private fun ScreenFrame(title: String, onBack: (() -> Unit)?, actions: @Composab
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = Space.s, vertical = Space.xs), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
             else Spacer(Modifier.width(Space.s)) // with the bar's own padding: the margin of the content below
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f).semantics { heading() })
-            actions()
+            WholeWords(title, MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), Modifier.weight(1f), on = Modifier.semantics { heading() })
+            if (!largeText()) actions()
         }
+        if (largeText()) Row(Modifier.fillMaxWidth().padding(horizontal = Space.s), horizontalArrangement = Arrangement.End) { actions() }
         Centered(Modifier.weight(1f)) { body() }
     }
 }
@@ -114,7 +132,7 @@ fun SectionCard(title: String? = null, modifier: Modifier = Modifier, onClick: (
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(Space.l),
         verticalArrangement = Arrangement.spacedBy(Space.s),
     ) {
-        if (title != null) Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+        if (title != null) SoftHeading(title)
         content()
     }
 }
@@ -123,9 +141,9 @@ fun SectionCard(title: String? = null, modifier: Modifier = Modifier, onClick: (
 fun StatTile(value: String, label: String, modifier: Modifier = Modifier, emoji: String? = null) {
     Box(modifier.raised(16.dp, 3.dp)) {
         Column(Modifier.padding(Space.m).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (emoji != null) Text(emoji, style = MaterialTheme.typography.titleLarge)
-            Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (emoji != null) Text(emoji, Modifier.clearAndSetSemantics {}, style = SoftType.title)
+            Text(value, style = SoftType.title)
+            WholeWords(label, SoftType.label, color = LocalSoft.current.muted)
         }
     }
 }
@@ -155,8 +173,8 @@ fun ToggleRow(title: String, subtitle: String?, checked: Boolean, onChange: (Boo
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(title, style = SoftType.strong, color = LocalSoft.current.text)
+            if (subtitle != null) Muted(subtitle)
         }
         Switch(checked = checked, onCheckedChange = null)
     }

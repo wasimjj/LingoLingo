@@ -3,15 +3,12 @@ package com.multilingo.app.ui.me
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,18 +29,42 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.data.LanguagePrefs
 import com.multilingo.app.domain.Achievements
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.Routes
-import com.multilingo.app.ui.components.ProgressBar
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.SectionCard
-import com.multilingo.app.ui.components.Space
-import com.multilingo.app.ui.components.StatTile
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
+import com.multilingo.app.ui.characters.Buddy
+import com.multilingo.app.ui.characters.BuddyAnim
+import com.multilingo.app.ui.characters.BuddyMood
 import com.multilingo.app.ui.home.AccountSection
+import com.multilingo.app.ui.home.openingMotion
+import com.multilingo.app.ui.soft.FitWords
+import com.multilingo.app.ui.soft.GuideNote
+import com.multilingo.app.ui.soft.LinkRow
+import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.soft.SoftCard
+import com.multilingo.app.ui.soft.SoftProgress
+import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.soft.SoftTag
+import com.multilingo.app.ui.soft.Tone
+import com.multilingo.app.ui.soft.WholeWords
+import com.multilingo.app.ui.soft.largeText
+import com.multilingo.app.ui.soft.raised
+import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftType
+import com.multilingo.app.ui.theme.Spacing
 import com.multilingo.app.ui.theme.LocalAppColors
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -77,54 +98,86 @@ fun achievementTitle(id: String): Int = when (id) {
 fun MeScreen(vm: AppViewModel, go: (String) -> Unit) {
     val stats = vm.stats()
     ScreenScaffold(vm.profile.name.ifBlank { stringResource(R.string.me_title) }, onBack = null) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-            StatTile(vm.displayedStreak.toString(), stringResource(R.string.me_day_streak), Modifier.weight(1f), "🔥")
-            StatTile(vm.totalXp.toString(), stringResource(R.string.me_total_xp), Modifier.weight(1f), "⚡")
-            StatTile(stats.wordsLearned.toString(), stringResource(R.string.me_words_learned), Modifier.weight(1f), "📚")
+        val c = LocalSoft.current
+        GuideNote(stringResource(if (vm.practicedToday) R.string.me_kami_done else R.string.me_kami_open), title = vm.active?.course?.title) { Buddy(Modifier.size(64.dp), BuddyMood.HAPPY, BuddyAnim.WAVE, openingMotion()) }
+        Tiles(listOf(
+            Stat(R.drawable.ic_flame, vm.displayedStreak.toString(), stringResource(R.string.me_day_streak)),
+            Stat(R.drawable.ic_bolt, vm.totalXp.toString(), stringResource(R.string.me_total_xp)),
+            Stat(R.drawable.ic_book, stats.wordsLearned.toString(), stringResource(R.string.me_words_learned)),
+        ))
+        SoftCard(gap = 0.dp, padding = Spacing.m) {
+            LinkRow(stringResource(R.string.me_progress), stringResource(R.string.me_progress_body), { go(Routes.PROGRESS) })
+            HorizontalDivider(color = c.line)
+            LinkRow(stringResource(R.string.me_profile), stringResource(R.string.me_profile_body), { go(Routes.PROFILE) })
+            HorizontalDivider(color = c.line)
+            LinkRow(stringResource(R.string.settings_title), stringResource(R.string.me_settings_body), { go(Routes.SETTINGS) })
         }
-        SectionCard(stringResource(R.string.me_progress), onClick = { go(Routes.PROGRESS) }) { Text(stringResource(R.string.me_progress_body)) }
-        SectionCard(stringResource(R.string.me_profile), onClick = { go(Routes.PROFILE) }) { Text(stringResource(R.string.me_profile_body)) }
-        SectionCard(stringResource(R.string.settings_title), onClick = { go(Routes.SETTINGS) }) { Text(stringResource(R.string.me_settings_body)) }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+private class Stat(val icon: Int, val value: String, val label: String)
+
+/** Figures in rows of three, equally high; with large text one per line. */
+@Composable
+private fun Tiles(all: List<Stat>) {
+    val c = LocalSoft.current
+    if (largeText()) SoftCard(gap = Spacing.s) {
+        all.forEach { s -> SoftRow(Modifier.semantics(mergeDescendants = true) {}) {
+            Icon(painterResource(s.icon), null, Modifier.size(22.dp), tint = c.warm); Text(s.value, style = SoftType.title, color = c.text); WholeWords(s.label, SoftType.small, Modifier.weight(1f), c.muted)
+        } }
+    } else FitWords(all.map { it.label }, SoftType.label, 16.dp, columns = 3, gap = Spacing.s) { fit, height ->
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) { all.chunked(3).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { row.forEach { s ->
+            Column(Modifier.weight(1f).raised(16.dp, 3.dp).semantics(mergeDescendants = true) {}.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(painterResource(s.icon), null, Modifier.size(22.dp), tint = c.warm)
+                Text(s.value, style = SoftType.title, color = c.text)
+                Text(s.label, Modifier.heightIn(min = height), style = fit, color = c.muted, textAlign = TextAlign.Center)
+            }
+        } } } }
+    }
+}
+
 @Composable
 fun ProgressScreen(vm: AppViewModel, onBack: () -> Unit) {
     val a = vm.active ?: return
     val stats = vm.stats()
     val streak = vm.streakState
-    val app = LocalAppColors.current
     val unlocked = vm.unlockedAchievements()
     ScreenScaffold(stringResource(R.string.progress_title), onBack = onBack) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s), verticalArrangement = Arrangement.spacedBy(Space.s), maxItemsInEachRow = 3) {
-            StatTile(vm.displayedStreak.toString(), stringResource(R.string.stat_current_streak), Modifier.weight(1f), "🔥")
-            StatTile(streak.longest.toString(), stringResource(R.string.stat_longest_streak), Modifier.weight(1f), "🏆")
-            StatTile(streak.freezes.toString(), stringResource(R.string.stat_freezes), Modifier.weight(1f), "❄️")
-            StatTile(stats.lessonsCompleted.toString(), stringResource(R.string.stat_lessons), Modifier.weight(1f), "📘")
-            StatTile(stats.levelsPassed.toString(), stringResource(R.string.stat_levels), Modifier.weight(1f), "🎓")
-            StatTile(stats.scenariosCompleted.toString(), stringResource(R.string.stat_conversations), Modifier.weight(1f), "💬")
+        Tiles(listOf(
+            Stat(R.drawable.ic_flame, vm.displayedStreak.toString(), stringResource(R.string.stat_current_streak)),
+            Stat(R.drawable.ic_star, streak.longest.toString(), stringResource(R.string.stat_longest_streak)),
+            Stat(R.drawable.ic_snowflake, streak.freezes.toString(), stringResource(R.string.stat_freezes)),
+            Stat(R.drawable.ic_book, stats.lessonsCompleted.toString(), stringResource(R.string.stat_lessons)),
+            Stat(R.drawable.ic_check, stats.levelsPassed.toString(), stringResource(R.string.stat_levels)),
+            Stat(R.drawable.ic_speaker, stats.scenariosCompleted.toString(), stringResource(R.string.stat_conversations)),
+        ))
+        SectionCard(stringResource(R.string.progress_week)) {
+            WeekChart(vm.xpByDay(), vm.profile.settings.dailyGoalXp)
+            Muted(stringResource(R.string.progress_goal_line, vm.profile.settings.dailyGoalXp))
         }
-        SectionCard(stringResource(R.string.progress_week)) { WeekChart(vm.xpByDay(), vm.profile.settings.dailyGoalXp) }
         SectionCard(stringResource(R.string.progress_cefr)) {
             val prog = vm.progression
             val state = vm.courseState()
             val classified = a.levels.filter { it.coverage.isNotEmpty() } // no grammar data = no CEFR claim
-            if (classified.isEmpty()) Text(stringResource(R.string.progress_cefr_unavailable))
+            if (classified.isEmpty()) Muted(stringResource(R.string.progress_cefr_unavailable))
             classified.groupBy { it.cefr.substringBefore('.') }.forEach { (band, levels) ->
                 val done = levels.count { prog?.levelCompleted(it.ordinal, state) == true }
-                Text(plural(R.plurals.progress_band, levels.size, band, done, levels.size), style = MaterialTheme.typography.titleSmall)
-                ProgressBar(done.toFloat() / levels.size, color = app.success, height = 10.dp)
+                Text(plural(R.plurals.progress_band, levels.size, band, done, levels.size), style = SoftType.strong)
+                SoftProgress(done.toFloat() / levels.size, color = LocalSoft.current.done)
             }
-            if (classified.isNotEmpty()) Text(stringResource(R.string.progress_cefr_note),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (classified.isNotEmpty()) Muted(stringResource(R.string.progress_cefr_note))
         }
         SectionCard(stringResource(R.string.progress_achievements, unlocked.size, Achievements.all.size)) {
             Achievements.all.forEach { ach ->
                 val got = ach.id in unlocked
-                Column {
-                    Text(stringResource(if (got) R.string.achievement_got else R.string.achievement_todo, stringResource(achievementTitle(ach.id))), fontWeight = if (got) FontWeight.Bold else FontWeight.Normal)
-                    if (!got) ProgressBar(ach.progress(stats).toFloat() / ach.target, height = 6.dp)
+                val c = LocalSoft.current
+                val state = stringResource(if (got) R.string.a11y_achieved else R.string.a11y_not_yet)
+                SoftRow(Modifier.heightIn(min = 40.dp).semantics(mergeDescendants = true) { stateDescription = state }) {
+                    Icon(painterResource(R.drawable.ic_star), null, Modifier.size(22.dp), tint = if (got) c.warm else c.line)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Text(stringResource(achievementTitle(ach.id)), style = if (got) SoftType.strong else SoftType.body, color = if (got) c.text else c.muted)
+                        if (!got) SoftProgress(ach.progress(stats).toFloat() / ach.target, height = 6.dp)
+                    }
                 }
             }
         }
@@ -153,7 +206,7 @@ private fun WeekChart(xpByDay: Map<LocalDate, Int>, goal: Int) {
     }
     Row(Modifier.fillMaxWidth()) {
         days.forEach { d -> Text(d.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()), Modifier.weight(1f),
-            style = MaterialTheme.typography.labelSmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+            style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
     }
 }
 
@@ -166,8 +219,7 @@ fun ProfileScreen(vm: AppViewModel, onBack: () -> Unit) {
             OutlinedTextField(name, { name = it.take(40); vm.setName(name) }, label = { Text(stringResource(R.string.profile_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         }
         SectionCard(stringResource(R.string.profile_languages)) {
-            Text(stringResource(R.string.profile_languages_body),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Muted(stringResource(R.string.profile_languages_body))
             LangPicker(vm, stringResource(R.string.lang_native), langs.native) { c -> vm.updateLanguages { it.copy(native = c) } }
             LangPicker(vm, stringResource(R.string.lang_ui), langs.ui, extra = AppLocale.pseudo,
                 note = stringResource(R.string.lang_ui_note, AppLocale.translated.joinToString(stringResource(R.string.list_separator)) { vm.registry[it]?.nativeName ?: it })) { c ->
@@ -175,15 +227,14 @@ fun ProfileScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
             LangPicker(vm, stringResource(R.string.lang_translation), langs.translationLang) { c -> vm.updateLanguages { it.copy(translation = c) } }
             LangPicker(vm, stringResource(R.string.lang_pronunciation), langs.pronunciationLang) { c -> vm.updateLanguages { it.copy(pronunciation = c) } }
-            vm.active?.let { a -> Text(stringResource(R.string.profile_explained_in, vm.registry[a.explain]?.displayName(langs.ui) ?: a.explain), fontWeight = FontWeight.Bold) }
+            vm.active?.let { a -> Text(stringResource(R.string.profile_explained_in, vm.registry[a.explain]?.displayName(langs.ui) ?: a.explain), style = SoftType.strong) }
         }
         SectionCard(stringResource(R.string.profile_courses)) {
             vm.courses.forEach { c ->
                 val current = vm.active?.course?.id == c.id
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text((vm.registry[c.target]?.displayName(langs.ui) ?: c.target).let { if (current) stringResource(R.string.profile_current, it) else it }, Modifier.weight(1f))
-                    if (!current) OutlinedButton(onClick = { vm.switchCourse(c.id) }) { Text(stringResource(R.string.action_switch)) }
-                }
+                val name = vm.registry[c.target]?.displayName(langs.ui) ?: c.target
+                if (current) SoftRow(Modifier.heightIn(min = 48.dp)) { Text(name, Modifier.weight(1f), style = SoftType.strong); SoftTag(stringResource(R.string.profile_current_tag), Tone.DONE) }
+                else SoftRow(Modifier.heightIn(min = 48.dp)) { Text(name, Modifier.weight(1f), style = SoftType.strong); QuietButton(stringResource(R.string.action_switch), { vm.switchCourse(c.id) }) }
             }
         }
         SectionCard(stringResource(R.string.profile_account)) { AccountSection(vm) }
@@ -195,9 +246,9 @@ private fun LangPicker(vm: AppViewModel, label: String, value: String, note: Str
     val optionText = stringResource(R.string.lang_option)
     var open by remember { mutableStateOf(false) }
     Column {
-        Text(label, style = MaterialTheme.typography.titleSmall)
-        OutlinedButton(onClick = { open = true }) { Text(vm.registry[value]?.let { optionText.format(it.nativeName, it.displayName(vm.profile.languages.ui)) } ?: value) }
-        note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        HorizontalDivider(color = LocalSoft.current.line)
+        LinkRow(label, vm.registry[value]?.let { optionText.format(it.nativeName, it.displayName(vm.profile.languages.ui)) } ?: value, { open = true })
+        note?.let { Muted(it) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             vm.registry.all.forEach { l ->
                 DropdownMenuItem(text = { Text(optionText.format(l.nativeName, l.displayName(vm.profile.languages.ui))) }, onClick = { open = false; onPick(l.code) })

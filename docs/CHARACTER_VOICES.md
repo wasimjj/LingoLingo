@@ -3,7 +3,7 @@
 | Status | Tina, Sarah, James, David (option D), Lucas, Kami |
 |---|---|
 | Voice chosen by the owner | yes, all six (2026-11-30) |
-| Technically integrated | yes: conversations (M4.3d), French lessons and vocabulary (M4.4a) |
+| Technically integrated | yes: conversations (M4.3d), French lessons and vocabulary (M4.4a, narrators approved 2026-12-01) |
 | Speech-recognition and phoneme tested | yes |
 | Native French listener reviewed | **no, outstanding** |
 | Finally approved | **no, waits for that review** |
@@ -11,6 +11,9 @@
 **Two different things.** *Word recognition*: a machine understood the right words. It forgives a foreign accent, an odd rhythm or a wrong liaison.
 *Pronunciation quality*: a French person finds sounds, accent, rhythm and naturalness right. Only people can judge that, and nobody has yet.
 [voice-review-fr.html](voice-review-fr.html) is ready for them: every recording, four marks and a remark, answers as a text to send back.
+The package to send is `qa-evidence/voice-review-fr.zip` (`tools/voice/review.py` builds it): the page, every recording as a file, `transcripts.csv` with empty rating columns, and a French and English README.
+Part A (148 recordings, about 25 minutes) mixes the ones machines doubt with ordinary ones, so the listener cannot tell them apart; part B is optional.
+What machines doubt stays with the owner (`qa-evidence/voice-review-fr-machine-doubts.csv`) so it does not steer the listener.
 
 Listen: [what the app plays](character-voices-app.html) · [first proposal](character-voices.html) · [options for David](character-voices-david.html)
 

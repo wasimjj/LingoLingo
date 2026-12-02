@@ -71,7 +71,7 @@ def dump():
     if bar:
         left = next((int(re.match(r"\d+", n["t"])[0]) for n in ns if re.fullmatch(r"\d+ steps? left", n["t"])), None)
         TRACE.append((int(re.match(r"\d+", bar["d"])[0]), bar["b"][0], bar["b"][2], left, any("🔥" in n["t"] for n in ns)))
-    return [{"text": n["t"], "desc": n["d"], "b": tuple(n["b"]), "edit": n["k"].endswith("EditText")} for n in ns]
+    return [{"text": n["t"], "desc": n["d"], "b": tuple(n["b"]), "edit": n["k"].endswith("EditText"), "c": n["c"]} for n in ns]
 
 
 def play():

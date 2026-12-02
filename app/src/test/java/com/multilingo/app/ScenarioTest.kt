@@ -48,6 +48,8 @@ class ScenarioTest {
                 check(++guard < 30) { "${sc.id} does not end" }
             }
             assertTrue(s.score().percent >= 50)
+            // Each goal is shown once, beside the answer that reached it.
+            assertEquals(s.objectivesMet.toList(), s.lines.mapNotNull { (it as? ScenarioLine.Learner)?.goal })
         }
     }
 

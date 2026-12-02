@@ -6,24 +6,14 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -35,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.multilingo.app.i18n.plural
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
@@ -47,15 +36,21 @@ import com.multilingo.app.ui.characters.Cast
 import com.multilingo.app.ui.characters.CharacterAvatar
 import com.multilingo.app.ui.characters.Expression
 import com.multilingo.app.ui.components.ButtonStyle
-import com.multilingo.app.ui.components.SpeakerButton
+import androidx.compose.ui.res.painterResource
+import com.multilingo.app.ui.soft.ChoiceRow
+import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.soft.SoftCard
+import com.multilingo.app.ui.soft.SoftHeading
+import com.multilingo.app.ui.soft.SoftIconButton
+import com.multilingo.app.ui.soft.SoftSegments
+import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.LocalSoft
-import com.multilingo.app.ui.components.Centered
 import com.multilingo.app.ui.components.ChunkyButton
 import com.multilingo.app.ui.components.GoalOptions
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.ToggleRow
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val s = vm.profile.settings
@@ -69,10 +64,8 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     ScreenScaffold(stringResource(R.string.settings_title), onBack = onBack) {
         run {
             Section(stringResource(R.string.settings_goal)) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    GoalOptions.forEach { (xp, label, _) ->
-                        FilterChip(selected = s.dailyGoalXp == xp, onClick = { vm.updateSettings { it.copy(dailyGoalXp = xp) } }, label = { Text(stringResource(R.string.goal_option, stringResource(label), xp)) })
-                    }
+                GoalOptions.forEach { (xp, label, sub) ->
+                    ChoiceRow(stringResource(R.string.goal_option, stringResource(label), xp), stringResource(sub), s.dailyGoalXp == xp, { vm.updateSettings { it.copy(dailyGoalXp = xp) } })
                 }
             }
 
@@ -81,7 +74,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 ToggleRow(stringResource(R.string.settings_haptics), stringResource(R.string.settings_haptics_sub), s.haptics) { v -> vm.updateSettings { it.copy(haptics = v) } }
                 ToggleRow(stringResource(R.string.settings_listening), stringResource(R.string.settings_listening_sub), s.listeningExercises) { v -> vm.updateSettings { it.copy(listeningExercises = v) } }
                 ToggleRow(stringResource(R.string.settings_autoplay), stringResource(R.string.settings_autoplay_sub), s.autoPlayAudio) { v -> vm.updateSettings { it.copy(autoPlayAudio = v) } }
-                Text(stringResource(R.string.settings_rate, "%.1f".format(rate)), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.settings_rate, "%.1f".format(rate)), style = SoftType.strong)
                 val rateA11y = stringResource(R.string.a11y_times, "%.1f".format(rate))
                 Slider(
                     value = rate, onValueChange = { rate = it }, valueRange = 0.5f..1.5f, steps = 9,
@@ -94,44 +87,37 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                     SpeechStatus.LANGUAGE_MISSING -> stringResource(R.string.tts_missing, vm.active?.course?.title.orEmpty())
                     SpeechStatus.UNAVAILABLE -> stringResource(R.string.tts_unavailable)
                 }
-                Text(statusText, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Muted(statusText)
                 if (vm.speaker.status == SpeechStatus.LANGUAGE_MISSING || vm.speaker.status == SpeechStatus.UNAVAILABLE) {
-                    OutlinedButton(onClick = {
+                    QuietButton(stringResource(R.string.tts_install), {
                         try {
                             context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         } catch (_: ActivityNotFoundException) { }
-                    }) { Text(stringResource(R.string.tts_install)) }
+                    })
                 }
             }
 
             val voices = vm.voices
             if (voices.demo.isNotEmpty()) Section(stringResource(R.string.settings_voices)) {
-                Text(stringResource(R.string.settings_voices_body), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(voices.demo, style = MaterialTheme.typography.bodyMedium)
+                Muted(stringResource(R.string.settings_voices_body))
+                Text(voices.demo, style = SoftType.body)
                 voices.all.values.forEach { v ->
                     val look = Cast.byId(v.character)
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         val soft = LocalSoft.current
                         if (look != null) CharacterAvatar(look, size = 44.dp, expression = Expression.HAPPY, ring = soft.line, background = soft.inset) else Buddy(Modifier.size(44.dp))
-                        Text(look?.name ?: stringResource(R.string.kami_name), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                        SpeakerButton({ vm.say(v.character, voices.demo) }, label = stringResource(R.string.a11y_hear, look?.name ?: stringResource(R.string.kami_name)))
+                        Text(look?.name ?: stringResource(R.string.kami_name), Modifier.weight(1f), style = SoftType.strong)
+                        SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, look?.name ?: stringResource(R.string.kami_name)), { vm.say(v.character, voices.demo) })
                     }
                 }
-                Text(stringResource(R.string.settings_voices_ai), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Muted(stringResource(R.string.settings_voices_ai))
             }
 
             Section(stringResource(R.string.settings_display)) {
-                Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ThemeMode.entries.forEach { mode ->
-                        FilterChip(
-                            selected = s.theme == mode,
-                            onClick = { vm.updateSettings { it.copy(theme = mode) } },
-                            label = { Text(stringResource(when (mode) { ThemeMode.SYSTEM -> R.string.theme_system; ThemeMode.LIGHT -> R.string.theme_light; ThemeMode.DARK -> R.string.theme_dark })) },
-                        )
-                    }
-                }
-                Text(stringResource(R.string.settings_text_size, (textScale * 100).toInt()), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.settings_theme), style = SoftType.strong)
+                SoftSegments(ThemeMode.entries.map { stringResource(when (it) { ThemeMode.SYSTEM -> R.string.theme_system; ThemeMode.LIGHT -> R.string.theme_light; ThemeMode.DARK -> R.string.theme_dark }) },
+                    s.theme.ordinal, { i -> vm.updateSettings { it.copy(theme = ThemeMode.entries[i]) } })
+                Text(stringResource(R.string.settings_text_size, (textScale * 100).toInt()), style = SoftType.strong)
                 val scaleA11y = (textScale * 100).toInt().let { plural(R.plurals.a11y_percent, it, it) }
                 Slider(
                     value = textScale, onValueChange = { textScale = it }, valueRange = 0.85f..1.5f, steps = 12,
@@ -143,10 +129,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
 
             Section(stringResource(R.string.settings_about)) {
-                Text(
-                    stringResource(R.string.settings_about_body),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Muted(stringResource(R.string.settings_about_body))
                 ChunkyButton(stringResource(R.string.settings_reset), { confirmReset = true }, Modifier.fillMaxWidth(), style = ButtonStyle.DANGER)
             }
         }
@@ -165,10 +148,8 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
 
 @Composable
 internal fun Section(title: String, content: @Composable () -> Unit) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-            content()
-        }
+    SoftCard(gap = 8.dp) {
+        SoftHeading(title)
+        content()
     }
 }

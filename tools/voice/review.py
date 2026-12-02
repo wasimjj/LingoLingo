@@ -1,10 +1,17 @@
 """Pages for people to listen: docs/character-voices-app.html (the owner: what the app plays) and docs/voice-review-fr.html (a native French listener).
+Also the package to send to that listener, qa-evidence/voice-review-fr.zip: the page, every recording as a file, and a transcript to fill in.
+The listener does not see what machines doubt (voice-review-fr-machine-doubts.csv stays with the owner): it would steer the judgement.
 
     .tools/comfy_env/.venv/Scripts/python tools/voice/review.py
 """
 import base64
+import csv
 import html
+import io
 import json
+import re
+import unicodedata
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,20 +59,82 @@ def main():
 
     crit = [("p", "Prononciation"), ("a", "Accent"), ("r", "Rythme"), ("n", "Naturel")]
     secs = []
+    # Part A: the weakest by machine, mixed with ordinary ones, so nothing tells them apart. A voice can be judged by it alone.
+    ordinary = {(c, t) for k, n in (("line", 6), ("sentence", 6), ("word", 8), ("tile", 3)) for c, t, _ in pick(k, n)}
+    first = {(c, demo) for c in V} | ordinary | {(x["character"], x["text"]) for x in weak + tiles}
     kind = lambda c, t: (REC.get((c, t)) or {"kind": "demo"})["kind"]
-    for c, v in V.items():
+    for part, c in [(p, c) for p in "AB" for c in V]:
         texts = [demo] + sorted((t for t in FR["clips"][c] if t != demo), key=lambda t: ("line", "sentence", "word", "tile").index(kind(c, t)))
+        texts = [t for t in texts if ((c, t) in first) == (part == "A")]
+        if not texts:
+            continue
         sel = lambda i: "".join(f"<td><select data-k='{FR['clips'][c][texts[i]]}-{k}' title='{lab}'><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>" for k, lab in crit)
         body = "".join(f"<tr><td lang=fr>{html.escape(t)}</td><td>{audio(c, t)}</td>{sel(i)}<td><input type=text data-k='{FR['clips'][c][t]}-c'></td></tr>" for i, t in enumerate(texts))
-        secs.append(f"<section><h2>{c.title()}</h2><table><tr><th>Phrase</th><th></th>{''.join(f'<th>{lab[:5]}.</th>' for _, lab in crit)}<th>Remarque</th></tr>{body}</table></section>")
+        secs.append(f"<section><h2>Partie {part} : {c.title()} ({len(texts)})</h2><table><tr><th>Phrase</th><th></th>{''.join(f'<th>{lab[:5]}.</th>' for _, lab in crit)}<th>Remarque</th></tr>{body}</table></section>")
     names = json.dumps({f: f"{c}: {t}" for c, x in FR["clips"].items() for t, f in x.items()}, ensure_ascii=False)
     page("voice-review-fr.html", "Écoute des voix par une personne francophone", "fr", f"""<section><p>Ces voix sont produites par une intelligence artificielle pour une application qui enseigne le français. Merci de les écouter comme si c'étaient des personnes.</p>
 <p>Notez de 1 (inacceptable) à 5 (comme une personne de langue maternelle) : la <b>prononciation</b> (sons, liaisons, nasales, u/ou), l'<b>accent</b>, le <b>rythme</b> et l'intonation, le <b>naturel</b>. Une remarque suffit si quelque chose ne va pas : mot mal dit, chuchoté, coupé.</p>
+<p><b>Partie A</b> ({len(first)} enregistrements, environ 25 minutes) est la plus importante. La partie B (tout le reste) est facultative.</p>
 <p>Vos réponses restent dans ce navigateur. À la fin, copiez le texte et envoyez-le. <i>(English: rate each line 1–5 for pronunciation, accent, rhythm, naturalness; then press the button and send the text.)</i></p>
 <p><input type=text id=who placeholder="Votre région d'origine en francophonie (facultatif)"></p></section>{''.join(secs)}
 <section><button onclick="out()">Afficher mes réponses</button><textarea id=t rows=10></textarea></section>
 <script>const N={names};const f=[...document.querySelectorAll('[data-k]')];f.forEach(e=>{{e.value=localStorage.getItem('vr-'+e.dataset.k)||'';e.onchange=()=>localStorage.setItem('vr-'+e.dataset.k,e.value)}});
 function out(){{const r={{}};f.forEach(e=>{{if(e.value){{const i=e.dataset.k.lastIndexOf('-');(r[e.dataset.k.slice(0,i)]??={{}})[e.dataset.k.slice(i+1)]=e.value}}}});t.value='voice review fr '+(who.value||'')+'\\n'+Object.entries(r).map(([k,v])=>N[k]+' | '+Object.entries(v).map(x=>x.join('=')).join(' ')).join('\\n')}}</script>""")
+
+    package(first, demo, kind)
+
+
+README = """ÉCOUTE DES VOIX FRANÇAISES / FRENCH VOICE REVIEW
+
+FR
+Ces voix sont produites par une intelligence artificielle, pour une application qui enseigne le français à des débutants.
+1. Ouvrez voice-review-fr.html dans un navigateur (tout est dedans, rien n'est envoyé).
+2. Écoutez d'abord la partie A ({a} enregistrements, environ 25 minutes). La partie B est facultative.
+3. Notez de 1 (inacceptable) à 5 (comme une personne de langue maternelle) : prononciation, accent, rythme et intonation, naturel.
+4. À la fin : « Afficher mes réponses », copiez le texte et renvoyez-le.
+Vous préférez un tableau ? Remplissez transcripts.csv ; chaque ligne nomme son fichier dans audio/.
+Écoutez surtout : on/an/in, u/ou, le r final, les liaisons, la dernière syllabe accentuée, les mots coupés ou chuchotés.
+
+EN
+AI-made voices for an app that teaches French to beginners. Open voice-review-fr.html, rate part A ({a} recordings, about 25 minutes)
+from 1 to 5 for pronunciation, accent, rhythm and naturalness, press the button and send the text back. Part B is optional.
+Or fill in transcripts.csv. No machine results are included, so that they cannot influence you.
+
+STATUS: not reviewed by a native listener. Only a completed review changes that.
+"""
+
+
+def package(first, demo, kind):
+    pack = json.loads((ROOT / "content-packs" / "build" / "fr-en-s01.json").read_text(encoding="utf-8"))
+    tr = {x["text"]: x.get("tr") for x in pack["sentences"].values()} | {x["text"]: "; ".join(x["gloss"]) for x in pack["vocab"].values()}
+    tr |= {t["say"]: t.get("tr") for sc in pack["scenarios"].values() for t in sc["turns"]}
+    ipa = {x["text"]: x.get("ipa") for x in pack["vocab"].values()}
+    out, doubts, files = io.StringIO(), io.StringIO(), []
+    w, d = csv.writer(out), csv.writer(doubts)
+    w.writerow(["part", "file", "character", "voice_id", "kind", "french", "english", "ipa_in_course", "pronunciation_1_5", "accent_1_5", "rhythm_1_5", "naturalness_1_5", "comment"])
+    d.writerow(["file", "character", "french", "sounds_doubted", "phonemes_heard", "words_heard"])
+    n = 0
+    for part in "AB":
+        for c, v in V.items():
+            for t in sorted((t for t in FR["clips"][c] if ((c, t) in first) == (part == "A")), key=lambda t: (t != demo, ("line", "sentence", "word", "tile", "demo").index(kind(c, t)))):
+                n += 1
+                slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()).strip("-")[:40]
+                name = f"audio/{part}/{c}/{n:03d}-{slug}.ogg"
+                files.append((name, ASSETS / "fr" / f"{FR['clips'][c][t]}.ogg"))
+                w.writerow([part, name, c, v["id"], kind(c, t), t, tr.get(t) or "", ipa.get(t) or "", "", "", "", "", ""])
+                r = REC.get((c, t))
+                if r:
+                    d.writerow([name, c, t, r["sounds"], r["heard_ipa"], r["heard"]])
+    zp = ROOT / "qa-evidence" / "voice-review-fr.zip"
+    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("README.txt", "\ufeff" + README.format(a=len(first)))
+        z.writestr("transcripts.csv", "\ufeff" + out.getvalue())
+        z.write(ROOT / "docs" / "voice-review-fr.html", "voice-review-fr.html")
+        for name, p in files:
+            z.write(p, name)
+    (ROOT / "qa-evidence" / "voice-review-fr-machine-doubts.csv").write_text("\ufeff" + doubts.getvalue(), encoding="utf-8", newline="")
+    assert len(files) == sum(len(x) for x in FR["clips"].values())
+    print(zp.name, zp.stat().st_size // 1024, "KB,", len(files), "recordings, part A", len(first))
 
 
 if __name__ == "__main__":

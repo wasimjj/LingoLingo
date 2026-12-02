@@ -162,13 +162,13 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
 }
 
 @Composable
-fun SoftIconButton(icon: Painter, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = Sizes.touch, filled: Boolean = false) {
+fun SoftIconButton(icon: Painter, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = Sizes.touch, filled: Boolean = false, enabled: Boolean = true) {
     val c = LocalSoft.current
     Box(
         modifier.size(size).raised(size / 2, 3.dp, if (filled) c.accent else c.surface, if (filled) c.accent else null)
-            .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label },
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
-    ) { Icon(icon, null, Modifier.size(size * .44f), tint = if (filled) c.onAccent else c.accent) }
+    ) { Icon(icon, null, Modifier.size(size * .44f), tint = if (filled) c.onAccent else if (enabled) c.accent else c.muted) }
 }
 
 enum class Tone { NEUTRAL, ACCENT, DONE, GUIDE, WARM }
@@ -195,7 +195,7 @@ fun SoftTag(text: String, tone: Tone = Tone.NEUTRAL, icon: Painter? = null) {
 @Composable
 fun SoftSegments(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val c = LocalSoft.current
-    Row(modifier.fillMaxWidth().sunk().padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    FitWords(options, SoftType.label, 8.dp, modifier.sunk().padding(4.dp), options.size, 4.dp) { fit, _ -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         options.forEachIndexed { i, o ->
             val on = i == selected
             Box(
@@ -203,9 +203,9 @@ fun SoftSegments(options: List<String>, selected: Int, onSelect: (Int) -> Unit, 
                     .then(if (on) Modifier.raised(SoftShape.small, 2.dp) else Modifier.clip(RoundedCornerShape(SoftShape.small)))
                     .selectable(on, role = Role.Tab) { onSelect(i) }.padding(horizontal = 4.dp),
                 contentAlignment = Alignment.Center,
-            ) { Text(o, style = SoftType.label, color = if (on) c.accent else c.muted, textAlign = TextAlign.Center) }
+            ) { Text(o, style = fit, color = if (on) c.accent else c.muted, textAlign = TextAlign.Center) }
         }
-    }
+    } }
 }
 
 // --- progress -------------------------------------------------------------------------------------

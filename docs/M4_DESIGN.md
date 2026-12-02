@@ -70,3 +70,22 @@ Built from the approved previews 4a and 4b (`ui/lesson/LessonScreen.kt`, `Exerci
 - Right, wrong and chosen have a mark and a word for screen readers, never only a colour. Nothing moves when an answer is given: places are kept for what appears.
 - A question that comes back is introduced by Kami instead of a red label. Grading, accuracy, XP, parts and review schedule are unchanged.
 - The preview's per-question hint needs content that does not exist, so it is not built.
+
+Fixes after the owner's review of 2026-12-01:
+- Two translations that are both right (salut and bonjour, and 20 other pairs) are never offered against each other (`CourseTexts.rivals`). Only the options change; grading, scoring and answers are as before.
+- "Show more" is its own strip under the scrolling area, not over it: it cannot take a tap meant for an answer.
+- Words never break inside themselves (`FitWords`, `WholeWords`: the text gets smaller instead, measured in pixels because large text scales unevenly). Picture tiles in a row have the same height.
+
+## M4.4b: vocabulary and conversation
+
+[light](design-preview/m4/m44-light.jpg) · [dark](design-preview/m4/m44-dark.jpg) · [small screen, large text](design-preview/m4/m44-small-large.jpg) · [largest text](design-preview/m4/m44-largest.jpg) · [high contrast, reduced motion](design-preview/m4/m44-contrast.jpg)
+
+- Vocabulary: words by state, the word page with its sound, meaning and example, and a memory bar of New, Learning and Learned with the next review day the current scheduler already keeps. Display only; FSRS Phase 2 stays paused, so no new memory figures.
+- Conversations: the list, the page before (who, where, the goal), the dialogue with the character's face and voice, the learner's goal beside the answers, and the end page. Scoring is unchanged; the goal is shown, not graded.
+
+## M4.4c: tutor, profile, settings and onboarding
+
+- Tutor: chat bubbles, Immersion and Learning modes, corrections under the learner's line, the phone's voice. Without an account the field is read-only and says why.
+  On a small screen or with large text the mode tabs scroll with the chat; otherwise the open keyboard left almost no room for it (found in M4.5).
+- Profile, settings, account and daily goal: raised sections and rows in the Soft style; choices have a mark and a word, not only a colour.
+- Onboarding: Kami waving, one choice per row.
