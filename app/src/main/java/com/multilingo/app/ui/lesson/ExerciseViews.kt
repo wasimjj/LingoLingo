@@ -414,6 +414,9 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
     var heard by remember(turn) { mutableStateOf<String?>(null) }
     var problem by remember(turn) { mutableStateOf<SpeechProblem?>(null) }
     var listening by remember(turn) { mutableStateOf(false) }
+    var ready by remember(turn) { mutableStateOf(false) }
+    val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val hapticsOn = com.multilingo.app.ui.theme.LocalHapticsEnabled.current
     var thinking by remember(turn) { mutableStateOf(false) }
     var level by remember(turn) { mutableStateOf(0f) }
     var granted by remember { mutableStateOf(micGranted(context)) }
@@ -433,8 +436,11 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
 
     fun listen() {
         vm.stopAudio() // the model voice and the microphone never overlap
-        problem = null; heard = null; listening = true
-        input.listen(locale, { level = it }) { text, p ->
+        problem = null; heard = null; listening = true; ready = false
+        input.listen(locale, { level = it }, ready = {
+            ready = true // only now does the microphone hear: a small buzz says "go"
+            if (hapticsOn) haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+        }) { text, p ->
             listening = false; thinking = false
             if (text != null) { heard = text; onSubmitNow(UserAnswer.Text(text)) } else { problem = p; if (p == SpeechProblem.NO_LANGUAGE) checks++ }
         }
@@ -486,7 +492,8 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
                 SoftButton(stringResource(R.string.speak_mic_allow), { askMic.launch(android.Manifest.permission.RECORD_AUDIO) }, Modifier.fillMaxWidth(), enabled = open)
             }
             listening -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                Text(stringResource(R.string.speak_listening), style = SoftType.strong, color = LocalSoft.current.accent,
+                Text(stringResource(if (ready) R.string.speak_listening else R.string.speak_get_ready), style = SoftType.strong,
+                    color = if (ready) LocalSoft.current.accent else LocalSoft.current.muted,
                     modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
                 com.multilingo.app.ui.soft.SoftProgress(level)
                 SoftButton(stringResource(R.string.speak_stop), { thinking = true; input.stop() }, Modifier.fillMaxWidth())

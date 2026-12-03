@@ -2,11 +2,7 @@ package com.multilingo.app.ui.lesson
 
 import com.multilingo.app.domain.LearnerStats
 import com.multilingo.app.domain.Achievements
-import com.multilingo.app.ui.characters.Look
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import com.multilingo.app.ui.characters.Expression
-import com.multilingo.app.ui.characters.CharacterAvatar
-import com.multilingo.app.ui.characters.Cast
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.ui.input.pointer.pointerInput
@@ -127,8 +123,6 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
     val page = pages[at.coerceIn(pages.indices)]
     val reduce = LocalReduceMotion.current
     BackHandler { onContinue() }
-    // The person whose voice the lesson used cheers along with Kami.
-    val guest = remember(summary) { summary.lessonId?.let { vm.active?.course?.lesson(it) }?.sentences?.firstOrNull()?.target?.let(vm.voices::narrator)?.let(Cast::byId) }
     val nextLesson = remember(summary) { summary.lessonId?.takeIf { !summary.partial && summary.testLevel == null }?.let(vm::nextInUnit) }
     // After a part, the next one starts by itself unless the learner touches the screen, leaves, or uses TalkBack.
     val context = LocalContext.current
@@ -167,7 +161,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l, Alignment.CenterVertically),
                 ) {
                     when (shown) {
-                        RewardPage.RESULT -> ResultPage(summary, vm.active?.course, vm.totalXp, guest)
+                        RewardPage.RESULT -> ResultPage(summary, vm.active?.course, vm.totalXp)
                         RewardPage.LEVEL -> vm.active?.levels?.let { all -> all.firstOrNull { it.ordinal == summary.level }?.let { l -> LevelPage(summary, all, l, vm.progression, vm.stats()) } }
                         RewardPage.MILESTONES -> MilestonePage(summary)
                     }
@@ -227,14 +221,11 @@ private fun Title(text: String) = Text(text, Modifier.semantics { heading(); liv
     color = LocalSoft.current.text, textAlign = TextAlign.Center)
 
 @Composable
-private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int, guest: Look?) {
+private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
     val c = LocalSoft.current
     val r = s.result
     val good = r.accuracy >= 70
-    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        Buddy(Modifier.size(if (guest != null && !s.partial) 128.dp else 150.dp), if (good) BuddyMood.HAPPY else BuddyMood.ENCOURAGING, if (good) BuddyAnim.CHEER else BuddyAnim.IDLE, greeting())
-        if (guest != null && !s.partial) CharacterAvatar(guest, size = 72.dp, expression = if (good) Expression.HAPPY else Expression.NEUTRAL, ring = c.line, background = c.inset)
-    }
+    Buddy(Modifier.size(150.dp), if (good) BuddyMood.HAPPY else BuddyMood.ENCOURAGING, if (good) BuddyAnim.CHEER else BuddyAnim.IDLE, greeting())
     Title(
         when {
             s.levelTestPassed == true -> stringResource(R.string.result_test_passed)

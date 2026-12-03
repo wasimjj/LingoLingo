@@ -352,6 +352,7 @@
     <string name="speak_mic_off_title">The microphone is off for MultiLingo</string>
     <string name="speak_mic_off_body">To speak your answers, open Settings, then Permissions, then Microphone, and choose “Allow only while using the app”. Or tap “Can\'t speak now” to skip without a mistake.</string>
     <string name="speak_open_settings">Open settings</string>
+    <string name="speak_get_ready">Get ready…</string>
     <string name="speak_listening">Listening… speak now</string>
     <string name="speak_stop">Done</string>
     <string name="speak_thinking">Working out what you said…</string>

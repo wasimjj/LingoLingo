@@ -12,6 +12,9 @@ import android.speech.RecognitionSupport
 import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import android.os.SystemClock
+import android.util.Log
+import com.multilingo.app.BuildConfig
 import androidx.annotation.RequiresApi
 
 /** What the phone can do for speech in one language. */
@@ -89,12 +92,13 @@ class SpeechInput(private val context: Context) {
      * it understood a quiet voice live, but nothing when handed the app's own recording (EXTRA_AUDIO_SOURCE), and the
      * phone silences it while the app records too, so the learner can't play their attempt back.
      */
-    fun listen(locale: String, level: (Float) -> Unit, heard: (String?, SpeechProblem?) -> Unit) {
+    fun listen(locale: String, level: (Float) -> Unit, ready: () -> Unit = {}, heard: (String?, SpeechProblem?) -> Unit) {
         if (recording || Build.VERSION.SDK_INT < 33) return
         recording = true
         val r = SpeechRecognizer.createOnDeviceSpeechRecognizer(context).also { recognizer?.destroy(); recognizer = it }
         var answered = false
         var partial: String? = null
+        val t0 = SystemClock.elapsedRealtime()
         fun answer(text: String?, p: SpeechProblem?) {
             if (answered) return
             answered = true; recording = false; level(0f)
@@ -113,7 +117,11 @@ class SpeechInput(private val context: Context) {
                 SpeechRecognizer.ERROR_AUDIO, SpeechRecognizer.ERROR_RECOGNIZER_BUSY, SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> SpeechProblem.MIC_BUSY
                 else -> SpeechProblem.FAILED
             })
-            override fun onReadyForSpeech(p: Bundle?) {}
+            // The microphone only hears from here: before this, the start of a phrase is lost.
+            override fun onReadyForSpeech(p: Bundle?) {
+                if (BuildConfig.DEBUG) Log.i("Speech", "ready after ${SystemClock.elapsedRealtime() - t0} ms")
+                if (!answered) ready()
+            }
             override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(v: Float) { if (!answered) level(((v + 2f) / 12f).coerceIn(0f, 1f)) } // roughly -2..10 dB
             override fun onBufferReceived(b: ByteArray?) {}

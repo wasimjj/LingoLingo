@@ -60,6 +60,8 @@ class SpeechProbeActivity : Activity() {
         intent.getStringExtra("pcm")?.let { recognize(File(filesDir, it).readBytes(), 16000) }
         // live: the on-device recognizer records the microphone itself (no EXTRA_AUDIO_SOURCE).
         if (intent.getBooleanExtra("live", false)) recognize(null, 16000)
+        // input: the app's own SpeechInput, as a speaking exercise uses it; it logs (tag Speech) how long the microphone takes to be ready.
+        if (intent.getBooleanExtra("input", false)) com.multilingo.app.audio.SpeechInput(this).listen(lang, {}, ready = { log("input ready") }) { t, p -> log("input heard=$t problem=$p") }
     }
 
     /** rec: records the microphone for that many seconds and logs the loudness (RMS) of every 100 ms. */
