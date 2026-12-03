@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.home
 
+import com.multilingo.app.data.LessonKind
+import com.multilingo.app.domain.Rewards
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -84,7 +86,13 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                     else Muted(stringResource(R.string.home_level_test_body))
                 }
                 LevelSegments(position)
-                SoftButton(stringResource(if (next.lessonTitle != null) R.string.home_start_lesson else R.string.home_take_test), next.start, Modifier.fillMaxWidth())
+                // What it is worth, before starting. The next lesson is never one already done, so this XP is really there to earn.
+                val worth = when {
+                    next.lessonTitle == null -> Rewards.LEVEL_TEST
+                    position.lesson?.kind == LessonKind.CHECKPOINT -> Rewards.CHECKPOINT
+                    else -> Rewards.LESSON
+                }
+                SoftButton(stringResource(if (next.lessonTitle != null) R.string.home_start_lesson_xp else R.string.home_take_test_xp, worth), next.start, Modifier.fillMaxWidth())
             } else {
                 Text(stringResource(R.string.home_course_done), style = SoftType.heading, color = c.text)
                 Muted(stringResource(R.string.home_course_done_body))

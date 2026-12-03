@@ -226,8 +226,8 @@ private fun IntroPage(vm: AppViewModel, session: LessonSession, course: Course, 
                         sentences.size.takeIf { it > 0 }?.let { plural(R.plurals.lesson_sentences, it, it) },
                         plural(R.plurals.lesson_steps, session.size, session.size),
                     ).joinToString(" · "))
-                    words.forEach { ref -> (course.resolve(ref) as? Word)?.let { HearRow(vm, it.emoji, it.target, it.native) } }
-                    sentences.forEach { ref -> (course.resolve(ref) as? Sentence)?.let { HearRow(vm, null, it.target, it.native) } }
+                    words.forEach { ref -> (course.resolve(ref) as? Word)?.let { HearRow(vm, it.emoji, it.target, it.native, word = true) } }
+                    sentences.forEach { ref -> (course.resolve(ref) as? Sentence)?.let { HearRow(vm, null, it.target, it.native, word = false) } }
                 }
             }
         }
@@ -236,9 +236,9 @@ private fun IntroPage(vm: AppViewModel, session: LessonSession, course: Course, 
     }
 }
 
-/** One thing to learn: picture, text, meaning, its sound. */
+/** One thing to learn: picture, text, meaning, its sound (a word slower, a sentence at normal speed). */
 @Composable
-private fun HearRow(vm: AppViewModel, emoji: String?, target: String, native: String) {
+private fun HearRow(vm: AppViewModel, emoji: String?, target: String, native: String, word: Boolean) {
     val c = LocalSoft.current
     HorizontalDivider(color = c.line)
     SoftRow(Modifier.heightIn(min = 56.dp)) {
@@ -247,7 +247,7 @@ private fun HearRow(vm: AppViewModel, emoji: String?, target: String, native: St
             WholeWords(target, SoftType.strong)
             Muted(native)
         }
-        if (vm.canSay(target)) SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, target), { vm.speak(target) })
+        if (vm.canSay(target)) SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, target), { if (word) vm.speakWord(target) else vm.speak(target) })
     }
 }
 

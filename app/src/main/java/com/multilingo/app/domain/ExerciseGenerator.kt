@@ -89,13 +89,26 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         }
         val practice = ArrayList<Exercise>()
         if (match.isNotEmpty()) practice += matchPairs(match.map { ItemRef(lesson.id, ItemKind.WORD, it) to lesson.words[it] })
+        // Lessons that teach ask two questions per sentence. Listening, review and checkpoint lessons go over every sentence the unit
+        // taught so far, so one question each: two made a sentence come up 6 to 8 times in a unit (tools/content/repetition.py).
+        val revisit = !LessonParts.teaches(lesson.kind)
         part.sentences.forEach { i ->
             val s = lesson.sentences[i]
             val ref = ItemRef(lesson.id, ItemKind.SENTENCE, i)
-            practice += wordBank(ref, s, buildTarget = true)
-            practice += when (i % 3) {
+            val listen = { if (options.listening) listenTap(ref, s) else wordBank(ref, s, buildTarget = false) }
+            practice += when {
+                !revisit -> wordBank(ref, s, buildTarget = true)
+                lesson.kind == LessonKind.LISTENING && i % 3 != 2 -> listen()
+                else -> when (i % 4) {
+                    0 -> wordBank(ref, s, buildTarget = true)
+                    1 -> listen()
+                    2 -> fillBlank(ref, s) ?: typeAnswer(ref, s)
+                    else -> typeAnswer(ref, s)
+                }
+            }
+            if (!revisit) practice += when (i % 3) {
                 0 -> typeAnswer(ref, s)
-                1 -> if (options.listening) listenTap(ref, s) else wordBank(ref, s, buildTarget = false)
+                1 -> listen()
                 else -> fillBlank(ref, s) ?: typeAnswer(ref, s)
             }
         }

@@ -202,7 +202,7 @@ private fun Before(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onMode: (Boo
             SoftCard(gap = 0.dp, padding = Spacing.m) {
                 words.forEachIndexed { i, v ->
                     if (i > 0) HorizontalDivider(color = c.line)
-                    LinkRow(v.text, v.gloss.firstOrNull(), { onVocab(v.id) }, end = { HearButton(stringResource(R.string.a11y_hear, v.text), { vm.speak(v.text) }) })
+                    LinkRow(v.text, v.gloss.firstOrNull(), { onVocab(v.id) }, end = { HearButton(stringResource(R.string.a11y_hear, v.text), { vm.speakWord(v.text) }) })
                 }
             }
         }

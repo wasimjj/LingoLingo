@@ -115,7 +115,29 @@ internal fun M4Screen(screen: String, s: Sample, play: Boolean, finished: Boolea
     "vocab" -> Vocabulary(s)
     "conversation" -> Conversation(s)
     "tutor" -> Tutor(mode)
+    "celebrate" -> Celebrate(mode)
     else -> SystemSheet()
+}
+
+/** The result page's celebration on its own: confetti (mode = pieces, 110 by default) and the streak flame; a sound with the cue extra. */
+@Composable
+private fun Celebrate(mode: Int) {
+    val c = LocalSoft.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(Unit) {
+        val cue = (context as? android.app.Activity)?.intent?.getStringExtra("cue") ?: return@LaunchedEffect
+        val sfx = com.multilingo.app.audio.SoundEffects(context)
+        delay(700) // loading
+        sfx.play(com.multilingo.app.audio.Cue.valueOf(cue.uppercase()))
+        delay(3000); sfx.release()
+    }
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            com.multilingo.app.ui.components.GrowingFlame(c.warm, Modifier.size(56.dp))
+            Text("377 day streak!", style = SoftType.heading, color = c.text)
+        }
+        com.multilingo.app.ui.components.Confetti(if (mode > 0) mode else 110, key = 0)
+    }
 }
 
 // --- shared pieces --------------------------------------------------------------------------------

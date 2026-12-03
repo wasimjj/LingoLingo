@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import com.multilingo.app.MultiLingoApp
 import com.multilingo.app.audio.CharacterVoices
 import com.multilingo.app.audio.ClipPlayer
+import com.multilingo.app.audio.Cue
 import com.multilingo.app.audio.SoundEffects
 import com.multilingo.app.audio.Speaker
 import com.multilingo.app.audio.SpeechStatus
@@ -20,6 +21,7 @@ import com.multilingo.app.audio.VoiceSource
 import com.multilingo.app.data.CourseInfo
 import com.multilingo.app.data.LanguagePrefs
 import com.multilingo.app.data.LanguageRegistry
+import com.multilingo.app.data.Lesson
 import com.multilingo.app.data.LessonKind
 import com.multilingo.app.data.LoadedCourse
 import com.multilingo.app.data.ScenarioPack
@@ -137,6 +139,9 @@ data class ResultSummary(
     val partial: Boolean get() = part < parts
 }
 
+/** Slow playback: about two thirds of normal speed, at the same pitch. */
+internal const val SLOW = 0.65f
+
 /** One message in the tutor chat. */
 data class ChatLine(
     val fromLearner: Boolean,
@@ -157,7 +162,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val clips = ClipPlayer(app)
     var voices by mutableStateOf(CharacterVoices())
         private set
-    private val sfx = SoundEffects()
+    private val sfx = SoundEffects(app)
     private val today: LocalDate get() = LocalDate.now()
 
     var loadState by mutableStateOf<LoadState>(LoadState.Loading)
@@ -379,6 +384,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** What the path screens last showed, to mention a unit or level finished since. Memory only. */
     val seen = HashMap<String, CourseState>()
     fun nextStep(): NextStep? = progression?.next(courseState())
+
+    /** The next lesson to do, when it is in the same unit as [lessonId]: lessons flow on until the unit ends. */
+    fun nextInUnit(lessonId: String): Lesson? {
+        val next = nextStep() as? NextStep.Lesson ?: return null
+        val a = active ?: return null
+        val unit = a.levels.flatMap { it.units }.firstOrNull { u -> u.lessons.any { it.id == lessonId } } ?: return null
+        if (next.lessonId == lessonId || unit.lessons.none { it.id == next.lessonId }) return null
+        return a.course.lessons.firstOrNull { it.id == next.lessonId }
+    }
     val todayXp: Int get() = progress.todayXp
     val totalXp: Int get() = progress.totalXp
     val streakState: StreakState get() = progress.streak
@@ -486,7 +500,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val s = session ?: return null
         if (s.awaitingContinue || s.isFinished) return null
         val g = s.submit(answer)
-        if (profile.settings.sound && answer !is UserAnswer.Skip) if (g.correct) sfx.correct() else sfx.wrong()
+        if (answer !is UserAnswer.Skip) cue(if (g.correct) Cue.CORRECT else Cue.WRONG)
         if (answer is UserAnswer.Text && s.current is com.multilingo.app.domain.Exercise.Speak && activity != Activity.MistakePractice) c.repo.bumpCounter("speaking", "count")
         sessionTick++
         return g
@@ -510,6 +524,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Words and sentences of lessons, vocabulary and settings. */
     fun speak(text: String, slow: Boolean = false) = play(voices.narration(text), text, slow)
 
+    /** A word being learned: slower by default (same pitch); [normal] plays it at the usual speed. Not for sentences, conversations or the tutor. */
+    fun speakWord(text: String, normal: Boolean = false) = play(voices.narration(text), text, slow = !normal)
+
     /** False only if neither a recording nor the phone can say it. */
     fun canSay(text: String) = speaker.canSpeak || voices.narration(text) is VoiceSource.Clip
 
@@ -523,7 +540,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun say(character: String?, text: String, slow: Boolean = false) = play(voices.source(character, text), text, slow)
 
     private fun play(s: VoiceSource, text: String, slow: Boolean) {
-        val rate = profile.settings.speechRate * if (slow) 0.6f else 1f
+        val rate = profile.settings.speechRate * if (slow) SLOW else 1f
         when (s) {
             is VoiceSource.Clip -> {
                 speaker.stop()
@@ -536,6 +553,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** A short sound, if the learner has sounds on. */
+    fun cue(c: Cue) { if (profile.settings.sound) sfx.play(c) }
+
     fun stopAudio() {
         clips.stop()
         speaker.stop()
@@ -547,7 +567,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val index = prepared?.index ?: return
         val r = s.result()
         val goal = profile.settings.dailyGoalXp
-        if (profile.settings.sound) sfx.complete()
+        cue(Cue.finished(r.accuracy))
         if (act == Activity.MistakePractice) {
             val right = s.size - r.mistakes.size
             c.repo.addMistakePractice(s.size, right)

@@ -46,7 +46,7 @@ object LessonParts {
         val w = parts[i].words.size
         val s = parts[i].sentences.size
         if (lesson.kind == LessonKind.SPEAKING) return 2 * s + w
-        return w + (if (matchWords(parts, i).isEmpty()) 0 else 1) + 2 * s + minOf(2, w)
+        return w + (if (matchWords(parts, i).isEmpty()) 0 else 1) + (if (teaches(lesson.kind)) 2 else 1) * s + minOf(2, w)
     }
 
     /** Words of the matching exercise: those of this part, filled up with the latest earlier ones. Empty if there are not three yet. */

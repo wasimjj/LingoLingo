@@ -49,6 +49,10 @@ object Achievements {
 
     fun byId(id: String) = all.firstOrNull { it.id == id }
 
+    /** The one not reached yet that is closest, as a share of its target; ties go to the smaller target. Null when all are reached. */
+    fun next(stats: LearnerStats): Achievement? = all.filter { !it.unlocked(stats) }
+        .maxWithOrNull(compareBy<Achievement> { it.progress(stats).toFloat() / it.target }.thenByDescending { it.target })
+
     /** Achievements reached now that weren't unlocked before. */
     fun newlyUnlocked(stats: LearnerStats, alreadyUnlocked: Set<String>): List<Achievement> =
         all.filter { it.id !in alreadyUnlocked && it.unlocked(stats) }

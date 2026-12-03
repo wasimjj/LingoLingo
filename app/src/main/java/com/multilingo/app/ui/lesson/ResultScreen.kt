@@ -1,5 +1,20 @@
 package com.multilingo.app.ui.lesson
 
+import com.multilingo.app.domain.LearnerStats
+import com.multilingo.app.domain.Achievements
+import com.multilingo.app.ui.characters.Look
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.multilingo.app.ui.characters.Expression
+import com.multilingo.app.ui.characters.CharacterAvatar
+import com.multilingo.app.ui.characters.Cast
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import android.view.accessibility.AccessibilityManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
@@ -11,6 +26,7 @@ import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -85,6 +101,9 @@ import com.multilingo.app.ui.theme.SoftLayer
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 import kotlinx.coroutines.delay
+import com.multilingo.app.audio.Cue
+import com.multilingo.app.ui.components.Confetti
+import com.multilingo.app.ui.components.GrowingFlame
 
 /** The pages after a session: the result always, then only what there is something to say about. */
 enum class RewardPage { RESULT, LEVEL, MILESTONES }
@@ -108,8 +127,37 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
     val page = pages[at.coerceIn(pages.indices)]
     val reduce = LocalReduceMotion.current
     BackHandler { onContinue() }
+    // The person whose voice the lesson used cheers along with Kami.
+    val guest = remember(summary) { summary.lessonId?.let { vm.active?.course?.lesson(it) }?.sentences?.firstOrNull()?.target?.let(vm.voices::narrator)?.let(Cast::byId) }
+    val nextLesson = remember(summary) { summary.lessonId?.takeIf { !summary.partial && summary.testLevel == null }?.let(vm::nextInUnit) }
+    // After a part, the next one starts by itself unless the learner touches the screen, leaves, or uses TalkBack.
+    val context = LocalContext.current
+    var auto by rememberSaveable(summary) { mutableStateOf(summary.partial &&
+        context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled != true) }
+    var left by rememberSaveable(summary) { mutableIntStateOf(AUTO_SECONDS) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    // Each page celebrates once, the first time it opens (not again after turning the phone).
+    var celebrated by rememberSaveable(summary) { mutableIntStateOf(0) }
+    var burst by remember(summary) { mutableIntStateOf(-1) }
+    LaunchedEffect(at) {
+        if (celebrated and (1 shl at) != 0) return@LaunchedEffect
+        celebrated = celebrated or (1 shl at)
+        when (page) {
+            RewardPage.LEVEL -> if (summary.levelTestPassed == true) vm.cue(Cue.LEVEL)
+            RewardPage.MILESTONES -> if (summary.streakExtended) vm.cue(Cue.STREAK)
+            RewardPage.RESULT -> {}
+        }
+        burst = at
+    }
+    if (auto && page == RewardPage.RESULT) LaunchedEffect(Unit) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { // paused while the app is away
+            while (left > 0) { delay(1000); left-- }
+            auto = false; onNextPart()
+        }
+    }
 
-    Column(Modifier.fillMaxSize().drawBehind { drawRect(c.ground, Offset(0f, -size.height), Size(size.width, size.height * 3)) }.safeDrawingPadding()) {
+    Box(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false); auto = false } }.drawBehind { drawRect(c.ground, Offset(0f, -size.height), Size(size.width, size.height * 3)) }.safeDrawingPadding()) {
         Centered(Modifier.weight(1f)) {
             AnimatedContent(page, transitionSpec = {
                 if (reduce) EnterTransition.None togetherWith ExitTransition.None else fadeIn(tween(220)) togetherWith fadeOut(tween(220))
@@ -119,8 +167,8 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l, Alignment.CenterVertically),
                 ) {
                     when (shown) {
-                        RewardPage.RESULT -> ResultPage(summary, vm.active?.course)
-                        RewardPage.LEVEL -> vm.active?.levels?.let { all -> all.firstOrNull { it.ordinal == summary.level }?.let { l -> LevelPage(summary, all, l, vm.progression) } }
+                        RewardPage.RESULT -> ResultPage(summary, vm.active?.course, vm.totalXp, guest)
+                        RewardPage.LEVEL -> vm.active?.levels?.let { all -> all.firstOrNull { it.ordinal == summary.level }?.let { l -> LevelPage(summary, all, l, vm.progression, vm.stats()) } }
                         RewardPage.MILESTONES -> MilestonePage(summary)
                     }
                 }
@@ -129,14 +177,34 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
         Centered {
             Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
                 val next = page == RewardPage.RESULT && summary.partial
-                SoftButton(if (next) stringResource(R.string.part_continue, summary.part + 1) else stringResource(R.string.action_continue), {
-                    if (next) onNextPart() else if (at < pages.lastIndex) at++ else onContinue() }, Modifier.fillMaxWidth())
+                val onward = nextLesson != null && at == pages.lastIndex
+                if (next && auto) Muted(stringResource(R.string.part_auto, summary.part + 1, left), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                SoftButton(when {
+                    next -> stringResource(R.string.part_continue, summary.part + 1)
+                    onward -> stringResource(R.string.lesson_next, nextLesson!!.title)
+                    else -> stringResource(R.string.action_continue)
+                }, {
+                    if (next) onNextPart() else if (at < pages.lastIndex) at++ else if (onward) vm.startLesson(nextLesson!!.id) {} else onContinue() }, Modifier.fillMaxWidth())
                 if (page == RewardPage.RESULT && offer > 0) QuietButton(plural(R.plurals.result_practise, offer, offer), onPractise, Modifier.fillMaxWidth())
-                if (next) QuietButton(stringResource(R.string.part_later), onContinue, Modifier.fillMaxWidth())
+                if (next || onward) QuietButton(stringResource(R.string.part_later), onContinue, Modifier.fillMaxWidth())
             }
         }
     }
+    if (burst == at) Confetti(confetti(summary, page), key = at)
+    }
 }
+
+/** How many pieces of confetti a page throws: more for a perfect lesson and a passed level, none for a part or a weak result. */
+internal fun confetti(s: ResultSummary, page: RewardPage): Int = when {
+    page == RewardPage.LEVEL -> if (s.levelTestPassed == true) 140 else 0
+    page != RewardPage.RESULT || s.partial || s.levelTestPassed == false -> 0
+    s.result.accuracy >= 100 -> 110
+    s.result.accuracy >= 70 -> 50
+    else -> 0
+}
+
+/** Seconds before the next part starts by itself. */
+private const val AUTO_SECONDS = 5
 
 /** True for a short moment after a page opens; never with reduced motion. */
 @Composable
@@ -159,11 +227,14 @@ private fun Title(text: String) = Text(text, Modifier.semantics { heading(); liv
     color = LocalSoft.current.text, textAlign = TextAlign.Center)
 
 @Composable
-private fun ResultPage(s: ResultSummary, course: Course?) {
+private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int, guest: Look?) {
     val c = LocalSoft.current
     val r = s.result
     val good = r.accuracy >= 70
-    Buddy(Modifier.size(150.dp), if (good) BuddyMood.HAPPY else BuddyMood.ENCOURAGING, if (good) BuddyAnim.CHEER else BuddyAnim.IDLE, greeting())
+    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Buddy(Modifier.size(if (guest != null && !s.partial) 128.dp else 150.dp), if (good) BuddyMood.HAPPY else BuddyMood.ENCOURAGING, if (good) BuddyAnim.CHEER else BuddyAnim.IDLE, greeting())
+        if (guest != null && !s.partial) CharacterAvatar(guest, size = 72.dp, expression = if (good) Expression.HAPPY else Expression.NEUTRAL, ring = c.line, background = c.inset)
+    }
     Title(
         when {
             s.levelTestPassed == true -> stringResource(R.string.result_test_passed)
@@ -188,9 +259,19 @@ private fun ResultPage(s: ResultSummary, course: Course?) {
     // Back from mistake practice: nothing was earned, so nothing counts up again.
     val shown = arrived() || s.practised != null
     val xp by animateIntAsState(if (shown) s.xp else 0, if (LocalReduceMotion.current) snap() else tween(700), label = "xp")
+    // One big number: what this lesson earned, and where that leaves the total. A repeat earns nothing, and says so.
+    if (!s.partial && (s.xp > 0 || r.kind == SessionKind.LESSON)) {
+        // Read once, with the final number: the count-up would otherwise be read from +0.
+        val spoken = (if (s.xp > 0) stringResource(R.string.result_xp_big, s.xp) + "." else stringResource(R.string.result_xp_already)) + " " +
+            stringResource(R.string.result_xp_total, totalXp)
+        Column(Modifier.clearAndSetSemantics { contentDescription = spoken }, horizontalAlignment = Alignment.CenterHorizontally) {
+            if (s.xp > 0) Text(stringResource(R.string.result_xp_big, xp), style = SoftType.learn, color = c.warm)
+            else Text(stringResource(R.string.result_xp_already), style = SoftType.strong, color = c.muted, textAlign = TextAlign.Center)
+            Muted(stringResource(R.string.result_xp_total, totalXp))
+        }
+    }
     SoftCard {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            if (!s.partial) Figure(stringResource(R.string.result_xp_value, xp), stringResource(R.string.result_total_xp), c.warm, Modifier.weight(1f), stringResource(R.string.result_xp_value, s.xp))
             Figure(stringResource(R.string.result_percent_value, r.accuracy), stringResource(R.string.result_accuracy), c.done, Modifier.weight(1f))
             Figure(formatDuration(r.durationMillis), stringResource(R.string.result_time), c.accent, Modifier.weight(1f))
         }
@@ -235,7 +316,7 @@ private fun Figure(value: String, label: String, color: Color, modifier: Modifie
 }
 
 @Composable
-private fun LevelPage(s: ResultSummary, levels: List<LevelPack>, level: LevelPack, prog: Progression?) {
+private fun LevelPage(s: ResultSummary, levels: List<LevelPack>, level: LevelPack, prog: Progression?, stats: LearnerStats) {
     val c = LocalSoft.current
     val shown = arrived()
     val st = if (shown) s.after else s.before
@@ -261,7 +342,7 @@ private fun LevelPage(s: ResultSummary, levels: List<LevelPack>, level: LevelPac
                 // The unit fills, then becomes a check.
                 val unitNow = done(i, st)
                 (if (unitNow == total) StepStatus.DONE else StepStatus.CURRENT).Marker(i + 1, unitNow.toFloat() / total.coerceAtLeast(1), 36.dp)
-                Text(if (n == total) stringResource(R.string.reward_unit_complete, level.units[i].title) else stringResource(R.string.reward_unit_progress, level.units[i].title, n, total),
+                Text(if (n == total) stringResource(R.string.reward_unit_complete, level.units[i].title) else stringResource(R.string.reward_unit_progress, level.units[i].title, n, total, n * 100 / total),
                     Modifier.weight(1f), style = SoftType.strong, color = if (n == total) c.done else c.text)
             }
         }
@@ -271,12 +352,29 @@ private fun LevelPage(s: ResultSummary, levels: List<LevelPack>, level: LevelPac
             lessons.first { it.id !in s.after.completedLessons }.title?.let { Text(stringResource(R.string.reward_next, it), style = SoftType.body, color = c.accent) }
             if (!tested) Muted(plural(R.plurals.reward_lessons_left, left, left))
         } else if (!tested) Text(stringResource(R.string.reward_next_test), style = SoftType.body, color = c.accent)
+        // What finishing this level opens: the next level, still locked, and exactly what it takes.
+        if (!tested) levels.firstOrNull { it.ordinal == level.ordinal + 1 }?.let { nextLevel ->
+            HorizontalDivider(color = c.line)
+            SoftRow {
+                StepStatus.LOCKED.Marker(nextLevel.ordinal, 0f, 36.dp)
+                Text(if (left > 0) plural(R.plurals.reward_unlock_after, left, nextLevel.ordinal, nextLevel.title, left)
+                    else stringResource(R.string.reward_unlock_test, nextLevel.ordinal, nextLevel.title), Modifier.weight(1f), style = SoftType.body, color = c.text)
+            }
+        }
         // A passed test opens the next level: its lock turns into its number.
         if (levelDone != null) SoftRow {
             levelDone.opened?.let { (if (shown) StepStatus.OPEN else StepStatus.LOCKED).Marker(it.ordinal, 0f, 36.dp) }
             Text(newsNext(levelDone), Modifier.weight(1f), style = SoftType.strong, color = c.accent)
         }
     }
+    Achievements.next(stats)?.let { a -> SoftCard(gap = Spacing.s) {
+        SoftRow {
+            Icon(painterResource(R.drawable.ic_star), null, Modifier.size(24.dp), tint = c.guide)
+            Text(stringResource(R.string.reward_next_achievement, stringResource(achievementTitle(a.id))), Modifier.weight(1f), style = SoftType.strong, color = c.text)
+        }
+        SoftProgress(a.progress(stats).toFloat() / a.target, color = c.guide)
+        Muted(stringResource(R.string.reward_achievement_progress, a.progress(stats), a.target))
+    } }
 }
 
 @Composable
@@ -286,9 +384,13 @@ private fun MilestonePage(s: ResultSummary) {
     Title(stringResource(R.string.reward_milestones))
     if (s.streakExtended) SoftCard {
         SoftRow {
-            Icon(painterResource(R.drawable.ic_flame), null, Modifier.size(40.dp), tint = c.warm)
+            GrowingFlame(c.warm, Modifier.size(56.dp))
             Column(Modifier.weight(1f)) {
-                Text(plural(R.plurals.result_streak, s.streak, s.streak), style = SoftType.heading, color = c.text)
+                // Yesterday's count turns into today's once the flame has grown; read only as today's.
+                val days by animateIntAsState(if (arrived()) s.streak else (s.streak - 1).coerceAtLeast(0),
+                    if (LocalReduceMotion.current) snap() else tween(500, delayMillis = 450))
+                val final = plural(R.plurals.result_streak, s.streak, s.streak)
+                Text(plural(R.plurals.result_streak, days, days), Modifier.clearAndSetSemantics { contentDescription = final }, style = SoftType.heading, color = c.text)
                 if (s.freezesUsed > 0) Muted(plural(R.plurals.result_freezes_used, s.freezesUsed, s.freezesUsed))
                 Muted(stringResource(if (s.freezeEarned) R.string.result_freeze_earned else R.string.result_come_back))
             }

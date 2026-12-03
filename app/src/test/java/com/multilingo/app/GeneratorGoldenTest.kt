@@ -8,6 +8,7 @@ import com.multilingo.app.data.Word
 import com.multilingo.app.domain.CourseTexts
 import com.multilingo.app.domain.ExerciseGenerator
 import com.multilingo.app.domain.GeneratorOptions
+import com.multilingo.app.domain.LessonParts
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.security.MessageDigest
@@ -19,6 +20,9 @@ import kotlin.random.Random
  *
  * M4.4: two words with a common meaning are no longer offered together. The fingerprints are taken with that one rule switched
  * off, so they prove that nothing else changed. [AnswerRivalsTest] checks the rule.
+ *
+ * M5: listening, review and checkpoint lessons ask one question per sentence instead of two (RevisitLessonTest). The fingerprints
+ * cover the lessons that teach and practice from items only, recorded before that change: those stay exactly as they were.
  */
 class GeneratorGoldenTest {
     private fun fingerprint(pack: String): String {
@@ -28,7 +32,7 @@ class GeneratorGoldenTest {
             override fun rivalTiles(a: String, b: String, native: Boolean) = false
         }
         val md = MessageDigest.getInstance("SHA-256")
-        for (seed in 1..4) for (lesson in course.lessons) for (listening in listOf(true, false)) {
+        for (seed in 1..4) for (lesson in course.lessons.filter { LessonParts.teaches(it.kind) }) for (listening in listOf(true, false)) {
             val o = GeneratorOptions(listening = listening)
             val gen = ExerciseGenerator(course, Random(seed), noRule)
             gen.forLesson(lesson, o).forEach { md.update(it.toString().toByteArray()) }
@@ -38,7 +42,7 @@ class GeneratorGoldenTest {
         return md.digest().joinToString("") { "%02x".format(it) }.take(32)
     }
 
-    @Test fun french() = assertEquals("8eb2d44fb38b741a63f11c23697fcad7", fingerprint("legacy-fr-en-s01"))
-    @Test fun german() = assertEquals("a54d2a2d89b2577cbe70af3e850cf32b", fingerprint("legacy-de-en-s01"))
-    @Test fun spanish() = assertEquals("170bde16261770231163b4d2d3a8cd07", fingerprint("legacy-es-en-s01"))
+    @Test fun french() = assertEquals("08482508d8f7bfa806650e473f3a4ee2", fingerprint("legacy-fr-en-s01"))
+    @Test fun german() = assertEquals("d877475522377261301d8825a0893a4c", fingerprint("legacy-de-en-s01"))
+    @Test fun spanish() = assertEquals("5378a0ec1921120643c6e5d31b90a9ca", fingerprint("legacy-es-en-s01"))
 }

@@ -1,14 +1,16 @@
 package com.multilingo.app.audio
 
 import android.content.Context
-import android.media.AudioManager
-import android.media.ToneGenerator
+import android.media.AudioAttributes
+import android.media.SoundPool
+import androidx.annotation.RawRes
 import android.speech.tts.TextToSpeech
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import android.util.Log
 import com.multilingo.app.BuildConfig
+import com.multilingo.app.R
 import java.util.Locale
 import java.util.concurrent.Executors
 
@@ -66,21 +68,25 @@ class Speaker(context: Context) {
     }
 }
 
-/** Short tones made by the system tone generator, so no sound assets are needed. */
-class SoundEffects {
-    private val worker = Executors.newSingleThreadExecutor { Thread(it, "tones") }
-    private val tone: ToneGenerator? by lazy { runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 55) }.getOrNull() }
+/** MultiLingo's own short sounds (res/raw, made by tools/sfx/make.py). */
+enum class Cue(@RawRes val res: Int) {
+    CORRECT(R.raw.sfx_correct), WRONG(R.raw.sfx_wrong),
+    /** A finished session, by how it went. */
+    DONE(R.raw.sfx_done), GOOD(R.raw.sfx_good), PERFECT(R.raw.sfx_perfect),
+    STREAK(R.raw.sfx_streak), LEVEL(R.raw.sfx_level);
 
-    fun correct() = play(ToneGenerator.TONE_PROP_ACK, 120)
-    fun wrong() = play(ToneGenerator.TONE_PROP_NACK, 200)
-    fun complete() = play(ToneGenerator.TONE_CDMA_CONFIRM, 400)
-
-    private fun play(type: Int, ms: Int) {
-        if (!worker.isShutdown) worker.execute { runCatching { tone?.startTone(type, ms) } }
+    companion object {
+        fun finished(accuracy: Int) = when { accuracy >= 100 -> PERFECT; accuracy >= 70 -> GOOD; else -> DONE }
     }
+}
 
-    fun release() {
-        worker.execute { runCatching { tone?.release() } }
-        worker.shutdown()
-    }
+class SoundEffects(context: Context) {
+    private val pool = SoundPool.Builder().setMaxStreams(2).setAudioAttributes(
+        AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build()
+    // Loading takes a moment; a cue asked for before then is simply not heard.
+    private val ids = Cue.entries.associateWith { pool.load(context, it.res, 1) }
+
+    fun play(cue: Cue) { runCatching { pool.play(ids.getValue(cue), 1f, 1f, 1, 0, 1f) } }
+
+    fun release() = pool.release()
 }

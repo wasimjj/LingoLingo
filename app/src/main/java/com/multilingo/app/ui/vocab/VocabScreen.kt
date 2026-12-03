@@ -94,7 +94,7 @@ fun VocabScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (Stri
             Lines(listOfNotNull(
                 v.feminine?.let { it to stringResource(R.string.vocab_feminine_form) + (v.feminineIpa?.let { i -> " · /$i/" } ?: "") },
                 v.plural?.let { it to stringResource(R.string.vocab_plural_form) },
-            )) { vm.speak(it) }
+            )) { vm.speakWord(it) }
         }
         val examples = (v.examples + v.expressions).distinct().mapNotNull { a.sentences[it] }
         if (examples.isNotEmpty()) {
@@ -140,8 +140,8 @@ private fun WordCard(vm: AppViewModel, v: VocabEntry) {
         Muted(stringResource(R.string.vocab_guide_for, vm.registry[a.explain]?.displayName(vm.profile.languages.ui) ?: a.explain))
         (a.pronunciationNotes["stress"] as? String)?.let { Muted(it) }
         if (vm.canSay(v.text)) SoftRow {
-            SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.action_play_item, v.text), { vm.speak(v.text) }, size = 56.dp, filled = true)
-            QuietButton(stringResource(R.string.vocab_slowly), { vm.speak(v.text, slow = true) }, Modifier.weight(1f))
+            SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.action_play_item, v.text), { vm.speakWord(v.text) }, size = 56.dp, filled = true)
+            QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speakWord(v.text, normal = true) }, Modifier.weight(1f))
             Narrator(vm, v.text, 40.dp)
         } else Text(stringResource(R.string.ex_no_audio), style = SoftType.small, color = c.danger)
         Muted(vm.voices.narrator(v.text)?.let { Cast.byId(it)?.name }?.let { stringResource(R.string.vocab_narrator, it) } ?: stringResource(R.string.vocab_tts_note))

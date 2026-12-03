@@ -160,10 +160,11 @@
     </plurals>
     <string name="conversation_goals">%1$d of %2$d goals</string>
     <string name="conversation_now">Now: %1$s</string>
-    <string name="home_start_lesson">Start lesson</string>
+    <string name="home_start_lesson_xp">Start lesson · +%1$d XP</string>
     <string name="home_level_test" tools:ignore="PluralsCandidate">Level %1$d test</string>
     <string name="home_level_test_body">Pass it to unlock the next level. You can retry as often as you like.</string>
     <string name="home_take_test">Take the test</string>
+    <string name="home_take_test_xp">Take the test · +%1$d XP</string>
     <string name="home_course_done">🏆 You\'ve finished every level available so far.</string>
     <string name="home_course_done_body">Keep your memory fresh with daily reviews and scenarios.</string>
     <string name="home_daily_review">Daily review</string>
@@ -186,6 +187,7 @@
 
     <!-- Learning path and level -->
     <string name="path_title">Your path</string>
+    <string name="path_next_achievement">Next achievement: %1$s · %2$d of %3$d</string>
     <string name="path_completed">Completed</string>
     <string name="path_here">You are here</string>
     <string name="path_now">Now</string>
@@ -286,6 +288,8 @@
     <string name="part_complete">Part %1$d of %2$d complete</string>
     <string name="part_continue">Continue to part %1$d</string>
     <string name="part_later">Later</string>
+    <string name="part_auto">Part %1$d starts in %2$d s. Touch the screen to stay.</string>
+    <string name="lesson_next">Next lesson: %1$s</string>
     <string name="part_xp_later">The XP comes when the whole lesson is complete. Finished parts are saved.</string>
     <string name="vocab_narrator">Spoken by %1$s (AI-made voice)</string>
     <string name="lesson_slower">Slower</string>
@@ -334,6 +338,29 @@
     <string name="ex_tap_speak">🎤  Tap and speak</string>
     <string name="ex_speak_again">🎤  Try again</string>
     <string name="ex_heard">Heard: “%1$s”</string>
+    <string name="speak_checking">Getting the microphone ready…</string>
+    <string name="speak_model_title">%1$s speech isn\'t installed on this phone</string>
+    <string name="speak_model_body">Android can download its free %1$s speech model (about 60 MB; Wi-Fi is best). After that you can practise speaking offline, and your voice stays on this phone.</string>
+    <string name="speak_model_pending">The %1$s speech model is downloading. This can take a few minutes. Tap “Try again” when it\'s done.</string>
+    <string name="speak_model_download">Download %1$s speech</string>
+    <string name="speak_try_again">Try again</string>
+    <string name="speak_dialog_failed_title">The phone couldn\'t listen</string>
+    <string name="speak_dialog_failed_body">Your phone\'s speech service didn\'t return any words. %1$s may not be installed for it: look in Android Settings under Languages, Speech or Voice input. Nothing was marked wrong.</string>
+    <string name="speak_mic_title">Speaking needs the microphone</string>
+    <string name="speak_mic_body">MultiLingo listens only while you speak an answer. Your voice stays on this phone and is never uploaded.</string>
+    <string name="speak_mic_allow">Allow the microphone</string>
+    <string name="speak_mic_off_title">The microphone is off for MultiLingo</string>
+    <string name="speak_mic_off_body">To speak your answers, open Settings, then Permissions, then Microphone, and choose “Allow only while using the app”. Or tap “Can\'t speak now” to skip without a mistake.</string>
+    <string name="speak_open_settings">Open settings</string>
+    <string name="speak_listening">Listening… speak now</string>
+    <string name="speak_stop">Done</string>
+    <string name="speak_thinking">Working out what you said…</string>
+    <string name="speak_problem_title">Let\'s try that again</string>
+    <string name="speak_nothing_heard">I didn\'t hear anything. Speak a little closer to the phone. Nothing was marked wrong.</string>
+    <string name="speak_not_understood">I couldn\'t make out the words. Listen once more, then say it slowly. Nothing was marked wrong.</string>
+    <string name="speak_no_language">The %1$s speech model isn\'t ready on this phone yet. Nothing was marked wrong.</string>
+    <string name="speak_mic_busy">Another app is using the microphone. Close it, then try again. Nothing was marked wrong.</string>
+    <string name="speak_failed">Something went wrong while listening. Nothing was marked wrong.</string>
     <string name="ex_no_recognizer">Speech recognition isn\'t available on this device. Tap “Can\'t speak now” to skip.</string>
 
     <!-- Grading notes (domain codes → text) -->
@@ -358,7 +385,14 @@
     <string name="reward_level">Level %1$d · %2$s</string>
     <string name="reward_level_heading">Your progress</string>
     <string name="reward_unit_complete">“%1$s” complete</string>
-    <string name="reward_unit_progress">%1$s: %2$d of %3$d lessons</string>
+    <string name="reward_unit_progress">%1$s: %2$d of %3$d lessons · %4$d%%</string>
+    <plurals name="reward_unlock_after">
+        <item quantity="one">Level %1$d · %2$s opens after %3$d more lesson and the level test</item>
+        <item quantity="other">Level %1$d · %2$s opens after %3$d more lessons and the level test</item>
+    </plurals>
+    <string name="reward_unlock_test">Level %1$d · %2$s opens when you pass the level test</string>
+    <string name="reward_next_achievement">Next achievement: %1$s</string>
+    <string name="reward_achievement_progress">%1$d of %2$d</string>
     <string name="reward_next">Next: %1$s</string>
     <string name="reward_next_test">Next: the level test</string>
     <plurals name="reward_lessons_left">
@@ -366,10 +400,11 @@
         <item quantity="other">%1$d lessons left, then the level test</item>
     </plurals>
     <string name="reward_milestones">New milestones</string>
-    <string name="result_total_xp">XP earned</string>
     <string name="result_accuracy">Accuracy</string>
     <string name="result_time">Time</string>
-    <string name="result_xp_value">+%1$d</string>
+    <string name="result_xp_big">+%1$d XP</string>
+    <string name="result_xp_total">Total: %1$d XP</string>
+    <string name="result_xp_already">You already earned the XP for this lesson.</string>
     <string name="result_percent_value">%1$d%%</string>
     <string name="result_combo">Best combo: %1$d in a row 🔥</string>
     <plurals name="result_streak">
@@ -647,7 +682,7 @@
     <string name="vocab_ipa_label">IPA</string>
     <string name="vocab_syllables_label">Syllables</string>
     <string name="vocab_stress_label">Stress</string>
-    <string name="vocab_slowly">Play slowly</string>
+    <string name="vocab_normal_speed">Normal speed</string>
     <string name="vocab_feminine_form">feminine</string>
     <string name="vocab_plural_form">plural</string>
     <string name="vocab_in_sentence">In a sentence</string>

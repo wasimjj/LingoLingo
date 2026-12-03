@@ -3,6 +3,8 @@
 
     <!-- Optional account sync and AI tutor. All lessons keep working without a connection. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Speaking practice: recorded and recognized on the phone, never uploaded. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <!-- Text-to-speech engine discovery on Android 11+ (package visibility). -->
     <queries>

@@ -1,5 +1,8 @@
 package com.multilingo.app.ui.learn
 
+import com.multilingo.app.ui.me.achievementTitle
+import com.multilingo.app.domain.LearnerStats
+import com.multilingo.app.domain.Achievements
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -65,7 +68,7 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit, startSession: (Boolean)
     LazyScreen(stringResource(R.string.path_title), onBack = null, state = list, gap = Spacing.l, bottom = {
         next?.let { SoftButton(it.lessonTitle?.let { t -> stringResource(R.string.goal_continue, t) } ?: stringResource(R.string.goal_take_test), it.start, Modifier.fillMaxWidth()) }
     }) {
-        item(key = "summary") { Summary(map, a.packs.first().stage.title) }
+        item(key = "summary") { Summary(map, a.packs.first().stage.title, vm.totalXp, vm.stats()) }
         news?.let { item(key = "news") { NewsNote(it) } }
         itemsIndexed(map.levels, key = { _, l -> l.level.id }) { i, l -> Step(l, map, last = i == map.levels.lastIndex) { onLevel(l.number) } }
     }
@@ -73,7 +76,7 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit, startSession: (Boolean)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Summary(map: CourseMap, stage: String?) {
+private fun Summary(map: CourseMap, stage: String?, totalXp: Int, stats: LearnerStats) {
     val c = LocalSoft.current
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (!stage.isNullOrBlank()) Text(stage, style = SoftType.heading, color = c.text)
@@ -81,6 +84,10 @@ private fun Summary(map: CourseMap, stage: String?) {
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
             Text(stringResource(R.string.course_levels_done, map.levelsDone, map.levels.size), style = SoftType.label, color = c.text)
             Text(stringResource(R.string.course_unit_lessons, map.lessonsDone, map.lessons), style = SoftType.label, color = c.muted)
+            Text(stringResource(R.string.result_xp_total, totalXp), style = SoftType.label, color = c.warm)
+        }
+        Achievements.next(stats)?.let { a ->
+            Text(stringResource(R.string.path_next_achievement, stringResource(achievementTitle(a.id)), a.progress(stats), a.target), style = SoftType.label, color = c.muted)
         }
     }
 }

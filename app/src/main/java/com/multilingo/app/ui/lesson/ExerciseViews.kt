@@ -48,12 +48,16 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import com.multilingo.app.audio.SpeechInput
+import com.multilingo.app.audio.SpeechProblem
+import com.multilingo.app.audio.SpeechSupport
 import com.multilingo.app.data.ItemRef
 import com.multilingo.app.domain.Exercise
 import com.multilingo.app.domain.Grade
@@ -256,7 +260,7 @@ private fun PictureSelectView(vm: AppViewModel, ex: Exercise.PictureSelect, turn
                     if (grade == null) {
                         selected = i
                         onAnswerChange(UserAnswer.Choice(i))
-                        vm.speak(opt.target)
+                        vm.speakWord(opt.target)
                     }
                 },
                 modifier = Modifier.weight(1f).semantics { this.selected = selected == i },
@@ -370,7 +374,7 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
                     else -> OptionState.IDLE
                 }
                 OptionCard(state, onClick = {
-                    if (grade == null && i !in matched) { leftSel = i; vm.speak(ex.pairs[i].first); tryMatch() }
+                    if (grade == null && i !in matched) { leftSel = i; vm.speakWord(ex.pairs[i].first); tryMatch() }
                 }, modifier = Modifier.weight(1f).fillMaxHeight().semantics { selected = leftSel == i }) {
                     Text(ex.pairs[i].first, style = fit, textAlign = TextAlign.Center)
                 }
@@ -393,39 +397,127 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
 
 
 /**
- * Speaking: the learner hears the sentence, then speaks it. The phone's speech recognizer (another app,
- * so no microphone permission here) returns text, which is graded leniently. If the device has no
- * recognizer, the learner can skip.
+ * Speaking: the learner hears the sentence, then says it. On Android 13+ the app records the microphone itself and the
+ * phone's offline recognizer turns it into text (nothing is uploaded), so the learner can also hear their attempt.
+ * Elsewhere the phone's own speech dialog is used. A microphone or recognizer problem is never an answer: it says what
+ * happened and offers another try; "Can't speak now" skips without a mistake.
  */
 @Composable
 private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, grade: Grade?, onSubmitNow: (UserAnswer) -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val intent = remember(vm.activeLocale) {
-        android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, vm.activeLocale)
-            .putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, exercise.text)
-    }
-    val available = remember(intent) { intent.resolveActivity(context.packageManager) != null }
+    val locale = vm.activeLocale
+    val language = vm.active?.let { a -> vm.registry[a.target]?.displayName(vm.profile.languages.ui) } ?: locale
+    val input = remember(turn) { SpeechInput(context) }
+    var support by remember(locale) { mutableStateOf<SpeechSupport?>(null) }
+    var checks by remember { mutableIntStateOf(0) }
+    var downloading by remember { mutableStateOf(false) }
     var heard by remember(turn) { mutableStateOf<String?>(null) }
-    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(
-        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
-    ) { result ->
-        val text = result.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
-        if (text != null) {
-            heard = text
-            onSubmitNow(UserAnswer.Text(text))
+    var problem by remember(turn) { mutableStateOf<SpeechProblem?>(null) }
+    var listening by remember(turn) { mutableStateOf(false) }
+    var thinking by remember(turn) { mutableStateOf(false) }
+    var level by remember(turn) { mutableStateOf(0f) }
+    var granted by remember { mutableStateOf(micGranted(context)) }
+    var refused by rememberSaveable { mutableStateOf(false) }
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(owner, input) {
+        // Back from Settings or from the download: look again. Leaving the screen: stop listening.
+        val o = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) { granted = micGranted(context); checks++ }
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP) input.stop()
+        }
+        owner.lifecycle.addObserver(o)
+        onDispose { owner.lifecycle.removeObserver(o); input.release() }
+    }
+    LaunchedEffect(locale, checks) { input.check(locale) { support = if (it == SpeechSupport.DOWNLOAD && downloading) SpeechSupport.DOWNLOADING else it } }
+    LaunchedEffect(turn) { if (vm.profile.settings.autoPlayAudio) vm.speak(exercise.text) }
+
+    fun listen() {
+        vm.stopAudio() // the model voice and the microphone never overlap
+        problem = null; heard = null; listening = true
+        input.listen(locale, { level = it }) { text, p ->
+            listening = false; thinking = false
+            if (text != null) { heard = text; onSubmitNow(UserAnswer.Text(text)) } else { problem = p; if (p == SpeechProblem.NO_LANGUAGE) checks++ }
         }
     }
-    LaunchedEffect(turn) { if (vm.profile.settings.autoPlayAudio) vm.speak(exercise.text) }
+    val askMic = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
+        granted = ok
+        // Android no longer shows its question after a second refusal: then only Settings can change it.
+        refused = !ok && (context as? android.app.Activity)?.shouldShowRequestPermissionRationale(android.Manifest.permission.RECORD_AUDIO) == false
+        if (ok) listen()
+    }
+    var dialogFailed by remember(turn) { mutableStateOf(false) }
+    val dialog = remember(locale) {
+        android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, locale)
+            .putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, exercise.text)
+    }
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { result ->
+        val text = result.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+        if (text != null) { heard = text; dialogFailed = false; onSubmitNow(UserAnswer.Text(text)) } else dialogFailed = true
+    }
+
     PromptCard(vm, exercise.text, speakable = true)
     Muted(exercise.translation)
-    if (available) {
-        SoftButton(stringResource(if (heard == null) R.string.ex_tap_speak else R.string.ex_speak_again), { launcher.launch(intent) },
-            Modifier.fillMaxWidth(), enabled = grade == null)
-        heard?.let { Text(stringResource(R.string.ex_heard, it), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp)) }
-    } else {
-        Text(stringResource(R.string.ex_no_recognizer),
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val open = grade == null
+    when (support) {
+        null -> Muted(stringResource(R.string.speak_checking))
+        SpeechSupport.DOWNLOAD, SpeechSupport.DOWNLOADING -> SpeakNote(
+            stringResource(R.string.speak_model_title, language),
+            stringResource(if (support == SpeechSupport.DOWNLOADING) R.string.speak_model_pending else R.string.speak_model_body, language),
+        ) {
+            if (support == SpeechSupport.DOWNLOAD) SoftButton(stringResource(R.string.speak_model_download, language), {
+                // Android lists the model as pending only a moment after its dialog, so until the download answers we say it's coming.
+                downloading = true; support = SpeechSupport.DOWNLOADING; input.download(locale) { downloading = false; checks++ }
+            }, Modifier.fillMaxWidth())
+            QuietButton(stringResource(R.string.speak_try_again), { checks++ }, Modifier.fillMaxWidth())
+        }
+        SpeechSupport.DIALOG -> if (dialog.resolveActivity(context.packageManager) == null) Muted(stringResource(R.string.ex_no_recognizer)) else {
+            if (dialogFailed) SpeakNote(stringResource(R.string.speak_dialog_failed_title), stringResource(R.string.speak_dialog_failed_body, language)) {}
+            SoftButton(stringResource(if (heard == null && !dialogFailed) R.string.ex_tap_speak else R.string.ex_speak_again), { vm.stopAudio(); launcher.launch(dialog) }, Modifier.fillMaxWidth(), enabled = open)
+        }
+        SpeechSupport.READY -> when {
+            !granted && refused -> SpeakNote(stringResource(R.string.speak_mic_off_title), stringResource(R.string.speak_mic_off_body)) {
+                SoftButton(stringResource(R.string.speak_open_settings), {
+                    context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", context.packageName, null)))
+                }, Modifier.fillMaxWidth())
+            }
+            !granted -> SpeakNote(stringResource(R.string.speak_mic_title), stringResource(R.string.speak_mic_body)) {
+                SoftButton(stringResource(R.string.speak_mic_allow), { askMic.launch(android.Manifest.permission.RECORD_AUDIO) }, Modifier.fillMaxWidth(), enabled = open)
+            }
+            listening -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Text(stringResource(R.string.speak_listening), style = SoftType.strong, color = LocalSoft.current.accent,
+                    modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+                com.multilingo.app.ui.soft.SoftProgress(level)
+                SoftButton(stringResource(R.string.speak_stop), { thinking = true; input.stop() }, Modifier.fillMaxWidth())
+            }
+            thinking -> Muted(stringResource(R.string.speak_thinking))
+            else -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                problem?.let { SpeakNote(stringResource(R.string.speak_problem_title), stringResource(problemText(it), language)) {} }
+                if (open) SoftButton(stringResource(if (heard == null && problem == null) R.string.ex_tap_speak else R.string.ex_speak_again), {
+                    if (micGranted(context)) listen() else { granted = false }
+                }, Modifier.fillMaxWidth())
+            }
+        }
     }
+    heard?.let { Text(stringResource(R.string.ex_heard, it), style = SoftType.body, color = LocalSoft.current.muted) }
+}
+
+private fun micGranted(context: android.content.Context) =
+    androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+private fun problemText(p: SpeechProblem) = when (p) {
+    SpeechProblem.NOTHING_HEARD -> R.string.speak_nothing_heard
+    SpeechProblem.NOT_UNDERSTOOD -> R.string.speak_not_understood
+    SpeechProblem.NO_LANGUAGE -> R.string.speak_no_language
+    SpeechProblem.MIC_BUSY -> R.string.speak_mic_busy
+    SpeechProblem.FAILED -> R.string.speak_failed
+}
+
+/** Why speaking can't happen yet, and what to do: a title, one or two sentences, then the actions. */
+@Composable
+private fun SpeakNote(title: String, body: String, actions: @Composable () -> Unit) = SoftCard(gap = Spacing.s) {
+    Text(title, style = SoftType.strong, color = LocalSoft.current.text)
+    Text(body, style = SoftType.body, color = LocalSoft.current.text)
+    actions()
 }
