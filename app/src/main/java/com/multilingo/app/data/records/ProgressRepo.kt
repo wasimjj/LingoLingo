@@ -21,6 +21,9 @@ data class ScenarioRecord(val courseId: String, val scenarioId: String, val best
 
 data class Enrollment(val courseId: String, val explainLang: String, val startLevel: Int, val active: Boolean)
 
+/** Correct reviews in a row after which a word counts as learned. */
+private const val LEARNED_REPS = 2
+
 /**
  * Typed access to granular progress records. Every write is a small record that syncs on its own,
  * so two devices can never overwrite each other's lessons, XP or mistake deletions.
@@ -116,8 +119,11 @@ class ProgressRepo(
     }
 
     fun saveSrs(courseId: String, card: SrsCard) {
-        write("srs", "$courseId|${card.itemId}", JSONObject().put("interval", card.intervalDays).put("ease", card.ease).put("reps", card.reps)
-            .put("lapses", card.lapses).put("due", card.due.toString()).apply { card.lastReview?.let { put("last", it.toString()) } })
+        val key = "$courseId|${card.itemId}"
+        // Once learned, a word stays learned: a wrong answer restarts its reviews (reps = 0) but must not lower "words learned".
+        val learned = card.reps >= LEARNED_REPS || store.get("srs", key)?.data?.optBoolean("learned") == true
+        write("srs", key, JSONObject().put("interval", card.intervalDays).put("ease", card.ease).put("reps", card.reps)
+            .put("lapses", card.lapses).put("due", card.due.toString()).put("learned", learned).apply { card.lastReview?.let { put("last", it.toString()) } })
     }
 
     /**
@@ -210,7 +216,7 @@ class ProgressRepo(
             checkpointsPassed = lessons.count { ".k" in it.key && it.data.optBoolean("checkpoint") },
             levelsPassed = store.all("level_test").count { it.data.optBoolean("passed") },
             longestStreak = streak.longest,
-            wordsLearned = store.all("srs").count { it.data.optInt("reps") >= 2 },
+            wordsLearned = store.all("srs").count { it.data.optBoolean("learned") || it.data.optInt("reps") >= LEARNED_REPS },
             totalXp = xp,
             scenariosCompleted = store.all("scenario").size,
             tutorConversations = pref("tutor")?.optInt("conversations") ?: 0,
