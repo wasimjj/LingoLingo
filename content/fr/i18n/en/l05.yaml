@@ -128,6 +128,10 @@ fr.s.desole-je-suis-en-retard: {tr: "Sorry, I'm late.", alt: ["Sorry, I am late.
 fr.s.je-peux-vous-aider: {tr: "Can I help you?", alt: ["May I help you?"]}
 fr.s.vous-pouvez-m-aider: {tr: "Can you help me, please?", alt: ["Could you help me, please?"]}
 fr.s.vous-pouvez-repeter: {tr: "Can you repeat that, please?", alt: ["Could you repeat, please?", "Can you repeat, please?", "Could you say that again, please?"]}
+fr.s.tournez-a-droite: {tr: "Turn right."}
+fr.s.la-gare-est-a-gauche: {tr: "The station is on the left.", alt: ["The train station is on the left."]}
+fr.s.pharmacie-en-face-banque: {tr: "The pharmacy is opposite the bank.", alt: ["The chemist's is opposite the bank.", "The pharmacy is across from the bank."]}
+fr.s.je-cherche-la-banque: {tr: "I'm looking for the bank.", alt: ["I am looking for the bank."]}
 
 fr.g.aller-a:
   title: "Going places: aller à"

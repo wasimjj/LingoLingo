@@ -1,0 +1,35 @@
+# APPLIED 2026-12-03: the owner approved all 18; they are now in content/fr/sentences, i18n/en and levels. Kept as the review record
+# (compile.py does not read this folder; do not apply it again). Variation sentences proposed to reduce repetition (M5 work package B).
+# Written by Claude from words each unit had already taught; not checked by a native speaker.
+# To preview the effect: python tools/content/repetition.py content-packs/release/fr-en-s01.json --drafts content/fr/drafts/variations-m5.yaml
+#
+# lesson: where it goes. replaces: a sentence of that lesson it takes the place of (that sentence stays in its other lessons).
+# review: draft_ai until the owner approves (approved) or rejects (rejected) it.
+
+# Who are you? "Je m'appelle Léa, et toi ?" came up 7 times: learn, practice and speaking lessons all had it.
+- {id: fr.s.moi-c-est-karim, text: "Moi, c'est Karim.", tr: "I'm Karim.", tr_alt: ["Me, I'm Karim."], lesson: fr.l01.u2.k3, replaces: fr.s.et-toi, review: approved}
+- {id: fr.s.je-suis-lea-et-vous, text: "Je suis Léa, et vous ?", tr: "I'm Léa, and you?", tr_alt: ["I am Léa, and you?"], lesson: fr.l01.u2.k3, replaces: fr.s.tu-es-mon-ami, review: approved}
+- {id: fr.s.tu-es-paul, text: "Tu es Paul ?", tr: "Are you Paul?", tr_alt: ["You're Paul?"], lesson: fr.l01.u2.k3, review: approved}
+- {id: fr.s.enchantee-ines, text: "Enchantée, je m'appelle Inès.", tr: "Nice to meet you, my name is Inès.", tr_alt: ["Pleased to meet you, my name is Inès.", "Nice to meet you, I'm Inès."], lesson: fr.l01.u2.k1, review: approved}
+
+# Days of the week: lesson 3 repeated two sentences of lessons 1 and 2 word for word.
+- {id: fr.s.on-est-lundi, text: "Aujourd'hui, on est lundi.", tr: "Today is Monday.", tr_alt: ["It's Monday today."], lesson: fr.l02.u3.k3, replaces: fr.s.on-est-mercredi, review: approved}
+- {id: fr.s.c-etait-vendredi, text: "Hier, c'était vendredi.", tr: "Yesterday was Friday.", tr_alt: [], lesson: fr.l02.u3.k3, replaces: fr.s.hier-c-etait-dimanche, review: approved}
+- {id: fr.s.demain-c-est-samedi, text: "Demain, c'est samedi.", tr: "Tomorrow is Saturday.", tr_alt: ["Tomorrow it's Saturday."], lesson: fr.l02.u3.k3, review: approved}
+- {id: fr.s.a-jeudi, text: "À jeudi !", tr: "See you Thursday!", tr_alt: ["See you on Thursday!"], lesson: fr.l02.u3.k1, review: approved}
+
+# At the café: the same order four ways; use the café words in more combinations.
+- {id: fr.s.je-voudrais-un-the, text: "Je voudrais un thé, s'il vous plaît.", tr: "I would like a tea, please.", tr_alt: ["I'd like a tea, please.", "I would like some tea, please."], lesson: fr.l04.u1.k2, review: approved}
+- {id: fr.s.je-prends-un-cafe-au-lait, text: "Je prends un café au lait.", tr: "I'll have a white coffee.", tr_alt: ["I'll have a coffee with milk.", "I'm having a coffee with milk."], lesson: fr.l04.u1.k2, review: approved}
+- {id: fr.s.un-croissant-et-un-cafe, text: "Un croissant et un café, s'il vous plaît.", tr: "A croissant and a coffee, please.", tr_alt: [], lesson: fr.l04.u1.k3, replaces: fr.s.deux-croissants, review: approved}
+
+# At the restaurant: the same words, a new situation.
+- {id: fr.s.je-voudrais-payer, text: "Je voudrais payer, s'il vous plaît.", tr: "I would like to pay, please.", tr_alt: ["I'd like to pay, please."], lesson: fr.l04.u3.k2, review: approved}
+- {id: fr.s.table-pour-trois, text: "Une table pour trois personnes, s'il vous plaît.", tr: "A table for three people, please.", tr_alt: ["A table for three, please."], lesson: fr.l04.u3.k2, review: approved}
+- {id: fr.s.encore-du-pain, text: "Encore du pain, s'il vous plaît.", tr: "More bread, please.", tr_alt: ["Some more bread, please."], lesson: fr.l04.u3.k2, review: approved}
+
+# Asking the way: "Continuez tout droit." was part of the sentence before it.
+- {id: fr.s.tournez-a-droite, text: "Tournez à droite.", tr: "Turn right.", tr_alt: [], lesson: fr.l05.u2.k2, replaces: fr.s.continuez-tout-droit, review: approved}
+- {id: fr.s.la-gare-est-a-gauche, text: "La gare est à gauche.", tr: "The station is on the left.", tr_alt: ["The train station is on the left."], lesson: fr.l05.u2.k2, review: approved}
+- {id: fr.s.pharmacie-en-face-banque, text: "La pharmacie est en face de la banque.", tr: "The pharmacy is opposite the bank.", tr_alt: ["The chemist's is opposite the bank.", "The pharmacy is across from the bank."], lesson: fr.l05.u2.k3, review: approved}
+- {id: fr.s.je-cherche-la-banque, text: "Je cherche la banque.", tr: "I'm looking for the bank.", tr_alt: ["I am looking for the bank."], lesson: fr.l05.u2.k3, review: approved}

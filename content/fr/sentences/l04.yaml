@@ -32,3 +32,9 @@
 - {id: fr.s.le-magasin-est-ferme, text: "Le magasin est fermé le dimanche."}
 - {id: fr.s.je-peux-payer-par-carte, text: "Je peux payer par carte ?", alt: ["Est-ce que je peux payer par carte ?", "Je peux payer par carte bancaire ?"]}
 - {id: fr.s.un-kilo-de-pommes, text: "Un kilo de pommes, s'il vous plaît."}
+- {id: fr.s.je-voudrais-un-the, text: "Je voudrais un thé, s'il vous plaît."}
+- {id: fr.s.je-prends-un-cafe-au-lait, text: "Je prends un café au lait."}
+- {id: fr.s.un-croissant-et-un-cafe, text: "Un croissant et un café, s'il vous plaît."}
+- {id: fr.s.je-voudrais-payer, text: "Je voudrais payer, s'il vous plaît."}
+- {id: fr.s.table-pour-trois, text: "Une table pour trois personnes, s'il vous plaît."}
+- {id: fr.s.encore-du-pain, text: "Encore du pain, s'il vous plaît."}

@@ -145,6 +145,10 @@ fr.s.en-octobre: {tr: "I am leaving in October.", alt: ["I'm leaving in October.
 fr.s.en-novembre: {tr: "It often rains in November.", alt: ["It rains often in November."]}
 fr.s.le-vingt-cinq-decembre: {tr: "The twenty-fifth of December is Christmas.", alt: ["December 25th is Christmas.", "25 December is Christmas."]}
 fr.s.bon-anniversaire: {tr: "Happy birthday!"}
+fr.s.on-est-lundi: {tr: "Today is Monday.", alt: ["It's Monday today."]}
+fr.s.c-etait-vendredi: {tr: "Yesterday was Friday."}
+fr.s.demain-c-est-samedi: {tr: "Tomorrow is Saturday.", alt: ["Tomorrow it's Saturday."]}
+fr.s.a-jeudi: {tr: "See you Thursday!", alt: ["See you on Thursday!"]}
 
 fr.g.numbers-liaison:
   title: Numbers that change their sound

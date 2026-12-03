@@ -29,11 +29,11 @@ units:
     grammar: [fr.g.days-months]
     lessons:
       - {id: fr.l02.u3.k1, kind: learn, vocab: [fr.v.lundi, fr.v.mardi, fr.v.mercredi, fr.v.jeudi],
-         sentences: [fr.s.lundi-je-travaille, fr.s.a-mardi, fr.s.on-est-mercredi, fr.s.jeudi-ou-vendredi]}
+         sentences: [fr.s.lundi-je-travaille, fr.s.a-mardi, fr.s.on-est-mercredi, fr.s.jeudi-ou-vendredi, fr.s.a-jeudi]}
       - {id: fr.l02.u3.k2, kind: learn, vocab: [fr.v.vendredi, fr.v.samedi, fr.v.dimanche, fr.v.la-semaine],
          sentences: [fr.s.le-samedi, fr.s.sept-jours, fr.s.hier-c-etait-dimanche]}
       - {id: fr.l02.u3.k3, kind: learn, vocab: [fr.v.aujourd-hui, fr.v.demain, fr.v.hier, fr.v.lundi],
-         sentences: [fr.s.on-est-mercredi, fr.s.a-demain, fr.s.hier-c-etait-dimanche]}
+         sentences: [fr.s.on-est-lundi, fr.s.a-demain, fr.s.c-etait-vendredi, fr.s.demain-c-est-samedi]}
       - {id: fr.l02.u3.k4, kind: review}
       - {id: fr.l02.u3.k5, kind: checkpoint}
   - id: fr.l02.u4

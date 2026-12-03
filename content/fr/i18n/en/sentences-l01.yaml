@@ -36,3 +36,7 @@ fr.s.plus-lentement: {tr: "More slowly, please.", alt: ["Slower, please.", "Plea
 fr.s.je-parle-un-peu-francais: {tr: "I speak a little French.", alt: ["I speak a bit of French.", "I speak some French."]}
 fr.s.vous-parlez-anglais: {tr: "Do you speak English?", alt: ["You speak English?"]}
 fr.s.d-accord-merci: {tr: "OK, thanks!", alt: ["OK, thank you!", "Okay, thanks!", "All right, thank you!"]}
+fr.s.moi-c-est-karim: {tr: "I'm Karim.", alt: ["Me, I'm Karim."]}
+fr.s.je-suis-lea-et-vous: {tr: "I'm Léa, and you?", alt: ["I am Léa, and you?"]}
+fr.s.tu-es-paul: {tr: "Are you Paul?", alt: ["You're Paul?"]}
+fr.s.enchantee-ines: {tr: "Nice to meet you, my name is Inès.", alt: ["Pleased to meet you, my name is Inès.", "Nice to meet you, I'm Inès."]}

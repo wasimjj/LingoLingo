@@ -1092,6 +1092,27 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "sentence",
+   "text": "Je prends un café au lait.",
+   "take": "eab936169a6a-7.wav",
+   "heard": "Je prends un café au lait.",
+   "heard_ipa": "ʒəpʁɑ̃kafeolɛ",
+   "wrong": [
+    "z>-",
+    "1>-"
+   ],
+   "sounds": 0.143,
+   "per": 0.0,
+   "same": 0.71,
+   "closest": "david",
+   "voiced": 0.62,
+   "f0": 101,
+   "audio_s": 3.52,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "sentence",
    "text": "Je prends un jus d'orange.",
    "take": "6b2ee962432c-8.wav",
    "heard": "Je prends un jus d'orange.",
@@ -1129,6 +1150,27 @@
    "voiced": 0.51,
    "f0": 82,
    "audio_s": 1.92,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "sentence",
+   "text": "Je voudrais un thé, s'il vous plaît.",
+   "take": "0228355d5a66-8.wav",
+   "heard": "Je voudrais un thé, s'il vous plaît.",
+   "heard_ipa": "ʒəvudʁɛɛ̃ɑ̃tesilvuplɛ",
+   "wrong": [
+    "z>1",
+    "1>2"
+   ],
+   "sounds": 0.079,
+   "per": 0.0,
+   "same": 0.81,
+   "closest": "david",
+   "voiced": 0.67,
+   "f0": 99,
+   "audio_s": 2.08,
    "rejected": []
   },
   {
@@ -1474,6 +1516,28 @@
    "voiced": 0.53,
    "f0": 104,
    "audio_s": 2.08,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "sentence",
+   "text": "Un croissant et un café, s'il vous plaît.",
+   "take": "4f8d175947ce-8.wav",
+   "heard": "Un croissant et un café, s'il vous plaît.",
+   "heard_ipa": "ɛ̃kwasɑ̃eɛ̃kafesedvuplɛ",
+   "wrong": [
+    "ʁ>-",
+    "i>e",
+    "l>d"
+   ],
+   "sounds": 0.143,
+   "per": 0.0,
+   "same": 0.83,
+   "closest": "david",
+   "voiced": 0.44,
+   "f0": 94,
+   "audio_s": 2.88,
    "rejected": []
   },
   {
@@ -5121,6 +5185,29 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "sentence",
+   "text": "Aujourd'hui, on est lundi.",
+   "take": "c973666c7b03-8.wav",
+   "heard": "Aujourd'hui, on est lundi.",
+   "heard_ipa": "oʒɔʁdyiɑ̃nelɑ̃di",
+   "wrong": [
+    "u>ɔ",
+    "3>2",
+    "ɛ>e",
+    "1>2"
+   ],
+   "sounds": 0.179,
+   "per": 0.0,
+   "same": 0.77,
+   "closest": "james",
+   "voiced": 0.92,
+   "f0": 130,
+   "audio_s": 1.92,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
    "text": "Aujourd'hui, on est mercredi.",
    "take": "6fe9f9b00392-8.wav",
    "heard": "Aujourd'hui, on est mercredi.",
@@ -5221,6 +5308,26 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "sentence",
+   "text": "Demain, c'est samedi.",
+   "take": "662389368070-8.wav",
+   "heard": "Demain, c'est samedi.",
+   "heard_ipa": "dəmɛ̃sesamdi",
+   "wrong": [
+    "ɛ>e"
+   ],
+   "sounds": 0.045,
+   "per": 0.0,
+   "same": 0.7,
+   "closest": "james",
+   "voiced": 0.79,
+   "f0": 129,
+   "audio_s": 1.6,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
    "text": "Elle est sympa et drôle.",
    "take": "7c40a184f0b8-8.wav",
    "heard": "Elle est sympa et drôle.",
@@ -5259,6 +5366,24 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "sentence",
+   "text": "Enchantée, je m'appelle Inès.",
+   "take": "cd120e961d24-7.wav",
+   "heard": "Enchanté, je m'appelle Inès.",
+   "heard_ipa": "ɑ̃ʃɑ̃teʒəmapɛlinɛs",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.82,
+   "closest": "james",
+   "voiced": 0.63,
+   "f0": 133,
+   "audio_s": 3.04,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
    "text": "Encore de l'eau, s'il vous plaît.",
    "take": "86051f3c8fd9-8.wav",
    "heard": "Encore de l'eau s'il vous plaît.",
@@ -5277,6 +5402,24 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "sentence",
+   "text": "Encore du pain, s'il vous plaît.",
+   "take": "ffa49533365f-8.wav",
+   "heard": "Encore du pain, s'il vous plaît.",
+   "heard_ipa": "ɑ̃kɔʁdypɛ̃silvuplɛ",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.75,
+   "closest": "james",
+   "voiced": 0.72,
+   "f0": 111,
+   "audio_s": 1.92,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
    "text": "Hier, c'était dimanche.",
    "take": "fe35760f5360-8.wav",
    "heard": "Hier, c'était dimanche.",
@@ -5289,6 +5432,27 @@
    "same": 0.74,
    "closest": "james",
    "voiced": 0.73,
+   "f0": 162,
+   "audio_s": 2.24,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
+   "text": "Hier, c'était vendredi.",
+   "take": "31aca3466ca9-8.wav",
+   "heard": "Hier, c'était vendredi.",
+   "heard_ipa": "ijɛʁsetevɑ̃dʁədi",
+   "wrong": [
+    "->i",
+    "ɛ>e"
+   ],
+   "sounds": 0.107,
+   "per": 0.0,
+   "same": 0.68,
+   "closest": "james",
+   "voiced": 0.81,
    "f0": 162,
    "audio_s": 2.24,
    "rejected": []
@@ -5396,6 +5560,26 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "sentence",
+   "text": "Je suis Léa, et vous ?",
+   "take": "2c8e2ef6d169-8.wav",
+   "heard": "Je suis Léa, et vous ?",
+   "heard_ipa": "ʒəsfileaevu",
+   "wrong": [
+    "y>f"
+   ],
+   "sounds": 0.091,
+   "per": 0.0,
+   "same": 0.71,
+   "closest": "james",
+   "voiced": 0.72,
+   "f0": 113,
+   "audio_s": 2.72,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
    "text": "Je suis Sam.",
    "take": "f057b212c1be-7.wav",
    "heard": "Je suis Sam.",
@@ -5431,6 +5615,28 @@
    "voiced": 0.76,
    "f0": 101,
    "audio_s": 1.76,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
+   "text": "Je voudrais payer, s'il vous plaît.",
+   "take": "95f9ecaaaed8-7.wav",
+   "heard": "Je voudrais payer, s'il vous plaît.",
+   "heard_ipa": "ʒyvudʁɛptɛjɛsilvuplɛ",
+   "wrong": [
+    "ə>y",
+    "->t",
+    "e>ɛ"
+   ],
+   "sounds": 0.132,
+   "per": 0.0,
+   "same": 0.72,
+   "closest": "james",
+   "voiced": 0.78,
+   "f0": 107,
+   "audio_s": 1.6,
    "rejected": []
   },
   {
@@ -5616,6 +5822,26 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "sentence",
+   "text": "Moi, c'est Karim.",
+   "take": "23c3b099c4cd-7.wav",
+   "heard": "Moi c'est Karim.",
+   "heard_ipa": "mwaskaʁim",
+   "wrong": [
+    "ɛ>-"
+   ],
+   "sounds": 0.1,
+   "per": 0.0,
+   "same": 0.59,
+   "closest": "james",
+   "voiced": 0.81,
+   "f0": 174,
+   "audio_s": 1.28,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
    "text": "Mon frère est grand et brun.",
    "take": "3fe41185c17b-8.wav",
    "heard": "Mon frère est grand et brun.",
@@ -5670,6 +5896,26 @@
    "voiced": 0.74,
    "f0": 154,
    "audio_s": 1.92,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
+   "text": "Tu es Paul ?",
+   "take": "99987999c1e5-9.wav",
+   "heard": "Tu es Paul ?",
+   "heard_ipa": "tyepɔl",
+   "wrong": [
+    "ɛ>e"
+   ],
+   "sounds": 0.083,
+   "per": 0.0,
+   "same": 0.43,
+   "closest": "james",
+   "voiced": 0.62,
+   "f0": 130,
+   "audio_s": 2.08,
    "rejected": []
   },
   {
@@ -5782,6 +6028,27 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "sentence",
+   "text": "Une table pour trois personnes, s'il vous plaît.",
+   "take": "da04159ddcc5-8.wav",
+   "heard": "Une table pour trois personnes, s'il vous plaît.",
+   "heard_ipa": "yntabləpuʁtʁapɛʁsɔnsilvuplɛ",
+   "wrong": [
+    "->ə",
+    "w>-"
+   ],
+   "sounds": 0.048,
+   "per": 0.0,
+   "same": 0.78,
+   "closest": "james",
+   "voiced": 0.58,
+   "f0": 127,
+   "audio_s": 2.72,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
    "text": "Votre nom, s'il vous plaît ?",
    "take": "f6b944a4a8a5-8.wav",
    "heard": "Votre nom, s'il vous plaît.",
@@ -5838,6 +6105,26 @@
    "closest": "james",
    "voiced": 1.0,
    "f0": 121,
+   "audio_s": 1.12,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
+   "text": "À jeudi !",
+   "take": "bd634a663125-8.wav",
+   "heard": "A jeudi.",
+   "heard_ipa": "aʒədi",
+   "wrong": [
+    "ø>ə"
+   ],
+   "sounds": 0.1,
+   "per": 0.0,
+   "same": 0.62,
+   "closest": "james",
+   "voiced": 1.0,
+   "f0": 165,
    "audio_s": 1.12,
    "rejected": []
   },
@@ -6070,6 +6357,24 @@
    "voiced": 0.85,
    "f0": 185,
    "audio_s": 1.76,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "tile",
+   "text": "enchantée",
+   "take": "576c9924ada7-8.wav",
+   "heard": "enchanté",
+   "heard_ipa": "ɑ̃ʃɑ̃te",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.67,
+   "closest": "james",
+   "voiced": 0.41,
+   "f0": 120,
+   "audio_s": 1.12,
    "rejected": []
   },
   {
@@ -9439,6 +9744,24 @@
    "character": "sarah",
    "voice": "sarah.v1",
    "kind": "sentence",
+   "text": "Je cherche la banque.",
+   "take": "9562f387a4a9-7.wav",
+   "heard": "Je cherche la banque.",
+   "heard_ipa": "ʒəʃɛʁʃlabɑ̃k",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.63,
+   "closest": "sarah",
+   "voiced": 0.61,
+   "f0": 551,
+   "audio_s": 1.76,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
    "text": "Je mange du pain.",
    "take": "18b924bb9572-7.wav",
    "heard": "Je mange du pain.",
@@ -9534,6 +9857,47 @@
    "voiced": 0.93,
    "f0": 211,
    "audio_s": 1.92,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
+   "text": "La gare est à gauche.",
+   "take": "c809e55aee3c-7.wav",
+   "heard": "La gare est à gauche.",
+   "heard_ipa": "laɡaʁitaɡoʃ",
+   "wrong": [
+    "ɛ>i"
+   ],
+   "sounds": 0.091,
+   "per": 0.0,
+   "same": 0.61,
+   "closest": "sarah",
+   "voiced": 0.83,
+   "f0": 203,
+   "audio_s": 1.76,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
+   "text": "La pharmacie est en face de la banque.",
+   "take": "549cd75c9fa4-8.wav",
+   "heard": "La pharmacie est en face de la banque.",
+   "heard_ipa": "lafaʁmasietɑ̃fazdəlabɑ̃k",
+   "wrong": [
+    "ɛ>e",
+    "s>z"
+   ],
+   "sounds": 0.045,
+   "per": 0.0,
+   "same": 0.79,
+   "closest": "sarah",
+   "voiced": 0.69,
+   "f0": 199,
+   "audio_s": 3.2,
    "rejected": []
   },
   {
@@ -9775,6 +10139,27 @@
    "voiced": 0.8,
    "f0": 206,
    "audio_s": 1.92,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
+   "text": "Tournez à droite.",
+   "take": "54a556382e62-7.wav",
+   "heard": "Tournez à droite.",
+   "heard_ipa": "tuːrneːadwat",
+   "wrong": [
+    "z>-",
+    "ʁ>-"
+   ],
+   "sounds": 0.167,
+   "per": 0.0,
+   "same": 0.58,
+   "closest": "sarah",
+   "voiced": 0.81,
+   "f0": 179,
+   "audio_s": 1.6,
    "rejected": []
   },
   {

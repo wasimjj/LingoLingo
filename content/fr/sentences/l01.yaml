@@ -36,3 +36,7 @@
 - {id: fr.s.je-parle-un-peu-francais, text: "Je parle un peu français."}
 - {id: fr.s.vous-parlez-anglais, text: "Vous parlez anglais ?"}
 - {id: fr.s.d-accord-merci, text: "D'accord, merci !"}
+- {id: fr.s.moi-c-est-karim, text: "Moi, c'est Karim."}
+- {id: fr.s.je-suis-lea-et-vous, text: "Je suis Léa, et vous ?"}
+- {id: fr.s.tu-es-paul, text: "Tu es Paul ?"}
+- {id: fr.s.enchantee-ines, text: "Enchantée, je m'appelle Inès."}

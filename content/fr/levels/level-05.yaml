@@ -18,9 +18,9 @@ units:
       - {id: fr.l05.u2.k1, kind: learn, vocab: [fr.v.ou, fr.v.je-cherche, fr.v.le-plan, fr.v.pres, fr.v.loin],
          sentences: [fr.s.ou-est-la-gare, fr.s.je-cherche-une-pharmacie, fr.s.vous-avez-un-plan, fr.s.c-est-loin-d-ici, fr.s.l-arret-de-bus-est-pres]}
       - {id: fr.l05.u2.k2, kind: learn, vocab: [fr.v.a-gauche, fr.v.a-droite, fr.v.tout-droit, fr.v.tournez],
-         sentences: [fr.s.tournez-a-gauche, fr.s.continuez-tout-droit, fr.s.c-est-la-deuxieme-rue]}
+         sentences: [fr.s.tournez-a-gauche, fr.s.tournez-a-droite, fr.s.c-est-la-deuxieme-rue, fr.s.la-gare-est-a-gauche]}
       - {id: fr.l05.u2.k3, kind: learn, vocab: [fr.v.a-cote-de, fr.v.en-face-de, fr.v.pres, fr.v.la-banque],
-         sentences: [fr.s.le-supermarche-est-a-cote, fr.s.la-banque-est-en-face, fr.s.l-hotel-est-pres-de-la-gare]}
+         sentences: [fr.s.le-supermarche-est-a-cote, fr.s.la-banque-est-en-face, fr.s.l-hotel-est-pres-de-la-gare, fr.s.pharmacie-en-face-banque, fr.s.je-cherche-la-banque]}
       - {id: fr.l05.u2.k4, kind: speaking, sentences: [fr.s.ou-est-la-gare, fr.s.tournez-a-gauche, fr.s.c-est-loin-d-ici, fr.s.vous-pouvez-m-aider]}
       - {id: fr.l05.u2.k5, kind: checkpoint}
   - id: fr.l05.u3

@@ -130,6 +130,12 @@ fr.s.une-baguette-svp: {tr: "A baguette, please.", alt: ["One baguette, please."
 fr.s.le-magasin-est-ferme: {tr: "The shop is closed on Sundays.", alt: ["The store is closed on Sundays.", "The shop is closed on Sunday."]}
 fr.s.je-peux-payer-par-carte: {tr: "Can I pay by card?", alt: ["May I pay by card?", "Can I pay with a card?"]}
 fr.s.un-kilo-de-pommes: {tr: "A kilo of apples, please.", alt: ["One kilo of apples, please."]}
+fr.s.je-voudrais-un-the: {tr: "I would like a tea, please.", alt: ["I'd like a tea, please.", "I would like some tea, please."]}
+fr.s.je-prends-un-cafe-au-lait: {tr: "I'll have a white coffee.", alt: ["I'll have a coffee with milk.", "I'm having a coffee with milk."]}
+fr.s.un-croissant-et-un-cafe: {tr: "A croissant and a coffee, please."}
+fr.s.je-voudrais-payer: {tr: "I would like to pay, please.", alt: ["I'd like to pay, please."]}
+fr.s.table-pour-trois: {tr: "A table for three people, please.", alt: ["A table for three, please."]}
+fr.s.encore-du-pain: {tr: "More bread, please.", alt: ["Some more bread, please."]}
 
 fr.g.je-voudrais:
   title: "Ordering politely: je voudrais"

@@ -18,11 +18,11 @@ units:
     grammar: [fr.g.etre-singular, fr.g.questions-intonation]
     lessons:
       - {id: fr.l01.u2.k1, kind: learn, vocab: [fr.v.je-m-appelle, fr.v.enchante, fr.v.le-prenom, fr.v.le-nom],
-         sentences: [fr.s.je-m-appelle-lea, fr.s.enchante-paul, fr.s.comment-tu-t-appelles, fr.s.comment-vous-appelez-vous, fr.s.mon-prenom-c-est, fr.s.votre-nom-svp]}
+         sentences: [fr.s.je-m-appelle-lea, fr.s.enchante-paul, fr.s.comment-tu-t-appelles, fr.s.comment-vous-appelez-vous, fr.s.mon-prenom-c-est, fr.s.votre-nom-svp, fr.s.enchantee-ines]}
       - {id: fr.l01.u2.k2, kind: learn, vocab: [fr.v.je-suis, fr.v.tu-es, fr.v.vous-etes, fr.v.et, fr.v.aussi],
          sentences: [fr.s.je-suis-sam, fr.s.tu-es-mon-ami, fr.s.vous-etes-madame-diallo, fr.s.et-toi, fr.s.moi-aussi]}
       - {id: fr.l01.u2.k3, kind: practice, vocab: [fr.v.un-ami, fr.v.une-amie, fr.v.je-suis, fr.v.je-m-appelle],
-         sentences: [fr.s.c-est-mon-amie, fr.s.tu-es-mon-ami, fr.s.et-toi]}
+         sentences: [fr.s.c-est-mon-amie, fr.s.je-suis-lea-et-vous, fr.s.moi-c-est-karim, fr.s.tu-es-paul]}
       - {id: fr.l01.u2.k4, kind: speaking, sentences: [fr.s.je-m-appelle-lea, fr.s.enchante-paul, fr.s.comment-vous-appelez-vous, fr.s.et-toi]}
       - {id: fr.l01.u2.k5, kind: checkpoint}
   - id: fr.l01.u3

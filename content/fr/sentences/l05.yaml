@@ -31,3 +31,7 @@
 - {id: fr.s.je-peux-vous-aider, text: "Je peux vous aider ?", alt: ["Est-ce que je peux vous aider ?"]}
 - {id: fr.s.vous-pouvez-m-aider, text: "Vous pouvez m'aider, s'il vous plaît ?", alt: ["Pouvez-vous m'aider, s'il vous plaît ?"]}
 - {id: fr.s.vous-pouvez-repeter, text: "Vous pouvez répéter, s'il vous plaît ?", alt: ["Pouvez-vous répéter, s'il vous plaît ?"]}
+- {id: fr.s.tournez-a-droite, text: "Tournez à droite."}
+- {id: fr.s.la-gare-est-a-gauche, text: "La gare est à gauche."}
+- {id: fr.s.pharmacie-en-face-banque, text: "La pharmacie est en face de la banque."}
+- {id: fr.s.je-cherche-la-banque, text: "Je cherche la banque."}

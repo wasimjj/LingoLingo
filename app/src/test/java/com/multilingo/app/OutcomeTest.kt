@@ -81,7 +81,10 @@ class OutcomeTest {
             for ((a, b) in old.levels.zip(new.levels)) { // the French fixture holds level 1 only
                 assertEquals(a.id, b.id)
                 assertEquals(a.units.map { it.id }, b.units.map { it.id })
-                assertEquals(a.units.flatMap { it.lessons }, b.units.flatMap { it.lessons }) // ids, kinds and items
+                assertEquals(a.units.flatMap { it.lessons }.map { listOf(it.id, it.kind, it.vocab) }, b.units.flatMap { it.lessons }.map { listOf(it.id, it.kind, it.vocab) })
+                // Sentence lists may grow or swap (reviewed variations, 2026-12): no sentence id may disappear from the pack.
+                val ids = a.units.flatMap { u -> u.lessons.flatMap { it.sentences } }.toSet()
+                assertTrue((ids - new.sentences.keys).toString(), new.sentences.keys.containsAll(ids))
             }
         }
     }
@@ -89,7 +92,7 @@ class OutcomeTest {
     @Test fun unitFactsAreRead() {
         val level1 = current("fr-en-s01").levels[0]
         assertEquals(listOf(17, 11, 14), level1.units.map { it.newVocab.size })
-        assertEquals(listOf(13, 12, 12), level1.units.map { it.newSentences.size })
+        assertEquals(listOf(13, 16, 12), level1.units.map { it.newSentences.size })
         assertEquals(listOf("fr.sc.meet-neighbour"), level1.units[0].situations)
         assertEquals(listOf("Pre-A1"), level1.coverage)
     }

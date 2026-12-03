@@ -9,8 +9,8 @@ units:
       - {id: fr.l04.u1.k1, kind: learn, vocab: [fr.v.le-cafe, fr.v.le-the, fr.v.l-eau, fr.v.le-lait, fr.v.le-sucre],
          sentences: [fr.s.un-cafe-au-lait, fr.s.un-the-sans-sucre, fr.s.une-carafe-d-eau]}
       - {id: fr.l04.u1.k2, kind: learn, vocab: [fr.v.le-croissant, fr.v.le-pain, fr.v.le-jus-d-orange, fr.v.je-voudrais, fr.v.je-prends],
-         sentences: [fr.s.deux-croissants, fr.s.je-voudrais-un-croissant, fr.s.je-prends-un-jus]}
-      - {id: fr.l04.u1.k3, kind: speaking, sentences: [fr.s.un-cafe-au-lait, fr.s.je-voudrais-un-croissant, fr.s.un-the-sans-sucre, fr.s.deux-croissants]}
+         sentences: [fr.s.deux-croissants, fr.s.je-voudrais-un-croissant, fr.s.je-prends-un-jus, fr.s.je-voudrais-un-the, fr.s.je-prends-un-cafe-au-lait]}
+      - {id: fr.l04.u1.k3, kind: speaking, sentences: [fr.s.un-cafe-au-lait, fr.s.je-voudrais-un-croissant, fr.s.un-the-sans-sucre, fr.s.un-croissant-et-un-cafe]}
       - {id: fr.l04.u1.k4, kind: checkpoint}
   - id: fr.l04.u2
     grammar: [fr.g.partitive, fr.g.aimer-article]
@@ -29,7 +29,7 @@ units:
       - {id: fr.l04.u3.k1, kind: learn, vocab: [fr.v.la-table, fr.v.la-carte, fr.v.le-serveur, fr.v.encore],
          sentences: [fr.s.une-table-pour-deux, fr.s.la-carte-svp, fr.s.le-serveur-est-gentil, fr.s.encore-de-l-eau]}
       - {id: fr.l04.u3.k2, kind: practice, vocab: [fr.v.l-addition, fr.v.la-carte-bancaire, fr.v.payer, fr.v.je-prends],
-         sentences: [fr.s.l-addition-svp, fr.s.je-peux-payer-par-carte, fr.s.le-poulet-avec-des-frites]}
+         sentences: [fr.s.l-addition-svp, fr.s.je-peux-payer-par-carte, fr.s.le-poulet-avec-des-frites, fr.s.je-voudrais-payer, fr.s.table-pour-trois, fr.s.encore-du-pain]}
       - {id: fr.l04.u3.k3, kind: speaking, sentences: [fr.s.une-table-pour-deux, fr.s.la-carte-svp, fr.s.l-addition-svp, fr.s.je-peux-payer-par-carte]}
       - {id: fr.l04.u3.k4, kind: checkpoint}
   - id: fr.l04.u4
