@@ -6,6 +6,7 @@ import com.multilingo.app.domain.MatchQuality
 import com.multilingo.app.domain.ScenarioLine
 import com.multilingo.app.domain.ScenarioMatcher
 import com.multilingo.app.domain.ScenarioSession
+import com.multilingo.app.domain.warmUp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -93,5 +94,27 @@ class ScenarioTest {
         helped.hint(); helped.answer("bla"); helped.answer("Bonjour ! Oui.")
         listOf("Je m'appelle Sam.", "Ça va bien, merci.", "Bonne journée !").forEach { helped.answer(it) }
         assertTrue(helped.score().percent < 100)
+    }
+
+    @Test fun answersNotRightFirstTimeAreListedToPractiseAndTheScoreIsUnchanged() {
+        val sc = pack.scenarios.getValue("fr.sc.meet-neighbour")
+        val perfect = ScenarioSession(sc)
+        listOf("Bonjour ! Oui.", "Je m'appelle Sam.", "Ça va bien, merci.", "Bonne journée !").forEach { perfect.answer(it) }
+        assertEquals(emptyList<String>(), perfect.toPractise)
+        val missed = ScenarioSession(sc)
+        missed.answer("bla"); missed.answer("Bonjour ! Oui.")
+        listOf("Je m'appelle Sam.", "Ça va bien, merci.", "Bonne journée !").forEach { missed.answer(it) }
+        assertEquals(1, missed.toPractise.size) // only the first turn
+        assertEquals(sc.turns.getValue("t1").replies.first { it.next == "t2" }.accept.first { '*' !in it }, missed.toPractise.single())
+        assertEquals(3, missed.score().firstTryTurns); assertEquals(4, missed.score().turns)
+    }
+
+    @Test fun warmUpFollowsTheMainPathOnceAndEndsOnTheLastLine() {
+        for (sc in pack.scenarios.values) {
+            val w = sc.warmUp()
+            assertTrue(sc.id, w.isNotEmpty() && w.size <= 12)
+            assertEquals(sc.id, sc.turns.getValue(sc.start).say, w.first().text)
+            assertTrue(sc.id, w.none { '*' in it.text })
+        }
     }
 }

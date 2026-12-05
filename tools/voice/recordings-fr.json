@@ -1765,20 +1765,20 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "cherche",
-   "take": "79b916fed465-27c.wav",
-   "heard": null,
-   "heard_ipa": null,
-   "wrong": null,
-   "sounds": null,
-   "per": null,
-   "same": null,
-   "closest": null,
-   "voiced": 0.16,
-   "f0": null,
-   "audio_s": 0.77,
-   "rejected": [
-    "no voice or odd length"
-   ]
+   "take": "79b916fed465-28a.wav",
+   "heard": "Cherche.",
+   "heard_ipa": "ʃɛʃ",
+   "wrong": [
+    "ʁ>-"
+   ],
+   "sounds": 0.25,
+   "per": 0.0,
+   "same": 0.49,
+   "closest": "david",
+   "voiced": 0.33,
+   "f0": 551,
+   "audio_s": 0.67,
+   "rejected": []
   },
   {
    "character": "david",
@@ -1983,24 +1983,20 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "est",
-   "take": "4ee93898c154-11.wav",
-   "heard": "Est.",
-   "heard_ipa": "est",
+   "take": "4ee93898c154-46b.wav",
+   "heard": "Hey.",
+   "heard_ipa": "eː",
    "wrong": [
-    "ɛ>e",
-    "->s",
-    "->t"
+    "ɛ>e"
    ],
-   "sounds": 2.5,
+   "sounds": 0.5,
    "per": 0.0,
-   "same": 0.49,
+   "same": 0.39,
    "closest": "david",
-   "voiced": 0.56,
+   "voiced": 0.5,
    "f0": 1,
-   "audio_s": 1.12,
-   "rejected": [
-    "sounds"
-   ]
+   "audio_s": 0.42,
+   "rejected": []
   },
   {
    "character": "david",
@@ -2215,23 +2211,20 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "heures",
-   "take": "7ddc0b645d63-21a.wav",
+   "take": "7ddc0b645d63-44a.wav",
    "heard": "Heure.",
-   "heard_ipa": "øː",
+   "heard_ipa": "aːr",
    "wrong": [
-    "œ>ø",
-    "ʁ>-"
+    "œ>a"
    ],
-   "sounds": 0.75,
+   "sounds": 0.5,
    "per": 0.0,
-   "same": 0.54,
+   "same": 0.45,
    "closest": "david",
-   "voiced": 0.77,
-   "f0": 1,
-   "audio_s": 0.54,
-   "rejected": [
-    "sounds"
-   ]
+   "voiced": 0.83,
+   "f0": 96,
+   "audio_s": 0.5,
+   "rejected": []
   },
   {
    "character": "david",
@@ -6382,22 +6375,20 @@
    "voice": "james.v1",
    "kind": "tile",
    "text": "es",
-   "take": "dbfd07a2553c-25a.wav",
-   "heard": "S.",
-   "heard_ipa": "s",
+   "take": "dbfd07a2553c-52c.wav",
+   "heard": "Hey !",
+   "heard_ipa": "eː",
    "wrong": [
-    "ɛ>s"
+    "ɛ>e"
    ],
-   "sounds": 1.0,
-   "per": 1.0,
-   "same": 0.2,
+   "sounds": 0.5,
+   "per": 0.0,
+   "same": 0.47,
    "closest": "james",
-   "voiced": 0.35,
+   "voiced": 0.73,
    "f0": 1,
-   "audio_s": 0.6,
-   "rejected": [
-    "sounds"
-   ]
+   "audio_s": 0.43,
+   "rejected": []
   },
   {
    "character": "james",
@@ -10450,19 +10441,19 @@
    "voice": "sarah.v1",
    "kind": "tile",
    "text": "au",
-   "take": "fe9f4a695306-23c.wav",
-   "heard": "au",
+   "take": "fe9f4a695306-47b.wav",
+   "heard": "O.",
    "heard_ipa": "uː",
    "wrong": [
     "o>u"
    ],
    "sounds": 1.0,
    "per": 0.0,
-   "same": 0.1,
+   "same": 0.11,
    "closest": "kami",
-   "voiced": 0.89,
-   "f0": 172,
-   "audio_s": 0.37,
+   "voiced": 0.9,
+   "f0": 190,
+   "audio_s": 0.41,
    "rejected": [
     "sounds"
    ]
@@ -15816,22 +15807,20 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "les",
-   "take": "72b18e109e80-20b.wav",
-   "heard": "lit",
-   "heard_ipa": "l",
+   "take": "72b18e109e80-47a.wav",
+   "heard": "Les.",
+   "heard_ipa": "li",
    "wrong": [
-    "e>-"
+    "e>i"
    ],
    "sounds": 0.5,
-   "per": 0.5,
-   "same": 0.2,
-   "closest": "tina",
-   "voiced": 0.78,
-   "f0": 277,
-   "audio_s": 0.62,
-   "rejected": [
-    "sounds"
-   ]
+   "per": 0.0,
+   "same": 0.08,
+   "closest": "david",
+   "voiced": 0.73,
+   "f0": 234,
+   "audio_s": 0.43,
+   "rejected": []
   },
   {
    "character": "tina",

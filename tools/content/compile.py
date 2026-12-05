@@ -57,6 +57,7 @@ I18N_FIELDS = {
     "unit": ({"title", "description", "tip", "goals"}, {"title"}),
     "lesson": ({"title"}, set()),
     "vocab": ({"gloss", "note", "usage"}, {"gloss"}),
+    "word": ({"gloss", "note"}, {"gloss"}),  # small-words glossary: meanings shown when a word is tapped
     "sentence": ({"tr", "alt", "note"}, {"tr"}),
     "grammar": ({"title", "body", "summary"}, {"title", "body"}),
     "scenario": ({"title", "description", "context", "objectives", "hints", "turns", "characters", "review_note"},  # see scenarios.py
@@ -166,6 +167,7 @@ class Course:
         self.sentences: dict[str, dict] = {}
         self.grammar: dict[str, dict] = {}
         self.scenarios: dict[str, dict] = {}
+        self.words: dict[str, dict] = {}
         self.levels: list[dict] = []
         self.kinds: dict[str, str] = {}  # id -> entity type (for overlay validation)
         self.overlays: dict[str, dict[str, dict]] = {}  # lang -> id -> fields
@@ -212,8 +214,9 @@ class Course:
         _load_list_dir(self.dir / "sentences", "sentence", rep, self.sentences, self.dir)
         _load_list_dir(self.dir / "grammar", "grammar", rep, self.grammar, self.dir)
         _load_list_dir(self.dir / "scenarios", "scenario", rep, self.scenarios, self.dir)
+        _load_list_dir(self.dir / "words", "word", rep, self.words, self.dir)
         for kind, table in (("vocab", self.vocab), ("sentence", self.sentences), ("grammar", self.grammar),
-                            ("scenario", self.scenarios)):
+                            ("scenario", self.scenarios), ("word", self.words)):
             for iid in table:
                 if iid in self.kinds:
                     rep.err(self.where(kind), f"id '{iid}' is used by another entity")
@@ -262,6 +265,16 @@ class Course:
             for ex in g.get("examples", []):
                 if ex not in self.sentences:
                     rep.err(f"grammar '{gid}'", f"unknown example sentence '{ex}'")
+        forms: dict[str, str] = {}
+        for wid, w in self.words.items():
+            if not w.get("text") or not w.get("ipa"):
+                rep.err(f"word '{wid}'", "missing 'text' or 'ipa'")
+            elif w["text"].lower() in forms:
+                rep.err(f"word '{wid}'", f"same text as '{forms[w['text'].lower()]}'")
+            else:
+                forms[w["text"].lower()] = wid
+            if w.get("review", "draft_ai") not in REVIEW:
+                rep.err(f"word '{wid}'", f"review must be one of {REVIEW}")
         self._validate_levels()
         self._validate_scenarios()
         self._validate_overlays()
@@ -383,7 +396,7 @@ class Course:
                         rep.err(self.where(f"i18n/{lang}"), f"'{iid}': field '{f}' not allowed for {kind}")
                 if kind in ("level", "unit") and "goals" in fields:
                     normalise_goals(fields["goals"], self.where(f"i18n/{lang}") + f" '{iid}'", rep)
-                if kind == "vocab" and "gloss" in fields and not (
+                if kind in ("vocab", "word") and "gloss" in fields and not (
                         isinstance(fields["gloss"], list) and fields["gloss"] and all(isinstance(g, str) and g.strip() for g in fields["gloss"])):
                     rep.err(self.where(f"i18n/{lang}"), f"'{iid}': gloss must be a non-empty list of strings")
         for lang in sorted(shipping | set(self.overlays)):
@@ -526,6 +539,8 @@ class Course:
                                   "body": t(gid, "body"), "examples": self.grammar[gid].get("examples", [])}
                             for gid in sorted(gram_ids)},
                 "scenarios": {sid: self._scenario_out(sid, t) for sid in sorted(scen_ids)},
+                "words": {wid: {k: w[k] for k in ("text", "ipa", "of", "review") if k in w} | {"gloss": t(wid, "gloss", []), "note": t(wid, "note")}
+                          for wid, w in sorted(self.words.items())},
                 "pronunciation": {"general": pron["general"]},
             }
             packs.append((f"{self.id}-{lang}-s{stage['ordinal']:02d}", pack))

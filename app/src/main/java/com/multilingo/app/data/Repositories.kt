@@ -17,6 +17,10 @@ class ProfileStore(context: Context) {
         prefs.edit { clear() }
     }
 
+    /** One-time tips: kept on this device only, never synced. */
+    fun tipSeen(tip: String) = prefs.getBoolean("tip_$tip", false)
+    fun markTip(tip: String) = prefs.edit { putBoolean("tip_$tip", true) }
+
     private companion object {
         const val KEY = "profile_v1"
     }

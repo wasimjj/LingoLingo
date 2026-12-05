@@ -8,7 +8,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -47,6 +50,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
@@ -109,12 +113,13 @@ fun ExerciseContent(
         is Exercise.WordBank -> {
             if (!exercise.buildTarget) LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.prompt) }
             PromptCard(vm, exercise.prompt, speakable = !exercise.buildTarget)
-            TileBuilder(exercise.bank, turn, grade, onAnswerChange, speakTiles = if (exercise.buildTarget) { t -> vm.speak(t) } else null)
+            TileBuilder(exercise.bank, turn, grade, onAnswerChange, speakTiles = if (exercise.buildTarget) { t -> vm.speak(t) } else null,
+                vm = if (exercise.buildTarget) vm else null)
         }
         is Exercise.ListenTap -> {
             LaunchedEffect(turn) { if (vm.canSay(exercise.audioText)) { delay(250); vm.speak(exercise.audioText) } }
             ListenPrompt(vm, exercise.audioText, revealed = grade != null)
-            TileBuilder(exercise.bank, turn, grade, onAnswerChange, speakTiles = null)
+            TileBuilder(exercise.bank, turn, grade, onAnswerChange, speakTiles = null, vm = vm)
         }
         is Exercise.TypeAnswer -> {
             LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.prompt) }
@@ -145,7 +150,7 @@ fun ExerciseContent(
                     else -> "_____"
                 }
                 val blankA11y = stringResource(R.string.a11y_blank_sentence, exercise.before, exercise.after)
-                WholeWords(
+                TapWords(vm,
                     listOf(exercise.before, blank, exercise.after).filter { it.isNotBlank() }.joinToString(" ").replace(" .", ".").replace(" ,", ","),
                     SoftType.title, on = Modifier.semantics { contentDescription = blankA11y },
                 )
@@ -163,7 +168,7 @@ fun ExerciseContent(
 @Composable
 private fun PromptCard(vm: AppViewModel, text: String, speakable: Boolean) {
     SoftCard(padding = Spacing.xl) {
-        WholeWords(text, SoftType.title)
+        if (speakable) TapWords(vm, text, SoftType.title) else WholeWords(text, SoftType.title)
         if (speakable) Sound(vm, text)
     }
 }
@@ -174,7 +179,7 @@ private fun Sound(vm: AppViewModel, text: String) {
     if (!can) Text(stringResource(R.string.ex_no_audio), style = SoftType.small, color = LocalSoft.current.danger)
     else SoftRow(gap = Spacing.s) {
         SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, text), { vm.speak(text) })
-        QuietButton(stringResource(R.string.lesson_slower), { vm.speak(text, slow = true) })
+        QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(text, normal = true) })
         Spacer(Modifier.weight(1f))
         Narrator(vm, text)
     }
@@ -194,11 +199,11 @@ private fun ListenPrompt(vm: AppViewModel, text: String, revealed: Boolean) {
         if (!vm.canSay(text)) Text(stringResource(R.string.ex_no_audio), style = SoftType.body, color = c.danger)
         else SoftRow {
             SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_play_sentence), { vm.speak(text) }, size = 72.dp, filled = true)
-            QuietButton(stringResource(R.string.lesson_slower), { vm.speak(text, slow = true) }, Modifier.weight(1f))
+            QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(text, normal = true) }, Modifier.weight(1f))
             Narrator(vm, text, 40.dp)
         }
         // Always there, so the tiles below stay where they are when the text appears.
-        WholeWords(if (revealed) text else " ", SoftType.title)
+        if (revealed) TapWords(vm, text, SoftType.title) else WholeWords(" ", SoftType.title)
     }
 }
 
@@ -260,7 +265,7 @@ private fun PictureSelectView(vm: AppViewModel, ex: Exercise.PictureSelect, turn
                     if (grade == null) {
                         selected = i
                         onAnswerChange(UserAnswer.Choice(i))
-                        vm.speakWord(opt.target)
+                        vm.speak(opt.target)
                     }
                 },
                 modifier = Modifier.weight(1f).semantics { this.selected = selected == i },
@@ -286,6 +291,8 @@ private fun TileBuilder(
     grade: Grade?,
     onAnswerChange: (UserAnswer?) -> Unit,
     speakTiles: ((String) -> Unit)?,
+    /** Set when the tiles are in the learning language: a long press shows a tile's meaning. */
+    vm: AppViewModel? = null,
 ) {
     // Indices into the bank, in the chosen order.
     val chosen = rememberSaveable(turn, saver = listSaver<SnapshotStateList<Int>, Int>(save = { it.toList() }, restore = { it.toMutableStateList() })) {
@@ -294,6 +301,8 @@ private fun TileBuilder(
     fun publish() = onAnswerChange(if (chosen.isEmpty()) null else UserAnswer.Tokens(chosen.map { bank[it] }))
     val answerA11y = stringResource(R.string.a11y_your_answer, chosen.joinToString(" ") { bank[it] })
 
+    if (vm != null && !vm.holdTipSeen && grade == null) HoldTip(vm)
+    val hold = stringResource(R.string.a11y_word_meaning)
     FitWords(bank, SoftType.strong, 50.dp) { fit, _ -> Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         FlowRow(
             Modifier.fillMaxWidth().heightIn(min = 124.dp).sunk().padding(10.dp)
@@ -302,7 +311,7 @@ private fun TileBuilder(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             chosen.toList().forEach { idx ->
-                Tile(bank[idx], fit, enabled = grade == null, label = stringResource(R.string.a11y_remove_word, bank[idx])) {
+                Tile(bank[idx], fit, enabled = grade == null, label = stringResource(R.string.a11y_remove_word, bank[idx]), onHold = vm?.let { v -> { v.showWord(bank[idx]) } }, holdLabel = hold) {
                     chosen.remove(idx); publish()
                 }
             }
@@ -314,7 +323,7 @@ private fun TileBuilder(
         ) {
             bank.forEachIndexed { i, word ->
                 val used = i in chosen
-                Tile(word, fit, enabled = grade == null && !used, ghost = used, label = stringResource(R.string.a11y_add_word, word)) {
+                Tile(word, fit, enabled = grade == null && !used, ghost = used, label = stringResource(R.string.a11y_add_word, word), onHold = vm?.let { v -> { v.showWord(word) } }, holdLabel = hold) {
                     chosen.add(i); publish()
                     speakTiles?.invoke(word)
                 }
@@ -323,11 +332,29 @@ private fun TileBuilder(
     } }
 }
 
+/** Shown once, the first time French tiles appear: a tap picks a tile, a long press explains it. */
 @Composable
-private fun Tile(text: String, style: TextStyle, enabled: Boolean, ghost: Boolean = false, label: String, onClick: () -> Unit) {
+private fun HoldTip(vm: AppViewModel) {
+    val c = LocalSoft.current
+    SoftCard(color = c.accentSoft, padding = Spacing.l, gap = Spacing.s) {
+        SoftRow(gap = Spacing.m) {
+            Text("👆", Modifier.clearAndSetSemantics {}, style = SoftType.title)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.tip_hold_title), style = SoftType.strong, color = c.onAccentSoft)
+                Text(stringResource(R.string.tip_hold_body), style = SoftType.small, color = c.onAccentSoft)
+            }
+        }
+        QuietButton(stringResource(R.string.action_got_it), { vm.dismissHoldTip() })
+    }
+}
+
+@Composable
+private fun Tile(text: String, style: TextStyle, enabled: Boolean, ghost: Boolean = false, label: String, onHold: (() -> Unit)? = null, holdLabel: String? = null, onClick: () -> Unit) {
     OptionCard(
         state = if (ghost) OptionState.DISABLED else OptionState.IDLE,
         onClick = { if (enabled) onClick() },
+        onLongClick = onHold,
+        onLongClickLabel = holdLabel,
         role = Role.Button,
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
         modifier = Modifier.semantics { contentDescription = label },
@@ -374,7 +401,7 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
                     else -> OptionState.IDLE
                 }
                 OptionCard(state, onClick = {
-                    if (grade == null && i !in matched) { leftSel = i; vm.speakWord(ex.pairs[i].first); tryMatch() }
+                    if (grade == null && i !in matched) { leftSel = i; vm.speak(ex.pairs[i].first); tryMatch() }
                 }, modifier = Modifier.weight(1f).fillMaxHeight().semantics { selected = leftSel == i }) {
                     Text(ex.pairs[i].first, style = fit, textAlign = TextAlign.Center)
                 }
@@ -408,6 +435,9 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
     val locale = vm.activeLocale
     val language = vm.active?.let { a -> vm.registry[a.target]?.displayName(vm.profile.languages.ui) } ?: locale
     val input = remember(turn) { SpeechInput(context) }
+    val self = remember(turn) { com.multilingo.app.audio.SelfRecorder(context) }
+    var selfStep by remember(turn) { mutableIntStateOf(0) } // 0 idle, 1 recording, 2 playing it back
+    var selfFailed by remember(turn) { mutableStateOf(false) }
     var support by remember(locale) { mutableStateOf<SpeechSupport?>(null) }
     var checks by remember { mutableIntStateOf(0) }
     var downloading by remember { mutableStateOf(false) }
@@ -426,10 +456,10 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
         // Back from Settings or from the download: look again. Leaving the screen: stop listening.
         val o = androidx.lifecycle.LifecycleEventObserver { _, e ->
             if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) { granted = micGranted(context); checks++ }
-            if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP) input.stop()
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP) { input.stop(); self.release(); selfStep = 0 }
         }
         owner.lifecycle.addObserver(o)
-        onDispose { owner.lifecycle.removeObserver(o); input.release() }
+        onDispose { owner.lifecycle.removeObserver(o); input.release(); self.release() }
     }
     LaunchedEffect(locale, checks) { input.check(locale) { support = if (it == SpeechSupport.DOWNLOAD && downloading) SpeechSupport.DOWNLOADING else it } }
     LaunchedEffect(turn) { if (vm.profile.settings.autoPlayAudio) vm.speak(exercise.text) }
@@ -499,15 +529,56 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
                 SoftButton(stringResource(R.string.speak_stop), { thinking = true; input.stop() }, Modifier.fillMaxWidth())
             }
             thinking -> Muted(stringResource(R.string.speak_thinking))
+            selfStep == 1 -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Text(stringResource(R.string.speak_self_recording), style = SoftType.strong, color = LocalSoft.current.accent,
+                    modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+                com.multilingo.app.ui.soft.SoftProgress(level)
+                SoftButton(stringResource(R.string.speak_stop), { self.stop() }, Modifier.fillMaxWidth())
+            }
+            selfStep == 2 -> Muted(stringResource(R.string.speak_self_playing), Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
             else -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 problem?.let { SpeakNote(stringResource(R.string.speak_problem_title), stringResource(problemText(it), language)) {} }
                 if (open) SoftButton(stringResource(if (heard == null && problem == null) R.string.ex_tap_speak else R.string.ex_speak_again), {
                     if (micGranted(context)) listen() else { granted = false }
                 }, Modifier.fillMaxWidth())
+                // Separate from recognition: record a few seconds, hear them back, and the file is deleted.
+                QuietButton(stringResource(R.string.speak_self), {
+                    vm.stopAudio(); selfFailed = false; selfStep = 1
+                    self.recordThenPlay({ level = it }, { selfStep = 2 }) { ok -> selfStep = 0; selfFailed = !ok }
+                }, Modifier.fillMaxWidth())
+                Muted(stringResource(if (selfFailed) R.string.speak_self_failed else R.string.speak_self_private))
             }
         }
     }
     heard?.let { Text(stringResource(R.string.ex_heard, it), style = SoftType.body, color = LocalSoft.current.muted) }
+    if (grade != null) heard?.let { WordFeedback(vm, exercise.text, it) }
+}
+
+/**
+ * The sentence word by word: what the phone wrote down as said, and the words it heard differently, to tap and hear slowly.
+ * It compares text, so it never claims to judge a sound.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WordFeedback(vm: AppViewModel, expected: String, heard: String) {
+    val words = remember(expected, heard) { com.multilingo.app.domain.SpeechFeedback.words(expected, heard) }
+    val missed = words.count { !it.heard }
+    if (words.size < 2 && missed == 0) return // one word, heard: nothing to add
+    val c = LocalSoft.current
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Text(stringResource(if (missed == 0) R.string.speak_words_all else R.string.speak_words_title), style = SoftType.strong, color = if (missed == 0) c.done else c.text)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            words.forEach { w ->
+                val label = stringResource(if (w.heard) R.string.a11y_word_heard else R.string.a11y_word_practise, w.text)
+                Text(w.text, Modifier.clip(RoundedCornerShape(SoftShape.small)).background(if (w.heard) c.doneSoft else c.warmSoft)
+                    .clickable(role = Role.Button) { vm.speak(w.text) }.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 12.dp)
+                    .semantics { contentDescription = label },
+                    style = SoftType.strong, color = if (w.heard) c.onDoneSoft else c.onWarmSoft,
+                    textDecoration = if (w.heard) null else androidx.compose.ui.text.style.TextDecoration.Underline)
+            }
+        }
+        if (missed > 0) Muted(stringResource(R.string.speak_words_body))
+    }
 }
 
 private fun micGranted(context: android.content.Context) =

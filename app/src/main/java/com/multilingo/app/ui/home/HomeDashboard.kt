@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,11 +26,11 @@ import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.Routes
 import com.multilingo.app.ui.characters.Buddy
 import com.multilingo.app.ui.characters.BuddyAnim
-import com.multilingo.app.ui.characters.Cast
-import com.multilingo.app.ui.characters.CharacterAvatar
-import com.multilingo.app.ui.characters.Expression
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.StatPill
+import com.multilingo.app.ui.learn.Step
+import com.multilingo.app.ui.learn.Summary
+import com.multilingo.app.ui.learn.courseMapArriving
 import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftButton
@@ -39,20 +38,22 @@ import com.multilingo.app.ui.soft.SoftCard
 import com.multilingo.app.ui.soft.SoftHeading
 import com.multilingo.app.ui.soft.SoftRing
 import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.soft.largeText
 import com.multilingo.app.ui.soft.withText
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 
-/** Home: where you are in the course (blue, with the one main action) and today's goal (warm). The goal screen explains both. */
+/** Home is the journey: the course in one bar, the next step, today in one small card, then every level with where the learner is. */
 @Composable
-fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean) -> Unit, onTab: (String) -> Unit) {
+fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean) -> Unit) {
     val a = vm.active ?: return
     val c = LocalSoft.current
     val goal = vm.goal
     val position = vm.position
     val next = nextAction(vm, position, startSession)
     var menu by remember { mutableStateOf(false) }
+    val map = vm.progression?.let { courseMapArriving(vm, "home", it).first }
     val greeting = vm.profile.name.takeIf { it.isNotBlank() }?.let { stringResource(R.string.home_greeting_named, it) } ?: stringResource(R.string.home_greeting)
 
     ScreenScaffold(greeting, onBack = null, actions = {
@@ -70,8 +71,10 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                     }
                 }
             }
-            Buddy(Modifier.size(76.dp), anim = BuddyAnim.WAVE, playing = openingMotion())
+            Buddy(Modifier.size(56.dp), anim = BuddyAnim.WAVE, playing = openingMotion())
         }
+
+        map?.let { Summary(it, a.packs.first().stage.title) }
 
         // The course: what comes next and where that is.
         SoftCard {
@@ -99,59 +102,39 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
             }
         }
 
-        // Today: a separate, warm, round thing that opens its own screen.
-        SoftCard(onClick = { go(Routes.GOAL) }) {
+        // Today: the goal, the reviews and the mistakes in one small card; the goal screen explains it.
+        val due = vm.dueCount()
+        val mistakes = vm.mistakes()
+        SoftCard(onClick = { go(Routes.GOAL) }, gap = Spacing.s) {
             SoftRow(gap = Spacing.l) {
-                SoftRing(goal.fraction, size = 64.dp.withText(), stroke = 7.dp, color = if (goal.reached) c.done else c.warm) {
+                SoftRing(goal.fraction, size = 48.dp.withText(), stroke = 6.dp, color = if (goal.reached) c.done else c.warm) {
                     Text(stringResource(R.string.result_percent_value, goal.percent), style = SoftType.label, color = if (goal.reached) c.done else c.warm)
                 }
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.home_goal_today), style = SoftType.label, color = c.muted)
-                    Text(if (goal.reached) stringResource(R.string.goal_done_title) else stringResource(R.string.goal_left, goal.remaining), style = SoftType.heading, color = c.text)
-                    Muted(stringResource(R.string.goal_xp_of, goal.xp, goal.target))
-                    Text(stringResource(R.string.home_details), style = SoftType.label, color = c.accent)
+                    Text(if (goal.reached) stringResource(R.string.goal_xp_today, goal.xp) else stringResource(R.string.goal_xp_of, goal.xp, goal.target),
+                        style = SoftType.strong, color = c.text)
+                    if (due == 0 && mistakes.isEmpty()) Muted(stringResource(R.string.home_nothing_due))
                 }
+            }
+            // Two short buttons side by side; one under the other with large text.
+            val review = @Composable { m: Modifier -> QuietButton(stringResource(R.string.home_review_short, due), { vm.startDailyReview(startSession) }, m) }
+            val practise = @Composable { m: Modifier -> QuietButton(stringResource(R.string.home_mistakes_short, mistakes.size), { vm.startMistakesReview(startSession) }, m) }
+            if (largeText()) {
+                if (due > 0) review(Modifier.fillMaxWidth())
+                if (mistakes.isNotEmpty()) practise(Modifier.fillMaxWidth())
+            } else if (due > 0 || mistakes.isNotEmpty()) SoftRow(gap = Spacing.s) {
+                if (due > 0) review(Modifier.weight(1f))
+                if (mistakes.isNotEmpty()) practise(Modifier.weight(1f))
             }
         }
 
-        val due = vm.dueCount()
-        SoftCard(gap = Spacing.s) {
-            SoftHeading(stringResource(R.string.home_daily_review))
-            if (due > 0) {
-                Muted(plural(R.plurals.home_due, due, due))
-                QuietButton(stringResource(R.string.home_review_now), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth())
-            } else Muted(stringResource(R.string.home_nothing_due))
-            val mistakes = vm.mistakes()
-            if (mistakes.isNotEmpty()) {
-                HorizontalDivider(color = c.line)
-                Text(stringResource(R.string.home_mistakes), style = SoftType.strong, color = c.text)
-                Muted(plural(R.plurals.home_mistakes_count, mistakes.size, mistakes.size))
-                mistakes.take(3).forEach { m ->
-                    Muted(stringResource(R.string.home_mistake_line, a.vocab[m.itemId]?.text ?: a.sentences[m.itemId]?.text ?: m.itemId, m.count))
-                }
-                QuietButton(stringResource(R.string.home_practise_mistakes), { vm.startMistakesReview(startSession) }, Modifier.fillMaxWidth())
+        // The whole course: every level, where the learner is, and what opens each locked one.
+        map?.let { map ->
+            SoftHeading(stringResource(R.string.path_title))
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+                map.levels.forEachIndexed { i, l -> Step(vm, l, map, last = i == map.levels.lastIndex) { go(Routes.level(l.number)) } }
             }
-        }
-
-        val done = vm.scenarioRecords()
-        a.scenarios.values.filter { vm.scenarioUnlocked(it) && it.id !in done }.minByOrNull { it.unlockLevel }?.let { sc ->
-            SoftCard(onClick = { go(Routes.scenario(sc.id)) }) {
-                SoftRow {
-                    sc.characters.firstNotNullOfOrNull { ch -> vm.roles.castFor(sc.id, ch.id)?.let(Cast::byId) }?.let {
-                        CharacterAvatar(it, size = 48.dp, expression = Expression.HAPPY, ring = c.line, background = c.inset)
-                    }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        Text(stringResource(R.string.home_try_conversation), style = SoftType.label, color = c.muted)
-                        Text(sc.title, style = SoftType.strong, color = c.text)
-                        sc.description?.let { Muted(it) }
-                    }
-                }
-            }
-        }
-
-        SoftCard(onClick = { onTab(Routes.TUTOR) }, gap = Spacing.xs) {
-            Text(stringResource(R.string.home_ask_tutor), style = SoftType.strong, color = c.text)
-            Muted(stringResource(R.string.home_ask_tutor_body))
         }
     }
 }

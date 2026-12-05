@@ -41,7 +41,7 @@ def to_speaking(limit=250):
             if field:
                 tap(field); st.send("text", "x"); st.send("keyevent", "4")
             else:
-                opts = [n for n in ns if n["c"] and n["e"] and n["t"] not in ("Check", "Slower", "Play slowly", "Can't listen now") and n["b"][3] < check["b"][1]
+                opts = [n for n in ns if n["c"] and n["e"] and n["t"] not in ("Check", "Slower", "Normal speed", "Play slowly", "Can't listen now") and n["b"][3] < check["b"][1]
                         and n["b"][1] > ns[0]["b"][1] + 300]
                 if opts:
                     tap(opts[-1])

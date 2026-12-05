@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.domain.CourseMap
 import com.multilingo.app.domain.LevelView
+import com.multilingo.app.domain.NodeState
 import com.multilingo.app.domain.StepStatus
 import com.multilingo.app.domain.UnitView
 import com.multilingo.app.i18n.plural
@@ -70,13 +71,14 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit, startSession: (Boolean)
     }) {
         item(key = "summary") { Summary(map, a.packs.first().stage.title, vm.totalXp, vm.stats()) }
         news?.let { item(key = "news") { NewsNote(it) } }
-        itemsIndexed(map.levels, key = { _, l -> l.level.id }) { i, l -> Step(l, map, last = i == map.levels.lastIndex) { onLevel(l.number) } }
+        itemsIndexed(map.levels, key = { _, l -> l.level.id }) { i, l -> Step(vm, l, map, last = i == map.levels.lastIndex) { onLevel(l.number) } }
     }
 }
 
+/** The course in one bar. [totalXp] and [stats] add the XP total and the next achievement (the Learn tab); Home leaves them out. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Summary(map: CourseMap, stage: String?, totalXp: Int, stats: LearnerStats) {
+internal fun Summary(map: CourseMap, stage: String?, totalXp: Int? = null, stats: LearnerStats? = null) {
     val c = LocalSoft.current
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (!stage.isNullOrBlank()) Text(stage, style = SoftType.heading, color = c.text)
@@ -84,9 +86,9 @@ private fun Summary(map: CourseMap, stage: String?, totalXp: Int, stats: Learner
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
             Text(stringResource(R.string.course_levels_done, map.levelsDone, map.levels.size), style = SoftType.label, color = c.text)
             Text(stringResource(R.string.course_unit_lessons, map.lessonsDone, map.lessons), style = SoftType.label, color = c.muted)
-            Text(stringResource(R.string.result_xp_total, totalXp), style = SoftType.label, color = c.warm)
+            totalXp?.let { Text(stringResource(R.string.result_xp_total, it), style = SoftType.label, color = c.warm) }
         }
-        Achievements.next(stats)?.let { a ->
+        stats?.let(Achievements::next)?.let { a ->
             Text(stringResource(R.string.path_next_achievement, stringResource(achievementTitle(a.id)), a.progress(stats), a.target), style = SoftType.label, color = c.muted)
         }
     }
@@ -94,7 +96,7 @@ private fun Summary(map: CourseMap, stage: String?, totalXp: Int, stats: Learner
 
 /** One level on the line. The line to the next level is drawn here, so it always connects, whatever the height of the text. */
 @Composable
-private fun Step(l: LevelView, map: CourseMap, last: Boolean, onOpen: () -> Unit) {
+internal fun Step(vm: AppViewModel, l: LevelView, map: CourseMap, last: Boolean, onOpen: () -> Unit) {
     val c = LocalSoft.current
     val size = 44.dp.withText()
     val line by animateColorAsState(if (l.status == StepStatus.DONE) c.done else c.line, if (LocalReduceMotion.current) snap() else tween(500), label = "line")
@@ -106,7 +108,7 @@ private fun Step(l: LevelView, map: CourseMap, last: Boolean, onOpen: () -> Unit
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         l.status.Marker(l.number, l.progress)
-        Box(Modifier.weight(1f)) { if (l.status == StepStatus.CURRENT) Current(l, map.after(l.number), onOpen) else Line(l, onOpen) }
+        Box(Modifier.weight(1f)) { if (l.status == StepStatus.CURRENT) Current(vm, l, map.after(l.number), onOpen) else Line(l, onOpen) }
     }
 }
 
@@ -141,7 +143,7 @@ private fun Line(l: LevelView, onOpen: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Current(l: LevelView, next: LevelView?, onOpen: () -> Unit) {
+private fun Current(vm: AppViewModel, l: LevelView, next: LevelView?, onOpen: () -> Unit) {
     val c = LocalSoft.current
     SoftCard(onClick = onOpen, border = hereEdge()) {
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -159,7 +161,7 @@ private fun Current(l: LevelView, next: LevelView?, onOpen: () -> Unit) {
                 Text(stringResource(R.string.course_unit_lessons, l.lessonsDone, l.lessons), style = SoftType.strong, color = c.muted)
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) { l.units.forEach { UnitLine(it) } }
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) { l.units.forEach { UnitLine(it); if (it.status == StepStatus.CURRENT) UnitLessons(vm, it, l.number) } }
         Muted(leftOf(l))
         Text(opensAfter(l, next), style = SoftType.small, color = c.accent)
     }
@@ -178,4 +180,35 @@ private fun UnitLine(u: UnitView) {
     }
     if (largeText()) Column(Modifier.semantics(mergeDescendants = true) {}) { title(Modifier); Text(value, style = SoftType.label, color = color) }
     else SoftRow(Modifier.semantics(mergeDescendants = true) {}, Spacing.s) { title(Modifier.weight(1f)); Text(value, style = SoftType.label, color = color) }
+}
+
+/** The lessons of the unit the learner is in, with the part they are on: course → level → unit → lesson → part in one place. */
+@Composable
+private fun UnitLessons(vm: AppViewModel, u: UnitView, level: Int) {
+    val c = LocalSoft.current
+    val prog = vm.progression ?: return
+    val s = vm.courseState()
+    val here = vm.position?.lesson?.id
+    Column(Modifier.padding(start = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        u.unit.lessons.forEachIndexed { i, k ->
+            val st = when {
+                k.id == here -> StepStatus.CURRENT
+                k.id in s.completedLessons -> StepStatus.DONE
+                prog.lessonState(k.id, s) == NodeState.AVAILABLE -> StepStatus.OPEN
+                else -> StepStatus.LOCKED
+            }
+            val (parts, done) = vm.lessonParts(k.id, level)
+            val value = if (st == StepStatus.CURRENT && parts.size > 1) stringResource(R.string.part_of, done.size + 1, parts.size) else st.word()
+            val title = @Composable { m: Modifier ->
+                Text(k.title ?: stringResource(kindName(k.kind)), m, style = if (st == StepStatus.CURRENT) SoftType.strong else SoftType.small,
+                    color = if (st == StepStatus.LOCKED) c.muted else c.text)
+            }
+            val color = when (st) { StepStatus.DONE -> c.done; StepStatus.CURRENT, StepStatus.OPEN -> c.accent; else -> c.muted }
+            SoftRow(Modifier.semantics(mergeDescendants = true) {}, Spacing.s) {
+                st.Marker(i + 1, 0f, 30.dp)
+                if (largeText()) Column(Modifier.weight(1f)) { title(Modifier); Text(value, style = SoftType.label, color = color) }
+                else { title(Modifier.weight(1f)); Text(value, style = SoftType.label, color = color) }
+            }
+        }
+    }
 }

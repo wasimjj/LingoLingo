@@ -27,6 +27,8 @@ data class CoursePack(
     val scenarios: Map<String, ScenarioPack>,
     /** General pronunciation notes for speakers of [explain] (stress rules, symbol key…). */
     val pronunciationNotes: Map<String, Any?>,
+    /** Small words (articles, pronouns, verb forms…) that are not taught as vocabulary, so a tap can still explain them. */
+    val words: Map<String, WordEntry> = emptyMap(),
 )
 
 data class StageInfo(val ordinal: Int, val title: String?, val cefr: List<String>)
@@ -118,6 +120,9 @@ data class VocabEntry(
     val review: String,
 )
 
+/** A glossary word: [text] as it appears in sentences, [of] the dictionary form it comes from (être for "est"). */
+data class WordEntry(val id: String, val text: String, val ipa: String?, val of: String?, val gloss: List<String>, val note: String?, val review: String = "draft_ai")
+
 data class SentenceEntry(val id: String, val text: String, val alt: List<String>, val tr: String?, val trAlt: List<String>, val note: String?)
 
 /** An interactive conversation. Character lines are in the learning language; [tr]/[hint] in the explanation language. */
@@ -180,6 +185,9 @@ object PackParser {
             },
             scenarios = o.optJSONObject("scenarios").entries { id, sc -> scenario(id, sc) },
             pronunciationNotes = o.optJSONObject("pronunciation")?.optJSONObject("general")?.toMap() ?: emptyMap(),
+            words = o.optJSONObject("words").entries { id, w ->
+                WordEntry(id, w.getString("text"), w.str("ipa"), w.str("of"), w.optJSONArray("gloss").strings(), w.str("note"), w.optString("review", "draft_ai"))
+            },
         )
     }
 

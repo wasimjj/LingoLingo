@@ -133,7 +133,7 @@ private fun TodayCard(goal: DailyGoal) {
             Column(m.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 if (goal.reached) {
                     Text(stringResource(R.string.goal_done_title), style = SoftType.title, color = c.done)
-                    Text(stringResource(R.string.goal_xp_of, goal.xp, goal.target), style = SoftType.strong, color = c.text)
+                    Text(stringResource(R.string.goal_xp_today, goal.xp), style = SoftType.strong, color = c.text)
                     if (goal.xp > goal.target) Muted(stringResource(R.string.goal_extra, goal.xp - goal.target))
                     Muted(stringResource(R.string.goal_done_body))
                 } else {

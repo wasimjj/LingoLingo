@@ -1,0 +1,417 @@
+# English meanings for the small-words glossary (content/fr/words). Drafted by AI: not yet reviewed.
+fr.w.c-elided: {gloss: ["it", "this", "that"], note: "Short for \"ce\" before a vowel: c'est = it is."}
+fr.w.d-elided: {gloss: ["of", "from", "some"], note: "Short for \"de\" before a vowel."}
+fr.w.j-elided: {gloss: ["I"], note: "Short for \"je\" before a vowel."}
+fr.w.l-elided: {gloss: ["the", "him", "her", "it"], note: "Short for \"le\" or \"la\" before a vowel."}
+fr.w.m-elided: {gloss: ["me", "myself"], note: "Short for \"me\" before a vowel."}
+fr.w.n-elided: {gloss: ["not (with pas)"], note: "Short for \"ne\" before a vowel: n'… pas = not."}
+fr.w.qu-elided: {gloss: ["that", "what"], note: "Short for \"que\" before a vowel."}
+fr.w.s-elided: {gloss: ["himself", "herself", "themselves", "if"], note: "Short for \"se\" before a vowel (or \"si\" before il)."}
+fr.w.t-elided: {gloss: ["you", "yourself"], note: "Short for \"te\" before a vowel. Informal."}
+fr.w.c-est: {gloss: ["it is", "this is", "that is"]}
+fr.w.qu-est-ce-que: {gloss: ["what (in a question)"]}
+fr.w.qu-est-ce-qui: {gloss: ["what (in a question)"], note: "Qu'est-ce qui ne va pas ? = What's wrong?"}
+fr.w.qu-est-ce: {gloss: ["what (in a question)"], note: "Starts a question: qu'est-ce qu'il y a ? = what's there?"}
+fr.w.est-ce-que: {gloss: ["(turns a sentence into a question)"], note: "No English word: Est-ce que c'est loin ? = Is it far?"}
+fr.w.il-y-a: {gloss: ["there is", "there are"]}
+fr.w.il-faut: {gloss: ["you have to", "we need"]}
+fr.w.je-n-ai-pas-compris: {gloss: ["I didn't understand"]}
+fr.w.pas-de-probleme: {gloss: ["no problem"]}
+fr.w.je-vous-en-prie: {gloss: ["you're welcome", "please, go ahead"], note: "Formal."}
+fr.w.bien-sur: {gloss: ["of course"]}
+fr.w.tout-de-suite: {gloss: ["right away"]}
+fr.w.tout-droit: {gloss: ["straight ahead"]}
+fr.w.tout-le-monde: {gloss: ["everyone"]}
+fr.w.quelque-chose: {gloss: ["something"]}
+fr.w.plus-tard: {gloss: ["later"]}
+fr.w.a-plus-tard: {gloss: ["see you later"]}
+fr.w.en-face-de: {gloss: ["opposite", "across from"]}
+fr.w.a-cote-de: {gloss: ["next to"]}
+fr.w.au-fond: {gloss: ["at the back", "at the end"]}
+fr.w.a-cause: {gloss: ["because"], note: "À cause de = because of."}
+fr.w.comment-allez-vous: {gloss: ["how are you?"], note: "Formal."}
+fr.w.comment-vous-appelez-vous: {gloss: ["what is your name?"], note: "Formal."}
+fr.w.comment-tu-t-appelles: {gloss: ["what's your name?"], note: "Informal."}
+fr.w.vous-vous-appelez: {gloss: ["your name is"], note: "Formal."}
+fr.w.tu-t-appelles: {gloss: ["your name is"], note: "Informal."}
+fr.w.ca-me-va: {gloss: ["that works for me"]}
+fr.w.ca-vous-va: {gloss: ["does that work for you?", "does it fit you?"]}
+fr.w.bon-courage: {gloss: ["good luck", "hang in there"]}
+fr.w.bon-retablissement: {gloss: ["get well soon"]}
+fr.w.piece-d-identite: {gloss: ["ID document"]}
+fr.w.justificatif-de-domicile: {gloss: ["proof of address"]}
+fr.w.ticket-de-caisse: {gloss: ["receipt"]}
+fr.w.jour-ferie: {gloss: ["public holiday"]}
+fr.w.fete-nationale: {gloss: ["national day"]}
+fr.w.nouvel-an: {gloss: ["New Year"]}
+fr.w.plat-du-jour: {gloss: ["dish of the day"]}
+fr.w.faire-le-point: {gloss: ["to review where things stand"]}
+fr.w.cabines-d-essayage: {gloss: ["fitting rooms"]}
+fr.w.petit-dejeuner: {gloss: ["breakfast"]}
+fr.w.grands-parents: {gloss: ["grandparents"]}
+fr.w.monsieur-dame: {gloss: ["sir, madam"], note: "A casual shop greeting to a couple."}
+fr.w.rendez-vous: {gloss: ["appointment", "meeting"]}
+fr.w.quelqu-un: {gloss: ["someone"]}
+fr.w.aller-simple: {gloss: ["one-way ticket"]}
+fr.w.aller-retour: {gloss: ["return ticket"]}
+fr.w.l-air: {gloss: ["the air", "a look"], note: "Avoir l'air = to look, to seem."}
+fr.w.ah: {gloss: ["ah", "oh"]}
+fr.w.aide: {gloss: ["help (command, informal)"], note: "Aide-moi = help me."}
+fr.w.allez: {gloss: ["go (formal or plural)", "come on!"]}
+fr.w.alors: {gloss: ["so", "then", "well"]}
+fr.w.as: {gloss: ["have (with tu)"], note: "Tu as = you have."}
+fr.w.asseyez: {gloss: ["sit (command, formal)"], note: "Asseyez-vous = sit down."}
+fr.w.autre: {gloss: ["other", "another"], note: "Autre chose ? = Anything else?"}
+fr.w.avez: {gloss: ["have (with vous)"]}
+fr.w.bienvenue: {gloss: ["welcome"]}
+fr.w.bon: {gloss: ["good", "well, right"]}
+fr.w.bonne: {gloss: ["good"], note: "Feminine."}
+fr.w.cabinet: {gloss: ["(doctor's) practice", "office"]}
+fr.w.ce: {gloss: ["this", "that", "it"]}
+fr.w.cet: {gloss: ["this", "that"], note: "Used before a vowel."}
+fr.w.comment: {gloss: ["how", "what… like"]}
+fr.w.continuez: {gloss: ["continue", "carry on (formal)"]}
+fr.w.cool: {gloss: ["cool", "great"], note: "Informal."}
+fr.w.de: {gloss: ["of", "from", "some"]}
+fr.w.depuis: {gloss: ["since", "for (time)"]}
+fr.w.elle: {gloss: ["she", "it"]}
+fr.w.elles: {gloss: ["they (feminine)"]}
+fr.w.en: {gloss: ["in", "by", "some", "of it"]}
+fr.w.enchantee: {gloss: ["nice to meet you"], note: "Said by a woman."}
+fr.w.environ: {gloss: ["about", "around"]}
+fr.w.est: {gloss: ["is"], note: "Also helps form the past: s'est passé = happened."}
+fr.w.exactement: {gloss: ["exactly"]}
+fr.w.ici: {gloss: ["here"]}
+fr.w.il: {gloss: ["he", "it"]}
+fr.w.je: {gloss: ["I"]}
+fr.w.joyeux: {gloss: ["happy", "merry"], note: "Joyeux anniversaire = happy birthday."}
+fr.w.laissez: {gloss: ["leave", "let (formal)"], note: "Laissez-moi = leave me; let me have."}
+fr.w.le: {gloss: ["the", "him", "it"], note: "Masculine."}
+fr.w.les: {gloss: ["the", "them"], note: "Plural."}
+fr.w.malheureusement: {gloss: ["unfortunately"]}
+fr.w.moi: {gloss: ["me", "I"]}
+fr.w.nous: {gloss: ["we", "us"]}
+fr.w.nouvel: {gloss: ["new"], note: "Used before a vowel."}
+fr.w.noel: {gloss: ["Christmas"]}
+fr.w.oh: {gloss: ["oh"]}
+fr.w.on: {gloss: ["we", "one", "people"], note: "In speech, often means \"we\"."}
+fr.w.parc: {gloss: ["park"]}
+fr.w.parfait: {gloss: ["perfect"]}
+fr.w.pas: {gloss: ["not (with ne)"]}
+fr.w.plus: {gloss: ["more"], note: "Ne… plus = no longer."}
+fr.w.pour: {gloss: ["for", "to", "in order to"]}
+fr.w.pouvez: {gloss: ["can (with vous)"]}
+fr.w.prenez: {gloss: ["take (formal)"]}
+fr.w.quel: {gloss: ["which", "what"]}
+fr.w.quelle: {gloss: ["which", "what"], note: "Feminine."}
+fr.w.quelles: {gloss: ["which", "what"], note: "Feminine plural."}
+fr.w.reposez: {gloss: ["rest (formal)"], note: "Reposez-vous = get some rest."}
+fr.w.reception: {gloss: ["reception (desk)"]}
+fr.w.sa: {gloss: ["his", "her", "its"], note: "Before a feminine word."}
+fr.w.si: {gloss: ["if", "so"]}
+fr.w.super: {gloss: ["great"]}
+fr.w.tout: {gloss: ["all", "everything", "very"]}
+fr.w.tu: {gloss: ["you"], note: "Informal."}
+fr.w.une: {gloss: ["a", "an", "one"], note: "Feminine."}
+fr.w.voici: {gloss: ["here is", "here are"]}
+fr.w.voila: {gloss: ["there you go", "here is"]}
+fr.w.votre: {gloss: ["your"], note: "Formal or plural."}
+fr.w.vous: {gloss: ["you"], note: "Formal or plural."}
+fr.w.a: {gloss: ["has"], note: "Il a = he has."}
+fr.w.ai: {gloss: ["have (with je)"], note: "J'ai = I have."}
+fr.w.aider: {gloss: ["to help"]}
+fr.w.aime: {gloss: ["like", "love"]}
+fr.w.air: {gloss: ["air", "look"], note: "Avoir l'air = to look, to seem."}
+fr.w.aller: {gloss: ["to go"]}
+fr.w.allergies: {gloss: ["allergies"]}
+fr.w.annule: {gloss: ["cancelled"]}
+fr.w.appeler: {gloss: ["to call"]}
+fr.w.appelez: {gloss: ["call (with vous)"], note: "Vous vous appelez = your name is."}
+fr.w.appelle: {gloss: ["call", "calls"], note: "Je m'appelle = my name is."}
+fr.w.appelles: {gloss: ["call (with tu)"], note: "Tu t'appelles = your name is."}
+fr.w.apporte: {gloss: ["bring", "brings"]}
+fr.w.apporter: {gloss: ["to bring"]}
+fr.w.apprenons: {gloss: ["learn (with nous)"]}
+fr.w.apres: {gloss: ["after"]}
+fr.w.arrive: {gloss: ["arrives", "comes"]}
+fr.w.arrive-2: {gloss: ["arrived", "happened"]}
+fr.w.arrives: {gloss: ["arrived"], note: "Plural."}
+fr.w.arrets: {gloss: ["stops"]}
+fr.w.article: {gloss: ["item", "article"]}
+fr.w.assez: {gloss: ["quite", "enough"]}
+fr.w.au: {gloss: ["to the", "at the", "in the"]}
+fr.w.avons: {gloss: ["have (with nous)"]}
+fr.w.aeroport: {gloss: ["airport"]}
+fr.w.bail: {gloss: ["lease"]}
+fr.w.beaucoup: {gloss: ["a lot", "many", "much"]}
+fr.w.belles: {gloss: ["beautiful"], note: "Feminine plural."}
+fr.w.bleus: {gloss: ["blue"], note: "Plural."}
+fr.w.bloquer: {gloss: ["to block", "to stop (a card)"]}
+fr.w.boire: {gloss: ["to drink"]}
+fr.w.cabines: {gloss: ["booths"], note: "Cabines d'essayage = fitting rooms."}
+fr.w.caisse: {gloss: ["checkout", "till"]}
+fr.w.caisses: {gloss: ["checkouts"]}
+fr.w.carafe: {gloss: ["jug"]}
+fr.w.cause: {gloss: ["cause"], note: "À cause de = because of."}
+fr.w.ceci: {gloss: ["this"]}
+fr.w.chambre: {gloss: ["room", "bedroom"]}
+fr.w.cherchez: {gloss: ["look for (with vous)"]}
+fr.w.chez: {gloss: ["at (someone's place)"], note: "Chez nous = at our place."}
+fr.w.choisi: {gloss: ["chosen"], note: "Vous avez choisi ? = Have you decided?"}
+fr.w.chose: {gloss: ["thing"]}
+fr.w.cinquante: {gloss: ["fifty"]}
+fr.w.circulation: {gloss: ["traffic"]}
+fr.w.cle: {gloss: ["key"]}
+fr.w.code: {gloss: ["code"]}
+fr.w.collegue: {gloss: ["colleague"]}
+fr.w.commande: {gloss: ["ordered"]}
+fr.w.comme: {gloss: ["like", "as", "for"], note: "Comme dessert ? = For dessert?"}
+fr.w.commence: {gloss: ["starts"]}
+fr.w.commencent: {gloss: ["start"], note: "Plural."}
+fr.w.comprends: {gloss: ["understand"]}
+fr.w.comprime: {gloss: ["tablet", "pill"]}
+fr.w.compris: {gloss: ["understood"]}
+fr.w.compte: {gloss: ["account"]}
+fr.w.couleur: {gloss: ["colour"]}
+fr.w.courage: {gloss: ["courage"], note: "Bon courage = good luck."}
+fr.w.courrier: {gloss: ["post", "mail"]}
+fr.w.courts: {gloss: ["short"], note: "Plural."}
+fr.w.coute: {gloss: ["costs"]}
+fr.w.cote: {gloss: ["side"], note: "À côté de = next to."}
+fr.w.dame: {gloss: ["lady"]}
+fr.w.dans: {gloss: ["in", "inside"]}
+fr.w.dedans: {gloss: ["inside (it)"]}
+fr.w.demander: {gloss: ["to ask (for)"]}
+fr.w.des: {gloss: ["some", "of the"], note: "Plural of un, une."}
+fr.w.dessert: {gloss: ["dessert"]}
+fr.w.deuxieme: {gloss: ["second"]}
+fr.w.devant: {gloss: ["in front of"]}
+fr.w.disponible: {gloss: ["available", "free"]}
+fr.w.dit: {gloss: ["says"], note: "Se dire tu = to call each other \"tu\"."}
+fr.w.docteur: {gloss: ["doctor"]}
+fr.w.document: {gloss: ["document"]}
+fr.w.domicile: {gloss: ["home", "address"]}
+fr.w.donnes: {gloss: ["give (with tu)"]}
+fr.w.du: {gloss: ["some", "of the", "from the"]}
+fr.w.declaration: {gloss: ["report", "statement"]}
+fr.w.dejeuner: {gloss: ["lunch", "to have lunch"]}
+fr.w.demenagement: {gloss: ["move (to a new home)"]}
+fr.w.derangement: {gloss: ["trouble", "inconvenience"]}
+fr.w.desirez: {gloss: ["would like (with vous)"], note: "Vous désirez ? = What would you like?"}
+fr.w.emmene: {gloss: ["take (someone somewhere)"]}
+fr.w.envoyer: {gloss: ["to send"]}
+fr.w.essayage: {gloss: ["trying on"], note: "Cabines d'essayage = fitting rooms."}
+fr.w.excuser: {gloss: ["to excuse"], note: "Pour nous excuser = to apologise."}
+fr.w.experience: {gloss: ["experience"]}
+fr.w.face: {gloss: ["face"], note: "En face de = opposite."}
+fr.w.facture: {gloss: ["bill"]}
+fr.w.faire: {gloss: ["to do", "to make"]}
+fr.w.fais: {gloss: ["do", "make (with je or tu)"]}
+fr.w.fait: {gloss: ["does", "makes", "done"], note: "Il fait froid = it's cold. Ça fait = that comes to."}
+fr.w.faites: {gloss: ["do", "make (with vous)"], note: "Quelle taille faites-vous ? = What size are you?"}
+fr.w.fatigant: {gloss: ["tiring"]}
+fr.w.fatiguee: {gloss: ["tired"], note: "Feminine."}
+fr.w.faut: {gloss: ["must", "need"], note: "Il faut = you have to."}
+fr.w.ferme: {gloss: ["closed"]}
+fr.w.fois: {gloss: ["time", "times"], note: "Trois fois = three times."}
+fr.w.fond: {gloss: ["back", "bottom"], note: "Au fond = at the back."}
+fr.w.froid: {gloss: ["cold"]}
+fr.w.fruits: {gloss: ["fruit"], note: "Plural."}
+fr.w.ferie: {gloss: ["(public) holiday"], note: "Jour férié = public holiday."}
+fr.w.fete: {gloss: ["party", "celebration", "holiday"]}
+fr.w.gentils: {gloss: ["kind", "nice"], note: "Plural."}
+fr.w.grands: {gloss: ["big", "tall"], note: "Plural."}
+fr.w.gene: {gloss: ["inconvenience", "bother"]}
+fr.w.habitent: {gloss: ["live"], note: "Plural."}
+fr.w.habites: {gloss: ["live (with tu)"]}
+fr.w.hein: {gloss: ["eh?", "right?"], note: "Informal."}
+fr.w.identite: {gloss: ["identity"]}
+fr.w.invitation: {gloss: ["invitation"]}
+fr.w.jour: {gloss: ["day"]}
+fr.w.jours: {gloss: ["days"]}
+fr.w.justificatif: {gloss: ["proof", "supporting document"]}
+fr.w.la: {gloss: ["the", "her", "it"], note: "Feminine."}
+fr.w.langues: {gloss: ["languages"]}
+fr.w.libre: {gloss: ["free", "available"]}
+fr.w.ligne: {gloss: ["line"]}
+fr.w.longs: {gloss: ["long"], note: "Plural."}
+fr.w.la-2: {gloss: ["there", "here"]}
+fr.w.mais: {gloss: ["but"]}
+fr.w.maison: {gloss: ["house", "home"], note: "À la maison = at home."}
+fr.w.mange: {gloss: ["eat", "eats"]}
+fr.w.marketing: {gloss: ["marketing"]}
+fr.w.me: {gloss: ["me", "myself"]}
+fr.w.mieux: {gloss: ["better"]}
+fr.w.minutes: {gloss: ["minutes"]}
+fr.w.monde: {gloss: ["world", "people"], note: "Tout le monde = everyone."}
+fr.w.monte: {gloss: ["comes up", "goes up"]}
+fr.w.mots: {gloss: ["words"]}
+fr.w.medecin: {gloss: ["doctor"]}
+fr.w.medicament: {gloss: ["medicine"]}
+fr.w.medicaments: {gloss: ["medicines"]}
+fr.w.nationale: {gloss: ["national"], note: "Feminine."}
+fr.w.ne: {gloss: ["not (with pas)"]}
+fr.w.noirs: {gloss: ["black"], note: "Plural."}
+fr.w.nombres: {gloss: ["numbers"]}
+fr.w.note: {gloss: ["noted"], note: "C'est noté = I've made a note of it."}
+fr.w.nouveau: {gloss: ["new"]}
+fr.w.nuits: {gloss: ["nights"]}
+fr.w.offert: {gloss: ["free", "on the house"]}
+fr.w.opposition: {gloss: ["opposition"], note: "Faire opposition = to stop (cancel) a bank card."}
+fr.w.ou: {gloss: ["or"]}
+fr.w.par: {gloss: ["by", "per", "through"]}
+fr.w.parlez: {gloss: ["speak (with vous)"]}
+fr.w.pars: {gloss: ["leave (with je or tu)"]}
+fr.w.part: {gloss: ["leaves", "departs"]}
+fr.w.passez: {gloss: ["go", "pass (with vous)"], note: "Passez en caisse = go to the checkout."}
+fr.w.passe: {gloss: ["went", "passed"], note: "Tout s'est bien passé ? = Did everything go well?"}
+fr.w.pendant: {gloss: ["during", "for"]}
+fr.w.perdu: {gloss: ["lost"]}
+fr.w.personnes: {gloss: ["people"]}
+fr.w.peux: {gloss: ["can (with je or tu)"]}
+fr.w.piece: {gloss: ["piece", "room"], note: "Pièce d'identité = ID document."}
+fr.w.plat: {gloss: ["dish"]}
+fr.w.pleut: {gloss: ["rains"], note: "Il pleut = it's raining."}
+fr.w.point: {gloss: ["point"]}
+fr.w.portefeuille: {gloss: ["wallet"]}
+fr.w.poste: {gloss: ["post office"], note: "La poste = the post office."}
+fr.w.premier: {gloss: ["first"]}
+fr.w.prie: {gloss: ["beg", "ask"], note: "Je vous en prie = you're welcome."}
+fr.w.probleme: {gloss: ["problem"]}
+fr.w.prochain: {gloss: ["next"]}
+fr.w.prochaine: {gloss: ["next"], note: "Feminine."}
+fr.w.projet: {gloss: ["project"]}
+fr.w.proposer: {gloss: ["to offer", "to suggest"]}
+fr.w.proposes: {gloss: ["suggest (with tu)"]}
+fr.w.preferez: {gloss: ["prefer (with vous)"]}
+fr.w.presente: {gloss: ["introduce", "introduces"]}
+fr.w.presenter: {gloss: ["to introduce"], note: "Se présenter = to introduce yourself."}
+fr.w.previens: {gloss: ["let (you) know"]}
+fr.w.puis: {gloss: ["then"]}
+fr.w.quai: {gloss: ["platform"]}
+fr.w.quand: {gloss: ["when"]}
+fr.w.quarante: {gloss: ["forty"]}
+fr.w.quatorze: {gloss: ["fourteen"]}
+fr.w.que: {gloss: ["that", "what", "than"]}
+fr.w.quelque: {gloss: ["some"], note: "Quelque chose = something."}
+fr.w.quelques: {gloss: ["a few"]}
+fr.w.questions: {gloss: ["questions"]}
+fr.w.qui: {gloss: ["who", "which", "that"]}
+fr.w.quoi: {gloss: ["what"]}
+fr.w.raison: {gloss: ["reason"], note: "Avoir raison = to be right."}
+fr.w.recevrez: {gloss: ["will receive (with vous)"]}
+fr.w.recontacterons: {gloss: ["will contact again (with nous)"]}
+fr.w.remboursement: {gloss: ["refund"]}
+fr.w.renseigner: {gloss: ["to give information"], note: "Je peux vous renseigner ? = Can I help you?"}
+fr.w.repas: {gloss: ["meal", "meals"]}
+fr.w.reste: {gloss: ["stay", "stays"]}
+fr.w.retrouve: {gloss: ["find", "finds (again)"]}
+fr.w.reviens: {gloss: ["come back (with je or tu)"]}
+fr.w.revoit: {gloss: ["see again"], note: "On se revoit ? = Shall we meet again?"}
+fr.w.riviere: {gloss: ["river"]}
+fr.w.recepisse: {gloss: ["receipt (for a report)"]}
+fr.w.repeter: {gloss: ["to repeat"]}
+fr.w.reserve: {gloss: ["booked"]}
+fr.w.retablissement: {gloss: ["recovery"], note: "Bon rétablissement = get well soon."}
+fr.w.salutations: {gloss: ["greetings"]}
+fr.w.se: {gloss: ["himself", "herself", "themselves", "each other"]}
+fr.w.seize: {gloss: ["sixteen"]}
+fr.w.sers: {gloss: ["serve (with je or tu)"], note: "Qu'est-ce que je vous sers ? = What can I get you?"}
+fr.w.service: {gloss: ["department", "service"]}
+fr.w.seulement: {gloss: ["only"]}
+fr.w.simple: {gloss: ["simple", "easy"]}
+fr.w.soiree: {gloss: ["evening"]}
+fr.w.sommes: {gloss: ["are (with nous)"]}
+fr.w.sont: {gloss: ["are"], note: "Plural."}
+fr.w.souci: {gloss: ["problem", "worry"]}
+fr.w.souvent: {gloss: ["often"]}
+fr.w.station: {gloss: ["station", "taxi rank"]}
+fr.w.suite: {gloss: ["rest", "what follows"], note: "Tout de suite = right away."}
+fr.w.suivez: {gloss: ["follow (with vous)"]}
+fr.w.sur: {gloss: ["on", "about"]}
+fr.w.sympas: {gloss: ["nice", "friendly"], note: "Informal, plural."}
+fr.w.sejour: {gloss: ["stay"]}
+fr.w.sur-2: {gloss: ["sure"], note: "Bien sûr = of course."}
+fr.w.taille: {gloss: ["size"]}
+fr.w.taper: {gloss: ["to type", "to enter"]}
+fr.w.tard: {gloss: ["late"], note: "Plus tard = later."}
+fr.w.te: {gloss: ["you", "yourself"], note: "Informal."}
+fr.w.technique: {gloss: ["technical"]}
+fr.w.ticket: {gloss: ["ticket"]}
+fr.w.toi: {gloss: ["you"], note: "Informal."}
+fr.w.ton: {gloss: ["your"], note: "Informal."}
+fr.w.tous: {gloss: ["all", "everyone"], note: "Bonjour à tous = hello everyone."}
+fr.w.travail: {gloss: ["work", "job"]}
+fr.w.travaille: {gloss: ["work", "works"]}
+fr.w.trop: {gloss: ["too", "too much"]}
+fr.w.tres: {gloss: ["very"]}
+fr.w.tutoie: {gloss: ["say \"tu\" to someone"], note: "On se tutoie ? = Shall we say \"tu\"?"}
+fr.w.va: {gloss: ["goes"], note: "Ça va = it's fine. Ça vous va ? = Does that suit you?"}
+fr.w.vacances: {gloss: ["holidays"]}
+fr.w.valable: {gloss: ["valid"]}
+fr.w.vas: {gloss: ["go (with tu)"]}
+fr.w.venez: {gloss: ["come (with vous)"]}
+fr.w.vente: {gloss: ["sales", "selling"]}
+fr.w.venu: {gloss: ["come"], note: "Merci d'être venu = thank you for coming."}
+fr.w.viens: {gloss: ["come (with je or tu)"]}
+fr.w.voir: {gloss: ["to see"]}
+fr.w.vois: {gloss: ["see (with je or tu)"], note: "Je vois = I see."}
+fr.w.voisin: {gloss: ["neighbour"]}
+fr.w.voulez: {gloss: ["want (with vous)"]}
+fr.w.voyage: {gloss: ["trip", "journey"], note: "Bon voyage = have a good trip."}
+fr.w.vraiment: {gloss: ["really"]}
+fr.w.y: {gloss: ["there", "it"], note: "Il y a = there is."}
+fr.w.a-2: {gloss: ["to", "at", "in"]}
+fr.w.ca: {gloss: ["that", "it"]}
+fr.w.echange: {gloss: ["exchange"]}
+fr.w.ecole: {gloss: ["school"]}
+fr.w.ecoute: {gloss: ["listen", "listens"], note: "Je vous écoute = how can I help?"}
+fr.w.equipe: {gloss: ["team"]}
+fr.w.etage: {gloss: ["floor (of a building)"]}
+fr.w.etait: {gloss: ["was"]}
+fr.w.etre: {gloss: ["to be"]}
+fr.w.aide-moi: {gloss: ["help me"], note: "Informal."}
+fr.w.allez-vous: {gloss: ["do you go"], note: "Comment allez-vous ? = How are you?"}
+fr.w.appelez-vous: {gloss: ["are you called"], note: "Comment vous appelez-vous ? = What is your name?"}
+fr.w.avez-vous: {gloss: ["do you have"], note: "A formal question."}
+fr.w.est-il: {gloss: ["is it", "is he"], note: "Quelle heure est-il ? = What time is it?"}
+fr.w.ils: {gloss: ["they"], note: "Masculine or mixed group."}
+fr.w.l-arret: {gloss: ["the stop"], note: "L'arrêt de bus = the bus stop."}
+fr.w.l-ecole: {gloss: ["the school"]}
+fr.w.l-aeroport: {gloss: ["the airport"]}
+fr.w.m-aider: {gloss: ["help me"], note: "Vous pouvez m'aider ? = Can you help me?"}
+fr.w.m-appelle: {gloss: ["am called"], note: "Je m'appelle = my name is."}
+fr.w.s-appelle: {gloss: ["is called"], note: "Il s'appelle Hugo = his name is Hugo."}
+fr.w.t-appelles: {gloss: ["are called"], note: "Tu t'appelles comment ? = What's your name?"}
+fr.w.n-aime: {gloss: ["don't like (with pas)"], note: "Je n'aime pas = I don't like."}
+fr.w.n-est: {gloss: ["isn't (with pas)"], note: "Ce n'est pas = it isn't."}
+fr.w.c-etait: {gloss: ["it was"]}
+fr.w.d-eau: {gloss: ["of water"], note: "Une carafe d'eau = a jug of water."}
+fr.w.d-ici: {gloss: ["from here"], note: "Loin d'ici = far from here."}
+fr.w.d-orange: {gloss: ["orange"], note: "Un jus d'orange = an orange juice."}
+fr.w.s-il: {gloss: ["if it", "if he"], note: "S'il vous plaît = please."}
+fr.w.plait: {gloss: ["pleases"], note: "S'il vous plaît = please."}
+fr.w.bientot: {gloss: ["soon"], note: "À bientôt = see you soon."}
+fr.w.bois: {gloss: ["drink (with je or tu)"]}
+fr.w.cherche: {gloss: ["look for", "looks for"], note: "Je cherche = I'm looking for."}
+fr.w.droit: {gloss: ["straight"], note: "Tout droit = straight ahead."}
+fr.w.droite: {gloss: ["right"], note: "À droite = on the right."}
+fr.w.gauche: {gloss: ["left"], note: "À gauche = on the left."}
+fr.w.es: {gloss: ["are (with tu)"], note: "Tu es = you are."}
+fr.w.etes: {gloss: ["are (with vous)"], note: "Vous êtes = you are."}
+fr.w.suis: {gloss: ["am"], note: "Je suis = I am."}
+fr.w.faim: {gloss: ["hunger"], note: "Avoir faim = to be hungry."}
+fr.w.soif: {gloss: ["thirst"], note: "Avoir soif = to be thirsty."}
+fr.w.journee: {gloss: ["day"], note: "Bonne journée = have a nice day."}
+fr.w.jus: {gloss: ["juice"]}
+fr.w.parle: {gloss: ["speak", "speaks"]}
+fr.w.peu: {gloss: ["little", "not much"], note: "Un peu = a little."}
+fr.w.pied: {gloss: ["foot"], note: "À pied = on foot."}
+fr.w.prends: {gloss: ["take (with je or tu)"]}
+fr.w.retard: {gloss: ["delay"], note: "En retard = late."}
+fr.w.revoir: {gloss: ["to see again"], note: "Au revoir = goodbye."}
+fr.w.rien: {gloss: ["nothing"], note: "De rien = you're welcome."}
+fr.w.vais: {gloss: ["go (with je)"], note: "Je vais = I go; I'm going."}
+fr.w.voudrais: {gloss: ["would like (with je)"], note: "Je voudrais = I would like."}
+fr.w.age: {gloss: ["age"], note: "Quel âge avez-vous ? = How old are you?"}
+fr.w.vingt-cinq: {gloss: ["twenty-five"]}

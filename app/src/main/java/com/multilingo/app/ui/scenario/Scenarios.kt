@@ -44,6 +44,7 @@ import com.multilingo.app.domain.MatchQuality
 import com.multilingo.app.domain.ScenarioLine
 import com.multilingo.app.domain.ScenarioScore
 import com.multilingo.app.domain.goalsInOrder
+import com.multilingo.app.domain.warmUp
 import com.multilingo.app.i18n.plural
 import com.multilingo.app.i18n.resolve
 import com.multilingo.app.ui.AppViewModel
@@ -61,6 +62,7 @@ import com.multilingo.app.ui.components.LazyScreen
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.ScrollScreen
 import com.multilingo.app.ui.home.openingMotion
+import com.multilingo.app.ui.lesson.TapWords
 import com.multilingo.app.ui.lesson.gradeNoteText
 import com.multilingo.app.ui.soft.ChatInput
 import com.multilingo.app.ui.soft.GuideNote
@@ -196,14 +198,43 @@ private fun Before(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onMode: (Boo
             SoftSegments(listOf(stringResource(R.string.scenario_scripted), stringResource(R.string.scenario_ai)), if (ai) 1 else 0, { onMode(it == 1) })
             Muted(stringResource(if (ai) R.string.scenario_ai_body else R.string.scenario_scripted_body))
         }
+        WarmUp(vm, sc)
         val words = sc.vocab.mapNotNull { a.vocab[it] }
         if (words.isNotEmpty()) {
             SoftHeading(stringResource(R.string.scenario_useful_words))
             SoftCard(gap = 0.dp, padding = Spacing.m) {
                 words.forEachIndexed { i, v ->
                     if (i > 0) HorizontalDivider(color = c.line)
-                    LinkRow(v.text, v.gloss.firstOrNull(), { onVocab(v.id) }, end = { HearButton(stringResource(R.string.a11y_hear, v.text), { vm.speakWord(v.text) }) })
+                    LinkRow(v.text, v.gloss.firstOrNull(), { onVocab(v.id) }, end = { HearButton(stringResource(R.string.a11y_hear, v.text), { vm.speak(v.text) }) })
                 }
+            }
+        }
+    }
+}
+
+/** Optional: hear the conversation's lines slowly before playing it, and say your answers aloud. Closed until asked for. */
+@Composable
+private fun WarmUp(vm: AppViewModel, sc: ScenarioPack) {
+    val c = LocalSoft.current
+    var open by rememberSaveable(sc.id) { mutableStateOf(false) }
+    val lines = remember(sc) { sc.warmUp() }
+    if (lines.isEmpty()) return
+    SoftCard(gap = Spacing.s) {
+        SoftHeading(stringResource(R.string.scenario_warmup))
+        Muted(stringResource(R.string.scenario_warmup_body))
+        if (!open) QuietButton(stringResource(R.string.scenario_warmup_open), { open = true }, Modifier.fillMaxWidth())
+        else lines.forEach { l ->
+            val who = l.by?.let { id -> sc.characters.firstOrNull { it.id == id }?.name ?: id } ?: stringResource(R.string.scenario_warmup_you)
+            SoftRow(gap = Spacing.s) {
+                Column(Modifier.weight(1f)) {
+                    Text(who, style = SoftType.label, color = if (l.by == null) c.accent else c.muted)
+                    Text(l.text, style = SoftType.strong, color = c.text)
+                    l.translation?.let { Muted(it) }
+                }
+                // Slowly, in the voice of whoever says it; the learner's own lines in the lesson narrator's voice.
+                HearButton(stringResource(R.string.a11y_hear, l.text), {
+                    if (l.by != null) vm.say(vm.roles.castFor(sc.id, l.by), l.text, slow = true) else vm.speak(l.text)
+                })
             }
         }
     }
@@ -251,7 +282,7 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
             if (small) item { Scene(vm, sc, met, finished, ai) }
             if (!ai) items(lines) { line ->
                 when (line) {
-                    is ScenarioLine.Character -> Said(castOf(line.characterId), names[line.characterId], line.text, if (showTr) line.translation else null) { vm.speakLine(sc.id, line.characterId, line.text) }
+                    is ScenarioLine.Character -> Said(castOf(line.characterId), names[line.characterId], line.text, if (showTr) line.translation else null, vm) { vm.speakLine(sc.id, line.characterId, line.text) }
                     is ScenarioLine.Learner -> Mine(line.text, when (line.quality) {
                         MatchQuality.EXACT -> null
                         MatchQuality.CLOSE -> gradeNoteText(line.note, line.suggestion.orEmpty())
@@ -261,11 +292,11 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
                 }
             } else {
                 val first = sc.turns.getValue(sc.start)
-                item { Said(castOf(first.by), names[first.by], first.say, if (showTr) first.tr else null) { vm.speakTutor(first.say) } }
+                item { Said(castOf(first.by), names[first.by], first.say, if (showTr) first.tr else null, vm) { vm.speakTutor(first.say) } }
                 items(vm.aiScenarioLines) { l: ChatLine -> AiLine(vm, l, names[sc.characters.first().id].orEmpty(), castOf(sc.characters.first().id)) }
                 if (vm.aiBusy) item { Muted(stringResource(R.string.ai_writing), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
             }
-            if (finished) item { Finished(s.score(), sc.reviewNote) }
+            if (finished) item { Finished(vm, s.score(), s.toPractise, sc.reviewNote) }
         }
         Column(Modifier.imePadding().padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             if (finished) {
@@ -305,12 +336,13 @@ private fun Scene(vm: AppViewModel, sc: ScenarioPack, met: Set<String>, finished
 }
 
 @Composable
-private fun Said(look: Look?, who: String?, text: String, translation: String?, onHear: () -> Unit) = SoftBubble(false, portrait = look?.let { { Face(it) } }) {
+private fun Said(look: Look?, who: String?, text: String, translation: String?, tap: AppViewModel? = null, onHear: () -> Unit) = SoftBubble(false, portrait = look?.let { { Face(it) } }) {
     val c = LocalSoft.current
     who?.let { Text(it, style = SoftType.label, color = c.muted) }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Column(Modifier.weight(1f, fill = false)) {
-            Text(text, style = SoftType.body, color = c.text)
+            // Scripted lines are French; AI replies may mix in English, so they stay plain text.
+            if (tap != null) TapWords(tap, text, SoftType.body, fit = false) else Text(text, style = SoftType.body, color = c.text)
             translation?.let { Muted(it) }
         }
         HearButton(stringResource(R.string.a11y_hear, text), onHear)
@@ -344,13 +376,27 @@ internal fun Trouble(text: String) = Text(text, Modifier.fillMaxWidth().clip(Rou
     .semantics { liveRegion = LiveRegionMode.Polite }, style = SoftType.small, color = LocalSoft.current.danger)
 
 @Composable
-private fun Finished(score: ScenarioScore, note: String?) {
+private fun Finished(vm: AppViewModel, score: ScenarioScore, practise: List<String>, note: String?) {
     val c = LocalSoft.current
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.card)).background(c.doneSoft).padding(Spacing.l).semantics { liveRegion = LiveRegionMode.Polite },
         verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Text(stringResource(R.string.scenario_complete), style = SoftType.heading, color = c.onDoneSoft)
         Stars(score.stars, "")
         Text(stringResource(R.string.scenario_score, score.percent, score.objectivesMet, score.objectivesTotal, score.hintsUsed), style = SoftType.body, color = c.onDoneSoft)
+        if (score.turns > 0) Text(stringResource(R.string.scenario_first_try, score.firstTryTurns, score.turns), style = SoftType.body, color = c.onDoneSoft)
+        if (practise.isNotEmpty()) {
+            Text(stringResource(R.string.scenario_to_practise), style = SoftType.strong, color = c.onDoneSoft)
+            practise.forEach { p -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Text(p, Modifier.weight(1f), style = SoftType.body, color = c.onDoneSoft)
+                HearButton(stringResource(R.string.a11y_hear, p), { vm.speak(p) })
+            } }
+        }
+        // What to do next, from how it went.
+        Text(stringResource(when {
+            practise.isNotEmpty() -> R.string.scenario_next_practise
+            score.hintsUsed > 0 -> R.string.scenario_next_no_hints
+            else -> R.string.scenario_next_well_done
+        }), style = SoftType.small, color = c.onDoneSoft)
         note?.let { Text(it, style = SoftType.small, color = c.onDoneSoft) }
     }
 }

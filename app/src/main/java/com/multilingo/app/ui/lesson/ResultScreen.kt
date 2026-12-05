@@ -1,7 +1,5 @@
 package com.multilingo.app.ui.lesson
 
-import com.multilingo.app.domain.LearnerStats
-import com.multilingo.app.domain.Achievements
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -32,7 +30,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -65,10 +62,8 @@ import com.multilingo.app.data.Sentence
 import com.multilingo.app.data.Word
 import com.multilingo.app.domain.UserAnswer
 import com.multilingo.app.domain.CourseMap
-import com.multilingo.app.domain.CourseState
 import com.multilingo.app.domain.PathNews
 import com.multilingo.app.domain.StepStatus
-import com.multilingo.app.domain.Progression
 import com.multilingo.app.domain.SessionKind
 import com.multilingo.app.i18n.plural
 import com.multilingo.app.ui.AppViewModel
@@ -86,7 +81,6 @@ import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftButton
 import com.multilingo.app.ui.soft.SoftCard
 import com.multilingo.app.ui.soft.SoftHeading
-import com.multilingo.app.ui.soft.SoftProgress
 import com.multilingo.app.ui.soft.SoftRing
 import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.soft.UnitSegments
@@ -101,12 +95,17 @@ import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.components.Confetti
 import com.multilingo.app.ui.components.GrowingFlame
 
-/** The pages after a session: the result always, then only what there is something to say about. */
-enum class RewardPage { RESULT, LEVEL, MILESTONES }
+/** The pages after a session, one message each: the result always, then only what just happened. */
+enum class RewardPage { RESULT, UNIT, LEVEL, GOAL, MILESTONES }
 
-fun rewardPages(s: ResultSummary): List<RewardPage> = buildList {
+fun rewardPages(s: ResultSummary, levels: List<LevelPack>): List<RewardPage> = buildList {
     add(RewardPage.RESULT)
-    if (!s.partial && s.level != null && s.levelTestPassed != false) add(RewardPage.LEVEL)
+    if (!s.partial) when (CourseMap.news(levels, s.before, s.after)) {
+        is PathNews.LevelDone -> add(RewardPage.LEVEL)
+        is PathNews.UnitDone -> add(RewardPage.UNIT)
+        null -> {}
+    }
+    if (s.goalJustReached) add(RewardPage.GOAL)
     if (s.streakExtended || s.achievements.isNotEmpty()) add(RewardPage.MILESTONES)
 }
 
@@ -117,7 +116,8 @@ fun rewardPages(s: ResultSummary): List<RewardPage> = buildList {
 @Composable
 fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onPractise: () -> Unit, onNextPart: () -> Unit) = SoftLayer(vm.profile.settings) {
     val c = LocalSoft.current
-    val pages = remember(summary) { rewardPages(summary) }
+    val levels = vm.active?.levels.orEmpty()
+    val pages = remember(summary) { rewardPages(summary, levels) }
     var at by rememberSaveable { mutableIntStateOf(0) }
     val offer = if (summary.practised == null) summary.result.questionsToPractise else 0
     val page = pages[at.coerceIn(pages.indices)]
@@ -139,7 +139,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
         when (page) {
             RewardPage.LEVEL -> if (summary.levelTestPassed == true) vm.cue(Cue.LEVEL)
             RewardPage.MILESTONES -> if (summary.streakExtended) vm.cue(Cue.STREAK)
-            RewardPage.RESULT -> {}
+            else -> {}
         }
         burst = at
     }
@@ -162,7 +162,8 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                 ) {
                     when (shown) {
                         RewardPage.RESULT -> ResultPage(summary, vm.active?.course, vm.totalXp)
-                        RewardPage.LEVEL -> vm.active?.levels?.let { all -> all.firstOrNull { it.ordinal == summary.level }?.let { l -> LevelPage(summary, all, l, vm.progression, vm.stats()) } }
+                        RewardPage.UNIT, RewardPage.LEVEL -> ProgressPage(summary, levels)
+                        RewardPage.GOAL -> GoalPage(summary)
                         RewardPage.MILESTONES -> MilestonePage(summary)
                     }
                 }
@@ -191,6 +192,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
 /** How many pieces of confetti a page throws: more for a perfect lesson and a passed level, none for a part or a weak result. */
 internal fun confetti(s: ResultSummary, page: RewardPage): Int = when {
     page == RewardPage.LEVEL -> if (s.levelTestPassed == true) 140 else 0
+    page == RewardPage.UNIT -> 60
     page != RewardPage.RESULT || s.partial || s.levelTestPassed == false -> 0
     s.result.accuracy >= 100 -> 110
     s.result.accuracy >= 70 -> 50
@@ -225,7 +227,7 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
     val c = LocalSoft.current
     val r = s.result
     val good = r.accuracy >= 70
-    Buddy(Modifier.size(150.dp), if (good) BuddyMood.HAPPY else BuddyMood.ENCOURAGING, if (good) BuddyAnim.CHEER else BuddyAnim.IDLE, greeting())
+    Buddy(Modifier.size(120.dp), if (good) BuddyMood.HAPPY else BuddyMood.ENCOURAGING, if (good) BuddyAnim.CHEER else BuddyAnim.IDLE, greeting())
     Title(
         when {
             s.levelTestPassed == true -> stringResource(R.string.result_test_passed)
@@ -238,15 +240,7 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
         },
     )
     (s.testLevel?.let { stringResource(R.string.home_level_test, it) } ?: s.title)?.let { Muted(it) }
-    Text(
-        when {
-            s.levelTestPassed == false -> stringResource(R.string.result_pass_mark, s.passMark ?: 0)
-            r.accuracy == 100 -> stringResource(R.string.reward_perfect)
-            good -> stringResource(R.string.reward_good)
-            else -> stringResource(R.string.reward_keep_going)
-        },
-        style = SoftType.body, color = c.muted, textAlign = TextAlign.Center,
-    )
+    if (s.levelTestPassed == false) Text(stringResource(R.string.result_pass_mark, s.passMark ?: 0), style = SoftType.body, color = c.muted, textAlign = TextAlign.Center)
     // Back from mistake practice: nothing was earned, so nothing counts up again.
     val shown = arrived() || s.practised != null
     val xp by animateIntAsState(if (shown) s.xp else 0, if (LocalReduceMotion.current) snap() else tween(700), label = "xp")
@@ -268,32 +262,27 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
         }
         if (s.parts > 1) PartSteps(s.parts, (0 until s.part).toSet(), if (s.partial) s.part else null)
         if (s.partial) Muted(stringResource(R.string.part_xp_later))
-        if (s.goalXp > 0 && !s.partial) {
-            val before = (s.todayXp - s.xp).toFloat() / s.goalXp
-            SoftProgress(if (shown) s.todayXp.toFloat() / s.goalXp else before, color = c.warm)
-            Text(stringResource(if (s.goalJustReached) R.string.home_goal_reached else R.string.reward_today, s.todayXp, s.goalXp), style = SoftType.label,
-                color = if (s.goalJustReached) c.done else c.muted)
-        }
     }
-    if (r.bestCombo >= 3) Muted(stringResource(R.string.result_combo, r.bestCombo))
-    if (r.mistakes.isNotEmpty() && course != null) SoftCard(gap = Spacing.s) {
-        SoftHeading(stringResource(R.string.result_mistakes))
-        r.mistakes.forEach { m ->
-            val refs = (m.answer as? UserAnswer.MatchResult)?.mismatchedRefs ?: m.exercise.items
-            refs.forEach { ref ->
-                val (target, native) = when (val item = course.resolve(ref)) { is Word -> item.target to item.native; is Sentence -> item.target to item.native; else -> return@forEach }
-                Column(Modifier.fillMaxWidth()) {
-                    Text(target, style = SoftType.strong, color = c.text)
-                    Muted(native)
-                    answerText(m.exercise, m.answer)?.let { Muted(stringResource(R.string.result_you_answered, it)) }
+    // The mistakes are there when wanted, folded away otherwise.
+    if (r.mistakes.isNotEmpty() && course != null) {
+        var open by rememberSaveable { mutableStateOf(false) }
+        QuietButton(if (open) stringResource(R.string.result_hide_mistakes) else plural(R.plurals.result_show_mistakes, r.mistakes.size, r.mistakes.size),
+            { open = !open }, Modifier.fillMaxWidth())
+        if (open) SoftCard(gap = Spacing.s) {
+            SoftHeading(stringResource(R.string.result_mistakes))
+            r.mistakes.forEach { m ->
+                val refs = (m.answer as? UserAnswer.MatchResult)?.mismatchedRefs ?: m.exercise.items
+                refs.forEach { ref ->
+                    val (target, native) = when (val item = course.resolve(ref)) { is Word -> item.target to item.native; is Sentence -> item.target to item.native; else -> return@forEach }
+                    Column(Modifier.fillMaxWidth()) {
+                        Text(target, style = SoftType.strong, color = c.text)
+                        Muted(native)
+                        answerText(m.exercise, m.answer)?.let { Muted(stringResource(R.string.result_you_answered, it)) }
+                    }
                 }
             }
         }
-        HorizontalDivider(color = c.line)
-        val p = s.practised
-        Text(if (p == null) stringResource(R.string.result_practise_question) else plural(R.plurals.result_practised, p.second, p.second, p.first, r.accuracy),
-            style = SoftType.strong, color = if (p == null) c.text else c.accent)
-        if (r.missed.isNotEmpty()) Muted(plural(R.plurals.result_missed, r.missed.size, r.missed.size))
+        s.practised?.let { p -> Text(plural(R.plurals.result_practised, p.second, p.second, p.first, r.accuracy), style = SoftType.strong, color = c.accent, textAlign = TextAlign.Center) }
     }
 }
 
@@ -306,66 +295,38 @@ private fun Figure(value: String, label: String, color: Color, modifier: Modifie
     }
 }
 
+/** A unit or a level just finished: it fills up, then says what comes next. Nothing else. */
 @Composable
-private fun LevelPage(s: ResultSummary, levels: List<LevelPack>, level: LevelPack, prog: Progression?, stats: LearnerStats) {
+private fun ProgressPage(s: ResultSummary, levels: List<LevelPack>) {
     val c = LocalSoft.current
+    val news = remember(s) { CourseMap.news(levels, s.before, s.after) } ?: return
+    val level = when (news) { is PathNews.LevelDone -> news.level; is PathNews.UnitDone -> news.level }
     val shown = arrived()
     val st = if (shown) s.after else s.before
-    fun done(i: Int, of: CourseState) = level.units[i].lessons.count { it.id in of.completedLessons }
-    val lessons = level.units.flatMap { it.lessons }
-    val unit = level.units.indices.firstOrNull { i -> done(i, s.before) != done(i, s.after) }
-    val part = prog?.levelProgress(level.ordinal, st) ?: 0f
-    val news = remember(s) { CourseMap.news(levels, s.before, s.after) }
-    val levelDone = news as? PathNews.LevelDone
-    if (levelDone != null) Buddy(Modifier.size(120.dp), anim = BuddyAnim.CHEER, playing = greeting())
-    Title(if (levelDone != null) newsTitle(levelDone) else stringResource(R.string.reward_level_heading))
-    SoftRing(part, size = (if (levelDone != null) 96.dp else 132.dp).withText(), stroke = 10.dp, color = if (part >= 1f) c.done else c.accent) {
-        Text(stringResource(R.string.result_percent_value, (part * 100).toInt()), style = SoftType.learn, color = c.text)
-    }
-    SoftCard {
-        Text(stringResource(R.string.reward_level, level.ordinal, level.title), style = SoftType.heading, color = c.text)
-        val label = plural(R.plurals.a11y_progress_percent, (part * 100).toInt(), (part * 100).toInt())
-        UnitSegments(level.units.indices.map { i -> done(i, st).toFloat() / level.units[i].lessons.size.coerceAtLeast(1) }, level.units.map { it.lessons.size }, label)
-        unit?.let { i ->
-            val n = done(i, s.after)
-            val total = level.units[i].lessons.size
-            SoftRow {
-                // The unit fills, then becomes a check.
-                val unitNow = done(i, st)
-                (if (unitNow == total) StepStatus.DONE else StepStatus.CURRENT).Marker(i + 1, unitNow.toFloat() / total.coerceAtLeast(1), 36.dp)
-                Text(if (n == total) stringResource(R.string.reward_unit_complete, level.units[i].title) else stringResource(R.string.reward_unit_progress, level.units[i].title, n, total, n * 100 / total),
-                    Modifier.weight(1f), style = SoftType.strong, color = if (n == total) c.done else c.text)
-            }
-        }
-        val left = lessons.count { it.id !in s.after.completedLessons }
-        val tested = level.ordinal in s.after.passedLevelTests
-        if (left > 0) {
-            lessons.first { it.id !in s.after.completedLessons }.title?.let { Text(stringResource(R.string.reward_next, it), style = SoftType.body, color = c.accent) }
-            if (!tested) Muted(plural(R.plurals.reward_lessons_left, left, left))
-        } else if (!tested) Text(stringResource(R.string.reward_next_test), style = SoftType.body, color = c.accent)
-        // What finishing this level opens: the next level, still locked, and exactly what it takes.
-        if (!tested) levels.firstOrNull { it.ordinal == level.ordinal + 1 }?.let { nextLevel ->
-            HorizontalDivider(color = c.line)
-            SoftRow {
-                StepStatus.LOCKED.Marker(nextLevel.ordinal, 0f, 36.dp)
-                Text(if (left > 0) plural(R.plurals.reward_unlock_after, left, nextLevel.ordinal, nextLevel.title, left)
-                    else stringResource(R.string.reward_unlock_test, nextLevel.ordinal, nextLevel.title), Modifier.weight(1f), style = SoftType.body, color = c.text)
-            }
-        }
+    fun done(i: Int) = level.units[i].lessons.count { it.id in st.completedLessons }
+    Buddy(Modifier.size(120.dp), anim = BuddyAnim.CHEER, playing = greeting())
+    Title(newsTitle(news))
+    // "Level 1 is complete" already names the level: only its title follows.
+    Text(if (news is PathNews.LevelDone) level.title else stringResource(R.string.reward_level, level.ordinal, level.title), style = SoftType.strong, color = c.muted, textAlign = TextAlign.Center)
+    val share = level.units.indices.map { i -> done(i).toFloat() / level.units[i].lessons.size.coerceAtLeast(1) }
+    val percent = (share.zip(level.units) { f, u -> f * u.lessons.size }.sum() * 100 / level.units.sumOf { it.lessons.size }.coerceAtLeast(1)).toInt()
+    UnitSegments(share, level.units.map { it.lessons.size }, plural(R.plurals.a11y_progress_percent, percent, percent))
+    SoftRow {
         // A passed test opens the next level: its lock turns into its number.
-        if (levelDone != null) SoftRow {
-            levelDone.opened?.let { (if (shown) StepStatus.OPEN else StepStatus.LOCKED).Marker(it.ordinal, 0f, 36.dp) }
-            Text(newsNext(levelDone), Modifier.weight(1f), style = SoftType.strong, color = c.accent)
-        }
+        (news as? PathNews.LevelDone)?.opened?.let { (if (shown) StepStatus.OPEN else StepStatus.LOCKED).Marker(it.ordinal, 0f, 36.dp) }
+        Text(newsNext(news), Modifier.weight(1f), style = SoftType.strong, color = c.accent, textAlign = TextAlign.Center)
     }
-    Achievements.next(stats)?.let { a -> SoftCard(gap = Spacing.s) {
-        SoftRow {
-            Icon(painterResource(R.drawable.ic_star), null, Modifier.size(24.dp), tint = c.guide)
-            Text(stringResource(R.string.reward_next_achievement, stringResource(achievementTitle(a.id))), Modifier.weight(1f), style = SoftType.strong, color = c.text)
-        }
-        SoftProgress(a.progress(stats).toFloat() / a.target, color = c.guide)
-        Muted(stringResource(R.string.reward_achievement_progress, a.progress(stats), a.target))
-    } }
+}
+
+/** Today's goal was reached by this session. */
+@Composable
+private fun GoalPage(s: ResultSummary) {
+    val c = LocalSoft.current
+    SoftRing(if (arrived()) 1f else ((s.todayXp - s.xp).toFloat() / s.goalXp.coerceAtLeast(1)).coerceIn(0f, 1f), size = 132.dp.withText(), stroke = 10.dp, color = c.done) {
+        Text(stringResource(R.string.result_percent_value, 100), style = SoftType.learn, color = c.done)
+    }
+    Title(stringResource(R.string.goal_done_title))
+    Muted(stringResource(R.string.goal_xp_today, s.todayXp))
 }
 
 @Composable

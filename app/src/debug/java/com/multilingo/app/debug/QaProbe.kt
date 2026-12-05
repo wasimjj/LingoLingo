@@ -86,6 +86,9 @@ class QaProbe : ContentProvider() {
             PrefsTokenStore(ctx).save(Session("qa", "qa@qa.example.com", "qa", "QA", "t", "t")) // the stub server of stability.py
             put("pref", "profile", JSONObject().put("name", "QA").put("onboarded", true).put("active_course", "fr"))
         }
+        // The achievements this history has earned, as a real learner would hold them: the first lesson then unlocks only what is new.
+        val repo = com.multilingo.app.data.records.ProgressRepo(store)
+        com.multilingo.app.domain.Achievements.newlyUnlocked(repo.stats(), repo.achievements()).forEach { repo.unlockAchievement(it.id) }
         Log.i("QaStall", "seeded ${items.size} items")
     }
 

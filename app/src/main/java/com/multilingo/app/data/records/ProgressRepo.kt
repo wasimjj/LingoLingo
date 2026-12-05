@@ -121,7 +121,9 @@ class ProgressRepo(
     fun saveSrs(courseId: String, card: SrsCard) {
         val key = "$courseId|${card.itemId}"
         // Once learned, a word stays learned: a wrong answer restarts its reviews (reps = 0) but must not lower "words learned".
-        val learned = card.reps >= LEARNED_REPS || store.get("srs", key)?.data?.optBoolean("learned") == true
+        // A record saved before "learned" existed still counts by its reps.
+        val old = store.get("srs", key)?.data
+        val learned = card.reps >= LEARNED_REPS || old != null && (old.optBoolean("learned") || old.optInt("reps") >= LEARNED_REPS)
         write("srs", key, JSONObject().put("interval", card.intervalDays).put("ease", card.ease).put("reps", card.reps)
             .put("lapses", card.lapses).put("due", card.due.toString()).put("learned", learned).apply { card.lastReview?.let { put("last", it.toString()) } })
     }

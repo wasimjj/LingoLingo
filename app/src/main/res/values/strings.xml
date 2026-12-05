@@ -101,9 +101,9 @@
     <string name="home_greeting_named">Hi, %1$s!</string>
     <string name="home_greeting">Welcome back!</string>
     <string name="home_course_picker">%1$s %2$s  ▾</string>
-    <string name="home_goal_reached">Daily goal reached! 🎯</string>
     <string name="home_goal_today">Today\'s goal</string>
     <string name="goal_xp_of">%1$d of %2$d XP</string>
+    <string name="goal_xp_today">%1$d XP today</string>
     <string name="goal_title">Daily goal</string>
     <string name="goal_today">Today</string>
     <string name="goal_resets">Starts again tomorrow</string>
@@ -153,7 +153,6 @@
     <string name="goal_continue">Continue: %1$s</string>
     <string name="goal_continue_optional">Keep going: %1$s</string>
     <string name="goal_take_test">Take the level test</string>
-    <string name="home_details">See how it counts</string>
     <plurals name="home_review_count">
         <item quantity="one">Review %1$d word or phrase</item>
         <item quantity="other">Review %1$d words and phrases</item>
@@ -168,22 +167,9 @@
     <string name="home_course_done">🏆 You\'ve finished every level available so far.</string>
     <string name="home_course_done_body">Keep your memory fresh with daily reviews and scenarios.</string>
     <string name="home_daily_review">Daily review</string>
-    <plurals name="home_due">
-        <item quantity="one">%1$d word or phrase is ready to review, timed so you don\'t forget it.</item>
-        <item quantity="other">%1$d words and phrases are ready to review, timed so you don\'t forget them.</item>
-    </plurals>
-    <string name="home_review_now">Review now</string>
+    <string name="home_review_short">Review · %1$d</string>
+    <string name="home_mistakes_short">Mistakes · %1$d</string>
     <string name="home_nothing_due">Nothing to review right now. Items you learn come back here just before you\'d forget them.</string>
-    <string name="home_mistakes">Mistake notebook</string>
-    <plurals name="home_mistakes_count">
-        <item quantity="one">%1$d item to practise. Answer it right to clear it.</item>
-        <item quantity="other">%1$d items to practise. Answer them right to clear them.</item>
-    </plurals>
-    <string name="home_mistake_line">• %1$s  ×%2$d</string>
-    <string name="home_practise_mistakes">Practise mistakes</string>
-    <string name="home_try_conversation">Try a real conversation</string>
-    <string name="home_ask_tutor">Ask your AI tutor</string>
-    <string name="home_ask_tutor_body">Questions about grammar, words or culture? Practise a free conversation.</string>
 
     <!-- Learning path and level -->
     <string name="path_title">Your path</string>
@@ -292,7 +278,6 @@
     <string name="lesson_next">Next lesson: %1$s</string>
     <string name="part_xp_later">The XP comes when the whole lesson is complete. Finished parts are saved.</string>
     <string name="vocab_narrator">Spoken by %1$s (AI-made voice)</string>
-    <string name="lesson_slower">Slower</string>
     <string name="lesson_where">%1$s · lesson %2$d of %3$d</string>
     <string name="lesson_before">Before you start</string>
     <string name="lesson_before_learn">Listen to each word once. You will meet them all in a moment.</string>
@@ -353,6 +338,25 @@
     <string name="speak_mic_off_body">To speak your answers, open Settings, then Permissions, then Microphone, and choose “Allow only while using the app”. Or tap “Can\'t speak now” to skip without a mistake.</string>
     <string name="speak_open_settings">Open settings</string>
     <string name="speak_get_ready">Get ready…</string>
+    <string name="scenario_warmup">Warm up (optional)</string>
+    <string name="scenario_warmup_body">Hear the conversation slowly first. Say your lines aloud after the voice.</string>
+    <string name="scenario_warmup_open">Show the lines</string>
+    <string name="scenario_warmup_you">You</string>
+    <string name="scenario_first_try">Right on the first try: %1$d of %2$d answers</string>
+    <string name="scenario_to_practise">To practise</string>
+    <string name="scenario_next_practise">Next: hear these phrases, then play the conversation again.</string>
+    <string name="scenario_next_no_hints">Next: play it again without hints.</string>
+    <string name="scenario_next_well_done">Well done. Next: try another conversation or the AI version.</string>
+    <string name="speak_self">Record and listen to yourself</string>
+    <string name="speak_self_recording">Recording… say the sentence</string>
+    <string name="speak_self_playing">Playing your recording…</string>
+    <string name="speak_self_private">Your recording stays on this phone and is deleted after it plays.</string>
+    <string name="speak_self_failed">Nothing was recorded. Speak a little closer to the phone and try again.</string>
+    <string name="speak_words_all">The phone heard every word.</string>
+    <string name="speak_words_title">Words to practise</string>
+    <string name="speak_words_body">The underlined words were heard differently. Tap a word to hear it slowly, then say it the same way.</string>
+    <string name="a11y_word_heard">%1$s, heard. Tap to hear it.</string>
+    <string name="a11y_word_practise">%1$s, to practise. Tap to hear it.</string>
     <string name="speak_listening">Listening… speak now</string>
     <string name="speak_stop">Done</string>
     <string name="speak_thinking">Working out what you said…</string>
@@ -379,27 +383,10 @@
     <string name="result_practice_complete">Practice complete!</string>
     <string name="memory_learning">Learning</string>
     <string name="memory_learned">Learned</string>
-    <string name="reward_perfect">Every answer right the first time.</string>
-    <string name="reward_good">Well done. You got most of it right.</string>
-    <string name="reward_keep_going">You kept going. The words you missed will come back soon.</string>
-    <string name="reward_today">%1$d of %2$d XP today</string>
     <string name="reward_level">Level %1$d · %2$s</string>
-    <string name="reward_level_heading">Your progress</string>
     <string name="reward_unit_complete">“%1$s” complete</string>
-    <string name="reward_unit_progress">%1$s: %2$d of %3$d lessons · %4$d%%</string>
-    <plurals name="reward_unlock_after">
-        <item quantity="one">Level %1$d · %2$s opens after %3$d more lesson and the level test</item>
-        <item quantity="other">Level %1$d · %2$s opens after %3$d more lessons and the level test</item>
-    </plurals>
-    <string name="reward_unlock_test">Level %1$d · %2$s opens when you pass the level test</string>
-    <string name="reward_next_achievement">Next achievement: %1$s</string>
-    <string name="reward_achievement_progress">%1$d of %2$d</string>
     <string name="reward_next">Next: %1$s</string>
     <string name="reward_next_test">Next: the level test</string>
-    <plurals name="reward_lessons_left">
-        <item quantity="one">%1$d lesson left, then the level test</item>
-        <item quantity="other">%1$d lessons left, then the level test</item>
-    </plurals>
     <string name="reward_milestones">New milestones</string>
     <string name="result_accuracy">Accuracy</string>
     <string name="result_time">Time</string>
@@ -407,7 +394,6 @@
     <string name="result_xp_total">Total: %1$d XP</string>
     <string name="result_xp_already">You already earned the XP for this lesson.</string>
     <string name="result_percent_value">%1$d%%</string>
-    <string name="result_combo">Best combo: %1$d in a row 🔥</string>
     <plurals name="result_streak">
         <item quantity="one">%1$d day streak!</item>
         <item quantity="other">%1$d day streak!</item>
@@ -418,18 +404,18 @@
     </plurals>
     <string name="result_freeze_earned">You earned a streak freeze! ❄️</string>
     <string name="result_come_back">Come back tomorrow to keep it going.</string>
-    <plurals name="result_missed">
-        <item quantity="one">%1$d item added to your Review list.</item>
-        <item quantity="other">%1$d items added to your Review list.</item>
-    </plurals>
     <string name="result_pass_mark">You need %1$d%% to pass. Review the level and try again — there\'s no limit.</string>
     <plurals name="result_new_achievements">
         <item quantity="one">🏅 New achievement!</item>
         <item quantity="other">🏅 New achievements!</item>
     </plurals>
+    <plurals name="result_show_mistakes">
+        <item quantity="one">See %1$d mistake</item>
+        <item quantity="other">See %1$d mistakes</item>
+    </plurals>
+    <string name="result_hide_mistakes">Hide mistakes</string>
     <string name="result_mistakes">Answered wrong the first time</string>
     <string name="result_you_answered">You answered: %1$s</string>
-    <string name="result_practise_question">Would you like to practise your mistakes?</string>
     <plurals name="result_practise">
         <item quantity="one">Practise %1$d mistake</item>
         <item quantity="other">Practise %1$d mistakes</item>
@@ -443,6 +429,11 @@
     <string name="vocab_word">Word</string>
     <string name="vocab_missing">This word isn\'t in the course.</string>
     <string name="vocab_draft">draft content</string>
+    <string name="tip_hold_title">Not sure what a word means?</string>
+    <string name="tip_hold_body">Tap a tile to use it. Press and hold a tile to see what it means and hear it.</string>
+    <string name="a11y_word_meaning">show meaning</string>
+    <string name="word_form_of">A form of %1$s</string>
+    <string name="word_draft">This meaning is a draft and has not been checked yet.</string>
     <string name="vocab_also">Also: %1$s</string>
     <string name="vocab_guide_for">Guide for %1$s speakers</string>
     <string name="vocab_not_available">Not available yet</string>

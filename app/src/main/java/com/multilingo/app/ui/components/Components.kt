@@ -8,6 +8,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -97,6 +98,7 @@ fun ChunkyButton(
 enum class OptionState { IDLE, SELECTED, CORRECT, WRONG, DISABLED }
 
 /** A selectable card used for multiple choice and tiles. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class) // combinedClickable, stable in later Compose
 @Composable
 fun OptionCard(
     state: OptionState,
@@ -104,6 +106,8 @@ fun OptionCard(
     modifier: Modifier = Modifier,
     role: Role = Role.RadioButton,
     contentPadding: PaddingValues = PaddingValues(16.dp),
+    onLongClick: (() -> Unit)? = null,
+    onLongClickLabel: String? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -120,7 +124,7 @@ fun OptionCard(
         modifier
             .heightIn(min = 48.dp)
             .then(if (state == OptionState.IDLE) Modifier.raised(14.dp, 3.dp) else Modifier.clip(shape).background(bg).border(BorderStroke(2.dp, border), shape))
-            .clickable(enabled = state != OptionState.DISABLED, role = role, onClick = onClick)
+            .combinedClickable(enabled = state != OptionState.DISABLED, role = role, onLongClickLabel = onLongClickLabel, onLongClick = onLongClick, onClick = onClick)
             .padding(contentPadding),
         contentAlignment = Alignment.Center, propagateMinConstraints = true,
     ) {

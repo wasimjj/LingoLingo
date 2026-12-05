@@ -43,6 +43,7 @@ import com.multilingo.app.ui.home.HomeDashboard
 import com.multilingo.app.ui.home.SettingsScreen
 import com.multilingo.app.ui.learn.LevelScreen
 import com.multilingo.app.ui.learn.PathScreen
+import com.multilingo.app.ui.lesson.WordSheet
 import com.multilingo.app.ui.lesson.LessonScreen
 import com.multilingo.app.ui.lesson.ResultScreen
 import com.multilingo.app.ui.me.MeScreen
@@ -114,6 +115,7 @@ private fun MainNav(vm: AppViewModel) {
     val leaveSession: () -> Unit = { nav.popBackStack(Routes.SESSION, inclusive = true) }
     val startSession: (Boolean) -> Unit = { started -> if (started) nav.navigate(Routes.SESSION) { launchSingleTop = true } }
 
+    WordSheet(vm)
     Scaffold(bottomBar = {
         if (showBar) NavigationBar {
             tabs.forEach { t ->
@@ -132,7 +134,7 @@ private fun MainNav(vm: AppViewModel) {
     }) { padding ->
         NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.padding(padding).consumeWindowInsets(padding),
             enterTransition = { fade.first }, exitTransition = { fade.second }, popEnterTransition = { fade.first }, popExitTransition = { fade.second }) {
-            composable(Routes.HOME) { HomeDashboard(vm, go, startSession, onTab = { nav.switchTab(it) }) }
+            composable(Routes.HOME) { HomeDashboard(vm, go, startSession) }
             composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, startSession = startSession) }
             composable(Routes.LEVEL) { e ->
                 val n = e.arguments?.getString("n")?.toIntOrNull() ?: 1

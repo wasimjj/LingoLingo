@@ -91,7 +91,7 @@ private fun Outcomes(outcomes: List<Outcome>) = outcomes.forEach { o ->
     }
 }
 
-private fun kindName(k: LessonKind) = when (k) {
+internal fun kindName(k: LessonKind) = when (k) {
     LessonKind.LEARN -> R.string.kind_learn; LessonKind.PRACTICE -> R.string.kind_practice; LessonKind.LISTENING -> R.string.kind_listening
     LessonKind.SPEAKING -> R.string.kind_speaking; LessonKind.REVIEW -> R.string.kind_review; LessonKind.CHECKPOINT -> R.string.kind_checkpoint
 }

@@ -1,0 +1,419 @@
+# Small words and phrases that are not taught as vocabulary, so a tap in any French sentence can still explain them.
+# French only (forms, IPA, dictionary form); meanings are in i18n/<lang>/words.yaml. Drafted by AI: not yet reviewed.
+# A taught vocabulary item with the same spelling always wins over an entry here.
+- {id: "fr.w.c-elided", text: "c'", ipa: "s", of: "ce", review: "draft_ai"}
+- {id: "fr.w.d-elided", text: "d'", ipa: "d", of: "de", review: "draft_ai"}
+- {id: "fr.w.j-elided", text: "j'", ipa: "ʒ", of: "je", review: "draft_ai"}
+- {id: "fr.w.l-elided", text: "l'", ipa: "l", of: "le, la", review: "draft_ai"}
+- {id: "fr.w.m-elided", text: "m'", ipa: "m", of: "me", review: "draft_ai"}
+- {id: "fr.w.n-elided", text: "n'", ipa: "n", of: "ne", review: "draft_ai"}
+- {id: "fr.w.qu-elided", text: "qu'", ipa: "k", of: "que", review: "draft_ai"}
+- {id: "fr.w.s-elided", text: "s'", ipa: "s", of: "se, si", review: "draft_ai"}
+- {id: "fr.w.t-elided", text: "t'", ipa: "t", of: "te", review: "draft_ai"}
+- {id: "fr.w.c-est", text: "c'est", ipa: "sɛ", review: "draft_ai"}
+- {id: "fr.w.qu-est-ce-que", text: "qu'est-ce que", ipa: "kɛs.kə", review: "draft_ai"}
+- {id: "fr.w.qu-est-ce-qui", text: "qu'est-ce qui", ipa: "kɛs.ki", review: "draft_ai"}
+- {id: "fr.w.qu-est-ce", text: "qu'est-ce", ipa: "kɛs", review: "draft_ai"}
+- {id: "fr.w.est-ce-que", text: "est-ce que", ipa: "ɛs.kə", review: "draft_ai"}
+- {id: "fr.w.il-y-a", text: "il y a", ipa: "il.ja", review: "draft_ai"}
+- {id: "fr.w.il-faut", text: "il faut", ipa: "il.fo", of: "falloir", review: "draft_ai"}
+- {id: "fr.w.je-n-ai-pas-compris", text: "je n'ai pas compris", ipa: "ʒə.ne.pa.kɔ̃.pʁi", review: "draft_ai"}
+- {id: "fr.w.pas-de-probleme", text: "pas de problème", ipa: "pad.pʁɔ.blɛm", review: "draft_ai"}
+- {id: "fr.w.je-vous-en-prie", text: "je vous en prie", ipa: "ʒə.vu.zɑ̃.pʁi", review: "draft_ai"}
+- {id: "fr.w.bien-sur", text: "bien sûr", ipa: "bjɛ̃.syʁ", review: "draft_ai"}
+- {id: "fr.w.tout-de-suite", text: "tout de suite", ipa: "tut.sɥit", review: "draft_ai"}
+- {id: "fr.w.tout-droit", text: "tout droit", ipa: "tu.dʁwa", review: "draft_ai"}
+- {id: "fr.w.tout-le-monde", text: "tout le monde", ipa: "tu.lə.mɔ̃d", review: "draft_ai"}
+- {id: "fr.w.quelque-chose", text: "quelque chose", ipa: "kɛl.kə.ʃoz", review: "draft_ai"}
+- {id: "fr.w.plus-tard", text: "plus tard", ipa: "ply.taʁ", review: "draft_ai"}
+- {id: "fr.w.a-plus-tard", text: "à plus tard", ipa: "a.ply.taʁ", review: "draft_ai"}
+- {id: "fr.w.en-face-de", text: "en face de", ipa: "ɑ̃.fas.də", review: "draft_ai"}
+- {id: "fr.w.a-cote-de", text: "à côté de", ipa: "a.ko.te.də", review: "draft_ai"}
+- {id: "fr.w.au-fond", text: "au fond", ipa: "o.fɔ̃", review: "draft_ai"}
+- {id: "fr.w.a-cause", text: "à cause", ipa: "a.koz", review: "draft_ai"}
+- {id: "fr.w.comment-allez-vous", text: "comment allez-vous", ipa: "kɔ.mɑ̃.ta.le.vu", review: "draft_ai"}
+- {id: "fr.w.comment-vous-appelez-vous", text: "comment vous appelez-vous", ipa: "kɔ.mɑ̃.vu.za.ple.vu", review: "draft_ai"}
+- {id: "fr.w.comment-tu-t-appelles", text: "comment tu t'appelles", ipa: "kɔ.mɑ̃.ty.ta.pɛl", review: "draft_ai"}
+- {id: "fr.w.vous-vous-appelez", text: "vous vous appelez", ipa: "vu.vu.za.ple", of: "s'appeler", review: "draft_ai"}
+- {id: "fr.w.tu-t-appelles", text: "tu t'appelles", ipa: "ty.ta.pɛl", of: "s'appeler", review: "draft_ai"}
+- {id: "fr.w.ca-me-va", text: "ça me va", ipa: "sa.mə.va", review: "draft_ai"}
+- {id: "fr.w.ca-vous-va", text: "ça vous va", ipa: "sa.vu.va", review: "draft_ai"}
+- {id: "fr.w.bon-courage", text: "bon courage", ipa: "bɔ̃.ku.ʁaʒ", review: "draft_ai"}
+- {id: "fr.w.bon-retablissement", text: "bon rétablissement", ipa: "bɔ̃.ʁe.ta.blis.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.piece-d-identite", text: "pièce d'identité", ipa: "pjɛs.di.dɑ̃.ti.te", review: "draft_ai"}
+- {id: "fr.w.justificatif-de-domicile", text: "justificatif de domicile", ipa: "ʒys.ti.fi.ka.tif.də.dɔ.mi.sil", review: "draft_ai"}
+- {id: "fr.w.ticket-de-caisse", text: "ticket de caisse", ipa: "ti.kɛ.də.kɛs", review: "draft_ai"}
+- {id: "fr.w.jour-ferie", text: "jour férié", ipa: "ʒuʁ.fe.ʁje", review: "draft_ai"}
+- {id: "fr.w.fete-nationale", text: "fête nationale", ipa: "fɛt.na.sjɔ.nal", review: "draft_ai"}
+- {id: "fr.w.nouvel-an", text: "nouvel an", ipa: "nu.vɛ.lɑ̃", review: "draft_ai"}
+- {id: "fr.w.plat-du-jour", text: "plat du jour", ipa: "pla.dy.ʒuʁ", review: "draft_ai"}
+- {id: "fr.w.faire-le-point", text: "faire le point", ipa: "fɛʁ.lə.pwɛ̃", review: "draft_ai"}
+- {id: "fr.w.cabines-d-essayage", text: "cabines d'essayage", ipa: "ka.bin.de.sɛ.jaʒ", review: "draft_ai"}
+- {id: "fr.w.petit-dejeuner", text: "petit-déjeuner", ipa: "pə.ti.de.ʒœ.ne", review: "draft_ai"}
+- {id: "fr.w.grands-parents", text: "grands-parents", ipa: "ɡʁɑ̃.pa.ʁɑ̃", review: "draft_ai"}
+- {id: "fr.w.monsieur-dame", text: "monsieur-dame", ipa: "mə.sjø.dam", review: "draft_ai"}
+- {id: "fr.w.rendez-vous", text: "rendez-vous", ipa: "ʁɑ̃.de.vu", review: "draft_ai"}
+- {id: "fr.w.quelqu-un", text: "quelqu'un", ipa: "kɛl.kœ̃", review: "draft_ai"}
+- {id: "fr.w.aller-simple", text: "aller simple", ipa: "a.le.sɛ̃pl", review: "draft_ai"}
+- {id: "fr.w.aller-retour", text: "aller-retour", ipa: "a.le.ʁə.tuʁ", review: "draft_ai"}
+- {id: "fr.w.l-air", text: "l'air", ipa: "lɛʁ", of: "air", review: "draft_ai"}
+- {id: "fr.w.ah", text: "ah", ipa: "a", review: "draft_ai"}
+- {id: "fr.w.aide", text: "aide", ipa: "ɛd", of: "aider", review: "draft_ai"}
+- {id: "fr.w.allez", text: "allez", ipa: "a.le", of: "aller", review: "draft_ai"}
+- {id: "fr.w.alors", text: "alors", ipa: "a.lɔʁ", review: "draft_ai"}
+- {id: "fr.w.as", text: "as", ipa: "a", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.asseyez", text: "asseyez", ipa: "a.se.je", of: "s'asseoir", review: "draft_ai"}
+- {id: "fr.w.autre", text: "autre", ipa: "otʁ", review: "draft_ai"}
+- {id: "fr.w.avez", text: "avez", ipa: "a.ve", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.bienvenue", text: "bienvenue", ipa: "bjɛ̃v.ny", review: "draft_ai"}
+- {id: "fr.w.bon", text: "bon", ipa: "bɔ̃", review: "draft_ai"}
+- {id: "fr.w.bonne", text: "bonne", ipa: "bɔn", of: "bon", review: "draft_ai"}
+- {id: "fr.w.cabinet", text: "cabinet", ipa: "ka.bi.nɛ", review: "draft_ai"}
+- {id: "fr.w.ce", text: "ce", ipa: "sə", review: "draft_ai"}
+- {id: "fr.w.cet", text: "cet", ipa: "sɛt", of: "ce", review: "draft_ai"}
+- {id: "fr.w.comment", text: "comment", ipa: "kɔ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.continuez", text: "continuez", ipa: "kɔ̃.ti.nɥe", of: "continuer", review: "draft_ai"}
+- {id: "fr.w.cool", text: "cool", ipa: "kul", review: "draft_ai"}
+- {id: "fr.w.de", text: "de", ipa: "də", review: "draft_ai"}
+- {id: "fr.w.depuis", text: "depuis", ipa: "də.pɥi", review: "draft_ai"}
+- {id: "fr.w.elle", text: "elle", ipa: "ɛl", review: "draft_ai"}
+- {id: "fr.w.elles", text: "elles", ipa: "ɛl", of: "elle", review: "draft_ai"}
+- {id: "fr.w.en", text: "en", ipa: "ɑ̃", review: "draft_ai"}
+- {id: "fr.w.enchantee", text: "enchantée", ipa: "ɑ̃.ʃɑ̃.te", of: "enchanté", review: "draft_ai"}
+- {id: "fr.w.environ", text: "environ", ipa: "ɑ̃.vi.ʁɔ̃", review: "draft_ai"}
+- {id: "fr.w.est", text: "est", ipa: "ɛ", of: "être", review: "draft_ai"}
+- {id: "fr.w.exactement", text: "exactement", ipa: "ɛɡ.zak.tə.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.ici", text: "ici", ipa: "i.si", review: "draft_ai"}
+- {id: "fr.w.il", text: "il", ipa: "il", review: "draft_ai"}
+- {id: "fr.w.je", text: "je", ipa: "ʒə", review: "draft_ai"}
+- {id: "fr.w.joyeux", text: "joyeux", ipa: "ʒwa.jø", review: "draft_ai"}
+- {id: "fr.w.laissez", text: "laissez", ipa: "lɛ.se", of: "laisser", review: "draft_ai"}
+- {id: "fr.w.le", text: "le", ipa: "lə", review: "draft_ai"}
+- {id: "fr.w.les", text: "les", ipa: "le", review: "draft_ai"}
+- {id: "fr.w.malheureusement", text: "malheureusement", ipa: "ma.lœ.ʁøz.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.moi", text: "moi", ipa: "mwa", review: "draft_ai"}
+- {id: "fr.w.nous", text: "nous", ipa: "nu", review: "draft_ai"}
+- {id: "fr.w.nouvel", text: "nouvel", ipa: "nu.vɛl", of: "nouveau", review: "draft_ai"}
+- {id: "fr.w.noel", text: "noël", ipa: "nɔ.ɛl", review: "draft_ai"}
+- {id: "fr.w.oh", text: "oh", ipa: "o", review: "draft_ai"}
+- {id: "fr.w.on", text: "on", ipa: "ɔ̃", review: "draft_ai"}
+- {id: "fr.w.parc", text: "parc", ipa: "paʁk", review: "draft_ai"}
+- {id: "fr.w.parfait", text: "parfait", ipa: "paʁ.fɛ", review: "draft_ai"}
+- {id: "fr.w.pas", text: "pas", ipa: "pa", review: "draft_ai"}
+- {id: "fr.w.plus", text: "plus", ipa: "ply", review: "draft_ai"}
+- {id: "fr.w.pour", text: "pour", ipa: "puʁ", review: "draft_ai"}
+- {id: "fr.w.pouvez", text: "pouvez", ipa: "pu.ve", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.prenez", text: "prenez", ipa: "pʁə.ne", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.quel", text: "quel", ipa: "kɛl", review: "draft_ai"}
+- {id: "fr.w.quelle", text: "quelle", ipa: "kɛl", of: "quel", review: "draft_ai"}
+- {id: "fr.w.quelles", text: "quelles", ipa: "kɛl", of: "quel", review: "draft_ai"}
+- {id: "fr.w.reposez", text: "reposez", ipa: "ʁə.po.ze", of: "se reposer", review: "draft_ai"}
+- {id: "fr.w.reception", text: "réception", ipa: "ʁe.sɛp.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.sa", text: "sa", ipa: "sa", review: "draft_ai"}
+- {id: "fr.w.si", text: "si", ipa: "si", review: "draft_ai"}
+- {id: "fr.w.super", text: "super", ipa: "sy.pɛʁ", review: "draft_ai"}
+- {id: "fr.w.tout", text: "tout", ipa: "tu", review: "draft_ai"}
+- {id: "fr.w.tu", text: "tu", ipa: "ty", review: "draft_ai"}
+- {id: "fr.w.une", text: "une", ipa: "yn", review: "draft_ai"}
+- {id: "fr.w.voici", text: "voici", ipa: "vwa.si", review: "draft_ai"}
+- {id: "fr.w.voila", text: "voilà", ipa: "vwa.la", review: "draft_ai"}
+- {id: "fr.w.votre", text: "votre", ipa: "vɔtʁ", review: "draft_ai"}
+- {id: "fr.w.vous", text: "vous", ipa: "vu", review: "draft_ai"}
+- {id: "fr.w.a", text: "a", ipa: "a", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.ai", text: "ai", ipa: "e", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.aider", text: "aider", ipa: "e.de", review: "draft_ai"}
+- {id: "fr.w.aime", text: "aime", ipa: "ɛm", of: "aimer", review: "draft_ai"}
+- {id: "fr.w.air", text: "air", ipa: "ɛʁ", review: "draft_ai"}
+- {id: "fr.w.aller", text: "aller", ipa: "a.le", review: "draft_ai"}
+- {id: "fr.w.allergies", text: "allergies", ipa: "a.lɛʁ.ʒi", of: "allergie", review: "draft_ai"}
+- {id: "fr.w.annule", text: "annulé", ipa: "a.ny.le", of: "annuler", review: "draft_ai"}
+- {id: "fr.w.appeler", text: "appeler", ipa: "a.ple", review: "draft_ai"}
+- {id: "fr.w.appelez", text: "appelez", ipa: "a.ple", of: "appeler", review: "draft_ai"}
+- {id: "fr.w.appelle", text: "appelle", ipa: "a.pɛl", of: "appeler", review: "draft_ai"}
+- {id: "fr.w.appelles", text: "appelles", ipa: "a.pɛl", of: "appeler", review: "draft_ai"}
+- {id: "fr.w.apporte", text: "apporte", ipa: "a.pɔʁt", of: "apporter", review: "draft_ai"}
+- {id: "fr.w.apporter", text: "apporter", ipa: "a.pɔʁ.te", review: "draft_ai"}
+- {id: "fr.w.apprenons", text: "apprenons", ipa: "a.pʁə.nɔ̃", of: "apprendre", review: "draft_ai"}
+- {id: "fr.w.apres", text: "après", ipa: "a.pʁɛ", review: "draft_ai"}
+- {id: "fr.w.arrive", text: "arrive", ipa: "a.ʁiv", of: "arriver", review: "draft_ai"}
+- {id: "fr.w.arrive-2", text: "arrivé", ipa: "a.ʁi.ve", of: "arriver", review: "draft_ai"}
+- {id: "fr.w.arrives", text: "arrivés", ipa: "a.ʁi.ve", of: "arriver", review: "draft_ai"}
+- {id: "fr.w.arrets", text: "arrêts", ipa: "a.ʁɛ", of: "arrêt", review: "draft_ai"}
+- {id: "fr.w.article", text: "article", ipa: "aʁ.tikl", review: "draft_ai"}
+- {id: "fr.w.assez", text: "assez", ipa: "a.se", review: "draft_ai"}
+- {id: "fr.w.au", text: "au", ipa: "o", of: "à + le", review: "draft_ai"}
+- {id: "fr.w.avons", text: "avons", ipa: "a.vɔ̃", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.aeroport", text: "aéroport", ipa: "a.e.ʁɔ.pɔʁ", review: "draft_ai"}
+- {id: "fr.w.bail", text: "bail", ipa: "baj", review: "draft_ai"}
+- {id: "fr.w.beaucoup", text: "beaucoup", ipa: "bo.ku", review: "draft_ai"}
+- {id: "fr.w.belles", text: "belles", ipa: "bɛl", of: "beau", review: "draft_ai"}
+- {id: "fr.w.bleus", text: "bleus", ipa: "blø", of: "bleu", review: "draft_ai"}
+- {id: "fr.w.bloquer", text: "bloquer", ipa: "blɔ.ke", review: "draft_ai"}
+- {id: "fr.w.boire", text: "boire", ipa: "bwaʁ", review: "draft_ai"}
+- {id: "fr.w.cabines", text: "cabines", ipa: "ka.bin", of: "cabine", review: "draft_ai"}
+- {id: "fr.w.caisse", text: "caisse", ipa: "kɛs", review: "draft_ai"}
+- {id: "fr.w.caisses", text: "caisses", ipa: "kɛs", of: "caisse", review: "draft_ai"}
+- {id: "fr.w.carafe", text: "carafe", ipa: "ka.ʁaf", review: "draft_ai"}
+- {id: "fr.w.cause", text: "cause", ipa: "koz", review: "draft_ai"}
+- {id: "fr.w.ceci", text: "ceci", ipa: "sə.si", review: "draft_ai"}
+- {id: "fr.w.chambre", text: "chambre", ipa: "ʃɑ̃bʁ", review: "draft_ai"}
+- {id: "fr.w.cherchez", text: "cherchez", ipa: "ʃɛʁ.ʃe", of: "chercher", review: "draft_ai"}
+- {id: "fr.w.chez", text: "chez", ipa: "ʃe", review: "draft_ai"}
+- {id: "fr.w.choisi", text: "choisi", ipa: "ʃwa.zi", of: "choisir", review: "draft_ai"}
+- {id: "fr.w.chose", text: "chose", ipa: "ʃoz", review: "draft_ai"}
+- {id: "fr.w.cinquante", text: "cinquante", ipa: "sɛ̃.kɑ̃t", review: "draft_ai"}
+- {id: "fr.w.circulation", text: "circulation", ipa: "siʁ.ky.la.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.cle", text: "clé", ipa: "kle", review: "draft_ai"}
+- {id: "fr.w.code", text: "code", ipa: "kɔd", review: "draft_ai"}
+- {id: "fr.w.collegue", text: "collègue", ipa: "kɔ.lɛɡ", review: "draft_ai"}
+- {id: "fr.w.commande", text: "commandé", ipa: "kɔ.mɑ̃.de", of: "commander", review: "draft_ai"}
+- {id: "fr.w.comme", text: "comme", ipa: "kɔm", review: "draft_ai"}
+- {id: "fr.w.commence", text: "commence", ipa: "kɔ.mɑ̃s", of: "commencer", review: "draft_ai"}
+- {id: "fr.w.commencent", text: "commencent", ipa: "kɔ.mɑ̃s", of: "commencer", review: "draft_ai"}
+- {id: "fr.w.comprends", text: "comprends", ipa: "kɔ̃.pʁɑ̃", of: "comprendre", review: "draft_ai"}
+- {id: "fr.w.comprime", text: "comprimé", ipa: "kɔ̃.pʁi.me", review: "draft_ai"}
+- {id: "fr.w.compris", text: "compris", ipa: "kɔ̃.pʁi", of: "comprendre", review: "draft_ai"}
+- {id: "fr.w.compte", text: "compte", ipa: "kɔ̃t", review: "draft_ai"}
+- {id: "fr.w.couleur", text: "couleur", ipa: "ku.lœʁ", review: "draft_ai"}
+- {id: "fr.w.courage", text: "courage", ipa: "ku.ʁaʒ", review: "draft_ai"}
+- {id: "fr.w.courrier", text: "courrier", ipa: "ku.ʁje", review: "draft_ai"}
+- {id: "fr.w.courts", text: "courts", ipa: "kuʁ", of: "court", review: "draft_ai"}
+- {id: "fr.w.coute", text: "coûte", ipa: "kut", of: "coûter", review: "draft_ai"}
+- {id: "fr.w.cote", text: "côté", ipa: "ko.te", review: "draft_ai"}
+- {id: "fr.w.dame", text: "dame", ipa: "dam", review: "draft_ai"}
+- {id: "fr.w.dans", text: "dans", ipa: "dɑ̃", review: "draft_ai"}
+- {id: "fr.w.dedans", text: "dedans", ipa: "də.dɑ̃", review: "draft_ai"}
+- {id: "fr.w.demander", text: "demander", ipa: "də.mɑ̃.de", review: "draft_ai"}
+- {id: "fr.w.des", text: "des", ipa: "de", review: "draft_ai"}
+- {id: "fr.w.dessert", text: "dessert", ipa: "de.sɛʁ", review: "draft_ai"}
+- {id: "fr.w.deuxieme", text: "deuxième", ipa: "dø.zjɛm", review: "draft_ai"}
+- {id: "fr.w.devant", text: "devant", ipa: "də.vɑ̃", review: "draft_ai"}
+- {id: "fr.w.disponible", text: "disponible", ipa: "dis.pɔ.nibl", review: "draft_ai"}
+- {id: "fr.w.dit", text: "dit", ipa: "di", of: "dire", review: "draft_ai"}
+- {id: "fr.w.docteur", text: "docteur", ipa: "dɔk.tœʁ", review: "draft_ai"}
+- {id: "fr.w.document", text: "document", ipa: "dɔ.ky.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.domicile", text: "domicile", ipa: "dɔ.mi.sil", review: "draft_ai"}
+- {id: "fr.w.donnes", text: "donnes", ipa: "dɔn", of: "donner", review: "draft_ai"}
+- {id: "fr.w.du", text: "du", ipa: "dy", of: "de + le", review: "draft_ai"}
+- {id: "fr.w.declaration", text: "déclaration", ipa: "de.kla.ʁa.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.dejeuner", text: "déjeuner", ipa: "de.ʒœ.ne", review: "draft_ai"}
+- {id: "fr.w.demenagement", text: "déménagement", ipa: "de.me.naʒ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.derangement", text: "dérangement", ipa: "de.ʁɑ̃ʒ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.desirez", text: "désirez", ipa: "de.zi.ʁe", of: "désirer", review: "draft_ai"}
+- {id: "fr.w.emmene", text: "emmène", ipa: "ɑ̃.mɛn", of: "emmener", review: "draft_ai"}
+- {id: "fr.w.envoyer", text: "envoyer", ipa: "ɑ̃.vwa.je", review: "draft_ai"}
+- {id: "fr.w.essayage", text: "essayage", ipa: "e.sɛ.jaʒ", review: "draft_ai"}
+- {id: "fr.w.excuser", text: "excuser", ipa: "ɛk.sky.ze", review: "draft_ai"}
+- {id: "fr.w.experience", text: "expérience", ipa: "ɛk.spe.ʁjɑ̃s", review: "draft_ai"}
+- {id: "fr.w.face", text: "face", ipa: "fas", review: "draft_ai"}
+- {id: "fr.w.facture", text: "facture", ipa: "fak.tyʁ", review: "draft_ai"}
+- {id: "fr.w.faire", text: "faire", ipa: "fɛʁ", review: "draft_ai"}
+- {id: "fr.w.fais", text: "fais", ipa: "fɛ", of: "faire", review: "draft_ai"}
+- {id: "fr.w.fait", text: "fait", ipa: "fɛ", of: "faire", review: "draft_ai"}
+- {id: "fr.w.faites", text: "faites", ipa: "fɛt", of: "faire", review: "draft_ai"}
+- {id: "fr.w.fatigant", text: "fatigant", ipa: "fa.ti.ɡɑ̃", review: "draft_ai"}
+- {id: "fr.w.fatiguee", text: "fatiguée", ipa: "fa.ti.ɡe", of: "fatigué", review: "draft_ai"}
+- {id: "fr.w.faut", text: "faut", ipa: "fo", of: "falloir", review: "draft_ai"}
+- {id: "fr.w.ferme", text: "fermé", ipa: "fɛʁ.me", of: "fermer", review: "draft_ai"}
+- {id: "fr.w.fois", text: "fois", ipa: "fwa", review: "draft_ai"}
+- {id: "fr.w.fond", text: "fond", ipa: "fɔ̃", review: "draft_ai"}
+- {id: "fr.w.froid", text: "froid", ipa: "fʁwa", review: "draft_ai"}
+- {id: "fr.w.fruits", text: "fruits", ipa: "fʁɥi", of: "fruit", review: "draft_ai"}
+- {id: "fr.w.ferie", text: "férié", ipa: "fe.ʁje", review: "draft_ai"}
+- {id: "fr.w.fete", text: "fête", ipa: "fɛt", review: "draft_ai"}
+- {id: "fr.w.gentils", text: "gentils", ipa: "ʒɑ̃.ti", of: "gentil", review: "draft_ai"}
+- {id: "fr.w.grands", text: "grands", ipa: "ɡʁɑ̃", of: "grand", review: "draft_ai"}
+- {id: "fr.w.gene", text: "gêne", ipa: "ʒɛn", review: "draft_ai"}
+- {id: "fr.w.habitent", text: "habitent", ipa: "a.bit", of: "habiter", review: "draft_ai"}
+- {id: "fr.w.habites", text: "habites", ipa: "a.bit", of: "habiter", review: "draft_ai"}
+- {id: "fr.w.hein", text: "hein", ipa: "ɛ̃", review: "draft_ai"}
+- {id: "fr.w.identite", text: "identité", ipa: "i.dɑ̃.ti.te", review: "draft_ai"}
+- {id: "fr.w.invitation", text: "invitation", ipa: "ɛ̃.vi.ta.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.jour", text: "jour", ipa: "ʒuʁ", review: "draft_ai"}
+- {id: "fr.w.jours", text: "jours", ipa: "ʒuʁ", of: "jour", review: "draft_ai"}
+- {id: "fr.w.justificatif", text: "justificatif", ipa: "ʒys.ti.fi.ka.tif", review: "draft_ai"}
+- {id: "fr.w.la", text: "la", ipa: "la", review: "draft_ai"}
+- {id: "fr.w.langues", text: "langues", ipa: "lɑ̃ɡ", of: "langue", review: "draft_ai"}
+- {id: "fr.w.libre", text: "libre", ipa: "libʁ", review: "draft_ai"}
+- {id: "fr.w.ligne", text: "ligne", ipa: "liɲ", review: "draft_ai"}
+- {id: "fr.w.longs", text: "longs", ipa: "lɔ̃", of: "long", review: "draft_ai"}
+- {id: "fr.w.la-2", text: "là", ipa: "la", review: "draft_ai"}
+- {id: "fr.w.mais", text: "mais", ipa: "mɛ", review: "draft_ai"}
+- {id: "fr.w.maison", text: "maison", ipa: "mɛ.zɔ̃", review: "draft_ai"}
+- {id: "fr.w.mange", text: "mange", ipa: "mɑ̃ʒ", of: "manger", review: "draft_ai"}
+- {id: "fr.w.marketing", text: "marketing", ipa: "maʁ.kɛ.tiŋ", review: "draft_ai"}
+- {id: "fr.w.me", text: "me", ipa: "mə", review: "draft_ai"}
+- {id: "fr.w.mieux", text: "mieux", ipa: "mjø", review: "draft_ai"}
+- {id: "fr.w.minutes", text: "minutes", ipa: "mi.nyt", of: "minute", review: "draft_ai"}
+- {id: "fr.w.monde", text: "monde", ipa: "mɔ̃d", review: "draft_ai"}
+- {id: "fr.w.monte", text: "monte", ipa: "mɔ̃t", of: "monter", review: "draft_ai"}
+- {id: "fr.w.mots", text: "mots", ipa: "mo", of: "mot", review: "draft_ai"}
+- {id: "fr.w.medecin", text: "médecin", ipa: "med.sɛ̃", review: "draft_ai"}
+- {id: "fr.w.medicament", text: "médicament", ipa: "me.di.ka.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.medicaments", text: "médicaments", ipa: "me.di.ka.mɑ̃", of: "médicament", review: "draft_ai"}
+- {id: "fr.w.nationale", text: "nationale", ipa: "na.sjɔ.nal", of: "national", review: "draft_ai"}
+- {id: "fr.w.ne", text: "ne", ipa: "nə", review: "draft_ai"}
+- {id: "fr.w.noirs", text: "noirs", ipa: "nwaʁ", of: "noir", review: "draft_ai"}
+- {id: "fr.w.nombres", text: "nombres", ipa: "nɔ̃bʁ", of: "nombre", review: "draft_ai"}
+- {id: "fr.w.note", text: "noté", ipa: "nɔ.te", of: "noter", review: "draft_ai"}
+- {id: "fr.w.nouveau", text: "nouveau", ipa: "nu.vo", review: "draft_ai"}
+- {id: "fr.w.nuits", text: "nuits", ipa: "nɥi", of: "nuit", review: "draft_ai"}
+- {id: "fr.w.offert", text: "offert", ipa: "ɔ.fɛʁ", of: "offrir", review: "draft_ai"}
+- {id: "fr.w.opposition", text: "opposition", ipa: "ɔ.po.zi.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.ou", text: "ou", ipa: "u", review: "draft_ai"}
+- {id: "fr.w.par", text: "par", ipa: "paʁ", review: "draft_ai"}
+- {id: "fr.w.parlez", text: "parlez", ipa: "paʁ.le", of: "parler", review: "draft_ai"}
+- {id: "fr.w.pars", text: "pars", ipa: "paʁ", of: "partir", review: "draft_ai"}
+- {id: "fr.w.part", text: "part", ipa: "paʁ", of: "partir", review: "draft_ai"}
+- {id: "fr.w.passez", text: "passez", ipa: "pa.se", of: "passer", review: "draft_ai"}
+- {id: "fr.w.passe", text: "passé", ipa: "pa.se", of: "passer", review: "draft_ai"}
+- {id: "fr.w.pendant", text: "pendant", ipa: "pɑ̃.dɑ̃", review: "draft_ai"}
+- {id: "fr.w.perdu", text: "perdu", ipa: "pɛʁ.dy", of: "perdre", review: "draft_ai"}
+- {id: "fr.w.personnes", text: "personnes", ipa: "pɛʁ.sɔn", of: "personne", review: "draft_ai"}
+- {id: "fr.w.peux", text: "peux", ipa: "pø", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.piece", text: "pièce", ipa: "pjɛs", review: "draft_ai"}
+- {id: "fr.w.plat", text: "plat", ipa: "pla", review: "draft_ai"}
+- {id: "fr.w.pleut", text: "pleut", ipa: "plø", of: "pleuvoir", review: "draft_ai"}
+- {id: "fr.w.point", text: "point", ipa: "pwɛ̃", review: "draft_ai"}
+- {id: "fr.w.portefeuille", text: "portefeuille", ipa: "pɔʁ.tə.fœj", review: "draft_ai"}
+- {id: "fr.w.poste", text: "poste", ipa: "pɔst", review: "draft_ai"}
+- {id: "fr.w.premier", text: "premier", ipa: "pʁə.mje", review: "draft_ai"}
+- {id: "fr.w.prie", text: "prie", ipa: "pʁi", of: "prier", review: "draft_ai"}
+- {id: "fr.w.probleme", text: "problème", ipa: "pʁɔ.blɛm", review: "draft_ai"}
+- {id: "fr.w.prochain", text: "prochain", ipa: "pʁɔ.ʃɛ̃", review: "draft_ai"}
+- {id: "fr.w.prochaine", text: "prochaine", ipa: "pʁɔ.ʃɛn", of: "prochain", review: "draft_ai"}
+- {id: "fr.w.projet", text: "projet", ipa: "pʁɔ.ʒɛ", review: "draft_ai"}
+- {id: "fr.w.proposer", text: "proposer", ipa: "pʁɔ.po.ze", review: "draft_ai"}
+- {id: "fr.w.proposes", text: "proposes", ipa: "pʁɔ.poz", of: "proposer", review: "draft_ai"}
+- {id: "fr.w.preferez", text: "préférez", ipa: "pʁe.fe.ʁe", of: "préférer", review: "draft_ai"}
+- {id: "fr.w.presente", text: "présente", ipa: "pʁe.zɑ̃t", of: "présenter", review: "draft_ai"}
+- {id: "fr.w.presenter", text: "présenter", ipa: "pʁe.zɑ̃.te", review: "draft_ai"}
+- {id: "fr.w.previens", text: "préviens", ipa: "pʁe.vjɛ̃", of: "prévenir", review: "draft_ai"}
+- {id: "fr.w.puis", text: "puis", ipa: "pɥi", review: "draft_ai"}
+- {id: "fr.w.quai", text: "quai", ipa: "ke", review: "draft_ai"}
+- {id: "fr.w.quand", text: "quand", ipa: "kɑ̃", review: "draft_ai"}
+- {id: "fr.w.quarante", text: "quarante", ipa: "ka.ʁɑ̃t", review: "draft_ai"}
+- {id: "fr.w.quatorze", text: "quatorze", ipa: "ka.tɔʁz", review: "draft_ai"}
+- {id: "fr.w.que", text: "que", ipa: "kə", review: "draft_ai"}
+- {id: "fr.w.quelque", text: "quelque", ipa: "kɛl.kə", review: "draft_ai"}
+- {id: "fr.w.quelques", text: "quelques", ipa: "kɛl.kə", of: "quelque", review: "draft_ai"}
+- {id: "fr.w.questions", text: "questions", ipa: "kɛs.tjɔ̃", of: "question", review: "draft_ai"}
+- {id: "fr.w.qui", text: "qui", ipa: "ki", review: "draft_ai"}
+- {id: "fr.w.quoi", text: "quoi", ipa: "kwa", review: "draft_ai"}
+- {id: "fr.w.raison", text: "raison", ipa: "ʁɛ.zɔ̃", review: "draft_ai"}
+- {id: "fr.w.recevrez", text: "recevrez", ipa: "ʁə.sə.vʁe", of: "recevoir", review: "draft_ai"}
+- {id: "fr.w.recontacterons", text: "recontacterons", ipa: "ʁə.kɔ̃.tak.tə.ʁɔ̃", of: "recontacter", review: "draft_ai"}
+- {id: "fr.w.remboursement", text: "remboursement", ipa: "ʁɑ̃.buʁ.sə.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.renseigner", text: "renseigner", ipa: "ʁɑ̃.se.ɲe", review: "draft_ai"}
+- {id: "fr.w.repas", text: "repas", ipa: "ʁə.pa", review: "draft_ai"}
+- {id: "fr.w.reste", text: "reste", ipa: "ʁɛst", of: "rester", review: "draft_ai"}
+- {id: "fr.w.retrouve", text: "retrouve", ipa: "ʁə.tʁuv", of: "retrouver", review: "draft_ai"}
+- {id: "fr.w.reviens", text: "reviens", ipa: "ʁə.vjɛ̃", of: "revenir", review: "draft_ai"}
+- {id: "fr.w.revoit", text: "revoit", ipa: "ʁə.vwa", of: "revoir", review: "draft_ai"}
+- {id: "fr.w.riviere", text: "rivière", ipa: "ʁi.vjɛʁ", review: "draft_ai"}
+- {id: "fr.w.recepisse", text: "récépissé", ipa: "ʁe.se.pi.se", review: "draft_ai"}
+- {id: "fr.w.repeter", text: "répéter", ipa: "ʁe.pe.te", review: "draft_ai"}
+- {id: "fr.w.reserve", text: "réservé", ipa: "ʁe.zɛʁ.ve", of: "réserver", review: "draft_ai"}
+- {id: "fr.w.retablissement", text: "rétablissement", ipa: "ʁe.ta.blis.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.salutations", text: "salutations", ipa: "sa.ly.ta.sjɔ̃", of: "salutation", review: "draft_ai"}
+- {id: "fr.w.se", text: "se", ipa: "sə", review: "draft_ai"}
+- {id: "fr.w.seize", text: "seize", ipa: "sɛz", review: "draft_ai"}
+- {id: "fr.w.sers", text: "sers", ipa: "sɛʁ", of: "servir", review: "draft_ai"}
+- {id: "fr.w.service", text: "service", ipa: "sɛʁ.vis", review: "draft_ai"}
+- {id: "fr.w.seulement", text: "seulement", ipa: "sœl.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.simple", text: "simple", ipa: "sɛ̃pl", review: "draft_ai"}
+- {id: "fr.w.soiree", text: "soirée", ipa: "swa.ʁe", review: "draft_ai"}
+- {id: "fr.w.sommes", text: "sommes", ipa: "sɔm", of: "être", review: "draft_ai"}
+- {id: "fr.w.sont", text: "sont", ipa: "sɔ̃", of: "être", review: "draft_ai"}
+- {id: "fr.w.souci", text: "souci", ipa: "su.si", review: "draft_ai"}
+- {id: "fr.w.souvent", text: "souvent", ipa: "su.vɑ̃", review: "draft_ai"}
+- {id: "fr.w.station", text: "station", ipa: "sta.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.suite", text: "suite", ipa: "sɥit", review: "draft_ai"}
+- {id: "fr.w.suivez", text: "suivez", ipa: "sɥi.ve", of: "suivre", review: "draft_ai"}
+- {id: "fr.w.sur", text: "sur", ipa: "syʁ", review: "draft_ai"}
+- {id: "fr.w.sympas", text: "sympas", ipa: "sɛ̃.pa", of: "sympa", review: "draft_ai"}
+- {id: "fr.w.sejour", text: "séjour", ipa: "se.ʒuʁ", review: "draft_ai"}
+- {id: "fr.w.sur-2", text: "sûr", ipa: "syʁ", review: "draft_ai"}
+- {id: "fr.w.taille", text: "taille", ipa: "taj", review: "draft_ai"}
+- {id: "fr.w.taper", text: "taper", ipa: "ta.pe", review: "draft_ai"}
+- {id: "fr.w.tard", text: "tard", ipa: "taʁ", review: "draft_ai"}
+- {id: "fr.w.te", text: "te", ipa: "tə", review: "draft_ai"}
+- {id: "fr.w.technique", text: "technique", ipa: "tɛk.nik", review: "draft_ai"}
+- {id: "fr.w.ticket", text: "ticket", ipa: "ti.kɛ", review: "draft_ai"}
+- {id: "fr.w.toi", text: "toi", ipa: "twa", review: "draft_ai"}
+- {id: "fr.w.ton", text: "ton", ipa: "tɔ̃", review: "draft_ai"}
+- {id: "fr.w.tous", text: "tous", ipa: "tus", of: "tout", review: "draft_ai"}
+- {id: "fr.w.travail", text: "travail", ipa: "tʁa.vaj", review: "draft_ai"}
+- {id: "fr.w.travaille", text: "travaille", ipa: "tʁa.vaj", of: "travailler", review: "draft_ai"}
+- {id: "fr.w.trop", text: "trop", ipa: "tʁo", review: "draft_ai"}
+- {id: "fr.w.tres", text: "très", ipa: "tʁɛ", review: "draft_ai"}
+- {id: "fr.w.tutoie", text: "tutoie", ipa: "ty.twa", of: "tutoyer", review: "draft_ai"}
+- {id: "fr.w.va", text: "va", ipa: "va", of: "aller", review: "draft_ai"}
+- {id: "fr.w.vacances", text: "vacances", ipa: "va.kɑ̃s", review: "draft_ai"}
+- {id: "fr.w.valable", text: "valable", ipa: "va.labl", review: "draft_ai"}
+- {id: "fr.w.vas", text: "vas", ipa: "va", of: "aller", review: "draft_ai"}
+- {id: "fr.w.venez", text: "venez", ipa: "və.ne", of: "venir", review: "draft_ai"}
+- {id: "fr.w.vente", text: "vente", ipa: "vɑ̃t", review: "draft_ai"}
+- {id: "fr.w.venu", text: "venu", ipa: "və.ny", of: "venir", review: "draft_ai"}
+- {id: "fr.w.viens", text: "viens", ipa: "vjɛ̃", of: "venir", review: "draft_ai"}
+- {id: "fr.w.voir", text: "voir", ipa: "vwaʁ", review: "draft_ai"}
+- {id: "fr.w.vois", text: "vois", ipa: "vwa", of: "voir", review: "draft_ai"}
+- {id: "fr.w.voisin", text: "voisin", ipa: "vwa.zɛ̃", review: "draft_ai"}
+- {id: "fr.w.voulez", text: "voulez", ipa: "vu.le", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.voyage", text: "voyage", ipa: "vwa.jaʒ", review: "draft_ai"}
+- {id: "fr.w.vraiment", text: "vraiment", ipa: "vʁɛ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.y", text: "y", ipa: "i", review: "draft_ai"}
+- {id: "fr.w.a-2", text: "à", ipa: "a", review: "draft_ai"}
+- {id: "fr.w.ca", text: "ça", ipa: "sa", review: "draft_ai"}
+- {id: "fr.w.echange", text: "échange", ipa: "e.ʃɑ̃ʒ", review: "draft_ai"}
+- {id: "fr.w.ecole", text: "école", ipa: "e.kɔl", review: "draft_ai"}
+- {id: "fr.w.ecoute", text: "écoute", ipa: "e.kut", of: "écouter", review: "draft_ai"}
+- {id: "fr.w.equipe", text: "équipe", ipa: "e.kip", review: "draft_ai"}
+- {id: "fr.w.etage", text: "étage", ipa: "e.taʒ", review: "draft_ai"}
+- {id: "fr.w.etait", text: "était", ipa: "e.tɛ", of: "être", review: "draft_ai"}
+- {id: "fr.w.etre", text: "être", ipa: "ɛtʁ", review: "draft_ai"}
+- {id: "fr.w.aide-moi", text: "aide-moi", ipa: "ɛd.mwa", of: "aider", review: "draft_ai"}
+- {id: "fr.w.allez-vous", text: "allez-vous", ipa: "a.le.vu", of: "aller", review: "draft_ai"}
+- {id: "fr.w.appelez-vous", text: "appelez-vous", ipa: "a.ple.vu", of: "s'appeler", review: "draft_ai"}
+- {id: "fr.w.avez-vous", text: "avez-vous", ipa: "a.ve.vu", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.est-il", text: "est-il", ipa: "ɛ.til", of: "être", review: "draft_ai"}
+- {id: "fr.w.ils", text: "ils", ipa: "il", review: "draft_ai"}
+- {id: "fr.w.l-arret", text: "l'arrêt", ipa: "la.ʁɛ", of: "arrêt", review: "draft_ai"}
+- {id: "fr.w.l-ecole", text: "l'école", ipa: "le.kɔl", of: "école", review: "draft_ai"}
+- {id: "fr.w.l-aeroport", text: "l'aéroport", ipa: "la.e.ʁɔ.pɔʁ", of: "aéroport", review: "draft_ai"}
+- {id: "fr.w.m-aider", text: "m'aider", ipa: "me.de", of: "aider", review: "draft_ai"}
+- {id: "fr.w.m-appelle", text: "m'appelle", ipa: "ma.pɛl", of: "s'appeler", review: "draft_ai"}
+- {id: "fr.w.s-appelle", text: "s'appelle", ipa: "sa.pɛl", of: "s'appeler", review: "draft_ai"}
+- {id: "fr.w.t-appelles", text: "t'appelles", ipa: "ta.pɛl", of: "s'appeler", review: "draft_ai"}
+- {id: "fr.w.n-aime", text: "n'aime", ipa: "nɛm", of: "aimer", review: "draft_ai"}
+- {id: "fr.w.n-est", text: "n'est", ipa: "nɛ", of: "être", review: "draft_ai"}
+- {id: "fr.w.c-etait", text: "c'était", ipa: "se.tɛ", of: "être", review: "draft_ai"}
+- {id: "fr.w.d-eau", text: "d'eau", ipa: "do", of: "eau", review: "draft_ai"}
+- {id: "fr.w.d-ici", text: "d'ici", ipa: "di.si", of: "ici", review: "draft_ai"}
+- {id: "fr.w.d-orange", text: "d'orange", ipa: "dɔ.ʁɑ̃ʒ", of: "orange", review: "draft_ai"}
+- {id: "fr.w.s-il", text: "s'il", ipa: "sil", of: "si", review: "draft_ai"}
+- {id: "fr.w.plait", text: "plaît", ipa: "plɛ", of: "plaire", review: "draft_ai"}
+- {id: "fr.w.bientot", text: "bientôt", ipa: "bjɛ̃.to", review: "draft_ai"}
+- {id: "fr.w.bois", text: "bois", ipa: "bwa", of: "boire", review: "draft_ai"}
+- {id: "fr.w.cherche", text: "cherche", ipa: "ʃɛʁʃ", of: "chercher", review: "draft_ai"}
+- {id: "fr.w.droit", text: "droit", ipa: "dʁwa", review: "draft_ai"}
+- {id: "fr.w.droite", text: "droite", ipa: "dʁwat", review: "draft_ai"}
+- {id: "fr.w.gauche", text: "gauche", ipa: "ɡoʃ", review: "draft_ai"}
+- {id: "fr.w.es", text: "es", ipa: "ɛ", of: "être", review: "draft_ai"}
+- {id: "fr.w.etes", text: "êtes", ipa: "ɛt", of: "être", review: "draft_ai"}
+- {id: "fr.w.suis", text: "suis", ipa: "sɥi", of: "être", review: "draft_ai"}
+- {id: "fr.w.faim", text: "faim", ipa: "fɛ̃", review: "draft_ai"}
+- {id: "fr.w.soif", text: "soif", ipa: "swaf", review: "draft_ai"}
+- {id: "fr.w.journee", text: "journée", ipa: "ʒuʁ.ne", review: "draft_ai"}
+- {id: "fr.w.jus", text: "jus", ipa: "ʒy", review: "draft_ai"}
+- {id: "fr.w.parle", text: "parle", ipa: "paʁl", of: "parler", review: "draft_ai"}
+- {id: "fr.w.peu", text: "peu", ipa: "pø", review: "draft_ai"}
+- {id: "fr.w.pied", text: "pied", ipa: "pje", review: "draft_ai"}
+- {id: "fr.w.prends", text: "prends", ipa: "pʁɑ̃", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.retard", text: "retard", ipa: "ʁə.taʁ", review: "draft_ai"}
+- {id: "fr.w.revoir", text: "revoir", ipa: "ʁə.vwaʁ", review: "draft_ai"}
+- {id: "fr.w.rien", text: "rien", ipa: "ʁjɛ̃", review: "draft_ai"}
+- {id: "fr.w.vais", text: "vais", ipa: "vɛ", of: "aller", review: "draft_ai"}
+- {id: "fr.w.voudrais", text: "voudrais", ipa: "vu.dʁɛ", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.age", text: "âge", ipa: "ɑʒ", review: "draft_ai"}
+- {id: "fr.w.vingt-cinq", text: "vingt-cinq", ipa: "vɛ̃t.sɛ̃k", review: "draft_ai"}

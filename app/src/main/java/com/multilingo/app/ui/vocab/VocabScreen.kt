@@ -35,6 +35,7 @@ import com.multilingo.app.ui.characters.BuddyMood
 import com.multilingo.app.ui.characters.Cast
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.lesson.Narrator
+import com.multilingo.app.ui.lesson.TapWords
 import com.multilingo.app.ui.soft.GuideNote
 import com.multilingo.app.ui.soft.HearButton
 import com.multilingo.app.ui.soft.LinkRow
@@ -91,15 +92,15 @@ fun VocabScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (Stri
 
         if (v.feminine != null || v.plural != null) {
             SoftHeading(stringResource(R.string.vocab_forms))
-            Lines(listOfNotNull(
+            Lines(vm, listOfNotNull(
                 v.feminine?.let { it to stringResource(R.string.vocab_feminine_form) + (v.feminineIpa?.let { i -> " · /$i/" } ?: "") },
                 v.plural?.let { it to stringResource(R.string.vocab_plural_form) },
-            )) { vm.speakWord(it) }
+            )) { vm.speak(it) }
         }
         val examples = (v.examples + v.expressions).distinct().mapNotNull { a.sentences[it] }
         if (examples.isNotEmpty()) {
             SoftHeading(stringResource(R.string.vocab_in_sentence))
-            Lines(examples.map { it.text to it.tr }) { vm.speak(it) }
+            Lines(vm, examples.map { it.text to it.tr }) { vm.speak(it) }
         }
         val notes = listOfNotNull(v.usage, v.note, v.stressNote, when (v.register) {
             "formal" -> stringResource(R.string.vocab_formal)
@@ -140,8 +141,8 @@ private fun WordCard(vm: AppViewModel, v: VocabEntry) {
         Muted(stringResource(R.string.vocab_guide_for, vm.registry[a.explain]?.displayName(vm.profile.languages.ui) ?: a.explain))
         (a.pronunciationNotes["stress"] as? String)?.let { Muted(it) }
         if (vm.canSay(v.text)) SoftRow {
-            SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.action_play_item, v.text), { vm.speakWord(v.text) }, size = 56.dp, filled = true)
-            QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speakWord(v.text, normal = true) }, Modifier.weight(1f))
+            SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.action_play_item, v.text), { vm.speak(v.text) }, size = 56.dp, filled = true)
+            QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(v.text, normal = true) }, Modifier.weight(1f))
             Narrator(vm, v.text, 40.dp)
         } else Text(stringResource(R.string.ex_no_audio), style = SoftType.small, color = c.danger)
         Muted(vm.voices.narrator(v.text)?.let { Cast.byId(it)?.name }?.let { stringResource(R.string.vocab_narrator, it) } ?: stringResource(R.string.vocab_tts_note))
@@ -182,12 +183,12 @@ private fun Memory(card: SrsCard?) {
 
 /** French lines with a second line below and their sound. */
 @Composable
-private fun Lines(lines: List<Pair<String, String?>>, onHear: (String) -> Unit) = SoftCard(gap = 0.dp, padding = Spacing.m) {
+private fun Lines(vm: AppViewModel, lines: List<Pair<String, String?>>, onHear: (String) -> Unit) = SoftCard(gap = 0.dp, padding = Spacing.m) {
     val c = LocalSoft.current
     lines.forEachIndexed { i, (text, below) ->
         if (i > 0) HorizontalDivider(Modifier.padding(vertical = Spacing.s), color = c.line)
         SoftRow {
-            Column(Modifier.weight(1f)) { WholeWords(text, SoftType.strong); below?.let { Muted(it) } }
+            Column(Modifier.weight(1f)) { TapWords(vm, text, SoftType.strong); below?.let { Muted(it) } }
             HearButton(stringResource(R.string.a11y_hear, text), { onHear(text) })
         }
     }

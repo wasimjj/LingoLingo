@@ -31,6 +31,8 @@ import com.multilingo.app.data.UserProfile
 import com.multilingo.app.data.records.LegacyMigration
 import com.multilingo.app.data.records.LessonDone
 import com.multilingo.app.data.records.RecordSyncResult
+import com.multilingo.app.domain.WordInfo
+import com.multilingo.app.domain.WordLookup
 import com.multilingo.app.domain.Achievements
 import com.multilingo.app.domain.CastRoles
 import com.multilingo.app.domain.CoursePosition
@@ -369,12 +371,29 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private class Prepared(course: LoadedCourse) {
         val progression = Progression(course.levels)
         val index = ItemIndex(course.course)
+        val words = WordLookup(course.vocab.values, course.packs.flatMap { it.words.values })
         val texts = CourseTexts(course.course).also { t -> t.words.forEach { t.norm(it.target); t.norm(it.native) }; t.blankPool }
         init { course.vocab; course.sentences; course.grammar; course.scenarios } // lazy maps
     }
     private var prepared: Prepared? = null
 
     val progression: Progression? get() = active?.let { prepared?.progression }
+    /** Finds the course's words in a learning-language text, for tap-to-see-meaning. */
+    val words: WordLookup? get() = active?.let { prepared?.words }
+    /** The word whose meaning sheet is open. */
+    var word by mutableStateOf<WordInfo?>(null)
+
+    /** Opens the meaning of one answer tile; a tile with no known meaning still shows its sound. */
+    fun showWord(text: String) {
+        word = words?.spans(text)?.singleOrNull()?.takeIf { it.start == 0 && it.end == text.length }?.info
+            ?: WordInfo(text, null, emptyList(), null, draft = false)
+        if (!holdTipSeen) dismissHoldTip()
+    }
+
+    /** "Press and hold a tile" has been shown and understood. */
+    var holdTipSeen by mutableStateOf(c.profiles.tipSeen("hold"))
+        private set
+    fun dismissHoldTip() { holdTipSeen = true; c.profiles.markTip("hold") }
     fun courseState(): CourseState = progress.courseState
     /** Who plays whom in the conversations (assets/character-roles.json). */
     var roles by mutableStateOf(CastRoles())
@@ -521,11 +540,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         activity = null
     }
 
-    /** Words and sentences of lessons, vocabulary and settings. */
-    fun speak(text: String, slow: Boolean = false) = play(voices.narration(text), text, slow)
-
-    /** A word being learned: slower by default (same pitch); [normal] plays it at the usual speed. Not for sentences, conversations or the tutor. */
-    fun speakWord(text: String, normal: Boolean = false) = play(voices.narration(text), text, slow = !normal)
+    /**
+     * French being learned, words and sentences alike, in lessons, vocabulary and settings: slower by default (same pitch);
+     * [normal] plays it at the usual speed. Not conversations or the tutor (see [say]).
+     */
+    fun speak(text: String, normal: Boolean = false) = play(voices.narration(text), text, slow = !normal)
 
     /** False only if neither a recording nor the phone can say it. */
     fun canSay(text: String) = speaker.canSpeak || voices.narration(text) is VoiceSource.Clip

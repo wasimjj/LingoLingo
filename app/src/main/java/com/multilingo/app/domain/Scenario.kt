@@ -70,6 +70,27 @@ data class ScenarioScore(val percent: Int, val stars: Int, val objectivesMet: In
  * Deterministic, offline conversation engine. Character lines are scripted content: never presented
  * as AI-generated. (The AI-voiced mode in the tutor feature is a separate, labelled path.)
  */
+/** One line of the optional warm-up: who says it (null: the learner) and the words. */
+data class WarmLine(val by: String?, val text: String, val translation: String?)
+
+/**
+ * The conversation's main path, to hear before playing it: each character line and the first answer that moves it on.
+ * Display only; at most [max] lines, and a dialogue that loops is followed once.
+ */
+fun ScenarioPack.warmUp(max: Int = 12): List<WarmLine> {
+    val out = ArrayList<WarmLine>()
+    val seen = HashSet<String>()
+    var turn = turns[start]
+    while (turn != null && seen.add(turn.id) && out.size < max) {
+        out += WarmLine(turn.by, turn.say, turn.tr)
+        val reply = turn.replies.firstOrNull() ?: break
+        // An answer with a free part ("Je m'appelle *.") is shown with "…" for the learner's own words.
+        (reply.accept.firstOrNull { '*' !in it } ?: reply.accept.firstOrNull()?.replace("*", "…")?.replace("….", "…"))?.let { out += WarmLine(null, it, null) }
+        turn = turns[reply.next]
+    }
+    return out.take(max)
+}
+
 /** A scenario's goals in the order its dialogue reaches them (packs list them alphabetically). Display only. */
 fun ScenarioPack.goalsInOrder(): List<com.multilingo.app.data.ScenarioObjective> {
     val order = LinkedHashSet<String>()
@@ -90,10 +111,13 @@ class ScenarioSession(val scenario: ScenarioPack) {
     private var firstTry = 0
     private var answeredTurns = 0
     private var retryIndex = 0
+    private val practise = LinkedHashSet<String>()
     var current: ScenarioTurn = scenario.turns.getValue(scenario.start)
         private set
 
     val lines: List<ScenarioLine> get() = log
+    /** Answers that needed another try or were only loosely understood, as the course writes them: to practise. Not part of the score. */
+    val toPractise: List<String> get() = practise.toList()
     val isFinished: Boolean get() = current.end
     val objectivesMet: Set<String> get() = met
     /** After two misunderstandings in a row, the UI should offer the hint. */
@@ -121,6 +145,7 @@ class ScenarioSession(val scenario: ScenarioPack) {
             if (retryLine != null) log += ScenarioLine.Character(current.by, retryLine, null, isRetry = true)
             return m
         }
+        if (failuresHere > 0 || m.quality == MatchQuality.LOOSE) practise += reply.accept.firstOrNull { '*' !in it } ?: m.suggestion ?: text
         if (failuresHere == 0) firstTry++
         answeredTurns++
         failuresHere = 0

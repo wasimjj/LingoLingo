@@ -111,9 +111,10 @@ class ClipPlayer(private val context: Context) {
                 p.prepare()
                 if (mine != turn) return@runCatching release()
                 manager.requestAudioFocus(focus)
-                p.start()
+                // Setting a speed on a prepared player starts it at that speed, so even the first syllable is slowed. Slower, not lower.
+                if (rate != 1f) p.playbackParams = p.playbackParams.setSpeed(rate).setPitch(1f)
+                if (!p.isPlaying) p.start() // phones that keep the speed but wait for start()
                 if (BuildConfig.DEBUG) Log.i("Voice", "clip $asset started after ${SystemClock.elapsedRealtime() - t0} ms at ${rate}x")
-                if (rate != 1f) p.playbackParams = p.playbackParams.setSpeed(rate).setPitch(1f) // slower, not lower
             }.onFailure { if (player === p) release(); if (mine == turn) onFailure() }
         }
     }
