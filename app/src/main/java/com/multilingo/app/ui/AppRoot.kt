@@ -44,6 +44,7 @@ import com.multilingo.app.ui.home.SettingsScreen
 import com.multilingo.app.ui.learn.LevelScreen
 import com.multilingo.app.ui.learn.PathScreen
 import com.multilingo.app.ui.lesson.WordSheet
+import com.multilingo.app.ui.home.SparksScreen
 import com.multilingo.app.ui.lesson.LessonScreen
 import com.multilingo.app.ui.lesson.ResultScreen
 import com.multilingo.app.ui.me.MeScreen
@@ -73,6 +74,7 @@ object Routes {
     const val PROFILE = "profile"
     const val SETTINGS = "settings"
     const val GOAL = "goal"
+    const val SPARKS = "sparks"
     fun level(n: Int) = "level/$n"
     fun vocab(id: String) = "vocab/$id"
     fun scenario(id: String) = "scenario/$id"
@@ -171,6 +173,7 @@ private fun MainNav(vm: AppViewModel) {
             composable(Routes.PROFILE) { ProfileScreen(vm, onBack = back) }
             composable(Routes.GOAL) { DailyGoalScreen(vm, onBack = back, go = go, startSession = startSession) }
             composable(Routes.SETTINGS) { SettingsScreen(vm, onBack = back) }
+            composable(Routes.SPARKS) { SparksScreen(vm, onBack = back, startSession = startSession) }
         }
     }
 }

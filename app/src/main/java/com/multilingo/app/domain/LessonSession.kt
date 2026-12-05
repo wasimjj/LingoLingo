@@ -22,6 +22,8 @@ data class SessionResult(
     val mistakes: List<FirstMistake> = emptyList(),
     val firstTryCorrect: Int = 0,
     val firstTryTotal: Int = 0,
+    /** Practice time: each gap between answers counts at most [GoalPlan.MAX_GAP_MS]. */
+    val activeMillis: Long = durationMillis,
 ) {
     /** How many questions mistake practice asks (see ExerciseGenerator.forMistakes). */
     val questionsToPractise: Int get() = mistakes.filter { it.exercise !is Exercise.MatchPairs }.let { same ->
@@ -55,6 +57,9 @@ class LessonSession(
     val size = exercises.size
     val items: Set<ItemRef> = exercises.flatMap { it.items }.toSet()
     private val startedAt = clock()
+    private var lastAt = startedAt
+    private var active = 0L
+    private fun tick() { val now = clock(); active += minOf(now - lastAt, GoalPlan.MAX_GAP_MS).coerceAtLeast(0); lastAt = now }
     private var finishedCount = 0
     private var firstTryCorrect = 0
     private var firstTryTotal = 0
@@ -90,6 +95,7 @@ class LessonSession(
             return Grade(true, "", GradeNote.SKIPPED).also { lastGrade = it }
         }
         val grade = Grader.grade(entry.exercise, answer)
+        tick()
         if (entry.firstSeen) {
             firstTryTotal++
             if (grade.correct) firstTryCorrect++ else firstMistakes += FirstMistake(entry.exercise, answer)
@@ -134,6 +140,7 @@ class LessonSession(
             xp = base + bonus,
             accuracy = accuracy,
             durationMillis = clock() - startedAt,
+            activeMillis = active + minOf(clock() - lastAt, GoalPlan.MAX_GAP_MS).coerceAtLeast(0),
             bestCombo = bestCombo,
             missed = missed.toSet(),
             mastered = (seenCorrect - missed).toSet(),

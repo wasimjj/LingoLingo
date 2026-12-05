@@ -152,8 +152,9 @@ fun ProgressScreen(vm: AppViewModel, onBack: () -> Unit) {
             Stat(R.drawable.ic_speaker, stats.scenariosCompleted.toString(), stringResource(R.string.stat_conversations)),
         ))
         SectionCard(stringResource(R.string.progress_week)) {
-            WeekChart(vm.xpByDay(), vm.profile.settings.dailyGoalXp)
-            Muted(stringResource(R.string.progress_goal_line, vm.profile.settings.dailyGoalXp))
+            // XP per day; the goal is practice time now, so it is a line of text, not a line on this chart.
+            WeekChart(vm.xpByDay(), 0)
+            if (vm.goalPlan.chosen) Muted(stringResource(R.string.progress_goal_line, vm.timeGoal.target))
         }
         SectionCard(stringResource(R.string.progress_cefr)) {
             val prog = vm.progression
@@ -201,8 +202,10 @@ private fun WeekChart(xpByDay: Map<LocalDate, Int>, goal: Int) {
             val h = size.height * v / max
             drawRoundRect(bar, Offset(i * w + w * 0.2f, size.height - h), Size(w * 0.6f, h), CornerRadius(8f, 8f))
         }
-        val y = size.height - size.height * goal / max
-        drawLine(goalColor, Offset(0f, y), Offset(size.width, y), strokeWidth = 3f)
+        if (goal > 0) {
+            val y = size.height - size.height * goal / max
+            drawLine(goalColor, Offset(0f, y), Offset(size.width, y), strokeWidth = 3f)
+        }
     }
     Row(Modifier.fillMaxWidth()) {
         days.forEach { d -> Text(d.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()), Modifier.weight(1f),

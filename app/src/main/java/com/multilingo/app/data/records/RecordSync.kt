@@ -17,6 +17,10 @@ sealed interface RecordSyncResult {
  * overwrite a local change that is newer and not yet pushed.
  */
 class RecordSync(private val api: ApiClient, private val store: RecordStore) {
+    /** The server's clock at the last sync (0 before any): a floor for "now", so boosts keep time even on a wrong phone clock. */
+    @Volatile var serverTime: Long = 0L
+        private set
+
     /** Applies one answer from the server. A cached store saves it as a single unit and keeps other writers out meanwhile. */
     private fun <T> together(block: () -> T): T = (store as? CachedRecordStore)?.batch(block) ?: block()
 
@@ -35,6 +39,7 @@ class RecordSync(private val api: ApiClient, private val store: RecordStore) {
                 is ApiResult.Failure -> return RecordSyncResult.Failed(res.message, offline = false)
                 is ApiResult.Ok -> {
                     val changes = res.value.optJSONArray("changes") ?: JSONArray()
+                    serverTime = maxOf(serverTime, res.value.optLong("server_time"))
                     together {
                         store.markClean(outgoing)
                         pushed += outgoing.size

@@ -32,6 +32,17 @@ import com.multilingo.app.data.records.LegacyMigration
 import com.multilingo.app.data.records.LessonDone
 import com.multilingo.app.data.records.RecordSyncResult
 import com.multilingo.app.domain.WordInfo
+import com.multilingo.app.domain.Offers
+import com.multilingo.app.domain.Offer
+import com.multilingo.app.domain.Achievement
+import com.multilingo.app.domain.PerfectRun
+import com.multilingo.app.domain.Xp
+import com.multilingo.app.domain.Sparks
+import com.multilingo.app.domain.TimeGoal
+import com.multilingo.app.domain.GoalPlan
+import com.multilingo.app.domain.Boosts
+import com.multilingo.app.domain.BoostState
+import com.multilingo.app.domain.Boost
 import com.multilingo.app.domain.WordLookup
 import com.multilingo.app.domain.Achievements
 import com.multilingo.app.domain.CastRoles
@@ -105,6 +116,9 @@ sealed interface Activity {
     /** The wrong questions of the session just finished, once more. Earns and changes nothing (see ProgressRepo.addMistakePractice). */
     data object MistakePractice : Activity { override val source get() = "MistakePractice" }
 
+    /** A timed bonus run over finished units ([level] = a bonus theme bought with Sparks; null = everything finished). */
+    data class Bonus(val level: Int?) : Activity { override val source get() = "Bonus" }
+
     companion object { const val SCENARIO = "scenario" }
 }
 
@@ -136,6 +150,22 @@ data class ResultSummary(
     val lessonId: String? = null,
     val part: Int = 1,
     val parts: Int = 1,
+    // Track C. All derived from what was saved; nothing here can be bought.
+    val sparks: Int = 0,
+    /** The boost XP was multiplied by (1 = none). */
+    val mult: Int = 1,
+    /** Perfect first completions in a row after this lesson (null: not a first completion). */
+    val perfect: Int? = null,
+    val perfectDone: Boolean = false,
+    /** Boosts earned by this session ("goal", "perfect"), and whether the newest one waits behind a running one. */
+    val boostsEarned: List<String> = emptyList(),
+    val boostWaits: Boolean = false,
+    val goalMinutes: Int = 0,
+    val minutesToday: Int = 0,
+    val goalSparks: Int = 0,
+    /** Bonus runs: answers right; null for other sessions. */
+    val bonusCorrect: Int? = null,
+    val bonusRewarded: Boolean = true,
 ) {
     /** More parts to come: the lesson is not complete and nothing is earned yet. */
     val partial: Boolean get() = part < parts
@@ -305,11 +335,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // --- onboarding and settings --------------------------------------------------------------------
 
-    fun completeOnboarding(courseId: String, nativeLang: String, startLevel: Int, goalXp: Int, name: String) {
+    fun completeOnboarding(courseId: String, nativeLang: String, startLevel: Int, goalMinutes: Int, name: String) {
         val info = courses.first { it.id == courseId }
         val langs = profile.languages.copy(native = nativeLang)
         val explain = langs.explainLangFor(info.explainLangs, info.target) ?: "en"
-        profile = profile.copy(onboarded = true, name = name.trim().take(40), languages = langs, settings = profile.settings.copy(dailyGoalXp = goalXp))
+        profile = profile.copy(onboarded = true, name = name.trim().take(40), languages = langs)
+        c.repo.saveGoalPlan(GoalPlan().choose(goalMinutes.coerceIn(GoalPlan.CUSTOM_MIN, GoalPlan.CUSTOM_MAX), today))
         c.repo.enroll(courseId, explain, startLevel)
         c.repo.setPref("profile", JSONObject().put("name", profile.name).put("onboarded", true).put("active_course", courseId))
         writeProfileLater(courseId)
@@ -372,6 +403,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val progression = Progression(course.levels)
         val index = ItemIndex(course.course)
         val words = WordLookup(course.vocab.values, course.packs.flatMap { it.words.values })
+        /** Words each lesson teaches for the first time in the course, for its XP. */
+        val newWords: Map<String, Int> = HashMap<String, Int>().also { m ->
+            val seen = HashSet<String>()
+            course.levels.forEach { l -> l.units.forEach { u -> u.lessons.forEach { k -> m[k.id] = k.vocab.count(seen::add) } } }
+        }
         val texts = CourseTexts(course.course).also { t -> t.words.forEach { t.norm(it.target); t.norm(it.native) }; t.blankPool }
         init { course.vocab; course.sentences; course.grammar; course.scenarios } // lazy maps
     }
@@ -412,6 +448,74 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (next.lessonId == lessonId || unit.lessons.none { it.id == next.lessonId }) return null
         return a.course.lessons.firstOrNull { it.id == next.lessonId }
     }
+    // --- Track C: daily goal in minutes, boosts, Sparks, bonus runs -----------------------------------------
+
+    /** Now, never earlier than any time this device or the server has shown: a clock turned back cannot stretch a boost. */
+    fun steadyNow(save: Boolean = false): Long =
+        Boosts.steadyNow(System.currentTimeMillis(), c.profiles.highestClock(), c.recordSync.serverTime).also { if (save) c.profiles.seeClock(it) }
+    val goalPlan: GoalPlan get() = progress.goalPlan
+    val timeGoal: TimeGoal get() = TimeGoal(progress.goalPlan.on(today), progress.timeToday)
+    fun chooseGoal(minutes: Int) { c.repo.saveGoalPlan(progress.goalPlan.choose(minutes.coerceIn(GoalPlan.CUSTOM_MIN, GoalPlan.CUSTOM_MAX), today)); refresh() }
+    val sparks: Int get() = progress.sparks
+    val perfectRun: Int get() = progress.perfect
+    fun boostState(now: Long = steadyNow()): BoostState = Boosts.at(progress.boosts, now)
+
+    fun canBuyFreeze() = streakState.freezes < StreakCalculator.MAX_FREEZES && sparks >= Sparks.FREEZE
+    fun buyFreeze(): Boolean = (canBuyFreeze() && c.repo.spendSparks(Sparks.FREEZE, "freeze")).also { if (it) refresh() }
+    fun ownsTheme(level: Int) = level in progress.themes
+    fun buyTheme(level: Int): Boolean = active?.let { a -> !ownsTheme(level) && c.repo.spendSparks(Sparks.THEME, "theme|${a.course.id}|$level") }.also { if (it == true) refresh() } == true
+
+    /** What a lesson's first completion pays at least: the exercise bonus is only known at the end. */
+    fun lessonXpAtLeast(l: com.multilingo.app.data.LessonPack, level: Int): Int =
+        Xp.lesson(prepared?.newWords?.get(l.id) ?: 0, 0, level, l.kind == LessonKind.SPEAKING, l.kind == LessonKind.CHECKPOINT)
+
+    // Boost offers by notification (this phone only).
+    var offersOn by mutableStateOf(c.profiles.offersOn)
+        private set
+    /** Asked once, at a helpful moment (after reaching the goal); also a switch in Settings. */
+    val offersAsked: Boolean get() = c.profiles.tipSeen("offers")
+    fun setOffers(on: Boolean) {
+        c.profiles.offersOn = on; offersOn = on; c.profiles.markTip("offers")
+        com.multilingo.app.notify.OfferWorker.schedule(getApplication(), on)
+        offersTick++
+    }
+    private var offersTick by mutableIntStateOf(0)
+    fun pendingOffer(now: Long = System.currentTimeMillis()): Offer? = offersTick.let { Offers.pending(c.profiles.offers(), now) }
+    /** The boost starts now, the moment it is claimed. */
+    fun claimOffer() {
+        val o = pendingOffer() ?: return
+        c.repo.addBoost("offer|${o.at}", o.mult, o.minutes, "offer", steadyNow(save = true))
+        c.profiles.saveOffers(c.profiles.offers().map { if (it.at == o.at) it.copy(claimed = true) else it })
+        offersTick++
+        refresh()
+    }
+
+    val bonusRunsToday: Int get() = progress.bonusRunsToday
+    /** One run a day is free; more cost Sparks. Rewards stop after [Sparks.BONUS_RUNS_PER_DAY] runs. */
+    val bonusFree: Boolean get() = bonusRunsToday == 0
+    val bonusSeconds: Int get() = if ((position?.levelNumber ?: 1) <= 2) 90 else 120
+    /** Levels with at least one finished unit: what a bonus run can ask about. */
+    fun bonusLevels(): List<Int> = active?.levels.orEmpty().filter { l -> l.units.any { u -> u.lessons.isNotEmpty() && u.lessons.all { it.id in courseState().completedLessons } } }.map { it.ordinal }
+
+    /** Starts a bonus run, paying for it first when today's free run is used. */
+    fun startBonus(level: Int?, onReady: (Boolean) -> Unit) {
+        if (level != null && !ownsTheme(level)) return onReady(false)
+        if (!bonusFree && !c.repo.spendSparks(Sparks.EXTRA_RUN, "bonus_run")) return onReady(false)
+        start(onReady) { a, index, gen, o ->
+            val st = c.repo.courseState(a.course.id)
+            val units = a.levels.filter { level == null || it.ordinal == level }.flatMap { it.units }
+                .filter { u -> u.lessons.isNotEmpty() && u.lessons.all { it.id in st.completedLessons } }
+            val ids = units.flatMap { u -> u.lessons.flatMap { it.vocab + it.sentences } }.distinct()
+            val due = Srs.dueQueue(c.repo.srsCards(a.course.id).filter { it.itemId in ids }, today).map { it.itemId }
+            val refs = (due + ids.shuffled().filter { it !in due }).take(30).mapNotNull { index.ref(it) }
+            if (refs.isEmpty()) null else Plan(Activity.Bonus(level), SessionKind.PRACTICE, null, gen.forItems(refs, o.copy(maxReviewItems = refs.size)))
+        }
+    }
+    /** Extra time in a bonus run: [bought] purchases so far (at most two). */
+    fun buyBonusTime(bought: Int): Boolean = bought < Sparks.EXTRA_TIME.size && c.repo.spendSparks(Sparks.EXTRA_TIME[bought], "bonus_time").also { if (it) refresh() }
+    /** Time is up: the run ends with the answers given so far. */
+    fun endBonus() { val s = session ?: return; if (activity is Activity.Bonus) finish(s) }
+
     val todayXp: Int get() = progress.todayXp
     val totalXp: Int get() = progress.totalXp
     val streakState: StreakState get() = progress.streak
@@ -623,6 +727,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val streakBefore = c.repo.streak()
         val xpBefore = c.repo.xpOn(today)
         val stateBefore = c.repo.courseState(course)
+        val now = steadyNow(save = true)
+        val mult = Boosts.at(c.repo.boosts(), now).multiplier
+        val millisBefore = c.repo.timeOn(today)
+        val bonusRunsBefore = c.repo.runsOn(today, act.source)
+        c.repo.addTime(r.activeMillis, act.source)
 
         // Mistakes and spaced repetition, by stable content id.
         val missed = r.missed.mapNotNull(index::id).toSet()
@@ -642,11 +751,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         var passed: Boolean? = null
         var passMark: Int? = null
         var lessonDone: LessonDone? = null
+        var firstPass = false
+        var boosted = false
+        val newWords = prepared?.newWords.orEmpty()
         val xp = when (act) {
             is Activity.Lesson -> {
                 title = a.course.lesson(act.lessonId)?.title
                 lessonDone = c.repo.finishLessonPart(course, act.lessonId, act.parts, act.part.index, PartScore(r.firstTryCorrect, r.firstTryTotal, r.durationMillis),
-                    act.kind == LessonKind.CHECKPOINT, act.source)
+                    act.kind == LessonKind.CHECKPOINT, act.source,
+                    xpFor = { ex -> Xp.lesson(newWords[act.lessonId] ?: 0, ex, act.level, act.kind == LessonKind.SPEAKING, act.kind == LessonKind.CHECKPOINT) }, mult = mult)
+                boosted = lessonDone?.first == true
                 lessonDone?.xp ?: 0
             }
             is Activity.LevelTest -> {
@@ -654,30 +768,87 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 passMark = lv.test.passMark
                 passed = LevelTests.passed(lv, r.accuracy)
                 testLevel = act.level
-                if (passed) { c.repo.passLevelTest(course, act.level, r.accuracy); Rewards.LEVEL_TEST } else Rewards.REVIEW
+                // XP for the first pass only: retaking a passed test used to pay again.
+                firstPass = passed && act.level !in stateBefore.passedLevelTests
+                if (passed) c.repo.passLevelTest(course, act.level, r.accuracy)
+                boosted = firstPass
+                if (firstPass) Xp.LEVEL_TEST * mult else 0
             }
-            Activity.DailyReview, Activity.Mistakes -> Rewards.REVIEW
+            Activity.DailyReview, Activity.Mistakes -> Xp.REVIEW
+            is Activity.Bonus -> (if (bonusRunsBefore < Sparks.BONUS_RUNS_PER_DAY) Xp.bonus(r.firstTryCorrect) * mult else 0).also { boosted = it > 0 }
             Activity.MistakePractice -> error("practice records nothing")
         }
-        if (act !is Activity.Lesson) c.repo.addXp(course, xp, act.source) // a lesson awards its own, once
+        if (act !is Activity.Lesson) c.repo.addXp(course, xp, act.source, base = if (boosted) xp / mult else xp, mult = if (boosted) mult else 1) // a lesson awards its own, once
         val streakAfter = c.repo.streak()
         val newAch = Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements())
         newAch.forEach { c.repo.unlockAchievement(it.id) }
         val stateAfter = c.repo.courseState(course)
         val prog = Progression(a.levels)
         val courseDone = prog.next(stateAfter) == NextStep.CourseComplete && prog.next(stateBefore) != NextStep.CourseComplete
+        val earned = reward(a, act, now, millisBefore, stateBefore, stateAfter, lessonDone, firstPass, newAch, streakAfter.current,
+            bonus = if (act is Activity.Bonus && bonusRunsBefore < Sparks.BONUS_RUNS_PER_DAY) r.firstTryCorrect else null)
         return ResultSummary(
             result = r.copy(xp = xp, accuracy = lessonDone?.accuracy ?: r.accuracy, durationMillis = lessonDone?.millis ?: r.durationMillis), streak = streakAfter.current,
             streakExtended = streakAfter.lastActive == today && streakBefore.lastActive != today,
             freezeEarned = streakAfter.freezes > streakBefore.freezes,
             freezesUsed = if (streakAfter.lastActive == today && streakBefore.lastActive != today) maxOf(0, streakBefore.freezes - streakAfter.freezes) else 0,
-            goalJustReached = xpBefore < goal && xpBefore + xp >= goal, courseCompleted = courseDone, xp = xp, title = title, testLevel = testLevel,
+            goalJustReached = earned.goalReached, courseCompleted = courseDone, xp = xp, title = title, testLevel = testLevel,
             levelTestPassed = passed, passMark = passMark, achievements = newAch.map { it.id },
             level = when (act) { is Activity.Lesson -> act.level; is Activity.LevelTest -> act.level; else -> null },
             before = stateBefore, after = stateAfter, todayXp = xpBefore + xp, goalXp = goal,
             lessonId = (act as? Activity.Lesson)?.lessonId, parts = (act as? Activity.Lesson)?.parts ?: 1,
             part = (act as? Activity.Lesson)?.let { if (lessonDone != null) it.parts else it.part.index + 1 } ?: 1,
+            sparks = earned.sparks, mult = if (boosted) mult else 1, perfect = earned.perfect, perfectDone = earned.perfectDone,
+            boostsEarned = earned.boosts, boostWaits = earned.waits, goalMinutes = earned.goalMinutes, minutesToday = earned.minutes,
+            goalSparks = earned.goalSparks, bonusCorrect = if (act is Activity.Bonus) r.firstTryCorrect else null,
+            bonusRewarded = act !is Activity.Bonus || bonusRunsBefore < Sparks.BONUS_RUNS_PER_DAY,
         )
+    }
+
+    private class Earned(val sparks: Int, val boosts: List<String>, val waits: Boolean, val perfect: Int?, val perfectDone: Boolean,
+                         val goalReached: Boolean, val goalMinutes: Int, val minutes: Int, val goalSparks: Int)
+
+    /**
+     * Sparks and boosts for what a finished activity changed. Every reward has a once-only key, so nothing pays twice on any device.
+     * Runs inside the same unit of saving as the activity.
+     */
+    private fun reward(a: LoadedCourse, act: Activity?, now: Long, millisBefore: Long, before: CourseState, after: CourseState, lesson: LessonDone?,
+                       firstPass: Boolean, newAch: List<Achievement>, streak: Int, bonus: Int?): Earned {
+        val course = a.course.id
+        var sparks = 0
+        val boosts = ArrayList<String>()
+        fun earn(key: String, n: Int, reason: String) { sparks += c.repo.earnSparks(key, n, reason) }
+        fun boost(key: String, mult: Int, minutes: Int, source: String) { if (c.repo.addBoost(key, mult, minutes, source, now)) boosts += key }
+        var perfect: Int? = null
+        var perfectDone = false
+        if (lesson?.first == true && act is Activity.Lesson) {
+            earn("lesson|$course|${act.lessonId}", Sparks.LESSON + if (lesson.accuracy == 100) Sparks.PERFECT else 0, "lesson")
+            val firsts = c.repo.firstCompletions()
+            perfect = PerfectRun.count(firsts)
+            perfectDone = PerfectRun.completes(firsts)
+            if (perfectDone) { boost("perfect|${firsts.size}", 3, 60, "perfect"); earn("perfect|${firsts.size}", Sparks.PERFECT_RUN, "perfect") }
+        }
+        for (u in a.levels.flatMap { it.units }) {
+            fun done(s: CourseState) = u.lessons.isNotEmpty() && u.lessons.all { it.id in s.completedLessons }
+            if (done(after) && !done(before)) earn("unit|$course|${u.id}", Sparks.UNIT, "unit")
+        }
+        if (firstPass && act is Activity.LevelTest) earn("level|$course|${act.level}", Sparks.LEVEL_TEST, "level")
+        newAch.forEach { earn("ach|${it.id}", Sparks.achievement(it.tier), "achievement") }
+        Sparks.STREAKS.forEach { (days, n) -> if (streak >= days) earn("streak|$days", n, "streak") }
+        if ((act == Activity.DailyReview || act == Activity.Mistakes) && c.repo.sparkEvents("review", today) < Sparks.REVIEWS_PER_DAY)
+            earn("review|$today|${c.repo.sparkEvents("review", today)}", Sparks.REVIEW, "review")
+        if (bonus != null) earn("bonus|" + java.util.UUID.randomUUID(), Sparks.bonus(bonus), "bonus")
+        val goal = c.repo.goalPlan().on(today)
+        val millis = c.repo.timeOn(today)
+        val reached = goal > 0 && millisBefore < goal * 60_000L && millis >= goal * 60_000L
+        var goalSparks = 0
+        if (reached) {
+            boost("goal|$today", 3, 120, "goal")
+            goalSparks = c.repo.earnSparks("goal|$today", Sparks.goal(goal), "goal")
+            sparks += goalSparks
+        }
+        val waits = boosts.lastOrNull()?.let { k -> Boosts.at(c.repo.boosts(), now).waiting.any { it.boost.id == k } } ?: false
+        return Earned(sparks, boosts, waits, perfect, perfectDone, reached, goal, (millis / 60_000).toInt(), goalSparks)
     }
 
     // --- scenarios ----------------------------------------------------------------------------------
@@ -695,8 +866,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun scenarioUnlocked(sc: ScenarioPack): Boolean = progression?.levelUnlocked(sc.unlockLevel, courseState()) ?: false
 
+    /** Practice time in a conversation: each gap between replies counts at most a minute. */
+    private var scenarioLast = 0L
+    private var scenarioMillis = 0L
+    private fun scenarioTickTime() {
+        val t = System.currentTimeMillis()
+        scenarioMillis += minOf(t - scenarioLast, GoalPlan.MAX_GAP_MS).coerceAtLeast(0)
+        scenarioLast = t
+    }
+
     fun startScenario(id: String) {
         val sc = active?.scenarios?.get(id)?.takeIf(::scenarioUnlocked) ?: return
+        scenarioLast = System.currentTimeMillis(); scenarioMillis = 0L
         scenario = ScenarioSession(sc)
         aiScenarioLines.clear()
         aiScenarioMet = emptySet()
@@ -706,6 +887,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun answerScenario(text: String) {
         val s = scenario ?: return
         if (s.isFinished || text.isBlank()) return
+        scenarioTickTime()
         s.answer(text)
         scenarioTick++
         if (s.isFinished) saveScenario(s.score().percent, s.score().stars)
@@ -720,9 +902,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             withContext(NonCancellable + Dispatchers.Default) {
                 c.records.batch {
                     val previous = c.repo.scenarios(a.course.id)[sc.id]?.best
+                    val now = steadyNow(save = true)
+                    val millisBefore = c.repo.timeOn(today)
+                    val before = c.repo.courseState(a.course.id)
+                    c.repo.addTime(scenarioMillis.also { scenarioMillis = 0L }, Activity.SCENARIO)
                     c.repo.saveScenario(a.course.id, sc.id, percent, stars)
-                    c.repo.addXp(a.course.id, Rewards.scenarioXp(previous, percent, stars), Activity.SCENARIO)
-                    Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements()).forEach { c.repo.unlockAchievement(it.id) }
+                    // First and improved results are boosted; replays are not.
+                    val base = Rewards.scenarioXp(previous, percent, stars)
+                    val mult = if (previous == null || percent > previous) Boosts.at(c.repo.boosts(), now).multiplier else 1
+                    c.repo.addXp(a.course.id, base * mult, Activity.SCENARIO, base = base, mult = mult)
+                    val newAch = Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements())
+                    newAch.forEach { c.repo.unlockAchievement(it.id) }
+                    reward(a, null, now, millisBefore, before, before, null, false, newAch, c.repo.streak().current, null)
                 }
                 c.records.flush()
             }
@@ -736,6 +927,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val sc = scenario?.scenario ?: return
         if (text.isBlank() || aiBusy) return
         aiScenarioLines += ChatLine(true, text)
+        scenarioTickTime()
         aiBusy = true
         val history = JSONArray()
         aiScenarioLines.filter { !it.error }.forEach { history.put(JSONObject().put("role", if (it.fromLearner) "user" else "assistant").put("content", it.text)) }

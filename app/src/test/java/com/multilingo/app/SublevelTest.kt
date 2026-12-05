@@ -98,7 +98,7 @@ class SublevelTest {
 
     private fun repo(store: InMemoryRecordStore = InMemoryRecordStore()) = ProgressRepo(store, clock = { 1L }, today = { day })
     private val id = "fr.l01.u1.k1"
-    private fun part(r: ProgressRepo, i: Int, of: Int = 2, right: Int = 5, total: Int = 5) = r.finishLessonPart("fr", id, of, i, PartScore(right, total, 1000), false, "Lesson")
+    private fun part(r: ProgressRepo, i: Int, of: Int = 2, right: Int = 5, total: Int = 5) = r.finishLessonPart("fr", id, of, i, PartScore(right, total, 1000), false, "Lesson", xpFor = { 25 + it }, mult = 2)
 
     @Test fun xpComesOnceWithTheLastPart() {
         val store = InMemoryRecordStore()
@@ -108,12 +108,14 @@ class SublevelTest {
         assertEquals(mapOf((id to 2) to setOf(0)), repo(store).openParts("fr")) // a new reader, as after the app was closed
         assertNull("the same part again", part(repo(store), 0, right = 0))
         val done = part(repo(store), 1)!!
-        assertEquals(listOf(100, 15, 15, 2000), listOf(done.accuracy, done.xp, repo(store).totalXp(), done.millis.toInt()))
+        // 25 + one per exercise (10 answered over both parts), doubled by a running 2× boost; the first completion keeps its accuracy.
+        assertEquals(listOf(100, 70, 70, 2000), listOf(done.accuracy, done.xp, repo(store).totalXp(), done.millis.toInt()))
+        assertEquals(listOf(100), repo(store).firstCompletions())
         assertEquals(setOf(id), repo(store).courseState("fr").completedLessons)
         assertTrue(repo(store).openParts("fr").isEmpty())
         // The same lesson again: no XP, best accuracy kept, the streak still counts the day.
         part(repo(store), 0, right = 0); assertEquals(0, part(repo(store), 1, right = 0)!!.xp)
-        assertEquals(15, repo(store).totalXp())
+        assertEquals(70, repo(store).totalXp())
         assertEquals(100, repo(store).lessonBest("fr", id))
         assertEquals(1, repo(store).stats().lessonsCompleted)
     }
@@ -122,7 +124,7 @@ class SublevelTest {
         val r = repo()
         part(r, 0, right = 3); part(r, 0, right = 5)
         val done = part(r, 1, right = 5)!!
-        assertEquals(80, done.accuracy); assertEquals(10, done.xp); assertEquals(80, r.lessonBest("fr", id))
+        assertEquals(80, done.accuracy); assertEquals(70, done.xp); assertEquals(80, r.lessonBest("fr", id))
     }
 
     @Test fun aLessonFinishedBeforePartsExistedStaysFinished() {

@@ -1,6 +1,8 @@
 package com.multilingo.app.data.records
 
+import com.multilingo.app.domain.Boost
 import com.multilingo.app.domain.CourseState
+import com.multilingo.app.domain.GoalPlan
 import com.multilingo.app.domain.LearnerStats
 import com.multilingo.app.domain.PartScore
 import com.multilingo.app.domain.Rewards
@@ -12,7 +14,7 @@ import org.json.JSONObject
 import java.time.LocalDate
 import java.util.UUID
 
-data class LessonDone(val accuracy: Int, val xp: Int, val millis: Long)
+data class LessonDone(val accuracy: Int, val xp: Int, val millis: Long, val first: Boolean = false, val exercises: Int = 0)
 
 /** A mistake in the notebook, by stable content id. */
 data class MistakeEntry(val courseId: String, val itemId: String, val count: Int, val lastDay: LocalDate, val skill: String)
@@ -77,19 +79,23 @@ class ProgressRepo(
      * XP, once. Repeating a completed lesson earns 0 XP; the event still counts as an activity, so the streak rules are unchanged.
      * Null while parts are missing.
      */
-    fun finishLessonPart(courseId: String, lessonId: String, of: Int, part: Int, score: PartScore, checkpoint: Boolean, source: String): LessonDone? {
+    fun finishLessonPart(courseId: String, lessonId: String, of: Int, part: Int, score: PartScore, checkpoint: Boolean, source: String,
+                         xpFor: (exercises: Int) -> Int = { if (checkpoint) Rewards.CHECKPOINT else Rewards.LESSON }, mult: Int = 1): LessonDone? {
         finishPart(courseId, lessonId, of, part, score)
         val done = parts(courseId, lessonId, of)
         if (done.size < of) return null
         val total = done.values.sumOf { it.total }
         val accuracy = if (total == 0) 100 else done.values.sumOf { it.correct } * 100 / total
         val first = store.get("lesson", "$courseId|$lessonId")?.deleted != false
-        val xp = if (!first) 0 else (if (checkpoint) Rewards.CHECKPOINT else Rewards.LESSON) + if (accuracy == 100) Rewards.PERFECT_BONUS else 0
+        val exercises = done.values.sumOf { it.total }
+        val base = if (first) xpFor(exercises) else 0
         completeLesson(courseId, lessonId, accuracy)
         if (checkpoint) markCheckpoint(courseId, lessonId)
         clearParts(courseId, lessonId, of)
-        if (first) addXp(courseId, xp, source, key = "lesson|$courseId|$lessonId") else addXp(courseId, 0, source)
-        return LessonDone(accuracy, xp, done.values.sumOf { it.millis })
+        // The first completion keeps its accuracy, so perfect lessons in a row are counted the same way on every device.
+        if (first) addXp(courseId, base * mult, source, key = "lesson|$courseId|$lessonId", base = base, mult = mult, accuracy = accuracy)
+        else addXp(courseId, 0, source)
+        return LessonDone(accuracy, base * mult, done.values.sumOf { it.millis }, first, exercises)
     }
 
     fun passLevelTest(courseId: String, level: Int, accuracy: Int) {
@@ -100,11 +106,58 @@ class ProgressRepo(
 
     /** XP is an append-only event log; each award has a unique key. */
     /** [key] makes an award happen once only: a second one under the same key changes nothing, on any device. */
-    fun addXp(courseId: String, xp: Int, source: String, day: LocalDate = today(), key: String = UUID.randomUUID().toString()): String {
+    fun addXp(courseId: String, xp: Int, source: String, day: LocalDate = today(), key: String = UUID.randomUUID().toString(),
+              base: Int = xp, mult: Int = 1, accuracy: Int? = null): String {
         if (store.get("xp", key) != null) return key
-        write("xp", key, JSONObject().put("xp", xp).put("day", day.toString()).put("source", source).put("course", courseId))
+        write("xp", key, JSONObject().put("xp", xp).put("day", day.toString()).put("source", source).put("course", courseId)
+            .apply { if (mult != 1) put("base", base).put("mult", mult); accuracy?.let { put("acc", it) } })
         return key
     }
+
+    // --- Track C: practice time, Sparks, boosts. Append-only events with once-only keys; totals are derived. ---
+
+    fun addTime(millis: Long, source: String, day: LocalDate = today()) {
+        if (millis > 0) write("time", UUID.randomUUID().toString(), JSONObject().put("ms", millis).put("day", day.toString()).put("source", source))
+    }
+    fun timeOn(day: LocalDate): Long = store.all("time").filter { it.data.optString("day") == day.toString() }.sumOf { it.data.optLong("ms") }
+
+    /** Earns once per [key]; returns what was earned (0 if that key already paid). */
+    fun earnSparks(key: String, n: Int, reason: String): Int {
+        if (n <= 0 || store.get("spark", key) != null) return 0
+        write("spark", key, JSONObject().put("n", n).put("reason", reason).put("day", today().toString()))
+        return n
+    }
+    /** Spends only what the balance holds. */
+    fun spendSparks(n: Int, reason: String): Boolean {
+        if (n <= 0 || sparks() < n) return false
+        write("spark", "spend|" + UUID.randomUUID(), JSONObject().put("n", -n).put("reason", reason).put("day", today().toString()))
+        return true
+    }
+    fun sparks(): Int = store.all("spark").sumOf { it.data.optInt("n") }
+    fun sparkEvents(reason: String, day: LocalDate? = null): Int =
+        store.all("spark").count { it.data.optString("reason") == reason && (day == null || it.data.optString("day") == day.toString()) }
+
+    /** Once per [key]: a boost earned twice for the same reason is one boost. */
+    fun addBoost(key: String, mult: Int, minutes: Int, source: String, at: Long): Boolean {
+        if (store.get("boost", key) != null) return false
+        write("boost", key, JSONObject().put("mult", mult).put("min", minutes).put("at", at).put("source", source))
+        return true
+    }
+    fun boosts(): List<Boost> = store.all("boost").map { Boost(it.key, it.data.optInt("mult", 1), it.data.optInt("min"), it.data.optLong("at"), it.data.optString("source")) }
+
+    fun themes(courseId: String): Set<Int> = store.all("spark").mapNotNull { it.data.optString("reason").removePrefix("theme|$courseId|").toIntOrNull() }.toSet()
+
+    /** Finished sessions of one kind on a day (each writes an XP event, even of 0). */
+    fun runsOn(day: LocalDate, source: String): Int = store.all("xp").count { it.data.optString("day") == day.toString() && it.data.optString("source") == source }
+
+    fun goalPlan(): GoalPlan = pref("goal_time")?.let { g ->
+        GoalPlan(g.optInt("min"), g.optInt("next"), g.optString("from").takeIf { it.isNotBlank() }?.let { runCatching { LocalDate.parse(it) }.getOrNull() })
+    } ?: GoalPlan()
+    fun saveGoalPlan(g: GoalPlan) = setPref("goal_time", JSONObject().put("min", g.minutes).put("next", g.next).put("from", g.nextFrom?.toString() ?: ""))
+
+    /** Accuracy of each first lesson completion, oldest first. Completions saved before this was recorded are not counted. */
+    fun firstCompletions(): List<Int> = store.all("xp").filter { it.key.startsWith("lesson|") && it.data.has("acc") }
+        .sortedBy { it.ts }.map { it.data.optInt("acc") }
 
     fun recordMistake(courseId: String, itemId: String, skill: String) {
         val key = "$courseId|$itemId"
@@ -186,7 +239,19 @@ class ProgressRepo(
     fun itemsOn(day: LocalDate): Int = store.all("srs").count { it.data.optString("last") == day.toString() }
 
     /** Streak replayed from the days with activity (freezes are re-derived the same way on every device). */
-    fun streak(xpByDay: Map<LocalDate, Int> = xpByDay()): StreakState = xpByDay.keys.sorted().fold(StreakState()) { s, d -> StreakCalculator.onActivity(s, d).state }
+    fun streak(xpByDay: Map<LocalDate, Int> = xpByDay()): StreakState {
+        // Freezes bought with Sparks join the ones earned by the streak, still at most two held.
+        val bought = store.all("spark").filter { it.data.optString("reason") == "freeze" }.mapNotNull { runCatching { LocalDate.parse(it.data.optString("day")) }.getOrNull() }.sorted()
+        var i = 0
+        fun add(s: StreakState) = s.copy(freezes = minOf(StreakCalculator.MAX_FREEZES, s.freezes + 1))
+        var s = StreakState()
+        for (d in xpByDay.keys.sorted()) {
+            while (i < bought.size && bought[i] < d) { s = add(s); i++ }
+            s = StreakCalculator.onActivity(s, d).state
+        }
+        while (i < bought.size) { s = add(s); i++ }
+        return s
+    }
 
     fun mistakes(courseId: String? = null): List<MistakeEntry> = store.all("mistake")
         .filter { courseId == null || it.key.startsWith("$courseId|") }

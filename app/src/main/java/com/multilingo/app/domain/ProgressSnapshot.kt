@@ -39,6 +39,16 @@ data class ProgressSnapshot(
     val enrolled: Int = 0,
     /** Parts done of lessons that are not finished: (lesson id, number of parts) to part positions. */
     val openParts: Map<Pair<String, Int>, Set<Int>> = emptyMap(),
+    // Track C
+    val timeToday: Long = 0L,
+    val goalPlan: GoalPlan = GoalPlan(),
+    val sparks: Int = 0,
+    val boosts: List<Boost> = emptyList(),
+    /** Perfect first completions in a row (0..2). */
+    val perfect: Int = 0,
+    val bonusRunsToday: Int = 0,
+    /** Levels whose bonus theme was bought. */
+    val themes: Set<Int> = emptySet(),
 ) {
     companion object {
         fun of(repo: ProgressRepo, courseId: String?, today: LocalDate): ProgressSnapshot {
@@ -47,13 +57,16 @@ data class ProgressSnapshot(
             val total = xp.values.sum()
             val base = ProgressSnapshot(todayXp = xp[today] ?: 0, totalXp = total, streak = streak, xpByDay = xp,
                 stats = repo.stats(streak, total), achievements = repo.achievements(),
-                todayActivities = repo.activitiesOn(today), todayLessons = repo.lessonsOn(today), todayItems = repo.itemsOn(today), enrolled = repo.enrollments().size)
+                todayActivities = repo.activitiesOn(today), todayLessons = repo.lessonsOn(today), todayItems = repo.itemsOn(today), enrolled = repo.enrollments().size,
+                timeToday = repo.timeOn(today), goalPlan = repo.goalPlan(), sparks = repo.sparks(), boosts = repo.boosts(),
+                perfect = PerfectRun.count(repo.firstCompletions()), bonusRunsToday = repo.runsOn(today, "Bonus"))
             if (courseId == null) return base
             val cards = repo.srsCards(courseId)
             return base.copy(
                 courseState = repo.courseState(courseId), mistakes = repo.mistakes(courseId),
                 dueCount = Srs.dueQueue(cards, today).size, scenarios = repo.scenarios(courseId),
                 cards = cards.associateBy { it.itemId }, lessonBest = repo.lessonBests(courseId), openParts = repo.openParts(courseId),
+                themes = repo.themes(courseId),
             )
         }
     }

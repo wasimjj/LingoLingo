@@ -1,0 +1,295 @@
+package com.multilingo.app.ui.home
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.multilingo.app.R
+import com.multilingo.app.domain.Boosts
+import com.multilingo.app.domain.GoalPlan
+import com.multilingo.app.domain.Sparks
+import com.multilingo.app.domain.StreakCalculator
+import com.multilingo.app.domain.Xp
+import com.multilingo.app.ui.AppViewModel
+import com.multilingo.app.ui.components.OptionCard
+import com.multilingo.app.ui.components.OptionState
+import com.multilingo.app.ui.components.LazyScreen
+import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.soft.SoftButton
+import com.multilingo.app.ui.soft.SoftCard
+import com.multilingo.app.ui.soft.SoftHeading
+import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.soft.SoftTag
+import com.multilingo.app.ui.soft.Tone
+import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftType
+import com.multilingo.app.ui.theme.Spacing
+import kotlinx.coroutines.delay
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+
+/** "1:42:10" or "42:10". */
+internal fun clock(ms: Long): String {
+    val s = (ms / 1000).coerceAtLeast(0)
+    return if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60) else "%d:%02d".format(s / 60, s % 60)
+}
+
+private fun timeOfDay(at: Long): String = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).format(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()))
+
+/** Ticks once a second while shown, for countdowns. */
+@Composable
+internal fun ticking(vm: AppViewModel): Long {
+    var now by remember { mutableLongStateOf(vm.steadyNow()) }
+    LaunchedEffect(Unit) { while (true) { delay(1000); now = vm.steadyNow() } }
+    return now
+}
+
+/** Sparks and the running boost, for the top of Home. A tap on either explains it. */
+@Composable
+fun RewardChips(vm: AppViewModel, onSparks: () -> Unit) {
+    val now = ticking(vm)
+    val boost = vm.boostState(now).active
+    var sheet by remember { mutableStateOf(false) }
+    SoftRow(gap = Spacing.s) {
+        Chip(stringResource(R.string.sparks_amount, vm.sparks), stringResource(R.string.sparks_a11y, vm.sparks), Tone.GUIDE, onSparks)
+        if (boost != null) Chip(stringResource(R.string.boost_chip, boost.boost.mult, clock(boost.endsAt - now)),
+            stringResource(R.string.boost_a11y, boost.boost.mult, timeOfDay(boost.endsAt)), Tone.WARM) { sheet = true }
+        else if (vm.boostState(now).waiting.isNotEmpty()) Chip(stringResource(R.string.boost_saved_chip), stringResource(R.string.boost_saved_chip), Tone.NEUTRAL) { sheet = true }
+    }
+    if (sheet) BoostSheet(vm) { sheet = false }
+}
+
+@Composable
+private fun Chip(text: String, label: String, tone: Tone, onClick: () -> Unit) =
+    Column(Modifier.clip(RoundedCornerShape(50)).clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp)
+        .semantics { contentDescription = label }, verticalArrangement = Arrangement.Center) { SoftTag(text, tone) }
+
+/** The running boost, why it came, what it applies to, and the ones waiting. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun BoostSheet(vm: AppViewModel, onDismiss: () -> Unit) {
+    val c = LocalSoft.current
+    val now = ticking(vm)
+    val s = vm.boostState(now)
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = c.surface) {
+        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            val a = s.active
+            if (a != null) {
+                Text(stringResource(R.string.boost_title, a.boost.mult), style = SoftType.learn, color = c.warm)
+                Text(stringResource(R.string.boost_left, clock(a.endsAt - now), timeOfDay(a.endsAt)), style = SoftType.strong)
+                Muted(stringResource(source(a.boost.source)))
+            } else Text(stringResource(R.string.boost_none), style = SoftType.heading)
+            Muted(stringResource(R.string.boost_counts))
+            if (s.waiting.isNotEmpty()) {
+                HorizontalDivider(color = c.line)
+                Text(stringResource(R.string.boost_waiting), style = SoftType.strong)
+                s.waiting.forEach { w ->
+                    Muted(stringResource(R.string.boost_waiting_line, w.boost.mult, (w.leftMs / 60_000).toInt(), timeOfDay(w.expiresAt),
+                        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(Instant.ofEpochMilli(w.expiresAt).atZone(ZoneId.systemDefault()))))
+                }
+            }
+            HorizontalDivider(color = c.line)
+            Muted(stringResource(R.string.boost_rules, Boosts.MAX_MULT, Boosts.MAX_WAITING))
+        }
+    }
+}
+
+private fun source(s: String) = when (s) { "goal" -> R.string.boost_from_goal; "perfect" -> R.string.boost_from_perfect; else -> R.string.boost_from_offer }
+
+/** 5, 10, 15, 20, 30 or 45 minutes, or a custom value from 5 to 60. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun GoalChooser(selected: Int, onPick: (Int) -> Unit) {
+    var custom by remember { mutableIntStateOf(if (selected in GoalPlan.OPTIONS || selected == 0) 25 else selected) }
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            GoalPlan.OPTIONS.forEach { m ->
+                OptionCard(if (m == selected) OptionState.SELECTED else OptionState.IDLE, { onPick(m) }, role = Role.RadioButton,
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 10.dp)) {
+                    Text(stringResource(R.string.goal_minutes_option, m), style = SoftType.strong)
+                }
+            }
+        }
+        SoftRow(gap = Spacing.s) {
+            Muted(stringResource(R.string.goal_custom), Modifier.weight(1f))
+            QuietButton(stringResource(R.string.goal_fewer), { custom = (custom - 5).coerceAtLeast(GoalPlan.CUSTOM_MIN) })
+            Text(stringResource(R.string.goal_minutes_option, custom), style = SoftType.strong)
+            QuietButton(stringResource(R.string.goal_more), { custom = (custom + 5).coerceAtMost(GoalPlan.CUSTOM_MAX) })
+            OptionCard(if (selected == custom && selected !in GoalPlan.OPTIONS) OptionState.SELECTED else OptionState.IDLE, { onPick(custom) }, role = Role.Button,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+                Text(stringResource(R.string.goal_custom_use), style = SoftType.small)
+            }
+        }
+        Muted(stringResource(R.string.goal_reward_rule, Sparks.goal(if (selected > 0) selected else 10)))
+    }
+}
+
+/** Sparks: what you have, what you can do with them, and how they are earned. No real money anywhere. */
+@Composable
+fun SparksScreen(vm: AppViewModel, onBack: () -> Unit, startSession: (Boolean) -> Unit) {
+    val c = LocalSoft.current
+    var note by remember { mutableStateOf<String?>(null) }
+    LazyScreen(stringResource(R.string.sparks_title), onBack = onBack) {
+        item {
+            SoftCard {
+                Text(stringResource(R.string.sparks_amount, vm.sparks), style = SoftType.learn, color = c.accent)
+                Muted(stringResource(R.string.sparks_body))
+            }
+        }
+        item { BonusCard(vm, startSession) }
+        item { SoftHeading(stringResource(R.string.sparks_shop)) }
+        item {
+            val freezes = vm.streakState.freezes
+            ShopRow(stringResource(R.string.shop_freeze), stringResource(R.string.shop_freeze_body, freezes, StreakCalculator.MAX_FREEZES), Sparks.FREEZE,
+                enabled = vm.canBuyFreeze()) { note = if (vm.buyFreeze()) "ok" else null }
+        }
+        vm.bonusLevels().forEach { lv ->
+            item {
+                val title = vm.active?.levels?.firstOrNull { it.ordinal == lv }?.title.orEmpty()
+                if (vm.ownsTheme(lv)) SoftCard { SoftRow { Column(Modifier.weight(1f)) { Text(stringResource(R.string.shop_theme, lv, title), style = SoftType.strong); Muted(stringResource(R.string.shop_theme_owned)) }
+                    QuietButton(stringResource(R.string.bonus_start_short), { vm.startBonus(lv, startSession) }) } }
+                else ShopRow(stringResource(R.string.shop_theme, lv, title), stringResource(R.string.shop_theme_body), Sparks.THEME, enabled = vm.sparks >= Sparks.THEME) { vm.buyTheme(lv) }
+            }
+        }
+        item { SoftHeading(stringResource(R.string.sparks_earn)) }
+        item {
+            SoftCard(gap = Spacing.xs) {
+                listOf(
+                    stringResource(R.string.earn_lesson, Sparks.LESSON, Sparks.PERFECT), stringResource(R.string.earn_unit, Sparks.UNIT),
+                    stringResource(R.string.earn_level, Sparks.LEVEL_TEST), stringResource(R.string.earn_goal),
+                    stringResource(R.string.earn_perfect, Sparks.PERFECT_RUN), stringResource(R.string.earn_achievement),
+                    stringResource(R.string.earn_streak), stringResource(R.string.earn_bonus), stringResource(R.string.earn_review, Sparks.REVIEWS_PER_DAY),
+                ).forEach { Text(stringResource(R.string.list_bullet, it), style = SoftType.small, color = c.text) }
+                Muted(stringResource(R.string.sparks_no_money))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ShopRow(title: String, body: String, price: Int, enabled: Boolean, onBuy: () -> Unit) {
+    var confirm by remember { mutableStateOf(false) }
+    SoftCard {
+        SoftRow {
+            Column(Modifier.weight(1f)) { Text(title, style = SoftType.strong); Muted(body) }
+            if (!confirm) { if (enabled) QuietButton(stringResource(R.string.sparks_amount, price), { confirm = true }) else Muted(stringResource(R.string.sparks_amount, price)) }
+        }
+        // Prices are shown before buying, with a confirmation step.
+        if (confirm) SoftRow {
+            QuietButton(stringResource(R.string.action_cancel), { confirm = false }, Modifier.weight(1f))
+            SoftButton(stringResource(R.string.shop_buy, price), { confirm = false; onBuy() }, Modifier.weight(1f))
+        }
+    }
+}
+
+/** The timed bonus run: optional, never needed to move on. */
+@Composable
+fun BonusCard(vm: AppViewModel, startSession: (Boolean) -> Unit) {
+    val open = vm.bonusLevels().isNotEmpty()
+    SoftCard {
+        SoftRow { SoftHeading(stringResource(R.string.bonus_title), Modifier.weight(1f)); SoftTag(stringResource(R.string.bonus_optional), Tone.GUIDE) }
+        Muted(stringResource(R.string.bonus_body, vm.bonusSeconds, Xp.BONUS_MAX, 15, Sparks.EXTRA_TIME.first()))
+        if (!open) Muted(stringResource(R.string.bonus_locked))
+        else if (vm.bonusRunsToday >= Sparks.BONUS_RUNS_PER_DAY) Muted(stringResource(R.string.bonus_no_rewards))
+        val label = if (vm.bonusFree) stringResource(R.string.bonus_start_free) else stringResource(R.string.bonus_start_paid, Sparks.EXTRA_RUN)
+        SoftButton(label, { vm.startBonus(null, startSession) }, Modifier.fillMaxWidth(), enabled = open && (vm.bonusFree || vm.sparks >= Sparks.EXTRA_RUN))
+    }
+}
+
+/** Above a bonus run: the time left. At 10 s left it stops and offers more time for Sparks, at most twice. */
+@Composable
+fun BonusTimer(vm: AppViewModel, onTimeUp: () -> Unit) {
+    val c = LocalSoft.current
+    var left by remember { mutableLongStateOf(vm.bonusSeconds * 1000L) }
+    var bought by remember { mutableIntStateOf(0) }
+    var offering by remember { mutableStateOf(false) }
+    var declined by remember { mutableStateOf(false) }
+    LaunchedEffect(offering) {
+        while (!offering && left > 0) {
+            delay(100); left -= 100
+            if (left <= 10_000 && !declined && bought < Sparks.EXTRA_TIME.size && vm.sparks >= Sparks.EXTRA_TIME[bought]) offering = true
+        }
+        if (left <= 0) onTimeUp()
+    }
+    SoftCard(padding = Spacing.m, gap = Spacing.s) {
+        SoftRow {
+            Text("⏱ " + clock(left + 999), style = SoftType.heading, color = if (left <= 10_000) c.danger else c.text)
+            Muted(stringResource(R.string.bonus_timer_note), Modifier.weight(1f))
+        }
+        if (offering) {
+            Text(stringResource(R.string.bonus_more_time, Sparks.EXTRA_TIME[bought]), style = SoftType.strong)
+            SoftRow {
+                QuietButton(stringResource(R.string.bonus_no_thanks), { declined = true; offering = false }, Modifier.weight(1f))
+                SoftButton(stringResource(R.string.bonus_buy_time, Sparks.EXTRA_TIME[bought]), {
+                    if (vm.buyBonusTime(bought)) { bought++; left += 30_000 }
+                    offering = false
+                }, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/** A claimed-on-tap boost offer, and once (after the goal is reached) the question whether to get offers at all. */
+@Composable
+fun OfferCards(vm: AppViewModel) {
+    val c = LocalSoft.current
+    vm.pendingOffer()?.let { o ->
+        SoftCard(color = c.warmSoft) {
+            Text(stringResource(R.string.offer_title, o.mult, o.minutes), style = SoftType.heading, color = c.onWarmSoft)
+            Text(stringResource(R.string.offer_claim_body, DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).format(Instant.ofEpochMilli(o.at + com.multilingo.app.domain.Offers.WINDOW_MS).atZone(ZoneId.systemDefault()))), style = SoftType.small, color = c.onWarmSoft)
+            SoftButton(stringResource(R.string.offer_claim), { vm.claimOffer() }, Modifier.fillMaxWidth())
+        }
+    }
+    if (!vm.offersAsked && vm.timeGoal.reached) {
+        val ask = offersPermission(vm)
+        SoftCard(color = c.accentSoft) {
+            Text(stringResource(R.string.offer_ask_title), style = SoftType.strong, color = c.onAccentSoft)
+            Text(stringResource(R.string.offer_rules), style = SoftType.small, color = c.onAccentSoft)
+            SoftRow {
+                QuietButton(stringResource(R.string.offer_no), { vm.setOffers(false) }, Modifier.weight(1f))
+                SoftButton(stringResource(R.string.offer_yes), ask, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/** Turns offers on, asking Android for permission to notify first where it needs it. Off if refused. */
+@Composable
+fun offersPermission(vm: AppViewModel): () -> Unit {
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { vm.setOffers(it) }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    return {
+        if (com.multilingo.app.notify.OfferWorker.allowed(ctx)) vm.setOffers(true)
+        else launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+    }
+}

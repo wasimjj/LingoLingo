@@ -139,6 +139,8 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
         }
+        // A bonus run is timed; the run ends with the answers given when the time is up.
+        if (vm.activity is Activity.Bonus) Centered { Box(Modifier.padding(horizontal = Spacing.l)) { com.multilingo.app.ui.home.BonusTimer(vm) { vm.endBonus() } } }
         val scroll = rememberScrollState()
         Centered(Modifier.weight(1f)) {
             LaunchedEffect(turn) { scroll.scrollTo(0) } // every question starts at its top

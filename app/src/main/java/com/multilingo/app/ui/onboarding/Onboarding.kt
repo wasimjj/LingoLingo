@@ -34,7 +34,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.components.Centered
-import com.multilingo.app.ui.components.GoalOptions
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.LaunchedEffect
 import com.multilingo.app.ui.characters.Buddy
@@ -63,7 +62,7 @@ fun OnboardingFlow(vm: AppViewModel) {
     var courseId by rememberSaveable { mutableStateOf(vm.courses.firstOrNull { it.id == "fr" }?.id ?: vm.courses.first().id) }
     var native by rememberSaveable { mutableStateOf(vm.profile.languages.native) }
     var startLevel by rememberSaveable { mutableIntStateOf(1) }
-    var goal by rememberSaveable { mutableIntStateOf(vm.profile.settings.dailyGoalXp) }
+    var goal by rememberSaveable { mutableIntStateOf(10) } // minutes a day
     var name by rememberSaveable { mutableStateOf(vm.profile.name) }
     val course = vm.courses.first { it.id == courseId }
     val back = { step = Step.entries[maxOf(0, step.ordinal - 1)] }
@@ -114,9 +113,7 @@ fun OnboardingFlow(vm: AppViewModel) {
                     }
                     Step.GOAL -> {
                         Heading(stringResource(R.string.onb_goal_title))
-                        GoalOptions.forEach { (xp, label, sub) ->
-                            ChoiceRow(stringResource(R.string.goal_option, stringResource(label), xp), stringResource(sub), xp == goal, { goal = xp })
-                        }
+                        com.multilingo.app.ui.home.GoalChooser(goal) { goal = it }
                         OutlinedTextField(name, { name = it.take(40) }, label = { Text(stringResource(R.string.onb_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     }
                 }

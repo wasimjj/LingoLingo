@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.domain.CoursePosition
 import com.multilingo.app.domain.DailyGoal
+import com.multilingo.app.domain.TimeGoal
 import com.multilingo.app.i18n.plural
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.Routes
@@ -90,6 +91,7 @@ internal fun nextAction(vm: AppViewModel, p: CoursePosition?, startSession: (Boo
 @Composable
 fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, startSession: (Boolean) -> Unit) {
     val goal = vm.goal
+    val time = vm.timeGoal
     val position = vm.position
     val next = nextAction(vm, position, startSession)
     val due = vm.dueCount()
@@ -99,18 +101,22 @@ fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, 
         // On a small screen or with large text only the main action stays fixed; the second one scrolls with the rest.
         val cramped = largeText() || LocalConfiguration.current.screenHeightDp < 640
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            TodayCard(goal)
+            TodayCard(goal, time, vm.goalPlan.chosen)
+            SoftCard(gap = Spacing.s) {
+                SoftHeading(stringResource(if (vm.goalPlan.chosen) R.string.goal_change else R.string.goal_choose))
+                GoalChooser(vm.goalPlan.next.takeIf { it > 0 } ?: vm.goalPlan.minutes) { vm.chooseGoal(it) }
+                if (vm.goalPlan.next > 0) Muted(stringResource(R.string.goal_from_tomorrow, vm.goalPlan.next))
+            }
             Text(stringResource(R.string.goal_counts_twice), style = SoftType.small, color = LocalSoft.current.muted)
             position?.let { CourseCard(it) }
             Muted(stringResource(R.string.goal_meaning) + if (vm.progress.enrolled > 1) " " + stringResource(R.string.goal_all_languages) else "")
             if (cramped) review?.invoke()
-            QuietButton(stringResource(R.string.goal_change), { go(Routes.SETTINGS) }, Modifier.fillMaxWidth())
         }
         MoreBelow(scroll)
         // Always in view: one main action. After the goal it invites, it doesn't push.
         Column(Modifier.fillMaxWidth().padding(bottom = Spacing.s), horizontalAlignment = Alignment.CenterHorizontally) {
             if (next != null) SoftButton(
-                next.lessonTitle?.let { stringResource(if (goal.reached) R.string.goal_continue_optional else R.string.goal_continue, it) } ?: stringResource(R.string.goal_take_test),
+                next.lessonTitle?.let { stringResource(if (time.reached) R.string.goal_continue_optional else R.string.goal_continue, it) } ?: stringResource(R.string.goal_take_test),
                 next.start, Modifier.fillMaxWidth(),
             ) else if (due > 0) SoftButton(plural(R.plurals.home_review_count, due, due), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth())
             if (!cramped) review?.invoke()
@@ -119,28 +125,31 @@ fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, 
 }
 
 @Composable
-private fun TodayCard(goal: DailyGoal) {
+private fun TodayCard(goal: DailyGoal, time: TimeGoal, chosen: Boolean) {
     val c = LocalSoft.current
     SoftCard(gap = Spacing.s) {
         TitleAndTag(stringResource(R.string.goal_today), stringResource(R.string.goal_resets), Tone.WARM)
         val figure = @Composable {
-            if (goal.reached) Buddy(Modifier.size(96.dp), anim = BuddyAnim.CHEER, playing = openingMotion())
-            else SoftRing(goal.fraction, size = 88.dp.withText(), stroke = 9.dp, color = c.warm) {
-                Text(stringResource(R.string.result_percent_value, goal.percent), style = SoftType.title, color = c.warm)
+            if (time.reached) Buddy(Modifier.size(96.dp), anim = BuddyAnim.CHEER, playing = openingMotion())
+            else SoftRing(time.fraction, size = 88.dp.withText(), stroke = 9.dp, color = c.warm) {
+                Text(stringResource(R.string.result_percent_value, time.percent), style = SoftType.title, color = c.warm)
             }
         }
         val words = @Composable { m: Modifier ->
             Column(m.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                if (goal.reached) {
-                    Text(stringResource(R.string.goal_done_title), style = SoftType.title, color = c.done)
-                    Text(stringResource(R.string.goal_xp_today, goal.xp), style = SoftType.strong, color = c.text)
-                    if (goal.xp > goal.target) Muted(stringResource(R.string.goal_extra, goal.xp - goal.target))
-                    Muted(stringResource(R.string.goal_done_body))
-                } else {
-                    Text(stringResource(R.string.goal_left, goal.remaining), style = SoftType.title, color = c.text)
-                    Text(stringResource(R.string.goal_xp_of, goal.xp, goal.target), style = SoftType.strong, color = c.warm)
-                    Muted(plural(R.plurals.goal_enough, goal.lessonsEnough, goal.lessonsEnough))
+                when {
+                    !chosen -> Text(stringResource(R.string.goal_choose_body), style = SoftType.strong, color = c.text)
+                    time.reached -> {
+                        Text(stringResource(R.string.goal_done_title), style = SoftType.title, color = c.done)
+                        Text(stringResource(R.string.goal_min_today, time.minutes), style = SoftType.strong, color = c.text)
+                        Muted(stringResource(R.string.goal_done_body))
+                    }
+                    else -> {
+                        Text(stringResource(R.string.goal_left, time.target - time.minutes), style = SoftType.title, color = c.text)
+                        Text(stringResource(R.string.goal_min_of, time.minutes, time.target), style = SoftType.strong, color = c.warm)
+                    }
                 }
+                Muted(stringResource(R.string.goal_xp_today, goal.xp))
             }
         }
         if (largeText()) { figure(); words(Modifier) } else SoftRow(gap = Spacing.l) { figure(); words(Modifier.weight(1f)) }

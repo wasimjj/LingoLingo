@@ -116,6 +116,7 @@ fun ScenarioListScreen(vm: AppViewModel, onScenario: (String) -> Unit, startSess
                 if (vm.mistakes().isNotEmpty()) QuietButton(stringResource(R.string.practice_mistakes), { vm.startMistakesReview(startSession) }, Modifier.fillMaxWidth())
             }
         }
+        item { com.multilingo.app.ui.home.BonusCard(vm, startSession) }
         item { SoftHeading(stringResource(R.string.level_conversations)) }
         if (a.scenarios.isEmpty()) item { Muted(stringResource(R.string.practice_no_scenarios)) }
         CATEGORY.forEach { (cat, label) ->

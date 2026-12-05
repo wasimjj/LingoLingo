@@ -56,6 +56,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
+import com.multilingo.app.ui.soft.Tone
+import com.multilingo.app.ui.soft.SoftTag
 import com.multilingo.app.data.Course
 import com.multilingo.app.data.LevelPack
 import com.multilingo.app.data.Sentence
@@ -234,6 +236,7 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
             s.levelTestPassed == false -> stringResource(R.string.result_test_failed)
             s.courseCompleted -> stringResource(R.string.result_course_complete)
             s.partial -> stringResource(R.string.part_complete, s.part, s.parts)
+            s.bonusCorrect != null -> plural(R.plurals.result_bonus_title, s.bonusCorrect, s.bonusCorrect)
             r.kind == SessionKind.LESSON -> stringResource(R.string.result_lesson_complete)
             r.kind == SessionKind.MISTAKES -> stringResource(R.string.result_review_complete)
             else -> stringResource(R.string.result_practice_complete)
@@ -252,7 +255,22 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
         Column(Modifier.clearAndSetSemantics { contentDescription = spoken }, horizontalAlignment = Alignment.CenterHorizontally) {
             if (s.xp > 0) Text(stringResource(R.string.result_xp_big, xp), style = SoftType.learn, color = c.warm)
             else Text(stringResource(R.string.result_xp_already), style = SoftType.strong, color = c.muted, textAlign = TextAlign.Center)
+            if (s.mult > 1) SoftTag(stringResource(R.string.result_boosted, s.mult, s.xp / s.mult), Tone.WARM)
             Muted(stringResource(R.string.result_xp_total, totalXp))
+        }
+    }
+    if (!s.bonusRewarded) Muted(stringResource(R.string.bonus_no_rewards))
+    if (s.sparks > 0) Text(stringResource(R.string.result_sparks, s.sparks), style = SoftType.strong, color = c.accent)
+    // Perfect lessons in a row: dots for the run, and plain words when it starts again.
+    s.perfect?.let { n ->
+        val dots = if (s.perfectDone) 3 else n
+        Column(Modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("●".repeat(dots) + "○".repeat(3 - dots), style = SoftType.heading, color = c.warm)
+            Text(when {
+                s.perfectDone -> stringResource(R.string.result_perfect_done)
+                n == 0 -> stringResource(R.string.result_perfect_reset)
+                else -> stringResource(R.string.result_perfect_count, n)
+            }, style = SoftType.small, color = c.muted, textAlign = TextAlign.Center)
         }
     }
     SoftCard {
@@ -322,11 +340,15 @@ private fun ProgressPage(s: ResultSummary, levels: List<LevelPack>) {
 @Composable
 private fun GoalPage(s: ResultSummary) {
     val c = LocalSoft.current
-    SoftRing(if (arrived()) 1f else ((s.todayXp - s.xp).toFloat() / s.goalXp.coerceAtLeast(1)).coerceIn(0f, 1f), size = 132.dp.withText(), stroke = 10.dp, color = c.done) {
+    SoftRing(if (arrived()) 1f else 0.8f, size = 132.dp.withText(), stroke = 10.dp, color = c.done) {
         Text(stringResource(R.string.result_percent_value, 100), style = SoftType.learn, color = c.done)
     }
     Title(stringResource(R.string.goal_done_title))
-    Muted(stringResource(R.string.goal_xp_today, s.todayXp))
+    Muted(stringResource(R.string.goal_min_today, s.minutesToday))
+    // The reward for the goal: a 3× boost for 2 hours (saved for later if another one runs) and Sparks.
+    if ("goal|" in s.boostsEarned.joinToString()) Text(stringResource(if (s.boostWaits) R.string.result_goal_boost_saved else R.string.result_goal_boost),
+        style = SoftType.strong, color = c.warm, textAlign = TextAlign.Center)
+    if (s.goalSparks > 0) Text(stringResource(R.string.result_sparks, s.goalSparks), style = SoftType.strong, color = c.accent)
 }
 
 @Composable

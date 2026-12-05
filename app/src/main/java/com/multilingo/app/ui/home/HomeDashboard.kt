@@ -1,7 +1,7 @@
 package com.multilingo.app.ui.home
 
 import com.multilingo.app.data.LessonKind
-import com.multilingo.app.domain.Rewards
+import com.multilingo.app.domain.Xp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,7 +49,7 @@ import com.multilingo.app.ui.theme.Spacing
 fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean) -> Unit) {
     val a = vm.active ?: return
     val c = LocalSoft.current
-    val goal = vm.goal
+    val goal = vm.timeGoal
     val position = vm.position
     val next = nextAction(vm, position, startSession)
     var menu by remember { mutableStateOf(false) }
@@ -59,6 +59,8 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     ScreenScaffold(greeting, onBack = null, actions = {
         StatPill(R.drawable.ic_flame, vm.displayedStreak.toString(), c.warm, plural(R.plurals.a11y_streak_days, vm.displayedStreak, vm.displayedStreak))
     }) {
+        RewardChips(vm) { go(Routes.SPARKS) }
+        OfferCards(vm)
         SoftRow {
             Box(Modifier.weight(1f)) {
                 TextButton(onClick = { menu = true }, contentPadding = PaddingValues(0.dp)) {
@@ -90,11 +92,8 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                 }
                 LevelSegments(position)
                 // What it is worth, before starting. The next lesson is never one already done, so this XP is really there to earn.
-                val worth = when {
-                    next.lessonTitle == null -> Rewards.LEVEL_TEST
-                    position.lesson?.kind == LessonKind.CHECKPOINT -> Rewards.CHECKPOINT
-                    else -> Rewards.LESSON
-                }
+                // The least it pays (more for a long lesson); a boost multiplies it.
+                val worth = (position.lesson?.let { vm.lessonXpAtLeast(it, position.levelNumber) } ?: Xp.LEVEL_TEST) * vm.boostState().multiplier
                 SoftButton(stringResource(if (next.lessonTitle != null) R.string.home_start_lesson_xp else R.string.home_take_test_xp, worth), next.start, Modifier.fillMaxWidth())
             } else {
                 Text(stringResource(R.string.home_course_done), style = SoftType.heading, color = c.text)
@@ -112,8 +111,12 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                 }
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.home_goal_today), style = SoftType.label, color = c.muted)
-                    Text(if (goal.reached) stringResource(R.string.goal_xp_today, goal.xp) else stringResource(R.string.goal_xp_of, goal.xp, goal.target),
-                        style = SoftType.strong, color = c.text)
+                    // Learners from before minute goals are asked once, here and on the goal screen.
+                    Text(when {
+                        !vm.goalPlan.chosen -> stringResource(R.string.goal_choose)
+                        goal.reached -> stringResource(R.string.goal_min_today, goal.minutes)
+                        else -> stringResource(R.string.goal_min_of, goal.minutes, goal.target)
+                    }, style = SoftType.strong, color = c.text)
                     if (due == 0 && mistakes.isEmpty()) Muted(stringResource(R.string.home_nothing_due))
                 }
             }

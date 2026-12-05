@@ -13,6 +13,7 @@ POST /v1/profiles/{id}/sync  {since, changes[]}  →  {seq, changes[], more}
 from __future__ import annotations
 
 import json
+import time
 import uuid
 from typing import Literal
 
@@ -26,8 +27,20 @@ from ..models import Account, Profile, ProgressRecord, SyncCounter
 
 router = APIRouter(prefix="/v1/profiles", tags=["sync"])
 
-Kind = Literal["lesson", "level_test", "xp", "srs", "mistake", "achievement", "scenario", "pref", "enrollment"]
-APPEND_ONLY = {"xp"}
+Kind = Literal["lesson", "level_test", "xp", "srs", "mistake", "achievement", "scenario", "pref", "enrollment", "time", "spark", "boost"]
+APPEND_ONLY = {"xp", "time", "spark", "boost"}
+
+
+def out_of_bounds(kind: str, data: dict) -> bool:
+    """Values no honest app writes (Track C limits). Daily caps are enforced on the phone, which works offline."""
+    num = lambda f: data.get(f) if isinstance(data.get(f), (int, float)) else 0  # noqa: E731
+    if kind == "spark":
+        return not -100 <= num("n") <= 100
+    if kind == "boost":
+        return not (1 <= num("mult") <= 3 and 0 < num("min") <= 120)
+    if kind == "time":
+        return not 0 <= num("ms") <= 4 * 60 * 60 * 1000
+    return False
 
 # Progress that must never go backwards: merged field by field instead of last-writer-wins.
 # Same rules as the app (data/records/Merge.kt).
@@ -89,6 +102,7 @@ class SyncOut(BaseModel):
     more: bool
     applied: int
     ignored: int
+    server_time: int = 0  # ms since 1970: lets the app keep boosts on time even if the phone's clock is wrong
 
 
 @router.post("/{profile_id}/sync", response_model=SyncOut)
@@ -99,6 +113,8 @@ def sync(profile_id: uuid.UUID, body: SyncIn, account: Account = Depends(current
     for c in body.changes:
         if len(json.dumps(c.data, separators=(",", ":"))) > MAX_DATA_BYTES:
             raise HTTPException(413, f"Record {c.kind}/{c.key} is too large")
+        if not c.deleted and out_of_bounds(c.kind, c.data):
+            raise HTTPException(422, f"Record {c.kind}/{c.key} is out of bounds")
 
     # Serialize writers per profile so seq values are unique and increasing.
     counter = db.execute(select(SyncCounter).where(SyncCounter.profile_id == profile_id).with_for_update()).scalar_one_or_none()
@@ -134,7 +150,7 @@ def sync(profile_id: uuid.UUID, body: SyncIn, account: Account = Depends(current
                       .order_by(ProgressRecord.seq).limit(PAGE + 1)).all()
     more = len(rows) > PAGE
     rows = rows[:PAGE]
-    out = SyncOut(seq=rows[-1].seq if more else counter.value, more=more, applied=applied, ignored=ignored,
+    out = SyncOut(seq=rows[-1].seq if more else counter.value, more=more, applied=applied, ignored=ignored, server_time=int(time.time() * 1000),
                   changes=[ChangeOut(kind=r.kind, key=r.key, data=r.data, deleted=r.deleted, ts=r.client_ts, seq=r.seq) for r in rows])
     db.commit()
     return out

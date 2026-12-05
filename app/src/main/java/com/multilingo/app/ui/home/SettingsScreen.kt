@@ -47,7 +47,6 @@ import com.multilingo.app.ui.soft.SoftSegments
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.components.ChunkyButton
-import com.multilingo.app.ui.components.GoalOptions
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.ToggleRow
 
@@ -64,9 +63,10 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     ScreenScaffold(stringResource(R.string.settings_title), onBack = onBack) {
         run {
             Section(stringResource(R.string.settings_goal)) {
-                GoalOptions.forEach { (xp, label, sub) ->
-                    ChoiceRow(stringResource(R.string.goal_option, stringResource(label), xp), stringResource(sub), s.dailyGoalXp == xp, { vm.updateSettings { it.copy(dailyGoalXp = xp) } })
-                }
+                GoalChooser(vm.goalPlan.next.takeIf { it > 0 } ?: vm.goalPlan.minutes) { vm.chooseGoal(it) }
+                if (vm.goalPlan.next > 0) Muted(stringResource(R.string.goal_from_tomorrow, vm.goalPlan.next))
+                val askOffers = offersPermission(vm)
+                ToggleRow(stringResource(R.string.offer_setting), stringResource(R.string.offer_rules), vm.offersOn) { on -> if (on) askOffers() else vm.setOffers(false) }
             }
 
             Section(stringResource(R.string.settings_sound)) {

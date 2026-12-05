@@ -64,14 +64,6 @@ object Space {
     val xl = 24.dp
 }
 
-/** Daily goal choices: XP, label and hint as string resources. */
-val GoalOptions = listOf(
-    Triple(10, R.string.goal_casual, R.string.goal_casual_hint),
-    Triple(20, R.string.goal_regular, R.string.goal_regular_hint),
-    Triple(30, R.string.goal_serious, R.string.goal_serious_hint),
-    Triple(50, R.string.goal_intense, R.string.goal_intense_hint),
-)
-
 /** A full screen with a top bar (title + optional back) and a scrollable, width-limited body. */
 @Composable
 fun ScreenScaffold(title: String, onBack: (() -> Unit)?, scroll: Boolean = true, actions: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) =
