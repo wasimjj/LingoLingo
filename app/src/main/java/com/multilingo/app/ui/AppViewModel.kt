@@ -538,11 +538,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var activity by mutableStateOf<Activity?>(null)
         private set
+    /** The try on which every word of the speaking exercise on screen was heard, when that was after the graded first try; else 0. Display only. */
+    var speakSaidOnTry by mutableStateOf(0)
     var lastResult by mutableStateOf<ResultSummary?>(null)
         private set
 
     private fun options() = GeneratorOptions(
         listening = profile.settings.listeningExercises && (voices.narrates || (speaker.status != SpeechStatus.UNAVAILABLE && speaker.status != SpeechStatus.LANGUAGE_MISSING)),
+        level = position?.levelNumber ?: 1,
     )
 
     private class Plan(val act: Activity, val kind: SessionKind, val lessonId: String?, val exercises: List<com.multilingo.app.domain.Exercise>)
@@ -593,7 +596,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val parts = LessonParts.of(lesson, level)
             val done = c.repo.parts(a.course.id, lessonId, parts.size)
             val at = parts.indices.firstOrNull { it !in done } ?: parts.lastIndex
-            Plan(Activity.Lesson(level, lessonId, lesson.kind, parts[at], parts.size), SessionKind.LESSON, lessonId, gen.forLesson(lesson, o, parts, at))
+            Plan(Activity.Lesson(level, lessonId, lesson.kind, parts[at], parts.size), SessionKind.LESSON, lessonId, gen.forLesson(lesson, o.copy(level = level), parts, at))
         }
     }
 

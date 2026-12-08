@@ -21,6 +21,7 @@ fun instructionText(e: Exercise): String = when (e.instruction) {
     Instruction.WRITE_TRANSLATION -> stringResource(R.string.ex_write_translation)
     Instruction.LISTEN_TAP -> stringResource(R.string.ex_listen_tap)
     Instruction.FILL_BLANK -> stringResource(R.string.ex_fill_blank)
+    Instruction.CROSSWORD -> stringResource(R.string.ex_crossword)
 }
 
 /** What the learner answered, as it stood on the screen. Null for matching pairs: the pair itself says it. */

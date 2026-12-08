@@ -75,11 +75,12 @@ internal fun ticking(vm: AppViewModel): Long {
 
 /** Sparks and the running boost, for the top of Home. A tap on either explains it. */
 @Composable
-fun RewardChips(vm: AppViewModel, onSparks: () -> Unit) {
+fun RewardChips(vm: AppViewModel, onXp: () -> Unit = {}, onSparks: () -> Unit) {
     val now = ticking(vm)
     val boost = vm.boostState(now).active
     var sheet by remember { mutableStateOf(false) }
     SoftRow(gap = Spacing.s) {
+        Chip(stringResource(R.string.xp_amount, vm.totalXp), stringResource(R.string.result_xp_total, vm.totalXp), Tone.WARM) { onXp() }
         Chip(stringResource(R.string.sparks_amount, vm.sparks), stringResource(R.string.sparks_a11y, vm.sparks), Tone.GUIDE, onSparks)
         if (boost != null) Chip(stringResource(R.string.boost_chip, boost.boost.mult, clock(boost.endsAt - now)),
             stringResource(R.string.boost_a11y, boost.boost.mult, timeOfDay(boost.endsAt)), Tone.WARM) { sheet = true }
@@ -119,7 +120,7 @@ fun BoostSheet(vm: AppViewModel, onDismiss: () -> Unit) {
                 }
             }
             HorizontalDivider(color = c.line)
-            Muted(stringResource(R.string.boost_rules, Boosts.MAX_MULT, Boosts.MAX_WAITING))
+            Muted(stringResource(R.string.boost_rules, Boosts.MAX_MULT))
         }
     }
 }

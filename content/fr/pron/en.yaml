@@ -243,3 +243,75 @@ entries:
   fr.v.desole: {respelling: day-zo-LAY}
   fr.v.je-peux: {respelling: zhuh PUH}
   fr.v.vous-pouvez: {respelling: voo poo-VAY}
+# The sounds of French, taught before learners are asked to say them (milestone G3). Each section explains one sound and
+# lets the learner hear course words that use it, in groups to compare. Examples must be vocabulary of the same stage.
+# All draft_ai: to be checked by a French teacher before release.
+sounds:
+  - id: nasal-an
+    review: draft_ai
+    title: "an, en: a nasal vowel"
+    body: >-
+      Open your mouth as for "ah" and let the air come out through your nose as well. Do not say the n: it only tells
+      you the vowel is nasal. Spelled an, am, en or em.
+    groups:
+      - {label: "an / en", words: [fr.v.enchante, fr.v.anglais, fr.v.maintenant, fr.v.la-banque]}
+  - id: nasal-on
+    review: draft_ai
+    title: "on: a rounded nasal vowel"
+    body: >-
+      Round your lips as for "oh" and let the air come out through your nose. No n at the end. Spelled on or om.
+    groups:
+      - {label: "on", words: [fr.v.bonjour, fr.v.non, fr.v.pardon, fr.v.bonsoir]}
+  - id: nasal-in
+    review: draft_ai
+    title: "in, ain, ien: a bright nasal vowel"
+    body: >-
+      Spread your lips as for the a in "cat" and push the air through your nose. No n. Spelled in, im, ain, ein, and
+      after i: ien.
+    groups:
+      - {label: "in / ain / ien", words: [fr.v.vingt, fr.v.cinq, fr.v.le-train, fr.v.loin, fr.v.de-rien]}
+  - id: nasal-un
+    review: draft_ai
+    title: "un"
+    body: >-
+      Spelled un or um. Many speakers in France say it just like "in"; others round their lips a little. Both are
+      understood everywhere.
+    groups:
+      - {label: "un", words: [fr.v.un, fr.v.lundi, fr.v.brun]}
+  - id: u-ou
+    review: draft_ai
+    title: "u and ou: two different sounds"
+    body: >-
+      French u has no English match: say "ee", keep your tongue there, and round your lips tightly as for "oo". French
+      ou is the "oo" of "food". They make different words, so listen to the two groups one after the other.
+    groups:
+      - {label: "u", words: [fr.v.salut, fr.v.tu-es, fr.v.la-rue, fr.v.le-bus]}
+      - {label: "ou", words: [fr.v.ou, fr.v.bonjour, fr.v.tout-droit, fr.v.douze]}
+  - id: e-sounds
+    review: draft_ai
+    title: "e, é, è: three sounds"
+    body: >-
+      e at the end of a short word (je, le, de) is a short relaxed "uh", often dropped in fast speech. é, and the
+      endings -er and -ez, sound like "ay" without the y glide at the end. è, ê, ai, and e before two consonants sound
+      like the e of "bed".
+    groups:
+      - {label: "e (uh)", words: [fr.v.je-suis, fr.v.de-rien]}
+      - {label: "é (ay)", words: [fr.v.desole, fr.v.enchante]}
+      - {label: "è / ai (eh)", words: [fr.v.merci, fr.v.je-vais, fr.v.sept]}
+  - id: silent-endings
+    review: draft_ai
+    title: "Silent final letters"
+    body: >-
+      Most consonants at the end of a word are not said: the t of salut, the x of deux, the s of trois. The letters c,
+      r, f and l at the end usually are. Some numbers have their own habits: the t of sept and huit is said.
+    groups:
+      - {label: "silent", words: [fr.v.salut, fr.v.deux, fr.v.trois, fr.v.anglais]}
+      - {label: "said", words: [fr.v.neuf, fr.v.bonjour, fr.v.cinq, fr.v.sept, fr.v.huit]}
+  - id: est
+    review: draft_ai
+    title: "est (is)"
+    body: >-
+      est sounds like "eh", the è sound: the s and the t are silent. c'est sounds like "seh", il est like "ee-LEH".
+      Do not mix it up with et (and), which is said "ay". tu es sounds the same as est.
+    groups:
+      - {label: "est / es (eh)", words: [fr.v.c-est, fr.v.il-est, fr.v.tu-es]}

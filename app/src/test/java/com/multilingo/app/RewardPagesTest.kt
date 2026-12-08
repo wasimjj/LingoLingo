@@ -9,6 +9,7 @@ import com.multilingo.app.data.LevelPack
 import com.multilingo.app.data.LevelTest
 import com.multilingo.app.data.UnitPack
 import com.multilingo.app.domain.CourseState
+import com.multilingo.app.ui.lesson.RewardPage
 import com.multilingo.app.ui.lesson.RewardPage.GOAL
 import com.multilingo.app.ui.lesson.RewardPage.LEVEL
 import com.multilingo.app.ui.lesson.RewardPage.UNIT
@@ -32,8 +33,10 @@ class RewardPagesTest {
 
     @Test fun anOrdinaryLessonShowsOnlyTheResult() = assertEquals(listOf(RESULT), rewardPages(after(emptySet(), setOf("a")), levels))
     @Test fun finishingAUnitAddsTheUnitPage() = assertEquals(listOf(RESULT, UNIT), rewardPages(after(setOf("a"), setOf("a", "b")), levels))
-    @Test fun passingTheTestAddsTheLevelPage() =
-        assertEquals(listOf(RESULT, LEVEL), rewardPages(after(setOf("a", "b", "c"), setOf("a", "b", "c"), setOf(1)).copy(levelTestPassed = true), levels))
+    @Test fun passingTheTestShowsTheLevelSequenceInsteadOfTheResult() =
+        assertEquals(listOf(LEVEL, RewardPage.XP, RewardPage.COURSE), rewardPages(after(setOf("a", "b", "c"), setOf("a", "b", "c"), setOf(1)).copy(levelTestPassed = true), levels))
+    @Test fun sparksEarnedForTheLevelGetTheirOwnPage() = assertEquals(listOf(LEVEL, RewardPage.XP, RewardPage.SPARKS, RewardPage.COURSE),
+        rewardPages(after(setOf("a", "b", "c"), setOf("a", "b", "c"), setOf(1)).copy(levelTestPassed = true, sparks = 50), levels))
     @Test fun aFailedTestShowsNoProgressPage() = assertEquals(listOf(RESULT), rewardPages(base.copy(level = 1, levelTestPassed = false), levels))
     @Test fun goalStreakAndAchievementsEachGetTheirPage() = assertEquals(listOf(RESULT, UNIT, GOAL, MILESTONES),
         rewardPages(after(setOf("a"), setOf("a", "b")).copy(goalJustReached = true, streakExtended = true, achievements = listOf("first_lesson")), levels))

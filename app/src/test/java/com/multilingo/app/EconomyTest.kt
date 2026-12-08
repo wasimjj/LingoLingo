@@ -77,11 +77,9 @@ class EconomyTest {
         assertEquals(3, Boosts.at(all, 61 * min).multiplier) // never 6×
     }
 
-    @Test fun atMostThreeWaitAndWaitingBoostsExpireAfterSevenDays() {
+    @Test fun noBoostIsDroppedAndWaitingBoostsExpireAfterSevenDays() {
         val all = listOf(b("run", 3, 60, 0)) + (1..4).map { b("w$it", 2, 60, it.toLong()) }
-        val s = Boosts.at(all, 5 * min)
-        assertEquals(3, s.waiting.size)
-        assertEquals(setOf("w4"), s.dropped)
+        assertEquals(4, Boosts.at(all, 5 * min).waiting.size)
         val week = Boosts.KEEP_MS / min
         // a boost that arrived while another ran, and whose week ran out before its turn, is gone
         val late = listOf(b("long", 3, (week + 10).toInt(), 0), b("w", 2, 60, 1))

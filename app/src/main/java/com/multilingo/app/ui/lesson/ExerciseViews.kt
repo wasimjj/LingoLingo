@@ -5,6 +5,8 @@ import com.multilingo.app.R
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.border
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -47,7 +49,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -106,10 +111,11 @@ fun ExerciseContent(
         is Exercise.SelectTranslation -> {
             if (exercise.fromTarget) LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.prompt) }
             PromptCard(vm, exercise.prompt, speakable = exercise.fromTarget)
-            ChoiceList(exercise.options, exercise.correctIndex, turn, grade, onAnswerChange)
+            ChoiceList(exercise.options, exercise.correctIndex, turn, grade, onAnswerChange, lang = if (exercise.fromTarget) null else vm.active?.target)
         }
         is Exercise.MatchPairs -> MatchView(vm, exercise, turn, grade, onSubmitNow)
-        is Exercise.Speak -> SpeakView(vm, exercise, turn, grade, onSubmitNow)
+        is Exercise.Crossword -> CrosswordView(vm, exercise, turn, grade, onAnswerChange)
+        is Exercise.Speak -> SpeakView(vm, exercise, turn, grade, onAnswerChange, onSubmitNow)
         is Exercise.WordBank -> {
             if (!exercise.buildTarget) LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.prompt) }
             PromptCard(vm, exercise.prompt, speakable = !exercise.buildTarget)
@@ -158,7 +164,7 @@ fun ExerciseContent(
                 // The sound gives the word away, so it comes with the answer. The place is kept.
                 Box(Modifier.heightIn(min = 48.dp)) { if (grade != null) Sound(vm, exercise.fullSentence) }
             }
-            ChoiceList(exercise.options, exercise.correctIndex, turn, grade, onAnswerChange)
+            ChoiceList(exercise.options, exercise.correctIndex, turn, grade, onAnswerChange, lang = vm.active?.target)
             LaunchedEffect(grade) { if (grade != null && autoplay) vm.speak(exercise.fullSentence) }
         }
     }
@@ -208,7 +214,9 @@ private fun ListenPrompt(vm: AppViewModel, text: String, revealed: Boolean) {
 }
 
 @Composable
-private fun ChoiceList(options: List<String>, correctIndex: Int, turn: Int, grade: Grade?, onAnswerChange: (UserAnswer?) -> Unit) {
+private fun ChoiceList(options: List<String>, correctIndex: Int, turn: Int, grade: Grade?, onAnswerChange: (UserAnswer?) -> Unit,
+                       /** The options' language when they are in the learning language, so TalkBack reads them in its voice. */
+                       lang: String? = null) {
     val c = LocalSoft.current
     var selected by rememberSaveable(turn) { mutableIntStateOf(-1) }
     // A card's padding, its number, its mark and the gaps between them.
@@ -223,7 +231,7 @@ private fun ChoiceList(options: List<String>, correctIndex: Int, turn: Int, grad
             ) {
                 SoftRow {
                     Text("${i + 1}", style = SoftType.label, color = if (state == OptionState.IDLE) c.muted else ink)
-                    Text(opt, Modifier.weight(1f), style = fit, color = ink)
+                    Text(lang?.let { AnnotatedString(opt, SpanStyle(localeList = LocaleList(it))) } ?: AnnotatedString(opt), Modifier.weight(1f), style = fit, color = ink)
                     OptionMark(state)
                 }
             }
@@ -430,7 +438,7 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
  * happened and offers another try; "Can't speak now" skips without a mistake.
  */
 @Composable
-private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, grade: Grade?, onSubmitNow: (UserAnswer) -> Unit) {
+private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, grade: Grade?, onAnswerChange: (UserAnswer?) -> Unit, onSubmitNow: (UserAnswer) -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val locale = vm.activeLocale
     val language = vm.active?.let { a -> vm.registry[a.target]?.displayName(vm.profile.languages.ui) } ?: locale
@@ -442,8 +450,40 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
     var checks by remember { mutableIntStateOf(0) }
     var downloading by remember { mutableStateOf(false) }
     var heard by remember(turn) { mutableStateOf<String?>(null) }
-    var problem by remember(turn) { mutableStateOf<SpeechProblem?>(null) }
     var listening by remember(turn) { mutableStateOf(false) }
+    var soFar by remember(turn) { mutableStateOf("") } // what the recognizer has written down so far, while listening
+    // Tries at this sentence. Only the first is graded, as before; the others only fill in the words still missing.
+    var tries by remember(turn) { mutableStateOf(emptyList<String>()) }
+    var revealed by remember(turn) { mutableStateOf(false) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // Words of this try heard before the recognizer stopped at a pause; it is listening on for the rest (same try).
+    var carried by remember(turn) { mutableStateOf("") }
+    var resumes by remember(turn) { mutableIntStateOf(0) }
+    val slots = com.multilingo.app.domain.SpeechFeedback.live(exercise.text, tries, "$carried $soFar".trim().takeIf { listening && it.isNotBlank() })
+    fun finish() {
+        val first = tries.first(); heard = first
+        vm.speakSaidOnTry = if (tries.size > 1 && com.multilingo.app.domain.SpeechFeedback.merged(exercise.text, tries).all { it.heard }) tries.size else 0
+        onSubmitNow(UserAnswer.Text(first))
+    }
+    fun tried(text: String) {
+        tries = tries + text; soFar = ""
+        // "Can't speak now" from here on hands in the first try, so it is graded exactly as if it had been handed in at once.
+        if (tries.size == 1) onAnswerChange(UserAnswer.Text(text))
+        val now = com.multilingo.app.domain.SpeechFeedback.merged(exercise.text, tries)
+        when {
+            tries.size == 1 && com.multilingo.app.domain.Grader.grade(exercise, UserAnswer.Text(text)).correct -> finish()
+            now.all { it.heard } -> finish()
+            tries.size >= MAX_SPEAK_TRIES -> {
+                // Not stuck: show the missing words, say each slowly, then go on.
+                revealed = true
+                scope.launch {
+                    for (w in now.filter { !it.heard }) { vm.speak(w.text); kotlinx.coroutines.delay(1800) }
+                    finish()
+                }
+            }
+        }
+    }
+    var problem by remember(turn) { mutableStateOf<SpeechProblem?>(null) }
     var ready by remember(turn) { mutableStateOf(false) }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     val hapticsOn = com.multilingo.app.ui.theme.LocalHapticsEnabled.current
@@ -462,17 +502,26 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
         onDispose { owner.lifecycle.removeObserver(o); input.release(); self.release() }
     }
     LaunchedEffect(locale, checks) { input.check(locale) { support = if (it == SpeechSupport.DOWNLOAD && downloading) SpeechSupport.DOWNLOADING else it } }
-    LaunchedEffect(turn) { if (vm.profile.settings.autoPlayAudio) vm.speak(exercise.text) }
+    LaunchedEffect(turn) { vm.speakSaidOnTry = 0; if (vm.profile.settings.autoPlayAudio) vm.speak(exercise.text) }
 
-    fun listen() {
+    fun listen(resume: Boolean = false) {
         vm.stopAudio() // the model voice and the microphone never overlap
-        problem = null; heard = null; listening = true; ready = false
-        input.listen(locale, { level = it }, ready = {
+        if (!resume) { carried = ""; resumes = 0 }
+        problem = null; soFar = ""; listening = true; ready = false
+        input.listen(locale, { level = it }, partialText = { soFar = it }, giveUpMs = if (resume) RESUME_QUIET_MS else 0L, ready = {
             ready = true // only now does the microphone hear: a small buzz says "go"
             if (hapticsOn) haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
         }) { text, p ->
+            val said = "$carried ${text.orEmpty()}".trim()
+            val byLearner = thinking // Stop was tapped: the learner has finished
             listening = false; thinking = false
-            if (text != null) { heard = text; onSubmitNow(UserAnswer.Text(text)) } else { problem = p; if (p == SpeechProblem.NO_LANGUAGE) checks++ }
+            // The recognizer stopped by itself with words still missing, most likely at a pause: listen on, as the same try.
+            if (text != null && !byLearner && resumes < MAX_RESUMES &&
+                com.multilingo.app.domain.SpeechFeedback.merged(exercise.text, tries + said).any { !it.heard }) {
+                carried = said; resumes++; listen(resume = true); return@listen
+            }
+            carried = ""
+            if (said.isNotBlank()) tried(said) else { soFar = ""; problem = p; if (p == SpeechProblem.NO_LANGUAGE) checks++ }
         }
     }
     val askMic = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
@@ -496,6 +545,15 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
     PromptCard(vm, exercise.text, speakable = true)
     Muted(exercise.translation)
     val open = grade == null
+    // One slot per word of the sentence, filled as the phone writes words down; after grading, the word-by-word result below.
+    if (open && support == SpeechSupport.READY && granted) {
+        WordSlots(slots, tried = tries.isNotEmpty(), revealed = revealed)
+        if (revealed) Revealed(vm, slots.filter { !it.heard })
+        else if (tries.isNotEmpty() && !listening && !thinking) Text(stringResource(R.string.speak_try_missing, tries.size + 1, MAX_SPEAK_TRIES),
+            style = SoftType.strong, color = LocalSoft.current.warm, modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+    }
+    // After the answer, the word-by-word result goes where the slots were, above the fold and the feedback panel.
+    if (grade != null) heard?.let { WordFeedback(vm, if (tries.isEmpty()) com.multilingo.app.domain.SpeechFeedback.words(exercise.text, it) else slots) }
     when (support) {
         null -> Muted(stringResource(R.string.speak_checking))
         SpeechSupport.DOWNLOAD, SpeechSupport.DOWNLOADING -> SpeakNote(
@@ -522,7 +580,7 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
                 SoftButton(stringResource(R.string.speak_mic_allow), { askMic.launch(android.Manifest.permission.RECORD_AUDIO) }, Modifier.fillMaxWidth(), enabled = open)
             }
             listening -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                Text(stringResource(if (ready) R.string.speak_listening else R.string.speak_get_ready), style = SoftType.strong,
+                Text(stringResource(if (!ready) R.string.speak_get_ready else if (resumes > 0) R.string.speak_keep_going else R.string.speak_listening), style = SoftType.strong,
                     color = if (ready) LocalSoft.current.accent else LocalSoft.current.muted,
                     modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
                 com.multilingo.app.ui.soft.SoftProgress(level)
@@ -538,7 +596,7 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
             selfStep == 2 -> Muted(stringResource(R.string.speak_self_playing), Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
             else -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 problem?.let { SpeakNote(stringResource(R.string.speak_problem_title), stringResource(problemText(it), language)) {} }
-                if (open) SoftButton(stringResource(if (heard == null && problem == null) R.string.ex_tap_speak else R.string.ex_speak_again), {
+                if (open && !revealed) SoftButton(stringResource(if (tries.isEmpty() && problem == null) R.string.ex_tap_speak else R.string.ex_speak_again), {
                     if (micGranted(context)) listen() else { granted = false }
                 }, Modifier.fillMaxWidth())
                 // Separate from recognition: record a few seconds, hear them back, and the file is deleted.
@@ -550,8 +608,52 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
             }
         }
     }
-    heard?.let { Text(stringResource(R.string.ex_heard, it), style = SoftType.body, color = LocalSoft.current.muted) }
-    if (grade != null) heard?.let { WordFeedback(vm, exercise.text, it) }
+    // While trying: the last try. Once graded: the first try, which is the one graded.
+    (if (grade != null) heard else tries.lastOrNull() ?: heard)?.let { Text(stringResource(R.string.ex_heard, it), style = SoftType.body, color = LocalSoft.current.muted) }
+}
+
+/** Tries at one sentence before the missing words are shown and said, so nobody gets stuck on one sound. */
+private const val MAX_SPEAK_TRIES = 4
+/** Times one try listens on after the recognizer stops at a pause, and how long it waits for more speech each time. */
+private const val MAX_RESUMES = 2
+private const val RESUME_QUIET_MS = 2500L
+
+/**
+ * Before and while speaking: an empty slot for each word, filled with the word once the recognizer has written it down in
+ * order. A word filled on one try stays filled. After a try, the slots still empty get a warm edge; [revealed] writes them in.
+ * Text only, like [WordFeedback]: a filled slot means "written down", not "well pronounced".
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WordSlots(words: List<com.multilingo.app.domain.SpeechFeedback.Word>, tried: Boolean, revealed: Boolean) {
+    val c = LocalSoft.current
+    val label = stringResource(R.string.speak_slots_a11y, words.count { it.heard }, words.size)
+    FlowRow(Modifier.clearAndSetSemantics { contentDescription = label; liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        words.forEach { w ->
+            val show = w.heard || revealed
+            Box(Modifier.clip(RoundedCornerShape(SoftShape.small)).background(if (w.heard) c.doneSoft else if (revealed) c.warmSoft else c.inset)
+                .border(if (!w.heard && tried) 2.dp else 1.dp, if (w.heard) c.done else if (tried) c.warm else c.line, RoundedCornerShape(SoftShape.small))
+                .heightIn(min = 44.dp).padding(horizontal = 12.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+                // The empty slot keeps the word's width, so filling it does not move the other words.
+                Text(w.text, style = SoftType.strong, color = if (!show) Color.Transparent else if (w.heard) c.onDoneSoft else c.onWarmSoft)
+            }
+        }
+    }
+}
+
+/** The words not caught after the last try: each with its IPA, said slowly, and tappable to hear again. */
+@Composable
+private fun Revealed(vm: AppViewModel, missing: List<com.multilingo.app.domain.SpeechFeedback.Word>) {
+    val c = LocalSoft.current
+    Column(Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        Text(stringResource(R.string.speak_revealed), style = SoftType.strong, color = c.text)
+        missing.forEach { w ->
+            val ipa = vm.words?.spans(w.text)?.firstOrNull()?.info?.ipa
+            Text(if (ipa != null) "${w.text}  /$ipa/" else w.text, Modifier.clip(RoundedCornerShape(SoftShape.small)).clickable(role = Role.Button) { vm.speak(w.text) }
+                .heightIn(min = 48.dp).padding(vertical = 12.dp), style = SoftType.body, color = c.accent)
+        }
+    }
 }
 
 /**
@@ -560,8 +662,7 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun WordFeedback(vm: AppViewModel, expected: String, heard: String) {
-    val words = remember(expected, heard) { com.multilingo.app.domain.SpeechFeedback.words(expected, heard) }
+private fun WordFeedback(vm: AppViewModel, words: List<com.multilingo.app.domain.SpeechFeedback.Word>) {
     val missed = words.count { !it.heard }
     if (words.size < 2 && missed == 0) return // one word, heard: nothing to add
     val c = LocalSoft.current
@@ -569,12 +670,19 @@ private fun WordFeedback(vm: AppViewModel, expected: String, heard: String) {
         Text(stringResource(if (missed == 0) R.string.speak_words_all else R.string.speak_words_title), style = SoftType.strong, color = if (missed == 0) c.done else c.text)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             words.forEach { w ->
-                val label = stringResource(if (w.heard) R.string.a11y_word_heard else R.string.a11y_word_practise, w.text)
-                Text(w.text, Modifier.clip(RoundedCornerShape(SoftShape.small)).background(if (w.heard) c.doneSoft else c.warmSoft)
+                val st = w.state
+                val label = stringResource(when (st) { com.multilingo.app.domain.SpeechFeedback.State.HEARD -> R.string.a11y_word_heard
+                    com.multilingo.app.domain.SpeechFeedback.State.DIFFERENT -> R.string.a11y_word_practise; else -> R.string.a11y_word_missing }, w.text)
+                val shape = RoundedCornerShape(SoftShape.small)
+                // Heard: green. Heard as something else: warm and underlined. Not heard at all: warm outline only.
+                Text(w.text, Modifier.clip(shape).background(when (st) { com.multilingo.app.domain.SpeechFeedback.State.HEARD -> c.doneSoft
+                        com.multilingo.app.domain.SpeechFeedback.State.DIFFERENT -> c.warmSoft; else -> Color.Transparent })
+                    .then(if (st == com.multilingo.app.domain.SpeechFeedback.State.MISSING) Modifier.border(2.dp, c.warm, shape) else Modifier)
                     .clickable(role = Role.Button) { vm.speak(w.text) }.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 12.dp)
                     .semantics { contentDescription = label },
-                    style = SoftType.strong, color = if (w.heard) c.onDoneSoft else c.onWarmSoft,
-                    textDecoration = if (w.heard) null else androidx.compose.ui.text.style.TextDecoration.Underline)
+                    style = SoftType.strong, color = when (st) { com.multilingo.app.domain.SpeechFeedback.State.HEARD -> c.onDoneSoft
+                        com.multilingo.app.domain.SpeechFeedback.State.DIFFERENT -> c.onWarmSoft; else -> c.text },
+                    textDecoration = if (st == com.multilingo.app.domain.SpeechFeedback.State.DIFFERENT) androidx.compose.ui.text.style.TextDecoration.Underline else null)
             }
         }
         if (missed > 0) Muted(stringResource(R.string.speak_words_body))

@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.lesson
 
+import com.multilingo.app.ui.components.MainAndActions
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -97,15 +98,21 @@ import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.components.Confetti
 import com.multilingo.app.ui.components.GrowingFlame
 
-/** The pages after a session, one message each: the result always, then only what just happened. */
-enum class RewardPage { RESULT, UNIT, LEVEL, GOAL, MILESTONES }
+/**
+ * The pages after a session, one message each: the result, then only what just happened. A finished level is the big
+ * moment and gets its own short sequence instead of the result: the level, its XP, its Sparks, then the whole course.
+ */
+enum class RewardPage { RESULT, UNIT, LEVEL, XP, SPARKS, COURSE, GOAL, MILESTONES }
 
 fun rewardPages(s: ResultSummary, levels: List<LevelPack>): List<RewardPage> = buildList {
-    add(RewardPage.RESULT)
-    if (!s.partial) when (CourseMap.news(levels, s.before, s.after)) {
-        is PathNews.LevelDone -> add(RewardPage.LEVEL)
-        is PathNews.UnitDone -> add(RewardPage.UNIT)
-        null -> {}
+    when (if (s.partial) null else CourseMap.news(levels, s.before, s.after)) {
+        is PathNews.LevelDone -> {
+            add(RewardPage.LEVEL); add(RewardPage.XP)
+            if (s.sparks > 0) add(RewardPage.SPARKS)
+            add(RewardPage.COURSE)
+        }
+        is PathNews.UnitDone -> { add(RewardPage.RESULT); add(RewardPage.UNIT) }
+        null -> add(RewardPage.RESULT)
     }
     if (s.goalJustReached) add(RewardPage.GOAL)
     if (s.streakExtended || s.achievements.isNotEmpty()) add(RewardPage.MILESTONES)
@@ -154,7 +161,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
 
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false); auto = false } }.drawBehind { drawRect(c.ground, Offset(0f, -size.height), Size(size.width, size.height * 3)) }.safeDrawingPadding()) {
-        Centered(Modifier.weight(1f)) {
+        MainAndActions(null, { m -> Centered(m) {
             AnimatedContent(page, transitionSpec = {
                 if (reduce) EnterTransition.None togetherWith ExitTransition.None else fadeIn(tween(220)) togetherWith fadeOut(tween(220))
             }) { shown ->
@@ -165,12 +172,15 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                     when (shown) {
                         RewardPage.RESULT -> ResultPage(summary, vm.active?.course, vm.totalXp)
                         RewardPage.UNIT, RewardPage.LEVEL -> ProgressPage(summary, levels)
+                        RewardPage.XP -> { Title(stringResource(R.string.reward_xp_title)); XpEarned(summary, vm.totalXp) }
+                        RewardPage.SPARKS -> SparksPage(summary, vm.sparks)
+                        RewardPage.COURSE -> CoursePage(summary, levels)
                         RewardPage.GOAL -> GoalPage(summary)
                         RewardPage.MILESTONES -> MilestonePage(summary)
                     }
                 }
             }
-        }
+        } }) {
         Centered {
             Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
                 val next = page == RewardPage.RESULT && summary.partial
@@ -184,7 +194,11 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                     if (next) onNextPart() else if (at < pages.lastIndex) at++ else if (onward) vm.startLesson(nextLesson!!.id) {} else onContinue() }, Modifier.fillMaxWidth())
                 if (page == RewardPage.RESULT && offer > 0) QuietButton(plural(R.plurals.result_practise, offer, offer), onPractise, Modifier.fillMaxWidth())
                 if (next || onward) QuietButton(stringResource(R.string.part_later), onContinue, Modifier.fillMaxWidth())
+                // The level sequence can be skipped to its last page, where the next step is.
+                val last = pages.indexOf(RewardPage.COURSE)
+                if (at < last) QuietButton(stringResource(R.string.reward_skip), { at = last }, Modifier.fillMaxWidth())
             }
+        }
         }
     }
     if (burst == at) Confetti(confetti(summary, page), key = at)
@@ -194,6 +208,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
 /** How many pieces of confetti a page throws: more for a perfect lesson and a passed level, none for a part or a weak result. */
 internal fun confetti(s: ResultSummary, page: RewardPage): Int = when {
     page == RewardPage.LEVEL -> if (s.levelTestPassed == true) 140 else 0
+    page == RewardPage.XP || page == RewardPage.SPARKS || page == RewardPage.COURSE -> 0
     page == RewardPage.UNIT -> 60
     page != RewardPage.RESULT || s.partial || s.levelTestPassed == false -> 0
     s.result.accuracy >= 100 -> 110
@@ -244,21 +259,7 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
     )
     (s.testLevel?.let { stringResource(R.string.home_level_test, it) } ?: s.title)?.let { Muted(it) }
     if (s.levelTestPassed == false) Text(stringResource(R.string.result_pass_mark, s.passMark ?: 0), style = SoftType.body, color = c.muted, textAlign = TextAlign.Center)
-    // Back from mistake practice: nothing was earned, so nothing counts up again.
-    val shown = arrived() || s.practised != null
-    val xp by animateIntAsState(if (shown) s.xp else 0, if (LocalReduceMotion.current) snap() else tween(700), label = "xp")
-    // One big number: what this lesson earned, and where that leaves the total. A repeat earns nothing, and says so.
-    if (!s.partial && (s.xp > 0 || r.kind == SessionKind.LESSON)) {
-        // Read once, with the final number: the count-up would otherwise be read from +0.
-        val spoken = (if (s.xp > 0) stringResource(R.string.result_xp_big, s.xp) + "." else stringResource(R.string.result_xp_already)) + " " +
-            stringResource(R.string.result_xp_total, totalXp)
-        Column(Modifier.clearAndSetSemantics { contentDescription = spoken }, horizontalAlignment = Alignment.CenterHorizontally) {
-            if (s.xp > 0) Text(stringResource(R.string.result_xp_big, xp), style = SoftType.learn, color = c.warm)
-            else Text(stringResource(R.string.result_xp_already), style = SoftType.strong, color = c.muted, textAlign = TextAlign.Center)
-            if (s.mult > 1) SoftTag(stringResource(R.string.result_boosted, s.mult, s.xp / s.mult), Tone.WARM)
-            Muted(stringResource(R.string.result_xp_total, totalXp))
-        }
-    }
+    if (!s.partial && (s.xp > 0 || r.kind == SessionKind.LESSON)) XpEarned(s, totalXp)
     if (!s.bonusRewarded) Muted(stringResource(R.string.bonus_no_rewards))
     if (s.sparks > 0) Text(stringResource(R.string.result_sparks, s.sparks), style = SoftType.strong, color = c.accent)
     // Perfect lessons in a row: dots for the run, and plain words when it starts again.
@@ -278,7 +279,7 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
             Figure(stringResource(R.string.result_percent_value, r.accuracy), stringResource(R.string.result_accuracy), c.done, Modifier.weight(1f))
             Figure(formatDuration(r.durationMillis), stringResource(R.string.result_time), c.accent, Modifier.weight(1f))
         }
-        if (s.parts > 1) PartSteps(s.parts, (0 until s.part).toSet(), if (s.partial) s.part else null)
+        if (s.parts > 1) PartSteps(s.parts, (0 until s.part).toSet(), if (s.partial) s.part else null, arriving = s.part - 1)
         if (s.partial) Muted(stringResource(R.string.part_xp_later))
     }
     // The mistakes are there when wanted, folded away otherwise.
@@ -326,6 +327,7 @@ private fun ProgressPage(s: ResultSummary, levels: List<LevelPack>) {
     Title(newsTitle(news))
     // "Level 1 is complete" already names the level: only its title follows.
     Text(if (news is PathNews.LevelDone) level.title else stringResource(R.string.reward_level, level.ordinal, level.title), style = SoftType.strong, color = c.muted, textAlign = TextAlign.Center)
+    if (news is PathNews.LevelDone && s.testLevel != null) Muted(stringResource(R.string.reward_test_score, s.result.accuracy))
     val share = level.units.indices.map { i -> done(i).toFloat() / level.units[i].lessons.size.coerceAtLeast(1) }
     val percent = (share.zip(level.units) { f, u -> f * u.lessons.size }.sum() * 100 / level.units.sumOf { it.lessons.size }.coerceAtLeast(1)).toInt()
     UnitSegments(share, level.units.map { it.lessons.size }, plural(R.plurals.a11y_progress_percent, percent, percent))
@@ -334,6 +336,56 @@ private fun ProgressPage(s: ResultSummary, levels: List<LevelPack>) {
         (news as? PathNews.LevelDone)?.opened?.let { (if (shown) StepStatus.OPEN else StepStatus.LOCKED).Marker(it.ordinal, 0f, 36.dp) }
         Text(newsNext(news), Modifier.weight(1f), style = SoftType.strong, color = c.accent, textAlign = TextAlign.Center)
     }
+}
+
+/** One big number: what the session earned, counting up, and where that leaves the total. A repeat earns nothing, and says so. */
+@Composable
+private fun XpEarned(s: ResultSummary, totalXp: Int) {
+    val c = LocalSoft.current
+    // Back from mistake practice: nothing was earned, so nothing counts up again.
+    val shown = arrived() || s.practised != null
+    val xp by animateIntAsState(if (shown) s.xp else 0, if (LocalReduceMotion.current) snap() else tween(700), label = "xp")
+    // Read once, with the final number: the count-up would otherwise be read from +0.
+    val spoken = (if (s.xp > 0) stringResource(R.string.result_xp_big, s.xp) + "." else stringResource(R.string.result_xp_already)) + " " +
+        stringResource(R.string.result_xp_total, totalXp)
+    Column(Modifier.clearAndSetSemantics { contentDescription = spoken }, horizontalAlignment = Alignment.CenterHorizontally) {
+        if (s.xp > 0) Text(stringResource(R.string.result_xp_big, xp), style = SoftType.learn, color = c.warm)
+        else Text(stringResource(R.string.result_xp_already), style = SoftType.strong, color = c.muted, textAlign = TextAlign.Center)
+        if (s.mult > 1) SoftTag(stringResource(R.string.result_boosted, s.mult, s.xp / s.mult), Tone.WARM)
+        Muted(stringResource(R.string.result_xp_total, totalXp))
+    }
+}
+
+/** Level sequence: the Sparks the level earned count up, and the balance with them. Shown only when some were earned. */
+@Composable
+private fun SparksPage(s: ResultSummary, balance: Int) {
+    val c = LocalSoft.current
+    val shown = arrived()
+    val motion = if (LocalReduceMotion.current) snap<Int>() else tween(700)
+    val earned by animateIntAsState(if (shown) s.sparks else 0, motion, label = "sparks")
+    val now by animateIntAsState(if (shown) balance else balance - s.sparks, motion, label = "balance")
+    Title(stringResource(R.string.reward_sparks_title))
+    val spoken = stringResource(R.string.result_sparks, s.sparks) + ". " + stringResource(R.string.reward_sparks_balance, balance)
+    Column(Modifier.clearAndSetSemantics { contentDescription = spoken }, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(stringResource(R.string.result_sparks, earned), style = SoftType.learn, color = c.accent)
+        Muted(stringResource(R.string.reward_sparks_balance, now))
+    }
+}
+
+/** Level sequence, last page: how much of the whole course is done, level by level, and what opens next. */
+@Composable
+private fun CoursePage(s: ResultSummary, levels: List<LevelPack>) {
+    val c = LocalSoft.current
+    val news = remember(s) { CourseMap.news(levels, s.before, s.after) } ?: return
+    val st = if (arrived()) s.after else s.before
+    val sizes = levels.map { l -> l.units.sumOf { it.lessons.size } }
+    val share = levels.mapIndexed { i, l -> l.units.sumOf { u -> u.lessons.count { it.id in st.completedLessons } }.toFloat() / sizes[i].coerceAtLeast(1) }
+    val percent = (share.zip(sizes) { f, n -> f * n }.sum() * 100 / sizes.sum().coerceAtLeast(1)).toInt()
+    Buddy(Modifier.size(96.dp), anim = BuddyAnim.WAVE, playing = greeting())
+    Title(stringResource(R.string.reward_course_title))
+    Text(stringResource(R.string.reward_course_percent, percent), style = SoftType.heading, color = c.done, textAlign = TextAlign.Center)
+    UnitSegments(share, sizes, plural(R.plurals.a11y_progress_percent, percent, percent))
+    Text(newsNext(news), style = SoftType.strong, color = c.accent, textAlign = TextAlign.Center)
 }
 
 /** Today's goal was reached by this session. */

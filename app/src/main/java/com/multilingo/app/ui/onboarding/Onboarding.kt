@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.onboarding
 
+import com.multilingo.app.ui.components.MainAndActions
 import com.multilingo.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -77,7 +78,7 @@ fun OnboardingFlow(vm: AppViewModel) {
         }
         val scroll = rememberScrollState()
         LaunchedEffect(step) { scroll.scrollTo(0) }
-        Centered(Modifier.weight(1f)) {
+        MainAndActions(scroll, { m -> Centered(m) {
             Column(Modifier.verticalScroll(scroll).padding(horizontal = Spacing.xl, vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 when (step) {
                     Step.WELCOME -> {
@@ -118,8 +119,7 @@ fun OnboardingFlow(vm: AppViewModel) {
                     }
                 }
             }
-        }
-        MoreBelow(scroll)
+        } }) {
         Centered {
             SoftButton(
                 stringResource(when (step) { Step.WELCOME -> R.string.onb_get_started; Step.GOAL -> R.string.onb_start_learning; else -> R.string.action_continue }),
@@ -129,6 +129,7 @@ fun OnboardingFlow(vm: AppViewModel) {
                 },
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
             )
+        }
         }
     }
 }

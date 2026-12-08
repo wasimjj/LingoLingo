@@ -22,7 +22,8 @@ class WordLookup(vocab: Collection<VocabEntry>, words: Collection<WordEntry>) {
         for (v in vocab) {
             val info = WordInfo(v.text, v.ipa, v.gloss, v.note, v.review.startsWith("draft"))
             add(v.text, info, v.pos)
-            v.plural?.let { add(it, info, v.pos) }
+            // A plural is shown as itself, "a form of" the taught word: no singular IPA or note (œil → yeux).
+            v.plural?.let { add(it, WordInfo(it, null, v.gloss, null, info.draft, v.text), v.pos) }
             v.feminine?.let { add(it, WordInfo(it, v.feminineIpa, v.gloss, v.note, info.draft), v.pos) }
         }
         for (w in words) forms.putIfAbsent(key(w.text), WordInfo(w.text, w.ipa, w.gloss, w.note, w.review.startsWith("draft"), w.of))

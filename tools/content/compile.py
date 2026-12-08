@@ -247,7 +247,14 @@ class Course:
                 rep.err(self.where(f"pron/{f.name}"), "language is not in languages.yaml")
                 continue
             data = _load(f) or {}
-            self.pron[lang] = {"general": data.get("general") or {}, "entries": data.get("entries") or {}}
+            self.pron[lang] = {"general": data.get("general") or {}, "entries": data.get("entries") or {}, "sounds": data.get("sounds") or []}
+            for snd in self.pron[lang]["sounds"]:
+                if snd.get("review", "draft_ai") not in REVIEW:
+                    rep.err(self.where(f"pron/{f.name}"), f"sound '{snd.get('id')}': unknown review state")
+                for g in snd.get("groups") or []:
+                    for vid in g.get("words") or []:
+                        if vid not in self.vocab:
+                            rep.err(self.where(f"pron/{f.name}"), f"sound '{snd.get('id')}': unknown vocab '{vid}'")
 
     # --- validation ------------------------------------------------------------------------------
     def validate(self) -> None:
@@ -541,7 +548,12 @@ class Course:
                 "scenarios": {sid: self._scenario_out(sid, t) for sid in sorted(scen_ids)},
                 "words": {wid: {k: w[k] for k in ("text", "ipa", "of", "review") if k in w} | {"gloss": t(wid, "gloss", []), "note": t(wid, "note")}
                           for wid, w in sorted(self.words.items())},
-                "pronunciation": {"general": pron["general"]},
+                "pronunciation": {"general": pron["general"], "sounds": [
+                    {"id": snd["id"], "review": snd.get("review", "draft_ai"), "title": snd["title"], "body": snd["body"],
+                     # Only the examples this stage teaches: they are the ones with a meaning, IPA and voice in this pack.
+                     "groups": [{"label": g["label"], "words": [w for w in g["words"] if w in vocab_ids]} for g in snd.get("groups") or []]}
+                    # Release packs carry only checked sounds guidance, as with learning outcomes.
+                    for snd in pron.get("sounds", []) if not self.release or snd.get("review", "draft_ai") in APPROVED]},
             }
             packs.append((f"{self.id}-{lang}-s{stage['ordinal']:02d}", pack))
         return packs

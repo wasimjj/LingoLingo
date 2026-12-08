@@ -31,6 +31,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -253,7 +254,8 @@ private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, level: Int,
         }
         if (here) SoftProgress(u.share, height = 8.dp)
         if (open) {
-            u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, level, startSession) }
+            val current = vm.position?.lesson?.id
+            u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, level, current, startSession) }
             HorizontalDivider(color = c.line)
             u.unit.description?.let { Muted(it) }
             u.unit.tip?.let { Text(stringResource(R.string.tip_line, it), style = SoftType.small, color = c.text) }
@@ -266,11 +268,12 @@ private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, level: Int,
 }
 
 @Composable
-private fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, startSession: (Boolean) -> Unit) {
+/** [current] is the id of the lesson the learner is on, worked out once by the caller: finding it walks the whole course. */
+internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, current: String?, startSession: (Boolean) -> Unit) {
     val c = LocalSoft.current
     val prog = vm.progression ?: return
     val st = prog.lessonState(k.id, vm.courseState())
-    val now = vm.position?.lesson?.id == k.id
+    val now = current == k.id
     val kind = stringResource(kindName(k.kind))
     val title = k.title ?: kind
     val best = vm.lessonBest(k.id)
@@ -285,13 +288,15 @@ private fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, 
         Column(Modifier.weight(1f)) {
             Text(title, style = SoftType.strong, color = if (now) c.onAccentSoft else if (st == NodeState.LOCKED) c.muted else c.text)
             val (parts, done) = vm.lessonParts(k.id, level)
-            val steps = vm.active?.course?.lesson(k.id)?.let { l -> parts.indices.sumOf { LessonParts.count(l, parts, it) } } ?: 0
+            val steps = remember(k.id, parts) { vm.active?.course?.lesson(k.id)?.let { l -> parts.indices.sumOf { LessonParts.count(l, parts, it) } } ?: 0 }
             val size = " · " + when {
                 parts.size < 2 -> plural(R.plurals.lesson_steps, steps, steps)
                 done.isEmpty() -> plural(R.plurals.lesson_parts, parts.size, parts.size)
                 else -> stringResource(R.string.part_of_done, done.size, parts.size)
             }
             Text((best?.let { stringResource(R.string.lesson_best, kind, it) } ?: kind) + size, style = SoftType.small, color = if (now) c.onAccentSoft else c.muted)
+            if (now && parts.size > 1) com.multilingo.app.ui.lesson.PartSegments(parts.size, done, parts.indices.firstOrNull { it !in done },
+                label = stringResource(R.string.part_of_done, done.size, parts.size), modifier = Modifier.padding(top = Spacing.xs), height = 8.dp)
         }
         if (now && !largeText()) Text(stringResource(R.string.path_now), style = SoftType.label, color = c.onAccentSoft)
     }

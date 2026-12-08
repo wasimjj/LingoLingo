@@ -41,6 +41,14 @@ class LessonSessionTest {
         assertEquals(LessonSession.LESSON_XP, r.xp)
     }
 
+    @Test fun timeLeftInBackgroundIsNotCounted() {
+        var now = 0L
+        val s = LessonSession(SessionKind.LESSON, "es", "l1", listOf(mc(r1)), clock = { now })
+        now = 5 * 60 * 60_000L // the part sat open for five hours
+        s.submit(UserAnswer.Choice(0)); s.advance()
+        assertEquals(com.multilingo.app.domain.GoalPlan.MAX_GAP_MS, s.result().durationMillis)
+    }
+
     @Test fun retriesAreCapped() {
         val s = LessonSession(SessionKind.LESSON, "es", "l1", listOf(mc(r1)))
         repeat(LessonSession.MAX_RETRIES + 1) { s.submit(UserAnswer.Choice(1)); s.advance() }

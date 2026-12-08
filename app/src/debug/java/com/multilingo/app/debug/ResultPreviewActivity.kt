@@ -59,6 +59,7 @@ class ResultPreviewActivity : ComponentActivity() {
             title = if (test) null else l1.units.last().title, testLevel = if (test) l1.ordinal else null,
             levelTestPassed = if (test) true else null, passMark = if (test) l1.test.passMark else null,
             level = l1.ordinal, before = before, after = after, todayXp = 30, goalXp = 30, lessonId = if (test) null else lastUnit.last(),
+            sparks = if (test) 50 else 0,
         )
     }
 }

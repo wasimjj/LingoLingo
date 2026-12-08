@@ -91,7 +91,6 @@
     <!-- Home dashboard -->
     <string name="home_greeting_named">Hi, %1$s!</string>
     <string name="home_greeting">Welcome back!</string>
-    <string name="home_course_picker">%1$s %2$s  ▾</string>
     <string name="home_goal_today">Today\'s goal</string>
     <string name="goal_xp_today">%1$d XP today</string>
     <string name="goal_title">Daily goal</string>
@@ -134,7 +133,6 @@
     <string name="course_test_left">Only the level test is left</string>
     <string name="course_course">Course</string>
     <string name="course_levels_done">%1$d of %2$d levels complete</string>
-    <string name="course_where">Unit %1$d · lesson %2$d of %3$d</string>
     <string name="goal_continue">Continue: %1$s</string>
     <string name="goal_continue_optional">Keep going: %1$s</string>
     <string name="goal_take_test">Take the level test</string>
@@ -146,15 +144,11 @@
     <string name="conversation_now">Now: %1$s</string>
     <string name="home_start_lesson_xp">Start lesson · +%1$d XP</string>
     <string name="home_level_test" tools:ignore="PluralsCandidate">Level %1$d test</string>
-    <string name="home_level_test_body">Pass it to unlock the next level. You can retry as often as you like.</string>
     <string name="home_take_test">Take the test</string>
     <string name="home_take_test_xp">Take the test · +%1$d XP</string>
     <string name="home_course_done">🏆 You\'ve finished every level available so far.</string>
     <string name="home_course_done_body">Keep your memory fresh with daily reviews and scenarios.</string>
     <string name="home_daily_review">Daily review</string>
-    <string name="home_review_short">Review · %1$d</string>
-    <string name="home_mistakes_short">Mistakes · %1$d</string>
-    <string name="home_nothing_due">Nothing to review right now. Items you learn come back here just before you\'d forget them.</string>
 
     <!-- Learning path and level -->
     <string name="path_title">Your path</string>
@@ -253,7 +247,6 @@
         <item quantity="one">%1$d part</item>
         <item quantity="other">%1$d parts</item>
     </plurals>
-    <string name="part_number">Part %1$d</string>
     <string name="part_of">Part %1$d of %2$d</string>
     <string name="part_of_done" tools:ignore="PluralsCandidate">%1$d of %2$d parts done</string>
     <string name="part_complete">Part %1$d of %2$d complete</string>
@@ -292,6 +285,8 @@
     <string name="feedback_excellent">Excellent!</string>
     <string name="feedback_not_quite">Not quite</string>
     <string name="feedback_correct_answer">Correct answer:</string>
+    <string name="feedback_said_on_try">You said it on try %1$d</string>
+    <string name="feedback_said_on_try_body">Only your first try counts toward your score, so this sentence will come back in your reviews.</string>
 
     <!-- Exercise instructions (domain codes → text) -->
     <string name="ex_picture_select">Which one is “%1$s”?</string>
@@ -303,6 +298,11 @@
     <string name="ex_write_translation">Write the translation</string>
     <string name="ex_listen_tap">Tap what you hear</string>
     <string name="ex_fill_blank">Fill in the blank</string>
+    <string name="ex_crossword">Fill in the crossword</string>
+    <string name="crossword_hint">Show a letter of word %1$d</string>
+    <string name="crossword_tap_to_hear">Tap a word to hear it.</string>
+    <string name="crossword_across">%1$d across, %2$s: %3$s</string>
+    <string name="crossword_down">%1$d down, %2$s: %3$s</string>
     <string name="ex_type_hint">Type the translation</string>
     <string name="ex_no_audio">Audio isn\'t available on this device for this language. Tap “Can\'t listen now” to skip.</string>
     <string name="ex_tap_speak">🎤  Tap and speak</string>
@@ -339,10 +339,14 @@
     <string name="speak_self_failed">Nothing was recorded. Speak a little closer to the phone and try again.</string>
     <string name="speak_words_all">The phone heard every word.</string>
     <string name="speak_words_title">Words to practise</string>
-    <string name="speak_words_body">The underlined words were heard differently. Tap a word to hear it slowly, then say it the same way.</string>
+    <string name="speak_words_body">Underlined words were heard as something else; outlined words were not heard. Tap a word to hear it slowly, then say it the same way.</string>
+    <string name="a11y_word_missing">%1$s, not heard. Tap to hear it.</string>
+    <string name="speak_try_missing">Say the empty words again · try %1$d of %2$d</string>
+    <string name="speak_revealed">Here are the missing words. Listen, then say them after the voice. Tap one to hear it again.</string>
     <string name="a11y_word_heard">%1$s, heard. Tap to hear it.</string>
     <string name="a11y_word_practise">%1$s, to practise. Tap to hear it.</string>
     <string name="speak_listening">Listening… speak now</string>
+    <string name="speak_keep_going">Still listening: say the rest</string>
     <string name="speak_stop">Done</string>
     <string name="speak_thinking">Working out what you said…</string>
     <string name="speak_problem_title">Let\'s try that again</string>
@@ -414,6 +418,11 @@
     <string name="vocab_word">Word</string>
     <string name="vocab_missing">This word isn\'t in the course.</string>
     <string name="vocab_draft">draft content</string>
+    <string name="sounds_title">Sounds to know</string>
+    <string name="sounds_card_body">Nasal vowels, u and ou, silent letters: hear them before you say them.</string>
+    <string name="sounds_intro">Listen before you speak. Tap a word to hear it slowly; the speaker button plays it at normal speed.</string>
+    <string name="sounds_play_all">Play all</string>
+    <string name="sounds_normal_speed">Hear %1$s at normal speed</string>
     <string name="tip_hold_title">Not sure what a word means?</string>
     <string name="tip_hold_body">Tap a tile to use it. Press and hold a tile to see what it means and hear it.</string>
     <string name="a11y_word_meaning">show meaning</string>
@@ -429,6 +438,8 @@
     <string name="goal_custom_use">Use</string>
     <string name="goal_reward_rule">Reach it: 3× XP for 2 hours and %1$d Sparks. You can change it any time; a change starts the next day.</string>
     <string name="goal_from_tomorrow">From tomorrow: %1$d min</string>
+    <string name="xp_amount">%1$d XP</string>
+    <string name="speak_slots_a11y">%1$d of %2$d words written down so far</string>
     <string name="sparks_amount">✦ %1$d</string>
     <string name="list_bullet">• %1$s</string>
     <string name="sparks_a11y">%1$d Sparks</string>
@@ -464,7 +475,7 @@
     <string name="boost_counts">Boosted: first completions of lessons and checkpoints, a level test passed for the first time, new or better conversation results and bonus runs. Not boosted: repeated lessons, reviews, mistake practice and Sparks.</string>
     <string name="boost_waiting">Saved for later</string>
     <string name="boost_waiting_line">%1$d× for %2$d min · keep until %4$s %3$s</string>
-    <string name="boost_rules">Never more than %1$d×, and one boost at a time. A stronger boost runs at once and saves the time left of the current one; others wait (up to %2$d, for 7 days). A new boost never adds time to a running one.</string>
+    <string name="boost_rules">Never more than %1$d×, and one boost at a time. A stronger boost runs at once and saves the time left of the current one; others wait their turn (for up to 7 days). A new boost never adds time to a running one.</string>
     <string name="bonus_title">Bonus run</string>
     <string name="bonus_optional">Optional</string>
     <string name="bonus_body">%1$d seconds of quick questions from units you have finished · up to +%2$d XP and +%3$d Sparks · +30 s costs %4$d Sparks.</string>
@@ -479,6 +490,13 @@
     <string name="bonus_buy_time">+30 s · ✦ %1$d</string>
     <string name="result_boosted">%1$d× boost · %2$d XP before the boost</string>
     <string name="result_sparks">+%1$d Sparks</string>
+    <string name="reward_skip">Skip</string>
+    <string name="reward_xp_title">XP earned</string>
+    <string name="reward_sparks_title">Sparks earned</string>
+    <string name="reward_sparks_balance">You have %1$d Sparks</string>
+    <string name="reward_course_title">Your course</string>
+    <string name="reward_course_percent">%1$d%% of the course done</string>
+    <string name="reward_test_score">Level test score: %1$d%%</string>
     <string name="result_perfect_count">%1$d of 3 perfect lessons in a row</string>
     <string name="result_perfect_done">3 perfect lessons in a row: 3× XP for 1 hour and 10 Sparks</string>
     <string name="result_perfect_reset">Not perfect this time. Your run of perfect lessons starts again.</string>

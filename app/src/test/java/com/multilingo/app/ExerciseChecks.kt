@@ -30,7 +30,7 @@ object ExerciseChecks {
         is Exercise.TypeAnswer -> UserAnswer.Text(ex.accepted.first())
         is Exercise.WordBank -> UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first()))
         is Exercise.ListenTap -> UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first()))
-        is Exercise.MatchPairs -> UserAnswer.MatchResult(emptySet())
+        is Exercise.MatchPairs, is Exercise.Crossword -> UserAnswer.MatchResult(emptySet())
         is Exercise.Speak -> UserAnswer.Text(ex.accepted.first())
     }
 
@@ -47,6 +47,7 @@ object ExerciseChecks {
                 assertDistinct(ex.pairs.map { it.first }); assertDistinct(ex.pairs.map { it.second })
                 UserAnswer.MatchResult(emptySet())
             }
+            is Exercise.Crossword -> { assertDistinct(ex.entries.map { it.clue }); UserAnswer.MatchResult(emptySet()) }
         }
         assertTrue("$lessonId: $ex should accept its answer", Grader.grade(ex, answer).correct)
     }

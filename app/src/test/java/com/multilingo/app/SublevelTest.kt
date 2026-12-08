@@ -14,6 +14,7 @@ import com.multilingo.app.domain.GeneratorOptions
 import com.multilingo.app.domain.InOrder
 import com.multilingo.app.domain.LessonSession
 import com.multilingo.app.domain.LessonParts
+import com.multilingo.app.domain.perItem
 import com.multilingo.app.domain.PartScore
 import com.multilingo.app.domain.NextStep
 import com.multilingo.app.domain.Progression
@@ -79,8 +80,8 @@ class SublevelTest {
                 }
                 val all = split.flatten()
                 assertEquals(k.id, whole.map { it::class }.toSet(), all.map { it::class }.toSet())
-                assertTrue("${k.id}: matching", l.words.size < 3 || l.kind == LessonKind.SPEAKING || all.any { it is Exercise.MatchPairs })
-                fun perItem(e: List<Exercise>) = e.filter { it !is Exercise.MatchPairs && !(it is Exercise.SelectTranslation && !it.fromTarget) }
+                assertTrue("${k.id}: matching", l.words.size < 3 || l.kind == LessonKind.SPEAKING || all.any { it.perItem })
+                fun perItem(e: List<Exercise>) = e.filter { !it.perItem && !(it is Exercise.SelectTranslation && !it.fromTarget) }
                     .map { it.items.single() to it::class }.groupingBy { it }.eachCount()
                 assertEquals("${k.id}: a question was lost", perItem(whole), perItem(all))
                 assertTrue(all.size >= whole.size)

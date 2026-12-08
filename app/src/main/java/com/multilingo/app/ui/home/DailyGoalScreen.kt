@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.home
 
+import com.multilingo.app.ui.components.MainAndActions
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -100,7 +101,7 @@ fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, 
         val review: (@Composable () -> Unit)? = if (next != null && due > 0) ({ QuietButton(plural(R.plurals.home_review_count, due, due), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth()) }) else null
         // On a small screen or with large text only the main action stays fixed; the second one scrolls with the rest.
         val cramped = largeText() || LocalConfiguration.current.screenHeightDp < 640
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        MainAndActions(scroll, { m -> Column(m.verticalScroll(scroll).padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             TodayCard(goal, time, vm.goalPlan.chosen)
             SoftCard(gap = Spacing.s) {
                 SoftHeading(stringResource(if (vm.goalPlan.chosen) R.string.goal_change else R.string.goal_choose))
@@ -111,15 +112,15 @@ fun DailyGoalScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit, 
             position?.let { CourseCard(it) }
             Muted(stringResource(R.string.goal_meaning) + if (vm.progress.enrolled > 1) " " + stringResource(R.string.goal_all_languages) else "")
             if (cramped) review?.invoke()
-        }
-        MoreBelow(scroll)
+        } }) {
         // Always in view: one main action. After the goal it invites, it doesn't push.
-        Column(Modifier.fillMaxWidth().padding(bottom = Spacing.s), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().padding(bottom = Spacing.s, start = Spacing.s), horizontalAlignment = Alignment.CenterHorizontally) {
             if (next != null) SoftButton(
                 next.lessonTitle?.let { stringResource(if (time.reached) R.string.goal_continue_optional else R.string.goal_continue, it) } ?: stringResource(R.string.goal_take_test),
                 next.start, Modifier.fillMaxWidth(),
             ) else if (due > 0) SoftButton(plural(R.plurals.home_review_count, due, due), { vm.startDailyReview(startSession) }, Modifier.fillMaxWidth())
             if (!cramped) review?.invoke()
+        }
         }
     }
 }

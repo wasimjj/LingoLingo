@@ -62,6 +62,8 @@ class QaProbe : ContentProvider() {
         check(ctx.packageName.endsWith(".qa"))
         val store = SqliteRecordStore(ctx)
         if (store.get("pref", "profile") != null) return
+        // A brand-new learner instead: `adb shell run-as <qa package> touch files/qa_fresh` after clearing the app's data.
+        if (java.io.File(ctx.filesDir, "qa_fresh").exists()) return
         val ids = JSONObject(ctx.assets.open("packs/fr-en-s01.json").bufferedReader().readText())
         val items = ids.getJSONObject("vocab").keys().asSequence().toList() + ids.getJSONObject("sentences").keys().asSequence().toList()
         val today = LocalDate.now()

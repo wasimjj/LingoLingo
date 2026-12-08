@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.components
 
+import androidx.compose.foundation.layout.fillMaxHeight
 import com.multilingo.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -64,6 +65,35 @@ object Space {
     val xl = 24.dp
 }
 
+/** A phone on its side (or any screen under 480 dp tall): the tabs go to a side rail and pinned buttons to a right-hand column. */
+@Composable
+fun shortScreen(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 480
+
+/**
+ * The scrolling part ([main] gets its size) and what stays in view: [actions] below it, or in a column beside it on a
+ * [shortScreen] so the scrolling part keeps its height. [more] shows the "more below" arrow under a tall screen's scrolling part.
+ */
+@Composable
+fun ColumnScope.MainAndActions(more: androidx.compose.foundation.gestures.ScrollableState?, main: @Composable (Modifier) -> Unit, actions: @Composable () -> Unit) {
+    if (shortScreen()) Row(Modifier.weight(1f).fillMaxWidth()) {
+        main(Modifier.weight(1f).fillMaxHeight())
+        Column(Modifier.width(300.dp).fillMaxHeight().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Bottom) { actions() }
+    } else {
+        main(Modifier.weight(1f).fillMaxWidth())
+        more?.let { MoreBelow(it) }
+        actions()
+    }
+}
+
+@Composable
+private fun WithBottom(more: androidx.compose.foundation.gestures.ScrollableState, bottom: (@Composable ColumnScope.() -> Unit)?, list: @Composable (Modifier) -> Unit) {
+    if (bottom == null) return list(Modifier.fillMaxSize())
+    Column(Modifier.fillMaxSize()) {
+        // Always in view, however long the list or large the text.
+        MainAndActions(more, list) { Column(Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.s), content = bottom) }
+    }
+}
+
 /** A full screen with a top bar (title + optional back) and a scrollable, width-limited body. */
 @Composable
 fun ScreenScaffold(title: String, onBack: (() -> Unit)?, scroll: Boolean = true, actions: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) =
@@ -78,11 +108,9 @@ fun ScreenScaffold(title: String, onBack: (() -> Unit)?, scroll: Boolean = true,
 @Composable
 fun ScrollScreen(title: String, onBack: (() -> Unit)?, actions: @Composable () -> Unit = {}, bottom: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) =
     ScreenFrame(title, onBack, actions) {
-        Column(Modifier.fillMaxSize()) {
-            val scroll = rememberScrollState()
-            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = Space.l, vertical = Space.s), verticalArrangement = Arrangement.spacedBy(Space.m), content = content)
-            MoreBelow(scroll)
-            Column(Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.s), content = bottom)
+        val scroll = rememberScrollState()
+        WithBottom(scroll, bottom) { m ->
+            Column(m.verticalScroll(scroll).padding(horizontal = Space.l, vertical = Space.s), verticalArrangement = Arrangement.spacedBy(Space.m), content = content)
         }
     }
 
@@ -91,14 +119,9 @@ fun ScrollScreen(title: String, onBack: (() -> Unit)?, actions: @Composable () -
 fun LazyScreen(title: String, onBack: (() -> Unit)?, state: LazyListState = rememberLazyListState(), gap: Dp = Space.m,
                bottom: (@Composable ColumnScope.() -> Unit)? = null, content: LazyListScope.() -> Unit) =
     ScreenFrame(title, onBack) {
-        Column(Modifier.fillMaxSize()) {
-            Box(Modifier.weight(1f)) {
-                LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(horizontal = Space.l, vertical = Space.s),
-                    verticalArrangement = Arrangement.spacedBy(gap), content = content)
-            }
-            if (bottom != null) MoreBelow(state)
-            // Always in view, however long the list or large the text.
-            if (bottom != null) Column(Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.s), content = bottom)
+        WithBottom(state, bottom) { m ->
+            LazyColumn(m, state, contentPadding = PaddingValues(horizontal = Space.l, vertical = Space.s),
+                verticalArrangement = Arrangement.spacedBy(gap), content = content)
         }
     }
 

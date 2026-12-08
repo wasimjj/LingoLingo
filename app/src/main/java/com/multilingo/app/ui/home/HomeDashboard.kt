@@ -1,142 +1,161 @@
 package com.multilingo.app.ui.home
 
-import com.multilingo.app.data.LessonKind
-import com.multilingo.app.domain.Xp
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
+import com.multilingo.app.domain.LevelView
+import com.multilingo.app.domain.NodeState
+import com.multilingo.app.domain.StepStatus
+import com.multilingo.app.domain.Xp
 import com.multilingo.app.i18n.plural
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.Routes
 import com.multilingo.app.ui.characters.Buddy
 import com.multilingo.app.ui.characters.BuddyAnim
-import com.multilingo.app.ui.components.ScreenScaffold
+import com.multilingo.app.ui.components.LazyScreen
 import com.multilingo.app.ui.components.StatPill
-import com.multilingo.app.ui.learn.Step
-import com.multilingo.app.ui.learn.Summary
+import com.multilingo.app.ui.learn.LessonRow
+import com.multilingo.app.ui.learn.Marker
+import com.multilingo.app.ui.learn.Segments
+import com.multilingo.app.ui.learn.UnitLine
 import com.multilingo.app.ui.learn.courseMapArriving
-import com.multilingo.app.ui.soft.Muted
-import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.learn.word
 import com.multilingo.app.ui.soft.SoftButton
 import com.multilingo.app.ui.soft.SoftCard
-import com.multilingo.app.ui.soft.SoftHeading
 import com.multilingo.app.ui.soft.SoftRing
 import com.multilingo.app.ui.soft.SoftRow
-import com.multilingo.app.ui.soft.largeText
+import com.multilingo.app.ui.theme.SoftShape
 import com.multilingo.app.ui.soft.withText
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 
-/** Home is the journey: the course in one bar, the next step, today in one small card, then every level with where the learner is. */
+/**
+ * Home is the course as one path to scroll: every level, its units and their lessons, done, current and locked, with the
+ * current lesson highlighted and Continue always at the bottom. Above the path only XP, Sparks, the streak and today's goal.
+ * Details (grammar, outcomes, statistics) stay on the level and Me screens; reviews on the goal and Practice screens.
+ */
 @Composable
 fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean) -> Unit) {
-    val a = vm.active ?: return
+    vm.active ?: return
+    val prog = vm.progression ?: return
     val c = LocalSoft.current
-    val goal = vm.timeGoal
+    val map = courseMapArriving(vm, "home", prog).first
     val position = vm.position
+    val current = position?.lesson?.id
     val next = nextAction(vm, position, startSession)
-    var menu by remember { mutableStateOf(false) }
-    val map = vm.progression?.let { courseMapArriving(vm, "home", it).first }
     val greeting = vm.profile.name.takeIf { it.isNotBlank() }?.let { stringResource(R.string.home_greeting_named, it) } ?: stringResource(R.string.home_greeting)
+    // Opens at the current level: before it come the top row, the goal, and each earlier level with its units.
+    val here = map.levels.indexOfFirst { it.status == StepStatus.CURRENT }
+    val list = rememberLazyListState(if (here <= 0) 0 else 2 + map.levels.take(here).sumOf { 1 + it.units.size })
 
-    ScreenScaffold(greeting, onBack = null, actions = {
-        StatPill(R.drawable.ic_flame, vm.displayedStreak.toString(), c.warm, plural(R.plurals.a11y_streak_days, vm.displayedStreak, vm.displayedStreak))
+    LazyScreen(greeting, onBack = null, state = list, gap = Spacing.m, bottom = {
+        if (position != null && next != null) {
+            val worth = (position.lesson?.let { vm.lessonXpAtLeast(it, position.levelNumber) } ?: Xp.LEVEL_TEST) * vm.boostState().multiplier
+            SoftButton(stringResource(if (next.lessonTitle != null) R.string.home_start_lesson_xp else R.string.home_take_test_xp, worth), next.start, Modifier.fillMaxWidth())
+        }
     }) {
-        RewardChips(vm) { go(Routes.SPARKS) }
-        OfferCards(vm)
-        SoftRow {
-            Box(Modifier.weight(1f)) {
-                TextButton(onClick = { menu = true }, contentPadding = PaddingValues(0.dp)) {
-                    Text(stringResource(R.string.home_course_picker, a.packs.first().flag, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), style = SoftType.strong)
+        item(key = "top") {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                SoftRow {
+                    Box(Modifier.weight(1f)) { RewardChips(vm, onXp = { go(Routes.PATH) }) { go(Routes.SPARKS) } }
+                    StatPill(R.drawable.ic_flame, vm.displayedStreak.toString(), c.warm, plural(R.plurals.a11y_streak_days, vm.displayedStreak, vm.displayedStreak))
+                    Buddy(Modifier.size(48.dp), anim = BuddyAnim.WAVE, playing = openingMotion())
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    vm.courses.forEach { course ->
-                        DropdownMenuItem(text = { Text(vm.registry[course.target]?.displayName(vm.profile.languages.ui) ?: course.target) },
-                            onClick = { menu = false; vm.switchCourse(course.id) })
+                OfferCards(vm)
+            }
+        }
+        item(key = "goal") { GoalRow(vm) { go(Routes.GOAL) } }
+        map.levels.forEach { l ->
+            item(key = "level-${l.number}") { LevelHeader(l) { go(Routes.level(l.number)) } }
+            l.units.forEachIndexed { ui, u ->
+                item(key = "unit-${u.unit.id}") {
+                    Column(Modifier.padding(start = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        UnitLine(u)
+                        u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, l.number, current, startSession) }
+                        if (ui == l.units.lastIndex) LevelTestRow(vm, l, startSession)
                     }
                 }
             }
-            Buddy(Modifier.size(56.dp), anim = BuddyAnim.WAVE, playing = openingMotion())
         }
-
-        map?.let { Summary(it, a.packs.first().stage.title) }
-
-        // The course: what comes next and where that is.
-        SoftCard {
-            if (position != null && next != null) {
-                Column {
-                    Text(stringResource(R.string.reward_level, position.levelNumber, position.level.title), style = SoftType.label, color = c.accent)
-                    Text(next.lessonTitle ?: stringResource(R.string.home_level_test, position.levelNumber), style = SoftType.title, color = c.text)
-                    val unit = position.unit
-                    val (parts, partsDone) = position.lesson?.let { vm.lessonParts(it.id, position.levelNumber) } ?: (emptyList<Any>() to emptySet())
-                    if (partsDone.isNotEmpty()) Text(stringResource(R.string.part_of, partsDone.size + 1, parts.size), style = SoftType.label, color = c.accent)
-                    if (unit != null) Muted(unit.title + " · " + stringResource(R.string.course_where, position.unitNumber, position.lessonNumber, unit.lessons.size))
-                    else Muted(stringResource(R.string.home_level_test_body))
-                }
-                LevelSegments(position)
-                // What it is worth, before starting. The next lesson is never one already done, so this XP is really there to earn.
-                // The least it pays (more for a long lesson); a boost multiplies it.
-                val worth = (position.lesson?.let { vm.lessonXpAtLeast(it, position.levelNumber) } ?: Xp.LEVEL_TEST) * vm.boostState().multiplier
-                SoftButton(stringResource(if (next.lessonTitle != null) R.string.home_start_lesson_xp else R.string.home_take_test_xp, worth), next.start, Modifier.fillMaxWidth())
-            } else {
+        if (position == null || next == null) item(key = "done") {
+            SoftCard {
                 Text(stringResource(R.string.home_course_done), style = SoftType.heading, color = c.text)
-                Muted(stringResource(R.string.home_course_done_body))
+                Text(stringResource(R.string.home_course_done_body), style = SoftType.body, color = c.muted)
             }
         }
+    }
+}
 
-        // Today: the goal, the reviews and the mistakes in one small card; the goal screen explains it.
-        val due = vm.dueCount()
-        val mistakes = vm.mistakes()
-        SoftCard(onClick = { go(Routes.GOAL) }, gap = Spacing.s) {
-            SoftRow(gap = Spacing.l) {
-                SoftRing(goal.fraction, size = 48.dp.withText(), stroke = 6.dp, color = if (goal.reached) c.done else c.warm) {
-                    Text(stringResource(R.string.result_percent_value, goal.percent), style = SoftType.label, color = if (goal.reached) c.done else c.warm)
-                }
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.home_goal_today), style = SoftType.label, color = c.muted)
-                    // Learners from before minute goals are asked once, here and on the goal screen.
-                    Text(when {
-                        !vm.goalPlan.chosen -> stringResource(R.string.goal_choose)
-                        goal.reached -> stringResource(R.string.goal_min_today, goal.minutes)
-                        else -> stringResource(R.string.goal_min_of, goal.minutes, goal.target)
-                    }, style = SoftType.strong, color = c.text)
-                    if (due == 0 && mistakes.isEmpty()) Muted(stringResource(R.string.home_nothing_due))
-                }
-            }
-            // Two short buttons side by side; one under the other with large text.
-            val review = @Composable { m: Modifier -> QuietButton(stringResource(R.string.home_review_short, due), { vm.startDailyReview(startSession) }, m) }
-            val practise = @Composable { m: Modifier -> QuietButton(stringResource(R.string.home_mistakes_short, mistakes.size), { vm.startMistakesReview(startSession) }, m) }
-            if (largeText()) {
-                if (due > 0) review(Modifier.fillMaxWidth())
-                if (mistakes.isNotEmpty()) practise(Modifier.fillMaxWidth())
-            } else if (due > 0 || mistakes.isNotEmpty()) SoftRow(gap = Spacing.s) {
-                if (due > 0) review(Modifier.weight(1f))
-                if (mistakes.isNotEmpty()) practise(Modifier.weight(1f))
-            }
+/** A level on the path: its marker, title and where it stands. Tapping opens its details (grammar, outcomes, talks). */
+@Composable
+private fun LevelHeader(l: LevelView, onOpen: () -> Unit) {
+    val c = LocalSoft.current
+    val later = l.status == StepStatus.LOCKED || l.status == StepStatus.NEXT
+    SoftRow(Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.small)).clickable(role = Role.Button, onClick = onOpen)
+        .heightIn(min = 48.dp).padding(top = Spacing.s), Spacing.m) {
+        l.status.Marker(l.number, l.progress)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Text(stringResource(R.string.reward_level, l.number, l.level.title), Modifier.semantics { heading() }, style = SoftType.heading,
+                color = if (later) c.muted else c.text)
+            Text(when (l.status) {
+                StepStatus.DONE -> stringResource(R.string.path_completed)
+                StepStatus.LOCKED, StepStatus.NEXT -> stringResource(R.string.path_opens_after, l.number - 1)
+                else -> l.status.word() + " · " + stringResource(R.string.course_unit_lessons, l.lessonsDone, l.lessons)
+            }, style = SoftType.label, color = when (l.status) { StepStatus.DONE -> c.done; StepStatus.CURRENT, StepStatus.OPEN -> c.accent; else -> c.muted })
+            if (l.status == StepStatus.CURRENT) Segments(l)
         }
+    }
+}
 
-        // The whole course: every level, where the learner is, and what opens each locked one.
-        map?.let { map ->
-            SoftHeading(stringResource(R.string.path_title))
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                map.levels.forEachIndexed { i, l -> Step(vm, l, map, last = i == map.levels.lastIndex) { go(Routes.level(l.number)) } }
+/** The level test closes each level on the path. */
+@Composable
+private fun LevelTestRow(vm: AppViewModel, l: LevelView, startSession: (Boolean) -> Unit) {
+    val c = LocalSoft.current
+    val st = when { l.testPassed -> StepStatus.DONE; l.test == NodeState.AVAILABLE -> StepStatus.OPEN; else -> StepStatus.LOCKED }
+    SoftRow(Modifier.clip(RoundedCornerShape(SoftShape.small))
+        .clickable(enabled = st == StepStatus.OPEN, role = Role.Button) { vm.startLevelTest(l.number, startSession) }
+        .heightIn(min = 48.dp).padding(horizontal = Spacing.s, vertical = Spacing.xs), Spacing.s) {
+        st.Marker(l.units.last().unit.lessons.size + 1, 0f, 30.dp)
+        Text(stringResource(R.string.home_level_test, l.number), Modifier.weight(1f), style = SoftType.strong, color = if (st == StepStatus.LOCKED) c.muted else c.text)
+        Text(st.word(), style = SoftType.label, color = when (st) { StepStatus.DONE -> c.done; StepStatus.OPEN -> c.accent; else -> c.muted })
+    }
+}
+
+/** Today's goal in one small row; the goal screen has the details and the reviews. */
+@Composable
+private fun GoalRow(vm: AppViewModel, onOpen: () -> Unit) {
+    val c = LocalSoft.current
+    val goal = vm.timeGoal
+    SoftCard(onClick = onOpen) {
+        SoftRow(gap = Spacing.l) {
+            SoftRing(goal.fraction, size = 48.dp.withText(), stroke = 6.dp, color = if (goal.reached) c.done else c.warm) {
+                Text(stringResource(R.string.result_percent_value, goal.percent), style = SoftType.label, color = if (goal.reached) c.done else c.warm)
+            }
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.home_goal_today), style = SoftType.label, color = c.muted)
+                Text(when {
+                    !vm.goalPlan.chosen -> stringResource(R.string.goal_choose)
+                    goal.reached -> stringResource(R.string.goal_min_today, goal.minutes)
+                    else -> stringResource(R.string.goal_min_of, goal.minutes, goal.target)
+                }, style = SoftType.strong, color = c.text)
             }
         }
     }

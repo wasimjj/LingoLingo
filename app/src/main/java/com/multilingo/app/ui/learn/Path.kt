@@ -58,7 +58,7 @@ import com.multilingo.app.ui.theme.Spacing
 
 /** The course as chapters on a straight line: finished ones are one line, the current one is open, later ones say what opens them. */
 @Composable
-fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit, startSession: (Boolean) -> Unit) {
+fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit, onSounds: () -> Unit, startSession: (Boolean) -> Unit) {
     val a = vm.active ?: return
     val prog = vm.progression ?: return
     val (map, news) = courseMapArriving(vm, "path", prog)
@@ -71,6 +71,13 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit, startSession: (Boolean)
     }) {
         item(key = "summary") { Summary(map, a.packs.first().stage.title, vm.totalXp, vm.stats()) }
         news?.let { item(key = "news") { NewsNote(it) } }
+        // The sounds of the language, to hear before speaking: one tap away from the course.
+        if (a.packs.first().sounds.isNotEmpty()) item(key = "sounds") {
+            SoftCard(onClick = onSounds) {
+                Text(stringResource(R.string.sounds_title), style = SoftType.heading, color = LocalSoft.current.text)
+                Muted(stringResource(R.string.sounds_card_body))
+            }
+        }
         itemsIndexed(map.levels, key = { _, l -> l.level.id }) { i, l -> Step(vm, l, map, last = i == map.levels.lastIndex) { onLevel(l.number) } }
     }
 }
@@ -168,7 +175,7 @@ private fun Current(vm: AppViewModel, l: LevelView, next: LevelView?, onOpen: ()
 }
 
 @Composable
-private fun UnitLine(u: UnitView) {
+internal fun UnitLine(u: UnitView) {
     val c = LocalSoft.current
     val now = u.status == StepStatus.CURRENT
     val color = when (u.status) { StepStatus.DONE -> c.done; StepStatus.CURRENT, StepStatus.OPEN -> c.accent; else -> c.muted }

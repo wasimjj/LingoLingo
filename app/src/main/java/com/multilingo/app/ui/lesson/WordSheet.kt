@@ -29,6 +29,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.ui.AppViewModel
@@ -52,10 +53,13 @@ fun TapWords(vm: AppViewModel, text: String, style: TextStyle, modifier: Modifie
     val dots = LocalSoft.current.muted
     val pressed = LocalSoft.current.inset
     val spans = remember(text, vm.words) { vm.words?.spans(text).orEmpty() }
-    val shown = remember(text, spans, pressed) {
+    val lang = vm.active?.target
+    val shown = remember(text, spans, pressed, lang) {
         val links = TextLinkStyles(pressedStyle = SpanStyle(background = pressed))
         buildAnnotatedString {
             append(text)
+            // TalkBack reads the text in this language's voice, not the phone's (French read with English sounds otherwise).
+            lang?.let { addStyle(SpanStyle(localeList = LocaleList(it)), 0, text.length) }
             spans.forEach { s -> addLink(LinkAnnotation.Clickable(text.substring(s.start, s.end), links) { vm.word = s.info }, s.start, s.end) }
         }
     }

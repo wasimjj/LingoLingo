@@ -29,7 +29,12 @@ data class CoursePack(
     val pronunciationNotes: Map<String, Any?>,
     /** Small words (articles, pronouns, verb forms…) that are not taught as vocabulary, so a tap can still explain them. */
     val words: Map<String, WordEntry> = emptyMap(),
+    /** The sounds of the language, taught with words of this pack (content/<course>/pron/<lang>.yaml, "sounds"). */
+    val sounds: List<SoundSection> = emptyList(),
 )
+
+/** One sound of the language: how to make it, and groups of course words ([groups] hold vocab ids) to hear and compare. */
+data class SoundSection(val id: String, val review: String, val title: String, val body: String, val groups: List<Pair<String, List<String>>>)
 
 data class StageInfo(val ordinal: Int, val title: String?, val cefr: List<String>)
 
@@ -187,6 +192,14 @@ object PackParser {
             pronunciationNotes = o.optJSONObject("pronunciation")?.optJSONObject("general")?.toMap() ?: emptyMap(),
             words = o.optJSONObject("words").entries { id, w ->
                 WordEntry(id, w.getString("text"), w.str("ipa"), w.str("of"), w.optJSONArray("gloss").strings(), w.str("note"), w.optString("review", "draft_ai"))
+            },
+            sounds = o.optJSONObject("pronunciation")?.optJSONArray("sounds").let { a ->
+                (0 until (a?.length() ?: 0)).map { i ->
+                    val s = a!!.getJSONObject(i)
+                    val g = s.optJSONArray("groups")
+                    SoundSection(s.getString("id"), s.optString("review", "draft_ai"), s.getString("title"), s.getString("body"),
+                        (0 until (g?.length() ?: 0)).map { j -> g!!.getJSONObject(j).let { it.getString("label") to it.optJSONArray("words").strings() } })
+                }
             },
         )
     }

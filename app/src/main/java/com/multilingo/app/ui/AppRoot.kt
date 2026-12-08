@@ -1,5 +1,6 @@
 package com.multilingo.app.ui
 
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
@@ -75,6 +76,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val GOAL = "goal"
     const val SPARKS = "sparks"
+    const val SOUNDS = "sounds"
     fun level(n: Int) = "level/$n"
     fun vocab(id: String) = "vocab/$id"
     fun scenario(id: String) = "scenario/$id"
@@ -118,8 +120,9 @@ private fun MainNav(vm: AppViewModel) {
     val startSession: (Boolean) -> Unit = { started -> if (started) nav.navigate(Routes.SESSION) { launchSingleTop = true } }
 
     WordSheet(vm)
+    val rail = showBar && com.multilingo.app.ui.components.shortScreen()
     Scaffold(bottomBar = {
-        if (showBar) NavigationBar {
+        if (showBar && !rail) NavigationBar {
             tabs.forEach { t ->
                 NavigationBarItem(
                     selected = current == t.route,
@@ -134,10 +137,22 @@ private fun MainNav(vm: AppViewModel) {
             }
         }
     }) { padding ->
-        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+      androidx.compose.foundation.layout.Row(Modifier.padding(padding).consumeWindowInsets(padding)) {
+        // On a short screen the tabs stand at the side, so the screens keep their height.
+        if (rail) androidx.compose.material3.NavigationRail(Modifier.navigationBarsPadding()) {
+            tabs.forEach { t ->
+                androidx.compose.material3.NavigationRailItem(
+                    selected = current == t.route,
+                    onClick = { nav.switchTab(t.route) },
+                    icon = { Icon(painterResource(t.icon), contentDescription = null) },
+                    label = { Text(stringResource(t.label), maxLines = 1, softWrap = false) },
+                )
+            }
+        }
+        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.weight(1f),
             enterTransition = { fade.first }, exitTransition = { fade.second }, popEnterTransition = { fade.first }, popExitTransition = { fade.second }) {
             composable(Routes.HOME) { HomeDashboard(vm, go, startSession) }
-            composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, startSession = startSession) }
+            composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, onSounds = { go(Routes.SOUNDS) }, startSession = startSession) }
             composable(Routes.LEVEL) { e ->
                 val n = e.arguments?.getString("n")?.toIntOrNull() ?: 1
                 LevelScreen(vm, n, onBack = back, onVocab = { go(Routes.vocab(it)) }, onScenario = { go(Routes.scenario(it)) },
@@ -174,7 +189,9 @@ private fun MainNav(vm: AppViewModel) {
             composable(Routes.GOAL) { DailyGoalScreen(vm, onBack = back, go = go, startSession = startSession) }
             composable(Routes.SETTINGS) { SettingsScreen(vm, onBack = back) }
             composable(Routes.SPARKS) { SparksScreen(vm, onBack = back, startSession = startSession) }
+            composable(Routes.SOUNDS) { com.multilingo.app.ui.learn.SoundsScreen(vm, onBack = back) }
         }
+      }
     }
 }
 

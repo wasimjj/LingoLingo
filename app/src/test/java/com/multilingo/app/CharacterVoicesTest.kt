@@ -121,6 +121,7 @@ class CharacterVoicesTest {
                 is Exercise.ListenTap -> listOf(e.audioText)
                 is Exercise.FillBlank -> listOf(e.fullSentence)
                 is Exercise.Speak -> listOf(e.text)
+                is Exercise.Crossword -> e.entries.map { it.taught }
             }
             for (t in said) if (voices.narrator(t) == null) phone += t.lowercase()
         }

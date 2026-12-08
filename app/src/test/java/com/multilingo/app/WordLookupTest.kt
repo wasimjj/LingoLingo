@@ -25,6 +25,13 @@ class WordLookupTest {
 
     @Test fun aNounTaughtWithItsArticleIsFoundWithout() = assertEquals("le prénom", taps("Mon prénom, c'est Karim.").first { it.first == "prénom" }.second)
 
+    @Test fun aPluralIsShownAsAFormOfItsWordWithoutTheSingularSound() {
+        val text = "Tu as des enfants ?"
+        val info = look.spans(text).single { text.substring(it.start, it.end) == "enfants" }.info
+        assertEquals("l'enfant", info.of)
+        assertEquals(null, info.ipa)
+    }
+
     @Test fun englishAndNamesStayPlain() = assertEquals(emptyList<String>(), taps("Karim, Lyon").map { it.first })
 
     /** Every word of every sentence and conversation line can be tapped, except names and numbers. */

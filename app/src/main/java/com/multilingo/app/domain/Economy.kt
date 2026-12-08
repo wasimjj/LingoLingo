@@ -82,17 +82,16 @@ object Sparks {
 data class Boost(val id: String, val mult: Int, val minutes: Int, val arrived: Long, val source: String)
 data class RunningBoost(val boost: Boost, val endsAt: Long)
 data class WaitingBoost(val boost: Boost, val leftMs: Long, val expiresAt: Long)
-data class BoostState(val active: RunningBoost? = null, val waiting: List<WaitingBoost> = emptyList(), val dropped: Set<String> = emptySet()) {
+data class BoostState(val active: RunningBoost? = null, val waiting: List<WaitingBoost> = emptyList()) {
     val multiplier: Int get() = active?.boost?.mult ?: 1
 }
 
 /**
  * One boost runs at a time and never above 3×. A stronger arrival runs now and pauses the current one (its time is kept);
- * an equal or weaker one waits. Up to [MAX_WAITING] wait, each for [KEEP_MS] after it arrived. Nothing adds time to a running boost.
+ * an equal or weaker one waits. Waiting ones keep for [KEEP_MS] after they arrived. Nothing adds time to a running boost.
  */
 object Boosts {
     const val MAX_MULT = 3
-    const val MAX_WAITING = 3
     const val KEEP_MS = 7L * 24 * 60 * 60 * 1000
 
     fun at(all: List<Boost>, now: Long): BoostState {
@@ -100,7 +99,6 @@ object Boosts {
         var activeStart = 0L
         var activeLeft = 0L
         val queue = ArrayList<Pair<Boost, Long>>() // boost, time left
-        val dropped = HashSet<String>()
 
         fun next(t: Long) {
             queue.removeAll { (b, _) -> b.arrived + KEEP_MS <= t }
@@ -126,8 +124,7 @@ object Boosts {
                     queue += cur to (activeLeft - (boost.arrived - activeStart)) // paused: always kept, never wasted
                     active = boost; activeStart = boost.arrived; activeLeft = ms
                 }
-                queue.size < MAX_WAITING -> queue += boost to ms
-                else -> dropped += boost.id
+                else -> queue += boost to ms // never dropped: it waits its turn
             }
         }
         advance(now)
@@ -136,7 +133,6 @@ object Boosts {
             active?.let { RunningBoost(it, activeStart + activeLeft) },
             queue.sortedWith(compareByDescending<Pair<Boost, Long>> { it.first.mult }.thenBy { it.first.arrived })
                 .map { (b, left) -> WaitingBoost(b, left, b.arrived + KEEP_MS) },
-            dropped,
         )
     }
 
