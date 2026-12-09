@@ -20,13 +20,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import com.multilingo.app.R
+import android.os.Build
+import android.view.HapticFeedbackConstants
+import androidx.compose.ui.platform.LocalView
+import com.multilingo.app.ui.theme.LocalHapticsEnabled
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.LocalSoft
 import kotlin.math.PI
@@ -79,9 +86,9 @@ fun Confetti(amount: Int, key: Any, modifier: Modifier = Modifier) {
     }
 }
 
-/** The streak flame: it starts small and grows into place, then flickers gently. Still with reduced motion. */
+/** The streak flame: it starts small and grows into place, then flickers gently. Still with reduced motion. [fill] paints the flame itself. */
 @Composable
-fun GrowingFlame(tint: Color, modifier: Modifier = Modifier) {
+fun GrowingFlame(tint: Color, modifier: Modifier = Modifier, fill: Brush? = null) {
     val reduce = LocalReduceMotion.current
     val grow = remember { Animatable(if (reduce) 1f else .35f) }
     LaunchedEffect(Unit) { if (!reduce) { delay(300); grow.animateTo(1f, spring(dampingRatio = .45f, stiffness = 180f)) } }
@@ -95,6 +102,20 @@ fun GrowingFlame(tint: Color, modifier: Modifier = Modifier) {
             scaleX = grow.value * (1.02f - .04f * flicker)
             scaleY = grow.value * (.97f + .06f * flicker)
             rotationZ = (flicker - .5f) * 4f
-        }, tint = tint)
+            if (fill != null) compositingStrategy = CompositingStrategy.Offscreen
+        }.then(if (fill != null) Modifier.drawWithContent { drawContent(); drawRect(fill, blendMode = BlendMode.SrcAtop) } else Modifier), tint = tint)
+    }
+}
+
+/**
+ * One very light tick for a reward moment (Sparks landing, a lesson or the day's streak done), never for an ordinary tap or answer.
+ * Off with the app's haptics setting; the phone's own touch-feedback setting applies too. A single tick, so it cannot overlap audio.
+ */
+@Composable
+fun rewardHaptic(): () -> Unit {
+    val view = LocalView.current
+    val on = LocalHapticsEnabled.current
+    return remember(view, on) {
+        { if (on) view.performHapticFeedback(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.CLOCK_TICK) }
     }
 }

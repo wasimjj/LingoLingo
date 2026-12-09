@@ -86,6 +86,39 @@ class EconomyTest {
         assertNull(Boosts.at(late, (week + 11) * min).active)
     }
 
+    @Test fun aRunningBoostCanBeExtendedUpTo40MinutesWithAtLeastAMinuteLeft() {
+        val goal = b("goal", 3, 120, 0)
+        val s = Boosts.at(listOf(goal), 30 * min)
+        assertTrue(Boosts.canExtend(s, 30 * min, 10) && Boosts.canExtend(s, 30 * min, 20))
+        assertFalse(Boosts.canExtend(s, 30 * min, 15)) // only the listed options
+        val twice = goal.copy(extended = 40)
+        assertEquals(160 * min, Boosts.at(listOf(twice), 30 * min).active?.endsAt) // 2 h + 40 min
+        assertFalse(Boosts.canExtend(Boosts.at(listOf(twice), 30 * min), 30 * min, 10)) // limit reached
+        assertFalse(Boosts.canExtend(Boosts.at(listOf(goal.copy(extended = 30)), 30 * min), 30 * min, 20))
+        assertFalse(Boosts.canExtend(Boosts.at(listOf(goal), 119 * min + 30_000), 119 * min + 30_000, 10)) // under a minute left
+        assertFalse(Boosts.canExtend(Boosts.at(emptyList(), 0), 0, 10)) // nothing running
+        // A waiting boost cannot be extended; a paused one keeps its bought minutes when it resumes.
+        val paused = Boosts.at(listOf(b("two", 2, 60, 0).copy(extended = 20), b("three", 3, 30, 10)), 20 * min)
+        assertEquals(70 * min, paused.waiting.single().leftMs)
+    }
+
+    @Test fun extraTimeOptionsStopAt90Seconds() {
+        assertEquals(listOf(30 to 5, 60 to 8), Sparks.extraTime(0))
+        assertEquals(listOf(30 to 5, 60 to 8), Sparks.extraTime(30))
+        assertEquals(listOf(30 to 5), Sparks.extraTime(60))
+        assertEquals(emptyList<Pair<Int, Int>>(), Sparks.extraTime(90))
+    }
+
+    /** The balance check behind the approved prices (docs/ECONOMY_PROPOSAL.md): Sparks cannot be farmed and time is not free. */
+    @Test fun pricesCannotBeFarmed() {
+        val fullTime = Sparks.extraTime(0).first { it.first == 60 }.second + Sparks.extraTime(60).single().second // +90 s
+        assertEquals(13, fullTime)
+        // Even 90 s of perfect answers (about one every 3 s) earns back less than it costs.
+        assertTrue(Sparks.bonus(30 + 30) - Sparks.bonus(30) < fullTime)
+        // A full extension costs more than the most a day's goal pays, so it is a choice, not an automatic win.
+        assertTrue(Sparks.EXTEND.filter { it.first == 20 }.sumOf { it.second } * 2 > Sparks.goal(45))
+    }
+
     @Test fun nowNeverGoesBack() = assertEquals(500L, Boosts.steadyNow(wall = 100, highestSeen = 500))
 
     private val day = LocalDate.of(2026, 12, 5)
@@ -114,6 +147,14 @@ class EconomyTest {
         assertFalse(r.addBoost("goal|$day", 3, 120, "goal", 0))
         r.saveGoalPlan(GoalPlan().choose(15, day).choose(5, day))
         assertEquals(15, r.goalPlan().on(day)); assertEquals(5, r.goalPlan().on(day.plusDays(1)))
+    }
+
+    @Test fun boughtMinutesAreSavedPerBoostAndAddUp() {
+        val r = repo()
+        r.addBoost("goal|$day", 3, 120, "goal", 0)
+        r.extendBoost("goal|$day", 20); r.extendBoost("goal|$day", 10)
+        assertEquals(30, r.boosts().single().extended)
+        assertEquals(150, r.boosts().single().total)
     }
 
     private val zone = java.time.ZoneId.of("Europe/Paris")

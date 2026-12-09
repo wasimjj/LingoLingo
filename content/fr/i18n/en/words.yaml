@@ -415,3 +415,5 @@ fr.w.vais: {gloss: ["go (with je)"], note: "Je vais = I go; I'm going."}
 fr.w.voudrais: {gloss: ["would like (with je)"], note: "Je voudrais = I would like."}
 fr.w.age: {gloss: ["age"], note: "Quel âge avez-vous ? = How old are you?"}
 fr.w.vingt-cinq: {gloss: ["twenty-five"]}
+fr.w.acceptez: {gloss: ["(you) accept", "(you) take"], note: "Vous acceptez la carte ? = Do you take cards?"}
+fr.w.bancaire: {gloss: ["bank (as in bank card)"], note: "Une carte bancaire = a bank card."}

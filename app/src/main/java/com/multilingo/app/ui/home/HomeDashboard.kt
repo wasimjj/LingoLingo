@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -12,6 +13,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
@@ -24,13 +27,11 @@ import com.multilingo.app.domain.LevelView
 import com.multilingo.app.domain.NodeState
 import com.multilingo.app.domain.StepStatus
 import com.multilingo.app.domain.Xp
-import com.multilingo.app.i18n.plural
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.Routes
 import com.multilingo.app.ui.characters.Buddy
 import com.multilingo.app.ui.characters.BuddyAnim
 import com.multilingo.app.ui.components.LazyScreen
-import com.multilingo.app.ui.components.StatPill
 import com.multilingo.app.ui.learn.LessonRow
 import com.multilingo.app.ui.learn.Marker
 import com.multilingo.app.ui.learn.Segments
@@ -49,7 +50,8 @@ import com.multilingo.app.ui.theme.Spacing
 
 /**
  * Home is the course as one path to scroll: every level, its units and their lessons, done, current and locked, with the
- * current lesson highlighted and Continue always at the bottom. Above the path only XP, Sparks, the streak and today's goal.
+ * current lesson highlighted and Continue always at the bottom. The top bar shows only the Sparks balance; above the path, today's goal.
+ * XP and the streak are on the Me screen, a running boost on the Sparks screen.
  * Details (grammar, outcomes, statistics) stay on the level and Me screens; reviews on the goal and Practice screens.
  */
 @Composable
@@ -66,7 +68,8 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     val here = map.levels.indexOfFirst { it.status == StepStatus.CURRENT }
     val list = rememberLazyListState(if (here <= 0) 0 else 2 + map.levels.take(here).sumOf { 1 + it.units.size })
 
-    LazyScreen(greeting, onBack = null, state = list, gap = Spacing.m, bottom = {
+    Box(Modifier.fillMaxSize()) {
+    LazyScreen(greeting, onBack = null, state = list, gap = Spacing.m, actions = { SparksChip(vm.sparks, onClick = { go(Routes.SPARKS) }) }, bottom = {
         if (position != null && next != null) {
             val worth = (position.lesson?.let { vm.lessonXpAtLeast(it, position.levelNumber) } ?: Xp.LEVEL_TEST) * vm.boostState().multiplier
             SoftButton(stringResource(if (next.lessonTitle != null) R.string.home_start_lesson_xp else R.string.home_take_test_xp, worth), next.start, Modifier.fillMaxWidth())
@@ -74,11 +77,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     }) {
         item(key = "top") {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                SoftRow {
-                    Box(Modifier.weight(1f)) { RewardChips(vm, onXp = { go(Routes.PATH) }) { go(Routes.SPARKS) } }
-                    StatPill(R.drawable.ic_flame, vm.displayedStreak.toString(), c.warm, plural(R.plurals.a11y_streak_days, vm.displayedStreak, vm.displayedStreak))
-                    Buddy(Modifier.size(48.dp), anim = BuddyAnim.WAVE, playing = openingMotion())
-                }
+                Box(Modifier.fillMaxWidth()) { Buddy(Modifier.size(48.dp).align(Alignment.CenterEnd), anim = BuddyAnim.WAVE, playing = openingMotion()) }
                 OfferCards(vm)
             }
         }
@@ -101,6 +100,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                 Text(stringResource(R.string.home_course_done_body), style = SoftType.body, color = c.muted)
             }
         }
+    }
     }
 }
 

@@ -10303,6 +10303,28 @@
    "character": "sarah",
    "voice": "sarah.v1",
    "kind": "sentence",
+   "text": "Vous acceptez la carte bancaire ?",
+   "take": "d3a6cfa90696-7.wav",
+   "heard": "Vous acceptez la carte bancaire ?",
+   "heard_ipa": "uzaksɛptelakɛʁtəbɑ̃kɛʁ",
+   "wrong": [
+    "v>-",
+    "a>ɛ",
+    "->ə"
+   ],
+   "sounds": 0.11,
+   "per": 0.0,
+   "same": 0.71,
+   "closest": "sarah",
+   "voiced": 0.82,
+   "f0": 239,
+   "audio_s": 2.24,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
    "text": "Vous avez un plan de la ville ?",
    "take": "9bba26c839b2-8.wav",
    "heard": "Vous avez un plan de la ville ?",

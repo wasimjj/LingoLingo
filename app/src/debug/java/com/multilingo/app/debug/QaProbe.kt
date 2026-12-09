@@ -30,6 +30,7 @@ class QaProbe : ContentProvider() {
         val ctx = context ?: return false
         if (!ctx.packageName.endsWith(".qa")) return true
         seed(ctx)
+        completeLevel(ctx)
         StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectNetwork().penaltyLog().build())
         watchMainThread()
         return true
@@ -92,6 +93,32 @@ class QaProbe : ContentProvider() {
         val repo = com.multilingo.app.data.records.ProgressRepo(store)
         com.multilingo.app.domain.Achievements.newlyUnlocked(repo.stats(), repo.achievements()).forEach { repo.unlockAchievement(it.id) }
         Log.i("QaStall", "seeded ${items.size} items")
+    }
+
+    /**
+     * Test data for a first level-test pass: `adb shell run-as <qa package> sh -c 'echo 2 > files/qa_complete_level'`, then
+     * start the app. Marks that level's lessons done (no XP, no Sparks), once. Back up the QA data first and restore it after.
+     */
+    private fun completeLevel(ctx: Context) {
+        check(ctx.packageName.endsWith(".qa"))
+        val flag = java.io.File(ctx.filesDir, "qa_complete_level")
+        val level = flag.takeIf { it.exists() }?.readText()?.trim()?.toIntOrNull() ?: return
+        flag.delete()
+        val store = SqliteRecordStore(ctx)
+        val pack = JSONObject(ctx.assets.open("packs/fr-en-s01.json").bufferedReader().readText())
+        val units = pack.getJSONArray("levels").getJSONObject(level - 1).getJSONArray("units")
+        val today = LocalDate.now().toString()
+        store.atomically {
+            for (u in 0 until units.length()) {
+                val lessons = units.getJSONObject(u).getJSONArray("lessons")
+                for (k in 0 until lessons.length()) {
+                    val key = "fr|" + lessons.getJSONObject(k).getString("id")
+                    if (store.get("lesson", key) == null)
+                        store.put(Record("lesson", key, JSONObject().put("n", 1).put("best", 90).put("last", today), false, System.currentTimeMillis(), dirty = true))
+                }
+            }
+        }
+        Log.i("QaStall", "level $level lessons marked done for a level-test run")
     }
 
     override fun query(u: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?) = null

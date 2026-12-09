@@ -101,3 +101,46 @@ Learn → Sounds to know.
 
 Static check by Claude (code reading, not a TalkBack test): the crossword clue rows were read as "1 right arrow two";
 fixed on 2026-12-07 to "1 across, two: …". Install that build before running 3.7.
+
+## 4. Level test retake (2026-12-08, Claude via adb)
+
+Level 1 test, retake (already passed): 21 questions, 95%, time 8:22.
+
+| Check | Result |
+|---|---|
+| Listening, choice, fill-the-blank, word tiles, typing and crossword questions all grade correctly | Pass |
+| A wrong answer comes back once at the end, with "You had this one before" | Pass |
+| Time shows active time (8:22 for about 8 minutes), not hours | Pass (the lesson time fix works on the phone) |
+| Retake awards nothing again and shows no level-completion sequence | Pass (sequence is first pass only, AppViewModel `firstPass`) |
+| Level-completion sequence after a first pass | Not run: needs the Level 2 test, after 6 more Level 2 lessons |
+
+Findings (fixed 2026-12-08, regression tests added):
+- "Moi, c'est Karim." accepted "I'm Karim." but not "I am Karim.". The grader now treats English contractions and their
+  full forms as the same answer (AnswerChecker.canonical; AnswerCheckerTest). "I'd" and a possessive "'s" are not expanded.
+- Crossword: typing over a clue overwrote a letter the crossing word had filled. Crossing letters are now locked for the
+  other word: typing the same letter passes through it, any other letter goes to the next open cell (CrosswordInputTest).
+
+## 5. Level 2 test, first pass (2026-12-08, Claude via adb, isolated test data)
+
+Data protection: the QA app's data (databases, files, shared_prefs) was backed up to the PC first; a debug-only hook
+(QaProbe `qa_complete_level`, `.qa` package only) marked Level 2's lessons done without XP or Sparks; after the run the
+backup was restored and checked (database checksum identical, Level 2 back to 66 %, 1960 XP). The QA app is not signed in,
+so nothing synced. The real app (com.multilingo.app) was not touched.
+
+Test: 21 questions, all right (100 %). The first attempt was restarted to install the crossword fix (see below); nothing was
+saved from it.
+
+| Screen | What it shows | Result |
+|---|---|---|
+| 1 Level complete | Kami, "Level 2 is complete", "Numbers and dates", "Level test score: 100%", a 4-segment unit bar all filled, "Level 3 · Family and friends is open now.", Continue and Skip | Pass |
+| 2 XP earned | "+300 XP", tag "3× boost · 100 XP before the boost", "Total: 2260 XP" (1960 + 300); TalkBack label "+300 XP. Total: 2260 XP" (final number once) | Pass; the boost tag nearly touches the Total line |
+| 3 Sparks earned | "+50 Sparks", "You have 509 Sparks" | Pass (level test pays 50 once) |
+| 4 Your course | waving Kami, "Your course", "39% of the course done" (35 of 88 lessons), a 5-level bar with 2 filled, "Level 3 · Family and friends is open now.", Continue only | Pass |
+| After | Home with Level 2 "Completed" | Pass |
+
+Screenshots: scratchpad `l2/1.png` to `l2/5-after.png` (not in the repository).
+
+Found during the run, fixed: in the first build of the crossword fix, typing a whole word across a locked crossing letter
+shifted the letters (LUNDI down, typing "jeudi" across gave JEUUD). Fixed as described in §4; covered by
+CrosswordInputTest.typingTheWholeWordPassesThroughTheCrossingLetter. Not yet seen on the phone: no crossword came up in the
+second run.

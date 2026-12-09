@@ -64,7 +64,7 @@ fr.v.la-fille: {gloss: ["the daughter", "the girl", "daughter", "girl"]}
 fr.v.le-mari: {gloss: ["the husband", "husband"]}
 fr.v.la-femme: {gloss: ["the woman", "the wife", "woman", "wife"], note: "Sounds like \"fam\", although it is spelled with e."}
 fr.v.le-grand-pere: {gloss: ["the grandfather", "grandfather", "the grandpa"]}
-fr.v.la-grand-mere: {gloss: ["the grandmother", "grandmother", "the grandma"]}
+fr.v.la-grand-mere: {gloss: ["the grandmother", "grandmother", "the grandma"], note: "Plural: les grands-mères (the course spelling; grand-mères is also correct)."}
 fr.v.mon: {gloss: ["my"], usage: "Before a masculine noun (mon père) or any noun starting with a vowel (mon amie)."}
 fr.v.ma: {gloss: ["my"], usage: "Before a feminine noun starting with a consonant (ma mère)."}
 fr.v.mes: {gloss: ["my"], usage: "Before any plural noun (mes parents)."}
@@ -89,7 +89,7 @@ fr.v.timide: {gloss: ["shy", "timid"]}
 fr.v.les-cheveux: {gloss: ["the hair", "hair"], note: "Always plural in French."}
 fr.v.les-yeux: {gloss: ["the eyes", "eyes"], note: "Singular: l'œil (the eye)."}
 fr.v.blond: {gloss: ["blond", "blonde", "fair"]}
-fr.v.brun: {gloss: ["dark-haired", "brown", "brunette"], usage: "For hair or people with dark hair."}
+fr.v.brun: {gloss: ["dark-haired", "brown", "brunette"], usage: "For hair or people with dark hair. For brown things in general French says marron."}
 fr.v.bleu: {gloss: ["blue"]}
 fr.v.noir: {gloss: ["black"]}
 fr.v.marron: {gloss: ["brown"], usage: "For eyes and objects. It never changes: des yeux marron."}

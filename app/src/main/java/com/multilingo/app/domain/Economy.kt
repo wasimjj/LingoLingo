@@ -71,15 +71,25 @@ object Sparks {
     /** Grows more slowly as the goal gets bigger; a custom goal pays like the largest listed goal not above it. */
     fun goal(minutes: Int): Int = listOf(5 to 5, 10 to 10, 15 to 15, 20 to 20, 30 to 25, 45 to 30).lastOrNull { it.first <= minutes }?.second ?: 0
 
-    // Prices. Nothing here is sold for real money, and XP or boosts cannot be bought.
-    val EXTRA_TIME = listOf(10, 20)
-    const val EXTRA_RUN = 20
+    // Prices (approved 2026-12-08, docs/ECONOMY_PROPOSAL.md). Nothing here is sold for real money, XP cannot be bought, and
+    // the course never needs Sparks: bonus runs are optional and free to start.
+    /** Extra time in a bonus run, seconds to Sparks; at most [EXTRA_TIME_MAX_S] seconds a run. */
+    val EXTRA_TIME = listOf(30 to 5, 60 to 8)
+    const val EXTRA_TIME_MAX_S = 90
+    /** The options still open after [added] seconds were bought in this run. */
+    fun extraTime(added: Int): List<Pair<Int, Int>> = EXTRA_TIME.filter { added + it.first <= EXTRA_TIME_MAX_S }
+    /** More time for the running boost, minutes to Sparks; at most [EXTEND_MAX_MIN] minutes a boost. */
+    val EXTEND = listOf(10 to 15, 20 to 25)
+    const val EXTEND_MAX_MIN = 40
     const val FREEZE = 50
     const val THEME = 30
 }
 
 /** A boost as saved: only when it arrived (earned, or claimed) matters; where it stands is replayed from arrivals. */
-data class Boost(val id: String, val mult: Int, val minutes: Int, val arrived: Long, val source: String)
+data class Boost(val id: String, val mult: Int, val minutes: Int, val arrived: Long, val source: String, val extended: Int = 0) {
+    /** How long it runs in all: as earned, plus minutes bought with Sparks. */
+    val total: Int get() = minutes + extended
+}
 data class RunningBoost(val boost: Boost, val endsAt: Long)
 data class WaitingBoost(val boost: Boost, val leftMs: Long, val expiresAt: Long)
 data class BoostState(val active: RunningBoost? = null, val waiting: List<WaitingBoost> = emptyList()) {
@@ -88,7 +98,8 @@ data class BoostState(val active: RunningBoost? = null, val waiting: List<Waitin
 
 /**
  * One boost runs at a time and never above 3×. A stronger arrival runs now and pauses the current one (its time is kept);
- * an equal or weaker one waits. Waiting ones keep for [KEEP_MS] after they arrived. Nothing adds time to a running boost.
+ * an equal or weaker one waits. Waiting ones keep for [KEEP_MS] after they arrived. Another boost never adds time to a running
+ * one; only Sparks can ([canExtend]).
  */
 object Boosts {
     const val MAX_MULT = 3
@@ -115,7 +126,7 @@ object Boosts {
         }
         for (b in all.filter { it.arrived <= now }.sortedWith(compareBy({ it.arrived }, { it.id }))) {
             val boost = b.copy(mult = b.mult.coerceIn(1, MAX_MULT))
-            val ms = boost.minutes * 60_000L
+            val ms = boost.total * 60_000L
             advance(boost.arrived)
             val cur = active
             when {
@@ -134,6 +145,12 @@ object Boosts {
             queue.sortedWith(compareByDescending<Pair<Boost, Long>> { it.first.mult }.thenBy { it.first.arrived })
                 .map { (b, left) -> WaitingBoost(b, left, b.arrived + KEEP_MS) },
         )
+    }
+
+    /** Whether the running boost may get [minutes] more: it has at least a minute left and stays within [Sparks.EXTEND_MAX_MIN] bought. */
+    fun canExtend(state: BoostState, now: Long, minutes: Int): Boolean {
+        val a = state.active ?: return false
+        return Sparks.EXTEND.any { it.first == minutes } && a.endsAt - now >= 60_000 && a.boost.extended + minutes <= Sparks.EXTEND_MAX_MIN
     }
 
     /** "Now" that never goes back: turning the phone's clock back cannot make a boost last longer. */

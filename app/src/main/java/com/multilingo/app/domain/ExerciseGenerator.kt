@@ -78,11 +78,11 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
     fun forLesson(lesson: Lesson, options: GeneratorOptions = GeneratorOptions(), parts: List<LessonPart> = emptyList(), at: Int = 0): List<Exercise> {
         val part = parts.getOrNull(at) ?: LessonPart(0, lesson.words.indices.toList(), lesson.sentences.indices.toList())
         val match = if (parts.isEmpty()) part.words.take(5).takeIf { part.words.size >= 3 }.orEmpty() else LessonParts.matchWords(parts, at)
-        return full(lesson, options, part, match)
+        return full(lesson, options, part, match, crossword = parts.isEmpty() || at == LessonParts.crosswordPart(parts))
     }
 
     /** A full lesson: introduce each word, match pairs, then sentence work in a mixed order. */
-    private fun full(lesson: Lesson, options: GeneratorOptions, part: LessonPart, match: List<Int>): List<Exercise> {
+    private fun full(lesson: Lesson, options: GeneratorOptions, part: LessonPart, match: List<Int>, crossword: Boolean): List<Exercise> {
         if (lesson.kind == LessonKind.SPEAKING) return forSpeaking(lesson, options, part)
         val intro = ArrayList<Exercise>()
         val wordRefs = part.words.map { ItemRef(lesson.id, ItemKind.WORD, it) }
@@ -92,10 +92,10 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
             else selectTranslation(ref, w, fromTarget = true)
         }
         val practice = ArrayList<Exercise>()
-        // Lessons that go back over known words (checkpoints, reviews) ask them as a crossword instead of pairs.
+        // Lessons that go back over known words (checkpoints, reviews) ask them as a crossword instead of pairs, in one part only.
         if (match.isNotEmpty()) {
             val pairs = match.map { ItemRef(lesson.id, ItemKind.WORD, it) to lesson.words[it] }
-            val known = options.crosswords && (lesson.kind == LessonKind.CHECKPOINT || lesson.kind == LessonKind.REVIEW)
+            val known = options.crosswords && crossword && (lesson.kind == LessonKind.CHECKPOINT || lesson.kind == LessonKind.REVIEW)
             practice += (if (known) crossword(pairs + wordRefs.map { it to lesson.words[it.index] } + earlier(lesson), options.level) else null) ?: matchPairs(pairs)
         }
         // Lessons that teach ask two questions per sentence. Listening, review and checkpoint lessons go over every sentence the unit

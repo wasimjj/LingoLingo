@@ -142,6 +142,18 @@ def test_ipa_is_required_only_once_reviewed(content):
     assert any("vocab 'fr.v.b': no 'ipa' yet" in w for w in rep.warnings)
 
 
+def test_audio_review_is_its_own_status(content):
+    vocab = [{"id": "fr.v.a", "text": "a", "pos": "noun", "ipa": "a", "syllables": ["a"], "review": "reviewed"},
+             {"id": "fr.v.b", "text": "b", "pos": "noun", "audio_review": "native_checked"},
+             {"id": "fr.v.c", "text": "c", "pos": "noun", "audio_review": "yes"}]
+    make_course(content, "fr", "fr", ["en"], {"en": full_overlay("fr", "en")}, vocab=vocab,
+                sentences=[{"id": "fr.s.1", "text": "a b"}])
+    text = "\n".join(run(content)[0].errors)
+    # Reviewed without an audio check is fine, and so is the other way round; only unknown values fail.
+    assert "fr.v.a" not in text and "fr.v.b': audio" not in text
+    assert "vocab 'fr.v.c': audio_review must be one of" in text
+
+
 def test_structure_rules(content):
     level = {"id": "fr.l01", "ordinal": 1, "stage": 3, "cefr": "A9", "units": [
         {"id": "fr.l01.u2", "lessons": [{"id": "fr.l01.u2.kx", "kind": "review"},

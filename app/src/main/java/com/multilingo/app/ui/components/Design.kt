@@ -117,8 +117,8 @@ fun ScrollScreen(title: String, onBack: (() -> Unit)?, actions: @Composable () -
 /** Like [ScreenScaffold] for long screens: only the visible items are composed. */
 @Composable
 fun LazyScreen(title: String, onBack: (() -> Unit)?, state: LazyListState = rememberLazyListState(), gap: Dp = Space.m,
-               bottom: (@Composable ColumnScope.() -> Unit)? = null, content: LazyListScope.() -> Unit) =
-    ScreenFrame(title, onBack) {
+               bottom: (@Composable ColumnScope.() -> Unit)? = null, actions: @Composable () -> Unit = {}, content: LazyListScope.() -> Unit) =
+    ScreenFrame(title, onBack, actions) {
         WithBottom(state, bottom) { m ->
             LazyColumn(m, state, contentPadding = PaddingValues(horizontal = Space.l, vertical = Space.s),
                 verticalArrangement = Arrangement.spacedBy(gap), content = content)

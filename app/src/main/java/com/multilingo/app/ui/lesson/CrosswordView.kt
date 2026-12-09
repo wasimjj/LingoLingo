@@ -71,11 +71,10 @@ private fun articleHint(e: CrossEntry) = e.article?.let { if (it.endsWith("'")) 
 internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, grade: Grade?, onAnswerChange: (UserAnswer?) -> Unit) {
     val c = LocalSoft.current
     val entries = ex.entries
-    val cells = remember(turn) { mutableStateMapOf<Cell, Char>() }
-    val given = remember(turn) { mutableStateMapOf<Cell, Boolean>() } // shown by a hint: typing skips them
-    val hints = remember(turn) { mutableStateMapOf<Int, Int>() }
-    var sel by remember(turn) { mutableIntStateOf(0) }
-    var pos by remember(turn) { mutableIntStateOf(0) }
+    val input = remember(turn) { CrosswordInput(entries) }
+    val cells = input.cells
+    val given = input.given
+    val hints = input.hints
     val open = grade == null
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
@@ -90,35 +89,13 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
         onAnswerChange(if (full) UserAnswer.MatchResult(entries.filter(::wrong).map { it.ref }.toSet()) else null)
     }
     fun select(i: Int, at: Int? = null) {
-        sel = i
-        val e = entries[i]
-        pos = at ?: 0 // a chosen clue is typed from its first letter; a tapped cell from that cell
+        input.select(i, at)
         field = TextFieldValue(" ", TextRange(1))
         focus.requestFocus(); keyboard?.show()
     }
-    fun type(ch: Char) {
-        val e = entries[sel]
-        while (pos < e.letters.length && given[e.cell(pos)] == true) pos++
-        if (pos >= e.letters.length) return
-        cells[e.cell(pos)] = ch
-        pos++
-        while (pos < e.letters.length && given[e.cell(pos)] == true) pos++
-        report()
-    }
-    fun back() {
-        val e = entries[sel]
-        if (pos >= e.letters.length || e.cell(pos) !in cells) pos = (pos - 1).coerceAtLeast(0)
-        while (pos > 0 && given[e.cell(pos)] == true) pos--
-        if (given[e.cell(pos)] != true) cells.remove(e.cell(pos))
-        report()
-    }
-    fun hint() {
-        val e = entries[sel]
-        val i = e.letters.indices.firstOrNull { cells[e.cell(it)] != e.letters[it] } ?: return
-        cells[e.cell(i)] = e.letters[i]; given[e.cell(i)] = true
-        hints[sel] = (hints[sel] ?: 0) + 1
-        report()
-    }
+    fun type(ch: Char) { input.type(ch); report() }
+    fun back() { input.back(); report() }
+    fun hint() { input.hint(); report() }
     LaunchedEffect(open) { if (!open) keyboard?.hide() }
 
     // Invisible: it only carries the keyboard's letters to the grid. Each change is compared with the last one, so letters
@@ -138,15 +115,15 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
     )
 
     // The word being typed, said by TalkBack as it fills: "1 across, twenty: V I _ _ _".
-    val e = entries[sel]
+    val e = entries[input.sel]
     val state = e.cells.joinToString(" ") { cells[it]?.toString() ?: "_" }
-    val spoken = stringResource(if (e.across) R.string.crossword_across else R.string.crossword_down, sel + 1, e.clue, state)
+    val spoken = stringResource(if (e.across) R.string.crossword_across else R.string.crossword_down, input.sel + 1, e.clue, state)
     // Above the grid, so it stays in sight while the keyboard is open.
     if (open) Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
         liveRegion = LiveRegionMode.Polite
         contentDescription = spoken
     }, horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
-        Text((sel + 1).toString() + if (e.across) " →" else " ↓", style = SoftType.strong, color = c.muted)
+        Text((input.sel + 1).toString() + if (e.across) " →" else " ↓", style = SoftType.strong, color = c.muted)
         Text(e.clue + (articleHint(e)?.let { " · $it" } ?: ""), Modifier.weight(1f), style = SoftType.body, color = c.text)
         Text(state, style = SoftType.strong, color = c.accent)
     }
@@ -159,8 +136,8 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
                     val p = r to col
                     val here = owner[p]
                     if (here == null) { Spacer(Modifier.size(size)); continue }
-                    val mine = entries[sel] in here
-                    val cursor = open && mine && entries[sel].cell(pos) == p
+                    val mine = entries[input.sel] in here
+                    val cursor = open && mine && entries[input.sel].cell(input.cursor) == p
                     val right = here.first().letters[here.first().cells.indexOf(p)]
                     val bg = when {
                         !open -> if (here.any(::wrong)) c.warmSoft else c.doneSoft
@@ -171,7 +148,7 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
                         Modifier.size(size).padding(1.dp).clip(RoundedCornerShape(4.dp)).background(bg)
                             .border(if (cursor) 2.dp else 1.dp, if (cursor) c.accent else c.line, RoundedCornerShape(4.dp))
                             .clickable(enabled = open) {
-                                val i = entries.indexOf(if (entries[sel] in here && here.size > 1) here.first { it != entries[sel] } else here.first())
+                                val i = entries.indexOf(if (entries[input.sel] in here && here.size > 1) here.first { it != entries[input.sel] } else here.first())
                                 select(i, entries[i].cells.indexOf(p))
                             },
                         contentAlignment = Alignment.Center,
@@ -197,7 +174,7 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
 
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         entries.forEachIndexed { i, x ->
-            val chosen = open && i == sel
+            val chosen = open && i == input.sel
             val bad = !open && wrong(x)
             // Read as "1 across, two: D E _ _" (or the answer once checked), not as "1 right arrow two".
             val said = stringResource(if (x.across) R.string.crossword_across else R.string.crossword_down, i + 1, x.clue,
@@ -220,8 +197,68 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
         }
     }
     if (open) {
-        val e2 = entries[sel]
-        val left = e2.letters.length / 2 - (hints[sel] ?: 0)
-        if (left > 0 && wrong(e2)) QuietButton(stringResource(R.string.crossword_hint, sel + 1), { hint() }, Modifier.fillMaxWidth())
+        val e2 = entries[input.sel]
+        val left = e2.letters.length / 2 - (hints[input.sel] ?: 0)
+        if (left > 0 && wrong(e2)) QuietButton(stringResource(R.string.crossword_hint, input.sel + 1), { hint() }, Modifier.fillMaxWidth())
     } else Text(stringResource(R.string.crossword_tap_to_hear), style = SoftType.small, color = c.muted)
+}
+
+/**
+ * Typing into a crossword: the letters, the cursor and which word wrote each letter. A letter is locked for a word when a
+ * hint showed it or the crossing word wrote it, so a finished crossing letter is never overwritten. Typing that same letter
+ * moves past it (the whole word can be typed); any other letter goes to the next open cell. Backspace skips locked letters.
+ * The word that wrote a letter can still change it.
+ */
+internal class CrosswordInput(private val entries: List<CrossEntry>) {
+    val cells = mutableStateMapOf<Pair<Int, Int>, Char>()
+    val given = mutableStateMapOf<Pair<Int, Int>, Boolean>()
+    val hints = mutableStateMapOf<Int, Int>()
+    private val writer = mutableStateMapOf<Pair<Int, Int>, Int>()
+    var sel by mutableIntStateOf(0)
+        private set
+    var pos by mutableIntStateOf(0)
+        private set
+
+    private fun locked(i: Int): Boolean {
+        val p = entries[sel].cell(i)
+        return given[p] == true || (p in cells && (writer[p] ?: sel) != sel)
+    }
+
+    /** Where the next letter goes, as shown: [pos], or the first open cell after it. */
+    val cursor: Int get() {
+        val n = entries[sel].letters.length
+        return (pos until n).firstOrNull { !locked(it) } ?: pos.coerceAtMost(n - 1)
+    }
+
+    /** A chosen clue starts at its first letter; a tapped cell at that cell. */
+    fun select(i: Int, at: Int? = null) {
+        sel = i
+        pos = at ?: 0
+    }
+
+    fun type(ch: Char) {
+        val e = entries[sel]
+        while (pos < e.letters.length && locked(pos)) {
+            if (cells[e.cell(pos)] == ch) { pos++; return } // the letter already there: typed through
+            pos++
+        }
+        if (pos >= e.letters.length) return
+        cells[e.cell(pos)] = ch
+        writer[e.cell(pos)] = sel
+        pos++
+    }
+
+    fun back() {
+        val e = entries[sel]
+        if (pos >= e.letters.length || e.cell(pos) !in cells) pos = (pos - 1).coerceAtLeast(0)
+        while (pos > 0 && locked(pos)) pos--
+        if (!locked(pos)) { cells.remove(e.cell(pos)); writer.remove(e.cell(pos)) }
+    }
+
+    fun hint() {
+        val e = entries[sel]
+        val i = e.letters.indices.firstOrNull { cells[e.cell(it)] != e.letters[it] } ?: return
+        cells[e.cell(i)] = e.letters[i]; given[e.cell(i)] = true
+        hints[sel] = (hints[sel] ?: 0) + 1
+    }
 }

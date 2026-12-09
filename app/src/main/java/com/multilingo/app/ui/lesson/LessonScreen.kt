@@ -46,8 +46,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.multilingo.app.R
 import com.multilingo.app.domain.GradeNote
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -94,7 +92,6 @@ import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.components.Centered
 import com.multilingo.app.ui.components.LoadingState
 import com.multilingo.app.ui.theme.LocalAppColors
-import com.multilingo.app.ui.theme.LocalHapticsEnabled
 
 /** [session] may already have ended in the view model: it stays on screen, as it was, until the next page has taken its place. */
 @Composable
@@ -118,15 +115,8 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
     val practice = session.kind == SessionKind.MISTAKES && vm.lastResult != null
     var pending by remember(turn) { mutableStateOf<UserAnswer?>(null) }
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
-    val haptics = LocalHapticFeedback.current
-    val hapticsOn = LocalHapticsEnabled.current
     BackHandler { confirmQuit = true }
 
-    LaunchedEffect(turn, grade) {
-        if (grade != null && hapticsOn) {
-            haptics.performHapticFeedback(if (grade.correct) HapticFeedbackType.TextHandleMove else HapticFeedbackType.LongPress)
-        }
-    }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
         Centered {

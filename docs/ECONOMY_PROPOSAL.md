@@ -1,7 +1,44 @@
 # Sparks economy: boost extensions and timed bonus runs (proposal)
 
-Status: **proposal only.** Nothing here is applied. No real money anywhere. Normal course progression (lessons, level
-tests, reviews, conversations) never costs Sparks.
+Status: **approved by the owner on 2026-12-08 and built (not committed).** No real money anywhere. Normal course
+progression (lessons, level tests, reviews, conversations) never costs Sparks, and bonus runs stay optional.
+
+## Approved prices (2026-12-08)
+
+| Item | Price | Limit |
+|---|---|---|
+| Boost extension | +10 min for 15 Sparks, +20 min for 25 Sparks | +40 min per boost; only the running boost, with at least 1 min left |
+| Timed bonus run entry | free | rewards only for the first 3 runs a day (unchanged), so free runs cannot be farmed |
+| Bonus run extra time | +30 s for 5 Sparks, +60 s for 8 Sparks | +90 s per run, offered with 10 s left |
+
+Code: `Sparks.EXTEND`, `EXTEND_MAX_MIN`, `EXTRA_TIME`, `EXTRA_TIME_MAX_S` and `Boosts.canExtend` (domain/Economy.kt);
+extensions are append-only `boost_ext` records (ProgressRepo.extendBoost, server sync kind `boost_ext`, 10 or 20 min only).
+Tests: EconomyTest (limits, replay with bought minutes, "prices cannot be farmed").
+
+### Balance check against realistic earnings
+
+Weekly earnings with free bonus runs (rates above; new learner: 10-min goal, 1 lesson and 1 run a day; active learner:
+30-min goal, 3 lessons and 3 runs a day):
+
+| Learner | Earns a week |
+|---|---|
+| New | ≈ 195 (≈ 132 without bonus runs) |
+| Active, during the course | ≈ 644 |
+| Active, after the 88 lessons | ≈ 470 |
+
+| Scenario | Spends a week | Earns | Left |
+|---|---|---|---|
+| New, light: one +20 min extension, +30 s in 2 runs | 35 | 195 | +160 |
+| New, heavy: +40 min on the goal boost every day | 350 | 195 | not affordable (3 to 4 days a week at most) |
+| Active, typical: +20 min a day, +60 s in 1 run a day | 231 | 644 | +413 |
+| Active, heavy: +40 min on every boost, +90 s in every run | ≈ 773 | 644 | −129 (cannot be kept up) |
+
+- Buying time never pays back in Sparks: +90 s costs 13, a run pays at most 15, and the extra time adds about 2 to 3.
+- Nobody can extend every boost to the maximum for long; a new learner can afford an occasional extension.
+- Free entry makes bonus runs the largest Sparks source for active learners (up to 45 a day). That stays safe only while
+  rewards stop after 3 runs a day.
+- Active learners keep a surplus of about 400 a week in typical use. Not harmful, but Sparks lose meaning unless more
+  things to spend them on are added later.
 
 ## What exists today (code as of 2026-12-07)
 

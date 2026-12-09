@@ -60,15 +60,15 @@ fr.v.le-croissant: {gloss: ["the croissant", "croissant"]}
 fr.v.le-pain: {gloss: ["the bread", "bread"]}
 fr.v.le-sucre: {gloss: ["the sugar", "sugar"]}
 fr.v.je-voudrais: {gloss: ["I would like", "I'd like"], usage: "The polite way to ask for something in a shop or café."}
-fr.v.je-prends: {gloss: ["I'll have", "I take", "I'm having"], usage: "Common when ordering: Je prends le poulet."}
+fr.v.je-prends: {gloss: ["I'll have", "I take", "I'm having"], usage: "Literally \"I take\". When ordering it means \"I'll have\": Je prends le poulet."}
 fr.v.le-fromage: {gloss: ["the cheese", "cheese"]}
 fr.v.la-pomme: {gloss: ["the apple", "apple"]}
-fr.v.le-sandwich: {gloss: ["the sandwich", "sandwich"]}
+fr.v.le-sandwich: {gloss: ["the sandwich", "sandwich"], note: "Plural: les sandwichs (the spelling the course uses; sandwiches is also correct)."}
 fr.v.la-salade: {gloss: ["the salad", "salad", "the lettuce"]}
 fr.v.le-poulet: {gloss: ["the chicken", "chicken"]}
 fr.v.le-poisson: {gloss: ["the fish", "fish"], note: "Don't confuse with poison (poison): one s sounds like z."}
 fr.v.la-viande: {gloss: ["the meat", "meat"]}
-fr.v.les-frites: {gloss: ["the chips", "the fries", "chips", "fries", "French fries"]}
+fr.v.les-frites: {gloss: ["the fries", "the French fries", "fries", "French fries", "the chips", "chips"], usage: "French fries. In British English: chips."}
 fr.v.le-gateau: {gloss: ["the cake", "cake"], note: "Plural: les gâteaux, with x."}
 fr.v.le-chocolat: {gloss: ["the chocolate", "chocolate"]}
 fr.v.je-mange: {gloss: ["I eat", "I'm eating"]}
@@ -78,7 +78,7 @@ fr.v.j-ai-faim: {gloss: ["I'm hungry", "I am hungry"], note: "Literally: I have 
 fr.v.j-ai-soif: {gloss: ["I'm thirsty", "I am thirsty"], note: "Literally: I have thirst."}
 fr.v.avec: {gloss: ["with"]}
 fr.v.sans: {gloss: ["without"]}
-fr.v.la-carte: {gloss: ["the menu", "menu", "the card", "the map"], usage: "In a restaurant, la carte is the menu. Le menu is a fixed-price set meal."}
+fr.v.la-carte: {gloss: ["the menu", "menu", "the card", "the map"], usage: "In a restaurant, la carte is the menu; le menu is a fixed-price set meal. Elsewhere it is a card (la carte bancaire) or a map of a country or region; a town map is le plan."}
 fr.v.l-addition: {gloss: ["the bill", "the check", "bill"]}
 fr.v.la-table: {gloss: ["the table", "table"]}
 fr.v.le-serveur: {gloss: ["the waiter", "waiter", "the server"], note: "Feminine: la serveuse (the waitress)."}
@@ -128,6 +128,7 @@ fr.s.j-achete-au-marche: {tr: "I buy fruit at the market.", alt: ["I'm buying fr
 fr.s.a-la-boulangerie: {tr: "I'm going to the bakery.", alt: ["I am going to the bakery.", "I go to the bakery."]}
 fr.s.une-baguette-svp: {tr: "A baguette, please.", alt: ["One baguette, please."]}
 fr.s.le-magasin-est-ferme: {tr: "The shop is closed on Sundays.", alt: ["The store is closed on Sundays.", "The shop is closed on Sunday."]}
+fr.s.vous-acceptez-la-carte-bancaire: {tr: "Do you accept bank cards?", alt: ["Do you take bank cards?", "Do you accept cards?", "Do you take cards?", "Do you accept debit cards?"]}
 fr.s.je-peux-payer-par-carte: {tr: "Can I pay by card?", alt: ["May I pay by card?", "Can I pay with a card?"]}
 fr.s.un-kilo-de-pommes: {tr: "A kilo of apples, please.", alt: ["One kilo of apples, please."]}
 fr.s.je-voudrais-un-the: {tr: "I would like a tea, please.", alt: ["I'd like a tea, please.", "I would like some tea, please."]}

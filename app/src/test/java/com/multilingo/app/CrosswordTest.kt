@@ -1,5 +1,6 @@
 package com.multilingo.app
 
+import com.multilingo.app.data.ItemKind
 import com.multilingo.app.data.ItemRef
 import com.multilingo.app.data.LessonKind
 import com.multilingo.app.data.PackAdapter
@@ -88,6 +89,25 @@ class CrosswordTest {
             }
         }
         assertTrue("crosswords were made ($made)", made > lessons.size)
+    }
+
+    /** A lesson (a sublevel on Home) is all its parts together: never more than one crossword, and the other parts keep their pairs. */
+    @Test fun noLessonAsksMoreThanOneCrossword() {
+        var withOne = 0
+        for (lesson in course.lessons) for (level in 1..8) for (seed in 1..3) {
+            val parts = LessonParts.of(lesson, level)
+            val all = parts.indices.map { ExerciseGenerator(course, Random(seed)).forLesson(lesson, GeneratorOptions(level = level), parts, it) }
+            val n = all.sumOf { ex -> ex.count { it is Exercise.Crossword } }
+            assertTrue("${lesson.id} level $level seed $seed: $n crosswords", n <= 1)
+            if (n == 1) withOne++
+            all.forEachIndexed { i, ex ->
+                if (ex.none { it is Exercise.Crossword } && LessonParts.matchWords(parts, i).isNotEmpty()) assertTrue(ex.any { it is Exercise.MatchPairs })
+            }
+        }
+        assertTrue("crosswords are still in the course ($withOne)", withOne > 0)
+        // Reviews of mixed items: one at most too.
+        for (seed in 1..20) assertTrue(ExerciseGenerator(course, Random(seed)).forItems(course.lessons.take(6).flatMap { l -> l.words.indices.map { ItemRef(l.id, ItemKind.WORD, it) } })
+            .count { it is Exercise.Crossword } <= 1)
     }
 
     @Test fun eachWordIsGradedOnItsOwn() {

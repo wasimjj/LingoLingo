@@ -106,10 +106,12 @@ def test_rewards_are_add_only_bounded_and_the_server_sends_its_time(client):
     t = register(client)
     r = _sync(client, t, 0, [ch("spark", "lesson|fr|k1", 100, {"n": 5, "reason": "lesson", "day": "2026-12-05"}),
                              ch("boost", "goal|2026-12-05", 100, {"mult": 3, "min": 120, "at": 1, "source": "goal"}),
-                             ch("time", "t1", 100, {"ms": 60000, "day": "2026-12-05", "source": "lesson"})])
-    assert r["applied"] == 3 and r["server_time"] > 1_700_000_000_000
+                             ch("time", "t1", 100, {"ms": 60000, "day": "2026-12-05", "source": "lesson"}),
+                             ch("boost_ext", "e1", 100, {"boost": "goal|2026-12-05", "min": 20, "day": "2026-12-05"})])
+    assert r["applied"] == 4 and r["server_time"] > 1_700_000_000_000
     again = _sync(client, t, r["seq"], [ch("spark", "lesson|fr|k1", 200, {"n": 50, "reason": "lesson", "day": "2026-12-06"})])
     assert again["applied"] == 0  # a once-only reward cannot be paid again
-    for bad in (ch("spark", "x", 1, {"n": 5000}), ch("boost", "y", 1, {"mult": 6, "min": 60}), ch("time", "z", 1, {"ms": 10**9})):
+    for bad in (ch("spark", "x", 1, {"n": 5000}), ch("boost", "y", 1, {"mult": 6, "min": 60}), ch("time", "z", 1, {"ms": 10**9}),
+                ch("boost_ext", "w", 1, {"boost": "y", "min": 600})):
         resp = client.post(f"/v1/profiles/{t['account']['profiles'][0]['id']}/sync", json={"since": 0, "changes": [bad]}, headers=auth(t))
         assert resp.status_code == 422

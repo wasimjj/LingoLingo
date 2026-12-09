@@ -88,7 +88,7 @@ fr.v.l-heure: {gloss: ["the time", "the hour", "time", "hour"]}
 fr.v.a-quelle-heure: {gloss: ["at what time", "what time"]}
 fr.v.midi: {gloss: ["noon", "midday", "lunchtime"], note: "Midnight is minuit."}
 fr.v.le-matin: {gloss: ["the morning", "morning", "in the morning"]}
-fr.v.l-apres-midi: {gloss: ["the afternoon", "afternoon", "in the afternoon"]}
+fr.v.l-apres-midi: {gloss: ["the afternoon", "afternoon", "in the afternoon"], note: "Masculine in this course (un après-midi); feminine is also accepted."}
 fr.v.le-soir: {gloss: ["the evening", "evening", "in the evening"]}
 fr.v.maintenant: {gloss: ["now"]}
 fr.v.en-retard: {gloss: ["late", "delayed"], usage: "For people and transport: Le train est en retard."}

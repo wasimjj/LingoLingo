@@ -56,7 +56,7 @@ fr.l02.u4.k4: {title: "Happy birthday!"}
 fr.l02.u4.k5: {title: "Checkpoint"}
 
 fr.v.zero: {gloss: ["zero"]}
-fr.v.un: {gloss: ["one", "a", "an"], note: "Also the masculine word for a/an: un café."}
+fr.v.un: {gloss: ["one", "a", "an"], note: "The number one, and also the masculine a/an: un café (one coffee, or a coffee)."}
 fr.v.deux: {gloss: ["two"]}
 fr.v.trois: {gloss: ["three"]}
 fr.v.quatre: {gloss: ["four"]}
@@ -64,7 +64,7 @@ fr.v.cinq: {gloss: ["five"]}
 fr.v.six: {gloss: ["six"]}
 fr.v.sept: {gloss: ["seven"], note: "The p is silent."}
 fr.v.huit: {gloss: ["eight"]}
-fr.v.neuf: {gloss: ["nine", "new"], note: "Neuf also means new (masculine)."}
+fr.v.neuf: {gloss: ["nine", "new"], note: "Here the number nine. A different word with the same spelling means new: un livre neuf."}
 fr.v.dix: {gloss: ["ten"]}
 fr.v.onze: {gloss: ["eleven"]}
 fr.v.douze: {gloss: ["twelve"]}

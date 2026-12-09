@@ -417,3 +417,5 @@
 - {id: "fr.w.voudrais", text: "voudrais", ipa: "vu.dʁɛ", of: "vouloir", review: "draft_ai"}
 - {id: "fr.w.age", text: "âge", ipa: "ɑʒ", review: "draft_ai"}
 - {id: "fr.w.vingt-cinq", text: "vingt-cinq", ipa: "vɛ̃t.sɛ̃k", review: "draft_ai"}
+- {id: "fr.w.acceptez", text: "acceptez", ipa: "ak.sɛp.te", of: "accepter", review: "draft_ai"}
+- {id: "fr.w.bancaire", text: "bancaire", ipa: "bɑ̃.kɛʁ", review: "draft_ai"}

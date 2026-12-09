@@ -1,5 +1,25 @@
 package com.multilingo.app.ui.lesson
 
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.height
+import kotlin.math.PI
+import kotlin.math.sin
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.sp
+import com.multilingo.app.domain.Sparks
+import com.multilingo.app.ui.components.rewardHaptic
 import com.multilingo.app.ui.components.MainAndActions
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -94,6 +114,15 @@ import com.multilingo.app.ui.theme.SoftLayer
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 import kotlinx.coroutines.delay
+import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.channels.Channel
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.TransformOrigin
+import com.multilingo.app.ui.home.SparksCollect
 import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.components.Confetti
 import com.multilingo.app.ui.components.GrowingFlame
@@ -102,7 +131,7 @@ import com.multilingo.app.ui.components.GrowingFlame
  * The pages after a session, one message each: the result, then only what just happened. A finished level is the big
  * moment and gets its own short sequence instead of the result: the level, its XP, its Sparks, then the whole course.
  */
-enum class RewardPage { RESULT, UNIT, LEVEL, XP, SPARKS, COURSE, GOAL, MILESTONES }
+enum class RewardPage { RESULT, UNIT, LEVEL, XP, SPARKS, COURSE, GOAL, FIRE, STREAK, MILESTONES }
 
 fun rewardPages(s: ResultSummary, levels: List<LevelPack>): List<RewardPage> = buildList {
     when (if (s.partial) null else CourseMap.news(levels, s.before, s.after)) {
@@ -115,7 +144,11 @@ fun rewardPages(s: ResultSummary, levels: List<LevelPack>): List<RewardPage> = b
         null -> add(RewardPage.RESULT)
     }
     if (s.goalJustReached) add(RewardPage.GOAL)
-    if (s.streakExtended || s.achievements.isNotEmpty()) add(RewardPage.MILESTONES)
+    // Every reward of Sparks gets the page where they fly into the balance; the level sequence already has it.
+    if (s.sparks > 0 && RewardPage.SPARKS !in this) add(RewardPage.SPARKS)
+    // The first whole lesson of the day: the streak gets its own moment, once a day. The fire first, then the days.
+    if (s.streakExtended) { add(RewardPage.FIRE); add(RewardPage.STREAK) }
+    if (s.achievements.isNotEmpty()) add(RewardPage.MILESTONES)
 }
 
 /**
@@ -131,6 +164,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
     val offer = if (summary.practised == null) summary.result.questionsToPractise else 0
     val page = pages[at.coerceIn(pages.indices)]
     val reduce = LocalReduceMotion.current
+    val haptic = rewardHaptic()
     BackHandler { onContinue() }
     val nextLesson = remember(summary) { summary.lessonId?.takeIf { !summary.partial && summary.testLevel == null }?.let(vm::nextInUnit) }
     // After a part, the next one starts by itself unless the learner touches the screen, leaves, or uses TalkBack.
@@ -146,12 +180,25 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
         if (celebrated and (1 shl at) != 0) return@LaunchedEffect
         celebrated = celebrated or (1 shl at)
         when (page) {
-            RewardPage.LEVEL -> if (summary.levelTestPassed == true) vm.cue(Cue.LEVEL)
-            RewardPage.MILESTONES -> if (summary.streakExtended) vm.cue(Cue.STREAK)
+            RewardPage.LEVEL -> if (summary.levelTestPassed == true) { vm.cue(Cue.LEVEL); haptic() }
+            RewardPage.FIRE -> { vm.cue(Cue.STREAK); haptic() }
+            // Shown here, so Home only lets these Sparks fly to the balance instead of announcing them again.
+            RewardPage.SPARKS -> haptic()
+            RewardPage.MILESTONES -> haptic()
+            // A whole lesson done, or a bonus run with answers right: a lesson part or a weak run stays quiet.
+            RewardPage.RESULT -> if ((!summary.partial && summary.result.kind == SessionKind.LESSON && summary.levelTestPassed != false) ||
+                (summary.bonusCorrect ?: 0) > 0 && summary.bonusRewarded) haptic()
             else -> {}
         }
         burst = at
+        if (page == RewardPage.STREAK) { delay(STREAK_FILL_MS.toLong() + 150); haptic() } // as today's day fills
     }
+    // Taps anywhere on the Sparks page hurry the Sparks along; [landed] keeps them from flying twice after rotation.
+    val taps = remember(summary) { Channel<Unit>(Channel.CONFLATED) }
+    val landed = rememberSaveable(summary) { mutableStateOf(false) }
+    val onSparks by rememberUpdatedState(page == RewardPage.SPARKS) // the tap that opens the page is not a skip
+    // With TalkBack the fire stays at its peak until Continue, so it can be read.
+    val fireAuto = remember { context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled != true }
     if (auto && page == RewardPage.RESULT) LaunchedEffect(Unit) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { // paused while the app is away
             while (left > 0) { delay(1000); left-- }
@@ -160,10 +207,14 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
     }
 
     Box(Modifier.fillMaxSize()) {
-    Column(Modifier.fillMaxSize().pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false); auto = false } }.drawBehind { drawRect(c.ground, Offset(0f, -size.height), Size(size.width, size.height * 3)) }.safeDrawingPadding()) {
+    Column(Modifier.fillMaxSize().pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false); auto = false; if (onSparks) taps.trySend(Unit) } }.drawBehind { drawRect(c.ground, Offset(0f, -size.height), Size(size.width, size.height * 3)) }.safeDrawingPadding()) {
         MainAndActions(null, { m -> Centered(m) {
             AnimatedContent(page, transitionSpec = {
-                if (reduce) EnterTransition.None togetherWith ExitTransition.None else fadeIn(tween(220)) togetherWith fadeOut(tween(220))
+                if (reduce) EnterTransition.None togetherWith ExitTransition.None
+                // The fire is already gone: the streak days slide up into the clean screen.
+                else if (targetState == RewardPage.STREAK && initialState == RewardPage.FIRE)
+                    (slideInVertically(tween(420, easing = FastOutSlowInEasing)) { it / 3 } + fadeIn(tween(320))) togetherWith fadeOut(tween(120))
+                else fadeIn(tween(220)) togetherWith fadeOut(tween(220))
             }) { shown ->
                 Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = 20.dp),
@@ -173,9 +224,11 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                         RewardPage.RESULT -> ResultPage(summary, vm.active?.course, vm.totalXp)
                         RewardPage.UNIT, RewardPage.LEVEL -> ProgressPage(summary, levels)
                         RewardPage.XP -> { Title(stringResource(R.string.reward_xp_title)); XpEarned(summary, vm.totalXp) }
-                        RewardPage.SPARKS -> SparksPage(summary, vm.sparks)
+                        RewardPage.SPARKS -> {} // drawn over the whole screen below, so the balance sits where Home has it
                         RewardPage.COURSE -> CoursePage(summary, levels)
                         RewardPage.GOAL -> GoalPage(summary)
+                        RewardPage.FIRE -> FirePage(summary, fireAuto) { if (pages.getOrNull(at) == RewardPage.FIRE) at++ }
+                        RewardPage.STREAK -> StreakPage(summary)
                         RewardPage.MILESTONES -> MilestonePage(summary)
                     }
                 }
@@ -201,6 +254,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
         }
         }
     }
+    if (page == RewardPage.SPARKS) SparksCollect(summary.sparks, vm.sparks, taps, landed)
     if (burst == at) Confetti(confetti(summary, page), key = at)
     }
 }
@@ -208,6 +262,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
 /** How many pieces of confetti a page throws: more for a perfect lesson and a passed level, none for a part or a weak result. */
 internal fun confetti(s: ResultSummary, page: RewardPage): Int = when {
     page == RewardPage.LEVEL -> if (s.levelTestPassed == true) 140 else 0
+    page == RewardPage.STREAK -> if (s.streak in Sparks.STREAKS || s.streak % 7 == 0) 120 else 45 // more for a week, a month, 100 days
     page == RewardPage.XP || page == RewardPage.SPARKS || page == RewardPage.COURSE -> 0
     page == RewardPage.UNIT -> 60
     page != RewardPage.RESULT || s.partial || s.levelTestPassed == false -> 0
@@ -356,22 +411,6 @@ private fun XpEarned(s: ResultSummary, totalXp: Int) {
     }
 }
 
-/** Level sequence: the Sparks the level earned count up, and the balance with them. Shown only when some were earned. */
-@Composable
-private fun SparksPage(s: ResultSummary, balance: Int) {
-    val c = LocalSoft.current
-    val shown = arrived()
-    val motion = if (LocalReduceMotion.current) snap<Int>() else tween(700)
-    val earned by animateIntAsState(if (shown) s.sparks else 0, motion, label = "sparks")
-    val now by animateIntAsState(if (shown) balance else balance - s.sparks, motion, label = "balance")
-    Title(stringResource(R.string.reward_sparks_title))
-    val spoken = stringResource(R.string.result_sparks, s.sparks) + ". " + stringResource(R.string.reward_sparks_balance, balance)
-    Column(Modifier.clearAndSetSemantics { contentDescription = spoken }, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(stringResource(R.string.result_sparks, earned), style = SoftType.learn, color = c.accent)
-        Muted(stringResource(R.string.reward_sparks_balance, now))
-    }
-}
-
 /** Level sequence, last page: how much of the whole course is done, level by level, and what opens next. */
 @Composable
 private fun CoursePage(s: ResultSummary, levels: List<LevelPack>) {
@@ -408,26 +447,139 @@ private fun MilestonePage(s: ResultSummary) {
     val c = LocalSoft.current
     Buddy(Modifier.size(120.dp), anim = BuddyAnim.WAVE, playing = greeting())
     Title(stringResource(R.string.reward_milestones))
-    if (s.streakExtended) SoftCard {
-        SoftRow {
-            GrowingFlame(c.warm, Modifier.size(56.dp))
-            Column(Modifier.weight(1f)) {
-                // Yesterday's count turns into today's once the flame has grown; read only as today's.
-                val days by animateIntAsState(if (arrived()) s.streak else (s.streak - 1).coerceAtLeast(0),
-                    if (LocalReduceMotion.current) snap() else tween(500, delayMillis = 450))
-                val final = plural(R.plurals.result_streak, s.streak, s.streak)
-                Text(plural(R.plurals.result_streak, days, days), Modifier.clearAndSetSemantics { contentDescription = final }, style = SoftType.heading, color = c.text)
-                if (s.freezesUsed > 0) Muted(plural(R.plurals.result_freezes_used, s.freezesUsed, s.freezesUsed))
-                Muted(stringResource(if (s.freezeEarned) R.string.result_freeze_earned else R.string.result_come_back))
-            }
-        }
-    }
     if (s.achievements.isNotEmpty()) SoftCard {
         Muted(plural(R.plurals.result_new_achievements, s.achievements.size))
         s.achievements.forEach {
             SoftRow {
                 Icon(painterResource(R.drawable.ic_star), null, Modifier.size(24.dp), tint = c.guide)
                 Text(stringResource(achievementTitle(it)), Modifier.weight(1f), style = SoftType.strong, color = c.text)
+            }
+        }
+    }
+}
+
+/** Fire colours of the streak celebration, base to tip. Decoration only, the same in every theme. */
+private val FIRE = listOf(Color(0xFFE8590C), Color(0xFFFF8A1F), Color(0xFFFFB347), Color(0xFFFFD45C))
+
+/** The fire's three stages: it grows into a large flame, holds at its peak, then shrinks and fades before the streak days. */
+private const val FIRE_GROW_MS = 1100
+private const val FIRE_PEAK_MS = 1000
+private const val FIRE_FADE_MS = 800
+
+/**
+ * The first moment of the day's streak: a flame grows from nothing to a large living fire with its glow and embers, holds at its peak
+ * (a light pulse there), then shrinks and fades until the screen is clean, and [onDone] brings in the days. A tap skips to the fade.
+ * With TalkBack ([auto] false) it stays at its peak until Continue. Reduced motion: the flame stands still, then the days follow.
+ * Everything is drawn without a clipped layer around the glow, so the fire has no edges.
+ */
+@Composable
+private fun FirePage(s: ResultSummary, auto: Boolean, onDone: () -> Unit) {
+    val reduce = LocalReduceMotion.current
+    val haptic = rewardHaptic()
+    val time = if (reduce) 0f else rememberInfiniteTransition(label = "embers")
+        .animateFloat(0f, 1f, infiniteRepeatable(tween(2400, easing = LinearEasing)), label = "t").value
+    val flicker = if (reduce) .5f else rememberInfiniteTransition(label = "flame")
+        .animateFloat(0f, 1f, infiniteRepeatable(tween(420, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "flicker").value
+    val flame = remember { Animatable(if (reduce) 1f else 0f) } // 0 nothing, 1 the full flame
+    val peak = remember { Animatable(0f) } // the swell at the top, 0 → 1 → 0
+    var skip by remember { mutableStateOf(false) }
+    // Animations, not delays: they pause with the screen when the app goes away.
+    LaunchedEffect(skip) {
+        if (skip) { if (!reduce) flame.animateTo(0f, tween(320)); onDone(); return@LaunchedEffect }
+        if (!reduce) flame.animateTo(1f, tween(FIRE_GROW_MS, easing = FastOutSlowInEasing))
+        haptic()
+        if (reduce) delay(FIRE_PEAK_MS.toLong()) else { // reduced motion: no swell, the still flame simply stays a moment
+            peak.animateTo(1f, tween(FIRE_PEAK_MS / 2, easing = FastOutSlowInEasing))
+            peak.animateTo(0f, tween(FIRE_PEAK_MS / 2, easing = FastOutSlowInEasing))
+        }
+        if (!auto) return@LaunchedEffect
+        if (!reduce) flame.animateTo(0f, tween(FIRE_FADE_MS, easing = FastOutSlowInEasing))
+        onDone()
+    }
+    val k = flame.value.coerceIn(0f, 1f)
+    Box(Modifier.fillMaxWidth().height(380.dp).clickable(interactionSource = null, indication = null) { skip = true }, contentAlignment = Alignment.Center) {
+        // Glow and embers on the open screen: nothing clips them.
+        Canvas(Modifier.fillMaxSize()) {
+            val base = Offset(size.width / 2, size.height * .8f)
+            val heart = Offset(size.width / 2, size.height * .58f)
+            val r = size.minDimension * (.25f + .30f * k + .08f * peak.value)
+            val pulse = .85f + .15f * sin(time * 2 * PI.toFloat())
+            drawCircle(Brush.radialGradient(listOf(FIRE[1].copy(alpha = (.42f + .2f * peak.value) * pulse * k), FIRE[0].copy(alpha = .10f * k), Color.Transparent), heart, r), r, heart)
+            if (!reduce) for (i in 0 until 22) {
+                val q = (time + i / 22f) % 1f
+                val sway = sin((q * 6 + i) * 1.3f) * 18.dp.toPx() + (i - 10) * 6.dp.toPx() * k
+                val at = base + Offset(sway, -q * size.height * .85f * k)
+                val a = (if (q < .15f) q / .15f else 1f) * (1 - q) * k
+                drawCircle(FIRE[i % FIRE.size].copy(alpha = .85f * a), (3f + (i % 3) * 1.2f) * density * (1 - q * .5f), at)
+            }
+        }
+        // The flame: a vector shape (transparent around it), painted with fire colours, rooted at its base as it grows and sways.
+        Icon(painterResource(R.drawable.ic_flame), null, Modifier.size(240.dp).graphicsLayer {
+            transformOrigin = TransformOrigin(.5f, .92f)
+            val grow = k * (1f + .12f * peak.value)
+            scaleX = grow * (1.02f - .04f * flicker)
+            scaleY = grow * (.96f + .08f * flicker)
+            rotationZ = (flicker - .5f) * 5f
+            alpha = k
+            compositingStrategy = CompositingStrategy.Offscreen
+        }.drawWithContent { drawContent(); drawRect(Brush.verticalGradient(FIRE.reversed()), blendMode = BlendMode.SrcAtop) }, tint = Color.White)
+    }
+    Column(Modifier.graphicsLayer { alpha = k }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Title(stringResource(if (s.streak <= 1) R.string.fire_title_first else R.string.fire_title))
+        Muted(stringResource(R.string.fire_skip))
+    }
+}
+
+/** How long today's day takes to fill on the streak page. */
+private const val STREAK_FILL_MS = 650
+
+/**
+ * The first whole lesson of the day: the streak number large, yesterday's count turning into today's, and today joining the last
+ * days of the run with a small glow. Shown once a day; more lessons that day do not show it again.
+ */
+@Composable
+private fun StreakPage(s: ResultSummary) {
+    val c = LocalSoft.current
+    val reduce = LocalReduceMotion.current
+    val shown = arrived()
+    GrowingFlame(c.warm, Modifier.size(104.dp))
+    val days by animateIntAsState(if (shown) s.streak else (s.streak - 1).coerceAtLeast(0), if (reduce) snap() else tween(500, delayMillis = 350))
+    val spoken = stringResource(R.string.streak_a11y, s.streak)
+    Column(Modifier.clearAndSetSemantics { contentDescription = spoken; liveRegion = LiveRegionMode.Polite }, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(days.toString(), style = SoftType.learn.copy(fontSize = 64.sp, lineHeight = 70.sp), color = c.warm)
+        Text(stringResource(R.string.streak_days_word), style = SoftType.strong, color = c.muted)
+    }
+    Text(stringResource(R.string.streak_title), Modifier.semantics { heading() }, style = SoftType.title, color = c.text, textAlign = TextAlign.Center)
+    WeekRun(s.streak, shown)
+    if (s.freezesUsed > 0) Muted(plural(R.plurals.result_freezes_used, s.freezesUsed, s.freezesUsed))
+    Muted(stringResource(if (s.freezeEarned) R.string.result_freeze_earned else R.string.result_come_back))
+}
+
+/** The last seven days, today last: the days of the run filled, today filling with a pop once the page is open. Decoration for TalkBack. */
+@Composable
+private fun WeekRun(streak: Int, shown: Boolean) {
+    val c = LocalSoft.current
+    val reduce = LocalReduceMotion.current
+    val today = remember { java.time.LocalDate.now() }
+    val fill by animateFloatAsState(if (shown) 1f else 0f, if (reduce) snap() else tween(STREAK_FILL_MS, delayMillis = 350, easing = FastOutSlowInEasing))
+    val pop by animateFloatAsState(if (fill >= 1f) 1f else 0f, if (reduce) snap() else spring(dampingRatio = .4f, stiffness = 500f))
+    Row(Modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        for (i in 6 downTo 0) {
+            val d = today.minusDays(i.toLong())
+            val inRun = i in 1 until streak
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text(d.dayOfWeek.getDisplayName(java.time.format.TextStyle.NARROW, java.util.Locale.getDefault()), style = SoftType.label,
+                    color = if (i == 0) c.text else c.muted)
+                Box(Modifier.size(30.dp).graphicsLayer { if (i == 0) { val k = 1f + .18f * pop * (1 - pop) * 4; scaleX = k; scaleY = k } }
+                    .drawBehind {
+                        val r = size.minDimension / 2
+                        if (i == 0 && fill > 0f) drawCircle(Brush.radialGradient(listOf(c.warm.copy(alpha = .35f * fill), Color.Transparent), center, r * 1.9f), r * 1.9f)
+                        drawCircle(c.inset, r)
+                        if (inRun) drawCircle(c.warm.copy(alpha = .55f), r)
+                        if (i == 0) drawCircle(c.warm, r * fill)
+                    }, contentAlignment = Alignment.Center) {
+                    if (i == 0 && fill >= 1f) Icon(Icons.Filled.Check, null, Modifier.size(18.dp), tint = c.surface)
+                }
             }
         }
     }

@@ -41,6 +41,9 @@ REPO = Path(__file__).resolve().parents[2]
 FORMAT = 3  # source and pack format. New pack fields are additive, so installed apps keep reading the packs.
 CEFR = ["Pre-A1", "A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "C1.1", "C1.2", "C2"]
 REVIEW = ["draft_ai", "draft_human", "reviewed", "published"]
+# Whether a native speaker has listened to a word's recording. Separate from `review`: a word may be reviewed (meaning, IPA,
+# example, gender) long before its audio is checked, and its audio status never changes with it.
+AUDIO_REVIEW = ["pending", "native_checked"]
 STATE_NAMES = {"draft_ai": "Draft (AI)", "draft_human": "Draft", "reviewed": "Reviewed", "published": "Published"}
 APPROVED = ("reviewed", "published")  # learning outcomes in these states may appear in release builds
 LESSON_KINDS = ["learn", "practice", "listening", "speaking", "review", "checkpoint"]
@@ -291,6 +294,8 @@ class Course:
         review = v.get("review", "draft_ai")
         if review not in REVIEW:
             rep.err(where, f"review must be one of {REVIEW}")
+        if v.get("audio_review", "pending") not in AUDIO_REVIEW:
+            rep.err(where, f"audio_review must be one of {AUDIO_REVIEW}")
         if not v.get("text"):
             rep.err(where, "missing 'text'")
         if v.get("pos") not in POS:

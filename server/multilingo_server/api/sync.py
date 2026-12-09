@@ -27,8 +27,8 @@ from ..models import Account, Profile, ProgressRecord, SyncCounter
 
 router = APIRouter(prefix="/v1/profiles", tags=["sync"])
 
-Kind = Literal["lesson", "level_test", "xp", "srs", "mistake", "achievement", "scenario", "pref", "enrollment", "time", "spark", "boost"]
-APPEND_ONLY = {"xp", "time", "spark", "boost"}
+Kind = Literal["lesson", "level_test", "xp", "srs", "mistake", "achievement", "scenario", "pref", "enrollment", "time", "spark", "boost", "boost_ext"]
+APPEND_ONLY = {"xp", "time", "spark", "boost", "boost_ext"}
 
 
 def out_of_bounds(kind: str, data: dict) -> bool:
@@ -38,6 +38,8 @@ def out_of_bounds(kind: str, data: dict) -> bool:
         return not -100 <= num("n") <= 100
     if kind == "boost":
         return not (1 <= num("mult") <= 3 and 0 < num("min") <= 120)
+    if kind == "boost_ext":  # minutes bought for a running boost: 10 or 20 at a time (app: Sparks.EXTEND)
+        return num("min") not in (10, 20)
     if kind == "time":
         return not 0 <= num("ms") <= 4 * 60 * 60 * 1000
     return False

@@ -11,7 +11,7 @@ A word may be marked `reviewed` only when a person has checked that:
 2. the IPA is right (the script below only compares it with a machine reading);
 3. the example sentence is correct French and uses the word;
 4. gender and plural are right for nouns;
-5. the recorded clip says the word correctly.
+5. the recorded clip says the word correctly (since 2026-12-08 a separate status, `audio_review`; see below).
 
 Marking a word `reviewed` also makes the content compiler strict: IPA and syllables become required.
 None of the 222 words has a review state today, so the app shows all of them as drafts.
@@ -41,6 +41,59 @@ grading, XP or the review schedule. Today the release build filters only learnin
 
 No word was individually reviewed by a person. Every one of the 222 still needs a person's check, and a native speaker's
 listen to its clip, before it may be marked `reviewed`.
+
+## Status update (2026-12-08)
+
+### The 12 issues: what was done
+
+| Issue | Done | Where |
+|---|---|---|
+| août has no recording | 22 takes in the approved voice (Tina), all rejected by the automatic check (heard as English "out"). Still no clip: the phone's French voice says it. Needs a person to listen to a take, or a native recording | tools/voice, qa-evidence/voices/takes-fr |
+| la carte bancaire: example used another form | new example "Vous acceptez la carte bancaire ?" (Do you accept bank cards?), recorded in Sarah's voice and passed the automatic check; the old example stays second | sentences/l04.yaml, i18n/en/l04.yaml, vocab/l04.yaml |
+| ça va | checked: the course teaches both the question ("Salut ! Ça va ?") and the answer ("Ça va bien, merci."); the existing usage note explains both. No change | — |
+| la carte | usage now says: menu in a restaurant, otherwise a card or a country map; a town map is le plan | i18n/en/l04.yaml |
+| neuf | note now says the number nine is taught here, and a different word with the same spelling means new | i18n/en/l02.yaml |
+| un | note now says: the number one and the masculine a/an | i18n/en/l02.yaml |
+| je prends | usage now says: literally "I take"; when ordering, "I'll have" | i18n/en/l04.yaml |
+| brun | usage now adds: for brown things in general French says marron | i18n/en/l03.yaml |
+| la grand-mère plural | kept les grands-mères (the traditional spelling); note says grand-mères is also correct | i18n/en/l03.yaml |
+| l'après-midi gender | kept masculine; note says feminine is also accepted | i18n/en/l05.yaml |
+| les frites | meaning now leads with "the fries" / "French fries"; "chips" kept as accepted British English | i18n/en/l04.yaml |
+| le sandwich plural | kept les sandwichs; note says sandwiches is also correct | i18n/en/l04.yaml |
+
+All of these are AI edits. None of the 12 words is marked reviewed: a person still has to check them.
+
+### Audio is a separate status
+
+`review` now covers checks 1 to 4 (meaning, IPA, example, gender and plural). Whether a native speaker has listened to the
+recording is a separate field, `audio_review: pending | native_checked` (default `pending`), checked by the content
+compiler (tools/content/compile.py, test `test_audio_review_is_its_own_status`). Marking a word reviewed never changes its
+audio status.
+
+### Unit by unit: Level 1, Unit 1 "Hello and goodbye" (17 words): waiting for a reviewer
+
+Nothing is marked reviewed until a person has checked the row. Please tick each column (or write the correction), then
+I set `review: reviewed` on exactly the rows you passed. Audio stays `pending` until a native speaker listens.
+
+| Word | Meaning | IPA | Gender | Example | Meaning ok | IPA ok | Example ok | Reviewer, date |
+|---|---|---|---|---|---|---|---|---|
+| bonjour | hello; good morning; good afternoon; hi | /bɔ̃.ʒuʁ/ | – | Bonjour, madame. | | | | |
+| salut | hi; hello; bye | /sa.ly/ | – | Salut ! Ça va ? | | | | |
+| bonsoir | good evening | /bɔ̃.swaʁ/ | – | Bonsoir, monsieur. | | | | |
+| au revoir | goodbye; bye | /o.ʁə.vwaʁ/ | – | Au revoir, à bientôt ! | | | | |
+| à bientôt | see you soon; see you later | /a.bjɛ̃.to/ | – | Au revoir, à bientôt ! | | | | |
+| merci | thank you; thanks | /mɛʁ.si/ | – | Oui, merci. | | | | |
+| merci beaucoup | thank you very much; thanks a lot; many thanks | /mɛʁ.si.bo.ku/ | – | Merci beaucoup, madame. | | | | |
+| de rien | you're welcome; no problem; it's nothing | /də.ʁjɛ̃/ | – | De rien, monsieur. | | | | |
+| s'il vous plaît | please | /sil.vu.plɛ/ | – | Un café, s'il vous plaît. | | | | |
+| s'il te plaît | please | /sil.tə.plɛ/ | – | Aide-moi, s'il te plaît. | | | | |
+| pardon | sorry; excuse me; pardon | /paʁ.dɔ̃/ | – | Pardon, madame. | | | | |
+| excusez-moi | excuse me; sorry | /ɛk.sky.ze.mwa/ | – | Excusez-moi, monsieur. | | | | |
+| oui | yes | /wi/ | – | Oui, merci. | | | | |
+| non | no | /nɔ̃/ | – | Non, merci. | | | | |
+| madame | madam; ma'am; Mrs | /ma.dam/ | f | Bonjour, madame. | | | | |
+| monsieur | sir; Mr; gentleman | /mə.sjø/ | m | Bonsoir, monsieur. | | | | |
+| bonne journée | have a nice day; have a good day | /bɔn.ʒuʁ.ne/ | – | Bonne journée, monsieur ! | | | | |
 
 ## Automatic checks each word went through
 

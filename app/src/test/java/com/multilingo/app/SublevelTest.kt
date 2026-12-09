@@ -79,7 +79,9 @@ class SublevelTest {
                     ex.forEach { ExerciseChecks.assertAcceptsOwnAnswer(k.id, it) }
                 }
                 val all = split.flatten()
-                assertEquals(k.id, whole.map { it::class }.toSet(), all.map { it::class }.toSet())
+                // Only one part may hold the crossword; the others ask their pairs instead.
+                assertTrue(k.id, all.map { it::class }.toSet().containsAll(whole.map { it::class }.toSet()))
+                assertTrue(k.id, (all.map { it::class }.toSet() - whole.map { it::class }.toSet()).all { it == Exercise.MatchPairs::class })
                 assertTrue("${k.id}: matching", l.words.size < 3 || l.kind == LessonKind.SPEAKING || all.any { it.perItem })
                 fun perItem(e: List<Exercise>) = e.filter { !it.perItem && !(it is Exercise.SelectTranslation && !it.fromTarget) }
                     .map { it.items.single() to it::class }.groupingBy { it }.eachCount()
