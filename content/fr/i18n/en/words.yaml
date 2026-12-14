@@ -417,3 +417,55 @@ fr.w.age: {gloss: ["age"], note: "Quel âge avez-vous ? = How old are you?"}
 fr.w.vingt-cinq: {gloss: ["twenty-five"]}
 fr.w.acceptez: {gloss: ["(you) accept", "(you) take"], note: "Vous acceptez la carte ? = Do you take cards?"}
 fr.w.bancaire: {gloss: ["bank (as in bank card)"], note: "Une carte bancaire = a bank card."}
+# Level 6 forms. Drafted by AI: not yet reviewed.
+fr.w.j-ecoute: {gloss: ["I listen to", "I listen"]}
+fr.w.aimes: {gloss: ["like", "love (with tu)"]}
+fr.w.chaud: {gloss: ["hot", "warm"], note: "Il fait chaud = it's hot (weather)."}
+fr.w.couche: {gloss: ["go to bed (with je me)"], note: "Je me couche = I go to bed."}
+fr.w.courses: {gloss: ["shopping", "groceries"], note: "Faire les courses = to do the (food) shopping."}
+fr.w.douche: {gloss: ["shower"], note: "Je me douche = I have a shower."}
+fr.w.fait-il: {gloss: ["is it (in a weather question)"], note: "Quel temps fait-il ? = What's the weather like?"}
+fr.w.finis: {gloss: ["finish (with je or tu)"]}
+fr.w.joue: {gloss: ["play (with je)", "plays"], note: "Je joue au foot = I play football."}
+fr.w.lis: {gloss: ["read (with je or tu)"]}
+fr.w.leve: {gloss: ["get up (with je me)"], note: "Je me lève = I get up."}
+fr.w.m-habille: {gloss: ["get dressed (with je)"], note: "Je m'habille = I get dressed."}
+fr.w.neige: {gloss: ["snows", "snow"], note: "Il neige = it's snowing."}
+fr.w.pleuvoir: {gloss: ["to rain"], note: "Il va pleuvoir = it's going to rain."}
+fr.w.regarde: {gloss: ["watch", "look at (with je)"]}
+fr.w.rentre: {gloss: ["go home", "come home (with je)"]}
+fr.w.reveille: {gloss: ["wake up (with je me)"], note: "Je me réveille = I wake up."}
+fr.w.temps: {gloss: ["weather", "time"], note: "Quel temps fait-il ? = What's the weather like?"}
+fr.w.travailler: {gloss: ["to work"]}
+fr.w.travailles: {gloss: ["work (with tu)"]}
+fr.w.travaillez: {gloss: ["work (with vous)"]}
+fr.w.football: {gloss: ["football", "soccer"]}
+# Level 7 forms. Drafted by AI: not yet reviewed.
+fr.w.aime-2: {gloss: ["liked", "loved"], note: "Vous avez aimé le film ? = Did you like the film?"}
+fr.w.alle: {gloss: ["gone", "went"], note: "Je suis allé = I went."}
+fr.w.allee: {gloss: ["gone", "went (a woman)"], note: "Elle est allée = she went."}
+fr.w.alles: {gloss: ["gone", "went (several people)"], note: "Nous sommes allés = we went."}
+fr.w.allees: {gloss: ["gone", "went (several women)"], note: "Nous sommes allées = we went (all women)."}
+fr.w.arrivee: {gloss: ["arrived (a woman)"], note: "Je suis arrivée = I arrived (said by a woman)."}
+fr.w.bu: {gloss: ["drunk", "drank"], note: "J'ai bu = I drank."}
+fr.w.dernier: {gloss: ["last"], note: "Le week-end dernier = last weekend."}
+fr.w.derniere: {gloss: ["last"], note: "La semaine dernière = last week."}
+fr.w.ecoute-2: {gloss: ["listened", "listened to"], note: "J'ai écouté = I listened."}
+fr.w.etaient: {gloss: ["were"], note: "Comment étaient tes vacances ? = How was your holiday?"}
+fr.w.fini: {gloss: ["finished"], note: "J'ai fini = I finished."}
+fr.w.joue-2: {gloss: ["played"], note: "On a joué au foot = we played football."}
+fr.w.lu: {gloss: ["read (past)"], note: "J'ai lu = I read."}
+fr.w.mange-2: {gloss: ["eaten", "ate"], note: "J'ai mangé = I ate."}
+fr.w.n-ai: {gloss: ["have (in a no sentence)"], note: "Je n'ai pas = I don't have, I didn't."}
+fr.w.parti: {gloss: ["left", "gone"], note: "Il est parti = he left."}
+fr.w.partie: {gloss: ["left (a woman)"], note: "Je suis partie = I left (said by a woman)."}
+fr.w.pris: {gloss: ["taken", "took"], note: "J'ai pris le train = I took the train."}
+fr.w.regarde-2: {gloss: ["watched", "looked at"], note: "J'ai regardé = I watched."}
+fr.w.rentre-2: {gloss: ["got home", "came back"], note: "Je suis rentré = I got home."}
+fr.w.rentree: {gloss: ["got home (a woman)"], note: "Je suis rentrée = I got home (said by a woman)."}
+fr.w.reste-2: {gloss: ["stayed"], note: "Je suis resté = I stayed."}
+fr.w.restee: {gloss: ["stayed (a woman)"], note: "Je suis restée = I stayed (said by a woman)."}
+fr.w.tes: {gloss: ["your (with tu, more than one thing)"], note: "Tes vacances = your holiday."}
+fr.w.toute: {gloss: ["all", "the whole"], note: "Toute la journée = all day."}
+fr.w.travaille-2: {gloss: ["worked"], note: "J'ai travaillé = I worked."}
+fr.w.vu: {gloss: ["seen", "saw"], note: "J'ai vu = I saw."}

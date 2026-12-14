@@ -99,4 +99,26 @@ class AnswerCheckerTest {
         ok("sevn", "seven"); no("rad", "red"); no("for", "four")
         assertEquals("le chat noir", AnswerChecker.numbers("le chat noir"))
     }
+
+    @Test fun urduPunctuationAndArabicKeyboardLetters() {
+        ok("میں تھکا ہوا ہوں", "میں تھکا ہوا ہوں۔")
+        ok("کیا آپ انگریزی بولتے ہیں", "کیا آپ انگریزی بولتے ہیں؟")
+        ok("كيا آپ انگريزی بولتے ہيں؟", "کیا آپ انگریزی بولتے ہیں؟") // Arabic kaf and yeh
+        no("میں تھکی ہوئی ہوں", "میں تھکا ہوا ہوں۔")
+        assertEquals(listOf("جی", "ہاں", "شکریہ"), AnswerChecker.tokenize("جی ہاں، شکریہ۔"))
+    }
+
+    @Test fun arabicHamzaTaMarbutaAndTatweelAreLenient() {
+        ok("انا متعب", "أنا متعب.")
+        ok("هل تتكلم الانجليزية", "هل تتكلم الإنجليزية؟")
+        ok("قهوه واحده من فضلك", "قهوة واحدة من فضلك.")
+        ok("شكــرًا", "شكرًا")
+        no("أنا سعيد", "أنا متعب.")
+    }
+
+    @Test fun persianHalfSpaceIsOptional() {
+        ok("خسته میشوم", "خسته می\u200cشوم.")
+        ok("خسته می شوم", "خسته می\u200cشوم.")
+        no("خوشحالم", "خسته‌ام.")
+    }
 }

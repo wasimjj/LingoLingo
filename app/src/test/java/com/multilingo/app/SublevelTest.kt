@@ -34,7 +34,7 @@ import kotlin.random.Random
 
 /** M4.3 fixes: lesson length, progress that only moves forward, mistake practice that changes nothing. */
 class SublevelTest {
-    private val packs = listOf("fr", "es", "de").map { PackParser.parse(File("../content-packs/build/$it-en-s01.json").readText()) }
+    private val packs = listOf("fr-en-s01", "es-en-s01", "de-en-s01", "fr-en-s02").map { PackParser.parse(File("../content-packs/build/$it.json").readText()) }
     private val day = LocalDate.of(2026, 11, 29)
     private fun wrong(e: Exercise): UserAnswer = when (e) {
         is Exercise.PictureSelect -> UserAnswer.Choice((e.correctIndex + 1) % e.options.size)

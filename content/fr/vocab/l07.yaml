@@ -1,0 +1,37 @@
+# Level 7: what I did yesterday and last weekend (the past). French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.hier-soir, text: hier soir, pos: expression, ipa: jɛʁ.swaʁ, syllables: [hier, soir], stress: 1, emoji: "🌙", examples: [fr.s.hier-soir-j-ai-regarde-un-film, fr.s.hier-soir-je-suis-rentre-tard], related: [fr.v.hier]}
+- {id: fr.v.j-ai-mange, text: j'ai mangé, pos: expression, ipa: ʒe.mɑ̃.ʒe, syllables: [j'ai, man, gé], stress: 2, emoji: "🍽️", examples: [fr.s.hier-j-ai-mange-une-salade]}
+- {id: fr.v.j-ai-regarde, text: j'ai regardé, pos: expression, ipa: ʒe.ʁə.ɡaʁ.de, syllables: [j'ai, re, gar, dé], stress: 3, emoji: "📺", examples: [fr.s.hier-soir-j-ai-regarde-un-film], related: [fr.v.regarder]}
+- {id: fr.v.j-ai-travaille, text: j'ai travaillé, pos: expression, ipa: ʒe.tʁa.va.je, syllables: [j'ai, tra, vai, llé], stress: 3, emoji: "💼", examples: [fr.s.hier-j-ai-travaille-toute-la-journee, fr.s.la-semaine-derniere-j-ai-travaille-a-lyon], related: [fr.v.je-travaille]}
+- {id: fr.v.toute-la-journee, text: toute la journée, pos: expression, ipa: tut.la.ʒuʁ.ne, syllables: [toute, la, jour, née], stress: 3, examples: [fr.s.hier-j-ai-travaille-toute-la-journee]}
+- {id: fr.v.le-film, text: le film, pos: noun, gender: m, plural: les films, ipa: lə.film, syllables: [le, film], stress: 1, emoji: "🎞️", examples: [fr.s.hier-soir-j-ai-regarde-un-film, fr.s.vous-avez-aime-le-film], related: [fr.v.le-cinema]}
+- {id: fr.v.j-ai-ecoute, text: j'ai écouté, pos: expression, ipa: ʒe.e.ku.te, syllables: [j'ai, é, cou, té], stress: 3, emoji: "🎧", examples: [fr.s.ce-matin-j-ai-ecoute-de-la-musique], related: [fr.v.ecouter]}
+- {id: fr.v.j-ai-fini, text: j'ai fini, pos: expression, ipa: ʒe.fi.ni, syllables: [j'ai, fi, ni], stress: 2, emoji: "🏁", examples: [fr.s.j-ai-fini-le-travail-a-cinq-heures], related: [fr.v.je-finis]}
+- {id: fr.v.ce-matin, text: ce matin, pos: expression, ipa: sə.ma.tɛ̃, syllables: [ce, ma, tin], stress: 2, emoji: "🌅", examples: [fr.s.ce-matin-j-ai-ecoute-de-la-musique, fr.s.je-n-ai-pas-mange-ce-matin]}
+- {id: fr.v.le-restaurant, text: le restaurant, pos: noun, gender: m, plural: les restaurants, ipa: lə.ʁɛs.tɔ.ʁɑ̃, syllables: [le, res, tau, rant], stress: 3, emoji: "🍴", examples: [fr.s.samedi-on-a-mange-au-restaurant]}
+- {id: fr.v.j-ai-fait, text: j'ai fait, pos: expression, ipa: ʒe.fɛ, syllables: [j'ai, fait], stress: 1, examples: [fr.s.samedi-j-ai-fait-les-courses, fr.s.le-week-end-dernier-j-ai-fait-du-sport], related: [fr.v.faire-du-sport]}
+- {id: fr.v.j-ai-pris, text: j'ai pris, pos: expression, ipa: ʒe.pʁi, syllables: [j'ai, pris], stress: 1, emoji: "🚆", examples: [fr.s.j-ai-pris-le-train-pour-lyon, fr.s.il-y-a-deux-jours-j-ai-pris-le-bus]}
+- {id: fr.v.j-ai-bu, text: j'ai bu, pos: expression, ipa: ʒe.by, syllables: [j'ai, bu], stress: 1, emoji: "🍵", examples: [fr.s.ce-matin-j-ai-bu-un-the]}
+- {id: fr.v.j-ai-vu, text: j'ai vu, pos: expression, ipa: ʒe.vy, syllables: [j'ai, vu], stress: 1, emoji: "👁️", examples: [fr.s.j-ai-vu-un-bon-film-au-cinema]}
+- {id: fr.v.j-ai-lu, text: j'ai lu, pos: expression, ipa: ʒe.ly, syllables: [j'ai, lu], stress: 1, emoji: "📖", examples: [fr.s.ce-week-end-j-ai-lu-un-livre], related: [fr.v.lire]}
+- {id: fr.v.je-n-ai-pas, text: je n'ai pas, pos: expression, ipa: ʒə.ne.pa, syllables: [je, n'ai, pas], stress: 2, emoji: "🚫", examples: [fr.s.je-n-ai-pas-mange-ce-matin, fr.s.je-n-ai-pas-vu-le-film]}
+- {id: fr.v.la-semaine-derniere, text: la semaine dernière, pos: expression, ipa: la.sə.mɛn.dɛʁ.njɛʁ, syllables: [la, se, maine, der, nière], stress: 4, examples: [fr.s.la-semaine-derniere-j-ai-travaille-a-lyon], related: [fr.v.la-semaine-prochaine]}
+- {id: fr.v.le-week-end-dernier, text: le week-end dernier, pos: expression, ipa: lə.wi.kɛnd.dɛʁ.nje, syllables: [le, week, end, der, nier], stress: 4, examples: [fr.s.le-week-end-dernier-j-ai-fait-du-sport], related: [fr.v.ce-week-end]}
+- {id: fr.v.il-y-a-deux-jours, text: il y a deux jours, pos: expression, ipa: i.li.ja.dø.ʒuʁ, syllables: [i, l'y, a, deux, jours], stress: 4, examples: [fr.s.il-y-a-deux-jours-j-ai-pris-le-bus]}
+- {id: fr.v.je-suis-alle, text: je suis allé, pos: expression, ipa: ʒə.sɥi.za.le, syllables: [je, suis, al, lé], stress: 3, emoji: "🚶", examples: [fr.s.samedi-je-suis-alle-au-cinema, fr.s.ensuite-je-suis-alle-au-marche], related: [fr.v.je-vais]}
+- {id: fr.v.je-suis-parti, text: je suis parti, pos: expression, ipa: ʒə.sɥi.paʁ.ti, syllables: [je, suis, par, ti], stress: 3, emoji: "👋", examples: [fr.s.je-suis-parti-a-huit-heures], related: [fr.v.partir]}
+- {id: fr.v.je-suis-arrive, text: je suis arrivé, pos: expression, ipa: ʒə.sɥi.za.ʁi.ve, syllables: [je, suis, a, rri, vé], stress: 4, emoji: "📍", examples: [fr.s.je-suis-arrive-en-retard], related: [fr.v.arriver]}
+- {id: fr.v.je-suis-reste, text: je suis resté, pos: expression, ipa: ʒə.sɥi.ʁɛs.te, syllables: [je, suis, res, té], stress: 3, emoji: "🛋️", examples: [fr.s.dimanche-je-suis-reste-a-la-maison]}
+- {id: fr.v.je-suis-rentre, text: je suis rentré, pos: expression, ipa: ʒə.sɥi.ʁɑ̃.tʁe, syllables: [je, suis, ren, tré], stress: 3, emoji: "🏠", examples: [fr.s.hier-soir-je-suis-rentre-tard, fr.s.enfin-je-suis-rentre-a-la-maison], related: [fr.v.je-rentre]}
+- {id: fr.v.elle-est-allee, text: elle est allée, pos: expression, ipa: ɛ.lɛ.ta.le, syllables: [elle, est, al, lée], stress: 3, examples: [fr.s.elle-est-allee-a-la-plage], related: [fr.v.je-suis-alle]}
+- {id: fr.v.la-plage, text: la plage, pos: noun, gender: f, plural: les plages, ipa: la.plaʒ, syllables: [la, plage], stress: 1, emoji: "🏖️", examples: [fr.s.elle-est-allee-a-la-plage]}
+- {id: fr.v.en-vacances, text: en vacances, pos: expression, ipa: ɑ̃.va.kɑ̃s, syllables: [en, va, cances], stress: 2, emoji: "🧳", examples: [fr.s.il-est-parti-en-vacances]}
+- {id: fr.v.nous-sommes-alles, text: nous sommes allés, pos: expression, ipa: nu.sɔm.za.le, syllables: [nous, sommes, al, lés], stress: 3, examples: [fr.s.nous-sommes-alles-a-paris-en-train], related: [fr.v.je-suis-alle]}
+- {id: fr.v.d-abord, text: d'abord, pos: adverb, ipa: da.bɔʁ, syllables: [d'a, bord], stress: 1, emoji: "1️⃣", examples: [fr.s.d-abord-j-ai-pris-le-petit-dejeuner], related: [fr.v.ensuite]}
+- {id: fr.v.ensuite, text: ensuite, pos: adverb, ipa: ɑ̃.sɥit, syllables: [en, suite], stress: 1, emoji: "2️⃣", examples: [fr.s.ensuite-je-suis-alle-au-marche], related: [fr.v.apres]}
+- {id: fr.v.apres, text: après, pos: adverb, ipa: a.pʁɛ, syllables: [a, près], stress: 1, examples: [fr.s.apres-on-a-joue-au-foot], related: [fr.v.ensuite]}
+- {id: fr.v.enfin, text: enfin, pos: adverb, ipa: ɑ̃.fɛ̃, syllables: [en, fin], stress: 1, emoji: "🏁", examples: [fr.s.enfin-je-suis-rentre-a-la-maison], related: [fr.v.d-abord]}
+- {id: fr.v.tu-as-passe, text: tu as passé, pos: expression, ipa: ty.a.pa.se, syllables: [tu, as, pa, ssé], stress: 3, examples: [fr.s.tu-as-passe-un-bon-week-end]}
+- {id: fr.v.c-etait, text: c'était, pos: expression, ipa: se.tɛ, syllables: [c'é, tait], stress: 1, examples: [fr.s.oui-c-etait-super, fr.s.le-film-c-etait-genial, fr.s.c-etait-comment-tes-vacances], related: [fr.v.c-est]}
+- {id: fr.v.genial, text: génial, pos: adjective, register: informal, ipa: ʒe.njal, syllables: [gé, nial], stress: 1, emoji: "🤩", examples: [fr.s.le-film-c-etait-genial], related: [fr.v.ennuyeux]}
+- {id: fr.v.ennuyeux, text: ennuyeux, pos: adjective, ipa: ɑ̃.nɥi.jø, syllables: [en, nu, yeux], stress: 2, emoji: "🥱", examples: [fr.s.non-c-etait-un-peu-ennuyeux], related: [fr.v.genial]}

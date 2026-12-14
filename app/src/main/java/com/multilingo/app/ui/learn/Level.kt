@@ -245,7 +245,7 @@ private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, level: Int,
             .semantics(mergeDescendants = true) { stateDescription = openWord }) {
             u.status.Marker(u.number, u.share)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.level_unit_number, u.number) + " · " + u.status.word(), style = SoftType.label,
+                Text(stringResource(R.string.level_unit_number, u.number) + stringResource(R.string.dot_separator) + u.status.word(), style = SoftType.label,
                     color = when (u.status) { StepStatus.DONE -> c.done; StepStatus.CURRENT, StepStatus.OPEN -> c.accent; else -> c.muted })
                 Text(u.unit.title, style = SoftType.strong, color = if (u.status == StepStatus.LOCKED || u.status == StepStatus.NEXT) c.muted else c.text)
                 Muted(stringResource(R.string.course_unit_lessons, u.done, u.total))
@@ -289,7 +289,7 @@ internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int,
             Text(title, style = SoftType.strong, color = if (now) c.onAccentSoft else if (st == NodeState.LOCKED) c.muted else c.text)
             val (parts, done) = vm.lessonParts(k.id, level)
             val steps = remember(k.id, parts) { vm.active?.course?.lesson(k.id)?.let { l -> parts.indices.sumOf { LessonParts.count(l, parts, it) } } ?: 0 }
-            val size = " · " + when {
+            val size = stringResource(R.string.dot_separator) + when {
                 parts.size < 2 -> plural(R.plurals.lesson_steps, steps, steps)
                 done.isEmpty() -> plural(R.plurals.lesson_parts, parts.size, parts.size)
                 else -> stringResource(R.string.part_of_done, done.size, parts.size)

@@ -128,6 +128,7 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
         Text(state, style = SoftType.strong, color = c.accent)
     }
 
+    WordsInDirection(vm.isRtl(vm.active?.target)) { // the grid follows the learning language, not the interface
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val size = minOf(44.dp, maxWidth / cols)
         Column(Modifier.clearAndSetSemantics {}) {
@@ -170,7 +171,7 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
                 }
             }
         }
-    }
+    } }
 
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         entries.forEachIndexed { i, x ->

@@ -110,6 +110,8 @@ class MultilingualEngineTest {
         // A French speaker learning English never gets explanations in English.
         val frenchSpeaker = LanguagePrefs(native = "fr", ui = "fr")
         assertEquals("fr", frenchSpeaker.explainLangFor(listOf("fr", "en"), target = "en"))
+        // A German speaker with a Spanish interface: neither has French explanations, so English, not the first listed.
+        assertEquals("en", LanguagePrefs(native = "de", ui = "es").explainLangFor(listOf("ar", "en", "fa", "ur"), target = "fr"))
     }
 
     @Test fun registryComesFromTheCompiledIndex() {

@@ -243,6 +243,88 @@ entries:
   fr.v.desole: {respelling: day-zo-LAY}
   fr.v.je-peux: {respelling: zhuh PUH}
   fr.v.vous-pouvez: {respelling: voo poo-VAY}
+  # Level 6. Drafted by AI: not yet reviewed.
+  fr.v.je-me-reveille: {respelling: zhuh muh ray-VAY}
+  fr.v.je-me-leve: {respelling: zhuh muh LEV}
+  fr.v.je-me-douche: {respelling: zhuh muh DOOSH}
+  fr.v.je-m-habille: {respelling: zhuh ma-BEE}
+  fr.v.le-petit-dejeuner: {respelling: luh puh-tee day-zhuh-NAY}
+  fr.v.tot: {respelling: TOH}
+  fr.v.je-travaille: {respelling: zhuh tra-VYE}
+  fr.v.je-commence: {respelling: zhuh ko-MAHNSS}
+  fr.v.je-finis: {respelling: zhuh fee-NEE}
+  fr.v.je-rentre: {respelling: zhuh RAHNTR}
+  fr.v.je-me-couche: {respelling: zhuh muh KOOSH}
+  fr.v.tard: {respelling: TAHR}
+  fr.v.toujours: {respelling: too-ZHOOR}
+  fr.v.souvent: {respelling: soo-VAHN}
+  fr.v.parfois: {respelling: par-FWAH}
+  fr.v.jamais: {respelling: zha-MEH}
+  fr.v.tous-les-jours: {respelling: too lay ZHOOR}
+  fr.v.le-week-end: {respelling: luh wee-KEND}
+  fr.v.une-fois-par-semaine: {respelling: ewn fwah par suh-MEN}
+  fr.v.d-habitude: {respelling: da-bee-TEWD}
+  fr.v.le-sport: {respelling: luh SPOR}
+  fr.v.faire-du-sport: {respelling: fair dew SPOR}
+  fr.v.jouer: {respelling: ZHWAY}
+  fr.v.le-foot: {respelling: luh FOOT}
+  fr.v.la-natation: {respelling: la na-ta-SYOHN}
+  fr.v.lire: {respelling: LEER}
+  fr.v.le-livre: {respelling: luh LEEVR}
+  fr.v.regarder: {respelling: ruh-gar-DAY}
+  fr.v.la-tele: {respelling: la tay-LAY}
+  fr.v.ecouter: {respelling: ay-koo-TAY}
+  fr.v.la-musique: {respelling: la mew-ZEEK}
+  fr.v.le-cinema: {respelling: luh see-nay-MAH}
+  fr.v.quel-temps-fait-il: {respelling: kel tahn feh-TEEL}
+  fr.v.il-fait-beau: {respelling: eel feh BOH}
+  fr.v.il-pleut: {respelling: eel PLUH}
+  fr.v.il-fait-froid: {respelling: eel feh FRWAH}
+  fr.v.il-fait-chaud: {respelling: eel feh SHOH}
+  fr.v.il-neige: {respelling: eel NEZH}
+  fr.v.l-ete: {respelling: lay-TAY}
+  fr.v.l-hiver: {respelling: lee-VAIR}
+  fr.v.ce-week-end: {respelling: suh wee-KEND}
+  fr.v.la-semaine-prochaine: {respelling: la suh-men pro-SHEN}
+  fr.v.on-va: {respelling: ohn VAH}
+  fr.v.visiter: {respelling: vee-zee-TAY}
+  # Level 7. Drafted by AI: not yet reviewed.
+  fr.v.hier-soir: {respelling: yair SWAHR}
+  fr.v.j-ai-mange: {respelling: zhay mahn-ZHAY}
+  fr.v.j-ai-regarde: {respelling: zhay ruh-gar-DAY}
+  fr.v.j-ai-travaille: {respelling: zhay tra-vye-YAY}
+  fr.v.toute-la-journee: {respelling: toot la zhoor-NAY}
+  fr.v.le-film: {respelling: luh FEELM}
+  fr.v.j-ai-ecoute: {respelling: zhay ay-koo-TAY}
+  fr.v.j-ai-fini: {respelling: zhay fee-NEE}
+  fr.v.ce-matin: {respelling: suh ma-TAN}
+  fr.v.le-restaurant: {respelling: luh res-toh-RAHN}
+  fr.v.j-ai-fait: {respelling: zhay FEH}
+  fr.v.j-ai-pris: {respelling: zhay PREE}
+  fr.v.j-ai-bu: {respelling: zhay BEW}
+  fr.v.j-ai-vu: {respelling: zhay VEW}
+  fr.v.j-ai-lu: {respelling: zhay LEW}
+  fr.v.je-n-ai-pas: {respelling: zhuh nay PAH}
+  fr.v.la-semaine-derniere: {respelling: la suh-men dair-NYAIR}
+  fr.v.le-week-end-dernier: {respelling: luh wee-kend dair-NYAY}
+  fr.v.il-y-a-deux-jours: {respelling: ee-lee-ya duh ZHOOR}
+  fr.v.je-suis-alle: {respelling: zhuh swee za-LAY}
+  fr.v.je-suis-parti: {respelling: zhuh swee par-TEE}
+  fr.v.je-suis-arrive: {respelling: zhuh swee za-ree-VAY}
+  fr.v.je-suis-reste: {respelling: zhuh swee res-TAY}
+  fr.v.je-suis-rentre: {respelling: zhuh swee rahn-TRAY}
+  fr.v.elle-est-allee: {respelling: el eh ta-LAY}
+  fr.v.la-plage: {respelling: la PLAHZH}
+  fr.v.en-vacances: {respelling: ahn va-KAHNSS}
+  fr.v.nous-sommes-alles: {respelling: noo som za-LAY}
+  fr.v.d-abord: {respelling: da-BOR}
+  fr.v.ensuite: {respelling: ahn-SWEET}
+  fr.v.apres: {respelling: a-PREH}
+  fr.v.enfin: {respelling: ahn-FAN}
+  fr.v.tu-as-passe: {respelling: tew ah pa-SAY}
+  fr.v.c-etait: {respelling: say-TEH}
+  fr.v.genial: {respelling: zhay-NYAL}
+  fr.v.ennuyeux: {respelling: ahn-nwee-YUH}
 # The sounds of French, taught before learners are asked to say them (milestone G3). Each section explains one sound and
 # lets the learner hear course words that use it, in groups to compare. Examples must be vocabulary of the same stage.
 # All draft_ai: to be checked by a French teacher before release.

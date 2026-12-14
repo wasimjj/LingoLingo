@@ -1,0 +1,62 @@
+# Pronunciation guides for PERSIAN speakers learning French, written in Persian script. Level 1 trial.
+# Drafted by AI, not yet checked by a native Persian speaker or a French teacher. Missing entries fall back to English.
+# Syllables are separated by "-". French puts a light stress on the last syllable, so it is not marked.
+general:
+  stress: >-
+    فرانسوی تکیه قوی روی کلمه ندارد. هجاها را هم‌اندازه بگویید و هجای آخر کلمه یا جمله را کمی کشیده‌تر و محکم‌تر.
+    هجاها با "-" از هم جدا شده‌اند.
+  symbols:
+    ژ: 'مثل «ژ» در «ژاله»'
+    غ: 'حرف r فرانسوی: «غ» نرم از ته گلو، نه «ر» فارسی'
+    یُو: 'حرف u فرانسوی: «ای» بگویید و لب‌ها را مثل «او» گرد کنید'
+    اُ: 'صدای کوتاه و شل، نزدیک به ضمه (حرف e در je و le)'
+    ن: 'آخر هجا: صدای خیشومی؛ هوا را از بینی بدهید و «ن» را کامل نگویید'
+  silent_letters: حرف‌های آخر کلمه معمولاً خوانده نمی‌شوند (salut، vous، et، anglais)، جز اغلب c، r، f و l.
+  liaison: حرف بی‌صدای آخر کلمه وقتی کلمه بعدی با واکه شروع شود خوانده می‌شود (vous‿êtes → وو-زِت).
+entries:
+  fr.v.bonjour: {respelling: بون-ژوغ}
+  fr.v.salut: {respelling: سا-لیُو, stress: t خوانده نمی‌شود.}
+  fr.v.bonsoir: {respelling: بون-سواغ}
+  fr.v.au-revoir: {respelling: او غُ-ووآغ, stress: در گفتار تند اغلب «او-ووآغ» شنیده می‌شود.}
+  fr.v.a-bientot: {respelling: آ بیَن-تو}
+  fr.v.bonne-journee: {respelling: بُن ژوغ-نه}
+  fr.v.merci: {respelling: مِغ-سی}
+  fr.v.merci-beaucoup: {respelling: مِغ-سی بو-کو}
+  fr.v.s-il-vous-plait: {respelling: سیل وو پْلِه}
+  fr.v.s-il-te-plait: {respelling: سیل تُ پْلِه}
+  fr.v.de-rien: {respelling: دُ غیَن}
+  fr.v.pardon: {respelling: پاغ-دون}
+  fr.v.excusez-moi: {respelling: اِکس-کیُو-زه-موآ}
+  fr.v.oui: {respelling: وی}
+  fr.v.non: {respelling: نون}
+  fr.v.madame: {respelling: ما-دام}
+  fr.v.monsieur: {respelling: مُ-سیُو, stress: هجای اول "mon" نوشته می‌شود ولی «مُ» خوانده می‌شود.}
+  fr.v.je-m-appelle: {respelling: ژُ ما-پِل}
+  fr.v.enchante: {respelling: آن-شان-ته}
+  fr.v.je-suis: {respelling: ژُ سوئی, stress: '"ui": u سریع به «ای» می‌لغزد.'}
+  fr.v.tu-es: {respelling: تیُو اِ}
+  fr.v.vous-etes: {respelling: وو زِت, stress: liaison؛ s در vous اینجا «ز» خوانده می‌شود.}
+  fr.v.et: {respelling: اِ}
+  fr.v.aussi: {respelling: او-سی}
+  fr.v.un-ami: {respelling: اَن نا-می, stress: liaison؛ n در un به کلمه بعد می‌چسبد.}
+  fr.v.une-amie: {respelling: یُون نا-می}
+  fr.v.le-prenom: {respelling: لُ پْره-نون}
+  fr.v.le-nom: {respelling: لُ نون}
+  fr.v.ca-va: {respelling: سا وا}
+  fr.v.bien: {respelling: بیَن}
+  fr.v.tres-bien: {respelling: تْغِه بیَن}
+  fr.v.pas-mal: {respelling: پا مال}
+  fr.v.mal: {respelling: مال}
+  fr.v.fatigue: {respelling: فا-تی-گه}
+  fr.v.je-ne-comprends-pas: {respelling: ژُ نُ کون-پْغان پا}
+  fr.v.repetez: {respelling: غه-په-ته}
+  fr.v.lentement: {respelling: لانت-مان}
+  fr.v.un-peu: {respelling: اَن پُو, stress: در peu لب‌ها را گرد کنید و «ا» بگویید.}
+  fr.v.d-accord: {respelling: دا-کوغ}
+  fr.v.je-parle: {respelling: ژُ پاغل}
+  fr.v.anglais: {respelling: آن-گْلِه}
+  fr.v.francais: {respelling: فْغان-سِه}
+  fr.v.un: {respelling: اَن}
+  fr.v.aujourd-hui: {respelling: او-ژوغ-دوئی}
+  fr.v.mon: {respelling: مون}
+  fr.v.le-cafe: {respelling: لُ کا-فه}

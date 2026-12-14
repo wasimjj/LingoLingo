@@ -1,0 +1,55 @@
+# Arabic (Modern Standard) texts for the French course structure. Level 1 trial: drafted by AI, not yet reviewed by a native speaker.
+# Anything not translated here is shown in English (test builds only; Arabic does not ship until complete).
+fr:
+  title: الفرنسية
+  description: تعلّم الفرنسية التي يتحدثها الناس فعلًا، من التحية الأولى إلى المحادثات اليومية.
+fr.s01:
+  title: مبتدئ تمامًا
+  description: الأصوات والتحيات والأرقام وأساسيات الحياة اليومية.
+fr.s02:
+  title: أسس المبتدئين
+  description: تحدّث عن الماضي والمستقبل، وتنقّل، وحلّ مشكلات بسيطة.
+
+fr.l01:
+  title: Bonjour!
+  description: حيِّ الناس، وعرّف بنفسك، واجتز محادثتك الأولى.
+  goals:
+    - {id: g1, review: draft_ai, text: "إلقاء التحية والوداع بأسلوب رسمي أو غير رسمي"}
+    - {id: g2, review: draft_ai, text: "قول اسمك والسؤال عن اسم شخص آخر"}
+    - {id: g3, review: draft_ai, text: "قول كيف حالك، وطلب الإعادة أو التحدث ببطء"}
+fr.l01.u1:
+  title: مرحبًا ومع السلامة
+  description: التحيات والشكر والكلمات المهذبة.
+  tip: في الفرنسية كلمتان لـ"أنت". استخدم "vous" مع الغرباء والكبار الذين لا تعرفهم، و"tu" مع الأصدقاء والأطفال.
+  goals:
+    - {id: g1, review: draft_ai, text: "إلقاء التحية والوداع بأسلوب رسمي أو غير رسمي"}
+    - {id: g2, review: draft_ai, text: "قول من فضلك وشكرًا وعفوًا"}
+fr.l01.u1.k1: {title: "قول مرحبًا"}
+fr.l01.u1.k2: {title: "من فضلك وشكرًا"}
+fr.l01.u1.k3: {title: "عفوًا"}
+fr.l01.u1.k4: {title: "استمع وتعرّف"}
+fr.l01.u1.k5: {title: "مراجعة"}
+fr.l01.u2:
+  title: من أنت؟
+  description: الأسماء والتعارف وفعل "يكون".
+  tip: في الأسئلة، ترفع الفرنسية صوتها غالبًا في آخر الجملة، مثل "Vous parlez anglais ?"
+  goals:
+    - {id: g1, review: draft_ai, text: "قول اسمك والسؤال عن اسم شخص آخر"}
+    - {id: g2, review: draft_ai, text: "قول من أنت باستخدام je suis، وتقديم صديق"}
+fr.l01.u2.k1: {title: "اسمي…"}
+fr.l01.u2.k2: {title: "أنا، أنت"}
+fr.l01.u2.k3: {title: "أصدقاء"}
+fr.l01.u2.k4: {title: "عرّف بنفسك"}
+fr.l01.u2.k5: {title: "مراجعة"}
+fr.l01.u3:
+  title: كيف حالك؟
+  description: المشاعر والعبارات التي تنقذ المحادثة.
+  tip: '"ne … pas" تحيط بالفعل لتجعله منفيًا: je ne comprends pas (لا أفهم).'
+  goals:
+    - {id: g1, review: draft_ai, text: "قول كيف حالك والسؤال عن حال شخص آخر"}
+    - {id: g2, review: draft_ai, text: "قول إنك لا تفهم، وطلب الإعادة أو التحدث ببطء"}
+fr.l01.u3.k1: {title: "كيف حالك؟"}
+fr.l01.u3.k2: {title: "النجدة! أعد من فضلك"}
+fr.l01.u3.k3: {title: "اللغات"}
+fr.l01.u3.k4: {title: "تكلّم"}
+fr.l01.u3.k5: {title: "مراجعة"}

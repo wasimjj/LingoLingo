@@ -1,0 +1,43 @@
+id: fr.l06
+ordinal: 6
+stage: 2
+cefr: A2.1
+units:
+  - id: fr.l06.u1
+    grammar: [fr.g.reflexive-verbs, fr.g.present-er]
+    lessons:
+      - {id: fr.l06.u1.k1, kind: learn, vocab: [fr.v.je-me-reveille, fr.v.je-me-leve, fr.v.tot, fr.v.je-me-douche, fr.v.je-m-habille, fr.v.le-petit-dejeuner],
+         sentences: [fr.s.je-me-reveille-a-sept-heures, fr.s.je-me-leve-tot, fr.s.je-me-douche-et-je-m-habille, fr.s.je-prends-le-petit-dejeuner]}
+      - {id: fr.l06.u1.k2, kind: learn, vocab: [fr.v.je-travaille, fr.v.je-commence, fr.v.je-finis, fr.v.je-rentre, fr.v.tard, fr.v.je-me-couche],
+         sentences: [fr.s.je-commence-a-neuf-heures, fr.s.je-finis-a-six-heures, fr.s.je-rentre-tard, fr.s.je-me-couche-a-onze-heures, fr.s.tu-travailles-aujourd-hui]}
+      - {id: fr.l06.u1.k3, kind: listening}
+      - {id: fr.l06.u1.k4, kind: checkpoint}
+  - id: fr.l06.u2
+    grammar: [fr.g.frequency]
+    lessons:
+      - {id: fr.l06.u2.k1, kind: learn, vocab: [fr.v.toujours, fr.v.souvent, fr.v.parfois, fr.v.jamais, fr.v.tous-les-jours],
+         sentences: [fr.s.je-bois-toujours-du-cafe, fr.s.je-vais-souvent-au-marche, fr.s.parfois-je-prends-le-bus, fr.s.je-ne-mange-jamais-de-viande, fr.s.je-travaille-tous-les-jours]}
+      - {id: fr.l06.u2.k2, kind: learn, vocab: [fr.v.le-week-end, fr.v.une-fois-par-semaine, fr.v.d-habitude, fr.v.tard],
+         sentences: [fr.s.le-week-end-je-me-leve-tard, fr.s.je-fais-les-courses-une-fois-par-semaine, fr.s.d-habitude-je-rentre-a-pied, fr.s.vous-travaillez-le-week-end]}
+      - {id: fr.l06.u2.k3, kind: speaking, sentences: [fr.s.je-me-leve-tot, fr.s.je-travaille-tous-les-jours, fr.s.je-ne-mange-jamais-de-viande, fr.s.le-week-end-je-me-leve-tard]}
+      - {id: fr.l06.u2.k4, kind: checkpoint}
+  - id: fr.l06.u3
+    grammar: [fr.g.faire-jouer]
+    lessons:
+      - {id: fr.l06.u3.k1, kind: learn, vocab: [fr.v.le-sport, fr.v.faire-du-sport, fr.v.jouer, fr.v.le-foot, fr.v.la-natation],
+         sentences: [fr.s.je-fais-du-sport-le-samedi, fr.s.je-joue-au-foot-avec-mes-amis, fr.s.elle-fait-de-la-natation, fr.s.tu-aimes-le-sport]}
+      - {id: fr.l06.u3.k2, kind: learn, vocab: [fr.v.lire, fr.v.le-livre, fr.v.regarder, fr.v.la-tele, fr.v.ecouter, fr.v.la-musique, fr.v.le-cinema],
+         sentences: [fr.s.j-aime-lire-le-soir, fr.s.je-lis-un-livre, fr.s.je-regarde-la-tele-avec-ma-famille, fr.s.j-ecoute-de-la-musique-dans-le-bus, fr.s.on-va-au-cinema-ce-soir]}
+      - {id: fr.l06.u3.k3, kind: review}
+      - {id: fr.l06.u3.k4, kind: checkpoint}
+  - id: fr.l06.u4
+    grammar: [fr.g.weather, fr.g.futur-proche]
+    lessons:
+      - {id: fr.l06.u4.k1, kind: learn, vocab: [fr.v.quel-temps-fait-il, fr.v.il-fait-beau, fr.v.il-pleut, fr.v.il-fait-froid, fr.v.il-fait-chaud, fr.v.il-neige, fr.v.l-ete, fr.v.l-hiver],
+         sentences: [fr.s.quel-temps-fait-il-aujourd-hui, fr.s.il-fait-beau-aujourd-hui, fr.s.il-pleut-je-reste-a-la-maison, fr.s.en-hiver-il-fait-froid, fr.s.en-ete-il-fait-chaud, fr.s.il-neige-ce-matin]}
+      - {id: fr.l06.u4.k2, kind: learn, vocab: [fr.v.ce-week-end, fr.v.la-semaine-prochaine, fr.v.on-va, fr.v.visiter],
+         sentences: [fr.s.ce-week-end-je-vais-visiter-paris, fr.s.demain-il-va-pleuvoir, fr.s.on-va-jouer-au-foot, fr.s.la-semaine-prochaine-je-vais-travailler, fr.s.qu-est-ce-que-tu-vas-faire]}
+      - {id: fr.l06.u4.k3, kind: speaking, sentences: [fr.s.quel-temps-fait-il-aujourd-hui, fr.s.il-pleut-je-reste-a-la-maison, fr.s.qu-est-ce-que-tu-vas-faire, fr.s.ce-week-end-je-vais-visiter-paris]}
+      - {id: fr.l06.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

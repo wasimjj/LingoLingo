@@ -1,0 +1,45 @@
+# Level 6: daily routine, how often, free time, weather and plans. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.je-me-reveille, text: je me réveille, pos: expression, ipa: ʒə.mə.ʁe.vɛj, syllables: [je, me, ré, veille], stress: 3, emoji: "🥱", examples: [fr.s.je-me-reveille-a-sept-heures], related: [fr.v.je-me-leve]}
+- {id: fr.v.je-me-leve, text: je me lève, pos: expression, ipa: ʒə.mə.lɛv, syllables: [je, me, lève], stress: 2, emoji: "🛏️", examples: [fr.s.je-me-leve-tot], related: [fr.v.je-me-couche]}
+- {id: fr.v.je-me-douche, text: je me douche, pos: expression, ipa: ʒə.mə.duʃ, syllables: [je, me, douche], stress: 2, emoji: "🚿", examples: [fr.s.je-me-douche-et-je-m-habille]}
+- {id: fr.v.je-m-habille, text: je m'habille, pos: expression, ipa: ʒə.ma.bij, syllables: [je, m'ha, bille], stress: 2, emoji: "👕", examples: [fr.s.je-me-douche-et-je-m-habille]}
+- {id: fr.v.le-petit-dejeuner, text: le petit-déjeuner, pos: noun, gender: m, plural: les petits-déjeuners, ipa: lə.pə.ti.de.ʒœ.ne, syllables: [le, pe, tit, dé, jeu, ner], stress: 5, emoji: "🍳", examples: [fr.s.je-prends-le-petit-dejeuner]}
+- {id: fr.v.tot, text: tôt, pos: adverb, ipa: to, syllables: [tôt], stress: 0, examples: [fr.s.je-me-leve-tot], related: [fr.v.tard]}
+- {id: fr.v.je-travaille, text: je travaille, pos: expression, ipa: ʒə.tʁa.vaj, syllables: [je, tra, vaille], stress: 2, emoji: "💼", examples: [fr.s.je-travaille-tous-les-jours, fr.s.tu-travailles-aujourd-hui]}
+- {id: fr.v.je-commence, text: je commence, pos: expression, ipa: ʒə.kɔ.mɑ̃s, syllables: [je, co, mmence], stress: 2, emoji: "▶️", examples: [fr.s.je-commence-a-neuf-heures], related: [fr.v.je-finis]}
+- {id: fr.v.je-finis, text: je finis, pos: expression, ipa: ʒə.fi.ni, syllables: [je, fi, nis], stress: 2, emoji: "🏁", examples: [fr.s.je-finis-a-six-heures], related: [fr.v.je-commence]}
+- {id: fr.v.je-rentre, text: je rentre, pos: expression, ipa: ʒə.ʁɑ̃tʁ, syllables: [je, rentre], stress: 1, emoji: "🏠", examples: [fr.s.je-rentre-tard]}
+- {id: fr.v.je-me-couche, text: je me couche, pos: expression, ipa: ʒə.mə.kuʃ, syllables: [je, me, couche], stress: 2, emoji: "😴", examples: [fr.s.je-me-couche-a-onze-heures], related: [fr.v.je-me-leve]}
+- {id: fr.v.tard, text: tard, pos: adverb, ipa: taʁ, syllables: [tard], stress: 0, examples: [fr.s.je-rentre-tard, fr.s.le-week-end-je-me-leve-tard], related: [fr.v.tot]}
+- {id: fr.v.toujours, text: toujours, pos: adverb, ipa: tu.ʒuʁ, syllables: [tou, jours], stress: 1, examples: [fr.s.je-bois-toujours-du-cafe], related: [fr.v.jamais]}
+- {id: fr.v.souvent, text: souvent, pos: adverb, ipa: su.vɑ̃, syllables: [sou, vent], stress: 1, examples: [fr.s.je-vais-souvent-au-marche], related: [fr.v.parfois]}
+- {id: fr.v.parfois, text: parfois, pos: adverb, ipa: paʁ.fwa, syllables: [par, fois], stress: 1, examples: [fr.s.parfois-je-prends-le-bus], related: [fr.v.souvent]}
+- {id: fr.v.jamais, text: jamais, pos: adverb, ipa: ʒa.mɛ, syllables: [ja, mais], stress: 1, examples: [fr.s.je-ne-mange-jamais-de-viande], related: [fr.v.toujours]}
+- {id: fr.v.tous-les-jours, text: tous les jours, pos: expression, ipa: tu.le.ʒuʁ, syllables: [tous, les, jours], stress: 2, examples: [fr.s.je-travaille-tous-les-jours]}
+- {id: fr.v.le-week-end, text: le week-end, pos: noun, gender: m, plural: les week-ends, ipa: lə.wi.kɛnd, syllables: [le, week, end], stress: 2, emoji: "🎉", examples: [fr.s.le-week-end-je-me-leve-tard, fr.s.vous-travaillez-le-week-end]}
+- {id: fr.v.une-fois-par-semaine, text: une fois par semaine, pos: expression, ipa: yn.fwa.paʁ.sə.mɛn, syllables: [une, fois, par, se, maine], stress: 4, examples: [fr.s.je-fais-les-courses-une-fois-par-semaine]}
+- {id: fr.v.d-habitude, text: d'habitude, pos: adverb, ipa: da.bi.tyd, syllables: [d'ha, bi, tude], stress: 2, examples: [fr.s.d-habitude-je-rentre-a-pied]}
+- {id: fr.v.le-sport, text: le sport, pos: noun, gender: m, plural: les sports, ipa: lə.spɔʁ, syllables: [le, sport], stress: 1, emoji: "🏃", examples: [fr.s.tu-aimes-le-sport], related: [fr.v.faire-du-sport]}
+- {id: fr.v.faire-du-sport, text: faire du sport, pos: expression, ipa: fɛʁ.dy.spɔʁ, syllables: [faire, du, sport], stress: 2, emoji: "🏋️", examples: [fr.s.je-fais-du-sport-le-samedi], related: [fr.v.le-sport]}
+- {id: fr.v.jouer, text: jouer, pos: verb, ipa: ʒwe, syllables: [jouer], stress: 0, emoji: "🎲", examples: [fr.s.je-joue-au-foot-avec-mes-amis, fr.s.on-va-jouer-au-foot]}
+- {id: fr.v.le-foot, text: le foot, pos: noun, gender: m, register: informal, ipa: lə.fut, syllables: [le, foot], stress: 1, emoji: "⚽", examples: [fr.s.je-joue-au-foot-avec-mes-amis]}
+- {id: fr.v.la-natation, text: la natation, pos: noun, gender: f, ipa: la.na.ta.sjɔ̃, syllables: [la, na, ta, tion], stress: 3, emoji: "🏊", examples: [fr.s.elle-fait-de-la-natation]}
+- {id: fr.v.lire, text: lire, pos: verb, ipa: liʁ, syllables: [lire], stress: 0, emoji: "📖", examples: [fr.s.j-aime-lire-le-soir, fr.s.je-lis-un-livre], related: [fr.v.le-livre]}
+- {id: fr.v.le-livre, text: le livre, pos: noun, gender: m, plural: les livres, ipa: lə.livʁ, syllables: [le, livre], stress: 1, emoji: "📚", examples: [fr.s.je-lis-un-livre], related: [fr.v.lire]}
+- {id: fr.v.regarder, text: regarder, pos: verb, ipa: ʁə.ɡaʁ.de, syllables: [re, gar, der], stress: 2, emoji: "👀", examples: [fr.s.je-regarde-la-tele-avec-ma-famille]}
+- {id: fr.v.la-tele, text: la télé, pos: noun, gender: f, register: informal, ipa: la.te.le, syllables: [la, té, lé], stress: 2, emoji: "📺", examples: [fr.s.je-regarde-la-tele-avec-ma-famille]}
+- {id: fr.v.ecouter, text: écouter, pos: verb, ipa: e.ku.te, syllables: [é, cou, ter], stress: 2, emoji: "🎧", examples: [fr.s.j-ecoute-de-la-musique-dans-le-bus]}
+- {id: fr.v.la-musique, text: la musique, pos: noun, gender: f, ipa: la.my.zik, syllables: [la, mu, sique], stress: 2, emoji: "🎵", examples: [fr.s.j-ecoute-de-la-musique-dans-le-bus]}
+- {id: fr.v.le-cinema, text: le cinéma, pos: noun, gender: m, plural: les cinémas, ipa: lə.si.ne.ma, syllables: [le, ci, né, ma], stress: 3, emoji: "🎬", examples: [fr.s.on-va-au-cinema-ce-soir]}
+- {id: fr.v.quel-temps-fait-il, text: quel temps fait-il, pos: expression, ipa: kɛl.tɑ̃.fɛ.til, syllables: [quel, temps, fait, il], stress: 3, examples: [fr.s.quel-temps-fait-il-aujourd-hui]}
+- {id: fr.v.il-fait-beau, text: il fait beau, pos: expression, ipa: il.fɛ.bo, syllables: [il, fait, beau], stress: 2, emoji: "☀️", examples: [fr.s.il-fait-beau-aujourd-hui], related: [fr.v.il-pleut]}
+- {id: fr.v.il-pleut, text: il pleut, pos: expression, ipa: il.plø, syllables: [il, pleut], stress: 1, emoji: "🌧️", examples: [fr.s.il-pleut-je-reste-a-la-maison], related: [fr.v.il-fait-beau]}
+- {id: fr.v.il-fait-froid, text: il fait froid, pos: expression, ipa: il.fɛ.fʁwa, syllables: [il, fait, froid], stress: 2, emoji: "🥶", examples: [fr.s.en-hiver-il-fait-froid], related: [fr.v.il-fait-chaud]}
+- {id: fr.v.il-fait-chaud, text: il fait chaud, pos: expression, ipa: il.fɛ.ʃo, syllables: [il, fait, chaud], stress: 2, emoji: "🥵", examples: [fr.s.en-ete-il-fait-chaud], related: [fr.v.il-fait-froid]}
+- {id: fr.v.il-neige, text: il neige, pos: expression, ipa: il.nɛʒ, syllables: [il, neige], stress: 1, emoji: "❄️", examples: [fr.s.il-neige-ce-matin]}
+- {id: fr.v.l-ete, text: l'été, pos: noun, gender: m, plural: les étés, ipa: le.te, syllables: [l'é, té], stress: 1, emoji: "🏖️", examples: [fr.s.en-ete-il-fait-chaud], related: [fr.v.l-hiver]}
+- {id: fr.v.l-hiver, text: l'hiver, pos: noun, gender: m, plural: les hivers, ipa: li.vɛʁ, syllables: [l'hi, ver], stress: 1, emoji: "⛄", examples: [fr.s.en-hiver-il-fait-froid], related: [fr.v.l-ete]}
+- {id: fr.v.ce-week-end, text: ce week-end, pos: expression, ipa: sə.wi.kɛnd, syllables: [ce, week, end], stress: 2, examples: [fr.s.ce-week-end-je-vais-visiter-paris], related: [fr.v.le-week-end]}
+- {id: fr.v.la-semaine-prochaine, text: la semaine prochaine, pos: expression, ipa: la.sə.mɛn.pʁɔ.ʃɛn, syllables: [la, se, maine, pro, chaine], stress: 4, examples: [fr.s.la-semaine-prochaine-je-vais-travailler]}
+- {id: fr.v.on-va, text: on va, pos: expression, ipa: ɔ̃.va, syllables: [on, va], stress: 1, examples: [fr.s.on-va-au-cinema-ce-soir, fr.s.on-va-jouer-au-foot], related: [fr.v.je-vais]}
+- {id: fr.v.visiter, text: visiter, pos: verb, ipa: vi.zi.te, syllables: [vi, si, ter], stress: 2, emoji: "🏛️", examples: [fr.s.ce-week-end-je-vais-visiter-paris]}

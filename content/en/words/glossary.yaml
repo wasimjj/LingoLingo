@@ -1,0 +1,37 @@
+# Small English words that are not taught as vocabulary, so a tap in any sentence can still explain them.
+# English only (forms, IPA, dictionary form); meanings are in i18n/<lang>/words.yaml. Drafted by AI: not yet reviewed.
+- {id: "en.w.a", text: "a", ipa: "ə", review: "draft_ai"}
+- {id: "en.w.are", text: "are", ipa: "ɑr", of: "be", review: "draft_ai"}
+- {id: "en.w.bye", text: "bye", ipa: "baɪ", review: "draft_ai"}
+- {id: "en.w.can", text: "can", ipa: "kæn", review: "draft_ai"}
+- {id: "en.w.could", text: "could", ipa: "kʊd", of: "can", review: "draft_ai"}
+- {id: "en.w.do", text: "do", ipa: "du", review: "draft_ai"}
+- {id: "en.w.have", text: "have", ipa: "hæv", review: "draft_ai"}
+- {id: "en.w.i", text: "I", ipa: "aɪ", review: "draft_ai"}
+- {id: "en.w.i-m", text: "I'm", ipa: "aɪm", of: "I am", review: "draft_ai"}
+- {id: "en.w.me", text: "me", ipa: "mi", review: "draft_ai"}
+- {id: "en.w.more", text: "more", ipa: "mɔr", review: "draft_ai"}
+- {id: "en.w.my", text: "my", ipa: "maɪ", review: "draft_ai"}
+- {id: "en.w.okay", text: "okay", ipa: "ˌoʊ.ˈkeɪ", of: "OK", review: "draft_ai"}
+- {id: "en.w.one", text: "one", ipa: "wʌn", review: "draft_ai"}
+- {id: "en.w.pleased", text: "pleased", ipa: "plizd", review: "draft_ai"}
+- {id: "en.w.this", text: "this", ipa: "ðɪs", review: "draft_ai"}
+- {id: "en.w.today", text: "today", ipa: "tə.ˈdeɪ", review: "draft_ai"}
+- {id: "en.w.what", text: "what", ipa: "wʌt", review: "draft_ai"}
+- {id: "en.w.what-s", text: "what's", ipa: "wʌts", of: "what is", review: "draft_ai"}
+- {id: "en.w.you-re", text: "you're", ipa: "jʊr", of: "you are", review: "draft_ai"}
+- {id: "en.w.your", text: "your", ipa: "jʊr", review: "draft_ai"}
+- {id: "en.w.coffee", text: "coffee", ipa: "ˈkɔ.fi", review: "draft_ai"}
+- {id: "en.w.day", text: "day", ipa: "deɪ", review: "draft_ai"}
+- {id: "en.w.good", text: "good", ipa: "ɡʊd", review: "draft_ai"}
+- {id: "en.w.is", text: "is", ipa: "ɪz", of: "be", review: "draft_ai"}
+- {id: "en.w.meet", text: "meet", ipa: "mit", review: "draft_ai"}
+- {id: "en.w.name", text: "name", ipa: "neɪm", review: "draft_ai"}
+- {id: "en.w.name-s", text: "name's", ipa: "neɪmz", of: "name is", review: "draft_ai"}
+- {id: "en.w.not", text: "not", ipa: "nɑt", review: "draft_ai"}
+- {id: "en.w.speak", text: "speak", ipa: "spik", review: "draft_ai"}
+- {id: "en.w.that", text: "that", ipa: "ðæt", review: "draft_ai"}
+- {id: "en.w.to", text: "to", ipa: "tu", review: "draft_ai"}
+- {id: "en.w.understand", text: "understand", ipa: "ʌn.dɚ.ˈstænd", review: "draft_ai"}
+- {id: "en.w.welcome", text: "welcome", ipa: "ˈwɛl.kəm", review: "draft_ai"}
+- {id: "en.w.you", text: "you", ipa: "ju", review: "draft_ai"}

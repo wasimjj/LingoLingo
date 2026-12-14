@@ -1,0 +1,5 @@
+# Grammar topics: structure and example sentences only. Explanations live in i18n/<lang>/grammar.yaml.
+- {id: en.g.one-you, cefr: Pre-A1, examples: [en.s.what-s-your-name, en.s.a-coffee-please, en.s.good-morning-mr-brown]}
+- {id: en.g.be-singular, cefr: Pre-A1, examples: [en.s.i-m-sam, en.s.you-are-my-friend, en.s.are-you-mrs-diallo]}
+- {id: en.g.questions, cefr: Pre-A1, examples: [en.s.are-you-mrs-diallo, en.s.do-you-speak-french, en.s.what-s-your-name]}
+- {id: en.g.dont, cefr: Pre-A1, examples: [en.s.i-don-t-understand]}

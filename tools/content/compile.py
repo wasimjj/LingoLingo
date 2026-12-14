@@ -413,8 +413,12 @@ class Course:
                     rep.err(self.where(f"i18n/{lang}"), f"'{iid}': gloss must be a non-empty list of strings")
         for lang in sorted(shipping | set(self.overlays)):
             missing = self.missing_for(lang)
-            for iid, f in missing:
-                (rep.err if lang in shipping else rep.warn)(f"{self.id}/{lang}", f"'{iid}' has no '{f}'")
+            if lang in shipping:
+                for iid, f in missing:
+                    rep.err(f"{self.id}/{lang}", f"'{iid}' has no '{f}'")
+            elif missing:  # a language still being translated: one line, not one per text
+                rep.warn(f"{self.id}/{lang}", f"{len(missing)} texts not translated yet, shown in {self.meta['explain_langs'][0]} "
+                                              f"(coverage {self.coverage(lang) * 100:.1f}%)")
             entries = self.pron.get(lang, {}).get("entries", {})
             for vid in entries:
                 if vid not in self.vocab:
@@ -474,6 +478,13 @@ class Course:
     def build_packs(self, lang: str) -> list[tuple[str, dict]]:
         ov = self.overlays.get(lang, {})
         pron = self.pron.get(lang, {"general": {}, "entries": {}})
+        base = self.meta["explain_langs"][0]
+        if lang not in self.meta["explain_langs"]:
+            # A language still being translated: untranslated items show the shipping language's text (the pack stays
+            # incomplete, so only test builds offer it). An item with any translation uses only its own fields.
+            ov = {**self.overlays.get(base, {}), **ov}
+            bp = self.pron.get(base, {})
+            pron = {k: pron.get(k) or bp.get(k) for k in ("general", "sounds")} | {"entries": {**bp.get("entries", {}), **pron.get("entries", {})}}
         t = lambda iid, f, default=None: ov.get(iid, {}).get(f, default)  # noqa: E731
         reg = self.registry[self.meta["target"]]
         complete = not self.missing_for(lang)

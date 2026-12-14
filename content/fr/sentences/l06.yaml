@@ -1,0 +1,39 @@
+# Level 6 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.je-me-reveille-a-sept-heures, text: "Je me réveille à sept heures.", alt: ["Je me réveille à 7 heures.", "Je me réveille à 7 h."]}
+- {id: fr.s.je-me-leve-tot, text: "Je me lève tôt le matin."}
+- {id: fr.s.je-me-douche-et-je-m-habille, text: "Je me douche et je m'habille."}
+- {id: fr.s.je-prends-le-petit-dejeuner, text: "Je prends le petit-déjeuner à huit heures.", alt: ["Je prends le petit-déjeuner à 8 heures.", "Je prends le petit-déjeuner à 8 h."]}
+- {id: fr.s.je-commence-a-neuf-heures, text: "Je commence le travail à neuf heures.", alt: ["Je commence le travail à 9 heures.", "Je commence le travail à 9 h."]}
+- {id: fr.s.je-finis-a-six-heures, text: "Je finis à six heures.", alt: ["Je finis à 6 heures.", "Je finis à 6 h."]}
+- {id: fr.s.je-rentre-tard, text: "Le soir, je rentre tard."}
+- {id: fr.s.je-me-couche-a-onze-heures, text: "Je me couche à onze heures.", alt: ["Je me couche à 11 heures.", "Je me couche à 11 h."]}
+- {id: fr.s.tu-travailles-aujourd-hui, text: "Tu travailles aujourd'hui ?", alt: ["Est-ce que tu travailles aujourd'hui ?"]}
+- {id: fr.s.je-bois-toujours-du-cafe, text: "Je bois toujours du café le matin."}
+- {id: fr.s.je-vais-souvent-au-marche, text: "Je vais souvent au marché."}
+- {id: fr.s.parfois-je-prends-le-bus, text: "Parfois, je prends le bus.", alt: ["Je prends parfois le bus."]}
+- {id: fr.s.je-ne-mange-jamais-de-viande, text: "Je ne mange jamais de viande."}
+- {id: fr.s.je-travaille-tous-les-jours, text: "Je travaille tous les jours."}
+- {id: fr.s.le-week-end-je-me-leve-tard, text: "Le week-end, je me lève tard."}
+- {id: fr.s.je-fais-les-courses-une-fois-par-semaine, text: "Je fais les courses une fois par semaine."}
+- {id: fr.s.d-habitude-je-rentre-a-pied, text: "D'habitude, je rentre à pied."}
+- {id: fr.s.vous-travaillez-le-week-end, text: "Vous travaillez le week-end ?", alt: ["Est-ce que vous travaillez le week-end ?"]}
+- {id: fr.s.je-fais-du-sport-le-samedi, text: "Je fais du sport le samedi."}
+- {id: fr.s.je-joue-au-foot-avec-mes-amis, text: "Je joue au foot avec mes amis.", alt: ["Je joue au football avec mes amis."]}
+- {id: fr.s.elle-fait-de-la-natation, text: "Elle fait de la natation."}
+- {id: fr.s.tu-aimes-le-sport, text: "Tu aimes le sport ?", alt: ["Est-ce que tu aimes le sport ?"]}
+- {id: fr.s.j-aime-lire-le-soir, text: "J'aime lire le soir."}
+- {id: fr.s.je-lis-un-livre, text: "Je lis un livre."}
+- {id: fr.s.je-regarde-la-tele-avec-ma-famille, text: "Je regarde la télé avec ma famille."}
+- {id: fr.s.j-ecoute-de-la-musique-dans-le-bus, text: "J'écoute de la musique dans le bus."}
+- {id: fr.s.on-va-au-cinema-ce-soir, text: "On va au cinéma ce soir ?", alt: ["Est-ce qu'on va au cinéma ce soir ?"]}
+- {id: fr.s.quel-temps-fait-il-aujourd-hui, text: "Quel temps fait-il aujourd'hui ?", alt: ["Il fait quel temps aujourd'hui ?"]}
+- {id: fr.s.il-fait-beau-aujourd-hui, text: "Il fait beau aujourd'hui."}
+- {id: fr.s.il-pleut-je-reste-a-la-maison, text: "Il pleut, je reste à la maison."}
+- {id: fr.s.en-hiver-il-fait-froid, text: "En hiver, il fait froid."}
+- {id: fr.s.en-ete-il-fait-chaud, text: "En été, il fait chaud."}
+- {id: fr.s.il-neige-ce-matin, text: "Il neige ce matin."}
+- {id: fr.s.ce-week-end-je-vais-visiter-paris, text: "Ce week-end, je vais visiter Paris."}
+- {id: fr.s.demain-il-va-pleuvoir, text: "Demain, il va pleuvoir."}
+- {id: fr.s.on-va-jouer-au-foot, text: "On va jouer au foot samedi ?", alt: ["Est-ce qu'on va jouer au foot samedi ?"]}
+- {id: fr.s.la-semaine-prochaine-je-vais-travailler, text: "La semaine prochaine, je vais travailler à Lyon."}
+- {id: fr.s.qu-est-ce-que-tu-vas-faire, text: "Qu'est-ce que tu vas faire ce week-end ?", alt: ["Tu vas faire quoi ce week-end ?"]}

@@ -1,0 +1,43 @@
+id: fr.l07
+ordinal: 7
+stage: 2
+cefr: A2.1
+units:
+  - id: fr.l07.u1
+    grammar: [fr.g.passe-compose-avoir]
+    lessons:
+      - {id: fr.l07.u1.k1, kind: learn, vocab: [fr.v.hier, fr.v.hier-soir, fr.v.j-ai-mange, fr.v.j-ai-regarde, fr.v.j-ai-travaille, fr.v.toute-la-journee, fr.v.le-film],
+         sentences: [fr.s.hier-j-ai-travaille-toute-la-journee, fr.s.hier-soir-j-ai-regarde-un-film, fr.s.hier-j-ai-mange-une-salade]}
+      - {id: fr.l07.u1.k2, kind: learn, vocab: [fr.v.j-ai-ecoute, fr.v.j-ai-fini, fr.v.ce-matin, fr.v.le-restaurant],
+         sentences: [fr.s.ce-matin-j-ai-ecoute-de-la-musique, fr.s.j-ai-fini-le-travail-a-cinq-heures, fr.s.samedi-on-a-mange-au-restaurant, fr.s.tu-as-mange, fr.s.vous-avez-aime-le-film]}
+      - {id: fr.l07.u1.k3, kind: listening}
+      - {id: fr.l07.u1.k4, kind: checkpoint}
+  - id: fr.l07.u2
+    grammar: [fr.g.passe-compose-irregular]
+    lessons:
+      - {id: fr.l07.u2.k1, kind: learn, vocab: [fr.v.j-ai-fait, fr.v.j-ai-pris, fr.v.j-ai-bu, fr.v.j-ai-vu, fr.v.j-ai-lu],
+         sentences: [fr.s.samedi-j-ai-fait-les-courses, fr.s.j-ai-pris-le-train-pour-lyon, fr.s.ce-matin-j-ai-bu-un-the, fr.s.j-ai-vu-un-bon-film-au-cinema, fr.s.ce-week-end-j-ai-lu-un-livre]}
+      - {id: fr.l07.u2.k2, kind: learn, vocab: [fr.v.je-n-ai-pas, fr.v.la-semaine-derniere, fr.v.le-week-end-dernier, fr.v.il-y-a-deux-jours],
+         sentences: [fr.s.je-n-ai-pas-mange-ce-matin, fr.s.je-n-ai-pas-vu-le-film, fr.s.la-semaine-derniere-j-ai-travaille-a-lyon, fr.s.le-week-end-dernier-j-ai-fait-du-sport, fr.s.il-y-a-deux-jours-j-ai-pris-le-bus, fr.s.qu-est-ce-que-tu-as-fait-hier]}
+      - {id: fr.l07.u2.k3, kind: speaking, sentences: [fr.s.qu-est-ce-que-tu-as-fait-hier, fr.s.samedi-j-ai-fait-les-courses, fr.s.je-n-ai-pas-mange-ce-matin, fr.s.le-week-end-dernier-j-ai-fait-du-sport]}
+      - {id: fr.l07.u2.k4, kind: checkpoint}
+  - id: fr.l07.u3
+    grammar: [fr.g.passe-compose-etre]
+    lessons:
+      - {id: fr.l07.u3.k1, kind: learn, vocab: [fr.v.je-suis-alle, fr.v.je-suis-parti, fr.v.je-suis-arrive, fr.v.je-suis-reste, fr.v.je-suis-rentre],
+         sentences: [fr.s.samedi-je-suis-alle-au-cinema, fr.s.je-suis-parti-a-huit-heures, fr.s.je-suis-arrive-en-retard, fr.s.dimanche-je-suis-reste-a-la-maison, fr.s.hier-soir-je-suis-rentre-tard]}
+      - {id: fr.l07.u3.k2, kind: learn, vocab: [fr.v.elle-est-allee, fr.v.la-plage, fr.v.en-vacances, fr.v.nous-sommes-alles],
+         sentences: [fr.s.elle-est-allee-a-la-plage, fr.s.il-est-parti-en-vacances, fr.s.tu-es-alle-ou-ce-week-end, fr.s.nous-sommes-alles-a-paris-en-train]}
+      - {id: fr.l07.u3.k3, kind: review}
+      - {id: fr.l07.u3.k4, kind: checkpoint}
+  - id: fr.l07.u4
+    grammar: [fr.g.sequence-words, fr.g.c-etait]
+    lessons:
+      - {id: fr.l07.u4.k1, kind: learn, vocab: [fr.v.d-abord, fr.v.ensuite, fr.v.apres, fr.v.enfin],
+         sentences: [fr.s.d-abord-j-ai-pris-le-petit-dejeuner, fr.s.ensuite-je-suis-alle-au-marche, fr.s.apres-on-a-joue-au-foot, fr.s.enfin-je-suis-rentre-a-la-maison]}
+      - {id: fr.l07.u4.k2, kind: learn, vocab: [fr.v.tu-as-passe, fr.v.c-etait, fr.v.genial, fr.v.ennuyeux],
+         sentences: [fr.s.tu-as-passe-un-bon-week-end, fr.s.oui-c-etait-super, fr.s.le-film-c-etait-genial, fr.s.non-c-etait-un-peu-ennuyeux, fr.s.c-etait-comment-tes-vacances]}
+      - {id: fr.l07.u4.k3, kind: speaking, sentences: [fr.s.tu-as-passe-un-bon-week-end, fr.s.oui-c-etait-super, fr.s.d-abord-j-ai-pris-le-petit-dejeuner, fr.s.enfin-je-suis-rentre-a-la-maison]}
+      - {id: fr.l07.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

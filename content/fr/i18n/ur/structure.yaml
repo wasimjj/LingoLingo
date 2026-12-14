@@ -1,0 +1,55 @@
+# Urdu texts for the French course structure. Level 1 trial: drafted by AI, not yet reviewed by a native speaker.
+# Anything not translated here is shown in English (test builds only; Urdu does not ship until complete).
+fr:
+  title: فرانسیسی
+  description: وہ فرانسیسی سیکھیں جو لوگ واقعی بولتے ہیں، پہلے سلام سے روزمرہ گفتگو تک۔
+fr.s01:
+  title: بالکل نئے سیکھنے والے
+  description: آوازیں، سلام، گنتی اور روزمرہ زندگی کی بنیادی باتیں۔
+fr.s02:
+  title: ابتدائی بنیادیں
+  description: ماضی اور مستقبل کی بات کریں، آنا جانا کریں، آسان مسائل حل کریں۔
+
+fr.l01:
+  title: Bonjour!
+  description: لوگوں کو سلام کریں، اپنا تعارف کرائیں اور اپنی پہلی گفتگو کر لیں۔
+  goals:
+    - {id: g1, review: draft_ai, text: "لوگوں کو رسمی یا بے تکلف انداز میں سلام اور خدا حافظ کہنا"}
+    - {id: g2, review: draft_ai, text: "اپنا نام بتانا اور کسی اور کا نام پوچھنا"}
+    - {id: g3, review: draft_ai, text: "بتانا کہ آپ کیسے ہیں، اور کسی سے دہرانے یا آہستہ بولنے کو کہنا"}
+fr.l01.u1:
+  title: سلام اور خدا حافظ
+  description: سلام، شکریہ اور شائستہ الفاظ۔
+  tip: فرانسیسی میں "آپ" کے لیے دو لفظ ہیں۔ اجنبیوں اور بڑوں کے لیے "vous" (آپ)، دوستوں اور بچوں کے لیے "tu" (تم)۔
+  goals:
+    - {id: g1, review: draft_ai, text: "لوگوں کو رسمی یا بے تکلف انداز میں سلام اور خدا حافظ کہنا"}
+    - {id: g2, review: draft_ai, text: "مہربانی، شکریہ اور معاف کیجیے کہنا"}
+fr.l01.u1.k1: {title: "سلام کہنا"}
+fr.l01.u1.k2: {title: "مہربانی اور شکریہ"}
+fr.l01.u1.k3: {title: "معاف کیجیے"}
+fr.l01.u1.k4: {title: "سنیں اور پہچانیں"}
+fr.l01.u1.k5: {title: "جانچ"}
+fr.l01.u2:
+  title: آپ کون ہیں؟
+  description: نام، تعارف اور "ہونا"۔
+  tip: سوال میں فرانسیسی اکثر جملے کے آخر میں آواز اونچی کر دیتی ہے، جیسے "Vous parlez anglais ?"
+  goals:
+    - {id: g1, review: draft_ai, text: "اپنا نام بتانا اور کسی اور کا نام پوچھنا"}
+    - {id: g2, review: draft_ai, text: "je suis سے بتانا کہ آپ کون ہیں، اور کسی دوست کا تعارف کرانا"}
+fr.l01.u2.k1: {title: "میرا نام…"}
+fr.l01.u2.k2: {title: "میں ہوں، تم ہو"}
+fr.l01.u2.k3: {title: "دوست"}
+fr.l01.u2.k4: {title: "اپنا تعارف کرائیں"}
+fr.l01.u2.k5: {title: "جانچ"}
+fr.l01.u3:
+  title: آپ کیسے ہیں؟
+  description: احساسات اور وہ جملے جو گفتگو بچا لیتے ہیں۔
+  tip: '"ne … pas" فعل کے دونوں طرف آ کر اسے منفی بناتا ہے: je ne comprends pas (میں نہیں سمجھا)۔'
+  goals:
+    - {id: g1, review: draft_ai, text: "بتانا کہ آپ کیسے ہیں اور کسی کا حال پوچھنا"}
+    - {id: g2, review: draft_ai, text: "کہنا کہ آپ نہیں سمجھے، اور کسی سے دہرانے یا آہستہ بولنے کو کہنا"}
+fr.l01.u3.k1: {title: "آپ کیسے ہیں؟"}
+fr.l01.u3.k2: {title: "مدد! پھر سے کہیں"}
+fr.l01.u3.k3: {title: "زبانیں"}
+fr.l01.u3.k4: {title: "بول کر دیکھیں"}
+fr.l01.u3.k5: {title: "جانچ"}

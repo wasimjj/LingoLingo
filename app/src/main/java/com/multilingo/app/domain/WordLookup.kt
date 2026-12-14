@@ -32,7 +32,7 @@ class WordLookup(vocab: Collection<VocabEntry>, words: Collection<WordEntry>) {
 
     private fun add(form: String, info: WordInfo, pos: String) {
         forms.putIfAbsent(key(form), info)
-        // "le prénom" is taught with its article; sentences also say "mon prénom".
+        // "le prénom" / "a friend" is taught with its article; sentences also say "mon prénom" / "my friend".
         if (pos == "noun") articles.find(key(form))?.let { forms.putIfAbsent(key(form).substring(it.range.last + 1), info) }
     }
 
@@ -64,7 +64,7 @@ class WordLookup(vocab: Collection<VocabEntry>, words: Collection<WordEntry>) {
     private companion object {
         val token = Regex("[\\p{L}\\p{M}\\d]+(?:['’\\-][\\p{L}\\p{M}\\d]+)*['’]?")
         val piece = Regex("[\\p{L}\\p{M}\\d]+['’]?")
-        val articles = Regex("^(?:le |la |les |un |une |des |l')")
-        fun key(s: String) = s.lowercase(Locale.ROOT).replace('’', '\'')
+        val articles = Regex("^(?:le |la |les |un |une |des |l'|a |an |the )")
+        fun key(s: String) = s.lowercase(Locale.ROOT).replace('’', '\'').trimEnd('.') // "Mr." is taught with its dot; sentence tokens have none
     }
 }

@@ -130,20 +130,21 @@ private fun Line(l: LevelView, onOpen: () -> Unit) {
         Text(stringResource(R.string.reward_level, l.number, l.level.title), style = SoftType.strong, color = if (later) c.muted else c.text)
         val units = plural(R.plurals.level_units, l.units.size, l.units.size)
         val lessons = plural(R.plurals.path_lessons, l.lessons, l.lessons)
+        val dot = stringResource(R.string.dot_separator)
         when (l.status) {
             StepStatus.DONE -> {
-                Text(stringResource(R.string.path_completed) + " · " + stringResource(R.string.path_percent_done, l.percent), style = SoftType.label, color = c.done)
-                Muted(if (l.lessonsLeft == 0) "$units · $lessons" else stringResource(R.string.course_unit_lessons, l.lessonsDone, l.lessons))
+                Text(stringResource(R.string.path_completed) + dot + stringResource(R.string.path_percent_done, l.percent), style = SoftType.label, color = c.done)
+                Muted(if (l.lessonsLeft == 0) "$units$dot$lessons" else stringResource(R.string.course_unit_lessons, l.lessonsDone, l.lessons))
             }
             StepStatus.OPEN -> {
-                Text(l.status.word() + " · " + stringResource(R.string.course_unit_lessons, l.lessonsDone, l.lessons), style = SoftType.label, color = c.accent)
+                Text(l.status.word() + dot + stringResource(R.string.course_unit_lessons, l.lessonsDone, l.lessons), style = SoftType.label, color = c.accent)
                 Muted(stringResource(R.string.path_skipped))
             }
             StepStatus.NEXT -> {
-                Text(l.status.word() + " · " + stringResource(R.string.path_opens_after, l.number - 1), style = SoftType.label, color = c.accent)
-                Muted("$units · $lessons" + if (l.level.scenarios.isEmpty()) "" else " · " + plural(R.plurals.path_talks, l.level.scenarios.size, l.level.scenarios.size))
+                Text(l.status.word() + dot + stringResource(R.string.path_opens_after, l.number - 1), style = SoftType.label, color = c.accent)
+                Muted("$units$dot$lessons" + if (l.level.scenarios.isEmpty()) "" else dot + plural(R.plurals.path_talks, l.level.scenarios.size, l.level.scenarios.size))
             }
-            else -> Muted(stringResource(R.string.path_opens_after, l.number - 1) + " · $units")
+            else -> Muted(stringResource(R.string.path_opens_after, l.number - 1) + dot + units)
         }
     }
 }

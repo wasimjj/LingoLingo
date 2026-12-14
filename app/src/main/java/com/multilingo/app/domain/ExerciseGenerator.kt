@@ -96,7 +96,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         if (match.isNotEmpty()) {
             val pairs = match.map { ItemRef(lesson.id, ItemKind.WORD, it) to lesson.words[it] }
             val known = options.crosswords && crossword && (lesson.kind == LessonKind.CHECKPOINT || lesson.kind == LessonKind.REVIEW)
-            practice += (if (known) crossword(pairs + wordRefs.map { it to lesson.words[it.index] } + earlier(lesson), options.level) else null) ?: matchPairs(pairs)
+            ((if (known) crossword(pairs + wordRefs.map { it to lesson.words[it.index] } + earlier(lesson), options.level) else null) ?: matchPairs(pairs))?.let { practice += it }
         }
         // Lessons that teach ask two questions per sentence. Listening, review and checkpoint lessons go over every sentence the unit
         // taught so far, so one question each: two made a sentence come up 6 to 8 times in a unit (tools/content/repetition.py).
@@ -153,7 +153,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         val chosen = refs.distinctBy { it.key }.shuffled(random).take(options.maxReviewItems)
         val out = ArrayList<Exercise>()
         val words = chosen.filter { it.kind == ItemKind.WORD }.mapNotNull { r -> (course.resolve(r) as? Word)?.let { r to it } }
-        if (words.size >= 4) out += (if (options.crosswords && random.nextBoolean()) crossword(words, options.level) else null) ?: matchPairs(words.take(5))
+        if (words.size >= 4) ((if (options.crosswords && random.nextBoolean()) crossword(words, options.level) else null) ?: matchPairs(words.take(5)))?.let { out += it }
         for (ref in chosen) {
             when (val item = course.resolve(ref)) {
                 is Word -> out += when (random.nextInt(3)) {
@@ -242,10 +242,12 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         return Exercise.Crossword(entries.sortedWith(compareBy({ it.row }, { it.col }, { !it.across })))
     }
 
-    private fun matchPairs(words: List<Pair<ItemRef, Word>>): Exercise {
+    /** Null when fewer than two pairs are left once words with the same meaning are dropped (hello, hi, good morning). */
+    private fun matchPairs(words: List<Pair<ItemRef, Word>>): Exercise? {
         val pairs = words.distinctBy { it.second.native.lowercase() }.distinctBy { it.second.target.lowercase() }
             .fold(emptyList<Pair<ItemRef, Word>>()) { kept, p -> if (kept.any { texts.rivals(it.second, p.second) }) kept else kept + p }
         val n = pairs.size
+        if (n < 2) return null
         return Exercise.MatchPairs(
             pairs = pairs.map { it.second.target to it.second.native },
             refs = pairs.map { it.first },

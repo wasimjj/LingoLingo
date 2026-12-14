@@ -1,0 +1,62 @@
+# Pronunciation guides for URDU speakers learning French, written in Urdu script. Level 1 trial.
+# Drafted by AI, not yet checked by a native Urdu speaker or a French teacher. Missing entries fall back to English.
+# Syllables are separated by "-". French puts a light stress on the last syllable, so it is not marked.
+general:
+  stress: >-
+    فرانسیسی میں کسی لفظ پر زور زیادہ نہیں ہوتا۔ سب ہجے برابر لمبے بولیں، اور لفظ یا جملے کا آخری ہجا ذرا سا لمبا اور مضبوط۔
+    ہجوں کو "-" سے الگ کیا گیا ہے۔
+  symbols:
+    ژ: 'جیسے "ژالہ" میں، یا انگریزی "measure" کا s'
+    غ: 'فرانسیسی r: گلے کے پیچھے سے ہلکی سی "غ"، اردو کی "ر" کی طرح زبان نہ ہلائیں'
+    یُو: 'فرانسیسی u: ہونٹ "او" کی طرح گول کریں اور "ای" کہیں'
+    اُ: 'ہلکی سی چھوٹی آواز، جیسے "اُدھر" کا اُ (فرانسیسی e)'
+    ں: 'نون غنہ: آواز ناک سے نکالیں اور "ن" پورا نہ بولیں، جیسے "ماں" میں'
+  silent_letters: لفظ کے آخر کے حروف عموماً نہیں بولے جاتے (salut، vous، et، anglais)، سوائے اکثر c، r، f اور l کے۔
+  liaison: لفظ کے آخر کا خاموش حرف تب بولا جاتا ہے جب اگلا لفظ حرفِ علت سے شروع ہو (vous‿êtes → وُو-زیت)۔
+entries:
+  fr.v.bonjour: {respelling: بوں-ژُوغ}
+  fr.v.salut: {respelling: سا-لیُو, stress: t نہیں بولا جاتا۔}
+  fr.v.bonsoir: {respelling: بوں-سواغ}
+  fr.v.au-revoir: {respelling: او غُ-وواغ, stress: تیز بولنے میں اکثر "او-وواغ" سنائی دیتا ہے۔}
+  fr.v.a-bientot: {respelling: آ بیاں-تو}
+  fr.v.bonne-journee: {respelling: بُن ژُوغ-نے}
+  fr.v.merci: {respelling: میغ-سی}
+  fr.v.merci-beaucoup: {respelling: میغ-سی بو-کُو}
+  fr.v.s-il-vous-plait: {respelling: سیل وُو پلے}
+  fr.v.s-il-te-plait: {respelling: سیل تُ پلے}
+  fr.v.de-rien: {respelling: دُ غیاں}
+  fr.v.pardon: {respelling: پاغ-دوں}
+  fr.v.excusez-moi: {respelling: ایکس-کیُو-زے-موا}
+  fr.v.oui: {respelling: وی}
+  fr.v.non: {respelling: نوں}
+  fr.v.madame: {respelling: ما-دام}
+  fr.v.monsieur: {respelling: مُ-سیُو, stress: پہلا ہجا "mon" لکھا جاتا ہے مگر "مُ" بولا جاتا ہے۔}
+  fr.v.je-m-appelle: {respelling: ژُ ما-پیل}
+  fr.v.enchante: {respelling: آں-شاں-تے}
+  fr.v.je-suis: {respelling: ژُ سوئی, stress: '"ui" میں u جلدی سے "ای" میں بدل جاتا ہے۔'}
+  fr.v.tu-es: {respelling: تیُو اے}
+  fr.v.vous-etes: {respelling: وُو زیت, stress: liaison؛ vous کا s یہاں "ز" بولا جاتا ہے۔}
+  fr.v.et: {respelling: اے}
+  fr.v.aussi: {respelling: او-سی}
+  fr.v.un-ami: {respelling: اَں نا-می, stress: liaison؛ un کا n اگلے لفظ سے جڑ جاتا ہے۔}
+  fr.v.une-amie: {respelling: یُون نا-می}
+  fr.v.le-prenom: {respelling: لُ پرے-نوں}
+  fr.v.le-nom: {respelling: لُ نوں}
+  fr.v.ca-va: {respelling: سا وا}
+  fr.v.bien: {respelling: بیاں}
+  fr.v.tres-bien: {respelling: ترے بیاں}
+  fr.v.pas-mal: {respelling: پا مال}
+  fr.v.mal: {respelling: مال}
+  fr.v.fatigue: {respelling: فا-تی-گے}
+  fr.v.je-ne-comprends-pas: {respelling: ژُ نُ کوں-پغاں پا}
+  fr.v.repetez: {respelling: غے-پے-تے}
+  fr.v.lentement: {respelling: لانت-ماں}
+  fr.v.un-peu: {respelling: اَں پُو, stress: peu میں ہونٹ گول کر کے "اے" کہیں۔}
+  fr.v.d-accord: {respelling: دا-کوغ}
+  fr.v.je-parle: {respelling: ژُ پاغل}
+  fr.v.anglais: {respelling: آں-گلے}
+  fr.v.francais: {respelling: فغاں-سے}
+  fr.v.un: {respelling: اَں}
+  fr.v.aujourd-hui: {respelling: او-ژُوغ-دوئی}
+  fr.v.mon: {respelling: موں}
+  fr.v.le-cafe: {respelling: لُ کا-فے}

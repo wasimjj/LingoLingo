@@ -93,6 +93,8 @@ def test_same_engine_serves_any_language_pair(content, tmp_path):
     assert fr_en["vocab"]["fr.v.a"]["text"] == fr_ur["vocab"]["fr.v.a"]["text"] == "alpha"
     assert fr_en["vocab"]["fr.v.a"]["gloss"] == ["en-a"] and fr_ur["vocab"]["fr.v.a"]["gloss"] == ["الف"]
     assert fr_en["vocab"]["fr.v.a"]["respelling"] == "AL-fah" and fr_ur["vocab"]["fr.v.a"]["respelling"] == "الفا"
+    # Untranslated Urdu texts fall back to English, item by item.
+    assert fr_ur["vocab"]["fr.v.b"]["gloss"] == ["en-b"] and fr_ur["sentences"]["fr.s.1"]["tr"] == "en sentence"
     assert en_fr["course"]["target"] == "en" and en_fr["pack"]["explain"] == "fr"
     assert en_fr["vocab"]["en.v.b"]["gloss"] == ["fr-b"]
     # Review lessons resolve to the items of earlier lessons; the level test covers the whole level.
@@ -334,7 +336,7 @@ def test_real_course_unit_facts_and_cefr_coverage():
     assert rep.errors == []
     fr = next(c for c in loaded if c.id == "fr")
     assert {lv["ordinal"]: fr.level_coverage(lv) for lv in fr.levels} == {
-        1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"]}
+        1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"], 6: ["A1", "A2"], 7: ["A2"]}
     assert not [w for w in rep.warnings if "does not match the grammar" in w]  # after the level 2 fix (Q3)
     lvl2 = next(lv for lv in fr.levels if lv["ordinal"] == 2)
     assert lvl2["id"] == "fr.l02" and lvl2["cefr"] == "A1.1" and len(lvl2["units"]) == 4

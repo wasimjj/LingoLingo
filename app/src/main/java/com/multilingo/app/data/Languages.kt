@@ -55,10 +55,10 @@ data class LanguagePrefs(
 
     /**
      * Picks the explanation language for a course: the preferred translation language if a complete
-     * pack exists, else the native language, else the interface language, else the first available one.
+     * pack exists, else the native language, else the interface language, else English, else the first available one.
      */
     fun explainLangFor(available: List<String>, target: String): String? =
-        listOf(translationLang, native, ui).firstOrNull { it in available && it != target }
+        listOf(translationLang, native, ui, "en").firstOrNull { it in available && it != target }
             ?: available.firstOrNull { it != target }
 }
 

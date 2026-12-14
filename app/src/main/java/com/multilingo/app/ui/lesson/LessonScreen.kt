@@ -133,7 +133,7 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
         Centered {
             Row(Modifier.fillMaxWidth().heightIn(min = 26.dp.withText()).padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 val act = vm.activity as? Activity.Lesson
-                val part = if (act != null && act.parts > 1) stringResource(R.string.part_of, act.part.index + 1, act.parts) + " · " else ""
+                val part = if (act != null && act.parts > 1) stringResource(R.string.part_of, act.part.index + 1, act.parts) + stringResource(R.string.dot_separator) else ""
                 Text(part + plural(R.plurals.lesson_steps_left, session.stepsLeft, session.stepsLeft), Modifier.weight(1f), color = LocalSoft.current.muted, style = SoftType.label)
                 if (session.combo >= 3) Text(stringResource(R.string.lesson_combo, session.combo), color = LocalSoft.current.warm, style = SoftType.label,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
@@ -230,7 +230,7 @@ private fun IntroPage(vm: AppViewModel, session: LessonSession, course: Course, 
                         words.size.takeIf { it > 0 }?.let { plural(R.plurals.lesson_words, it, it) },
                         sentences.size.takeIf { it > 0 }?.let { plural(R.plurals.lesson_sentences, it, it) },
                         plural(R.plurals.lesson_steps, session.size, session.size),
-                    ).joinToString(" · "))
+                    ).joinToString(stringResource(R.string.dot_separator)))
                     words.forEach { ref -> (course.resolve(ref) as? Word)?.let { HearRow(vm, it.emoji, it.target, it.native) } }
                     sentences.forEach { ref -> (course.resolve(ref) as? Sentence)?.let { HearRow(vm, null, it.target, it.native) } }
                 }
@@ -262,7 +262,7 @@ private fun HearRow(vm: AppViewModel, emoji: String?, target: String, native: St
 internal fun PartSteps(parts: Int, done: Set<Int>, now: Int?, arriving: Int? = null) {
     var shown by remember { mutableStateOf(arriving == null) }
     if (!shown) LaunchedEffect(Unit) { delay(250); shown = true }
-    val label = listOfNotNull(now?.let { stringResource(R.string.part_of, it + 1, parts) }, stringResource(R.string.part_of_done, done.size, parts)).joinToString(" · ")
+    val label = listOfNotNull(now?.let { stringResource(R.string.part_of, it + 1, parts) }, stringResource(R.string.part_of_done, done.size, parts)).joinToString(stringResource(R.string.dot_separator))
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         PartSegments(parts, if (shown) done else done - arriving!!, now, label = label)
         Text(label, style = SoftType.label, color = LocalSoft.current.muted)

@@ -1,0 +1,55 @@
+# Persian texts for the French course structure. Level 1 trial: drafted by AI, not yet reviewed by a native speaker.
+# Anything not translated here is shown in English (test builds only; Persian does not ship until complete).
+fr:
+  title: فرانسوی
+  description: فرانسوی‌ای را یاد بگیرید که مردم واقعاً حرف می‌زنند، از اولین سلام تا گفت‌وگوهای روزمره.
+fr.s01:
+  title: کاملاً مبتدی
+  description: صداها، سلام و احوالپرسی، اعداد و پایه‌های زندگی روزمره.
+fr.s02:
+  title: پایه‌های مبتدی
+  description: درباره گذشته و آینده حرف بزنید، رفت‌وآمد کنید، مشکلات ساده را حل کنید.
+
+fr.l01:
+  title: Bonjour!
+  description: به مردم سلام کنید، خودتان را معرفی کنید و از پس اولین گفت‌وگویتان بربیایید.
+  goals:
+    - {id: g1, review: draft_ai, text: "سلام و خداحافظی کردن، رسمی یا خودمانی"}
+    - {id: g2, review: draft_ai, text: "گفتن اسم خود و پرسیدن اسم دیگران"}
+    - {id: g3, review: draft_ai, text: "گفتن حال خود، و خواستن تکرار یا آهسته‌تر حرف زدن"}
+fr.l01.u1:
+  title: سلام و خداحافظ
+  description: سلام و احوالپرسی، تشکر و کلمات مؤدبانه.
+  tip: فرانسوی برای «تو» دو کلمه دارد. با غریبه‌ها و بزرگ‌ترهایی که نمی‌شناسید "vous" (شما)، با دوستان و بچه‌ها "tu" (تو).
+  goals:
+    - {id: g1, review: draft_ai, text: "سلام و خداحافظی کردن، رسمی یا خودمانی"}
+    - {id: g2, review: draft_ai, text: "گفتن لطفاً، ممنون و ببخشید"}
+fr.l01.u1.k1: {title: "سلام کردن"}
+fr.l01.u1.k2: {title: "لطفاً و ممنون"}
+fr.l01.u1.k3: {title: "ببخشید"}
+fr.l01.u1.k4: {title: "گوش کنید و تشخیص دهید"}
+fr.l01.u1.k5: {title: "ارزیابی"}
+fr.l01.u2:
+  title: شما کی هستید؟
+  description: اسم‌ها، معرفی و فعل «بودن».
+  tip: در سؤال، فرانسوی اغلب آخر جمله صدا را بالا می‌برد، مثل "Vous parlez anglais ?"
+  goals:
+    - {id: g1, review: draft_ai, text: "گفتن اسم خود و پرسیدن اسم دیگران"}
+    - {id: g2, review: draft_ai, text: "گفتن اینکه کی هستید با je suis، و معرفی یک دوست"}
+fr.l01.u2.k1: {title: "اسم من…"}
+fr.l01.u2.k2: {title: "من هستم، تو هستی"}
+fr.l01.u2.k3: {title: "دوستان"}
+fr.l01.u2.k4: {title: "خودتان را معرفی کنید"}
+fr.l01.u2.k5: {title: "ارزیابی"}
+fr.l01.u3:
+  title: حالتان چطور است؟
+  description: احساسات و جمله‌هایی که گفت‌وگو را نجات می‌دهند.
+  tip: '"ne … pas" دو طرف فعل می‌آید و آن را منفی می‌کند: je ne comprends pas (نمی‌فهمم).'
+  goals:
+    - {id: g1, review: draft_ai, text: "گفتن حال خود و پرسیدن حال دیگران"}
+    - {id: g2, review: draft_ai, text: "گفتن اینکه نمی‌فهمید، و خواستن تکرار یا آهسته‌تر حرف زدن"}
+fr.l01.u3.k1: {title: "حالتان چطور است؟"}
+fr.l01.u3.k2: {title: "کمک! دوباره بگویید"}
+fr.l01.u3.k3: {title: "زبان‌ها"}
+fr.l01.u3.k4: {title: "حرف بزنید"}
+fr.l01.u3.k5: {title: "ارزیابی"}

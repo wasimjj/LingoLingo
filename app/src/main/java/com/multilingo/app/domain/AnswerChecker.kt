@@ -20,12 +20,16 @@ enum class GradeNote { ACCENTS, TYPO, ALMOST, PAIRS, SKIPPED }
  */
 object AnswerChecker {
 
-    private val punctuation = Regex("[.,!?¿¡;:\"“”«»()\\[\\]…]")
+    private val punctuation = Regex("[.,!?¿¡;:\"“”«»()\\[\\]…۔؟،؛]")
     private val whitespace = Regex("\\s+")
+    private val arabicAlef = Regex("[أإآٱ]")
 
     fun normalize(s: String): String =
         s.lowercase(Locale.ROOT)
             .replace('’', '\'').replace('‘', '\'')
+            .replace('ي', 'ی').replace('ى', 'ی').replace('ك', 'ک').replace('ه', 'ہ') // Arabic-keyboard letters typed for Urdu
+            .replace(arabicAlef, "ا").replace('ة', 'ہ').replace("ـ", "") // Arabic: hamza on alef, ta marbuta and tatweel are often skipped
+            .replace("\u200c", "") // Persian half-space (می‌شوم) is often typed as nothing or a space; a space is then one typo
             .replace(punctuation, " ")
             .replace(whitespace, " ")
             .trim()
@@ -150,6 +154,6 @@ object AnswerChecker {
     /** Splits a sentence into word-bank tokens, dropping surrounding punctuation but keeping apostrophes. */
     fun tokenize(sentence: String): List<String> =
         sentence.split(whitespace)
-            .map { it.trim { c -> c in ".,!?¿¡;:\"“”«»()…" } }
+            .map { it.trim { c -> c in ".,!?¿¡;:\"“”«»()…۔؟،؛" } }
             .filter { it.isNotEmpty() }
 }

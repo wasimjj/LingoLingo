@@ -96,29 +96,38 @@ class QaProbe : ContentProvider() {
     }
 
     /**
-     * Test data for a first level-test pass: `adb shell run-as <qa package> sh -c 'echo 2 > files/qa_complete_level'`, then
-     * start the app. Marks that level's lessons done (no XP, no Sparks), once. Back up the QA data first and restore it after.
+     * Test data: `adb shell run-as <qa package> sh -c 'echo 3 > files/qa_complete_level'`, then start the app. Marks level 3's
+     * lessons done (no XP, no Sparks), once, for a level-test run. `echo 1-5` marks levels 1 to 5 done with their tests passed
+     * too, to reach the next level. Every stage pack is read, so any level works. Back up the QA data first and restore it after.
      */
     private fun completeLevel(ctx: Context) {
         check(ctx.packageName.endsWith(".qa"))
         val flag = java.io.File(ctx.filesDir, "qa_complete_level")
-        val level = flag.takeIf { it.exists() }?.readText()?.trim()?.toIntOrNull() ?: return
+        val spec = flag.takeIf { it.exists() }?.readText()?.trim() ?: return
         flag.delete()
+        val range = spec.split('-').mapNotNull { it.trim().toIntOrNull() }.let { if (it.size == 2) it[0]..it[1] else it.firstOrNull()?.let { n -> n..n } } ?: return
+        val withTests = spec.contains('-')
+        val levels = ctx.assets.list("packs").orEmpty().filter { it.matches(Regex("fr-en-s[0-9]+[.]json")) }.sorted()
+            .flatMap { f -> JSONObject(ctx.assets.open("packs/$f").bufferedReader().readText()).getJSONArray("levels").let { a -> (0 until a.length()).map(a::getJSONObject) } }
         val store = SqliteRecordStore(ctx)
-        val pack = JSONObject(ctx.assets.open("packs/fr-en-s01.json").bufferedReader().readText())
-        val units = pack.getJSONArray("levels").getJSONObject(level - 1).getJSONArray("units")
         val today = LocalDate.now().toString()
         store.atomically {
-            for (u in 0 until units.length()) {
-                val lessons = units.getJSONObject(u).getJSONArray("lessons")
-                for (k in 0 until lessons.length()) {
-                    val key = "fr|" + lessons.getJSONObject(k).getString("id")
-                    if (store.get("lesson", key) == null)
-                        store.put(Record("lesson", key, JSONObject().put("n", 1).put("best", 90).put("last", today), false, System.currentTimeMillis(), dirty = true))
+            for (lv in levels.filter { it.getInt("ordinal") in range }) {
+                val units = lv.getJSONArray("units")
+                for (u in 0 until units.length()) {
+                    val lessons = units.getJSONObject(u).getJSONArray("lessons")
+                    for (k in 0 until lessons.length()) {
+                        val key = "fr|" + lessons.getJSONObject(k).getString("id")
+                        if (store.get("lesson", key) == null)
+                            store.put(Record("lesson", key, JSONObject().put("n", 1).put("best", 90).put("last", today), false, System.currentTimeMillis(), dirty = true))
+                    }
                 }
+                val testKey = "fr|" + lv.getInt("ordinal")
+                if (withTests && store.get("level_test", testKey) == null)
+                    store.put(Record("level_test", testKey, JSONObject().put("passed", true).put("best", 90), false, System.currentTimeMillis(), dirty = true))
             }
         }
-        Log.i("QaStall", "level $level lessons marked done for a level-test run")
+        Log.i("QaStall", "levels $range lessons marked done" + if (withTests) ", tests passed" else " for a level-test run")
     }
 
     override fun query(u: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?) = null

@@ -118,7 +118,7 @@ private fun LevelHeader(l: LevelView, onOpen: () -> Unit) {
             Text(when (l.status) {
                 StepStatus.DONE -> stringResource(R.string.path_completed)
                 StepStatus.LOCKED, StepStatus.NEXT -> stringResource(R.string.path_opens_after, l.number - 1)
-                else -> l.status.word() + " · " + stringResource(R.string.course_unit_lessons, l.lessonsDone, l.lessons)
+                else -> l.status.word() + stringResource(R.string.dot_separator) + stringResource(R.string.course_unit_lessons, l.lessonsDone, l.lessons)
             }, style = SoftType.label, color = when (l.status) { StepStatus.DONE -> c.done; StepStatus.CURRENT, StepStatus.OPEN -> c.accent; else -> c.muted })
             if (l.status == StepStatus.CURRENT) Segments(l)
         }

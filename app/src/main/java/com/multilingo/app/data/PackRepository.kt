@@ -44,7 +44,8 @@ class PackRepository(private val context: Context) {
             val c = arr.getJSONObject(i)
             val ex = c.optJSONArray("explain") ?: JSONArray()
             CourseInfo(c.getString("id"), c.getString("target"),
-                (0 until ex.length()).map { ex.getJSONObject(it) }.filter { it.optBoolean("complete") }.map { it.getString("lang") },
+                // Test builds also offer languages still being translated (untranslated texts show in English).
+                (0 until ex.length()).map { ex.getJSONObject(it) }.filter { it.optBoolean("complete") || BuildConfig.DEBUG }.map { it.getString("lang") },
                 c.optJSONArray("levels")?.let { l -> (0 until l.length()).map { l.getInt(it) } } ?: emptyList())
         }
     }

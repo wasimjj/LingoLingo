@@ -21,7 +21,7 @@ import kotlin.random.Random
 /** Two valid translations are never offered against each other. The oracle here reads the glosses itself, apart from the generator's code. */
 class AnswerRivalsTest {
     private val packs = File("../content-packs/build").listFiles { f -> f.name.endsWith("-s01.json") }!!.map { PackParser.parse(it.readText()) }
-    private val french = PackAdapter.toCourse(packs.filter { it.courseId == "fr" })
+    private val french = PackAdapter.toCourse(packs.filter { it.courseId == "fr" && it.explain == "en" })
     private fun norm(s: String) = AnswerChecker.normalize(s)
 
     private class Oracle(course: Course) {
@@ -41,7 +41,7 @@ class AnswerRivalsTest {
         }
     }
 
-    @Test fun noSecondRightAnswer() = packs.groupBy { it.courseId }.values.forEach { p ->
+    @Test fun noSecondRightAnswer() = packs.groupBy { it.courseId to it.explain }.values.forEach { p ->
         val course = PackAdapter.toCourse(p)
         val o = Oracle(course)
         everything(course, 1..20) { ex ->

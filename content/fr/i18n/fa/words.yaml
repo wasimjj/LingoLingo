@@ -1,0 +1,48 @@
+# Persian meanings for the small-words glossary: the words that level 1 sentences use. Drafted by AI, not yet reviewed.
+fr.w.c-elided: {gloss: ["این", "آن"], note: "کوتاه‌شده \"ce\" پیش از واکه: c'est = این است."}
+fr.w.d-elided: {gloss: ["از", "مال", "کمی"], note: "کوتاه‌شده \"de\" پیش از واکه."}
+fr.w.j-elided: {gloss: ["من"], note: "کوتاه‌شده \"je\" پیش از واکه."}
+fr.w.l-elided: {gloss: ["(حرف تعریف)", "او را", "آن را"], note: "کوتاه‌شده \"le\" یا \"la\" پیش از واکه."}
+fr.w.m-elided: {gloss: ["مرا", "خودم را"], note: "کوتاه‌شده \"me\" پیش از واکه."}
+fr.w.n-elided: {gloss: ["نه (با pas)"], note: "کوتاه‌شده \"ne\" پیش از واکه: n'… pas = نه."}
+fr.w.s-elided: {gloss: ["خودش را", "اگر"], note: "کوتاه‌شده \"se\" پیش از واکه (یا \"si\" پیش از il)."}
+fr.w.t-elided: {gloss: ["تو را", "خودت را"], note: "کوتاه‌شده \"te\" پیش از واکه. خودمانی."}
+fr.w.c-est: {gloss: ["این است", "آن است"]}
+fr.w.bonne: {gloss: ["خوب"], note: "مؤنث."}
+fr.w.comment: {gloss: ["چطور", "چه"]}
+fr.w.de: {gloss: ["از", "مال", "کمی"]}
+fr.w.enchantee: {gloss: ["خوشبختم"], note: "زن می‌گوید."}
+fr.w.je: {gloss: ["من"]}
+fr.w.moi: {gloss: ["من", "مرا"]}
+fr.w.pas: {gloss: ["نه (با ne)"]}
+fr.w.plus: {gloss: ["بیشتر"], note: "ne… plus = دیگر نه."}
+fr.w.tu: {gloss: ["تو"], note: "خودمانی."}
+fr.w.votre: {gloss: ["ـتان", "مال شما"], note: "رسمی یا جمع."}
+fr.w.vous: {gloss: ["شما"], note: "رسمی یا جمع."}
+fr.w.au: {gloss: ["به", "در"]}
+fr.w.beaucoup: {gloss: ["خیلی", "زیاد"]}
+fr.w.comprends: {gloss: ["می‌فهمم"]}
+fr.w.ne: {gloss: ["نه (با pas)"]}
+fr.w.parlez: {gloss: ["صحبت می‌کنید (با vous)"]}
+fr.w.te: {gloss: ["تو را", "خودت را"], note: "خودمانی."}
+fr.w.toi: {gloss: ["تو"], note: "خودمانی."}
+fr.w.tres: {gloss: ["خیلی"]}
+fr.w.va: {gloss: ["می‌رود"], note: "ça va = روبه‌راه است."}
+fr.w.a-2: {gloss: ["به", "در"]}
+fr.w.ca: {gloss: ["این", "آن"]}
+fr.w.aide-moi: {gloss: ["کمکم کن"]}
+fr.w.allez-vous: {gloss: ["(حال) شما"], note: "Comment allez-vous ? = حال شما چطور است؟"}
+fr.w.appelez-vous: {gloss: ["(اسم) شما"], note: "Comment vous appelez-vous ? = اسم شما چیست؟"}
+fr.w.m-appelle: {gloss: ["اسمم … است"]}
+fr.w.t-appelles: {gloss: ["اسمت … است"]}
+fr.w.s-il: {gloss: ["اگر آن"], note: "s'il vous plaît = لطفاً."}
+fr.w.plait: {gloss: ["خوشایند است"], note: "s'il vous plaît = لطفاً."}
+fr.w.bientot: {gloss: ["به زودی"]}
+fr.w.es: {gloss: ["هستی"], note: "tu es = تو هستی."}
+fr.w.etes: {gloss: ["هستید"], note: "vous êtes = شما هستید."}
+fr.w.suis: {gloss: ["هستم"], note: "je suis = من هستم."}
+fr.w.journee: {gloss: ["روز"]}
+fr.w.parle: {gloss: ["حرف می‌زنم"]}
+fr.w.peu: {gloss: ["کم"]}
+fr.w.revoir: {gloss: ["دوباره دیدن"], note: "au revoir = خداحافظ."}
+fr.w.rien: {gloss: ["هیچ"], note: "de rien = خواهش می‌کنم."}

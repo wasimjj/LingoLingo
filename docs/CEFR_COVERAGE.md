@@ -12,6 +12,12 @@ the hand-written label.
 | 1 | Pre-A1 | — | Unavailable (no grammar topics; no CEFR line) |
 | 2 | A1.1 | — | Unavailable (no grammar topics; no CEFR line) |
 
+## Course `en`
+
+| Level | Written band | Grammar topics | Shown in the app |
+|---|---|---|---|
+| 1 | Pre-A1 | 4 × Pre-A1 | Covers parts of Pre-A1 |
+
 ## Course `es`
 
 | Level | Written band | Grammar topics | Shown in the app |
@@ -29,3 +35,5 @@ the hand-written label.
 | 3 | A1.1 | 5 × A1.1 | Covers parts of A1 |
 | 4 | A1.2 | 5 × A1.2 | Covers parts of A1 |
 | 5 | A2.1 | 4 × A1.2, 2 × A2.1 | Covers parts of A1 and A2 |
+| 6 | A2.1 | 2 × A1.2, 4 × A2.1 | Covers parts of A1 and A2 |
+| 7 | A2.1 | 5 × A2.1 | Covers parts of A2 |

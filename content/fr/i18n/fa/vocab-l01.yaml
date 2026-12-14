@@ -1,0 +1,118 @@
+# Persian meanings and notes for level 1 vocabulary (plus a few later words that level 1 sentences use).
+# The first gloss is the main translation. Drafted by AI, not yet reviewed by a native speaker.
+fr.v.bonjour:
+  gloss: [سلام, صبح بخیر, روز بخیر]
+  usage: تمام روز تا اوایل عصر، با هر کسی.
+fr.v.salut:
+  gloss: [سلام, خداحافظ]
+  usage: خودمانی. با دوستان، خانواده و هم‌سن‌وسال‌ها خوب است؛ نه با فروشنده یا رئیستان.
+fr.v.bonsoir:
+  gloss: [عصر بخیر, شب بخیر]
+  usage: از حدود ساعت شش عصر به جای bonjour.
+fr.v.au-revoir:
+  gloss: [خداحافظ]
+fr.v.a-bientot:
+  gloss: [به زودی می‌بینمت, تا بعد]
+fr.v.bonne-journee:
+  gloss: [روز خوبی داشته باشید]
+  usage: هنگام بیرون رفتن از مغازه یا تمام کردن تماس در طول روز گفته می‌شود.
+fr.v.merci:
+  gloss: [ممنون, مرسی, متشکرم]
+fr.v.merci-beaucoup:
+  gloss: [خیلی ممنون, خیلی متشکرم]
+fr.v.s-il-vous-plait:
+  gloss: [لطفاً]
+  usage: '«لطفاً» مؤدبانه یا جمع، با کسانی که به آنها "vous" (شما) می‌گویید.'
+fr.v.s-il-te-plait:
+  gloss: [لطفاً]
+  usage: '«لطفاً» خودمانی، با کسانی که به آنها "tu" (تو) می‌گویید.'
+fr.v.de-rien:
+  gloss: [خواهش می‌کنم, قابلی نداشت]
+fr.v.pardon:
+  gloss: [ببخشید, معذرت می‌خواهم]
+  usage: برای عذرخواهی، رد شدن از کنار کسی، یا خواستن تکرار.
+fr.v.excusez-moi:
+  gloss: [ببخشید, عذر می‌خواهم]
+  usage: روش مؤدبانه برای جلب توجه یک غریبه پیش از پرسیدن سؤال.
+fr.v.oui:
+  gloss: [بله, آره]
+fr.v.non:
+  gloss: [نه, خیر]
+fr.v.madame:
+  gloss: [خانم]
+  usage: 'برای ادب بعد از bonjour یا merci بیاورید: "Bonjour, madame."'
+fr.v.monsieur:
+  gloss: [آقا]
+  note: '"mon" اینجا «مون» خوانده نمی‌شود: کل کلمه شبیه «مُسیُو» شنیده می‌شود.'
+fr.v.je-m-appelle:
+  gloss: [اسم من … است]
+fr.v.enchante:
+  gloss: [از آشنایی‌تان خوشوقتم, خوشبختم]
+  note: زن "enchantée" می‌نویسد؛ تلفظ یکی است.
+fr.v.je-suis:
+  gloss: [من هستم]
+fr.v.tu-es:
+  gloss: [تو هستی]
+  note: «تو»ی خودمانی.
+fr.v.vous-etes:
+  gloss: [شما هستید]
+  note: «شما»ی رسمی یا جمع. s در vous به êtes می‌چسبد و مثل «ز» خوانده می‌شود.
+fr.v.et:
+  gloss: [و]
+  note: t خوانده نمی‌شود.
+fr.v.aussi:
+  gloss: [هم, همچنین]
+fr.v.un-ami:
+  gloss: [یک دوست]
+  note: دوست مرد.
+fr.v.une-amie:
+  gloss: [یک دوست]
+  note: دوست زن.
+fr.v.le-prenom:
+  gloss: [اسم کوچک, نام]
+fr.v.le-nom:
+  gloss: [نام, نام خانوادگی]
+  note: در فرم‌ها "nom" معمولاً یعنی نام خانوادگی.
+fr.v.ca-va:
+  gloss: [چطوری, خوبم, روبه‌راهه]
+  usage: سؤال با صدای بالارونده ("Ça va ?") و جواب با صدای پایین‌رونده ("Ça va.").
+fr.v.bien:
+  gloss: [خوب, به خوبی]
+fr.v.tres-bien:
+  gloss: [خیلی خوب, عالی]
+fr.v.pas-mal:
+  gloss: [بد نیست, بد نیستم]
+fr.v.mal:
+  gloss: [بد, خوب نیست]
+fr.v.fatigue:
+  gloss: [خسته]
+  note: زن "fatiguée" می‌نویسد؛ تلفظ یکی است.
+fr.v.je-ne-comprends-pas:
+  gloss: [نمی‌فهمم, متوجه نمی‌شوم]
+  note: در گفتار ne اغلب خیلی کوتاه می‌شود یا حذف می‌شود.
+fr.v.repetez:
+  gloss: [تکرار کنید, دوباره بگویید]
+  usage: '"Répétez, s''il vous plaît" روش مؤدبانه برای خواستن تکرار است.'
+fr.v.lentement:
+  gloss: [آهسته, یواش]
+fr.v.un-peu:
+  gloss: [کمی, یک کم]
+fr.v.d-accord:
+  gloss: [باشه, موافقم, قبول]
+fr.v.je-parle:
+  gloss: [حرف می‌زنم, صحبت می‌کنم]
+fr.v.anglais:
+  gloss: [انگلیسی]
+  note: در فرانسوی نام زبان‌ها با حرف کوچک نوشته می‌شود.
+fr.v.francais:
+  gloss: [فرانسوی]
+  note: ç مثل «س» خوانده می‌شود.
+# Later-level words that level 1 sentences already use, so a tap shows Persian.
+fr.v.un:
+  gloss: [یک]
+fr.v.aujourd-hui:
+  gloss: [امروز]
+fr.v.mon:
+  gloss: [ـم (مال من)]
+fr.v.le-cafe:
+  gloss: [قهوه, کافه]

@@ -63,6 +63,7 @@
     <string name="loading_finishing">Finishing up…</string>
     <string name="tag_level" tools:ignore="PluralsCandidate">Level %1$d</string>
     <string name="list_separator">,\u0020</string>
+    <string name="dot_separator">\u0020·\u0020</string>
 
     <!-- Daily goal -->
 

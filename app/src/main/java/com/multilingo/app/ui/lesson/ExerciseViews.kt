@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -48,12 +49,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -120,12 +123,12 @@ fun ExerciseContent(
             if (!exercise.buildTarget) LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.prompt) }
             PromptCard(vm, exercise.prompt, speakable = !exercise.buildTarget)
             TileBuilder(exercise.bank, turn, grade, onAnswerChange, speakTiles = if (exercise.buildTarget) { t -> vm.speak(t) } else null,
-                vm = if (exercise.buildTarget) vm else null)
+                vm = if (exercise.buildTarget) vm else null, rtl = vm.isRtl(if (exercise.buildTarget) vm.active?.target else vm.active?.explain))
         }
         is Exercise.ListenTap -> {
             LaunchedEffect(turn) { if (vm.canSay(exercise.audioText)) { delay(250); vm.speak(exercise.audioText) } }
             ListenPrompt(vm, exercise.audioText, revealed = grade != null)
-            TileBuilder(exercise.bank, turn, grade, onAnswerChange, speakTiles = null, vm = vm)
+            TileBuilder(exercise.bank, turn, grade, onAnswerChange, speakTiles = null, vm = vm, rtl = vm.isRtl(vm.active?.target))
         }
         is Exercise.TypeAnswer -> {
             LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.prompt) }
@@ -301,6 +304,8 @@ private fun TileBuilder(
     speakTiles: ((String) -> Unit)?,
     /** Set when the tiles are in the learning language: a long press shows a tile's meaning. */
     vm: AppViewModel? = null,
+    /** The tiles' language is written right to left. The sentence follows its language, not the interface. */
+    rtl: Boolean = false,
 ) {
     // Indices into the bank, in the chosen order.
     val chosen = rememberSaveable(turn, saver = listSaver<SnapshotStateList<Int>, Int>(save = { it.toList() }, restore = { it.toMutableStateList() })) {
@@ -311,7 +316,7 @@ private fun TileBuilder(
 
     if (vm != null && !vm.holdTipSeen && grade == null) HoldTip(vm)
     val hold = stringResource(R.string.a11y_word_meaning)
-    FitWords(bank, SoftType.strong, 50.dp) { fit, _ -> Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+    WordsInDirection(rtl) { FitWords(bank, SoftType.strong, 50.dp) { fit, _ -> Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         FlowRow(
             Modifier.fillMaxWidth().heightIn(min = 124.dp).sunk().padding(10.dp)
                 .semantics { contentDescription = answerA11y },
@@ -337,8 +342,15 @@ private fun TileBuilder(
                 }
             }
         }
-    } }
+    } } }
 }
+
+/** Lays out a row of words in their language's direction (French left to right even in an Urdu interface). */
+@Composable
+internal fun WordsInDirection(rtl: Boolean, content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr, content = content)
+
+internal fun AppViewModel.isRtl(lang: String?): Boolean = lang?.let { registry[it]?.rtl } ?: false
 
 /** Shown once, the first time French tiles appear: a tap picks a tile, a long press explains it. */
 @Composable
@@ -547,7 +559,7 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
     val open = grade == null
     // One slot per word of the sentence, filled as the phone writes words down; after grading, the word-by-word result below.
     if (open && support == SpeechSupport.READY && granted) {
-        WordSlots(slots, tried = tries.isNotEmpty(), revealed = revealed)
+        WordsInDirection(vm.isRtl(vm.active?.target)) { WordSlots(slots, tried = tries.isNotEmpty(), revealed = revealed) }
         if (revealed) Revealed(vm, slots.filter { !it.heard })
         else if (tries.isNotEmpty() && !listening && !thinking) Text(stringResource(R.string.speak_try_missing, tries.size + 1, MAX_SPEAK_TRIES),
             style = SoftType.strong, color = LocalSoft.current.warm, modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
@@ -668,7 +680,7 @@ private fun WordFeedback(vm: AppViewModel, words: List<com.multilingo.app.domain
     val c = LocalSoft.current
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Text(stringResource(if (missed == 0) R.string.speak_words_all else R.string.speak_words_title), style = SoftType.strong, color = if (missed == 0) c.done else c.text)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        WordsInDirection(vm.isRtl(vm.active?.target)) { FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             words.forEach { w ->
                 val st = w.state
                 val label = stringResource(when (st) { com.multilingo.app.domain.SpeechFeedback.State.HEARD -> R.string.a11y_word_heard
@@ -684,7 +696,7 @@ private fun WordFeedback(vm: AppViewModel, words: List<com.multilingo.app.domain
                         com.multilingo.app.domain.SpeechFeedback.State.DIFFERENT -> c.onWarmSoft; else -> c.text },
                     textDecoration = if (st == com.multilingo.app.domain.SpeechFeedback.State.DIFFERENT) androidx.compose.ui.text.style.TextDecoration.Underline else null)
             }
-        }
+        } }
         if (missed > 0) Muted(stringResource(R.string.speak_words_body))
     }
 }

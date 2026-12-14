@@ -24,7 +24,7 @@ import kotlin.random.Random
 
 class CrosswordTest {
     private val pack = PackParser.parse(File("../content-packs/build/fr-en-s01.json").readText())
-    private val course = PackAdapter.toCourse(listOf(pack))
+    private val course = PackAdapter.toCourse(listOf(pack, PackParser.parse(File("../content-packs/build/fr-en-s02.json").readText()))) // every French stage
 
     /** Every word crosses another, no two words touch except where they cross, and crossing letters agree. */
     private fun assertValid(entries: List<CrossEntry>) {

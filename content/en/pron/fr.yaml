@@ -1,0 +1,58 @@
+# Guides de prononciation pour les FRANCOPHONES qui apprennent l'anglais (américain). Rédigé par IA : pas encore relu.
+# Les respellings utilisent l'orthographe française ; la syllabe en MAJUSCULES porte l'accent.
+general:
+  stress: >-
+    L'anglais a un accent fort : une syllabe par mot est plus longue et plus forte, les autres sont courtes et
+    souvent réduites à « eu ». Les MAJUSCULES dans les guides marquent cette syllabe. Se tromper d'accent gêne
+    plus la compréhension qu'un son imparfait.
+  symbols:
+    h: toujours prononcé, comme un souffle (hello, how) ; ce n'est pas un h muet
+    th: la langue entre les dents, puis on souffle (thank you) ; ni « s » ni « z »
+    r: la langue recourbée vers l'arrière sans toucher le palais ; pas de r roulé ni de r de gorge
+    ou: devant une voyelle, comme le w de « web » (well → ouèl)
+    eu: une voyelle courte et relâchée, comme le e de « le »
+    ii: un i long (meet, please)
+  final_consonants: Les consonnes finales se prononcent en anglais (and, friend, tired, understand).
+entries:
+  en.v.hello: {respelling: heu-LO-ou, stress: "Le h se prononce : un petit souffle."}
+  en.v.hi: {respelling: HAÏ}
+  en.v.good-morning: {respelling: goud MOR-ning}
+  en.v.good-evening: {respelling: goud IIV-ning}
+  en.v.goodbye: {respelling: goud-BAÏ}
+  en.v.see-you-soon: {respelling: si-iou SOUNE}
+  en.v.have-a-nice-day: {respelling: hav eu naïss DÉÏ}
+  en.v.thank-you: {respelling: THÈNK-iou, stress: "th : la langue entre les dents."}
+  en.v.thanks: {respelling: THÈNKS}
+  en.v.thank-you-very-much: {respelling: THÈNK-iou vè-ri MEUTCH}
+  en.v.please: {respelling: PLIIZ}
+  en.v.you-re-welcome: {respelling: iour OUÈL-keum}
+  en.v.sorry: {respelling: SA-ri}
+  en.v.excuse-me: {respelling: ik-SKIOUZ mi}
+  en.v.yes: {respelling: IÈSS}
+  en.v.no: {respelling: NO-ou}
+  en.v.mr: {respelling: MISS-teur}
+  en.v.mrs: {respelling: MISS-iz}
+  en.v.my-name-is: {respelling: maï NÉÏM iz}
+  en.v.nice-to-meet-you: {respelling: NAÏSS teu MIIT-iou}
+  en.v.first-name: {respelling: FEURST néïm}
+  en.v.last-name: {respelling: LÈST néïm}
+  en.v.i-am: {respelling: aï ÈM, stress: "À l'oral : I'm = AÏM."}
+  en.v.you-are: {respelling: iou AR}
+  en.v.and: {respelling: ÈND, stress: "Dans une phrase, souvent réduit à « eun »."}
+  en.v.too: {respelling: TOU}
+  en.v.a-friend: {respelling: eu FRÈND}
+  en.v.how-are-you: {respelling: HAOU ar iou}
+  en.v.fine: {respelling: FAÏNE}
+  en.v.very-well: {respelling: vè-ri OUÈL}
+  en.v.not-bad: {respelling: nat BÈD}
+  en.v.bad: {respelling: BÈD}
+  en.v.tired: {respelling: TAÏ-eurd}
+  en.v.i-don-t-understand: {respelling: aï DO-ount eun-deur-STÈND}
+  en.v.repeat: {respelling: ri-PIIT}
+  en.v.slowly: {respelling: SLO-ou-li}
+  en.v.ok: {respelling: o-ou-KÉÏ}
+  en.v.i-speak: {respelling: aï SPIIK}
+  en.v.a-little: {respelling: eu LI-deul, stress: "En américain, le t entre deux voyelles sonne presque comme un d rapide."}
+  en.v.english: {respelling: ING-glich}
+  en.v.french: {respelling: FRÈNTCH}
+  en.v.german: {respelling: DJEUR-meun}

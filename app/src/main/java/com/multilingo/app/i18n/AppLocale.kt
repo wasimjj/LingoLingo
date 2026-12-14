@@ -21,8 +21,8 @@ object AppLocale {
     private const val PREFS = "app_locale"
     private const val KEY = "ui"
 
-    /** Interface languages with string resources (values-xx). English is the base. */
-    val translated: List<String> = listOf("en")
+    /** Interface languages with string resources (values-xx). English is the base. The others are unreviewed AI drafts: test builds only. */
+    val translated: List<String> = listOf("en") + if (BuildConfig.DEBUG) listOf("fr", "de", "es", "ur", "ar", "fa") else emptyList()
 
     /** Debug builds add Android pseudo-locales to prove nothing is hardcoded (en-XA long text, ar-XB RTL). */
     val pseudo: List<String> = if (BuildConfig.DEBUG) listOf("en-XA", "ar-XB") else emptyList()

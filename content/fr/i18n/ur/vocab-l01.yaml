@@ -1,0 +1,118 @@
+# Urdu meanings and notes for level 1 vocabulary (plus a few later words that level 1 sentences use).
+# The first gloss is the main translation. Drafted by AI, not yet reviewed by a native speaker.
+fr.v.bonjour:
+  gloss: [السلام علیکم, ہیلو, صبح بخیر]
+  usage: دن بھر شام تک، کسی سے بھی کہا جا سکتا ہے۔
+fr.v.salut:
+  gloss: [ہائے, ہیلو, اچھا چلتا ہوں]
+  usage: بے تکلف لفظ۔ دوستوں، گھر والوں اور ہم عمر لوگوں کے ساتھ ٹھیک ہے؛ دکاندار یا باس کے ساتھ نہیں۔
+fr.v.bonsoir:
+  gloss: [شام بخیر]
+  usage: شام تقریباً چھ بجے کے بعد bonjour کی جگہ۔
+fr.v.au-revoir:
+  gloss: [خدا حافظ, اللہ حافظ]
+fr.v.a-bientot:
+  gloss: [جلد ملیں گے, پھر ملیں گے]
+fr.v.bonne-journee:
+  gloss: [آپ کا دن اچھا گزرے]
+  usage: دن کے وقت دکان سے نکلتے ہوئے یا فون بند کرتے ہوئے کہا جاتا ہے۔
+fr.v.merci:
+  gloss: [شکریہ]
+fr.v.merci-beaucoup:
+  gloss: [بہت شکریہ, بہت بہت شکریہ]
+fr.v.s-il-vous-plait:
+  gloss: [مہربانی سے, براہ کرم]
+  usage: شائستہ یا جمع "مہربانی"، ان لوگوں کے ساتھ جنہیں آپ "vous" (آپ) کہتے ہیں۔
+fr.v.s-il-te-plait:
+  gloss: [مہربانی سے, پلیز]
+  usage: بے تکلف "مہربانی"، ان لوگوں کے ساتھ جنہیں آپ "tu" (تم) کہتے ہیں۔
+fr.v.de-rien:
+  gloss: [کوئی بات نہیں, کوئی مسئلہ نہیں]
+fr.v.pardon:
+  gloss: [معاف کیجیے, معذرت, سوری]
+  usage: معافی مانگنے، کسی کے پاس سے گزرنے یا دوبارہ کہنے کی درخواست کے لیے۔
+fr.v.excusez-moi:
+  gloss: [معاف کیجیے, معذرت]
+  usage: کسی اجنبی سے سوال پوچھنے سے پہلے توجہ لینے کا شائستہ طریقہ۔
+fr.v.oui:
+  gloss: [جی ہاں, ہاں]
+fr.v.non:
+  gloss: [جی نہیں, نہیں]
+fr.v.madame:
+  gloss: [محترمہ, میڈم, مسز]
+  usage: 'شائستگی کے لیے bonjour یا merci کے بعد لگائیں: "Bonjour, madame."'
+fr.v.monsieur:
+  gloss: [جناب, مسٹر, صاحب]
+  note: '"mon" یہاں "موں" نہیں بولا جاتا: پورا لفظ "مُو-سیُو" جیسا سنائی دیتا ہے۔'
+fr.v.je-m-appelle:
+  gloss: [میرا نام ہے]
+fr.v.enchante:
+  gloss: [آپ سے مل کر خوشی ہوئی]
+  note: عورت "enchantée" لکھتی ہے؛ آواز ایک جیسی ہے۔
+fr.v.je-suis:
+  gloss: [میں ہوں]
+fr.v.tu-es:
+  gloss: [تم ہو]
+  note: بے تکلف "تم"۔
+fr.v.vous-etes:
+  gloss: [آپ ہیں]
+  note: رسمی یا جمع "آپ"۔ vous کا s اگلے لفظ êtes سے مل کر "ز" کی طرح بولا جاتا ہے۔
+fr.v.et:
+  gloss: [اور]
+  note: t نہیں بولا جاتا۔
+fr.v.aussi:
+  gloss: [بھی]
+fr.v.un-ami:
+  gloss: [ایک دوست]
+  note: مرد دوست۔
+fr.v.une-amie:
+  gloss: [ایک سہیلی, ایک دوست]
+  note: عورت دوست۔
+fr.v.le-prenom:
+  gloss: [پہلا نام, نام]
+fr.v.le-nom:
+  gloss: [نام, خاندانی نام]
+  note: فارموں پر "nom" کا مطلب عموماً خاندانی نام ہوتا ہے۔
+fr.v.ca-va:
+  gloss: [کیا حال ہے, ٹھیک ہوں, سب ٹھیک]
+  usage: سوال میں آواز اوپر جاتی ہے ("Ça va ?")، جواب میں نیچے ("Ça va.")۔
+fr.v.bien:
+  gloss: [ٹھیک, اچھا, اچھی طرح]
+fr.v.tres-bien:
+  gloss: [بہت اچھا, بالکل ٹھیک]
+fr.v.pas-mal:
+  gloss: [برا نہیں, ٹھیک ٹھاک]
+fr.v.mal:
+  gloss: [برا, خراب, ٹھیک نہیں]
+fr.v.fatigue:
+  gloss: [تھکا ہوا, تھکی ہوئی]
+  note: عورت "fatiguée" لکھتی ہے؛ آواز ایک جیسی ہے۔
+fr.v.je-ne-comprends-pas:
+  gloss: [میں نہیں سمجھا, میں نہیں سمجھی]
+  note: بول چال میں ne اکثر بہت چھوٹا ہو جاتا ہے یا غائب ہو جاتا ہے۔
+fr.v.repetez:
+  gloss: [دہرائیے, پھر سے کہیے]
+  usage: '"Répétez, s''il vous plaît" کسی سے دوبارہ کہنے کی شائستہ درخواست ہے۔'
+fr.v.lentement:
+  gloss: [آہستہ, آہستہ آہستہ]
+fr.v.un-peu:
+  gloss: [تھوڑا, تھوڑی سی]
+fr.v.d-accord:
+  gloss: [ٹھیک ہے, اچھا, منظور]
+fr.v.je-parle:
+  gloss: [میں بولتا ہوں, میں بولتی ہوں]
+fr.v.anglais:
+  gloss: [انگریزی]
+  note: فرانسیسی میں زبانوں کے نام چھوٹے حرف سے لکھے جاتے ہیں۔
+fr.v.francais:
+  gloss: [فرانسیسی]
+  note: ç کی آواز "س" ہے۔
+# Later-level words that level 1 sentences already use, so a tap shows Urdu.
+fr.v.un:
+  gloss: [ایک]
+fr.v.aujourd-hui:
+  gloss: [آج]
+fr.v.mon:
+  gloss: [میرا]
+fr.v.le-cafe:
+  gloss: [کافی, کیفے]

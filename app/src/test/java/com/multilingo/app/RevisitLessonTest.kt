@@ -14,7 +14,7 @@ import kotlin.random.Random
 
 /** Listening, review and checkpoint lessons go over a whole unit: one question per sentence, so no sentence is drilled 6 to 8 times. */
 class RevisitLessonTest {
-    private val packs = listOf("fr", "es", "de").map { PackParser.parse(File("../content-packs/build/$it-en-s01.json").readText()) }
+    private val packs = listOf("fr-en-s01", "es-en-s01", "de-en-s01", "fr-en-s02").map { PackParser.parse(File("../content-packs/build/$it.json").readText()) }
 
     private fun sentenceQuestions(e: List<Exercise>) = e.filter { it !is Exercise.MatchPairs }.flatMap { it.items }
         .filter { it.kind == ItemKind.SENTENCE }.groupingBy { it.index }.eachCount()
