@@ -37,6 +37,14 @@
     "fr.sc.rent-flat": {"landlady": "tina"},
     "fr.sc.post-office": {"clerk": "sarah"},
     "fr.sc.talk-film": {"friend": "tina"},
+    "fr.nw.l01": {"anchor": "david", "reporter": "sarah"},
+    "fr.nw.l02": {"anchor": "tina", "reporter": "james"},
+    "fr.nw.l03": {"anchor": "sarah", "reporter": "david"},
+    "fr.nw.l04": {"anchor": "james", "reporter": "tina"},
+    "fr.nw.l05": {"anchor": "tina", "reporter": "david"},
+    "fr.nw.l06": {"anchor": "sarah", "reporter": "james"},
+    "fr.nw.l07": {"anchor": "david", "reporter": "sarah"},
+    "fr.nw.l08": {"anchor": "tina", "reporter": "james"},
     "fr.nw.l09": {"anchor": "sarah", "reporter": "david"}
   }
 }

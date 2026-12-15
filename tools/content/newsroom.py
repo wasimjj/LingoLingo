@@ -43,6 +43,7 @@ GESTURES = {"idle", "wave", "talk", "explain", "think", "celebrate"}
 TYPES = {"meaning", "write", "blank", "listen", "order", "build", "truefalse"}
 OUTRO = ("high", "mid", "low")
 MAX_NEW = 3
+AFTER_UNIT = 2  # the app opens an episode once Unit 2 of its level is done (ui/learn/Level.kt), so later units' words are not known yet
 PUNCT = ".,!?¿¡;:\"“”«»()…"  # what the app strips from a tile (AnswerChecker.tokenize)
 LINE_ID = re.compile(r"^[a-z0-9_]+$")
 
@@ -70,7 +71,7 @@ def validate_episode(course, eid: str, ep: dict) -> None:
     cast = {c.get("id") for c in ep.get("cast", [])}
     if len(cast) != 2:
         rep.err(w, "needs exactly two presenters in 'cast'")
-    taught = course.taught_by(level)
+    taught = course.taught_by(level, AFTER_UNIT)
     for v in ep.get("vocab", []):
         if v not in course.vocab:
             rep.err(w, f"unknown vocab '{v}'")
@@ -101,14 +102,18 @@ def validate_episode(course, eid: str, ep: dict) -> None:
         if ln.get("gesture", "talk") not in GESTURES:
             rep.err(lw, f"gesture must be one of {sorted(GESTURES)}")
     # Every word the presenters say should be met in the lessons up to this level (words or sentences), or be new here.
-    known = course.tokens_by(level) | {x for v in new if v in course.vocab for x in tokens(course.vocab[v]["text"])}
+    known = course.tokens_by(level, AFTER_UNIT) | {x for v in new if v in course.vocab for x in tokens(course.vocab[v]["text"])}
     known |= {x for n in course.meta.get("names", []) for x in tokens(n)}
     # A form of a known word counts (prend of prendre, appuie of appuyer): the glossary says which word each form is of.
-    known |= {x for wd in course.words.values() if wd.get("of") and tokens(wd["of"]) & known for x in tokens(wd["text"])}
+    # Every word of the base must be known ("de + envoyer" needs envoyer too); elided pieces (s' of s'appeler) do not count.
+    known |= {x for wd in course.words.values() if wd.get("of") and {t for t in tokens(wd["of"]) if not t.endswith("'")} <= known
+              for x in tokens(wd["text"])}
+    # Everything the learner reads or hears: lines, closing lines, headline, true/false statements, blank choices and tiles.
     said = [ln.get("say", "") for ln in lines] + [(ep.get("outro") or {}).get(k, {}).get("say", "") for k in OUTRO] + [ep.get("headline", "")]
+    said += [str(x) for q in ep.get("challenge") or [] for x in [q.get("say") or ""] + list(q.get("options") or []) + list(q.get("tiles") or [])]
     unknown = sorted({x for line in said for x in tokens(line)} - known)
-    if unknown:
-        rep.warn(w, f"not met by level {level} (teach it, list it under 'new', or reword): {', '.join(unknown)}")
+    if unknown:  # an error, not a warning: the owner's rule is that no untaught word reaches the learner
+        rep.err(w, f"not taught by Unit {AFTER_UNIT} of level {level} (teach it, list it under 'new', or reword): {', '.join(unknown)}")
     outro = ep.get("outro") or {}
     for k in OUTRO:
         o = outro.get(k) or {}

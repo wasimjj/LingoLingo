@@ -4,32 +4,32 @@
   review: draft_ai
   emoji: "🛗"
   cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
-  vocab: [fr.v.l-ascenseur, fr.v.la-cle, fr.v.la-reception, fr.v.l-etage, fr.v.troisieme, fr.v.monter, fr.v.la-valise, fr.v.presse, fr.v.l-escalier, fr.v.une-minute, fr.v.bon-sejour]
+  vocab: [fr.v.l-ascenseur, fr.v.la-cle, fr.v.la-reception, fr.v.l-etage, fr.v.troisieme, fr.v.l-escalier, fr.v.la-chambre-simple, fr.v.une-nuit, fr.v.l-heure]
   new: [fr.v.le-bouton, fr.v.appuyer-sur]
-  headline: "Vingt minutes dans l'ascenseur !"
+  headline: "Une heure dans l'ascenseur !"
   lines:
     - {id: l1, by: anchor, say: "Bonsoir ! Ici Kami Info !", face: happy, gesture: wave}
     - {id: l2, by: reporter, say: "Bonsoir ! Ce soir, c'est vraiment drôle.", face: encouraging, gesture: talk}
-    - {id: l3, by: anchor, say: "Un monsieur arrive à l'hôtel avec sa valise. Il est très pressé.", face: neutral, gesture: explain, show: "🧳"}
+    - {id: l3, by: anchor, say: "Un monsieur arrive à l'hôtel. Il prend une chambre simple pour une nuit.", face: neutral, gesture: explain, show: "🏨"}
     - {id: l4, by: reporter, say: "Il prend la clé à la réception : chambre 312, troisième étage.", face: neutral, gesture: talk, show: "🔑"}
-    - {id: l5, by: anchor, say: "Il monte dans l'ascenseur…", face: thinking, gesture: explain, show: "🛗"}
-    - {id: l6, by: reporter, say: "…et il reste dans l'ascenseur. Une minute. Cinq minutes. Vingt minutes !", face: surprised, gesture: talk, show: "⏱️"}
-    - {id: l7, by: anchor, say: "Vingt minutes ? Vraiment ?", face: confused, gesture: think}
+    - {id: l5, by: anchor, say: "Il prend l'ascenseur…", face: thinking, gesture: explain, show: "🛗"}
+    - {id: l6, by: reporter, say: "…et il reste dans l'ascenseur. Une heure !", face: surprised, gesture: talk, show: "⏱️"}
+    - {id: l7, by: anchor, say: "Une heure ? Vraiment ?", face: confused, gesture: think}
     - {id: l8, by: reporter, say: "Il n'appuie pas sur le bouton !", face: surprised, gesture: explain, show: "🔘", gag: true, beat: 1.2}
-    - {id: l9, by: anchor, say: "Enfin, quelqu'un appuie sur le bouton.", face: happy, gesture: talk, show: "👆"}
+    - {id: l9, by: anchor, say: "Enfin, une femme appuie sur le bouton.", face: happy, gesture: talk, show: "👆"}
     - {id: l10, by: reporter, say: "Et le monsieur ? « Cet ascenseur, ça ne marche pas ! »", face: confused, gesture: explain, show: "🤷"}
-    - {id: l11, by: anchor, say: "Bon séjour, monsieur !", face: happy, gesture: wave}
+    - {id: l11, by: anchor, say: "Bonne nuit, monsieur !", face: happy, gesture: wave}
     - {id: l12, by: reporter, say: "Moi, ce soir, je prends l'escalier !", face: happy, gesture: celebrate, show: "🪜"}
   outro:
     high: {by: anchor, say: "Super ! Vous êtes vraiment très bon !"}
-    mid: {by: anchor, say: "Pas mal ! Encore une minute dans l'ascenseur ?"}
+    mid: {by: anchor, say: "Pas mal ! Encore une heure dans l'ascenseur ?"}
     low: {by: reporter, say: "Moi aussi, ce soir, je prends l'escalier !"}
   challenge:
     - {type: meaning, word: fr.v.l-ascenseur}
     - {type: write, word: fr.v.la-cle}
-    - {type: blank, line: l8, answer: appuie, options: [monte, reste], word: fr.v.appuyer-sur}
-    - {type: truefalse, id: q4, say: "Le monsieur reste deux minutes dans l'ascenseur.", answer: false}
+    - {type: blank, line: l8, answer: appuie, options: [prend, reste], word: fr.v.appuyer-sur}
+    - {type: truefalse, id: q4, say: "Le monsieur reste deux heures dans l'ascenseur.", answer: false}
     - {type: listen, line: l8, word: fr.v.le-bouton}
     - {type: order, line: l12, word: fr.v.l-escalier, accept: ["Moi, ce soir, je prends l'escalier !", "Ce soir, je prends l'escalier !"]}
     - {type: truefalse, id: q7, say: "La chambre est au troisième étage.", answer: true}
-    - {type: build, word: fr.v.appuyer-sur, tiles: [J'appuie, sur, le, bouton, monte, l'ascenseur], accept: ["J'appuie sur le bouton."]}
+    - {type: build, word: fr.v.appuyer-sur, tiles: [J'appuie, sur, le, bouton, prends, l'ascenseur], accept: ["J'appuie sur le bouton."]}

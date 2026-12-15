@@ -1,0 +1,265 @@
+# Kami Newsroom episodes, Levels 1-8 (A1). See tools/content/newsroom.py. Drafted by AI: not yet reviewed.
+# Presenters follow the rotation in docs/NEWSROOM_PROPOSAL.md (character-roles.json). Every word is taught by Unit 2 of the level.
+- id: fr.nw.l01
+  level: 1
+  review: draft_ai
+  emoji: "🗿"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}]
+  vocab: [fr.v.bonjour, fr.v.madame, fr.v.monsieur, fr.v.je-m-appelle, fr.v.enchante, fr.v.pardon, fr.v.au-revoir, fr.v.merci, fr.v.a-bientot, fr.v.une-amie]
+  new: []
+  headline: "Bonjour, madame… ?"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Je m'appelle Sarah.", face: happy, gesture: wave}
+    - {id: l3, by: reporter, say: "Au café, Sam : « Bonjour, madame ! »", face: neutral, gesture: explain, show: "☕"}
+    - {id: l4, by: anchor, say: "Et madame ?", face: thinking, gesture: think}
+    - {id: l5, by: reporter, say: "Rien.", face: neutral, gesture: talk}
+    - {id: l6, by: reporter, say: "Sam : « Bonjour, madame ! Je m'appelle Sam. Enchanté ! »", face: encouraging, gesture: talk, show: "👋"}
+    - {id: l7, by: anchor, say: "Et madame ?", face: confused, gesture: think}
+    - {id: l8, by: reporter, say: "Rien ! Madame, c'est…", face: surprised, gesture: explain, show: "🗿", gag: true, beat: 1.2}
+    - {id: l9, by: reporter, say: "Sam : « Pardon, madame ! Au revoir ! »", face: happy, gesture: talk, show: "🗿"}
+    - {id: l10, by: anchor, say: "Merci, Sarah ! À bientôt !", face: happy, gesture: wave}
+  outro:
+    high: {by: anchor, say: "Merci beaucoup ! Bonne journée !"}
+    mid: {by: anchor, say: "Merci ! À bientôt !"}
+    low: {by: reporter, say: "Pardon, madame ! Au revoir !"}
+  challenge:
+    - {type: meaning, word: fr.v.madame}
+    - {type: write, word: fr.v.merci}
+    - {type: blank, line: l3, answer: Bonjour, options: [Merci, Pardon], word: fr.v.bonjour}
+    - {type: truefalse, id: q4, say: "Madame, c'est une amie de Sam.", answer: false}
+    - {type: listen, line: l6, word: fr.v.je-m-appelle}
+    - {type: order, line: l9, word: fr.v.pardon, accept: ["Sam : « Pardon, madame ! Au revoir ! »"]}
+    - {type: truefalse, id: q7, say: "Sam est au café.", answer: true}
+    - {type: build, word: fr.v.enchante, tiles: [Bonjour, je, m'appelle, Sam, Enchanté, merci], accept: ["Bonjour, je m'appelle Sam.", "Bonjour, je m'appelle Sam. Enchanté !"]}
+
+- id: fr.nw.l02
+  level: 2
+  review: draft_ai
+  emoji: "📱"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  vocab: [fr.v.le-numero, fr.v.le-telephone, fr.v.zero, fr.v.six, fr.v.douze, fr.v.quinze, fr.v.trente, fr.v.vingt, fr.v.fatigue]
+  new: []
+  headline: "Le numéro de Paul"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Je m'appelle James.", face: happy, gesture: wave}
+    - {id: l3, by: anchor, say: "James, aujourd'hui, à Lyon…", face: neutral, gesture: explain, show: "🏙️"}
+    - {id: l4, by: reporter, say: "Léa : « Paul, votre numéro de téléphone, s'il vous plaît ! »", face: neutral, gesture: talk, show: "📱"}
+    - {id: l5, by: anchor, say: "Et Paul ?", face: thinking, gesture: think}
+    - {id: l6, by: reporter, say: "Paul : « Zéro, six, douze, quinze, trente, vingt, onze, neuf… »", face: neutral, gesture: talk, show: "🔢"}
+    - {id: l7, by: reporter, say: "« …huit, sept, trois, quatre, cinq, deux, dix… »", face: surprised, gesture: explain, show: "🔢"}
+    - {id: l8, by: anchor, say: "Et Léa ?", face: confused, gesture: think}
+    - {id: l9, by: reporter, say: "Léa : « Merci, Paul. Je suis très fatiguée ! »", face: surprised, gesture: explain, show: "😴", gag: true, beat: 1.2}
+    - {id: l10, by: anchor, say: "Merci, James ! À bientôt !", face: happy, gesture: wave}
+  outro:
+    high: {by: anchor, say: "Très bien ! Merci beaucoup !"}
+    mid: {by: anchor, say: "Pas mal ! Merci !"}
+    low: {by: reporter, say: "Zéro, six… Je suis fatigué !"}
+  challenge:
+    - {type: meaning, word: fr.v.le-telephone}
+    - {type: write, word: fr.v.trente}
+    - {type: blank, line: l9, answer: fatiguée, options: [anglais, grande], word: fr.v.fatigue}
+    - {type: truefalse, id: q4, say: "C'est le numéro de Léa.", answer: false}
+    - {type: listen, line: l4, word: fr.v.le-numero}
+    - {type: order, line: l9, word: fr.v.fatigue, accept: ["Léa : « Merci, Paul. Je suis très fatiguée ! »"]}
+    - {type: truefalse, id: q7, say: "Léa est fatiguée.", answer: true}
+    - {type: build, word: fr.v.le-numero, tiles: [Votre, numéro, de, téléphone, "s'il", vous, plaît, adresse], accept: ["Votre numéro de téléphone, s'il vous plaît."]}
+
+- id: fr.nw.l03
+  level: 3
+  review: draft_ai
+  emoji: "👨‍👩‍👧‍👦"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  vocab: [fr.v.la-famille, fr.v.le-pere, fr.v.la-mere, fr.v.l-enfant, fr.v.le-garcon, fr.v.la-fille, fr.v.la-soeur, fr.v.le-grand-pere, fr.v.il-y-a, fr.v.il-est, fr.v.elle-est, fr.v.c-est]
+  new: []
+  headline: "La petite sœur est très grande !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Voici la famille Diallo !", face: happy, gesture: explain, show: "👨‍👩‍👧‍👦"}
+    - {id: l3, by: anchor, say: "Voici le père, Ali, et la mère, Léa.", face: neutral, gesture: explain}
+    - {id: l4, by: reporter, say: "Il y a deux enfants : un garçon, Hugo, et une fille, Inès.", face: neutral, gesture: talk, show: "👦👧"}
+    - {id: l5, by: anchor, say: "Hugo a dix ans. Il est très grand !", face: neutral, gesture: talk}
+    - {id: l6, by: reporter, say: "Et Inès, c'est la petite sœur.", face: encouraging, gesture: talk}
+    - {id: l7, by: anchor, say: "La petite sœur ? Elle a quel âge ?", face: thinking, gesture: think}
+    - {id: l8, by: reporter, say: "Elle a six ans… et elle est très, très grande !", face: surprised, gesture: explain, show: "🦒", gag: true, beat: 1.2}
+    - {id: l9, by: anchor, say: "Plus grande que le père ?", face: surprised, gesture: talk}
+    - {id: l10, by: reporter, say: "Oui ! Et plus grande que le grand-père !", face: happy, gesture: celebrate, show: "👴"}
+  outro:
+    high: {by: anchor, say: "Très bien ! Vous êtes très grand !"}
+    mid: {by: anchor, say: "Pas mal, la famille !"}
+    low: {by: reporter, say: "Moi, je suis… timide !"}
+  challenge:
+    - {type: meaning, word: fr.v.la-soeur}
+    - {type: write, word: fr.v.la-famille}
+    - {type: blank, line: l4, answer: garçon, options: [père, homme], word: fr.v.le-garcon}
+    - {type: truefalse, id: q4, say: "Hugo a six ans.", answer: false}
+    - {type: listen, line: l5, word: fr.v.il-est}
+    - {type: order, line: l6, word: fr.v.la-soeur, accept: ["Et Inès, c'est la petite sœur."]}
+    - {type: truefalse, id: q7, say: "Inès est très grande.", answer: true}
+    - {type: build, word: fr.v.il-y-a, tiles: [Il, y, a, deux, enfants, la, famille, mère], accept: ["Il y a deux enfants."]}
+
+- id: fr.nw.l04
+  level: 4
+  review: draft_ai
+  emoji: "🍰"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}]
+  vocab: [fr.v.le-cafe, fr.v.le-the, fr.v.le-lait, fr.v.le-sucre, fr.v.le-croissant, fr.v.le-gateau, fr.v.le-chocolat, fr.v.l-eau, fr.v.je-voudrais, fr.v.avec, fr.v.sans, fr.v.j-ai-soif, fr.v.j-aime]
+  new: []
+  headline: "Beaucoup de sucre… et sans sucre !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Je m'appelle Tina. Aujourd'hui, au café…", face: happy, gesture: wave, show: "☕"}
+    - {id: l3, by: anchor, say: "Au café ? J'aime le café !", face: happy, gesture: talk}
+    - {id: l4, by: reporter, say: "Monsieur Paul : « Je voudrais un thé avec du lait, s'il vous plaît. »", face: neutral, gesture: talk, show: "🍵"}
+    - {id: l5, by: anchor, say: "Avec du sucre ?", face: thinking, gesture: think}
+    - {id: l6, by: reporter, say: "Oui : un sucre, deux, trois, quatre… dix !", face: surprised, gesture: explain, show: "🍬"}
+    - {id: l7, by: anchor, say: "Dix ! Et il mange un croissant ?", face: confused, gesture: think}
+    - {id: l8, by: reporter, say: "Non ! Il mange un gâteau au chocolat…", face: neutral, gesture: talk, show: "🍰"}
+    - {id: l9, by: reporter, say: "« …sans sucre, s'il vous plaît ! »", face: surprised, gesture: explain, show: "🙃", gag: true, beat: 1.2}
+    - {id: l10, by: anchor, say: "Sans sucre ! Très bien, monsieur !", face: happy, gesture: talk}
+    - {id: l11, by: reporter, say: "Moi, j'ai soif. Je prends de l'eau !", face: happy, gesture: celebrate, show: "💧"}
+  outro:
+    high: {by: anchor, say: "Très bien ! Un croissant, s'il vous plaît !"}
+    mid: {by: anchor, say: "Pas mal ! Un thé avec du lait ?"}
+    low: {by: reporter, say: "Moi, j'ai faim… et j'ai soif !"}
+  challenge:
+    - {type: meaning, word: fr.v.le-sucre}
+    - {type: write, word: fr.v.le-the}
+    - {type: blank, line: l4, answer: lait, options: [pain, poisson], word: fr.v.le-lait}
+    - {type: truefalse, id: q4, say: "Monsieur Paul : « Je voudrais un café. »", answer: false}
+    - {type: listen, line: l11, word: fr.v.l-eau}
+    - {type: order, line: l3, word: fr.v.j-aime, accept: ["Au café ? J'aime le café !"]}
+    - {type: truefalse, id: q7, say: "Le gâteau est au chocolat.", answer: true}
+    - {type: build, word: fr.v.je-voudrais, tiles: [Je, voudrais, un, thé, avec, du, lait, sans], accept: ["Je voudrais un thé avec du lait.", "Je voudrais un thé sans lait."]}
+
+- id: fr.nw.l05
+  level: 5
+  review: draft_ai
+  emoji: "🗺️"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  vocab: [fr.v.l-hotel, fr.v.le-plan, fr.v.je-cherche, fr.v.ou, fr.v.a-gauche, fr.v.a-droite, fr.v.tout-droit, fr.v.tournez, fr.v.en-face-de, fr.v.loin, fr.v.pres]
+  new: []
+  headline: "Où est l'hôtel ?"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, à Marseille…", face: happy, gesture: wave, show: "🌊"}
+    - {id: l3, by: reporter, say: "Un monsieur cherche l'hôtel. Il a un plan.", face: neutral, gesture: explain, show: "🗺️"}
+    - {id: l4, by: reporter, say: "« Pardon, madame, où est l'hôtel ? »", face: neutral, gesture: talk}
+    - {id: l5, by: anchor, say: "Et madame ?", face: thinking, gesture: think}
+    - {id: l6, by: reporter, say: "« Tournez à gauche, puis à droite, puis tout droit… »", face: encouraging, gesture: explain, show: "↩️"}
+    - {id: l7, by: anchor, say: "Et l'hôtel ? C'est loin ?", face: confused, gesture: think}
+    - {id: l8, by: reporter, say: "Non ! L'hôtel est en face… en face de monsieur !", face: surprised, gesture: explain, show: "🏨", gag: true, beat: 1.2}
+    - {id: l9, by: anchor, say: "Très près ! Merci, madame !", face: happy, gesture: talk}
+  outro:
+    high: {by: anchor, say: "Très bien ! C'est tout droit !"}
+    mid: {by: anchor, say: "Pas mal ! Tournez à gauche… et encore !"}
+    low: {by: reporter, say: "Pardon… où est l'hôtel ?"}
+  challenge:
+    - {type: meaning, word: fr.v.a-gauche}
+    - {type: write, word: fr.v.l-hotel}
+    - {type: blank, line: l6, answer: gauche, options: [rue, gare], word: fr.v.a-gauche}
+    - {type: truefalse, id: q4, say: "L'hôtel est très loin.", answer: false}
+    - {type: listen, line: l4, word: fr.v.ou}
+    - {type: order, line: l3, word: fr.v.je-cherche, accept: ["Un monsieur cherche l'hôtel. Il a un plan."]}
+    - {type: truefalse, id: q7, say: "Le monsieur a un plan.", answer: true}
+    - {type: build, word: fr.v.ou, tiles: [Pardon, où, est, la, gare, banque, tournez], accept: ["Pardon, où est la gare ?", "Pardon, où est la banque ?"]}
+
+- id: fr.nw.l06
+  level: 6
+  review: draft_ai
+  emoji: "⏰"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  vocab: [fr.v.je-me-reveille, fr.v.je-me-leve, fr.v.je-me-douche, fr.v.je-m-habille, fr.v.le-petit-dejeuner, fr.v.je-me-couche, fr.v.tot, fr.v.toujours, fr.v.tous-les-jours, fr.v.d-habitude]
+  new: []
+  headline: "Quatre heures : très tôt !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui : Karim et sa journée.", face: happy, gesture: wave}
+    - {id: l3, by: reporter, say: "Karim : « Je me réveille à quatre heures. Tous les jours ! »", face: neutral, gesture: talk, show: "⏰"}
+    - {id: l4, by: anchor, say: "Quatre heures ? Très tôt !", face: surprised, gesture: talk}
+    - {id: l5, by: reporter, say: "« Je me lève, je me douche, je m'habille… »", face: neutral, gesture: explain, show: "🚿"}
+    - {id: l6, by: reporter, say: "« …et je prends le petit-déjeuner. »", face: neutral, gesture: talk, show: "🥐"}
+    - {id: l7, by: anchor, say: "Et il travaille ?", face: thinking, gesture: think}
+    - {id: l8, by: reporter, say: "Non ! « À cinq heures, je me couche. »", face: surprised, gesture: explain, show: "🛏️", gag: true, beat: 1.2}
+    - {id: l9, by: anchor, say: "Toujours ?", face: confused, gesture: think}
+    - {id: l10, by: reporter, say: "Toujours. Karim : « J'aime le petit-déjeuner ! »", face: happy, gesture: celebrate, show: "🥐"}
+  outro:
+    high: {by: anchor, say: "Très bien ! Bonne journée !"}
+    mid: {by: anchor, say: "Pas mal ! Et maintenant… le petit-déjeuner !"}
+    low: {by: reporter, say: "Moi, d'habitude, je me lève tard !"}
+  challenge:
+    - {type: meaning, word: fr.v.toujours}
+    - {type: write, word: fr.v.le-petit-dejeuner}
+    - {type: blank, line: l5, answer: douche, options: [rentre, finis], word: fr.v.je-me-douche}
+    - {type: truefalse, id: q4, say: "Karim : « Je me réveille à six heures. »", answer: false}
+    - {type: listen, line: l3, word: fr.v.je-me-reveille}
+    - {type: order, line: l4, word: fr.v.tot, accept: ["Quatre heures ? Très tôt !"]}
+    - {type: truefalse, id: q7, say: "Karim : « Je me couche à cinq heures. »", answer: true}
+    - {type: build, word: fr.v.je-me-leve, tiles: [Je, me, lève, tôt, tard, douche], accept: ["Je me lève tôt.", "Je me lève tard."]}
+
+- id: fr.nw.l07
+  level: 7
+  review: draft_ai
+  emoji: "🎬"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}]
+  vocab: [fr.v.hier-soir, fr.v.j-ai-vu, fr.v.le-film, fr.v.toute-la-journee, fr.v.vraiment, fr.v.je-ne-comprends-pas, fr.v.anglais, fr.v.combien, fr.v.encore]
+  new: []
+  headline: "Un film, cinq fois !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Hier soir, Karim a vu un film au cinéma.", face: happy, gesture: explain, show: "🎬"}
+    - {id: l3, by: anchor, say: "Un bon film ?", face: thinking, gesture: think}
+    - {id: l4, by: reporter, say: "Karim : « J'ai vu le film. Et encore. Et encore ! »", face: neutral, gesture: talk, show: "🔁"}
+    - {id: l5, by: anchor, say: "Combien de fois ?", face: thinking, gesture: talk}
+    - {id: l6, by: reporter, say: "Cinq fois ! Toute la journée !", face: surprised, gesture: explain, show: "🖐️"}
+    - {id: l7, by: anchor, say: "Vraiment ? Il aime le film ?", face: confused, gesture: think}
+    - {id: l8, by: reporter, say: "Non ! « Je ne comprends pas le film… »", face: neutral, gesture: talk}
+    - {id: l9, by: reporter, say: "« …c'est un film en anglais ! »", face: surprised, gesture: explain, show: "🇬🇧", gag: true, beat: 1.2}
+    - {id: l10, by: anchor, say: "Karim, je parle anglais. Moi, je comprends !", face: happy, gesture: celebrate}
+  outro:
+    high: {by: anchor, say: "Très bien ! Vraiment très bien !"}
+    mid: {by: anchor, say: "Pas mal ! Encore une fois ?"}
+    low: {by: reporter, say: "Moi, je ne comprends pas le film !"}
+  challenge:
+    - {type: meaning, word: fr.v.vraiment}
+    - {type: write, word: fr.v.le-film}
+    - {type: blank, line: l2, answer: vu, options: [bu, lu], word: fr.v.j-ai-vu}
+    - {type: truefalse, id: q4, say: "Karim a vu le film deux fois.", answer: false}
+    - {type: listen, line: l8, word: fr.v.je-ne-comprends-pas}
+    - {type: order, line: l6, word: fr.v.toute-la-journee, accept: ["Cinq fois ! Toute la journée !"]}
+    - {type: truefalse, id: q7, say: "Le film est en anglais.", answer: true}
+    - {type: build, word: fr.v.hier-soir, tiles: [Hier, soir, "j'ai", vu, un, film, lu, matin], accept: ["Hier soir, j'ai vu un film."]}
+
+- id: fr.nw.l08
+  level: 8
+  review: draft_ai
+  emoji: "🔑"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  vocab: [fr.v.les-cles, fr.v.la-maison, fr.v.la-cuisine, fr.v.le-lit, fr.v.le-canape, fr.v.la-salle-de-bains, fr.v.dans, fr.v.sous, fr.v.sur, fr.v.le-manteau, fr.v.en-retard]
+  new: []
+  headline: "Où sont les clés ?"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, Léa cherche les clés.", face: neutral, gesture: explain, show: "🔑"}
+    - {id: l3, by: anchor, say: "Les clés de la maison ?", face: thinking, gesture: think}
+    - {id: l4, by: reporter, say: "Oui. Dans la cuisine ? Non.", face: neutral, gesture: talk, show: "🍳"}
+    - {id: l5, by: reporter, say: "Sous le lit ? Non. Sur le canapé ? Non.", face: neutral, gesture: explain, show: "🛋️"}
+    - {id: l6, by: anchor, say: "Dans la salle de bains ?", face: thinking, gesture: talk}
+    - {id: l7, by: reporter, say: "Non ! Et Léa est très en retard.", face: surprised, gesture: talk, show: "⏰"}
+    - {id: l8, by: anchor, say: "Et alors ?", face: confused, gesture: think}
+    - {id: l9, by: reporter, say: "Les clés sont… dans le manteau. Et le manteau est sur Léa !", face: surprised, gesture: explain, show: "🧥", gag: true, beat: 1.2}
+    - {id: l10, by: anchor, say: "Sur Léa ! Bonne journée, Léa !", face: happy, gesture: wave}
+  outro:
+    high: {by: anchor, say: "Très bien ! Voilà les clés !"}
+    mid: {by: anchor, say: "Pas mal ! Où sont les clés ?"}
+    low: {by: reporter, say: "Moi, je cherche mes clés… dans le manteau !"}
+  challenge:
+    - {type: meaning, word: fr.v.les-cles}
+    - {type: write, word: fr.v.la-cuisine}
+    - {type: blank, line: l9, answer: manteau, options: [salon, lit], word: fr.v.le-manteau}
+    - {type: truefalse, id: q4, say: "Les clés sont sous le lit.", answer: false}
+    - {type: listen, line: l3, word: fr.v.la-maison}
+    - {type: order, line: l6, word: fr.v.la-salle-de-bains, accept: ["Dans la salle de bains ?"]}
+    - {type: truefalse, id: q7, say: "Léa est en retard.", answer: true}
+    - {type: build, word: fr.v.sur, tiles: [Les, clés, sont, sur, le, canapé, sous, lit], accept: ["Les clés sont sur le canapé.", "Les clés sont sous le canapé.", "Les clés sont sur le lit.", "Les clés sont sous le lit."]}

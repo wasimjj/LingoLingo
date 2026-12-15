@@ -1,26 +1,26 @@
 # English for the Kami Newsroom episodes, Levels 9-14. Drafted by AI: not yet reviewed.
 fr.nw.l09:
-  title: Twenty minutes in the lift
-  headline: "Twenty minutes in the lift!"
+  title: One hour in the lift
+  headline: "One hour in the lift!"
   lines:
     l1: "Good evening! This is Kami News!"
     l2: "Good evening! Tonight, it's really funny."
-    l3: "A man arrives at the hotel with his suitcase. He's in a big hurry."
+    l3: "A man arrives at the hotel. He takes a single room for one night."
     l4: "He takes the key at reception: room 312, third floor."
-    l5: "He gets into the lift…"
-    l6: "…and he stays in the lift. One minute. Five minutes. Twenty minutes!"
-    l7: "Twenty minutes? Really?"
+    l5: "He takes the lift…"
+    l6: "…and he stays in the lift. One hour!"
+    l7: "One hour? Really?"
     l8: "He doesn't press the button!"
-    l9: "Finally, someone presses the button."
+    l9: "Finally, a woman presses the button."
     l10: "And the man? \"This lift doesn't work!\""
-    l11: "Enjoy your stay, sir!"
+    l11: "Good night, sir!"
     l12: "Me, tonight, I'm taking the stairs!"
   outro:
     high: "Great! You're really very good!"
-    mid: "Not bad! One more minute in the lift?"
+    mid: "Not bad! Another hour in the lift?"
     low: "Me too, tonight, I'm taking the stairs!"
   statements:
-    q4: "The man stays two minutes in the lift."
+    q4: "The man stays two hours in the lift."
     q7: "The room is on the third floor."
   challenge:
     build: "Say that you press the button."

@@ -55,6 +55,24 @@ class NewsroomTest {
         assertTrue(tf.all { it.items.isEmpty() && !it.requeueOnMistake })
     }
 
+    /** Every episode, not only Level 9: no question is lost, and each accepts its own answer from the tiles it offers. */
+    @Test fun everyEpisodesChallengeWorks() {
+        for (e in packs.flatMap { it.episodes.values }) {
+            val ex = Newsroom.challenge(e, course, index, Random(2))
+            assertEquals(e.id, e.challenge.size, ex.size)
+            ex.forEach { ExerciseChecks.assertAcceptsOwnAnswer(e.id, it) }
+        }
+    }
+
+    /** Presenters are data in two places (the episode's lines and character-roles.json): a presenter who says a name must be the one cast. */
+    @Test fun everyEpisodeHasItsPresentersCast() {
+        val roles = com.multilingo.app.domain.CastRoles.parse(File("src/main/assets/character-roles.json").readText())
+        for (e in packs.flatMap { it.episodes.values }) {
+            e.cast.forEach { assertNotNull("${e.id}/$it", roles.castFor(e.id, it)) }
+            for (l in e.lines.filter { "«" !in it.say }) Regex("Je m'appelle (\\w+)").find(l.say)?.let { assertEquals("${e.id}/${l.id}", it.groupValues[1].lowercase(), roles.castFor(e.id, l.by)) }
+        }
+    }
+
     @Test fun theClosingLineFollowsTheScore() {
         assertEquals(listOf("high", "mid", "low"), listOf(100, 60, 20).map(Newsroom::outro))
     }

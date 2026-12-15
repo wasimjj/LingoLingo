@@ -210,3 +210,11 @@ The new words *le bouton* and *appuyer sur* enter review after the challenge.
 5. The one new question type: True / False (section 5).
 6. The Level 9 sample script: tone, length and difficulty.
 7. Order of work once approved: (a) data format and compiler checks, (b) screen and challenge with the Level 9 episode, phone-tested, (c) the other 19 episodes in batches, (d) voices.
+
+## Changes made while building (after approval)
+
+- **Words only from Units 1–2 of the level.** The episode opens after Unit 2, so the compiler now allows only words taught by Unit 2 of the episode's level (plus earlier levels and the episode's own new words). This applies to lines, closing lines, the headline, true/false statements, blank choices and tiles. An untaught word is now an error, not a warning.
+- **Level 9 script reworded** to meet that rule. *Monter, la valise, pressé, une minute* and *bon séjour* are taught in Units 3–4, so the story became "Une heure dans l'ascenseur !": the man takes a single room for one night, stays in the lift for an hour, and *une femme* presses the button. The joke is unchanged.
+- **Level 2 presenters** follow the rotation table (Tina and James), not the pair named in the sample concept.
+- **Episodes 1–8 have no new words.** Their stories use taught words only, so no new vocabulary entries were needed at A1.
+- **Release builds leave out unreviewed episodes** (`review: draft_ai`), in the compiler and again in the app.

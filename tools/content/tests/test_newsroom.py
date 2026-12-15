@@ -56,7 +56,19 @@ def test_rules_reject_what_the_proposal_forbids():
 
     untaught = copy.deepcopy(good)
     untaught["lines"][0]["say"] = "Bonsoir et bienvenue !"
-    assert any("bienvenue" in x for x in _errors(course, untaught)[1])
+    assert any("bienvenue" in x for x in _errors(course, untaught)[0])
+
+    later_unit = copy.deepcopy(good)  # Level 9, Unit 4: taught after the episode opens
+    later_unit["lines"][0]["say"] = "Bonsoir ! Voilà la valise."
+    assert any("valise" in e for e in _errors(course, later_unit)[0])
+
+    form = copy.deepcopy(good)  # "envoyé" is a form of envoyer (Level 13): a known "de" or "l'" must not let it through
+    form["lines"][0]["say"] = "Bonsoir ! C'est envoyé."
+    assert any("envoyé" in e for e in _errors(course, form)[0])
+
+    tile = copy.deepcopy(good)
+    next(q for q in tile["challenge"] if q["type"] == "build")["tiles"].append("monte")
+    assert any("monte" in e for e in _errors(course, tile)[0])
 
 
 def test_tokens_split_elisions_and_skip_numbers():

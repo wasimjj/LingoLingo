@@ -1,0 +1,192 @@
+# English for the Kami Newsroom episodes, Levels 1-8. Drafted by AI: not yet reviewed.
+fr.nw.l01:
+  title: "Hello, madam…?"
+  headline: "Hello, madam…?"
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! My name is Sarah."
+    l3: "At the café, Sam: \"Hello, madam!\""
+    l4: "And the lady?"
+    l5: "Nothing."
+    l6: "Sam: \"Hello, madam! My name is Sam. Nice to meet you!\""
+    l7: "And the lady?"
+    l8: "Nothing! The lady is…"
+    l9: "Sam: \"Sorry, madam! Goodbye!\""
+    l10: "Thank you, Sarah! See you soon!"
+  outro:
+    high: "Thank you very much! Have a good day!"
+    mid: "Thank you! See you soon!"
+    low: "Sorry, madam! Goodbye!"
+  statements:
+    q4: "The lady is a friend of Sam's."
+    q7: "Sam is at the café."
+  challenge:
+    build: "Say hello and that your name is Sam."
+
+fr.nw.l02:
+  title: "Paul's number"
+  headline: "Paul's number"
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! My name is James."
+    l3: "James, today, in Lyon…"
+    l4: "Léa: \"Paul, your phone number, please!\""
+    l5: "And Paul?"
+    l6: "Paul: \"Zero, six, twelve, fifteen, thirty, twenty, eleven, nine…\""
+    l7: "\"…eight, seven, three, four, five, two, ten…\""
+    l8: "And Léa?"
+    l9: "Léa: \"Thank you, Paul. I'm very tired!\""
+    l10: "Thank you, James! See you soon!"
+  outro:
+    high: "Very good! Thank you very much!"
+    mid: "Not bad! Thank you!"
+    low: "Zero, six… I'm tired!"
+  statements:
+    q4: "It's Léa's number."
+    q7: "Léa is tired."
+  challenge:
+    build: "Ask for someone's phone number, politely."
+
+fr.nw.l03:
+  title: "The little sister is very tall!"
+  headline: "The little sister is very tall!"
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! Here is the Diallo family!"
+    l3: "Here is the father, Ali, and the mother, Léa."
+    l4: "There are two children: a boy, Hugo, and a girl, Inès."
+    l5: "Hugo is ten. He's very tall!"
+    l6: "And Inès is the little sister."
+    l7: "The little sister? How old is she?"
+    l8: "She's six… and she's very, very tall!"
+    l9: "Taller than the father?"
+    l10: "Yes! And taller than the grandfather!"
+  outro:
+    high: "Very good! You're very tall!"
+    mid: "Not bad, the family!"
+    low: "Me, I'm… shy!"
+  statements:
+    q4: "Hugo is six."
+    q7: "Inès is very tall."
+  challenge:
+    build: "Say that there are two children."
+
+fr.nw.l04:
+  title: "Lots of sugar… and no sugar!"
+  headline: "Lots of sugar… and no sugar!"
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! My name is Tina. Today, at the café…"
+    l3: "At the café? I love coffee!"
+    l4: "Mr Paul: \"I'd like a tea with milk, please.\""
+    l5: "With sugar?"
+    l6: "Yes: one sugar, two, three, four… ten!"
+    l7: "Ten! And is he eating a croissant?"
+    l8: "No! He's eating a chocolate cake…"
+    l9: "\"…with no sugar, please!\""
+    l10: "No sugar! Very good, sir!"
+    l11: "Me, I'm thirsty. I'll have some water!"
+  outro:
+    high: "Very good! A croissant, please!"
+    mid: "Not bad! A tea with milk?"
+    low: "Me, I'm hungry… and I'm thirsty!"
+  statements:
+    q4: "Mr Paul: \"I'd like a coffee.\""
+    q7: "The cake is a chocolate cake."
+  challenge:
+    build: "Order a tea, with or without milk."
+
+fr.nw.l05:
+  title: "Where is the hotel?"
+  headline: "Where is the hotel?"
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! Today, in Marseille…"
+    l3: "A man is looking for the hotel. He has a map."
+    l4: "\"Excuse me, madam, where is the hotel?\""
+    l5: "And the lady?"
+    l6: "\"Turn left, then right, then straight on…\""
+    l7: "And the hotel? Is it far?"
+    l8: "No! The hotel is opposite… opposite the man!"
+    l9: "Very close! Thank you, madam!"
+  outro:
+    high: "Very good! It's straight on!"
+    mid: "Not bad! Turn left… and again!"
+    low: "Excuse me… where is the hotel?"
+  statements:
+    q4: "The hotel is very far."
+    q7: "The man has a map."
+  challenge:
+    build: "Ask where the station or the bank is."
+
+fr.nw.l06:
+  title: "Four o'clock: very early!"
+  headline: "Four o'clock: very early!"
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! Today: Karim and his day."
+    l3: "Karim: \"I wake up at four o'clock. Every day!\""
+    l4: "Four o'clock? Very early!"
+    l5: "\"I get up, I have a shower, I get dressed…\""
+    l6: "\"…and I have breakfast.\""
+    l7: "And does he work?"
+    l8: "No! \"At five o'clock, I go to bed.\""
+    l9: "Always?"
+    l10: "Always. Karim: \"I love breakfast!\""
+  outro:
+    high: "Very good! Have a good day!"
+    mid: "Not bad! And now… breakfast!"
+    low: "Me, I usually get up late!"
+  statements:
+    q4: "Karim: \"I wake up at six o'clock.\""
+    q7: "Karim: \"I go to bed at five o'clock.\""
+  challenge:
+    build: "Say that you get up early, or late."
+
+fr.nw.l07:
+  title: "One film, five times!"
+  headline: "One film, five times!"
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! Last night, Karim saw a film at the cinema."
+    l3: "A good film?"
+    l4: "Karim: \"I saw the film. And again. And again!\""
+    l5: "How many times?"
+    l6: "Five times! All day!"
+    l7: "Really? Does he like the film?"
+    l8: "No! \"I don't understand the film…\""
+    l9: "\"…it's a film in English!\""
+    l10: "Karim, I speak English. Me, I understand!"
+  outro:
+    high: "Very good! Really very good!"
+    mid: "Not bad! One more time?"
+    low: "Me, I don't understand the film!"
+  statements:
+    q4: "Karim saw the film twice."
+    q7: "The film is in English."
+  challenge:
+    build: "Say that you saw a film last night."
+
+fr.nw.l08:
+  title: "Where are the keys?"
+  headline: "Where are the keys?"
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! Today, Léa is looking for the keys."
+    l3: "The house keys?"
+    l4: "Yes. In the kitchen? No."
+    l5: "Under the bed? No. On the sofa? No."
+    l6: "In the bathroom?"
+    l7: "No! And Léa is very late."
+    l8: "So?"
+    l9: "The keys are… in the coat. And the coat is on Léa!"
+    l10: "On Léa! Have a good day, Léa!"
+  outro:
+    high: "Very good! Here are the keys!"
+    mid: "Not bad! Where are the keys?"
+    low: "Me, I'm looking for my keys… in the coat!"
+  statements:
+    q4: "The keys are under the bed."
+    q7: "Léa is late."
+  challenge:
+    build: "Say where the keys are: on or under the sofa, or the bed."

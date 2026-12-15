@@ -296,31 +296,36 @@ class Course:
             validate_episode(self, eid, ep)
         self._validate_overlays()
 
-    def tokens_by(self, level: int) -> set[str]:
-        """Words (newsroom.tokens) of the vocab and sentences that the lessons of levels 1..[level] teach."""
+    def _units_by(self, level: int, units: int | None):
+        """Units of levels 1..[level]; of [level] itself only the first [units], if given."""
+        for lv in self.levels:
+            n = lv.get("ordinal", 0)
+            if n < level or (n == level and units is None):
+                yield from lv.get("units", [])
+            elif n == level:
+                yield from lv.get("units", [])[:units]
+
+    def tokens_by(self, level: int, units: int | None = None) -> set[str]:
+        """Words (newsroom.tokens) of the vocab and sentences that the lessons of levels 1..[level] teach (see _units_by)."""
         from newsroom import tokens
         out: set[str] = set()
-        for lv in self.levels:
-            if lv.get("ordinal", 0) > level:
-                continue
-            for u in lv.get("units", []):
-                for k in u.get("lessons", []):
-                    for v in k.get("vocab", []):
-                        if v in self.vocab:
-                            out |= tokens(self.vocab[v]["text"]) | tokens(self.vocab[v].get("feminine") or "") | tokens(self.vocab[v].get("plural") or "")
-                    for x in k.get("sentences", []):
-                        if x in self.sentences:
-                            out |= {t for s in [self.sentences[x]["text"]] + self.sentences[x].get("alt", []) for t in tokens(s)}
+        for u in self._units_by(level, units):
+            for k in u.get("lessons", []):
+                for v in k.get("vocab", []):
+                    if v in self.vocab:
+                        out |= tokens(self.vocab[v]["text"]) | tokens(self.vocab[v].get("feminine") or "") | tokens(self.vocab[v].get("plural") or "")
+                for x in k.get("sentences", []):
+                    if x in self.sentences:
+                        out |= {t for s in [self.sentences[x]["text"]] + self.sentences[x].get("alt", []) for t in tokens(s)}
         return out
 
     def shipped_episodes(self) -> dict:
         """Release packs carry reviewed newsroom episodes only: nothing unreviewed is published."""
         return {eid: ep for eid, ep in self.episodes.items() if not self.release or ep.get("review", "draft_ai") in APPROVED}
 
-    def taught_by(self, level: int) -> set[str]:
-        """Vocab ids that the lessons of levels 1..[level] teach."""
-        return {v for lv in self.levels if lv.get("ordinal", 0) <= level for u in lv.get("units", [])
-                for k in u.get("lessons", []) for v in k.get("vocab", [])}
+    def taught_by(self, level: int, units: int | None = None) -> set[str]:
+        """Vocab ids that the lessons of levels 1..[level] teach (see _units_by)."""
+        return {v for u in self._units_by(level, units) for k in u.get("lessons", []) for v in k.get("vocab", [])}
 
     def _validate_vocab(self, vid: str, v: dict) -> None:
         rep, where = self.rep, f"vocab '{vid}'"
