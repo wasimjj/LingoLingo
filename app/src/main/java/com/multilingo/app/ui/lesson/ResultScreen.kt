@@ -99,6 +99,7 @@ import com.multilingo.app.ui.learn.Marker
 import com.multilingo.app.ui.learn.newsNext
 import com.multilingo.app.ui.learn.newsTitle
 import com.multilingo.app.ui.me.achievementTitle
+import com.multilingo.app.ui.me.AchievementBadge
 import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftButton
@@ -218,8 +219,10 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
         }
     }
 
-    Box(Modifier.fillMaxSize()) {
-    Column(Modifier.fillMaxSize().pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false); auto = false; if (onSparks) taps.trySend(Unit) } }.drawBehind { drawRect(c.ground, Offset(0f, -size.height), Size(size.width, size.height * 3)) }.safeDrawingPadding()) {
+    Box(Modifier.fillMaxSize().drawBehind { drawRect(c.ground, Offset(0f, -size.height), Size(size.width, size.height * 3)) }) {
+    // Behind the pages, so it never covers the text or the buttons.
+    if (burst == at) Confetti(confetti(summary, page), key = at)
+    Column(Modifier.fillMaxSize().pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false); auto = false; if (onSparks) taps.trySend(Unit) } }.safeDrawingPadding()) {
         MainAndActions(null, { m -> Centered(m) {
             AnimatedContent(page, transitionSpec = {
                 if (reduce) EnterTransition.None togetherWith ExitTransition.None
@@ -268,7 +271,6 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
         }
     }
     if (page == RewardPage.SPARKS) SparksCollect(summary.sparks, vm.sparks, taps, landed)
-    if (burst == at) Confetti(confetti(summary, page), key = at)
     }
 }
 
@@ -278,6 +280,7 @@ internal fun confetti(s: ResultSummary, page: RewardPage): Int = when {
     page == RewardPage.STREAK -> if (s.streak in Sparks.STREAKS || s.streak % 7 == 0) 120 else 45 // more for a week, a month, 100 days
     page == RewardPage.XP || page == RewardPage.SPARKS || page == RewardPage.COURSE -> 0
     page == RewardPage.UNIT -> 60
+    page == RewardPage.FINISH -> if (s.goalJustReached || s.achievements.isNotEmpty()) 40 else 0
     page != RewardPage.RESULT || s.partial || s.levelTestPassed == false -> 0
     s.result.accuracy >= 100 -> 110
     s.result.accuracy >= 70 -> 50
@@ -471,7 +474,7 @@ private fun FinishPage(vm: AppViewModel, s: ResultSummary, next: Lesson?) {
         Muted(plural(R.plurals.result_new_achievements, s.achievements.size))
         s.achievements.forEach {
             SoftRow {
-                Icon(painterResource(R.drawable.ic_star), null, Modifier.size(24.dp), tint = c.guide)
+                AchievementBadge(it, earned = true, reveal = true)
                 Text(stringResource(achievementTitle(it)), Modifier.weight(1f), style = SoftType.strong, color = c.text)
             }
         }
@@ -563,7 +566,7 @@ private fun FirePage(s: ResultSummary, auto: Boolean, onDone: () -> Unit) {
             compositingStrategy = CompositingStrategy.Offscreen
         }.drawWithContent { drawContent(); drawRect(Brush.verticalGradient(FIRE.reversed()), blendMode = BlendMode.SrcAtop) }, tint = Color.White)
     }
-    Column(Modifier.graphicsLayer { alpha = k }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    Column(Modifier.graphicsLayer { alpha = (k * 2).coerceAtMost(1f) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Title(stringResource(if (s.streak <= 1) R.string.fire_title_first else R.string.fire_title))
         Muted(stringResource(R.string.fire_skip))
     }
@@ -581,7 +584,7 @@ private fun StreakPage(s: ResultSummary) {
     val c = LocalSoft.current
     val reduce = LocalReduceMotion.current
     val shown = arrived()
-    GrowingFlame(c.warm, Modifier.size(104.dp))
+    GrowingFlame(FIRE[1], Modifier.size(104.dp), fill = Brush.verticalGradient(FIRE.reversed())) // the fire's own colours, right after the fire
     val days by countUp(s.streak, from = (s.streak - 1).coerceAtLeast(0), go = shown, ms = 500, delayMs = 350)
     val spoken = stringResource(R.string.streak_a11y, s.streak)
     Column(Modifier.clearAndSetSemantics { contentDescription = spoken; liveRegion = LiveRegionMode.Polite }, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -612,10 +615,10 @@ private fun WeekRun(streak: Int, shown: Boolean) {
                 Box(Modifier.size(30.dp).graphicsLayer { if (i == 0) { val k = 1f + .18f * pop * (1 - pop) * 4; scaleX = k; scaleY = k } }
                     .drawBehind {
                         val r = size.minDimension / 2
-                        if (i == 0 && fill > 0f) drawCircle(Brush.radialGradient(listOf(c.warm.copy(alpha = .35f * fill), Color.Transparent), center, r * 1.9f), r * 1.9f)
+                        if (i == 0 && fill > 0f) drawCircle(Brush.radialGradient(listOf(FIRE[0].copy(alpha = .35f * fill), Color.Transparent), center, r * 1.9f), r * 1.9f)
                         drawCircle(c.inset, r)
-                        if (inRun) drawCircle(c.warm.copy(alpha = .55f), r)
-                        if (i == 0) drawCircle(c.warm, r * fill)
+                        if (inRun) drawCircle(FIRE[0].copy(alpha = .55f), r)
+                        if (i == 0) drawCircle(FIRE[0], r * fill)
                     }, contentAlignment = Alignment.Center) {
                     if (i == 0 && fill >= 1f) Icon(Icons.Filled.Check, null, Modifier.size(18.dp), tint = c.surface)
                 }

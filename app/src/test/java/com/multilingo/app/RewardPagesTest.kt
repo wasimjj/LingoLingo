@@ -79,6 +79,7 @@ class CelebrationTest {
         assertEquals(140, com.multilingo.app.ui.lesson.confetti(base.copy(levelTestPassed = true), LEVEL))
         assertEquals(0, com.multilingo.app.ui.lesson.confetti(base.copy(level = 1), LEVEL))
         assertEquals(0, com.multilingo.app.ui.lesson.confetti(acc(100), FINISH))
+        assertEquals(40, com.multilingo.app.ui.lesson.confetti(acc(100).copy(goalJustReached = true), FINISH))
         assertEquals(60, com.multilingo.app.ui.lesson.confetti(base, UNIT))
         assertEquals(listOf(45, 120, 120), listOf(3, 7, 30).map { com.multilingo.app.ui.lesson.confetti(base.copy(streak = it), RewardPage.STREAK) })
     }

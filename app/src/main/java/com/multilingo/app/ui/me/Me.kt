@@ -174,7 +174,7 @@ fun ProgressScreen(vm: AppViewModel, onBack: () -> Unit) {
                 val c = LocalSoft.current
                 val state = stringResource(if (got) R.string.a11y_achieved else R.string.a11y_not_yet)
                 SoftRow(Modifier.heightIn(min = 40.dp).semantics(mergeDescendants = true) { stateDescription = state }) {
-                    Icon(painterResource(R.drawable.ic_star), null, Modifier.size(22.dp), tint = if (got) c.warm else c.line)
+                    AchievementBadge(ach.id, got, size = 32.dp)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         Text(stringResource(achievementTitle(ach.id)), style = if (got) SoftType.strong else SoftType.body, color = if (got) c.text else c.muted)
                         if (!got) SoftProgress(ach.progress(stats).toFloat() / ach.target, height = 6.dp)
