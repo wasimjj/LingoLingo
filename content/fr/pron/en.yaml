@@ -853,6 +853,7 @@ entries:
   fr.v.recommander: {respelling: ruh-ko-mahn-DAY}
   fr.v.le-bouton: {respelling: luh boo-TOHN}
   fr.v.appuyer-sur: {respelling: a-pwee-YAY sur}
+  fr.v.le-chien: {respelling: luh SHYAN}
 sounds:
   - id: nasal-an
     review: draft_ai
