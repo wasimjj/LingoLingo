@@ -81,9 +81,11 @@ object Routes {
     const val GOAL = "goal"
     const val SPARKS = "sparks"
     const val SOUNDS = "sounds"
+    const val NEWS = "news/{id}"
     fun level(n: Int) = "level/$n"
     fun vocab(id: String) = "vocab/$id"
     fun scenario(id: String) = "scenario/$id"
+    fun news(id: String) = "news/$id"
 }
 
 private data class Tab(val route: String, val label: Int, val icon: Int)
@@ -174,7 +176,7 @@ private fun MainNav(vm: AppViewModel) {
             composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, onSounds = { go(Routes.SOUNDS) }, startSession = startSession) }
             composable(Routes.LEVEL) { e ->
                 val n = e.arguments?.getString("n")?.toIntOrNull() ?: 1
-                LevelScreen(vm, n, onBack = back, onVocab = { go(Routes.vocab(it)) }, onScenario = { go(Routes.scenario(it)) },
+                LevelScreen(vm, n, onBack = back, onVocab = { go(Routes.vocab(it)) }, onScenario = { go(Routes.scenario(it)) }, onEpisode = { go(Routes.news(it)) },
                     onLevel = { nav.navigate(Routes.level(it)) { popUpTo(Routes.LEVEL) { inclusive = true } } }, startSession = startSession)
             }
             composable(Routes.SESSION) {
@@ -209,6 +211,8 @@ private fun MainNav(vm: AppViewModel) {
             composable(Routes.SETTINGS) { SettingsScreen(vm, onBack = back) }
             composable(Routes.SPARKS) { SparksScreen(vm, onBack = back, startSession = startSession) }
             composable(Routes.SOUNDS) { com.multilingo.app.ui.learn.SoundsScreen(vm, onBack = back) }
+            composable(Routes.NEWS) { e -> com.multilingo.app.ui.newsroom.NewsroomScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back,
+                onVocab = { go(Routes.vocab(it)) }, startSession = startSession) }
         }
       }
     }

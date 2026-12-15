@@ -14,7 +14,7 @@ class WordLookupTest {
         .map { PackParser.parse(it.readText()) }
     private val look = WordLookup(all.flatMap { it.vocab.values }, all.flatMap { it.words.values })
 
-    private val names = setOf("Ali", "Claire", "Diallo", "Durand", "France", "Hugo", "Inès", "Karim", "Léa", "Lyon", "Marseille", "Martin", "Paris", "Paul", "Sam", "Sarah", "h")
+    private val names = setOf("Ali", "Claire", "Diallo", "Durand", "France", "Hugo", "Inès", "Info", "Kami", "Karim", "Léa", "Lyon", "Marseille", "Martin", "Paris", "Paul", "Sam", "Sarah", "h")
 
     private fun taps(text: String) = look.spans(text).map { text.substring(it.start, it.end) to it.info.text }
 
@@ -39,10 +39,11 @@ class WordLookupTest {
 
     @Test fun englishAndNamesStayPlain() = assertEquals(emptyList<String>(), taps("Karim, Lyon").map { it.first })
 
-    /** Every word of every sentence and conversation line can be tapped, except names and numbers. */
+    /** Every word of every sentence, conversation line and newsroom line can be tapped, except names and numbers. */
     @Test fun everyFrenchWordInTheCourseHasAMeaning() {
         val texts = all.flatMap { it.sentences.values }.flatMap { listOf(it.text) + it.alt } +
-            all.flatMap { it.scenarios.values }.flatMap { sc -> sc.turns.values.map { it.say } + sc.retry }
+            all.flatMap { it.scenarios.values }.flatMap { sc -> sc.turns.values.map { it.say } + sc.retry } +
+            all.flatMap { it.episodes.values }.flatMap { ep -> listOf(ep.headline) + (ep.lines + ep.outro.values).map { it.say } + ep.challenge.mapNotNull { it.say } }
         val missing = sortedSetOf<String>()
         for (t in texts) {
             val covered = look.spans(t)

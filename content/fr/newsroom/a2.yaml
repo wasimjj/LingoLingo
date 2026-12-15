@@ -1,6 +1,7 @@
 # Kami Newsroom episodes, Levels 9-14 (A2.2). See tools/content/newsroom.py. Drafted by AI: not yet reviewed.
 - id: fr.nw.l09
   level: 9
+  review: draft_ai
   emoji: "🛗"
   cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
   vocab: [fr.v.l-ascenseur, fr.v.la-cle, fr.v.la-reception, fr.v.l-etage, fr.v.troisieme, fr.v.monter, fr.v.la-valise, fr.v.presse, fr.v.l-escalier, fr.v.une-minute, fr.v.bon-sejour]
@@ -31,4 +32,4 @@
     - {type: listen, line: l8, word: fr.v.le-bouton}
     - {type: order, line: l12, word: fr.v.l-escalier, accept: ["Moi, ce soir, je prends l'escalier !", "Ce soir, je prends l'escalier !"]}
     - {type: truefalse, id: q7, say: "La chambre est au troisième étage.", answer: true}
-    - {type: build, word: fr.v.appuyer-sur, tiles: ["J'", appuie, sur, le, bouton, monte, l'ascenseur], accept: ["J'appuie sur le bouton."]}
+    - {type: build, word: fr.v.appuyer-sur, tiles: [J'appuie, sur, le, bouton, monte, l'ascenseur], accept: ["J'appuie sur le bouton."]}

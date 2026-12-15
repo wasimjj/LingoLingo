@@ -161,7 +161,9 @@ fun ExerciseContent(
                 }
                 val blankA11y = stringResource(R.string.a11y_blank_sentence, exercise.before, exercise.after)
                 TapWords(vm,
-                    listOf(exercise.before, blank, exercise.after).filter { it.isNotBlank() }.joinToString(" ").replace(" .", ".").replace(" ,", ","),
+                    // An elided word ("n'") stays joined to the blank: "Il n'_____ pas".
+                    (exercise.before + (if (exercise.before.endsWith("'") || exercise.before.endsWith("’")) "" else " ") + blank + " " + exercise.after).trim()
+                        .replace(" .", ".").replace(" ,", ","),
                     SoftType.title, on = Modifier.semantics { contentDescription = blankA11y },
                 )
                 Muted(exercise.hint)
@@ -170,6 +172,16 @@ fun ExerciseContent(
             }
             ChoiceList(exercise.options, exercise.correctIndex, turn, grade, onAnswerChange, lang = vm.active?.target)
             LaunchedEffect(grade) { if (grade != null && autoplay) vm.speak(exercise.fullSentence) }
+        }
+        is Exercise.TrueFalse -> {
+            LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.statement) }
+            SoftCard(padding = Spacing.xl) {
+                TapWords(vm, exercise.statement, SoftType.title)
+                Sound(vm, exercise.statement)
+                // The meaning would give the answer away, so it comes with it.
+                if (grade != null) exercise.tr?.let { Muted(it) }
+            }
+            ChoiceList(listOf(stringResource(R.string.ex_true), stringResource(R.string.ex_false)), exercise.correctIndex, turn, grade, onAnswerChange)
         }
     }
 }

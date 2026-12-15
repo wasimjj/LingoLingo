@@ -61,3 +61,19 @@ def test_rules_reject_what_the_proposal_forbids():
 
 def test_tokens_split_elisions_and_skip_numbers():
     assert newsroom.tokens("Il n'appuie pas, chambre 312, Wi-Fi.") == {"il", "n'", "appuie", "pas", "chambre", "wi-fi"}
+
+
+def test_release_packs_leave_out_unreviewed_episodes():
+    rep, loaded = cc.Report(), []
+    cc.compile_all(REPO / "content", None, rep, loaded=loaded, release=True)
+    course = next(c for c in loaded if c.id == "fr")
+    pack = dict(course.build_packs("en"))["fr-en-s02"]
+    assert pack["episodes"] == {} and all(lv["episode"] is None for lv in pack["levels"])
+
+
+def test_build_tiles_must_make_the_answer():
+    course = _course()
+    ep = copy.deepcopy(course.episodes["fr.nw.l09"])
+    q = next(q for q in ep["challenge"] if q["type"] == "build")
+    q["tiles"] = ["J'", "appuie", "sur", "le", "bouton"]
+    assert any("cannot build" in e for e in _errors(course, ep)[0])

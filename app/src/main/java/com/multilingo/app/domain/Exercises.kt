@@ -119,10 +119,22 @@ sealed interface Exercise {
         override val items get() = listOf(item)
         override val instruction get() = Instruction.FILL_BLANK
     }
+
+    /**
+     * Kami Newsroom: is this statement about the story true? [tr] is shown with the answer. It tests understanding, not one
+     * word, so it has no item and nothing is scheduled; a wrong answer is not asked again (it would be a free guess).
+     */
+    data class TrueFalse(val statement: String, val tr: String?, val truth: Boolean) : Exercise {
+        override val items get() = emptyList<ItemRef>()
+        override val requeueOnMistake get() = false
+        override val instruction get() = Instruction.TRUE_FALSE
+        /** The two choices in order: true, then false. */
+        val correctIndex get() = if (truth) 0 else 1
+    }
 }
 
 /** Exercise instructions as codes (no interface text in the domain layer). */
-enum class Instruction { PICTURE_SELECT, MEANING, SAY_IN_TARGET, SPEAK, MATCH_PAIRS, TRANSLATE, WRITE_TRANSLATION, LISTEN_TAP, FILL_BLANK, CROSSWORD }
+enum class Instruction { PICTURE_SELECT, MEANING, SAY_IN_TARGET, SPEAK, MATCH_PAIRS, TRANSLATE, WRITE_TRANSLATION, LISTEN_TAP, FILL_BLANK, CROSSWORD, TRUE_FALSE }
 
 /** Exercises graded word by word, whose answer lists the words that were wrong. */
 val Exercise.perItem: Boolean get() = this is Exercise.MatchPairs || this is Exercise.Crossword
@@ -143,6 +155,8 @@ object Grader {
         is Exercise.PictureSelect -> choice(answer, exercise.correctIndex, exercise.options[exercise.correctIndex].target)
         is Exercise.SelectTranslation -> choice(answer, exercise.correctIndex, exercise.options[exercise.correctIndex])
         is Exercise.FillBlank -> choice(answer, exercise.correctIndex, exercise.fullSentence)
+        // No answer text: "Correct answer: <the statement>" would read as if it were true. The marked choice says it.
+        is Exercise.TrueFalse -> choice(answer, exercise.correctIndex, "")
         is Exercise.TypeAnswer -> AnswerChecker.check((answer as? UserAnswer.Text)?.value.orEmpty(), exercise.accepted)
         is Exercise.WordBank -> tokens(answer, exercise.accepted)
         is Exercise.ListenTap -> tokens(answer, exercise.accepted)

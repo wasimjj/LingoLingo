@@ -21,7 +21,7 @@ Source (content/<course>/newsroom/*.yaml):
         - {type: blank, line: l8, answer: appuie, options: [monte, reste], word: fr.v.appuyer-sur}
         - {type: listen, line: l8, word: fr.v.le-bouton}       # hear a presenter's line, rebuild it from tiles
         - {type: order, line: l12, word: fr.v.l-escalier, accept: ["Ce soir, je prends l'escalier !"]}
-        - {type: build, word: fr.v.appuyer-sur, tiles: [J', appuie, sur, le, bouton, monte], accept: ["J'appuie sur le bouton."]}
+        - {type: build, word: fr.v.appuyer-sur, tiles: [J'appuie, sur, le, bouton, monte], accept: ["J'appuie sur le bouton."]}
         - {type: truefalse, id: q4, say: "Le monsieur reste deux minutes dans l'ascenseur.", answer: false}
 
 Overlay (i18n/<lang>/newsroom*.yaml), keyed by episode id:
@@ -43,6 +43,7 @@ GESTURES = {"idle", "wave", "talk", "explain", "think", "celebrate"}
 TYPES = {"meaning", "write", "blank", "listen", "order", "build", "truefalse"}
 OUTRO = ("high", "mid", "low")
 MAX_NEW = 3
+PUNCT = ".,!?¿¡;:\"“”«»()…"  # what the app strips from a tile (AnswerChecker.tokenize)
 LINE_ID = re.compile(r"^[a-z0-9_]+$")
 
 
@@ -64,6 +65,8 @@ def validate_episode(course, eid: str, ep: dict) -> None:
         return
     if sum(1 for o in course.episodes.values() if o.get("level") == level) > 1:
         rep.err(w, f"level {level} has more than one episode")
+    if ep.get("review", "draft_ai") not in ("draft_ai", "draft_human", "reviewed", "published"):
+        rep.err(w, f"unknown review state {ep.get('review')!r}")
     cast = {c.get("id") for c in ep.get("cast", [])}
     if len(cast) != 2:
         rep.err(w, "needs exactly two presenters in 'cast'")
@@ -136,6 +139,11 @@ def validate_episode(course, eid: str, ep: dict) -> None:
             rep.err(qw, "needs at least one accepted sentence")
         if t == "build" and not q.get("tiles"):
             rep.err(qw, "needs tiles")
+        elif t == "build" and q.get("accept"):
+            # The app joins tiles with spaces, so an elided word ("J'appuie") must be one tile.
+            need = [x.strip(PUNCT) for x in q["accept"][0].split() if x.strip(PUNCT)]
+            if any(need.count(x) > q["tiles"].count(x) for x in need):
+                rep.err(qw, f"the tiles cannot build '{q['accept'][0]}' (an elided word is one tile)")
         if t == "truefalse":
             if not q.get("say") or not isinstance(q.get("answer"), bool) or not isinstance(q.get("id"), str):
                 rep.err(qw, "a true/false question needs an id, a statement ('say') and answer: true or false")
@@ -161,6 +169,7 @@ def episode_out(course, eid: str, ep: dict, t) -> dict:
     prompts = t(eid, "challenge", {}) or {}
     return {
         "id": eid, "level": ep["level"], "emoji": ep.get("emoji"), "title": t(eid, "title"),
+        "review": ep.get("review", "draft_ai"),
         "headline": ep["headline"], "headline_tr": t(eid, "headline"),
         "cast": [{"id": c["id"], "voice": c.get("voice")} for c in ep["cast"]],
         "vocab": ep.get("vocab", []), "new": ep.get("new", []),

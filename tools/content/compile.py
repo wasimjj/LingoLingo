@@ -313,6 +313,10 @@ class Course:
                             out |= {t for s in [self.sentences[x]["text"]] + self.sentences[x].get("alt", []) for t in tokens(s)}
         return out
 
+    def shipped_episodes(self) -> dict:
+        """Release packs carry reviewed newsroom episodes only: nothing unreviewed is published."""
+        return {eid: ep for eid, ep in self.episodes.items() if not self.release or ep.get("review", "draft_ai") in APPROVED}
+
     def taught_by(self, level: int) -> set[str]:
         """Vocab ids that the lessons of levels 1..[level] teach."""
         return {v for lv in self.levels if lv.get("ordinal", 0) <= level for u in lv.get("units", [])
@@ -563,7 +567,7 @@ class Course:
                     "goals": [g["text"] for g in self.outcomes(lv["id"], ov) if g["review"] in APPROVED],
                     "outcomes": self.outcomes(lv["id"], ov), "coverage": self.level_coverage(lv),
                     "units": units, "scenarios": level_scen,
-                    "episode": next((eid for eid, ep in self.episodes.items() if ep.get("level") == lv["ordinal"]), None),
+                    "episode": next((eid for eid, ep in self.shipped_episodes().items() if ep.get("level") == lv["ordinal"]), None),
                     "test": {"pass_mark": int(test.get("pass_mark", 80)),
                              "vocab": list(dict.fromkeys(level_vocab)), "sentences": list(dict.fromkeys(level_sent))},
                 })
@@ -576,7 +580,7 @@ class Course:
             for sc in scen_ids:
                 vocab_ids.update(self.scenarios[sc].get("vocab", []))
             ordinals = {lv["ordinal"] for lv in levels}
-            ep_ids = sorted(eid for eid, ep in self.episodes.items() if ep.get("level") in ordinals)
+            ep_ids = sorted(eid for eid, ep in self.shipped_episodes().items() if ep.get("level") in ordinals)
             for eid in ep_ids:
                 vocab_ids.update(self.episodes[eid].get("vocab", []) + self.episodes[eid].get("new", []))
             pack = {

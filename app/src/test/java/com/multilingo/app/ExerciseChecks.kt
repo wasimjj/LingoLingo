@@ -32,6 +32,7 @@ object ExerciseChecks {
         is Exercise.ListenTap -> UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first()))
         is Exercise.MatchPairs, is Exercise.Crossword -> UserAnswer.MatchResult(emptySet())
         is Exercise.Speak -> UserAnswer.Text(ex.accepted.first())
+        is Exercise.TrueFalse -> UserAnswer.Choice(ex.correctIndex)
     }
 
     fun assertAcceptsOwnAnswer(lessonId: String, ex: Exercise) {
@@ -43,6 +44,7 @@ object ExerciseChecks {
             is Exercise.WordBank -> { assertTokensAvailable(ex.bank, ex.accepted.first()); UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first())) }
             is Exercise.ListenTap -> { assertTokensAvailable(ex.bank, ex.accepted.first()); UserAnswer.Tokens(AnswerChecker.tokenize(ex.accepted.first())) }
             is Exercise.Speak -> UserAnswer.Text(ex.accepted.first())
+            is Exercise.TrueFalse -> UserAnswer.Choice(ex.correctIndex)
             is Exercise.MatchPairs -> {
                 assertDistinct(ex.pairs.map { it.first }); assertDistinct(ex.pairs.map { it.second })
                 UserAnswer.MatchResult(emptySet())

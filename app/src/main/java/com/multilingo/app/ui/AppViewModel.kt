@@ -64,6 +64,7 @@ import com.multilingo.app.domain.NextStep
 import com.multilingo.app.domain.ProgressSnapshot
 import com.multilingo.app.domain.Progression
 import com.multilingo.app.domain.Rewards
+import com.multilingo.app.domain.Newsroom
 import com.multilingo.app.domain.ScenarioSession
 import com.multilingo.app.domain.SessionKind
 import com.multilingo.app.domain.SessionResult
@@ -119,6 +120,9 @@ sealed interface Activity {
     /** A timed bonus run over finished units ([level] = a bonus theme bought with Sparks; null = everything finished). */
     data class Bonus(val level: Int?) : Activity { override val source get() = "Bonus" }
 
+    /** A Kami Newsroom challenge. Earns like a conversation (Rewards.scenarioXp): full once, then only for a better score or a small replay amount. */
+    data class Episode(val episodeId: String, val level: Int) : Activity { override val source get() = "Episode" }
+
     companion object { const val SCENARIO = "scenario" }
 }
 
@@ -166,6 +170,8 @@ data class ResultSummary(
     /** Bonus runs: answers right; null for other sessions. */
     val bonusCorrect: Int? = null,
     val bonusRewarded: Boolean = true,
+    /** Set after a newsroom challenge, so its screen can say the closing line that fits the score. */
+    val episodeId: String? = null,
 ) {
     /** More parts to come: the lesson is not complete and nothing is earned yet. */
     val partial: Boolean get() = part < parts
@@ -628,6 +634,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (refs.isEmpty()) null else Plan(Activity.Mistakes, SessionKind.MISTAKES, null, gen.forItems(refs, o.copy(maxReviewItems = refs.size)))
     }
 
+    /** The challenge of a newsroom episode. Optional: it never stands between the learner and the next lesson. */
+    fun startEpisode(id: String, onReady: (Boolean) -> Unit) = start(onReady) { a, index, _, _ ->
+        a.episodes[id]?.let { ep -> Plan(Activity.Episode(ep.id, ep.level), SessionKind.PRACTICE, null, Newsroom.challenge(ep, a.course, index, Random(System.nanoTime()))) }
+    }
+
+    /** Best challenge score of an episode, or null if never finished. Stored with conversation bests, under the episode's id. */
+    fun episodeBest(id: String): Int? = progress.scenarios[id]?.best
+
     /** Asks the wrong questions of the session just finished once more. */
     fun startMistakePractice() = start({}) { _, _, gen, _ ->
         lastResult?.result?.mistakes?.let { Plan(Activity.MistakePractice, SessionKind.MISTAKES, null, gen.forMistakes(it)) }
@@ -788,6 +802,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 boosted = firstPass
                 if (firstPass) Xp.LEVEL_TEST * mult else 0
             }
+            is Activity.Episode -> {
+                val previous = c.repo.scenarios(course)[act.episodeId]?.best
+                val stars = Newsroom.stars(r.accuracy)
+                c.repo.saveScenario(course, act.episodeId, r.accuracy, stars)
+                title = a.episodes[act.episodeId]?.title
+                // As for conversations: first and improved results are boosted; replays are not.
+                boosted = previous == null || r.accuracy > previous
+                Rewards.scenarioXp(previous, r.accuracy, stars) * (if (boosted) mult else 1)
+            }
             Activity.DailyReview, Activity.Mistakes -> Xp.REVIEW
             is Activity.Bonus -> (if (bonusRunsBefore < Sparks.BONUS_RUNS_PER_DAY) Xp.bonus(r.firstTryCorrect) * mult else 0).also { boosted = it > 0 }
             Activity.MistakePractice -> error("practice records nothing")
@@ -809,7 +832,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             freezesUsed = if (streakAfter.lastActive == today && streakBefore.lastActive != today) maxOf(0, streakBefore.freezes - streakAfter.freezes) else 0,
             goalJustReached = earned.goalReached, courseCompleted = courseDone, xp = xp, title = title, testLevel = testLevel,
             levelTestPassed = passed, passMark = passMark, achievements = newAch.map { it.id },
-            level = when (act) { is Activity.Lesson -> act.level; is Activity.LevelTest -> act.level; else -> null },
+            level = when (act) { is Activity.Lesson -> act.level; is Activity.LevelTest -> act.level; is Activity.Episode -> act.level; else -> null },
             before = stateBefore, after = stateAfter, todayXp = xpBefore + xp, goalXp = goal,
             lessonId = (act as? Activity.Lesson)?.lessonId, parts = (act as? Activity.Lesson)?.parts ?: 1,
             part = (act as? Activity.Lesson)?.let { if (lessonDone != null) it.parts else it.part.index + 1 } ?: 1,
@@ -817,6 +840,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             boostsEarned = earned.boosts, boostWaits = earned.waits, goalMinutes = earned.goalMinutes, minutesToday = earned.minutes,
             goalSparks = earned.goalSparks, bonusCorrect = if (act is Activity.Bonus) r.firstTryCorrect else null,
             bonusRewarded = act !is Activity.Bonus || bonusRunsBefore < Sparks.BONUS_RUNS_PER_DAY,
+            episodeId = (act as? Activity.Episode)?.episodeId,
         )
     }
 

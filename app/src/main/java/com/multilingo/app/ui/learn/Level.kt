@@ -104,7 +104,7 @@ private const val WORDS = 12
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) -> Unit, onScenario: (String) -> Unit, onLevel: (Int) -> Unit,
-                startSession: (Boolean) -> Unit) {
+                startSession: (Boolean) -> Unit, onEpisode: (String) -> Unit = {}) {
     val a = vm.active ?: return
     val prog = vm.progression ?: return
     val (map, news) = courseMapArriving(vm, "level$n", prog)
@@ -124,7 +124,12 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
         item(key = "head") { Head(l) }
         news?.let { item(key = "news") { NewsNote(it) } }
         item(key = "progress") { Progress(l) }
-        items(l.units, key = { it.unit.id }) { u -> UnitCard(vm, a, u, n, { grammarOpen = it }, startSession) }
+        // The newsroom episode sits after Unit 2, once its words are taught (or after the only unit).
+        val after = minOf(1, l.units.lastIndex)
+        l.units.forEachIndexed { i, u ->
+            item(key = u.unit.id) { UnitCard(vm, a, u, n, { grammarOpen = it }, startSession) }
+            if (i == after) lv.episode?.let { a.episodes[it] }?.let { ep -> item(key = "episode") { EpisodeCard(vm, ep, after + 1, u.status == StepStatus.DONE, onEpisode) } }
+        }
         item(key = "test") { TestCard(vm, l, startSession) }
         item(key = "opens") {
             Column(Modifier.fillMaxWidth()) {
@@ -301,6 +306,31 @@ internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int,
                 label = stringResource(R.string.part_of_done, done.size, parts.size), modifier = Modifier.padding(top = Spacing.xs), height = 8.dp)
         }
         if (now && !largeText()) Text(stringResource(R.string.path_now), style = SoftType.label, color = c.onAccentSoft)
+    }
+}
+
+/** Kami Newsroom: optional and replayable, open once the unit before it is done. */
+@Composable
+private fun EpisodeCard(vm: AppViewModel, ep: com.multilingo.app.data.EpisodePack, unit: Int, unitDone: Boolean, onEpisode: (String) -> Unit) {
+    val c = LocalSoft.current
+    val best = vm.episodeBest(ep.id)
+    val open = unitDone || best != null
+    SoftCard(onClick = if (open) ({ onEpisode(ep.id) }) else null, depth = if (open) 3.dp else 0.dp) {
+        SoftRow(Modifier.semantics(mergeDescendants = true) {}) {
+            Box(Modifier.size(44.dp).clip(CircleShape).background(c.inset), contentAlignment = Alignment.Center) {
+                if (open) Text(ep.emoji ?: "📰", style = SoftType.strong) else Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(17.dp), tint = c.muted)
+            }
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.newsroom_name), style = SoftType.label, color = if (open) c.accent else c.muted)
+                Text(ep.title, style = SoftType.strong, color = if (open) c.text else c.muted)
+                Muted(when {
+                    best != null -> stringResource(R.string.scenario_best_score, best)
+                    open -> stringResource(R.string.newsroom_card)
+                    else -> stringResource(R.string.newsroom_opens, unit)
+                })
+            }
+        }
+        if (!ep.review.approved) Tag(stringResource(R.string.outcome_draft))
     }
 }
 

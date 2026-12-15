@@ -1,0 +1,163 @@
+package com.multilingo.app.ui.newsroom
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.multilingo.app.R
+import com.multilingo.app.data.EpisodeLine
+import com.multilingo.app.data.EpisodePack
+import com.multilingo.app.domain.Newsroom
+import com.multilingo.app.ui.AppViewModel
+import com.multilingo.app.ui.characters.Cast
+import com.multilingo.app.ui.characters.Expression
+import com.multilingo.app.ui.characters.KamiAvatar
+import com.multilingo.app.ui.characters.Look
+import com.multilingo.app.ui.characters.Pose
+import com.multilingo.app.ui.characters.Stickman
+import com.multilingo.app.ui.components.ScrollScreen
+import com.multilingo.app.ui.components.Tag
+import com.multilingo.app.ui.components.popIn
+import com.multilingo.app.ui.lesson.TapWords
+import com.multilingo.app.ui.soft.HearButton
+import com.multilingo.app.ui.soft.LinkRow
+import com.multilingo.app.ui.soft.Muted
+import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.soft.SoftButton
+import com.multilingo.app.ui.soft.SoftCard
+import com.multilingo.app.ui.soft.SoftHeading
+import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftShape
+import com.multilingo.app.ui.theme.SoftType
+import com.multilingo.app.ui.theme.Spacing
+
+private val OnAir = Color(0xFFE5484D)
+
+/**
+ * Kami Newsroom (docs/NEWSROOM_PROPOSAL.md): two presenters read a short story line by line, then the learner can take its challenge.
+ * The learner moves through the lines; each is said in its presenter's voice when it appears. Optional: nothing here blocks the course.
+ */
+@Composable
+fun NewsroomScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (String) -> Unit, startSession: (Boolean) -> Unit) {
+    val a = vm.active ?: return
+    val ep = a.episodes[id] ?: return
+    // 0 until lines.size: a line; lines.size: the end, with the challenge (and, after it, the closing line for the score).
+    var at by rememberSaveable(id) { mutableIntStateOf(0) }
+    val end = at >= ep.lines.size
+    val result = vm.lastResult?.takeIf { it.episodeId == id }
+    val outro = if (end) result?.let { ep.outro[Newsroom.outro(it.result.accuracy)] } else null
+    val line = if (end) outro else ep.lines[at]
+    LaunchedEffect(at, outro) { line?.let { vm.speakLine(ep.id, it.by, it.say) } }
+
+    ScrollScreen(ep.title, onBack, bottom = {
+        if (!end) SoftRow(gap = Spacing.s) {
+            QuietButton(stringResource(R.string.newsroom_previous), { if (at > 0) at-- }, Modifier.weight(1f))
+            SoftButton(stringResource(R.string.newsroom_next), { at++ }, Modifier.weight(1f))
+        } else {
+            SoftButton(stringResource(R.string.newsroom_challenge), { vm.startEpisode(id, startSession) }, Modifier.fillMaxWidth())
+            QuietButton(stringResource(R.string.newsroom_again), { at = 0 }, Modifier.fillMaxWidth())
+        }
+    }) {
+        Studio(vm, ep, line, at)
+        line?.let { Subtitle(vm, ep, it) }
+        if (!end) Muted(stringResource(R.string.newsroom_line, at + 1, ep.lines.size))
+        result?.let { Text(stringResource(R.string.scenario_best_score, vm.episodeBest(id) ?: it.result.accuracy), style = SoftType.strong, color = LocalSoft.current.text) }
+        if (!ep.review.approved) Tag(stringResource(R.string.outcome_draft))
+        val words = ep.new.mapNotNull { a.vocab[it] }
+        if (words.isNotEmpty()) {
+            SoftHeading(stringResource(R.string.newsroom_new_words))
+            SoftCard(gap = 0.dp, padding = Spacing.m) {
+                words.forEachIndexed { i, v ->
+                    if (i > 0) HorizontalDivider(color = LocalSoft.current.line)
+                    LinkRow(v.text, v.gloss.firstOrNull(), { onVocab(v.id) }, end = { HearButton(stringResource(R.string.a11y_hear, v.text), { vm.speak(v.text) }) })
+                }
+            }
+        }
+    }
+}
+
+/** The studio: the headline on the ticker, a picture on the wall screen, Kami on the desk and the two presenters behind it. */
+@Composable
+private fun Studio(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at: Int) {
+    val c = LocalSoft.current
+    val looks = ep.cast.map { who -> vm.roles.castFor(ep.id, who)?.let(Cast::byId) }
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.control)).background(c.inset)) {
+        Row(Modifier.fillMaxWidth().background(c.surface).padding(horizontal = Spacing.m, vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Text(stringResource(R.string.newsroom_name), Modifier.clip(RoundedCornerShape(4.dp)).background(OnAir).padding(horizontal = 6.dp, vertical = 2.dp),
+                style = SoftType.label, color = Color.White)
+            Text(ep.headline, Modifier.weight(1f), style = SoftType.strong, color = c.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth().height(220.dp)) {
+            // The wall screen shows the line's picture, or the episode's.
+            Box(Modifier.align(Alignment.TopCenter).padding(top = Spacing.m).size(96.dp, 64.dp).clip(RoundedCornerShape(8.dp)).background(c.surface),
+                contentAlignment = Alignment.Center) {
+                Text(line?.show ?: ep.emoji.orEmpty(), Modifier.popIn(line?.show).semantics { contentDescription = "" }, style = SoftType.title)
+            }
+            ep.cast.forEachIndexed { i, who ->
+                val look = looks.getOrNull(i) ?: return@forEachIndexed
+                Presenter(look, line?.takeIf { it.by == who }, at, Modifier.align(if (i == 0) Alignment.BottomStart else Alignment.BottomEnd)
+                    .padding(horizontal = maxWidth * 0.08f).offset(y = (-28).dp))
+            }
+            // The desk hides the presenters' legs; Kami sits on it and says nothing.
+            Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+                Box(Modifier.fillMaxWidth().height(6.dp).background(c.accent))
+                Box(Modifier.fillMaxWidth().height(42.dp).background(c.accentSoft))
+            }
+            KamiAvatar(Modifier.align(Alignment.BottomCenter).offset(y = (-24).dp), size = 44.dp,
+                expression = if (line?.gag == true) Expression.SURPRISED else Expression.HAPPY)
+        }
+    }
+}
+
+/** A presenter: the one speaking takes the line's face and gesture (with a small pop, or still with reduced motion), the other listens. */
+@Composable
+private fun Presenter(look: Look, line: EpisodeLine?, at: Int, modifier: Modifier) {
+    val face = line?.let { runCatching { Expression.valueOf(it.face.uppercase()) }.getOrNull() } ?: Expression.NEUTRAL
+    val pose = line?.let { runCatching { Pose.valueOf(it.gesture.uppercase()) }.getOrNull() } ?: Pose.IDLE
+    Box(modifier.then(if (line != null) Modifier.popIn(at) else Modifier)) {
+        Stickman(look, Modifier.size(84.dp, 150.dp), face, pose)
+    }
+}
+
+/** What is said, word by word tappable, who says it, and its meaning. Read out to screen readers as it changes. */
+@Composable
+private fun Subtitle(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine) {
+    val name = vm.roles.castFor(ep.id, line.by)?.let(Cast::byId)?.name
+    SoftCard(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+        SoftRow(gap = Spacing.s) {
+            name?.let { Text(it, Modifier.weight(1f), style = SoftType.label, color = LocalSoft.current.accent) }
+            HearButton(stringResource(R.string.a11y_hear, line.say), { vm.speakLine(ep.id, line.by, line.say) })
+        }
+        TapWords(vm, line.say, SoftType.title)
+        line.tr?.let { Muted(it) }
+    }
+}

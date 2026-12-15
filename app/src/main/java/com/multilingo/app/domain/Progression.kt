@@ -94,13 +94,13 @@ class ItemIndex(course: Course) {
 
     init {
         val m = LinkedHashMap<String, ItemRef>()
-        for (lesson in course.lessons) {
+        for (lesson in course.lessons + course.episodes) { // episodes last: a word a lesson teaches keeps that lesson's ref
             lesson.words.forEachIndexed { i, w -> w.id?.let { m.putIfAbsent(it, ItemRef(lesson.id, ItemKind.WORD, i)) } }
             lesson.sentences.forEachIndexed { i, s -> s.id?.let { m.putIfAbsent(it, ItemRef(lesson.id, ItemKind.SENTENCE, i)) } }
         }
         byId = m
         idByRef = HashMap<ItemRef, String>().also { r ->
-            for (lesson in course.lessons) {
+            for (lesson in course.lessons + course.episodes) { // episodes last: a word a lesson teaches keeps that lesson's ref
                 lesson.words.forEachIndexed { i, w -> w.id?.let { r[ItemRef(lesson.id, ItemKind.WORD, i)] = it } }
                 lesson.sentences.forEachIndexed { i, s -> s.id?.let { r[ItemRef(lesson.id, ItemKind.SENTENCE, i)] = it } }
             }

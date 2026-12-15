@@ -31,6 +31,8 @@ data class CoursePack(
     val words: Map<String, WordEntry> = emptyMap(),
     /** The sounds of the language, taught with words of this pack (content/<course>/pron/<lang>.yaml, "sounds"). */
     val sounds: List<SoundSection> = emptyList(),
+    /** Kami Newsroom: one short news story per level, with a challenge on its words. */
+    val episodes: Map<String, EpisodePack> = emptyMap(),
 )
 
 /** One sound of the language: how to make it, and groups of course words ([groups] hold vocab ids) to hear and compare. */
@@ -52,6 +54,8 @@ data class LevelPack(
     val units: List<UnitPack>,
     val scenarios: List<String>,
     val test: LevelTest,
+    /** The level's newsroom episode, if it has one. */
+    val episode: String? = null,
 )
 
 data class LevelTest(val passMark: Int, val vocab: List<String>, val sentences: List<String>)
@@ -82,12 +86,14 @@ enum class ReviewState(val approved: Boolean) {
 
 data class Outcome(val text: String, val review: ReviewState)
 
-/** The rule that keeps unapproved outcomes away from learners: only builds that allow drafts may hold them. */
+/** The rule that keeps unapproved outcomes and newsroom episodes away from learners: only builds that allow drafts may hold them. */
 object OutcomeFilter {
     fun apply(pack: CoursePack, allowDrafts: Boolean): CoursePack = if (allowDrafts) pack else pack.copy(
         levels = pack.levels.map { l ->
-            l.copy(outcomes = approved(l.outcomes), units = l.units.map { it.copy(outcomes = approved(it.outcomes)) })
+            l.copy(outcomes = approved(l.outcomes), units = l.units.map { it.copy(outcomes = approved(it.outcomes)) },
+                episode = l.episode?.takeIf { pack.episodes[it]?.review?.approved == true })
         },
+        episodes = pack.episodes.filterValues { it.review.approved }, // unreviewed stories are not published either
     )
 
     private fun approved(all: List<Outcome>) = all.filter { it.review.approved }
@@ -155,6 +161,47 @@ data class ScenarioObjective(val id: String, val text: String?)
 data class ScenarioTurn(val id: String, val by: String, val say: String, val tr: String?, val hint: String?, val end: Boolean, val replies: List<ScenarioReply>)
 data class ScenarioReply(val id: String, val next: String, val objective: String?, val accept: List<String>, val keywords: List<List<String>>)
 
+/**
+ * A Kami Newsroom episode (docs/NEWSROOM_PROPOSAL.md): two presenters read a short funny story made of words the level has taught
+ * ([vocab]) and at most three [new] ones, then the learner answers [challenge]. Lines are in the learning language; [EpisodeLine.tr]
+ * and [title] in the explanation language.
+ */
+data class EpisodePack(
+    val id: String,
+    val level: Int,
+    val emoji: String?,
+    val title: String,
+    val headline: String,
+    val headlineTr: String?,
+    val cast: List<String>,
+    val vocab: List<String>,
+    val new: List<String>,
+    val lines: List<EpisodeLine>,
+    /** "high", "mid" and "low": what is said after the challenge, by score. */
+    val outro: Map<String, EpisodeLine>,
+    val challenge: List<ChallengeItem>,
+    val review: ReviewState,
+)
+
+/** [face] and [gesture] name an expression and a pose of the cast; [show] is a picture on the studio screen; [gag] is the joke's line. */
+data class EpisodeLine(val id: String, val by: String, val say: String, val tr: String?, val face: String, val gesture: String,
+                       val show: String?, val gag: Boolean, val beat: Float)
+
+/** One challenge question. Which fields are set depends on [type]: meaning, write, blank, listen, order, build or truefalse. */
+data class ChallengeItem(
+    val type: String,
+    val word: String?,
+    val line: String?,
+    val answer: String?,
+    val truth: Boolean?,
+    val options: List<String>,
+    val accept: List<String>,
+    val tiles: List<String>,
+    val say: String?,
+    val tr: String?,
+    val prompt: String?,
+)
+
 data class GrammarEntry(val id: String, val cefr: String, val title: String?, val summary: String?, val body: String?, val examples: List<String>)
 
 class PackFormatException(message: String) : Exception(message)
@@ -201,6 +248,7 @@ object PackParser {
                         (0 until (g?.length() ?: 0)).map { j -> g!!.getJSONObject(j).let { it.getString("label") to it.optJSONArray("words").strings() } })
                 }
             },
+            episodes = o.optJSONObject("episodes").entries { id, e -> episode(id, e) },
         )
     }
 
@@ -230,6 +278,7 @@ object PackParser {
             },
             scenarios = l.optJSONArray("scenarios").strings(),
             test = LevelTest(test.optInt("pass_mark", 80), test.optJSONArray("vocab").strings(), test.optJSONArray("sentences").strings()),
+            episode = l.str("episode"),
         )
     }
 
@@ -263,6 +312,28 @@ object PackParser {
             )
         },
     )
+
+    private fun episode(id: String, e: JSONObject): EpisodePack {
+        fun line(id: String, l: JSONObject) = EpisodeLine(id, l.getString("by"), l.getString("say"), l.str("tr"), l.optString("face", "neutral"),
+            l.optString("gesture", "talk"), l.str("show"), l.optBoolean("gag"), l.optDouble("beat", 0.6).toFloat())
+        return EpisodePack(
+            id = id, level = e.getInt("level"), emoji = e.str("emoji"), title = e.str("title") ?: e.getString("headline"),
+            headline = e.getString("headline"), headlineTr = e.str("headline_tr"),
+            cast = e.optJSONArray("cast")?.objects().orEmpty().map { it.getString("id") },
+            vocab = e.optJSONArray("vocab").strings(), new = e.optJSONArray("new").strings(),
+            lines = e.getJSONArray("lines").objects().map { line(it.getString("id"), it) },
+            outro = e.optJSONObject("outro").entries { k, o -> line(k, o) },
+            challenge = e.optJSONArray("challenge")?.objects().orEmpty().map { q ->
+                ChallengeItem(
+                    type = q.getString("type"), word = q.str("word"), line = q.str("line"),
+                    answer = q.opt("answer") as? String, truth = q.opt("answer") as? Boolean,
+                    options = q.optJSONArray("options").strings(), accept = q.optJSONArray("accept").strings(), tiles = q.optJSONArray("tiles").strings(),
+                    say = q.str("say"), tr = q.str("tr"), prompt = q.str("prompt"),
+                )
+            },
+            review = ReviewState.of(e.str("review")),
+        )
+    }
 
     private fun vocab(id: String, v: JSONObject) = VocabEntry(
         id = id, text = v.getString("text"), pos = v.optString("pos"), gender = v.str("gender"), plural = v.str("plural"),
@@ -309,6 +380,12 @@ object PackAdapter {
                 )
             }
         }
+        // An episode is a lesson nobody opens from the path: its words get item refs, so the existing spaced repetition schedules them.
+        val episodes = packs.flatMap { it.episodes.values }.sortedBy { it.level }.map { e ->
+            Lesson(e.id, e.title, (e.vocab + e.new).mapNotNull { vocab[it] }.filter { it.gloss.isNotEmpty() }.map { v ->
+                Word(v.text, v.gloss.first(), v.emoji, v.gloss.drop(1), first.explain, v.id)
+            }, emptyList())
+        }
         return Course(
             id = first.courseId,
             title = first.title ?: first.nativeName,
@@ -316,6 +393,7 @@ object PackAdapter {
             locale = first.ttsLocale,
             flag = first.flag,
             units = units,
+            episodes = episodes,
         )
     }
 }

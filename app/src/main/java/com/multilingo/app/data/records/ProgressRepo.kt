@@ -301,7 +301,7 @@ class ProgressRepo(
             longestStreak = streak.longest,
             wordsLearned = store.all("srs").count { it.data.optBoolean("learned") || it.data.optInt("reps") >= LEARNED_REPS },
             totalXp = xp,
-            scenariosCompleted = store.all("scenario").size,
+            scenariosCompleted = store.all("scenario").count { ".nw." !in it.key }, // newsroom bests share the store; they are not conversations
             tutorConversations = pref("tutor")?.optInt("conversations") ?: 0,
             speakingExercises = pref("speaking")?.optInt("count") ?: 0,
         )

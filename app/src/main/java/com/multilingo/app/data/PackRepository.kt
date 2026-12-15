@@ -16,6 +16,7 @@ data class LoadedCourse(val packs: List<CoursePack>, val course: Course) {
     val sentences: Map<String, SentenceEntry> by lazy { packs.flatMap { it.sentences.entries }.associate { it.key to it.value } }
     val grammar: Map<String, GrammarEntry> by lazy { packs.flatMap { it.grammar.entries }.associate { it.key to it.value } }
     val scenarios: Map<String, ScenarioPack> by lazy { packs.flatMap { it.scenarios.entries }.associate { it.key to it.value } }
+    val episodes: Map<String, EpisodePack> by lazy { packs.flatMap { it.episodes.entries }.associate { it.key to it.value } }
     val explain: String get() = packs.first().explain
     val target: String get() = packs.first().target
     val pronunciationNotes: Map<String, Any?> get() = packs.first().pronunciationNotes
