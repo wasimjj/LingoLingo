@@ -1,5 +1,6 @@
 format: 3
 id: fr
+names: [Kami, Kami Info]  # proper names the newsroom says that need no meaning
 target: fr                 # the language being learned (code from content/languages.yaml)
 version: 2
 flag: 🇫🇷

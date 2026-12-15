@@ -708,3 +708,5 @@
 - {id: "fr.w.recommande", text: "recommande", ipa: "ʁə.kɔ.mɑ̃d", of: "recommander", review: "draft_ai"}
 - {id: "fr.w.trouve-pp", text: "trouvé", ipa: "tʁu.ve", of: "trouver", review: "draft_ai"}
 - {id: "fr.w.choisis", text: "choisis", ipa: "ʃwa.zi", of: "choisir", review: "draft_ai"}
+# Kami Newsroom forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.appuie", text: "appuie", ipa: "a.pɥi", of: "appuyer sur", review: "draft_ai"}

@@ -1,0 +1,28 @@
+# English for the Kami Newsroom episodes, Levels 9-14. Drafted by AI: not yet reviewed.
+fr.nw.l09:
+  title: Twenty minutes in the lift
+  headline: "Twenty minutes in the lift!"
+  lines:
+    l1: "Good evening! This is Kami News!"
+    l2: "Good evening! Tonight, it's really funny."
+    l3: "A man arrives at the hotel with his suitcase. He's in a big hurry."
+    l4: "He takes the key at reception: room 312, third floor."
+    l5: "He gets into the lift…"
+    l6: "…and he stays in the lift. One minute. Five minutes. Twenty minutes!"
+    l7: "Twenty minutes? Really?"
+    l8: "He doesn't press the button!"
+    l9: "Finally, someone presses the button."
+    l10: "And the man? \"This lift doesn't work!\""
+    l11: "Enjoy your stay, sir!"
+    l12: "Me, tonight, I'm taking the stairs!"
+  outro:
+    high: "Great! You're really very good!"
+    mid: "Not bad! One more minute in the lift?"
+    low: "Me too, tonight, I'm taking the stairs!"
+  statements:
+    q4: "The man stays two minutes in the lift."
+    q7: "The room is on the third floor."
+  challenge:
+    build: "Say that you press the button."
+fr.v.le-bouton: {gloss: ["the button", "button"]}
+fr.v.appuyer-sur: {gloss: ["to press", "to push"], note: "Appuyer sur le bouton = to press the button."}

@@ -37,14 +37,16 @@ class CastRolesTest {
     }
 
     @Test fun everyRoleNamesARealScenarioCharacterAndCastMember() = roles.entries.forEach { (s, c, cast) ->
-        assertTrue("$s/$c", scenarios.getValue(s).characters.any { it.id == c })
+        if (".nw." !in s) assertTrue("$s/$c", scenarios.getValue(s).characters.any { it.id == c }) // newsroom roles are checked by the content compiler
         assertNotNull(cast, Cast.byId(cast))
     }
 
     /** Approved by the owner: every conversation has a face (the six B1 faces are drafts), and Marc's is David's. Lucas, a child, plays nobody yet. */
     @Test fun everyConversationHasItsApprovedFace() {
-        assertEquals(scenarios.keys, roles.entries.map { it.first }.toSet())
-        assertEquals(36, roles.entries.size) // 30 approved + 6 drafted for Levels 15-20
+        val (episodes, convs) = roles.entries.partition { ".nw." in it.first }
+        assertEquals(scenarios.keys, convs.map { it.first }.toSet())
+        assertEquals(36, convs.size) // 30 approved + 6 drafted for Levels 15-20
+        assertEquals(setOf("anchor", "reporter"), episodes.map { it.second }.toSet()) // newsroom casts: drafts, see docs/NEWSROOM_PROPOSAL.md
         assertTrue(roles.entries.none { it.third == "lucas" })
     }
 

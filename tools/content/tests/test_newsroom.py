@@ -1,0 +1,63 @@
+import copy
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import compile as cc  # noqa: E402
+import newsroom  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[3]
+
+
+def _course():
+    rep, loaded = cc.Report(), []
+    cc.compile_all(REPO / "content", None, rep, loaded=loaded)
+    assert rep.errors == []
+    return next(c for c in loaded if c.id == "fr")
+
+
+def _errors(course, ep):
+    course.rep = cc.Report()
+    course.episodes = {ep["id"]: ep}
+    newsroom.validate_episode(course, ep["id"], ep)
+    return course.rep.errors, course.rep.warnings
+
+
+def test_level_9_episode_is_packed_with_its_level():
+    course = _course()
+    packs = dict(course.build_packs("en"))
+    pack = packs["fr-en-s02"]
+    ep = pack["episodes"]["fr.nw.l09"]
+    assert next(lv for lv in pack["levels"] if lv["ordinal"] == 9)["episode"] == "fr.nw.l09"
+    assert ep["title"] and all(ln["tr"] for ln in ep["lines"]) and {"high", "mid", "low"} <= set(ep["outro"])
+    assert {"fr.v.le-bouton", "fr.v.appuyer-sur"} <= set(pack["vocab"])  # new words travel with the pack
+
+
+def test_rules_reject_what_the_proposal_forbids():
+    course = _course()
+    good = copy.deepcopy(course.episodes["fr.nw.l09"])
+    assert _errors(course, good)[0] == []
+
+    later = copy.deepcopy(good)
+    later["vocab"] = later["vocab"] + ["fr.v.le-roman"]  # a Level 20 word in a Level 9 story
+    assert any("not taught by level 9" in e for e in _errors(course, later)[0])
+
+    many = copy.deepcopy(good)
+    many["new"] = many["new"] + ["fr.v.le-roman", "fr.v.la-serie"]
+    assert any("at most 3 new words" in e for e in _errors(course, many)[0])
+
+    off_story = copy.deepcopy(good)
+    off_story["challenge"][0]["word"] = "fr.v.bonjour"  # a question about a word the story does not use
+    assert any("'word' must be one of" in e for e in _errors(course, off_story)[0])
+
+    blank = copy.deepcopy(good)
+    blank["challenge"][2]["answer"] = "escalier"  # not in its line
+    assert any("not a whole word of its line" in e for e in _errors(course, blank)[0])
+
+    untaught = copy.deepcopy(good)
+    untaught["lines"][0]["say"] = "Bonsoir et bienvenue !"
+    assert any("bienvenue" in x for x in _errors(course, untaught)[1])
+
+
+def test_tokens_split_elisions_and_skip_numbers():
+    assert newsroom.tokens("Il n'appuie pas, chambre 312, Wi-Fi.") == {"il", "n'", "appuie", "pas", "chambre", "wi-fi"}

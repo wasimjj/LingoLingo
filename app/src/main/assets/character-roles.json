@@ -36,6 +36,7 @@
     "fr.sc.plan-trip": {"friend": "david"},
     "fr.sc.rent-flat": {"landlady": "tina"},
     "fr.sc.post-office": {"clerk": "sarah"},
-    "fr.sc.talk-film": {"friend": "tina"}
+    "fr.sc.talk-film": {"friend": "tina"},
+    "fr.nw.l09": {"anchor": "sarah", "reporter": "david"}
   }
 }

@@ -27,7 +27,8 @@ LOG = TAKES / "log.json"
 ESPEAK = {"fr": "fr-fr", "es": "es", "de": "de"}
 # The same words, punctuated the way the engine says them properly. What the app shows does not change.
 SPOKEN = {("david", "Parfait. On commence !"): "Parfait, on commence !"}
-SEEDS = tuple(range(7, 13)) + tuple(range(20, 28))
+SEEDS = tuple(range(7, 13)) + tuple(range(20, 28)) + tuple(range(30, 34))
+EXCLAIM = 30  # from this seed on, a word or tile still without a good take is said with "!" instead of "."
 
 
 def locked():
@@ -43,11 +44,11 @@ def tokens(sentence):
 
 def content():
     """Every stage pack of the course, merged: levels in order, vocabulary, sentences and scenarios together."""
-    out = {"levels": [], "vocab": {}, "sentences": {}, "scenarios": {}}
+    out = {"levels": [], "vocab": {}, "sentences": {}, "scenarios": {}, "episodes": {}}
     for f in sorted((ROOT / "content-packs" / "build").glob(f"{LANG}-en-s[0-9][0-9].json")):
         p = json.loads(f.read_text(encoding="utf-8"))
         out["levels"] += p["levels"]
-        for k in ("vocab", "sentences", "scenarios"):
+        for k in ("vocab", "sentences", "scenarios", "episodes"):
             out[k].update(p.get(k, {}))
     return out
 
@@ -103,6 +104,10 @@ def wanted():
         for who in {t["by"] for t in sc["turns"]}:
             if c := roles.get(sid, {}).get(who):
                 out.update({(c, x): "line" for x in sc.get("retry", [])})
+    for eid, ep in pack["episodes"].items():  # Kami Newsroom: the cast says its lines and outros
+        for t in ep["lines"] + list(ep["outro"].values()):
+            if c := roles.get(eid, {}).get(t["by"]):
+                out[(c, t["say"])] = "line"
     for t, (c, kind) in narration().items():
         out.setdefault((c, t), kind)
     return sorted((c, t, k) for (c, t), k in out.items())
@@ -122,7 +127,7 @@ def name(c, text):
 def phones(text):
     # How speech recognition writes prices, times and weights.
     for a, b in ((r"(\d+)[,.](\d\d)\s*(?:€|euros?)", r"\1 euros \2"), (r"(\d+)\s*€", r"\1 euros"), (r"(\d+)\s*h\s*(\d\d)", r"\1 heures \2"), (r"(\d+)\s*h\b", r"\1 heures"),
-                 (r"\b1\s*kg\b", "un kilo"), (r"(\d+)\s*kg\b", r"\1 kilos")):
+                 (r"\b1\s*kg\b", "un kilo"), (r"(\d+)\s*kg\b", r"\1 kilos"), (r"(?i)\bwifi\b", "wi-fi")):  # espeak reads "wifi" as English
         text = re.sub(a, b, text)
     p = subprocess.run(["C:/Program Files/eSpeak NG/espeak-ng", "-q", "--ipa", "-v", ESPEAK[LANG], text], capture_output=True).stdout.decode("utf-8", "replace")
     return re.sub(r"\([a-z-]+\)|[\sˈˌː‿\u0361.-]+", "", p)
@@ -248,7 +253,10 @@ def make():
             if not f.exists():
                 bench.seed(s)
                 ref = str(ROOT / VOICES[c]["reference"])
-                w = np.asarray(m.generate(text=" ".join([spoken(c, text, kind)] * (3 if s >= THREE and kind in ("word", "tile") else 1)), prompt_wav_path=ref, prompt_text=DEMO, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10), dtype=np.float32).squeeze()
+                said = spoken(c, text, kind)
+                if s >= EXCLAIM and kind in ("word", "tile"):
+                    said = said.rstrip(".") + " !"
+                w = np.asarray(m.generate(text=" ".join([said] * (3 if s >= THREE and kind in ("word", "tile") else 1)), prompt_wav_path=ref, prompt_text=DEMO, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10), dtype=np.float32).squeeze()
                 sf.write(f, w, sr)
         print("round", s, "made", len(todo), flush=True)
         del m

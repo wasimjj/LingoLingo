@@ -706,3 +706,5 @@ fr.w.plu: {gloss: ["pleased"], note: "Ça m'a plu = I liked it."}
 fr.w.recommande: {gloss: ["recommend"], note: "Je te le recommande = I recommend it to you."}
 fr.w.trouve-pp: {gloss: ["found", "thought"], note: "J'ai trouvé la fin belle = I thought the ending was beautiful."}
 fr.w.choisis: {gloss: ["choose"], note: "Je choisis = I choose."}
+# Kami Newsroom forms. Drafted by AI: not yet reviewed.
+fr.w.appuie: {gloss: ["press", "presses"], note: "Il appuie sur le bouton = he presses the button."}

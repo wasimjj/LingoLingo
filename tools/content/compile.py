@@ -65,6 +65,7 @@ I18N_FIELDS = {
     "grammar": ({"title", "body", "summary"}, {"title", "body"}),
     "scenario": ({"title", "description", "context", "objectives", "hints", "turns", "characters", "review_note"},  # see scenarios.py
                  {"title", "description"}),
+    "episode": ({"title", "headline", "lines", "outro", "statements", "challenge"}, {"title", "headline"}),  # see newsroom.py
 }
 
 
@@ -170,6 +171,7 @@ class Course:
         self.sentences: dict[str, dict] = {}
         self.grammar: dict[str, dict] = {}
         self.scenarios: dict[str, dict] = {}
+        self.episodes: dict[str, dict] = {}  # Kami Newsroom (newsroom.py)
         self.words: dict[str, dict] = {}
         self.levels: list[dict] = []
         self.kinds: dict[str, str] = {}  # id -> entity type (for overlay validation)
@@ -218,8 +220,10 @@ class Course:
         _load_list_dir(self.dir / "grammar", "grammar", rep, self.grammar, self.dir)
         _load_list_dir(self.dir / "scenarios", "scenario", rep, self.scenarios, self.dir)
         _load_list_dir(self.dir / "words", "word", rep, self.words, self.dir)
+        if (self.dir / "newsroom").is_dir():
+            _load_list_dir(self.dir / "newsroom", "episode", rep, self.episodes, self.dir)
         for kind, table in (("vocab", self.vocab), ("sentence", self.sentences), ("grammar", self.grammar),
-                            ("scenario", self.scenarios), ("word", self.words)):
+                            ("scenario", self.scenarios), ("word", self.words), ("episode", self.episodes)):
             for iid in table:
                 if iid in self.kinds:
                     rep.err(self.where(kind), f"id '{iid}' is used by another entity")
@@ -287,7 +291,32 @@ class Course:
                 rep.err(f"word '{wid}'", f"review must be one of {REVIEW}")
         self._validate_levels()
         self._validate_scenarios()
+        from newsroom import validate_episode
+        for eid, ep in self.episodes.items():
+            validate_episode(self, eid, ep)
         self._validate_overlays()
+
+    def tokens_by(self, level: int) -> set[str]:
+        """Words (newsroom.tokens) of the vocab and sentences that the lessons of levels 1..[level] teach."""
+        from newsroom import tokens
+        out: set[str] = set()
+        for lv in self.levels:
+            if lv.get("ordinal", 0) > level:
+                continue
+            for u in lv.get("units", []):
+                for k in u.get("lessons", []):
+                    for v in k.get("vocab", []):
+                        if v in self.vocab:
+                            out |= tokens(self.vocab[v]["text"]) | tokens(self.vocab[v].get("feminine") or "") | tokens(self.vocab[v].get("plural") or "")
+                    for x in k.get("sentences", []):
+                        if x in self.sentences:
+                            out |= {t for s in [self.sentences[x]["text"]] + self.sentences[x].get("alt", []) for t in tokens(s)}
+        return out
+
+    def taught_by(self, level: int) -> set[str]:
+        """Vocab ids that the lessons of levels 1..[level] teach."""
+        return {v for lv in self.levels if lv.get("ordinal", 0) <= level for u in lv.get("units", [])
+                for k in u.get("lessons", []) for v in k.get("vocab", [])}
 
     def _validate_vocab(self, vid: str, v: dict) -> None:
         rep, where = self.rep, f"vocab '{vid}'"
@@ -534,6 +563,7 @@ class Course:
                     "goals": [g["text"] for g in self.outcomes(lv["id"], ov) if g["review"] in APPROVED],
                     "outcomes": self.outcomes(lv["id"], ov), "coverage": self.level_coverage(lv),
                     "units": units, "scenarios": level_scen,
+                    "episode": next((eid for eid, ep in self.episodes.items() if ep.get("level") == lv["ordinal"]), None),
                     "test": {"pass_mark": int(test.get("pass_mark", 80)),
                              "vocab": list(dict.fromkeys(level_vocab)), "sentences": list(dict.fromkeys(level_sent))},
                 })
@@ -545,6 +575,10 @@ class Course:
                 sent_ids.update(self.grammar[gid].get("examples", []))
             for sc in scen_ids:
                 vocab_ids.update(self.scenarios[sc].get("vocab", []))
+            ordinals = {lv["ordinal"] for lv in levels}
+            ep_ids = sorted(eid for eid, ep in self.episodes.items() if ep.get("level") in ordinals)
+            for eid in ep_ids:
+                vocab_ids.update(self.episodes[eid].get("vocab", []) + self.episodes[eid].get("new", []))
             pack = {
                 "format": FORMAT,
                 "pack": {"course": self.id, "explain": lang, "stage": stage["ordinal"], "version": self.meta["version"],
@@ -562,6 +596,7 @@ class Course:
                                   "body": t(gid, "body"), "examples": self.grammar[gid].get("examples", [])}
                             for gid in sorted(gram_ids)},
                 "scenarios": {sid: self._scenario_out(sid, t) for sid in sorted(scen_ids)},
+                "episodes": {eid: __import__("newsroom").episode_out(self, eid, self.episodes[eid], t) for eid in ep_ids},
                 "words": {wid: {k: w[k] for k in ("text", "ipa", "of", "review") if k in w} | {"gloss": t(wid, "gloss", []), "note": t(wid, "note")}
                           for wid, w in sorted(self.words.items())},
                 "pronunciation": {"general": pron["general"], "sounds": [
