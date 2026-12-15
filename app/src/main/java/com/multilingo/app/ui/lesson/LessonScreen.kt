@@ -90,6 +90,9 @@ import com.multilingo.app.ui.learn.Marker
 import com.multilingo.app.ui.learn.word
 import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.components.Centered
+import com.multilingo.app.ui.components.ExerciseSwap
+import com.multilingo.app.ui.components.PanelReveal
+import com.multilingo.app.ui.components.popIn
 import com.multilingo.app.ui.components.LoadingState
 import com.multilingo.app.ui.theme.LocalAppColors
 
@@ -111,7 +114,7 @@ fun LessonScreen(vm: AppViewModel, session: LessonSession, onQuit: () -> Unit) {
 
 @Composable
 private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQuit: () -> Unit) {
-    val (exercise, turn, grade, isRetry) = now
+    val turn = now.turn
     val practice = session.kind == SessionKind.MISTAKES && vm.lastResult != null
     var pending by remember(turn) { mutableStateOf<UserAnswer?>(null) }
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
@@ -136,7 +139,7 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                 val part = if (act != null && act.parts > 1) stringResource(R.string.part_of, act.part.index + 1, act.parts) + stringResource(R.string.dot_separator) else ""
                 Text(part + plural(R.plurals.lesson_steps_left, session.stepsLeft, session.stepsLeft), Modifier.weight(1f), color = LocalSoft.current.muted, style = SoftType.label)
                 if (session.combo >= 3) Text(stringResource(R.string.lesson_combo, session.combo), color = LocalSoft.current.warm, style = SoftType.label,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                    modifier = Modifier.popIn(session.combo).semantics { liveRegion = LiveRegionMode.Polite })
             }
         }
         // A bonus run is timed; the run ends with the answers given when the time is up.
@@ -150,32 +153,39 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     if (practice) Text(stringResource(R.string.practice_session), color = LocalSoft.current.accent, style = SoftType.label)
-                    SoftHeading(instructionText(exercise))
-                    ExerciseContent(
-                        vm = vm,
-                        exercise = exercise,
-                        turn = turn,
-                        grade = grade,
-                        onAnswerChange = { pending = it },
-                        onSubmitNow = { vm.submit(it) },
-                    )
-                    if (isRetry) GuideNote(stringResource(R.string.lesson_retry_hint)) { Buddy(Modifier.size(44.dp), BuddyMood.ENCOURAGING) }
+                    ExerciseSwap(now, key = { it.turn }) { s, live ->
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            SoftHeading(instructionText(s.exercise))
+                            ExerciseContent(
+                                vm = vm,
+                                exercise = s.exercise,
+                                turn = s.turn,
+                                grade = s.grade,
+                                onAnswerChange = { if (live) pending = it },
+                                onSubmitNow = { if (live) vm.submit(it) },
+                            )
+                            if (s.isRetry) GuideNote(stringResource(R.string.lesson_retry_hint)) { Buddy(Modifier.size(44.dp), BuddyMood.ENCOURAGING) }
+                        }
+                    }
                 }
             }
         }
         val actions = @Composable {
-            if (grade == null) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (exercise is Exercise.ListenTap || exercise is Exercise.Speak) {
-                        QuietButton(stringResource(if (exercise is Exercise.Speak) R.string.lesson_cant_speak else R.string.lesson_cant_listen), { vm.submit(if (exercise is Exercise.Speak) pending ?: UserAnswer.Skip else UserAnswer.Skip) }, Modifier.fillMaxWidth())
+          PanelReveal(now, key = { it.turn to (it.grade != null) }, rising = { it.grade != null }) { s, live ->
+            val ex = s.exercise
+            if (s.grade == null) {
+                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (ex is Exercise.ListenTap || ex is Exercise.Speak) {
+                        QuietButton(stringResource(if (ex is Exercise.Speak) R.string.lesson_cant_speak else R.string.lesson_cant_listen), { if (live) vm.submit(if (ex is Exercise.Speak) pending ?: UserAnswer.Skip else UserAnswer.Skip) }, Modifier.fillMaxWidth())
                     }
-                    if (exercise !is Exercise.MatchPairs && exercise !is Exercise.Speak) {
-                        SoftButton(stringResource(R.string.lesson_check), { pending?.let { vm.submit(it) } }, Modifier.fillMaxWidth(), enabled = pending != null)
+                    if (ex !is Exercise.MatchPairs && ex !is Exercise.Speak) {
+                        SoftButton(stringResource(R.string.lesson_check), { if (live) pending?.let { vm.submit(it) } }, Modifier.fillMaxWidth(), enabled = live && pending != null)
                     }
                 }
             } else {
-                FeedbackPanel(vm, grade, exercise, onContinue = { vm.continueSession() })
+                FeedbackPanel(vm, s.grade, ex, onContinue = { if (live) vm.continueSession() })
             }
+          }
         }
         // A phone on its side: question on the left, buttons and feedback on the right, so neither is squeezed.
         MainAndActions(scroll, question) { Centered { actions() } }

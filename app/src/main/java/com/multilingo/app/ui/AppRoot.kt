@@ -2,6 +2,10 @@ package com.multilingo.app.ui
 
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.scaleIn
+import androidx.compose.ui.unit.IntOffset
+import androidx.navigation.NavBackStackEntry
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -111,7 +115,15 @@ private fun MainNav(vm: AppViewModel) {
     val showBar = tabs.any { it.route == current }
     LaunchedEffect(current) { current?.let { vm.screenChanged(inSession = it == Routes.SESSION) } }
     val reduce = LocalReduceMotion.current
-    val fade = if (reduce) EnterTransition.None to ExitTransition.None else fadeIn(tween(Motion.MEDIUM)) to fadeOut(tween(Motion.MEDIUM))
+    // Tabs fade into each other; a lesson fades in growing slightly; anything opened on top slides in from the end side and slides
+    // back on Back. The session keeps a plain fade on leaving: it stays composed while it fades out (see below).
+    fun AnimatedContentTransitionScope<NavBackStackEntry>.kind(): Int {
+        val from = initialState.destination.route; val to = targetState.destination.route
+        return when { reduce -> 0; from == Routes.SESSION || to == Routes.SESSION -> 1; tabs.any { it.route == from } && tabs.any { it.route == to } -> 1; else -> 2 }
+    }
+    val slide = tween<IntOffset>(Motion.EMPHASIS, easing = Motion.Enter)
+    val enterFade = fadeIn(tween(Motion.STANDARD))
+    val exitFade = fadeOut(tween(Motion.QUICK))
     val go: (String) -> Unit = { nav.navigate(it) }
     // Never pops the last screen: an empty back stack is a blank page under the tab bar.
     val back: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
@@ -150,7 +162,14 @@ private fun MainNav(vm: AppViewModel) {
             }
         }
         NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.weight(1f),
-            enterTransition = { fade.first }, exitTransition = { fade.second }, popEnterTransition = { fade.first }, popExitTransition = { fade.second }) {
+            enterTransition = { when (kind()) {
+                0 -> EnterTransition.None
+                1 -> if (targetState.destination.route == Routes.SESSION) enterFade + scaleIn(tween(Motion.STANDARD, easing = Motion.Enter), initialScale = .94f) else enterFade
+                else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) { it / 3 } + enterFade
+            } },
+            exitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) { it / 6 } + exitFade } },
+            popEnterTransition = { when (kind()) { 0 -> EnterTransition.None; 1 -> enterFade; else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) { it / 6 } + enterFade } },
+            popExitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) { it / 3 } + exitFade } }) {
             composable(Routes.HOME) { HomeDashboard(vm, go, startSession) }
             composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, onSounds = { go(Routes.SOUNDS) }, startSession = startSession) }
             composable(Routes.LEVEL) { e ->

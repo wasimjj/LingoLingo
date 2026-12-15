@@ -69,6 +69,7 @@ import com.multilingo.app.R
 import com.multilingo.app.i18n.plural
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.Motion
 import com.multilingo.app.ui.theme.Sizes
 import com.multilingo.app.ui.theme.SoftShape
 import com.multilingo.app.ui.theme.SoftType
@@ -211,7 +212,7 @@ fun SoftSegments(options: List<String>, selected: Int, onSelect: (Int) -> Unit, 
 // --- progress -------------------------------------------------------------------------------------
 
 @Composable
-private fun <T> motion(ms: Int = 700): AnimationSpec<T> = if (LocalReduceMotion.current) snap() else tween(ms)
+private fun <T> motion(ms: Int = Motion.REWARD): AnimationSpec<T> = if (LocalReduceMotion.current) snap() else tween(ms, easing = Motion.Enter)
 
 /** A bar that glides to its new value. The value is read while drawing, so the animation recomposes nothing. */
 @Composable
@@ -272,7 +273,7 @@ fun StepMarker(state: StepState, number: String, progress: Float, check: Painter
     // A new state pops in gently; progress inside the current state glides by itself.
     AnimatedContent(state, Modifier.size(size), transitionSpec = {
         if (reduce) EnterTransition.None togetherWith ExitTransition.None
-        else (scaleIn(tween(350), initialScale = .6f) + fadeIn(tween(250))) togetherWith fadeOut(tween(150))
+        else (scaleIn(tween(Motion.EMPHASIS, easing = Motion.Enter), initialScale = .6f) + fadeIn(tween(Motion.STANDARD))) togetherWith fadeOut(tween(Motion.QUICK))
     }) { st ->
         when (st) {
             StepState.DONE -> Box(Modifier.size(size).clip(CircleShape).background(c.done), contentAlignment = Alignment.Center) {

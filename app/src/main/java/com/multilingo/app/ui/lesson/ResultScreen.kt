@@ -125,6 +125,8 @@ import androidx.compose.ui.graphics.TransformOrigin
 import com.multilingo.app.ui.home.SparksCollect
 import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.components.Confetti
+import com.multilingo.app.ui.components.countUp
+import com.multilingo.app.ui.theme.Motion
 import com.multilingo.app.ui.components.GrowingFlame
 
 /**
@@ -214,7 +216,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                 // The fire is already gone: the streak days slide up into the clean screen.
                 else if (targetState == RewardPage.STREAK && initialState == RewardPage.FIRE)
                     (slideInVertically(tween(420, easing = FastOutSlowInEasing)) { it / 3 } + fadeIn(tween(320))) togetherWith fadeOut(tween(120))
-                else fadeIn(tween(220)) togetherWith fadeOut(tween(220))
+                else fadeIn(tween(Motion.STANDARD)) togetherWith fadeOut(tween(Motion.QUICK))
             }) { shown ->
                 Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = 20.dp),
@@ -399,7 +401,7 @@ private fun XpEarned(s: ResultSummary, totalXp: Int) {
     val c = LocalSoft.current
     // Back from mistake practice: nothing was earned, so nothing counts up again.
     val shown = arrived() || s.practised != null
-    val xp by animateIntAsState(if (shown) s.xp else 0, if (LocalReduceMotion.current) snap() else tween(700), label = "xp")
+    val xp by countUp(s.xp, go = shown)
     // Read once, with the final number: the count-up would otherwise be read from +0.
     val spoken = (if (s.xp > 0) stringResource(R.string.result_xp_big, s.xp) + "." else stringResource(R.string.result_xp_already)) + " " +
         stringResource(R.string.result_xp_total, totalXp)
@@ -543,7 +545,7 @@ private fun StreakPage(s: ResultSummary) {
     val reduce = LocalReduceMotion.current
     val shown = arrived()
     GrowingFlame(c.warm, Modifier.size(104.dp))
-    val days by animateIntAsState(if (shown) s.streak else (s.streak - 1).coerceAtLeast(0), if (reduce) snap() else tween(500, delayMillis = 350))
+    val days by countUp(s.streak, from = (s.streak - 1).coerceAtLeast(0), go = shown, ms = 500, delayMs = 350)
     val spoken = stringResource(R.string.streak_a11y, s.streak)
     Column(Modifier.clearAndSetSemantics { contentDescription = spoken; liveRegion = LiveRegionMode.Polite }, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(days.toString(), style = SoftType.learn.copy(fontSize = 64.sp, lineHeight = 70.sp), color = c.warm)
