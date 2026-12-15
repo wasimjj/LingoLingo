@@ -833,7 +833,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var aiBusy by mutableStateOf(false)
         private set
 
-    fun scenarioUnlocked(sc: ScenarioPack): Boolean = progression?.levelUnlocked(sc.unlockLevel, courseState()) ?: false
+    fun scenarioUnlocked(sc: ScenarioPack): Boolean = progression?.scenarioOpen(sc.unlockLevel, sc.id in progress.scenarios, courseState()) ?: false
 
     /** Practice time in a conversation: each gap between replies counts at most a minute. */
     private var scenarioLast = 0L

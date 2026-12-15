@@ -336,7 +336,7 @@ def test_real_course_unit_facts_and_cefr_coverage():
     assert rep.errors == []
     fr = next(c for c in loaded if c.id == "fr")
     assert {lv["ordinal"]: fr.level_coverage(lv) for lv in fr.levels} == {
-        1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"], 6: ["A1", "A2"], 7: ["A2"]}
+        1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"], 6: ["A1", "A2"], 7: ["A2"], 8: ["A1", "A2"]}
     assert not [w for w in rep.warnings if "does not match the grammar" in w]  # after the level 2 fix (Q3)
     lvl2 = next(lv for lv in fr.levels if lv["ordinal"] == 2)
     assert lvl2["id"] == "fr.l02" and lvl2["cefr"] == "A1.1" and len(lvl2["units"]) == 4

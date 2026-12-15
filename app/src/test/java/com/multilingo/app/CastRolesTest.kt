@@ -21,26 +21,29 @@ import kotlin.math.hypot
 class CastRolesTest {
     private val roles = CastRoles.parse(File("src/main/assets/character-roles.json").readText())
     private val pack = PackParser.parse(File("../content-packs/build/fr-en-s01.json").readText())
+    /** Conversations of every stage pack: a conversation's level decides its pack. */
+    private val scenarios = File("../content-packs/build").listFiles { f -> f.name.matches(Regex("fr-en-s[0-9]+[.]json")) }!!.sorted()
+        .flatMap { PackParser.parse(it.readText()).scenarios.entries }.associate { it.key to it.value }
 
     @Test fun davidPlaysMarcAndTheScenarioKeepsItsName() {
         assertEquals("david", roles.castFor("fr.sc.cafe-coffee", "waiter"))
-        assertEquals("Marc, the waiter", pack.scenarios.getValue("fr.sc.cafe-coffee").characters.single { it.id == "waiter" }.name)
+        assertEquals("Marc, the waiter", scenarios.getValue("fr.sc.cafe-coffee").characters.single { it.id == "waiter" }.name)
         assertEquals("David", Cast.byId("david")!!.name)
     }
 
     @Test fun goalsFollowTheDialogueAndNoneIsLost() {
-        assertEquals(listOf("Order a drink", "Answer about sugar", "Finish your order", "Pay"), pack.scenarios.getValue("fr.sc.cafe-coffee").goalsInOrder().map { it.text })
-        pack.scenarios.values.forEach { assertEquals(it.objectives.toSet(), it.goalsInOrder().toSet()) }
+        assertEquals(listOf("Order a drink", "Answer about sugar", "Finish your order", "Pay"), scenarios.getValue("fr.sc.cafe-coffee").goalsInOrder().map { it.text })
+        scenarios.values.forEach { assertEquals(it.objectives.toSet(), it.goalsInOrder().toSet()) }
     }
 
     @Test fun everyRoleNamesARealScenarioCharacterAndCastMember() = roles.entries.forEach { (s, c, cast) ->
-        assertTrue("$s/$c", pack.scenarios.getValue(s).characters.any { it.id == c })
+        assertTrue("$s/$c", scenarios.getValue(s).characters.any { it.id == c })
         assertNotNull(cast, Cast.byId(cast))
     }
 
     /** Approved by the owner: every conversation has a face, and Marc's is David's. Lucas, a child, plays nobody yet. */
     @Test fun everyConversationHasItsApprovedFace() {
-        assertEquals(pack.scenarios.keys, roles.entries.map { it.first }.toSet())
+        assertEquals(scenarios.keys, roles.entries.map { it.first }.toSet())
         assertEquals(30, roles.entries.size)
         assertTrue(roles.entries.none { it.third == "lucas" })
     }

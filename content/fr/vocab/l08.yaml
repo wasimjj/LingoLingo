@@ -1,0 +1,50 @@
+# Level 8: home, clothes, feeling ill and advice. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.la-maison, text: la maison, pos: noun, gender: f, plural: les maisons, ipa: la.mɛ.zɔ̃, syllables: [la, mai, son], stress: 2, emoji: "🏡", examples: [fr.s.les-cles-sont-dans-la-cuisine], related: [fr.v.l-appartement]}
+- {id: fr.v.l-appartement, text: l'appartement, pos: noun, gender: m, plural: les appartements, ipa: la.paʁ.tə.mɑ̃, syllables: [l'ap, par, te, ment], stress: 3, emoji: "🏢", examples: [fr.s.j-habite-dans-un-appartement, fr.s.dans-mon-appartement-il-y-a-deux-chambres], related: [fr.v.la-maison]}
+- {id: fr.v.la-cuisine, text: la cuisine, pos: noun, gender: f, plural: les cuisines, ipa: la.kɥi.zin, syllables: [la, cui, sine], stress: 2, emoji: "🍳", examples: [fr.s.la-cuisine-est-petite, fr.s.les-cles-sont-dans-la-cuisine]}
+- {id: fr.v.la-chambre, text: la chambre, pos: noun, gender: f, plural: les chambres, ipa: la.ʃɑ̃bʁ, syllables: [la, chambre], stress: 1, emoji: "🛏️", examples: [fr.s.dans-mon-appartement-il-y-a-deux-chambres]}
+- {id: fr.v.le-salon, text: le salon, pos: noun, gender: m, plural: les salons, ipa: lə.sa.lɔ̃, syllables: [le, sa, lon], stress: 2, emoji: "🛋️", examples: [fr.s.le-salon-est-tres-grand]}
+- {id: fr.v.la-salle-de-bains, text: la salle de bains, pos: noun, gender: f, plural: les salles de bains, ipa: la.sal.də.bɛ̃, syllables: [la, salle, de, bains], stress: 3, emoji: "🛁", examples: [fr.s.ou-est-la-salle-de-bains]}
+- {id: fr.v.le-lit, text: le lit, pos: noun, gender: m, plural: les lits, ipa: lə.li, syllables: [le, lit], stress: 1, emoji: "🛌", examples: [fr.s.tu-dois-rester-au-lit]}
+- {id: fr.v.le-canape, text: le canapé, pos: noun, gender: m, plural: les canapés, ipa: lə.ka.na.pe, syllables: [le, ca, na, pé], stress: 3, emoji: "🛋️", examples: [fr.s.le-telephone-est-sous-le-canape]}
+- {id: fr.v.dans, text: dans, pos: preposition, ipa: dɑ̃, syllables: [dans], stress: 0, emoji: "📥", examples: [fr.s.les-cles-sont-dans-la-cuisine, fr.s.j-habite-dans-un-appartement]}
+- {id: fr.v.sur, text: sur, pos: preposition, ipa: syʁ, syllables: [sur], stress: 0, emoji: "⬆️", examples: [fr.s.le-livre-est-sur-la-table], related: [fr.v.sous]}
+- {id: fr.v.sous, text: sous, pos: preposition, ipa: su, syllables: [sous], stress: 0, emoji: "⬇️", examples: [fr.s.le-telephone-est-sous-le-canape], related: [fr.v.sur]}
+- {id: fr.v.les-cles, text: les clés, pos: noun, gender: f, ipa: le.kle, syllables: [les, clés], stress: 1, emoji: "🔑", examples: [fr.s.les-cles-sont-dans-la-cuisine, fr.s.ou-sont-mes-cles]}
+- {id: fr.v.la-chemise, text: la chemise, pos: noun, gender: f, plural: les chemises, ipa: la.ʃə.miz, syllables: [la, che, mise], stress: 2, emoji: "👔", examples: [fr.s.aujourd-hui-je-porte-une-chemise-bleue, fr.s.je-prends-cette-chemise]}
+- {id: fr.v.le-pantalon, text: le pantalon, pos: noun, gender: m, plural: les pantalons, ipa: lə.pɑ̃.ta.lɔ̃, syllables: [le, pan, ta, lon], stress: 3, emoji: "👖", examples: [fr.s.ce-pantalon-est-trop-grand]}
+- {id: fr.v.la-robe, text: la robe, pos: noun, gender: f, plural: les robes, ipa: la.ʁɔb, syllables: [la, robe], stress: 1, emoji: "👗", examples: [fr.s.elle-porte-une-robe-noire, fr.s.je-peux-essayer-cette-robe]}
+- {id: fr.v.les-chaussures, text: les chaussures, pos: noun, gender: f, ipa: le.ʃo.syʁ, syllables: [les, chau, ssures], stress: 2, emoji: "👟", examples: [fr.s.ces-chaussures-sont-trop-petites]}
+- {id: fr.v.le-manteau, text: le manteau, pos: noun, gender: m, plural: les manteaux, ipa: lə.mɑ̃.to, syllables: [le, man, teau], stress: 2, emoji: "🧥", examples: [fr.s.il-fait-froid-prends-ton-manteau]}
+- {id: fr.v.le-pull, text: le pull, pos: noun, gender: m, plural: les pulls, ipa: lə.pyl, syllables: [le, pull], stress: 1, emoji: "🧶", examples: [fr.s.j-aime-ce-pull]}
+- {id: fr.v.cette, text: cette, pos: determiner, ipa: sɛt, syllables: [cette], stress: 0, examples: [fr.s.je-peux-essayer-cette-robe, fr.s.je-prends-cette-chemise], related: [fr.v.ces]}
+- {id: fr.v.ces, text: ces, pos: determiner, ipa: se, syllables: [ces], stress: 0, examples: [fr.s.ces-chaussures-sont-trop-petites], related: [fr.v.cette]}
+- {id: fr.v.essayer, text: essayer, pos: verb, ipa: e.se.je, syllables: [e, ssa, yer], stress: 2, emoji: "🪞", examples: [fr.s.je-peux-essayer-cette-robe]}
+- {id: fr.v.trop, text: trop, pos: adverb, ipa: tʁo, syllables: [trop], stress: 0, examples: [fr.s.ces-chaussures-sont-trop-petites, fr.s.ce-pantalon-est-trop-grand]}
+- {id: fr.v.j-ai-mal, text: j'ai mal, pos: expression, ipa: ʒe.mal, syllables: [j'ai, mal], stress: 1, emoji: "🤕", examples: [fr.s.j-ai-mal-a-la-tete, fr.s.j-ai-mal-au-ventre]}
+- {id: fr.v.la-tete, text: la tête, pos: noun, gender: f, plural: les têtes, ipa: la.tɛt, syllables: [la, tête], stress: 1, emoji: "🙆", examples: [fr.s.j-ai-mal-a-la-tete]}
+- {id: fr.v.le-ventre, text: le ventre, pos: noun, gender: m, plural: les ventres, ipa: lə.vɑ̃tʁ, syllables: [le, ventre], stress: 1, examples: [fr.s.j-ai-mal-au-ventre]}
+- {id: fr.v.le-dos, text: le dos, pos: noun, gender: m, plural: les dos, ipa: lə.do, syllables: [le, dos], stress: 1, examples: [fr.s.il-a-mal-au-dos]}
+- {id: fr.v.la-gorge, text: la gorge, pos: noun, gender: f, plural: les gorges, ipa: la.ɡɔʁʒ, syllables: [la, gorge], stress: 1, examples: [fr.s.j-ai-mal-a-la-gorge]}
+- {id: fr.v.malade, text: malade, pos: adjective, ipa: ma.lad, syllables: [ma, lade], stress: 1, emoji: "🤒", examples: [fr.s.je-suis-malade-aujourd-hui]}
+- {id: fr.v.la-fievre, text: la fièvre, pos: noun, gender: f, ipa: la.fjɛvʁ, syllables: [la, fièvre], stress: 1, emoji: "🌡️", examples: [fr.s.j-ai-de-la-fievre]}
+- {id: fr.v.un-rhume, text: un rhume, pos: noun, gender: m, plural: des rhumes, ipa: œ̃.ʁym, syllables: [un, rhume], stress: 1, emoji: "🤧", examples: [fr.s.j-ai-un-rhume]}
+- {id: fr.v.le-medecin, text: le médecin, pos: noun, gender: m, plural: les médecins, ipa: lə.med.sɛ̃, syllables: [le, méde, cin], stress: 2, emoji: "🩺", examples: [fr.s.je-vais-chez-le-medecin]}
+- {id: fr.v.il-faut, text: il faut, pos: expression, ipa: il.fo, syllables: [il, faut], stress: 1, examples: [fr.s.il-faut-boire-de-l-eau, fr.s.il-faut-dormir-huit-heures], related: [fr.v.je-dois]}
+- {id: fr.v.je-dois, text: je dois, pos: expression, ipa: ʒə.dwa, syllables: [je, dois], stress: 1, examples: [fr.s.je-dois-aller-a-la-pharmacie], related: [fr.v.tu-dois]}
+- {id: fr.v.tu-dois, text: tu dois, pos: expression, ipa: ty.dwa, syllables: [tu, dois], stress: 1, examples: [fr.s.tu-dois-te-reposer, fr.s.tu-dois-rester-au-lit], related: [fr.v.je-dois]}
+- {id: fr.v.se-reposer, text: se reposer, pos: verb, ipa: sə.ʁə.po.ze, syllables: [se, re, po, ser], stress: 3, emoji: "😌", examples: [fr.s.tu-dois-te-reposer]}
+- {id: fr.v.dormir, text: dormir, pos: verb, ipa: dɔʁ.miʁ, syllables: [dor, mir], stress: 1, emoji: "😴", examples: [fr.s.il-faut-dormir-huit-heures]}
+- {id: fr.v.le-medicament, text: le médicament, pos: noun, gender: m, plural: les médicaments, ipa: lə.me.di.ka.mɑ̃, syllables: [le, mé, di, ca, ment], stress: 4, emoji: "💊", examples: [fr.s.vous-devez-prendre-ce-medicament]}
+- {id: fr.v.rester, text: rester, pos: verb, ipa: ʁɛs.te, syllables: [res, ter], stress: 1, emoji: "🏠", examples: [fr.s.tu-dois-rester-au-lit], related: [fr.v.je-suis-reste]}
+- {id: fr.v.mieux, text: mieux, pos: adverb, ipa: mjø, syllables: [mieux], stress: 0, emoji: "📈", examples: [fr.s.ca-va-mieux-aujourd-hui, fr.s.oui-je-vais-mieux-merci], related: [fr.v.bien]}
+- {id: fr.v.bon-retablissement, text: bon rétablissement, pos: expression, ipa: bɔ̃.ʁe.ta.blis.mɑ̃, syllables: [bon, ré, ta, blisse, ment], stress: 4, emoji: "💐", examples: [fr.s.bon-retablissement]}
+# Added for the conversations at the pharmacy, the doctor's and the clothes shop. Drafted by AI: not yet reviewed.
+- {id: fr.v.la-taille, text: la taille, pos: noun, gender: f, plural: les tailles, ipa: la.taj, syllables: [la, taille], stress: 1, emoji: "📏", examples: [fr.s.quelle-taille-faites-vous]}
+- {id: fr.v.la-couleur, text: la couleur, pos: noun, gender: f, plural: les couleurs, ipa: la.ku.lœʁ, syllables: [la, cou, leur], stress: 2, emoji: "🎨", examples: [fr.s.quelle-couleur-preferez-vous]}
+- {id: fr.v.la-cabine-d-essayage, text: la cabine d'essayage, pos: noun, gender: f, plural: les cabines d'essayage, ipa: la.ka.bin.de.se.jaʒ, syllables: [la, ca, bine, d'e, ssa, yage], stress: 5, emoji: "🚪", examples: [fr.s.les-cabines-d-essayage-sont-au-fond]}
+- {id: fr.v.la-caisse, text: la caisse, pos: noun, gender: f, plural: les caisses, ipa: la.kɛs, syllables: [la, caisse], stress: 1, emoji: "🧾", examples: [fr.s.vous-payez-a-la-caisse]}
+- {id: fr.v.depuis, text: depuis, pos: preposition, ipa: də.pɥi, syllables: [de, puis], stress: 1, emoji: "⏳", examples: [fr.s.j-ai-mal-a-la-gorge-depuis-deux-jours]}
+- {id: fr.v.un-rendez-vous, text: un rendez-vous, pos: noun, gender: m, plural: des rendez-vous, ipa: œ̃.ʁɑ̃.de.vu, syllables: [un, ren, dez, vous], stress: 3, emoji: "📅", examples: [fr.s.je-voudrais-un-rendez-vous]}
+- {id: fr.v.un-comprime, text: un comprimé, pos: noun, gender: m, plural: des comprimés, ipa: œ̃.kɔ̃.pʁi.me, syllables: [un, com, pri, mé], stress: 3, emoji: "💊", examples: [fr.s.prenez-un-comprime-trois-fois-par-jour]}
+- {id: fr.v.par-jour, text: par jour, pos: expression, ipa: paʁ.ʒuʁ, syllables: [par, jour], stress: 1, examples: [fr.s.prenez-un-comprime-trois-fois-par-jour]}

@@ -37,3 +37,9 @@
 - {id: fr.s.on-va-jouer-au-foot, text: "On va jouer au foot samedi ?", alt: ["Est-ce qu'on va jouer au foot samedi ?"]}
 - {id: fr.s.la-semaine-prochaine-je-vais-travailler, text: "La semaine prochaine, je vais travailler à Lyon."}
 - {id: fr.s.qu-est-ce-que-tu-vas-faire, text: "Qu'est-ce que tu vas faire ce week-end ?", alt: ["Tu vas faire quoi ce week-end ?"]}
+# Added for the conversation "Paying the bill". Drafted by AI: not yet reviewed.
+- {id: fr.s.on-va-au-restaurant-ce-soir, text: "On va au restaurant ce soir ?", alt: ["Est-ce qu'on va au restaurant ce soir ?"]}
+- {id: fr.s.bien-sur, text: "Bien sûr !", alt: ["Bien sûr."]}
+- {id: fr.s.l-addition-s-il-vous-plait, text: "L'addition, s'il vous plaît."}
+- {id: fr.s.voila-l-addition, text: "Voilà l'addition."}
+- {id: fr.s.alors-ca-fait-combien, text: "Alors, ça fait combien ?", alt: ["Ça fait combien ?"]}

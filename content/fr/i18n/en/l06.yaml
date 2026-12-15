@@ -3,16 +3,16 @@ fr.l06:
   title: My day and free time
   description: Talk about your daily routine, how often you do things, your hobbies, the weather and your plans.
   goals:
-    - {id: g1, review: draft_ai, text: "Describe your daily routine with times"}
-    - {id: g2, review: draft_ai, text: "Say how often you do things and talk about your hobbies"}
-    - {id: g3, review: draft_ai, text: "Talk about the weather and say what you are going to do"}
+    - {id: g1, review: reviewed, approved: "81eea085542b", text: "Describe your daily routine with times"}
+    - {id: g2, review: reviewed, approved: "89e89d4251d4", text: "Say how often you do things and talk about your hobbies"}
+    - {id: g3, review: reviewed, approved: "a3cc79f28cb5", text: "Talk about the weather and say what you are going to do"}
 fr.l06.u1:
   title: My daily routine
   description: Getting up, work, going to bed.
   tip: 'Many daily-routine verbs take "me" in French: je me lève (I get up), literally "I get myself up".'
   goals:
-    - {id: g1, review: draft_ai, text: "Say when you get up, start work and go to bed"}
-    - {id: g2, review: draft_ai, text: "Ask someone whether they work today"}
+    - {id: g1, review: reviewed, approved: "5f48caaf017b", text: "Say when you get up, start work and go to bed"}
+    - {id: g2, review: reviewed, approved: "8c21235b4983", text: "Ask someone whether they work today"}
 fr.l06.u1.k1: {title: "In the morning"}
 fr.l06.u1.k2: {title: "Work and evening"}
 fr.l06.u1.k3: {title: "Listen: my day"}
@@ -22,8 +22,8 @@ fr.l06.u2:
   description: Always, often, sometimes, never.
   tip: 'Jamais needs "ne" before the verb: je ne mange jamais = I never eat. In speech, people often drop the "ne".'
   goals:
-    - {id: g1, review: draft_ai, text: "Say how often you do something"}
-    - {id: g2, review: draft_ai, text: "Talk about your weekend habits"}
+    - {id: g1, review: reviewed, approved: "cdb2b1b38897", text: "Say how often you do something"}
+    - {id: g2, review: reviewed, approved: "faf552b35b29", text: "Talk about your weekend habits"}
 fr.l06.u2.k1: {title: "Always, often, never"}
 fr.l06.u2.k2: {title: "Weekends and habits"}
 fr.l06.u2.k3: {title: "Talk about your week"}
@@ -33,19 +33,20 @@ fr.l06.u3:
   description: Sport, books, TV, music and films.
   tip: 'Sports you play: jouer au foot. Activities you do: faire du sport, faire de la natation.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say which sports you play or do"}
-    - {id: g2, review: draft_ai, text: "Talk about what you like to do in your free time"}
+    - {id: g1, review: reviewed, approved: "f495b4bc780c", text: "Say which sports you play or do"}
+    - {id: g2, review: reviewed, approved: "7f7eda1f4e7d", text: "Talk about what you like to do in your free time"}
 fr.l06.u3.k1: {title: "Sport"}
 fr.l06.u3.k2: {title: "Books, TV and music"}
-fr.l06.u3.k3: {title: "Review"}
-fr.l06.u3.k4: {title: "Checkpoint"}
+fr.l06.u3.k3: {title: "Going out"}
+fr.l06.u3.k4: {title: "Review"}
+fr.l06.u3.k5: {title: "Checkpoint"}
 fr.l06.u4:
   title: Weather and plans
   description: Sun, rain, seasons and what you are going to do.
   tip: 'To talk about the near future, use aller + a verb: je vais visiter = I am going to visit.'
   goals:
-    - {id: g1, review: draft_ai, text: "Ask about and describe the weather"}
-    - {id: g2, review: draft_ai, text: "Say what you are going to do this weekend"}
+    - {id: g1, review: reviewed, approved: "e4262fa183b8", text: "Ask about and describe the weather"}
+    - {id: g2, review: reviewed, approved: "6f1834536ee9", text: "Say what you are going to do this weekend"}
 fr.l06.u4.k1: {title: "What's the weather like?"}
 fr.l06.u4.k2: {title: "This weekend"}
 fr.l06.u4.k3: {title: "Weather and plans"}
@@ -226,3 +227,13 @@ fr.g.futur-proche:
     | tu **vas** | you're going |
     | il / elle / on **va** | he / she is going, we're going |
     | vous **allez** | you're going |
+
+# Added for the conversation "Paying the bill". Drafted by AI: not yet reviewed.
+fr.v.alors: {gloss: ["so", "then", "well"], note: "Often starts a sentence: Alors, ça fait combien ?"}
+fr.v.bien-sur: {gloss: ["of course", "sure"]}
+fr.v.voila: {gloss: ["here is", "here you are", "there you go", "here's"]}
+fr.s.on-va-au-restaurant-ce-soir: {tr: "Shall we go to a restaurant tonight?", alt: ["Shall we go to the restaurant tonight?", "Are we going to a restaurant tonight?", "Shall we go to a restaurant this evening?"]}
+fr.s.bien-sur: {tr: "Of course!", alt: ["Sure!", "Of course."]}
+fr.s.l-addition-s-il-vous-plait: {tr: "The bill, please.", alt: ["Can I have the bill, please?", "The check, please."]}
+fr.s.voila-l-addition: {tr: "Here's the bill.", alt: ["Here is the bill.", "Here you are, the bill.", "Here's the check."]}
+fr.s.alors-ca-fait-combien: {tr: "So, how much is it?", alt: ["So how much is it?", "So, how much does it come to?", "How much is it?"]}

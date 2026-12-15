@@ -252,7 +252,7 @@
 - id: fr.sc.restaurant-bill
   category: cafe
   cefr: A2.1
-  unlock_level: 4
+  unlock_level: 6
   setting: restaurant
   characters: [{id: waiter, voice: m}]
   vocab: [fr.v.l-addition, fr.v.payer, fr.v.la-carte-bancaire, fr.v.cher, fr.v.encore]
@@ -311,7 +311,7 @@
 - id: fr.sc.wrong-order
   category: problems
   cefr: A2.1
-  unlock_level: 4
+  unlock_level: 7
   setting: cafe_terrace
   characters: [{id: waitress, voice: f}]
   vocab: [fr.v.excusez-moi, fr.v.je-voudrais, fr.v.le-the, fr.v.le-cafe, fr.v.desole, fr.v.sans]

@@ -104,7 +104,8 @@ def page(courses: list[cc.Course]) -> str:
     e = html.escape
     body, pending, total = [], 0, 0
     for c in courses:
-        for lang in sorted(c.overlays):
+        # Only the languages a course ships in: trial overlays (Urdu, Arabic, Persian…) wait for native reviewers, not the owner.
+        for lang in sorted(set(c.overlays) & set(c.meta["explain_langs"])):
             ov = c.overlays[lang]
 
             def cards(iid: str) -> str:

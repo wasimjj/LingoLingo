@@ -35,3 +35,8 @@
 - {id: fr.v.c-etait, text: c'était, pos: expression, ipa: se.tɛ, syllables: [c'é, tait], stress: 1, examples: [fr.s.oui-c-etait-super, fr.s.le-film-c-etait-genial, fr.s.c-etait-comment-tes-vacances], related: [fr.v.c-est]}
 - {id: fr.v.genial, text: génial, pos: adjective, register: informal, ipa: ʒe.njal, syllables: [gé, nial], stress: 1, emoji: "🤩", examples: [fr.s.le-film-c-etait-genial], related: [fr.v.ennuyeux]}
 - {id: fr.v.ennuyeux, text: ennuyeux, pos: adjective, ipa: ɑ̃.nɥi.jø, syllables: [en, nu, yeux], stress: 2, emoji: "🥱", examples: [fr.s.non-c-etait-un-peu-ennuyeux], related: [fr.v.genial]}
+# Added for the conversations "The wrong order" and "Lost at night". Drafted by AI: not yet reviewed.
+- {id: fr.v.j-ai-commande, text: j'ai commandé, pos: expression, ipa: ʒe.kɔ.mɑ̃.de, syllables: [j'ai, co, mman, dé], stress: 3, emoji: "📝", examples: [fr.s.j-ai-commande-un-the-pas-un-cafe]}
+- {id: fr.v.vraiment, text: vraiment, pos: adverb, ipa: vʁɛ.mɑ̃, syllables: [vrai, ment], stress: 1, examples: [fr.s.je-suis-vraiment-desole]}
+- {id: fr.v.je-suis-perdu, text: je suis perdu, pos: expression, ipa: ʒə.sɥi.pɛʁ.dy, syllables: [je, suis, per, du], stress: 3, emoji: "🧭", examples: [fr.s.excusez-moi-je-suis-perdu]}
+- {id: fr.v.devant, text: devant, pos: preposition, ipa: də.vɑ̃, syllables: [de, vant], stress: 1, examples: [fr.s.le-taxi-est-devant-la-gare]}

@@ -328,6 +328,63 @@ entries:
 # The sounds of French, taught before learners are asked to say them (milestone G3). Each section explains one sound and
 # lets the learner hear course words that use it, in groups to compare. Examples must be vocabulary of the same stage.
 # All draft_ai: to be checked by a French teacher before release.
+  # Level 8. Drafted by AI: not yet reviewed.
+  fr.v.la-maison: {respelling: la meh-ZOHN}
+  fr.v.l-appartement: {respelling: la-par-tuh-MAHN}
+  fr.v.la-cuisine: {respelling: la kwee-ZEEN}
+  fr.v.la-chambre: {respelling: la SHAHNBR}
+  fr.v.le-salon: {respelling: luh sa-LOHN}
+  fr.v.la-salle-de-bains: {respelling: la sal duh BAN}
+  fr.v.le-lit: {respelling: luh LEE}
+  fr.v.le-canape: {respelling: luh ka-na-PAY}
+  fr.v.dans: {respelling: DAHN}
+  fr.v.sur: {respelling: SEWR}
+  fr.v.sous: {respelling: SOO}
+  fr.v.les-cles: {respelling: lay KLAY}
+  fr.v.la-chemise: {respelling: la shuh-MEEZ}
+  fr.v.le-pantalon: {respelling: luh pahn-ta-LOHN}
+  fr.v.la-robe: {respelling: la ROB}
+  fr.v.les-chaussures: {respelling: lay shoh-SEWR}
+  fr.v.le-manteau: {respelling: luh mahn-TOH}
+  fr.v.le-pull: {respelling: luh PEWL}
+  fr.v.cette: {respelling: SET}
+  fr.v.ces: {respelling: SAY}
+  fr.v.essayer: {respelling: ay-say-YAY}
+  fr.v.trop: {respelling: TROH}
+  fr.v.j-ai-mal: {respelling: zhay MAL}
+  fr.v.la-tete: {respelling: la TET}
+  fr.v.le-ventre: {respelling: luh VAHNTR}
+  fr.v.le-dos: {respelling: luh DOH}
+  fr.v.la-gorge: {respelling: la GORZH}
+  fr.v.malade: {respelling: ma-LAD}
+  fr.v.la-fievre: {respelling: la FYEVR}
+  fr.v.un-rhume: {respelling: uhn REWM}
+  fr.v.le-medecin: {respelling: luh med-SAN}
+  fr.v.il-faut: {respelling: eel FOH}
+  fr.v.je-dois: {respelling: zhuh DWAH}
+  fr.v.tu-dois: {respelling: tew DWAH}
+  fr.v.se-reposer: {respelling: suh ruh-poh-ZAY}
+  fr.v.dormir: {respelling: dor-MEER}
+  fr.v.le-medicament: {respelling: luh may-dee-ka-MAHN}
+  fr.v.rester: {respelling: res-TAY}
+  fr.v.mieux: {respelling: MYUH}
+  fr.v.bon-retablissement: {respelling: bohn ray-ta-bleess-MAHN}
+  # Added for conversations, Levels 6–8. Drafted by AI: not yet reviewed.
+  fr.v.alors: {respelling: a-LOR}
+  fr.v.bien-sur: {respelling: byan SEWR}
+  fr.v.voila: {respelling: vwa-LA}
+  fr.v.j-ai-commande: {respelling: zhay ko-mahn-DAY}
+  fr.v.vraiment: {respelling: vreh-MAHN}
+  fr.v.je-suis-perdu: {respelling: zhuh swee pair-DEW}
+  fr.v.devant: {respelling: duh-VAHN}
+  fr.v.la-taille: {respelling: la TYE}
+  fr.v.la-couleur: {respelling: la koo-LUHR}
+  fr.v.la-cabine-d-essayage: {respelling: la ka-been day-say-YAHZH}
+  fr.v.la-caisse: {respelling: la KESS}
+  fr.v.depuis: {respelling: duh-PWEE}
+  fr.v.un-rendez-vous: {respelling: uhn rahn-day-VOO}
+  fr.v.un-comprime: {respelling: uhn kohn-pree-MAY}
+  fr.v.par-jour: {respelling: par ZHOOR}
 sounds:
   - id: nasal-an
     review: draft_ai

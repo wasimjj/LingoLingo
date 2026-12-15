@@ -43,3 +43,7 @@
 - {id: fr.v.la-semaine-prochaine, text: la semaine prochaine, pos: expression, ipa: la.sə.mɛn.pʁɔ.ʃɛn, syllables: [la, se, maine, pro, chaine], stress: 4, examples: [fr.s.la-semaine-prochaine-je-vais-travailler]}
 - {id: fr.v.on-va, text: on va, pos: expression, ipa: ɔ̃.va, syllables: [on, va], stress: 1, examples: [fr.s.on-va-au-cinema-ce-soir, fr.s.on-va-jouer-au-foot], related: [fr.v.je-vais]}
 - {id: fr.v.visiter, text: visiter, pos: verb, ipa: vi.zi.te, syllables: [vi, si, ter], stress: 2, emoji: "🏛️", examples: [fr.s.ce-week-end-je-vais-visiter-paris]}
+# Added for the conversation "Paying the bill". Drafted by AI: not yet reviewed.
+- {id: fr.v.alors, text: alors, pos: adverb, ipa: a.lɔʁ, syllables: [a, lors], stress: 1, examples: [fr.s.alors-ca-fait-combien]}
+- {id: fr.v.bien-sur, text: bien sûr, pos: expression, ipa: bjɛ̃.syʁ, syllables: [bien, sûr], stress: 1, emoji: "👍", examples: [fr.s.bien-sur]}
+- {id: fr.v.voila, text: voilà, pos: expression, ipa: vwa.la, syllables: [voi, là], stress: 1, emoji: "🫴", examples: [fr.s.voila-l-addition]}

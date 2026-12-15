@@ -35,6 +35,9 @@ class Progression(private val levels: List<LevelPack>) {
     fun levelUnlocked(level: Int, s: CourseState): Boolean =
         level <= s.startLevel || (level - 1) in s.passedLevelTests || ordered.none { it.ordinal == level - 1 }
 
+    /** A conversation opens with its level; one the learner has already played stays open if its level moves later. */
+    fun scenarioOpen(unlockLevel: Int, played: Boolean, s: CourseState): Boolean = played || levelUnlocked(unlockLevel, s)
+
     fun lessonState(lessonId: String, s: CourseState): NodeState {
         if (lessonId in s.completedLessons) return NodeState.COMPLETED
         val level = ordered.firstOrNull { lv -> lv.units.any { u -> u.lessons.any { it.id == lessonId } } } ?: return NodeState.LOCKED

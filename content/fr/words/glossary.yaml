@@ -471,3 +471,19 @@
 - {id: "fr.w.toute", text: "toute", ipa: "tut", of: "tout", review: "draft_ai"}
 - {id: "fr.w.travaille-2", text: "travaillé", ipa: "tʁa.va.je", of: "travailler", review: "draft_ai"}
 - {id: "fr.w.vu", text: "vu", ipa: "vy", of: "voir", review: "draft_ai"}
+# Level 8 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.bains", text: "bains", ipa: "bɛ̃", of: "bain", review: "draft_ai"}
+- {id: "fr.w.salle", text: "salle", ipa: "sal", review: "draft_ai"}
+- {id: "fr.w.devez", text: "devez", ipa: "də.ve", of: "devoir", review: "draft_ai"}
+- {id: "fr.w.dois", text: "dois", ipa: "dwa", of: "devoir", review: "draft_ai"}
+- {id: "fr.w.petites", text: "petites", ipa: "pə.tit", of: "petit", review: "draft_ai"}
+- {id: "fr.w.porte", text: "porte", ipa: "pɔʁt", of: "porter", review: "draft_ai"}
+- {id: "fr.w.prendre", text: "prendre", ipa: "pʁɑ̃dʁ", review: "draft_ai"}
+- {id: "fr.w.reposer", text: "reposer", ipa: "ʁə.po.ze", of: "se reposer", review: "draft_ai"}
+- {id: "fr.w.trouve", text: "trouve", ipa: "tʁuv", of: "trouver", review: "draft_ai"}
+# Forms used by the conversation-support sentences, Levels 7–8. Drafted by AI: not yet reviewed.
+- {id: "fr.w.payez", text: "payez", ipa: "pɛ.je", of: "payer", review: "draft_ai"}
+- {id: "fr.w.perdue", text: "perdue", ipa: "pɛʁ.dy", of: "perdre", review: "draft_ai"}
+- {id: "fr.w.faites-vous", text: "faites-vous", ipa: "fɛt.vu", of: "faire", review: "draft_ai"}
+- {id: "fr.w.preferez-vous", text: "préférez-vous", ipa: "pʁe.fe.ʁe.vu", of: "préférer", review: "draft_ai"}
+- {id: "fr.w.d-essayage", text: "d'essayage", ipa: "de.se.jaʒ", of: "essayage", review: "draft_ai"}

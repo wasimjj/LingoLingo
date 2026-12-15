@@ -128,7 +128,7 @@
 - id: fr.sc.clothes-size
   category: shopping
   cefr: A2.1
-  unlock_level: 5
+  unlock_level: 8
   setting: clothes_shop
   characters: [{id: assistant, voice: f}]
   vocab: [fr.v.je-cherche, fr.v.bleu, fr.v.noir, fr.v.petit, fr.v.grand, fr.v.combien, fr.v.la-carte-bancaire]

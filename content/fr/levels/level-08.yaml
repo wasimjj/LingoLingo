@@ -1,0 +1,43 @@
+id: fr.l08
+ordinal: 8
+stage: 2
+cefr: A2.1
+units:
+  - id: fr.l08.u1
+    grammar: [fr.g.dans-sur-sous]
+    lessons:
+      - {id: fr.l08.u1.k1, kind: learn, vocab: [fr.v.la-maison, fr.v.l-appartement, fr.v.la-cuisine, fr.v.la-chambre, fr.v.le-salon, fr.v.la-salle-de-bains],
+         sentences: [fr.s.j-habite-dans-un-appartement, fr.s.dans-mon-appartement-il-y-a-deux-chambres, fr.s.la-cuisine-est-petite, fr.s.le-salon-est-tres-grand, fr.s.ou-est-la-salle-de-bains]}
+      - {id: fr.l08.u1.k2, kind: learn, vocab: [fr.v.le-lit, fr.v.le-canape, fr.v.dans, fr.v.sur, fr.v.sous, fr.v.les-cles],
+         sentences: [fr.s.le-livre-est-sur-la-table, fr.s.le-telephone-est-sous-le-canape, fr.s.les-cles-sont-dans-la-cuisine, fr.s.ou-sont-mes-cles]}
+      - {id: fr.l08.u1.k3, kind: listening}
+      - {id: fr.l08.u1.k4, kind: checkpoint}
+  - id: fr.l08.u2
+    grammar: [fr.g.demonstratives]
+    lessons:
+      - {id: fr.l08.u2.k1, kind: learn, vocab: [fr.v.la-chemise, fr.v.le-pantalon, fr.v.la-robe, fr.v.les-chaussures, fr.v.le-manteau, fr.v.le-pull],
+         sentences: [fr.s.aujourd-hui-je-porte-une-chemise-bleue, fr.s.elle-porte-une-robe-noire, fr.s.il-fait-froid-prends-ton-manteau, fr.s.j-aime-ce-pull]}
+      - {id: fr.l08.u2.k2, kind: learn, vocab: [fr.v.cette, fr.v.ces, fr.v.essayer, fr.v.trop, fr.v.la-taille, fr.v.la-couleur, fr.v.la-cabine-d-essayage, fr.v.la-caisse],
+         sentences: [fr.s.je-peux-essayer-cette-robe, fr.s.ces-chaussures-sont-trop-petites, fr.s.ce-pantalon-est-trop-grand, fr.s.je-prends-cette-chemise, fr.s.quelle-taille-faites-vous, fr.s.quelle-couleur-preferez-vous, fr.s.les-cabines-d-essayage-sont-au-fond, fr.s.vous-payez-a-la-caisse]}
+      - {id: fr.l08.u2.k3, kind: speaking, sentences: [fr.s.je-peux-essayer-cette-robe, fr.s.ce-pantalon-est-trop-grand, fr.s.je-prends-cette-chemise, fr.s.j-aime-ce-pull]}
+      - {id: fr.l08.u2.k4, kind: checkpoint}
+  - id: fr.l08.u3
+    grammar: [fr.g.avoir-mal-a]
+    lessons:
+      - {id: fr.l08.u3.k1, kind: learn, vocab: [fr.v.j-ai-mal, fr.v.la-tete, fr.v.le-ventre, fr.v.le-dos, fr.v.la-gorge, fr.v.malade],
+         sentences: [fr.s.j-ai-mal-a-la-tete, fr.s.j-ai-mal-au-ventre, fr.s.il-a-mal-au-dos, fr.s.je-suis-malade-aujourd-hui, fr.s.tu-as-mal-ou]}
+      - {id: fr.l08.u3.k2, kind: learn, vocab: [fr.v.la-fievre, fr.v.un-rhume, fr.v.le-medecin, fr.v.fatigue, fr.v.depuis, fr.v.un-rendez-vous],
+         sentences: [fr.s.j-ai-de-la-fievre, fr.s.j-ai-un-rhume, fr.s.j-ai-mal-a-la-gorge, fr.s.je-vais-chez-le-medecin, fr.s.j-ai-mal-a-la-gorge-depuis-deux-jours, fr.s.je-voudrais-un-rendez-vous]}
+      - {id: fr.l08.u3.k3, kind: review}
+      - {id: fr.l08.u3.k4, kind: checkpoint}
+  - id: fr.l08.u4
+    grammar: [fr.g.devoir-il-faut]
+    lessons:
+      - {id: fr.l08.u4.k1, kind: learn, vocab: [fr.v.il-faut, fr.v.je-dois, fr.v.tu-dois, fr.v.se-reposer, fr.v.dormir, fr.v.le-medicament, fr.v.un-comprime, fr.v.par-jour],
+         sentences: [fr.s.il-faut-boire-de-l-eau, fr.s.tu-dois-te-reposer, fr.s.je-dois-aller-a-la-pharmacie, fr.s.il-faut-dormir-huit-heures, fr.s.vous-devez-prendre-ce-medicament, fr.s.prenez-un-comprime-trois-fois-par-jour]}
+      - {id: fr.l08.u4.k2, kind: learn, vocab: [fr.v.rester, fr.v.mieux, fr.v.bon-retablissement],
+         sentences: [fr.s.tu-dois-rester-au-lit, fr.s.ca-va-mieux-aujourd-hui, fr.s.oui-je-vais-mieux-merci, fr.s.bon-retablissement]}
+      - {id: fr.l08.u4.k3, kind: speaking, sentences: [fr.s.j-ai-mal-a-la-tete, fr.s.tu-dois-te-reposer, fr.s.ca-va-mieux-aujourd-hui, fr.s.bon-retablissement]}
+      - {id: fr.l08.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

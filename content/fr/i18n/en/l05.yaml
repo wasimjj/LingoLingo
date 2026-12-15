@@ -3,16 +3,16 @@ fr.l05:
   title: Getting around
   description: Find places, ask the way, use transport, buy tickets and deal with time.
   goals:
-    - {id: g1, review: draft_ai, text: "Ask where a place is and understand simple directions"}
-    - {id: g2, review: draft_ai, text: "Buy a ticket and talk about how you travel"}
-    - {id: g3, review: draft_ai, text: "Ask and tell the time, apologise and ask for help"}
+    - {id: g1, review: reviewed, approved: "2ec8516f7af9", text: "Ask where a place is and understand simple directions"}
+    - {id: g2, review: reviewed, approved: "b98f64ab79c9", text: "Buy a ticket and talk about how you travel"}
+    - {id: g3, review: reviewed, approved: "ce0817d42762", text: "Ask and tell the time, apologise and ask for help"}
 fr.l05.u1:
   title: Places in town
   description: Station, pharmacy, bank and more.
   tip: '"à" + "le" becomes "au": je vais au supermarché. "à la" stays: je vais à la gare.'
   goals:
-    - {id: g1, review: draft_ai, text: "Name common places in town"}
-    - {id: g2, review: draft_ai, text: "Say where a place is, such as near the station"}
+    - {id: g1, review: reviewed, approved: "4d47ff38baef", text: "Name common places in town"}
+    - {id: g2, review: reviewed, approved: "6a50fb475807", text: "Say where a place is, such as near the station"}
 fr.l05.u1.k1: {title: "Stations and streets"}
 fr.l05.u1.k2: {title: "Shops and services"}
 fr.l05.u1.k3: {title: "Listen: places"}
@@ -22,8 +22,8 @@ fr.l05.u2:
   description: Where is…? Left, right, straight on.
   tip: 'Start with "Excusez-moi" before asking a stranger for directions. It''s expected in France.'
   goals:
-    - {id: g1, review: draft_ai, text: "Ask where a place is and whether it is far"}
-    - {id: g2, review: draft_ai, text: "Understand simple directions: left, right, straight on"}
+    - {id: g1, review: reviewed, approved: "2bb2c7b2cd95", text: "Ask where a place is and whether it is far"}
+    - {id: g2, review: reviewed, approved: "4b59b3b9f863", text: "Understand simple directions: left, right, straight on"}
 fr.l05.u2.k1: {title: "Where is it?"}
 fr.l05.u2.k2: {title: "Left, right, straight on"}
 fr.l05.u2.k3: {title: "Next to, opposite"}
@@ -34,8 +34,8 @@ fr.l05.u3:
   description: Bus, train, tickets.
   tip: 'Most transport uses "en": en bus, en train, en voiture. On foot and by bike: à pied, à vélo.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say how you travel"}
-    - {id: g2, review: draft_ai, text: "Ask for a ticket, including a return ticket"}
+    - {id: g1, review: reviewed, approved: "22eb266caa22", text: "Say how you travel"}
+    - {id: g2, review: reviewed, approved: "00cadf0efacc", text: "Ask for a ticket, including a return ticket"}
 fr.l05.u3.k1: {title: "How do you get there?"}
 fr.l05.u3.k2: {title: "Tickets and timetables"}
 fr.l05.u3.k3: {title: "Review"}
@@ -45,8 +45,8 @@ fr.l05.u4:
   description: Telling the time, apologising, asking for help.
   tip: 'France uses the 24-hour clock for timetables: 15 h = three in the afternoon.'
   goals:
-    - {id: g1, review: draft_ai, text: "Ask the time and when a train leaves"}
-    - {id: g2, review: draft_ai, text: "Apologise for being late, offer help and ask someone to repeat"}
+    - {id: g1, review: reviewed, approved: "9cbca0b9da88", text: "Ask the time and when a train leaves"}
+    - {id: g2, review: reviewed, approved: "2cce691b6250", text: "Apologise for being late, offer help and ask someone to repeat"}
 fr.l05.u4.k1: {title: "What time is it?"}
 fr.l05.u4.k2: {title: "Morning, afternoon, evening"}
 fr.l05.u4.k3: {title: "Can you help me?"}

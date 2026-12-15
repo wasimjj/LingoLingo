@@ -469,3 +469,19 @@ fr.w.tes: {gloss: ["your (with tu, more than one thing)"], note: "Tes vacances =
 fr.w.toute: {gloss: ["all", "the whole"], note: "Toute la journée = all day."}
 fr.w.travaille-2: {gloss: ["worked"], note: "J'ai travaillé = I worked."}
 fr.w.vu: {gloss: ["seen", "saw"], note: "J'ai vu = I saw."}
+# Level 8 forms. Drafted by AI: not yet reviewed.
+fr.w.bains: {gloss: ["baths"], note: "La salle de bains = the bathroom."}
+fr.w.salle: {gloss: ["room", "hall"], note: "La salle de bains = the bathroom."}
+fr.w.devez: {gloss: ["must", "have to (with vous)"], note: "Vous devez = you must."}
+fr.w.dois: {gloss: ["must", "have to (with je or tu)"], note: "Je dois = I must."}
+fr.w.petites: {gloss: ["small", "little"], note: "Petit with -es for several feminine things: petites chaussures."}
+fr.w.porte: {gloss: ["wear", "wears", "carry"], note: "From porter. Je porte une chemise = I'm wearing a shirt. Also la porte = the door."}
+fr.w.prendre: {gloss: ["to take", "to have (food, drink)"]}
+fr.w.reposer: {gloss: ["rest"], note: "Se reposer = to rest. Tu dois te reposer = you must rest."}
+fr.w.trouve: {gloss: ["find", "is (located)"], note: "Où se trouve … ? = Where is …?"}
+# Forms used by the conversation-support sentences, Levels 7–8. Drafted by AI: not yet reviewed.
+fr.w.payez: {gloss: ["pay (with vous)"], note: "Vous payez à la caisse = you pay at the till."}
+fr.w.perdue: {gloss: ["lost (a woman)"], note: "Je suis perdue = I'm lost (said by a woman)."}
+fr.w.faites-vous: {gloss: ["do you do", "are you (size)"], note: "Quelle taille faites-vous ? = What size are you?"}
+fr.w.preferez-vous: {gloss: ["do you prefer"], note: "Quelle couleur préférez-vous ? = Which colour do you prefer?"}
+fr.w.d-essayage: {gloss: ["fitting (as in fitting room)"], note: "La cabine d'essayage = the fitting room."}

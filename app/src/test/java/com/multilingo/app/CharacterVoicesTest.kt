@@ -23,6 +23,9 @@ class CharacterVoicesTest {
     private val voices = CharacterVoices.parse(voicesJson, File(assets, "fr.json").readText())
     private val roles = CastRoles.parse(File("src/main/assets/character-roles.json").readText())
     private val pack = PackParser.parse(File("../content-packs/build/fr-en-s01.json").readText())
+    /** Conversations of every stage pack: a conversation's level decides its pack. */
+    private val scenarios = File("../content-packs/build").listFiles { f -> f.name.matches(Regex("fr-en-s[0-9]+[.]json")) }!!.sorted()
+        .flatMap { PackParser.parse(it.readText()).scenarios.entries }.associate { it.key to it.value }
     private val approved = JSONObject(File("../tools/voice/voices.json").readText()).getJSONObject("voices")
     private fun clip(c: String?, t: String) = voices.source(c, t) as? VoiceSource.Clip
     private fun hash(b: ByteArray, kind: String) = MessageDigest.getInstance(kind).digest(b).joinToString("") { "%02x".format(it) }
@@ -43,7 +46,7 @@ class CharacterVoicesTest {
     @Test fun everyScriptedLineIsSpokenByItsCastMember() {
         var lines = 0
         var phone = 0
-        for (sc in pack.scenarios.values) for (t in sc.turns.values) for (text in listOf(t.say) + sc.retry) {
+        for (sc in scenarios.values) for (t in sc.turns.values) for (text in listOf(t.say) + sc.retry) {
             val cast = roles.castFor(sc.id, t.by)
             assertTrue("${sc.id}/${t.by}", cast != null)
             val s = voices.source(cast, text)
@@ -62,7 +65,7 @@ class CharacterVoicesTest {
         assertEquals("james", roles.castFor("fr.sc.restaurant-order", "waiter"))
         assertEquals("james", roles.castFor("fr.sc.restaurant-bill", "waiter"))
         assertEquals("david", roles.castFor("fr.sc.cafe-coffee", "waiter"))
-        assertEquals("Marc, the waiter", pack.scenarios.getValue("fr.sc.cafe-coffee").characters.single { it.id == "waiter" }.name)
+        assertEquals("Marc, the waiter", scenarios.getValue("fr.sc.cafe-coffee").characters.single { it.id == "waiter" }.name)
     }
 
     @Test fun allSixSayTheSameDialogueWithSixDifferentRecordings() {
@@ -79,7 +82,7 @@ class CharacterVoicesTest {
     /** The AI tutor: the phone, even if the text happens to be recorded. */
     @Test fun theTutorKeepsThePhonesVoice() {
         assertNull(voices.tutor)
-        for (t in pack.scenarios.values.flatMap { s -> s.turns.values.map { it.say } } + pack.vocab.values.map { it.text } + voices.demo)
+        for (t in scenarios.values.flatMap { s -> s.turns.values.map { it.say } } + pack.vocab.values.map { it.text } + voices.demo)
             assertEquals(VoiceSource.Device, voices.source(voices.tutor, t))
         val ui = File("src/main/java/com/multilingo/app/ui")
         val tutor = File(ui, "tutor/TutorScreen.kt").readText()

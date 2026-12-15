@@ -2,7 +2,7 @@
 - id: fr.sc.pharmacy
   category: everyday
   cefr: A2.1
-  unlock_level: 5
+  unlock_level: 8
   setting: pharmacy
   characters: [{id: pharmacist, voice: m}]
   vocab: [fr.v.la-pharmacie, fr.v.je-cherche, fr.v.mal, fr.v.hier, fr.v.le-matin, fr.v.combien]
@@ -69,7 +69,7 @@
 - id: fr.sc.doctor-appointment
   category: everyday
   cefr: A2.2
-  unlock_level: 5
+  unlock_level: 8
   setting: phone_call
   characters: [{id: secretary, voice: f}]
   vocab: [fr.v.je-voudrais, fr.v.demain, fr.v.le-matin, fr.v.l-apres-midi, fr.v.a-quelle-heure, fr.v.le-numero]
@@ -353,7 +353,7 @@
 - id: fr.sc.lost-way
   category: problems
   cefr: A2.1
-  unlock_level: 5
+  unlock_level: 7
   setting: street_evening
   characters: [{id: shopkeeper, voice: m}]
   vocab: [fr.v.je-cherche, fr.v.l-hotel, fr.v.le-plan, fr.v.loin, fr.v.vous-pouvez, fr.v.le-taxi]

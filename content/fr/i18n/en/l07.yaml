@@ -3,16 +3,16 @@ fr.l07:
   title: What I did
   description: Talk about yesterday, last weekend and your holidays, and say what it was like.
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you did yesterday and last weekend"}
-    - {id: g2, review: draft_ai, text: "Say where you went and when you came back"}
-    - {id: g3, review: draft_ai, text: "Tell a short story in order and say what it was like"}
+    - {id: g1, review: reviewed, approved: "f4c3af3aae6c", text: "Say what you did yesterday and last weekend"}
+    - {id: g2, review: reviewed, approved: "7ef591c15936", text: "Say where you went and when you came back"}
+    - {id: g3, review: reviewed, approved: "e5dff05d9a42", text: "Tell a short story in order and say what it was like"}
 fr.l07.u1:
   title: Yesterday
   description: What you ate, watched and did.
   tip: 'For the past, French uses avoir + a past form: j''ai mangé = I ate, literally "I have eaten".'
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you did yesterday"}
-    - {id: g2, review: draft_ai, text: "Ask someone whether they ate or liked something"}
+    - {id: g1, review: reviewed, approved: "330852983b5e", text: "Say what you did yesterday"}
+    - {id: g2, review: reviewed, approved: "596f4f098b30", text: "Ask someone whether they ate or liked something"}
 fr.l07.u1.k1: {title: "Yesterday"}
 fr.l07.u1.k2: {title: "This morning"}
 fr.l07.u1.k3: {title: "Listen: my day yesterday"}
@@ -22,8 +22,8 @@ fr.l07.u2:
   description: Did, took, drank, saw, read; last week.
   tip: 'Some verbs have short past forms to learn by heart: fait, pris, bu, vu, lu.'
   goals:
-    - {id: g1, review: draft_ai, text: "Use common irregular past forms"}
-    - {id: g2, review: draft_ai, text: "Say what you did not do, and when something happened"}
+    - {id: g1, review: reviewed, approved: "dec971e4a7bf", text: "Use common irregular past forms"}
+    - {id: g2, review: reviewed, approved: "ae13b503c80c", text: "Say what you did not do, and when something happened"}
 fr.l07.u2.k1: {title: "Did, took, saw"}
 fr.l07.u2.k2: {title: "Last week"}
 fr.l07.u2.k3: {title: "Talk about yesterday"}
@@ -33,8 +33,8 @@ fr.l07.u3:
   description: Went, left, arrived, stayed, came back.
   tip: 'Verbs of going and coming use être, not avoir: je suis allé = I went. A woman writes allée, with an extra e.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say where you went and when you left or arrived"}
-    - {id: g2, review: draft_ai, text: "Ask someone where they went"}
+    - {id: g1, review: reviewed, approved: "4da72e0c2e55", text: "Say where you went and when you left or arrived"}
+    - {id: g2, review: reviewed, approved: "21e0ba25379f", text: "Ask someone where they went"}
 fr.l07.u3.k1: {title: "I went"}
 fr.l07.u3.k2: {title: "Holidays"}
 fr.l07.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l07.u4:
   description: First, then, finally; it was great.
   tip: 'C''était means "it was": c''était super, c''était ennuyeux.'
   goals:
-    - {id: g1, review: draft_ai, text: "Tell what you did in order"}
-    - {id: g2, review: draft_ai, text: "Ask about someone's weekend and say what it was like"}
+    - {id: g1, review: reviewed, approved: "b63444aaabee", text: "Tell what you did in order"}
+    - {id: g2, review: reviewed, approved: "976253120b54", text: "Ask about someone's weekend and say what it was like"}
 fr.l07.u4.k1: {title: "First, then, finally"}
 fr.l07.u4.k2: {title: "Was it good?"}
 fr.l07.u4.k3: {title: "Tell your weekend"}
@@ -194,3 +194,13 @@ fr.g.c-etait:
     - **C'était** super ! (It was great!)
     - **C'était** un peu ennuyeux. (It was a bit boring.)
     - **C'était** comment ? (What was it like?)
+
+# Added for the conversations "The wrong order" and "Lost at night". Drafted by AI: not yet reviewed.
+fr.v.j-ai-commande: {gloss: ["I ordered", "I have ordered", "I've ordered"]}
+fr.v.vraiment: {gloss: ["really", "truly"]}
+fr.v.je-suis-perdu: {gloss: ["I'm lost", "I am lost"], note: "A woman says je suis perdue. It sounds the same."}
+fr.v.devant: {gloss: ["in front of", "outside"]}
+fr.s.j-ai-commande-un-the-pas-un-cafe: {tr: "I ordered a tea, not a coffee.", alt: ["I ordered tea, not coffee.", "I've ordered a tea, not a coffee."]}
+fr.s.je-suis-vraiment-desole: {tr: "I'm really sorry.", alt: ["I am really sorry.", "I'm very sorry.", "I'm truly sorry."]}
+fr.s.excusez-moi-je-suis-perdu: {tr: "Excuse me, I'm lost.", alt: ["Excuse me, I am lost.", "Sorry, I'm lost."]}
+fr.s.le-taxi-est-devant-la-gare: {tr: "The taxi is in front of the station.", alt: ["The taxi is outside the station.", "The cab is in front of the station."]}

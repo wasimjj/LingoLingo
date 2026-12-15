@@ -37,3 +37,4 @@ the hand-written label.
 | 5 | A2.1 | 4 × A1.2, 2 × A2.1 | Covers parts of A1 and A2 |
 | 6 | A2.1 | 2 × A1.2, 4 × A2.1 | Covers parts of A1 and A2 |
 | 7 | A2.1 | 5 × A2.1 | Covers parts of A2 |
+| 8 | A2.1 | 1 × A1.2, 3 × A2.1 | Covers parts of A1 and A2 |

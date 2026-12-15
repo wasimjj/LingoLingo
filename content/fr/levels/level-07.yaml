@@ -8,8 +8,8 @@ units:
     lessons:
       - {id: fr.l07.u1.k1, kind: learn, vocab: [fr.v.hier, fr.v.hier-soir, fr.v.j-ai-mange, fr.v.j-ai-regarde, fr.v.j-ai-travaille, fr.v.toute-la-journee, fr.v.le-film],
          sentences: [fr.s.hier-j-ai-travaille-toute-la-journee, fr.s.hier-soir-j-ai-regarde-un-film, fr.s.hier-j-ai-mange-une-salade]}
-      - {id: fr.l07.u1.k2, kind: learn, vocab: [fr.v.j-ai-ecoute, fr.v.j-ai-fini, fr.v.ce-matin, fr.v.le-restaurant],
-         sentences: [fr.s.ce-matin-j-ai-ecoute-de-la-musique, fr.s.j-ai-fini-le-travail-a-cinq-heures, fr.s.samedi-on-a-mange-au-restaurant, fr.s.tu-as-mange, fr.s.vous-avez-aime-le-film]}
+      - {id: fr.l07.u1.k2, kind: learn, vocab: [fr.v.j-ai-ecoute, fr.v.j-ai-fini, fr.v.ce-matin, fr.v.le-restaurant, fr.v.j-ai-commande, fr.v.vraiment],
+         sentences: [fr.s.ce-matin-j-ai-ecoute-de-la-musique, fr.s.j-ai-fini-le-travail-a-cinq-heures, fr.s.samedi-on-a-mange-au-restaurant, fr.s.tu-as-mange, fr.s.vous-avez-aime-le-film, fr.s.j-ai-commande-un-the-pas-un-cafe, fr.s.je-suis-vraiment-desole]}
       - {id: fr.l07.u1.k3, kind: listening}
       - {id: fr.l07.u1.k4, kind: checkpoint}
   - id: fr.l07.u2
@@ -26,8 +26,8 @@ units:
     lessons:
       - {id: fr.l07.u3.k1, kind: learn, vocab: [fr.v.je-suis-alle, fr.v.je-suis-parti, fr.v.je-suis-arrive, fr.v.je-suis-reste, fr.v.je-suis-rentre],
          sentences: [fr.s.samedi-je-suis-alle-au-cinema, fr.s.je-suis-parti-a-huit-heures, fr.s.je-suis-arrive-en-retard, fr.s.dimanche-je-suis-reste-a-la-maison, fr.s.hier-soir-je-suis-rentre-tard]}
-      - {id: fr.l07.u3.k2, kind: learn, vocab: [fr.v.elle-est-allee, fr.v.la-plage, fr.v.en-vacances, fr.v.nous-sommes-alles],
-         sentences: [fr.s.elle-est-allee-a-la-plage, fr.s.il-est-parti-en-vacances, fr.s.tu-es-alle-ou-ce-week-end, fr.s.nous-sommes-alles-a-paris-en-train]}
+      - {id: fr.l07.u3.k2, kind: learn, vocab: [fr.v.elle-est-allee, fr.v.la-plage, fr.v.en-vacances, fr.v.nous-sommes-alles, fr.v.je-suis-perdu, fr.v.devant],
+         sentences: [fr.s.elle-est-allee-a-la-plage, fr.s.il-est-parti-en-vacances, fr.s.tu-es-alle-ou-ce-week-end, fr.s.nous-sommes-alles-a-paris-en-train, fr.s.excusez-moi-je-suis-perdu, fr.s.le-taxi-est-devant-la-gare]}
       - {id: fr.l07.u3.k3, kind: review}
       - {id: fr.l07.u3.k4, kind: checkpoint}
   - id: fr.l07.u4

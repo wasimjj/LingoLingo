@@ -10,16 +10,16 @@ en.l01:
   title: Hello!
   description: Saluer, vous présenter et tenir votre première conversation.
   goals:
-    - {id: g1, review: draft_ai, text: "Saluer et dire au revoir, poliment ou de façon familière"}
-    - {id: g2, review: draft_ai, text: "Dire votre nom et demander celui de quelqu'un"}
-    - {id: g3, review: draft_ai, text: "Dire comment vous allez et demander de répéter ou de parler plus lentement"}
+    - {id: g1, review: reviewed, approved: "ead1f44fd773", text: "Saluer et dire au revoir, poliment ou de façon familière"}
+    - {id: g2, review: reviewed, approved: "d3c242b574b4", text: "Dire votre nom et demander celui de quelqu'un"}
+    - {id: g3, review: reviewed, approved: "5777f1d94ab5", text: "Dire comment vous allez et demander de répéter ou de parler plus lentement"}
 en.l01.u1:
   title: Bonjour et au revoir
   description: Salutations, remerciements et mots de politesse.
   tip: 'L''anglais n''a qu''un seul mot pour « tu » et « vous » : you. La politesse passe par please, thank you et Mr./Mrs.'
   goals:
-    - {id: g1, review: draft_ai, text: "Saluer et dire au revoir, poliment ou de façon familière"}
-    - {id: g2, review: draft_ai, text: "Dire s'il vous plaît, merci et excusez-moi"}
+    - {id: g1, review: reviewed, approved: "ead1f44fd773", text: "Saluer et dire au revoir, poliment ou de façon familière"}
+    - {id: g2, review: reviewed, approved: "f42affe895b9", text: "Dire s'il vous plaît, merci et excusez-moi"}
 en.l01.u1.k1: {title: "Dire bonjour"}
 en.l01.u1.k2: {title: "S'il vous plaît et merci"}
 en.l01.u1.k3: {title: "Excusez-moi"}
@@ -30,8 +30,8 @@ en.l01.u2:
   description: Les prénoms, les présentations et le verbe « être ».
   tip: 'Dans une question, l''anglais change l''ordre des mots : you are → Are you…?'
   goals:
-    - {id: g1, review: draft_ai, text: "Dire votre nom et demander celui de quelqu'un"}
-    - {id: g2, review: draft_ai, text: "Dire qui vous êtes avec I am, et présenter un ami"}
+    - {id: g1, review: reviewed, approved: "d3c242b574b4", text: "Dire votre nom et demander celui de quelqu'un"}
+    - {id: g2, review: reviewed, approved: "a1825e34321b", text: "Dire qui vous êtes avec I am, et présenter un ami"}
 en.l01.u2.k1: {title: "Je m'appelle…"}
 en.l01.u2.k2: {title: "Je suis, tu es"}
 en.l01.u2.k3: {title: "Les amis"}
@@ -42,8 +42,8 @@ en.l01.u3:
   description: Les sentiments et les phrases qui sauvent une conversation.
   tip: 'Pour dire « ne… pas » avec un verbe, l''anglais ajoute don''t devant : I don''t understand.'
   goals:
-    - {id: g1, review: draft_ai, text: "Dire comment vous allez et demander comment va quelqu'un"}
-    - {id: g2, review: draft_ai, text: "Dire que vous ne comprenez pas, et demander de répéter ou de parler plus lentement"}
+    - {id: g1, review: reviewed, approved: "494731c21ef4", text: "Dire comment vous allez et demander comment va quelqu'un"}
+    - {id: g2, review: reviewed, approved: "622ddfd4073b", text: "Dire que vous ne comprenez pas, et demander de répéter ou de parler plus lentement"}
 en.l01.u3.k1: {title: "Comment ça va ?"}
 en.l01.u3.k2: {title: "Au secours ! Répétez"}
 en.l01.u3.k3: {title: "Les langues"}

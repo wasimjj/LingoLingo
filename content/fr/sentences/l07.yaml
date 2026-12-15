@@ -36,3 +36,8 @@
 - {id: fr.s.le-film-c-etait-genial, text: "Le film ? C'était génial !"}
 - {id: fr.s.non-c-etait-un-peu-ennuyeux, text: "Non, c'était un peu ennuyeux."}
 - {id: fr.s.c-etait-comment-tes-vacances, text: "C'était comment, tes vacances ?", alt: ["Comment étaient tes vacances ?"]}
+# Added for the conversations "The wrong order" and "Lost at night". Drafted by AI: not yet reviewed.
+- {id: fr.s.j-ai-commande-un-the-pas-un-cafe, text: "J'ai commandé un thé, pas un café."}
+- {id: fr.s.je-suis-vraiment-desole, text: "Je suis vraiment désolé.", alt: ["Je suis vraiment désolée."]}
+- {id: fr.s.excusez-moi-je-suis-perdu, text: "Excusez-moi, je suis perdu.", alt: ["Excusez-moi, je suis perdue."]}
+- {id: fr.s.le-taxi-est-devant-la-gare, text: "Le taxi est devant la gare."}

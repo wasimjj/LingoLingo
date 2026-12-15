@@ -42,7 +42,14 @@ def tokens(sentence):
 
 
 def content():
-    return json.loads((ROOT / "content-packs" / "build" / f"{LANG}-en-s01.json").read_text(encoding="utf-8"))
+    """Every stage pack of the course, merged: levels in order, vocabulary, sentences and scenarios together."""
+    out = {"levels": [], "vocab": {}, "sentences": {}, "scenarios": {}}
+    for f in sorted((ROOT / "content-packs" / "build").glob(f"{LANG}-en-s[0-9][0-9].json")):
+        p = json.loads(f.read_text(encoding="utf-8"))
+        out["levels"] += p["levels"]
+        for k in ("vocab", "sentences", "scenarios"):
+            out[k].update(p.get(k, {}))
+    return out
 
 
 def narration():

@@ -10,16 +10,16 @@ en.l01:
   title: Hello!
   description: Menschen begrüßen, dich vorstellen und dein erstes Gespräch meistern.
   goals:
-    - {id: g1, review: draft_ai, text: "Menschen begrüßen und dich verabschieden, höflich oder locker"}
-    - {id: g2, review: draft_ai, text: "Deinen Namen sagen und nach dem Namen anderer fragen"}
-    - {id: g3, review: draft_ai, text: "Sagen, wie es dir geht, und um Wiederholung oder langsameres Sprechen bitten"}
+    - {id: g1, review: reviewed, approved: "3dbd0c2a8b52", text: "Menschen begrüßen und dich verabschieden, höflich oder locker"}
+    - {id: g2, review: reviewed, approved: "99963a363528", text: "Deinen Namen sagen und nach dem Namen anderer fragen"}
+    - {id: g3, review: reviewed, approved: "833033b51401", text: "Sagen, wie es dir geht, und um Wiederholung oder langsameres Sprechen bitten"}
 en.l01.u1:
   title: Hallo und tschüss
   description: Begrüßungen, Danke und höfliche Wörter.
   tip: 'Englisch hat nur ein Wort für „du“ und „Sie“: you. Höflich wirst du mit please, thank you und Mr./Mrs.'
   goals:
-    - {id: g1, review: draft_ai, text: "Menschen begrüßen und dich verabschieden, höflich oder locker"}
-    - {id: g2, review: draft_ai, text: "Bitte, danke und Entschuldigung sagen"}
+    - {id: g1, review: reviewed, approved: "3dbd0c2a8b52", text: "Menschen begrüßen und dich verabschieden, höflich oder locker"}
+    - {id: g2, review: reviewed, approved: "5f9ea06c82ec", text: "Bitte, danke und Entschuldigung sagen"}
 en.l01.u1.k1: {title: "Hallo sagen"}
 en.l01.u1.k2: {title: "Bitte und danke"}
 en.l01.u1.k3: {title: "Entschuldigung"}
@@ -30,8 +30,8 @@ en.l01.u2:
   description: Namen, Vorstellen und das Verb „sein“.
   tip: 'In Fragen ändert sich im Englischen die Wortstellung: you are → Are you…?'
   goals:
-    - {id: g1, review: draft_ai, text: "Deinen Namen sagen und nach dem Namen anderer fragen"}
-    - {id: g2, review: draft_ai, text: "Mit I am sagen, wer du bist, und einen Freund vorstellen"}
+    - {id: g1, review: reviewed, approved: "99963a363528", text: "Deinen Namen sagen und nach dem Namen anderer fragen"}
+    - {id: g2, review: reviewed, approved: "f8313ca29756", text: "Mit I am sagen, wer du bist, und einen Freund vorstellen"}
 en.l01.u2.k1: {title: "Ich heiße …"}
 en.l01.u2.k2: {title: "Ich bin, du bist"}
 en.l01.u2.k3: {title: "Freunde"}
@@ -42,8 +42,8 @@ en.l01.u3:
   description: Gefühle und Sätze, die ein Gespräch retten.
   tip: 'Für „nicht“ bei einem Verb setzt Englisch don''t davor: I don''t understand.'
   goals:
-    - {id: g1, review: draft_ai, text: "Sagen, wie es dir geht, und fragen, wie es anderen geht"}
-    - {id: g2, review: draft_ai, text: "Sagen, dass du etwas nicht verstehst, und um Wiederholung oder langsameres Sprechen bitten"}
+    - {id: g1, review: reviewed, approved: "77f7d2a0d115", text: "Sagen, wie es dir geht, und fragen, wie es anderen geht"}
+    - {id: g2, review: reviewed, approved: "07dc5895ae6d", text: "Sagen, dass du etwas nicht verstehst, und um Wiederholung oder langsameres Sprechen bitten"}
 en.l01.u3.k1: {title: "Wie geht's?"}
 en.l01.u3.k2: {title: "Hilfe! Noch einmal bitte"}
 en.l01.u3.k3: {title: "Sprachen"}
