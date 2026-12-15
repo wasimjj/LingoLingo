@@ -65,9 +65,12 @@ object Space {
     val xl = 24.dp
 }
 
-/** A phone on its side (or any screen under 480 dp tall): the tabs go to a side rail and pinned buttons to a right-hand column. */
+/**
+ * A phone on its side (under 480 dp tall and wider than tall): the tabs go to a side rail and pinned buttons to a right-hand column.
+ * A narrow upright screen (a small phone at the largest display size) keeps the bottom bar: a column beside it left no room.
+ */
 @Composable
-fun shortScreen(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 480
+fun shortScreen(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenHeightDp < 480 && it.screenWidthDp > it.screenHeightDp }
 
 /**
  * The scrolling part ([main] gets its size) and what stays in view: [actions] below it, or in a column beside it on a

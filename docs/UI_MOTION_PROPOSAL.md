@@ -154,3 +154,16 @@ After each stage I'll send screenshots or a recording, with no commit until you 
 ## 11. Separate proposals (need rule changes, not part of this work)
 
 Only if you want them later: new achievements for 100 words, a listening milestone, a daily-goal achievement and a first conversation completed with no help. Each needs a new counter or rule, so it stays out of this UI work.
+
+## 12. Stage E results (2026-12-15, QA app on the Doogee N55 Pro)
+
+| Check | Result |
+|---|---|
+| Release build speed | Opening a level: the level screen is up about 0.13 s after the tap. Frames: median 10 ms, 99th percentile 32 ms (debug: 150 ms). The 0.7 s seen earlier is debug-only. |
+| Dark theme | Home, level, lesson question: readable, no light patches |
+| Reduced motion (system animations off) | Answers, feedback and the next question all work; no blank frame |
+| Interruption | Home button mid-question, then back: same question and feedback. Process killed in the background: the app reopens on Home and the unfinished part restarts, as the lesson screen says ("Finished parts are saved") |
+| Phone on its side | Side rail, Check button beside the question, body scrolls |
+| Small phone (360 × 640 dp) | Fine |
+| Very narrow and short (300 × 475 dp, e.g. a small phone at the largest display size) | **Was broken:** the app took it for a phone on its side, and the lesson body and Home list got no width. **Fixed:** the side layout now needs the screen to be wider than tall. One known limit: "Practice" is clipped in the tab bar at that width. |
+| TalkBack labels | Every tappable element on lesson, Home, Learn, Practice, Tutor and Me has a spoken label (0 unlabelled) |
