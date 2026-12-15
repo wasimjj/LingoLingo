@@ -45,6 +45,11 @@
     "fr.nw.l06": {"anchor": "sarah", "reporter": "james"},
     "fr.nw.l07": {"anchor": "david", "reporter": "sarah"},
     "fr.nw.l08": {"anchor": "tina", "reporter": "james"},
-    "fr.nw.l09": {"anchor": "sarah", "reporter": "david"}
+    "fr.nw.l09": {"anchor": "sarah", "reporter": "david"},
+    "fr.nw.l10": {"anchor": "james", "reporter": "tina"},
+    "fr.nw.l11": {"anchor": "tina", "reporter": "david"},
+    "fr.nw.l12": {"anchor": "sarah", "reporter": "james"},
+    "fr.nw.l13": {"anchor": "david", "reporter": "sarah"},
+    "fr.nw.l14": {"anchor": "tina", "reporter": "james"}
   }
 }
