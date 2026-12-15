@@ -1,0 +1,43 @@
+id: fr.l15
+ordinal: 15
+stage: 2
+cefr: B1.1
+units:
+  - id: fr.l15.u1
+    grammar: [fr.g.imparfait]
+    lessons:
+      - {id: fr.l15.u1.k1, kind: learn, vocab: [fr.v.quand-j-etais-petit, fr.v.j-habitais, fr.v.on-jouait, fr.v.le-village, fr.v.la-campagne, fr.v.le-quartier],
+         sentences: [fr.s.quand-j-etais-petit-j-habitais-a-la-campagne, fr.s.on-jouait-dans-la-rue, fr.s.j-habitais-dans-un-petit-village, fr.s.mon-quartier-etait-tres-calme, fr.s.tu-habitais-dans-ma-rue]}
+      - {id: fr.l15.u1.k2, kind: learn, vocab: [fr.v.ca-alors, fr.v.tu-te-souviens, fr.v.le-voisin, fr.v.un-copain, fr.v.une-copine],
+         sentences: [fr.s.ca-alors-c-est-toi, fr.s.tu-te-souviens-de-moi, fr.s.c-etait-mon-voisin, fr.s.on-etait-copains-a-l-ecole, fr.s.elle-etait-ma-meilleure-copine]}
+      - {id: fr.l15.u1.k3, kind: listening}
+      - {id: fr.l15.u1.k4, kind: checkpoint}
+  - id: fr.l15.u2
+    grammar: [fr.g.imparfait-etre-avoir]
+    lessons:
+      - {id: fr.l15.u2.k1, kind: learn, vocab: [fr.v.l-ecole, fr.v.la-maitresse, fr.v.la-classe, fr.v.le-lycee, fr.v.j-etais, fr.v.j-avais],
+         sentences: [fr.s.j-allais-a-l-ecole-a-pied, fr.s.j-adorais-la-maitresse, fr.s.notre-classe-etait-petite, fr.s.au-lycee-j-avais-beaucoup-d-amis, fr.s.j-etais-bon-en-maths]}
+      - {id: fr.l15.u2.k2, kind: learn, vocab: [fr.v.les-maths, fr.v.l-histoire, fr.v.la-matiere-preferee, fr.v.j-adorais, fr.v.je-detestais],
+         sentences: [fr.s.ma-matiere-preferee-c-etait-l-histoire, fr.s.je-detestais-les-maths]}
+      - {id: fr.l15.u2.k3, kind: speaking, sentences: [fr.s.quand-j-etais-petit-j-habitais-a-la-campagne, fr.s.j-allais-a-l-ecole-a-pied, fr.s.j-adorais-la-maitresse, fr.s.ma-matiere-preferee-c-etait-l-histoire]}
+      - {id: fr.l15.u2.k4, kind: checkpoint}
+  - id: fr.l15.u3
+    grammar: [fr.g.imparfait-habits]
+    lessons:
+      - {id: fr.l15.u3.k1, kind: learn, vocab: [fr.v.autrefois, fr.v.il-y-avait, fr.v.simple, fr.v.internet, fr.v.le-portable],
+         sentences: [fr.s.autrefois-la-vie-etait-simple, fr.s.avant-il-n-y-avait-pas-d-internet, fr.s.maintenant-tout-le-monde-a-un-portable, fr.s.il-y-avait-une-boulangerie-ici]}
+      - {id: fr.l15.u3.k2, kind: learn, vocab: [fr.v.chaque, fr.v.tous-les-samedis, fr.v.la-mer, fr.v.les-grandes-vacances],
+         sentences: [fr.s.on-jouait-au-foot-tous-les-samedis, fr.s.chaque-ete-on-allait-a-la-mer, fr.s.on-passait-les-grandes-vacances-chez-ma-grand-mere, fr.s.mon-pere-travaillait-beaucoup]}
+      - {id: fr.l15.u3.k3, kind: review}
+      - {id: fr.l15.u3.k4, kind: checkpoint}
+  - id: fr.l15.u4
+    grammar: [fr.g.imparfait-passe-compose]
+    lessons:
+      - {id: fr.l15.u4.k1, kind: learn, vocab: [fr.v.soudain, fr.v.il-pleuvait, fr.v.il-faisait-nuit, fr.v.je-dormais, fr.v.entendre],
+         sentences: [fr.s.il-pleuvait-quand-je-suis-arrive, fr.s.je-dormais-quand-le-telephone-a-sonne, fr.s.soudain-j-ai-entendu-un-bruit, fr.s.il-faisait-nuit-et-il-faisait-froid]}
+      - {id: fr.l15.u4.k2, kind: learn, vocab: [fr.v.le-bon-vieux-temps, fr.v.raconter, fr.v.on-s-est-rencontres, fr.v.il-y-a-longtemps],
+         sentences: [fr.s.on-prend-un-cafe-pour-parler-du-bon-vieux-temps, fr.s.maintenant-je-travaille-dans-un-bureau-mais-avant-j-etais-serveur, fr.s.raconte-moi, fr.s.on-s-est-rencontres-il-y-a-longtemps]}
+      - {id: fr.l15.u4.k3, kind: speaking, sentences: [fr.s.on-jouait-au-foot-tous-les-samedis, fr.s.il-pleuvait-quand-je-suis-arrive, fr.s.maintenant-je-travaille-dans-un-bureau-mais-avant-j-etais-serveur, fr.s.tu-te-souviens-de-moi]}
+      - {id: fr.l15.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

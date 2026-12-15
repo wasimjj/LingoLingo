@@ -1,0 +1,41 @@
+# Level 15: memories of childhood and school, how things used to be, telling a story (imparfait). French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.quand-j-etais-petit, text: quand j'étais petit, pos: expression, ipa: kɑ̃.ʒe.tɛ.pə.ti, syllables: [quand, j'é, tais, pe, tit], stress: 4, emoji: "🧒", examples: [fr.s.quand-j-etais-petit-j-habitais-a-la-campagne]}
+- {id: fr.v.j-habitais, text: j'habitais, pos: verb, ipa: ʒa.bi.tɛ, syllables: [j'ha, bi, tais], stress: 2, emoji: "🏡", examples: [fr.s.quand-j-etais-petit-j-habitais-a-la-campagne, fr.s.j-habitais-dans-un-petit-village], related: [fr.v.j-habite]}
+- {id: fr.v.on-jouait, text: on jouait, pos: verb, ipa: ɔ̃.ʒu.ɛ, syllables: [on, jou, ait], stress: 2, emoji: "⚽", examples: [fr.s.on-jouait-dans-la-rue]}
+- {id: fr.v.le-village, text: le village, pos: noun, gender: m, plural: les villages, ipa: lə.vi.laʒ, syllables: [le, vi, llage], stress: 2, emoji: "🏘️", examples: [fr.s.j-habitais-dans-un-petit-village]}
+- {id: fr.v.la-campagne, text: la campagne, pos: noun, gender: f, ipa: la.kɑ̃.paɲ, syllables: [la, cam, pagne], stress: 2, emoji: "🌾", examples: [fr.s.quand-j-etais-petit-j-habitais-a-la-campagne]}
+- {id: fr.v.le-quartier, text: le quartier, pos: noun, gender: m, plural: les quartiers, ipa: lə.kaʁ.tje, syllables: [le, quar, tier], stress: 2, emoji: "🏙️", examples: [fr.s.mon-quartier-etait-tres-calme]}
+- {id: fr.v.ca-alors, text: ça alors, pos: interjection, ipa: sa.a.lɔʁ, syllables: [ça, a, lors], stress: 2, emoji: "😮", examples: [fr.s.ca-alors-c-est-toi]}
+- {id: fr.v.tu-te-souviens, text: tu te souviens, pos: expression, ipa: ty.tə.su.vjɛ̃, syllables: [tu, te, sou, viens], stress: 3, emoji: "💭", examples: [fr.s.tu-te-souviens-de-moi]}
+- {id: fr.v.le-voisin, text: le voisin, pos: noun, gender: m, plural: les voisins, ipa: lə.vwa.zɛ̃, syllables: [le, voi, sin], stress: 2, emoji: "🏠", feminine: voisine, feminine_ipa: vwa.zin, examples: [fr.s.c-etait-mon-voisin]}
+- {id: fr.v.un-copain, text: un copain, pos: noun, gender: m, plural: des copains, ipa: œ̃.kɔ.pɛ̃, syllables: [un, co, pain], stress: 2, emoji: "🧑‍🤝‍🧑", examples: [fr.s.on-etait-copains-a-l-ecole], related: [fr.v.une-copine]}
+- {id: fr.v.une-copine, text: une copine, pos: noun, gender: f, plural: des copines, ipa: yn.kɔ.pin, syllables: [une, co, pine], stress: 2, emoji: "👭", examples: [fr.s.elle-etait-ma-meilleure-copine], related: [fr.v.un-copain]}
+- {id: fr.v.l-ecole, text: l'école, pos: noun, gender: f, plural: les écoles, ipa: le.kɔl, syllables: [l'é, cole], stress: 1, emoji: "🏫", examples: [fr.s.j-allais-a-l-ecole-a-pied, fr.s.on-etait-copains-a-l-ecole]}
+- {id: fr.v.la-maitresse, text: la maîtresse, pos: noun, gender: f, plural: les maîtresses, ipa: la.mɛ.tʁɛs, syllables: [la, maî, tresse], stress: 2, emoji: "👩‍🏫", examples: [fr.s.j-adorais-la-maitresse]}
+- {id: fr.v.la-classe, text: la classe, pos: noun, gender: f, plural: les classes, ipa: la.klas, syllables: [la, classe], stress: 1, emoji: "🏫", examples: [fr.s.notre-classe-etait-petite]}
+- {id: fr.v.le-lycee, text: le lycée, pos: noun, gender: m, plural: les lycées, ipa: lə.li.se, syllables: [le, ly, cée], stress: 2, emoji: "🎒", examples: [fr.s.au-lycee-j-avais-beaucoup-d-amis]}
+- {id: fr.v.j-etais, text: j'étais, pos: verb, ipa: ʒe.tɛ, syllables: [j'é, tais], stress: 1, emoji: "🕰️", examples: [fr.s.j-etais-bon-en-maths], related: [fr.v.je-suis]}
+- {id: fr.v.j-avais, text: j'avais, pos: verb, ipa: ʒa.vɛ, syllables: [j'a, vais], stress: 1, emoji: "🕰️", examples: [fr.s.au-lycee-j-avais-beaucoup-d-amis], related: [fr.v.j-ai]}
+- {id: fr.v.les-maths, text: les maths, pos: noun, gender: f, ipa: le.mat, syllables: [les, maths], stress: 1, emoji: "➗", examples: [fr.s.j-etais-bon-en-maths, fr.s.je-detestais-les-maths]}
+- {id: fr.v.l-histoire, text: l'histoire, pos: noun, gender: f, plural: les histoires, ipa: lis.twaʁ, syllables: [l'his, toire], stress: 1, emoji: "📜", examples: [fr.s.ma-matiere-preferee-c-etait-l-histoire]}
+- {id: fr.v.la-matiere-preferee, text: la matière préférée, pos: noun, gender: f, ipa: la.ma.tjɛʁ.pʁe.fe.ʁe, syllables: [la, ma, tière, pré, fé, rée], stress: 5, emoji: "⭐", examples: [fr.s.ma-matiere-preferee-c-etait-l-histoire]}
+- {id: fr.v.j-adorais, text: j'adorais, pos: verb, ipa: ʒa.dɔ.ʁɛ, syllables: [j'a, do, rais], stress: 2, emoji: "😍", examples: [fr.s.j-adorais-la-maitresse]}
+- {id: fr.v.je-detestais, text: je détestais, pos: verb, ipa: ʒə.de.tɛs.tɛ, syllables: [je, dé, tes, tais], stress: 3, emoji: "😖", examples: [fr.s.je-detestais-les-maths]}
+- {id: fr.v.autrefois, text: autrefois, pos: adverb, ipa: o.tʁə.fwa, syllables: [au, tre, fois], stress: 2, emoji: "📻", examples: [fr.s.autrefois-la-vie-etait-simple]}
+- {id: fr.v.il-y-avait, text: il y avait, pos: expression, ipa: i.lja.vɛ, syllables: [il, y, a, vait], stress: 3, examples: [fr.s.il-y-avait-une-boulangerie-ici, fr.s.avant-il-n-y-avait-pas-d-internet], related: [fr.v.il-y-a]}
+- {id: fr.v.simple, text: simple, pos: adjective, ipa: sɛ̃pl, syllables: [simple], stress: 0, examples: [fr.s.autrefois-la-vie-etait-simple]}
+- {id: fr.v.internet, text: internet, pos: noun, gender: m, ipa: ɛ̃.tɛʁ.nɛt, syllables: [in, ter, net], stress: 2, emoji: "🌐", examples: [fr.s.avant-il-n-y-avait-pas-d-internet]}
+- {id: fr.v.le-portable, text: le portable, pos: noun, gender: m, plural: les portables, ipa: lə.pɔʁ.tabl, syllables: [le, por, table], stress: 2, emoji: "📱", examples: [fr.s.maintenant-tout-le-monde-a-un-portable]}
+- {id: fr.v.chaque, text: chaque, pos: determiner, ipa: ʃak, syllables: [chaque], stress: 0, examples: [fr.s.chaque-ete-on-allait-a-la-mer]}
+- {id: fr.v.tous-les-samedis, text: tous les samedis, pos: expression, ipa: tu.le.sam.di, syllables: [tous, les, sa, medis], stress: 3, emoji: "📅", examples: [fr.s.on-jouait-au-foot-tous-les-samedis]}
+- {id: fr.v.la-mer, text: la mer, pos: noun, gender: f, ipa: la.mɛʁ, syllables: [la, mer], stress: 1, emoji: "🌊", examples: [fr.s.chaque-ete-on-allait-a-la-mer]}
+- {id: fr.v.les-grandes-vacances, text: les grandes vacances, pos: noun, gender: f, ipa: le.ɡʁɑ̃d.va.kɑ̃s, syllables: [les, grandes, va, cances], stress: 3, emoji: "🏖️", examples: [fr.s.on-passait-les-grandes-vacances-chez-ma-grand-mere]}
+- {id: fr.v.soudain, text: soudain, pos: adverb, ipa: su.dɛ̃, syllables: [sou, dain], stress: 1, emoji: "⚡", examples: [fr.s.soudain-j-ai-entendu-un-bruit]}
+- {id: fr.v.il-pleuvait, text: il pleuvait, pos: expression, ipa: il.plø.vɛ, syllables: [il, pleu, vait], stress: 2, emoji: "🌧️", examples: [fr.s.il-pleuvait-quand-je-suis-arrive], related: [fr.v.il-pleut]}
+- {id: fr.v.il-faisait-nuit, text: il faisait nuit, pos: expression, ipa: il.fə.zɛ.nɥi, syllables: [il, fai, sait, nuit], stress: 3, emoji: "🌃", examples: [fr.s.il-faisait-nuit-et-il-faisait-froid]}
+- {id: fr.v.je-dormais, text: je dormais, pos: verb, ipa: ʒə.dɔʁ.mɛ, syllables: [je, dor, mais], stress: 2, emoji: "😴", examples: [fr.s.je-dormais-quand-le-telephone-a-sonne]}
+- {id: fr.v.entendre, text: entendre, pos: verb, ipa: ɑ̃.tɑ̃dʁ, syllables: [en, tendre], stress: 1, emoji: "👂", examples: [fr.s.soudain-j-ai-entendu-un-bruit]}
+- {id: fr.v.le-bon-vieux-temps, text: le bon vieux temps, pos: expression, ipa: lə.bɔ̃.vjø.tɑ̃, syllables: [le, bon, vieux, temps], stress: 3, emoji: "📷", examples: [fr.s.on-prend-un-cafe-pour-parler-du-bon-vieux-temps]}
+- {id: fr.v.raconter, text: raconter, pos: verb, ipa: ʁa.kɔ̃.te, syllables: [ra, con, ter], stress: 2, emoji: "📖", examples: [fr.s.raconte-moi]}
+- {id: fr.v.on-s-est-rencontres, text: on s'est rencontrés, pos: expression, ipa: ɔ̃.sɛ.ʁɑ̃.kɔ̃.tʁe, syllables: [on, s'est, ren, con, trés], stress: 4, emoji: "🤝", examples: [fr.s.on-s-est-rencontres-il-y-a-longtemps]}
+- {id: fr.v.il-y-a-longtemps, text: il y a longtemps, pos: expression, ipa: i.lja.lɔ̃.tɑ̃, syllables: [il, y, a, long, temps], stress: 4, emoji: "⏳", examples: [fr.s.on-s-est-rencontres-il-y-a-longtemps]}

@@ -216,7 +216,7 @@
 - id: fr.sc.return-item
   category: shopping
   cefr: A2.2
-  unlock_level: 5
+  unlock_level: 10
   setting: clothes_shop
   characters: [{id: cashier, voice: m}]
   vocab: [fr.v.je-voudrais, fr.v.petit, fr.v.grand, fr.v.la-carte-bancaire, fr.v.desole]

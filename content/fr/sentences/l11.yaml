@@ -1,0 +1,44 @@
+# Level 11 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.qu-est-ce-que-tu-fais-dans-la-vie, text: "Qu'est-ce que tu fais dans la vie ?", alt: ["Tu fais quoi dans la vie ?"]}
+- {id: fr.s.je-suis-infirmiere, text: "Je suis infirmière.", alt: ["Je suis infirmier."]}
+- {id: fr.s.il-est-vendeur-dans-un-magasin, text: "Il est vendeur dans un magasin."}
+- {id: fr.s.ma-mere-est-professeure, text: "Ma mère est professeure.", alt: ["Ma mère est professeur."]}
+- {id: fr.s.mon-frere-est-ingenieur, text: "Mon frère est ingénieur."}
+- {id: fr.s.je-suis-etudiant, text: "Je suis étudiant.", alt: ["Je suis étudiante."]}
+- {id: fr.s.je-travaille-dans-un-bureau, text: "Je travaille dans un bureau."}
+- {id: fr.s.je-travaille-pour-une-grande-entreprise, text: "Je travaille pour une grande entreprise."}
+- {id: fr.s.mon-chef-est-sympa, text: "Mon chef est sympa.", alt: ["Mon chef est très sympa."]}
+- {id: fr.s.je-travaille-a-temps-partiel, text: "Je travaille à temps partiel."}
+- {id: fr.s.elle-travaille-a-plein-temps, text: "Elle travaille à plein temps."}
+- {id: fr.s.vous-etes-le-nouveau-collegue, text: "Vous êtes le nouveau collègue ?", alt: ["Vous êtes la nouvelle collègue ?", "C'est vous, le nouveau collègue ?"]}
+- {id: fr.s.bienvenue-dans-l-equipe, text: "Bienvenue dans l'équipe !", alt: ["Bienvenue dans l'équipe."]}
+- {id: fr.s.vous-venez-d-ou, text: "Vous venez d'où ?", alt: ["D'où venez-vous ?", "Tu viens d'où ?"]}
+- {id: fr.s.je-viens-de-lyon, text: "Je viens de Lyon."}
+- {id: fr.s.on-se-tutoie, text: "On se tutoie ?", alt: ["On se dit tu ?"]}
+- {id: fr.s.tu-viens-dejeuner-avec-nous, text: "Tu viens déjeuner avec nous ?", alt: ["Tu viens manger avec nous ?"]}
+- {id: fr.s.on-mange-a-la-cantine, text: "On mange à la cantine."}
+- {id: fr.s.on-fait-une-pause, text: "On fait une pause ?"}
+- {id: fr.s.ici-tout-le-monde-se-dit-tu, text: "Ici, tout le monde se dit tu.", alt: ["Ici, tout le monde se tutoie."]}
+- {id: fr.s.on-dejeune-ensemble-demain, text: "On déjeune ensemble demain ?"}
+- {id: fr.s.j-ai-un-entretien-demain, text: "J'ai un entretien demain.", alt: ["Demain, j'ai un entretien."]}
+- {id: fr.s.j-ai-deux-ans-d-experience-dans-la-vente, text: "J'ai deux ans d'expérience dans la vente.", alt: ["J'ai 2 ans d'expérience dans la vente."]}
+- {id: fr.s.j-ai-travaille-comme-serveur-pendant-trois-ans, text: "J'ai travaillé comme serveur pendant trois ans.", alt: ["J'ai travaillé comme serveuse pendant trois ans.", "J'ai travaillé comme serveur pendant 3 ans."]}
+- {id: fr.s.quelles-langues-parlez-vous, text: "Quelles langues parlez-vous ?", alt: ["Vous parlez quelles langues ?"]}
+- {id: fr.s.je-parle-trois-langues, text: "Je parle trois langues.", alt: ["Je parle 3 langues."]}
+- {id: fr.s.vous-etes-disponible-quand, text: "Vous êtes disponible quand ?", alt: ["Quand êtes-vous disponible ?"]}
+- {id: fr.s.je-suis-disponible-tout-de-suite, text: "Je suis disponible tout de suite."}
+- {id: fr.s.je-peux-commencer-a-partir-de-lundi, text: "Je peux commencer à partir de lundi.", alt: ["Je peux commencer lundi."]}
+- {id: fr.s.j-apprends-vite, text: "J'apprends vite."}
+- {id: fr.s.voici-mon-cv, text: "Voici mon CV."}
+- {id: fr.s.je-peux-parler-a-madame-durand, text: "Je peux parler à Madame Durand ?", alt: ["Est-ce que je peux parler à Madame Durand ?"]}
+- {id: fr.s.elle-est-occupee, text: "Elle est occupée."}
+- {id: fr.s.il-est-absent-aujourd-hui, text: "Il est absent aujourd'hui."}
+- {id: fr.s.vous-voulez-laisser-un-message, text: "Vous voulez laisser un message ?", alt: ["Voulez-vous laisser un message ?"]}
+- {id: fr.s.vous-pouvez-me-rappeler-demain, text: "Vous pouvez me rappeler demain ?", alt: ["Est-ce que vous pouvez me rappeler demain ?"]}
+- {id: fr.s.tu-veux-un-cafe, text: "Tu veux un café ?"}
+- {id: fr.s.mon-ordinateur-ne-marche-pas, text: "Mon ordinateur ne marche pas."}
+- {id: fr.s.l-imprimante-est-en-panne, text: "L'imprimante est en panne."}
+- {id: fr.s.j-ai-oublie-mon-mot-de-passe, text: "J'ai oublié mon mot de passe."}
+- {id: fr.s.tu-peux-m-aider, text: "Tu peux m'aider ?", alt: ["Est-ce que tu peux m'aider ?"]}
+- {id: fr.s.j-aime-mon-travail, text: "J'aime mon travail.", alt: ["J'aime beaucoup mon travail."]}
+- {id: fr.s.je-vous-appelle-demain, text: "Je vous appelle demain.", alt: ["Je vous rappelle demain."]}

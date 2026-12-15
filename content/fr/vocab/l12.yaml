@@ -1,0 +1,44 @@
+# Level 12: cancelled trains, lost and stolen things, describing them, emergencies. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.annule, text: annulé, pos: adjective, ipa: a.ny.le, syllables: [a, nnu, lé], stress: 2, emoji: "❌", feminine: annulée, feminine_ipa: a.ny.le, examples: [fr.s.le-train-pour-lyon-est-annule]}
+- {id: fr.v.le-quai, text: le quai, pos: noun, gender: m, plural: les quais, ipa: lə.ke, syllables: [le, quai], stress: 1, emoji: "🚉", examples: [fr.s.le-prochain-part-a-onze-heures-trente-quai-quatre]}
+- {id: fr.v.prochain, text: prochain, pos: adjective, ipa: pʁɔ.ʃɛ̃, syllables: [pro, chain], stress: 1, emoji: "⏭️", feminine: prochaine, feminine_ipa: pʁɔ.ʃɛn, examples: [fr.s.a-quelle-heure-part-le-prochain-train]}
+- {id: fr.v.malheureusement, text: malheureusement, pos: adverb, ipa: ma.lø.ʁøz.mɑ̃, syllables: [mal, heu, reuse, ment], stress: 3, emoji: "😞", examples: [fr.s.malheureusement-il-est-annule]}
+- {id: fr.v.valable, text: valable, pos: adjective, ipa: va.labl, syllables: [va, lable], stress: 1, emoji: "✅", examples: [fr.s.mon-billet-est-valable-pour-ce-train]}
+- {id: fr.v.l-information, text: l'information, pos: noun, gender: f, plural: les informations, ipa: lɛ̃.fɔʁ.ma.sjɔ̃, syllables: [l'in, for, ma, tion], stress: 3, emoji: "ℹ️", examples: [fr.s.merci-pour-l-information]}
+- {id: fr.v.a-cause-de, text: à cause de, pos: expression, ipa: a.koz.də, syllables: [à, cause, de], stress: 1, examples: [fr.s.le-train-est-annule-a-cause-d-une-greve], related: [fr.v.parce-que]}
+- {id: fr.v.parce-que, text: parce que, pos: conjunction, ipa: paʁs.kə, syllables: [parce, que], stress: 0, examples: [fr.s.je-suis-en-retard-parce-que-le-train-est-annule], related: [fr.v.a-cause-de]}
+- {id: fr.v.la-greve, text: la grève, pos: noun, gender: f, plural: les grèves, ipa: la.ɡʁɛv, syllables: [la, grève], stress: 1, emoji: "🪧", examples: [fr.s.le-train-est-annule-a-cause-d-une-greve]}
+- {id: fr.v.technique, text: technique, pos: adjective, ipa: tɛk.nik, syllables: [tech, nique], stress: 1, emoji: "⚙️", examples: [fr.s.il-y-a-un-probleme-technique]}
+- {id: fr.v.la-correspondance, text: la correspondance, pos: noun, gender: f, plural: les correspondances, ipa: la.kɔ.ʁɛs.pɔ̃.dɑ̃s, syllables: [la, co, rres, pon, dance], stress: 4, emoji: "🔀", examples: [fr.s.j-ai-rate-ma-correspondance]}
+- {id: fr.v.rater, text: rater, pos: verb, ipa: ʁa.te, syllables: [ra, ter], stress: 1, emoji: "🏃", examples: [fr.s.j-ai-rate-ma-correspondance]}
+- {id: fr.v.le-portefeuille, text: le portefeuille, pos: noun, gender: m, plural: les portefeuilles, ipa: lə.pɔʁ.tə.fœj, syllables: [le, por, te, feuille], stress: 3, emoji: "👛", examples: [fr.s.j-ai-perdu-mon-portefeuille]}
+- {id: fr.v.j-ai-perdu, text: j'ai perdu, pos: expression, ipa: ʒe.pɛʁ.dy, syllables: [j'ai, per, du], stress: 2, emoji: "🔍", examples: [fr.s.j-ai-perdu-mon-portefeuille, fr.s.j-ai-perdu-mon-passeport], related: [fr.v.je-suis-perdu]}
+- {id: fr.v.voler, text: voler, pos: verb, ipa: vɔ.le, syllables: [vo, ler], stress: 1, emoji: "🦹", examples: [fr.s.on-m-a-vole-mon-portefeuille], related: [fr.v.le-vol]}
+- {id: fr.v.le-vol, text: le vol, pos: noun, gender: m, plural: les vols, ipa: lə.vɔl, syllables: [le, vol], stress: 1, emoji: "🚨", examples: [fr.s.je-voudrais-declarer-un-vol], related: [fr.v.voler]}
+- {id: fr.v.le-commissariat, text: le commissariat, pos: noun, gender: m, plural: les commissariats, ipa: lə.kɔ.mi.sa.ʁja, syllables: [le, co, mi, ssa, riat], stress: 4, emoji: "🚓", examples: [fr.s.ou-est-le-commissariat]}
+- {id: fr.v.declarer, text: déclarer, pos: verb, ipa: de.kla.ʁe, syllables: [dé, cla, rer], stress: 2, emoji: "📋", examples: [fr.s.je-voudrais-declarer-un-vol]}
+- {id: fr.v.c-est-arrive, text: c'est arrivé, pos: expression, ipa: sɛ.ta.ʁi.ve, syllables: [c'est, a, rri, vé], stress: 3, emoji: "❗", examples: [fr.s.ou-et-quand-est-ce-que-c-est-arrive]}
+- {id: fr.v.vers, text: vers, pos: preposition, ipa: vɛʁ, syllables: [vers], stress: 0, examples: [fr.s.vers-dix-huit-heures]}
+- {id: fr.v.le-sac, text: le sac, pos: noun, gender: m, plural: les sacs, ipa: lə.sak, syllables: [le, sac], stress: 1, emoji: "👜", examples: [fr.s.c-est-un-vieux-sac-marron]}
+- {id: fr.v.dedans, text: dedans, pos: adverb, ipa: də.dɑ̃, syllables: [de, dans], stress: 1, emoji: "📦", examples: [fr.s.qu-est-ce-qu-il-y-a-dedans]}
+- {id: fr.v.le-permis, text: le permis, pos: noun, gender: m, ipa: lə.pɛʁ.mi, syllables: [le, per, mis], stress: 2, emoji: "🪪", examples: [fr.s.il-y-a-ma-carte-bancaire-et-mon-permis]}
+- {id: fr.v.il-est-comment, text: il est comment, pos: expression, ipa: i.lɛ.kɔ.mɑ̃, syllables: [il, est, co, mment], stress: 3, emoji: "🔎", examples: [fr.s.il-est-comment-votre-portefeuille]}
+- {id: fr.v.en-cuir, text: en cuir, pos: expression, ipa: ɑ̃.kɥiʁ, syllables: [en, cuir], stress: 1, emoji: "🧳", examples: [fr.s.il-est-noir-en-cuir]}
+- {id: fr.v.la-carte-d-identite, text: la carte d'identité, pos: noun, gender: f, plural: les cartes d'identité, ipa: la.kaʁt.di.dɑ̃.ti.te, syllables: [la, carte, d'i, den, ti, té], stress: 5, emoji: "🪪", examples: [fr.s.dedans-il-y-a-ma-carte-d-identite]}
+- {id: fr.v.le-passeport, text: le passeport, pos: noun, gender: m, plural: les passeports, ipa: lə.pas.pɔʁ, syllables: [le, pass, port], stress: 2, emoji: "🛂", examples: [fr.s.j-ai-perdu-mon-passeport]}
+- {id: fr.v.vieux, text: vieux, pos: adjective, ipa: vjø, syllables: [vieux], stress: 0, emoji: "👴", feminine: vieille, feminine_ipa: vjɛj, examples: [fr.s.c-est-un-vieux-sac-marron]}
+- {id: fr.v.bloquer, text: bloquer, pos: verb, ipa: blɔ.ke, syllables: [blo, quer], stress: 1, emoji: "🔒", examples: [fr.s.il-faut-bloquer-la-carte-tout-de-suite]}
+- {id: fr.v.faire-opposition, text: faire opposition, pos: expression, ipa: fɛʁ.ɔ.pɔ.zi.sjɔ̃, syllables: [faire, o, ppo, si, tion], stress: 4, emoji: "🛑", examples: [fr.s.vous-avez-fait-opposition-sur-votre-carte]}
+- {id: fr.v.retrouver, text: retrouver, pos: verb, ipa: ʁə.tʁu.ve, syllables: [re, trou, ver], stress: 2, emoji: "🔍", examples: [fr.s.on-vous-appelle-si-on-le-retrouve]}
+- {id: fr.v.pas-encore, text: pas encore, pos: expression, ipa: pa.zɑ̃.kɔʁ, syllables: [pas, en, core], stress: 2, emoji: "⏳", examples: [fr.s.non-pas-encore]}
+- {id: fr.v.si, text: si, pos: conjunction, ipa: si, syllables: [si], stress: 0, examples: [fr.s.on-vous-appelle-si-on-le-retrouve]}
+- {id: fr.v.au-secours, text: au secours, pos: interjection, ipa: o.sə.kuʁ, syllables: [au, se, cours], stress: 2, emoji: "🆘", examples: [fr.s.au-secours]}
+- {id: fr.v.une-urgence, text: une urgence, pos: noun, gender: f, plural: des urgences, ipa: y.nyʁ.ʒɑ̃s, syllables: [une, ur, gence], stress: 2, emoji: "🚨", examples: [fr.s.c-est-une-urgence]}
+- {id: fr.v.une-ambulance, text: une ambulance, pos: noun, gender: f, plural: des ambulances, ipa: y.nɑ̃.by.lɑ̃s, syllables: [une, am, bu, lance], stress: 3, emoji: "🚑", examples: [fr.s.appelez-une-ambulance]}
+- {id: fr.v.les-pompiers, text: les pompiers, pos: noun, gender: m, ipa: le.pɔ̃.pje, syllables: [les, pom, piers], stress: 2, emoji: "🚒", examples: [fr.s.le-numero-des-pompiers-c-est-le-dix-huit]}
+- {id: fr.v.la-police, text: la police, pos: noun, gender: f, ipa: la.pɔ.lis, syllables: [la, po, lice], stress: 2, emoji: "👮", examples: [fr.s.appelez-la-police]}
+- {id: fr.v.blesse, text: blessé, pos: adjective, ipa: blɛ.se, syllables: [ble, ssé], stress: 1, emoji: "🩹", feminine: blessée, feminine_ipa: blɛ.se, examples: [fr.s.elle-est-blessee]}
+- {id: fr.v.il-est-tombe, text: il est tombé, pos: expression, ipa: i.lɛ.tɔ̃.be, syllables: [il, est, tom, bé], stress: 3, emoji: "🤕", examples: [fr.s.il-est-tombe-dans-l-escalier]}
+- {id: fr.v.bouger, text: bouger, pos: verb, ipa: bu.ʒe, syllables: [bou, ger], stress: 1, emoji: "🚶", examples: [fr.s.ne-bougez-pas]}
+- {id: fr.v.respirer, text: respirer, pos: verb, ipa: ʁɛs.pi.ʁe, syllables: [res, pi, rer], stress: 2, emoji: "🫁", examples: [fr.s.respirez-lentement]}
+- {id: fr.v.calme, text: calme, pos: adjective, ipa: kalm, syllables: [calme], stress: 0, emoji: "😌", examples: [fr.s.restez-calme]}

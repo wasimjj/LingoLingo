@@ -1,0 +1,5 @@
+# Level 9 grammar topics. Drafted by AI: not yet reviewed.
+- {id: fr.g.pour-duration, cefr: A2.1, examples: [fr.s.pour-deux-nuits-s-il-vous-plait, fr.s.pour-combien-de-nuits, fr.s.je-voudrais-reserver-une-chambre]}
+- {id: fr.g.ordinals, cefr: A2.1, examples: [fr.s.votre-chambre-est-au-premier-etage, fr.s.ma-chambre-est-au-troisieme-etage, fr.s.c-est-au-deuxieme-etage-je-prends-l-escalier]}
+- {id: fr.g.dans-time, cefr: A2.2, examples: [fr.s.on-arrive-dans-combien-de-temps, fr.s.quelqu-un-monte-dans-dix-minutes, fr.s.environ-vingt-minutes]}
+- {id: fr.g.object-pronouns-me, cefr: A2.2, examples: [fr.s.vous-pouvez-m-apporter-des-serviettes, fr.s.vous-pouvez-me-reveiller-a-sept-heures]}

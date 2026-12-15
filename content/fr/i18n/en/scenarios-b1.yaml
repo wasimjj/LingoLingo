@@ -1,0 +1,103 @@
+# English for the B1 conversations (Levels 15-20). Drafted by AI: not yet reviewed.
+fr.sc.old-friend:
+  title: Catching up with an old friend
+  description: Remember your childhood together and arrange a coffee.
+  context: In the street, someone recognises you. You grew up in the same street.
+  characters: {friend: "Your childhood friend"}
+  objectives: {remember: "Remember what you used to do", school: "Say which school you went to", now: "Say what you do now", coffee: "Answer the invitation"}
+  turns:
+    t1: "Well I never! You used to live in my street when we were little!"
+    t2: "That's right! And which school did you go to?"
+    t3: "And what do you do now?"
+    t4: "Shall we get a coffee and talk about the good old days?"
+    end: "Great! I know a little café right here."
+  hints:
+    t1: "Remember something: \"On jouait au foot tous les samedis.\""
+    t2: "Say \"J'allais à l'école…\" and the name."
+    t3: "Say what you do now, and maybe what you did before: \"…mais avant, j'étais…\""
+    t4: "Accept: \"Oui, avec plaisir !\""
+  review_note: 'Imparfait for what used to happen: on jouait, j''allais, j''étais.'
+fr.sc.choose-phone:
+  title: Choosing a phone
+  description: Compare two phones in a shop and decide.
+  context: You are in a phone shop. Two models are on the table in front of you.
+  characters: {assistant: "The shop assistant"}
+  objectives: {difference: "Ask about the difference", price: "Ask about the price", choose: "Say which one you prefer", decide: "Decide"}
+  turns:
+    t1: "Hello! Are you looking for a new phone?"
+    t2: "This one is bigger and the camera is better."
+    t3: "Yes, a hundred euros more. But the battery lasts just as long."
+    t4: "Almost. For normal use, it's perfect."
+    end: "Very good. You can pay at the till."
+  hints:
+    t1: "Ask: \"Quelle est la différence entre ces deux modèles ?\""
+    t2: "Ask if it is more expensive: \"Il est plus cher ?\""
+    t3: "Say which you prefer: \"Je préfère le moins cher. Il est aussi rapide ?\""
+    t4: "Decide: \"Parfait, je le prends.\" or \"J'hésite encore.\""
+  review_note: 'Comparing: plus cher, moins cher, aussi rapide, meilleur.'
+fr.sc.plan-trip:
+  title: Planning a trip with a friend
+  description: Decide where to go, how to travel and where to sleep.
+  context: You are having a coffee with a friend. You want to go away together this summer.
+  characters: {friend: "Your friend"}
+  objectives: {where: "Say where you'll go", how: "Choose the train or the car", sleep: "Say where you'll sleep"}
+  turns:
+    t1: "So, where are we going this summer?"
+    t2: "Good idea! Will we take the train or the car?"
+    t3: "And where will we sleep?"
+    end: "Perfect. I'll call you tomorrow about the tickets."
+  hints:
+    t1: "Say \"On ira en…\" and a place."
+    t2: "Choose: \"On prendra le train.\" Say why if you can."
+    t3: "Say \"Je réserverai un petit hôtel…\""
+  review_note: 'The future: on ira, on prendra, je réserverai, il fera.'
+fr.sc.rent-flat:
+  title: Visiting a flat to rent
+  description: Ask about the rent, ask to see the flat, and find out which documents you need.
+  context: You have come to see a flat to rent. The landlady opens the door.
+  characters: {landlady: "The landlady"}
+  objectives: {rent: "Ask how much the rent is", visit: "Ask to see the flat", documents: "Ask which documents are needed"}
+  turns:
+    t1: "Hello, are you here about the flat?"
+    t2: "Eight hundred euros a month, bills included."
+    t3: "Of course. You could move in on the first of March."
+    end: "ID and your last three payslips."
+  hints:
+    t1: "Ask politely: \"Je voudrais savoir combien coûte le loyer.\""
+    t2: "Ask: \"Est-ce qu'il serait possible de le visiter aujourd'hui ?\""
+    t3: "Say it's perfect and ask: \"Quels documents faudrait-il ?\""
+  review_note: 'Polite requests with the conditionnel: je voudrais, ce serait, il faudrait.'
+fr.sc.post-office:
+  title: Sending a parcel at the post office
+  description: Send a parcel abroad and answer the clerk's questions.
+  context: You are at the post office counter with a parcel for your family in Morocco.
+  characters: {clerk: "The post office clerk"}
+  objectives: {send: "Say what you want to send and where", often: "Say how often you send parcels", inside: "Say if anything is fragile"}
+  turns:
+    t1: "Hello, is it to send something?"
+    t2: "Do you often send parcels there?"
+    t3: "Is there anything fragile inside?"
+    end: "Very good. It'll arrive in about five days."
+  hints:
+    t1: "Say \"Je voudrais envoyer ce colis au Maroc.\""
+    t2: "Use en: \"J'en envoie un tous les mois.\""
+    t3: "Say \"Non, il n'y en a pas. Ce sont des vêtements.\""
+  review_note: 'y for places, en for amounts: j''en envoie un, il n''y en a pas.'
+fr.sc.talk-film:
+  title: Talking about a film
+  description: Tell a friend about a film you saw, give your opinion and react to theirs.
+  context: You saw a film yesterday. Your friend saw it too and wants to know what you thought.
+  characters: {friend: "Your friend"}
+  objectives: {story: "Say what the film is about", opinion: "Give your opinion", react: "Agree or disagree", next: "Answer the invitation"}
+  turns:
+    t1: "So, did you like the film you saw yesterday?"
+    t2: "Really? And what did you think of it?"
+    t3: "I don't agree, I found the ending very beautiful!"
+    t4: "Shall we go and see the next film together?"
+    end: "Great! I'll choose the film this time."
+  hints:
+    t1: "Say \"C'est l'histoire d'une femme qui…\""
+    t2: "Start with \"Je pense que…\" or \"À mon avis…\""
+    t3: "Agree: \"C'est vrai…\" or disagree: \"Je ne suis pas d'accord…\""
+    t4: "Accept: \"Oui, avec plaisir !\""
+  review_note: 'qui and que join ideas; je pense que, à mon avis give your opinion.'

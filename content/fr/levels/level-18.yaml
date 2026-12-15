@@ -1,0 +1,43 @@
+id: fr.l18
+ordinal: 18
+stage: 2
+cefr: B1.1
+units:
+  - id: fr.l18.u1
+    grammar: [fr.g.conditionnel-politeness]
+    lessons:
+      - {id: fr.l18.u1.k1, kind: learn, vocab: [fr.v.j-aimerais, fr.v.un-renseignement, fr.v.pourriez-vous, fr.v.auriez-vous, fr.v.un-stylo],
+         sentences: [fr.s.j-aimerais-un-renseignement-s-il-vous-plait, fr.s.pourriez-vous-m-aider, fr.s.pourriez-vous-parler-plus-lentement, fr.s.auriez-vous-un-stylo]}
+      - {id: fr.l18.u1.k2, kind: learn, vocab: [fr.v.savoir, fr.v.fermer, fr.v.ce-serait, fr.v.ca-vous-derangerait, fr.v.la-fenetre],
+         sentences: [fr.s.je-voudrais-savoir-a-quelle-heure-ca-ferme, fr.s.ce-serait-possible-demain, fr.s.ca-vous-derangerait-de-fermer-la-fenetre, fr.s.ce-serait-gentil]}
+      - {id: fr.l18.u1.k3, kind: listening}
+      - {id: fr.l18.u1.k4, kind: checkpoint}
+  - id: fr.l18.u2
+    grammar: [fr.g.conditionnel-advice]
+    lessons:
+      - {id: fr.l18.u2.k1, kind: learn, vocab: [fr.v.on-pourrait, fr.v.le-reve, fr.v.tu-devrais, fr.v.a-ta-place],
+         sentences: [fr.s.on-pourrait-aller-au-cinema, fr.s.mon-reve-ce-serait-d-habiter-a-paris, fr.s.tu-devrais-te-reposer, fr.s.a-ta-place-je-prendrais-le-train]}
+      - {id: fr.l18.u2.k2, kind: learn, vocab: [fr.v.il-faudrait, fr.v.le-conseil, fr.v.je-ferais],
+         sentences: [fr.s.il-faudrait-partir-tot, fr.s.tu-as-un-conseil, fr.s.qu-est-ce-que-tu-ferais-a-ma-place]}
+      - {id: fr.l18.u2.k3, kind: speaking, sentences: [fr.s.pourriez-vous-m-aider, fr.s.j-aimerais-un-renseignement-s-il-vous-plait, fr.s.tu-devrais-te-reposer, fr.s.a-ta-place-je-prendrais-le-train]}
+      - {id: fr.l18.u2.k4, kind: checkpoint}
+  - id: fr.l18.u3
+    grammar: [fr.g.si-imparfait-conditionnel]
+    lessons:
+      - {id: fr.l18.u3.k1, kind: learn, vocab: [fr.v.si-j-avais, fr.v.si-j-etais, fr.v.je-voyagerais, fr.v.riche, fr.v.j-irais],
+         sentences: [fr.s.si-j-avais-le-temps-je-voyagerais-plus, fr.s.si-j-etais-riche-j-acheterais-une-grande-maison, fr.s.si-j-avais-une-voiture-j-irais-a-la-campagne]}
+      - {id: fr.l18.u3.k2, kind: learn, vocab: [fr.v.lumineux, fr.v.meuble, fr.v.le-balcon, fr.v.la-piece],
+         sentences: [fr.s.l-appartement-est-tres-lumineux, fr.s.il-est-meuble, fr.s.il-y-a-un-balcon, fr.s.il-y-a-combien-de-pieces]}
+      - {id: fr.l18.u3.k3, kind: review}
+      - {id: fr.l18.u3.k4, kind: checkpoint}
+  - id: fr.l18.u4
+    grammar: [fr.g.hundreds]
+    lessons:
+      - {id: fr.l18.u4.k1, kind: learn, vocab: [fr.v.le-loyer, fr.v.les-charges, fr.v.huit-cents, fr.v.emmenager, fr.v.le-premier],
+         sentences: [fr.s.vous-venez-pour-l-appartement, fr.s.je-voudrais-savoir-combien-coute-le-loyer, fr.s.huit-cents-euros-par-mois-charges-comprises, fr.s.est-ce-qu-il-serait-possible-de-le-visiter-aujourd-hui, fr.s.vous-pourriez-emmenager-le-premier-mars]}
+      - {id: fr.l18.u4.k2, kind: learn, vocab: [fr.v.la-piece-d-identite, fr.v.le-bulletin-de-salaire, fr.v.dernier],
+         sentences: [fr.s.ce-serait-parfait-quels-documents-faudrait-il, fr.s.une-piece-d-identite-et-vos-trois-derniers-bulletins-de-salaire]}
+      - {id: fr.l18.u4.k3, kind: speaking, sentences: [fr.s.je-voudrais-savoir-combien-coute-le-loyer, fr.s.est-ce-qu-il-serait-possible-de-le-visiter-aujourd-hui, fr.s.ce-serait-parfait-quels-documents-faudrait-il, fr.s.si-j-avais-le-temps-je-voyagerais-plus]}
+      - {id: fr.l18.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

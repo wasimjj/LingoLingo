@@ -1,0 +1,42 @@
+# Level 10: returning things, problems in a hotel room, complaints at a restaurant, solutions. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.rendre, text: rendre, pos: verb, ipa: ʁɑ̃dʁ, syllables: [rendre], stress: 0, emoji: "↩️", examples: [fr.s.je-voudrais-rendre-ce-pantalon]}
+- {id: fr.v.echanger, text: échanger, pos: verb, ipa: e.ʃɑ̃.ʒe, syllables: [é, chan, ger], stress: 2, emoji: "🔄", examples: [fr.s.je-voudrais-echanger-cet-article], related: [fr.v.un-echange]}
+- {id: fr.v.un-echange, text: un échange, pos: noun, gender: m, plural: des échanges, ipa: œ̃.ne.ʃɑ̃ʒ, syllables: [un, é, change], stress: 2, emoji: "🔄", examples: [fr.s.sans-ticket-je-peux-seulement-faire-un-echange], related: [fr.v.echanger]}
+- {id: fr.v.un-remboursement, text: un remboursement, pos: noun, gender: m, plural: des remboursements, ipa: œ̃.ʁɑ̃.buʁ.sə.mɑ̃, syllables: [un, rem, bour, se, ment], stress: 4, emoji: "💶", examples: [fr.s.je-voudrais-un-remboursement-s-il-vous-plait], related: [fr.v.rembourser]}
+- {id: fr.v.le-ticket-de-caisse, text: le ticket de caisse, pos: noun, gender: m, plural: les tickets de caisse, ipa: lə.ti.kɛ.də.kɛs, syllables: [le, ti, cket, de, caisse], stress: 4, emoji: "🧾", examples: [fr.s.vous-avez-le-ticket-de-caisse]}
+- {id: fr.v.l-article, text: l'article, pos: noun, gender: m, plural: les articles, ipa: laʁ.tikl, syllables: [l'ar, ticle], stress: 1, emoji: "🏷️", examples: [fr.s.je-voudrais-echanger-cet-article]}
+- {id: fr.v.seulement, text: seulement, pos: adverb, ipa: sœl.mɑ̃, syllables: [seule, ment], stress: 1, examples: [fr.s.sans-ticket-je-peux-seulement-faire-un-echange]}
+- {id: fr.v.un-trou, text: un trou, pos: noun, gender: m, plural: des trous, ipa: œ̃.tʁu, syllables: [un, trou], stress: 1, emoji: "🕳️", examples: [fr.s.il-y-a-un-trou]}
+- {id: fr.v.abime, text: abîmé, pos: adjective, ipa: a.bi.me, syllables: [a, bî, mé], stress: 2, emoji: "💔", feminine: abîmée, feminine_ipa: a.bi.me, examples: [fr.s.le-pull-est-abime]}
+- {id: fr.v.la-bonne-taille, text: la bonne taille, pos: expression, ipa: la.bɔn.taj, syllables: [la, bonne, taille], stress: 2, emoji: "📏", examples: [fr.s.ce-n-est-pas-la-bonne-taille]}
+- {id: fr.v.ca-me-va, text: ça me va, pos: expression, ipa: sa.mə.va, syllables: [ça, me, va], stress: 2, emoji: "👌", examples: [fr.s.oui-ca-me-va]}
+- {id: fr.v.un-souci, text: un souci, pos: noun, gender: m, plural: des soucis, ipa: œ̃.su.si, syllables: [un, sou, ci], stress: 2, emoji: "😟", examples: [fr.s.il-y-a-un-souci], related: [fr.v.un-probleme]}
+- {id: fr.v.un-probleme, text: un problème, pos: noun, gender: m, plural: des problèmes, ipa: œ̃.pʁɔ.blɛm, syllables: [un, pro, blème], stress: 2, emoji: "⚠️", examples: [fr.s.il-y-a-un-probleme-dans-ma-chambre], related: [fr.v.un-souci]}
+- {id: fr.v.le-chauffage, text: le chauffage, pos: noun, gender: m, ipa: lə.ʃo.faʒ, syllables: [le, chau, ffage], stress: 2, emoji: "🔥", examples: [fr.s.le-chauffage-est-en-panne]}
+- {id: fr.v.en-panne, text: en panne, pos: expression, ipa: ɑ̃.pan, syllables: [en, panne], stress: 1, emoji: "🛠️", examples: [fr.s.le-chauffage-est-en-panne]}
+- {id: fr.v.l-eau-chaude, text: l'eau chaude, pos: noun, gender: f, ipa: lo.ʃod, syllables: [l'eau, chaude], stress: 1, emoji: "♨️", examples: [fr.s.il-n-y-a-plus-d-eau-chaude], related: [fr.v.l-eau]}
+- {id: fr.v.le-bruit, text: le bruit, pos: noun, gender: m, plural: les bruits, ipa: lə.bʁɥi, syllables: [le, bruit], stress: 1, emoji: "🔊", examples: [fr.s.il-y-a-beaucoup-de-bruit], related: [fr.v.bruyant]}
+- {id: fr.v.bruyant, text: bruyant, pos: adjective, ipa: bʁɥi.jɑ̃, syllables: [bru, yant], stress: 1, emoji: "📢", feminine: bruyante, feminine_ipa: bʁɥi.jɑ̃t, examples: [fr.s.la-chambre-est-tres-bruyante], related: [fr.v.le-bruit]}
+- {id: fr.v.casse, text: cassé, pos: adjective, ipa: ka.se, syllables: [ca, ssé], stress: 1, emoji: "🔨", feminine: cassée, feminine_ipa: ka.se, examples: [fr.s.la-tele-est-cassee]}
+- {id: fr.v.reparer, text: réparer, pos: verb, ipa: ʁe.pa.ʁe, syllables: [ré, pa, rer], stress: 2, emoji: "🔧", examples: [fr.s.vous-pouvez-la-reparer-aujourd-hui]}
+- {id: fr.v.je-ne-peux-pas, text: je ne peux pas, pos: expression, ipa: ʒə.nə.pø.pa, syllables: [je, ne, peux, pas], stress: 3, emoji: "🙅", examples: [fr.s.je-ne-peux-pas-dormir], related: [fr.v.je-peux]}
+- {id: fr.v.le-plat, text: le plat, pos: noun, gender: m, plural: les plats, ipa: lə.pla, syllables: [le, plat], stress: 1, emoji: "🍲", examples: [fr.s.excusez-moi-mon-plat-est-froid]}
+- {id: fr.v.froid, text: froid, pos: adjective, ipa: fʁwa, syllables: [froid], stress: 0, emoji: "🧊", feminine: froide, feminine_ipa: fʁwad, examples: [fr.s.excusez-moi-mon-plat-est-froid]}
+- {id: fr.v.sale, text: sale, pos: adjective, ipa: sal, syllables: [sale], stress: 0, emoji: "🦠", examples: [fr.s.ce-verre-est-sale]}
+- {id: fr.v.le-verre, text: le verre, pos: noun, gender: m, plural: les verres, ipa: lə.vɛʁ, syllables: [le, verre], stress: 1, emoji: "🥛", examples: [fr.s.ce-verre-est-sale, fr.s.vous-pouvez-changer-ce-verre]}
+- {id: fr.v.la-fourchette, text: la fourchette, pos: noun, gender: f, plural: les fourchettes, ipa: la.fuʁ.ʃɛt, syllables: [la, four, chette], stress: 2, emoji: "🍴", examples: [fr.s.il-manque-une-fourchette]}
+- {id: fr.v.il-manque, text: il manque, pos: expression, ipa: il.mɑ̃k, syllables: [il, manque], stress: 1, emoji: "❓", examples: [fr.s.il-manque-une-fourchette]}
+- {id: fr.v.attendre, text: attendre, pos: verb, ipa: a.tɑ̃dʁ, syllables: [a, ttendre], stress: 1, emoji: "⏳", examples: [fr.s.nous-avons-attendu-trente-minutes]}
+- {id: fr.v.oublier, text: oublier, pos: verb, ipa: u.bli.je, syllables: [ou, bli, er], stress: 2, emoji: "🤦", examples: [fr.s.vous-avez-oublie-mon-cafe]}
+- {id: fr.v.changer, text: changer, pos: verb, ipa: ʃɑ̃.ʒe, syllables: [chan, ger], stress: 1, emoji: "🔁", examples: [fr.s.vous-pouvez-changer-ce-verre, fr.s.je-voudrais-changer-de-chambre]}
+- {id: fr.v.normal, text: normal, pos: adjective, ipa: nɔʁ.mal, syllables: [nor, mal], stress: 1, examples: [fr.s.ce-n-est-pas-normal]}
+- {id: fr.v.proposer, text: proposer, pos: verb, ipa: pʁɔ.po.ze, syllables: [pro, po, ser], stress: 2, emoji: "💡", examples: [fr.s.je-peux-vous-proposer-une-autre-chambre]}
+- {id: fr.v.je-prefere, text: je préfère, pos: expression, ipa: ʒə.pʁe.fɛʁ, syllables: [je, pré, fère], stress: 2, emoji: "👍", examples: [fr.s.je-prefere-un-remboursement, fr.s.je-prefere-rester-ici]}
+- {id: fr.v.autre, text: autre, pos: adjective, ipa: otʁ, syllables: [autre], stress: 0, examples: [fr.s.je-peux-vous-proposer-une-autre-chambre]}
+- {id: fr.v.offert, text: offert, pos: adjective, ipa: ɔ.fɛʁ, syllables: [o, ffert], stress: 1, emoji: "🎁", feminine: offerte, feminine_ipa: ɔ.fɛʁt, examples: [fr.s.le-petit-dejeuner-est-offert-demain]}
+- {id: fr.v.c-est-fait, text: c'est fait, pos: expression, ipa: sɛ.fɛ, syllables: [c'est, fait], stress: 1, emoji: "✔️", examples: [fr.s.voila-c-est-fait]}
+- {id: fr.v.avec-plaisir, text: avec plaisir, pos: expression, ipa: a.vɛk.plɛ.ziʁ, syllables: [a, vec, plai, sir], stress: 3, emoji: "😊", examples: [fr.s.oui-avec-plaisir]}
+- {id: fr.v.pas-de-souci, text: pas de souci, pos: expression, ipa: pa.də.su.si, syllables: [pas, de, sou, ci], stress: 3, emoji: "👌", examples: [fr.s.pas-de-souci]}
+- {id: fr.v.le-derangement, text: le dérangement, pos: noun, gender: m, ipa: lə.de.ʁɑ̃ʒ.mɑ̃, syllables: [le, dé, range, ment], stress: 3, examples: [fr.s.desolee-pour-le-derangement]}
+- {id: fr.v.rembourser, text: rembourser, pos: verb, ipa: ʁɑ̃.buʁ.se, syllables: [rem, bour, ser], stress: 2, emoji: "💶", examples: [fr.s.nous-allons-vous-rembourser], related: [fr.v.un-remboursement]}
+- {id: fr.v.une-solution, text: une solution, pos: noun, gender: f, plural: des solutions, ipa: yn.sɔ.ly.sjɔ̃, syllables: [une, so, lu, tion], stress: 3, emoji: "💡", examples: [fr.s.il-y-a-une-solution]}

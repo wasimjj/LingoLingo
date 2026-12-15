@@ -1,0 +1,43 @@
+id: fr.l09
+ordinal: 9
+stage: 2
+cefr: A2.2
+units:
+  - id: fr.l09.u1
+    grammar: [fr.g.pour-duration]
+    lessons:
+      - {id: fr.l09.u1.k1, kind: learn, vocab: [fr.v.reserver, fr.v.la-reservation, fr.v.une-nuit, fr.v.pour, fr.v.la-chambre-double, fr.v.la-chambre-simple, fr.v.complet],
+         sentences: [fr.s.je-voudrais-reserver-une-chambre, fr.s.pour-combien-de-nuits, fr.s.pour-deux-nuits-s-il-vous-plait, fr.s.une-chambre-double-ou-une-chambre-simple, fr.s.desole-l-hotel-est-complet]}
+      - {id: fr.l09.u1.k2, kind: learn, vocab: [fr.v.au-nom-de, fr.v.compris, fr.v.le-wifi, fr.v.le-code, fr.v.la-reception],
+         sentences: [fr.s.bonsoir-j-ai-une-reservation, fr.s.c-est-au-nom-de-martin, fr.s.le-petit-dejeuner-est-compris, fr.s.quel-est-le-code-wifi, fr.s.la-reception-est-a-droite]}
+      - {id: fr.l09.u1.k3, kind: listening}
+      - {id: fr.l09.u1.k4, kind: checkpoint}
+  - id: fr.l09.u2
+    grammar: [fr.g.ordinals]
+    lessons:
+      - {id: fr.l09.u2.k1, kind: learn, vocab: [fr.v.la-cle, fr.v.l-etage, fr.v.premier, fr.v.deuxieme, fr.v.troisieme, fr.v.l-ascenseur, fr.v.l-escalier],
+         sentences: [fr.s.voici-votre-cle, fr.s.votre-chambre-est-au-premier-etage, fr.s.ma-chambre-est-au-troisieme-etage, fr.s.l-ascenseur-est-en-face-de-la-reception, fr.s.c-est-au-deuxieme-etage-je-prends-l-escalier]}
+      - {id: fr.l09.u2.k2, kind: learn, vocab: [fr.v.la-serviette, fr.v.l-oreiller, fr.v.la-douche, fr.v.j-ai-besoin-de, fr.v.ca-ne-marche-pas],
+         sentences: [fr.s.je-voudrais-des-serviettes-s-il-vous-plait, fr.s.il-n-y-a-pas-de-serviettes-dans-la-chambre, fr.s.j-ai-besoin-d-un-oreiller, fr.s.la-douche-ne-marche-pas]}
+      - {id: fr.l09.u2.k3, kind: speaking, sentences: [fr.s.votre-chambre-est-au-premier-etage, fr.s.je-voudrais-des-serviettes-s-il-vous-plait, fr.s.j-ai-besoin-d-un-oreiller, fr.s.la-douche-ne-marche-pas]}
+      - {id: fr.l09.u2.k4, kind: checkpoint}
+  - id: fr.l09.u3
+    grammar: [fr.g.dans-time]
+    lessons:
+      - {id: fr.l09.u3.k1, kind: learn, vocab: [fr.v.l-aeroport, fr.v.beaucoup, fr.v.la-circulation, fr.v.une-minute, fr.v.combien-de-temps, fr.v.environ, fr.v.vite],
+         sentences: [fr.s.a-l-aeroport-s-il-vous-plait, fr.s.il-y-a-beaucoup-de-circulation, fr.s.on-arrive-dans-combien-de-temps, fr.s.environ-vingt-minutes, fr.s.vous-pouvez-aller-vite-s-il-vous-plait]}
+      - {id: fr.l09.u3.k2, kind: learn, vocab: [fr.v.presse, fr.v.ca-fait, fr.v.la-monnaie, fr.v.garder, fr.v.le-recu],
+         sentences: [fr.s.je-suis-presse, fr.s.ca-fait-trente-euros, fr.s.je-peux-payer-par-carte, fr.s.gardez-la-monnaie, fr.s.je-voudrais-un-recu-s-il-vous-plait]}
+      - {id: fr.l09.u3.k3, kind: review}
+      - {id: fr.l09.u3.k4, kind: checkpoint}
+  - id: fr.l09.u4
+    grammar: [fr.g.object-pronouns-me]
+    lessons:
+      - {id: fr.l09.u4.k1, kind: learn, vocab: [fr.v.allo, fr.v.ici, fr.v.apporter, fr.v.quelqu-un, fr.v.monter, fr.v.reveiller],
+         sentences: [fr.s.allo-la-reception, fr.s.bonsoir-ici-la-chambre-douze, fr.s.vous-pouvez-m-apporter-des-serviettes, fr.s.quelqu-un-monte-dans-dix-minutes, fr.s.vous-pouvez-me-reveiller-a-sept-heures]}
+      - {id: fr.l09.u4.k2, kind: learn, vocab: [fr.v.la-valise, fr.v.laisser, fr.v.quitter, fr.v.avant, fr.v.bon-sejour],
+         sentences: [fr.s.il-faut-quitter-la-chambre-avant-midi, fr.s.je-peux-laisser-ma-valise-ici, fr.s.bon-sejour, fr.s.merci-pour-tout]}
+      - {id: fr.l09.u4.k3, kind: speaking, sentences: [fr.s.bonsoir-j-ai-une-reservation, fr.s.vous-pouvez-m-apporter-des-serviettes, fr.s.vous-pouvez-me-reveiller-a-sept-heures, fr.s.je-peux-laisser-ma-valise-ici]}
+      - {id: fr.l09.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

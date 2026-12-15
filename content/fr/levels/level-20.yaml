@@ -1,0 +1,43 @@
+id: fr.l20
+ordinal: 20
+stage: 2
+cefr: B1.1
+units:
+  - id: fr.l20.u1
+    grammar: [fr.g.relative-qui]
+    lessons:
+      - {id: fr.l20.u1.k1, kind: learn, vocab: [fr.v.qui, fr.v.changer-de-vie, fr.v.la-vie, fr.v.l-acteur],
+         sentences: [fr.s.c-est-l-histoire-d-une-femme-qui-change-de-vie, fr.s.c-est-un-acteur-qui-joue-tres-bien, fr.s.j-ai-un-ami-qui-habite-a-lyon]}
+      - {id: fr.l20.u1.k2, kind: learn, vocab: [fr.v.l-actrice, fr.v.connu, fr.v.faire-reflechir, fr.v.c-est-vrai],
+         sentences: [fr.s.l-actrice-qui-joue-la-mere-est-tres-connue, fr.s.c-est-vrai-c-est-une-fin-qui-fait-reflechir]}
+      - {id: fr.l20.u1.k3, kind: listening}
+      - {id: fr.l20.u1.k4, kind: checkpoint}
+  - id: fr.l20.u2
+    grammar: [fr.g.relative-que]
+    lessons:
+      - {id: fr.l20.u2.k1, kind: learn, vocab: [fr.v.que, fr.v.la-serie, fr.v.en-ce-moment, fr.v.la-chanson],
+         sentences: [fr.s.tu-as-aime-le-film-que-tu-as-vu-hier, fr.s.c-est-la-serie-que-je-regarde-en-ce-moment, fr.s.c-est-une-chanson-que-j-adore]}
+      - {id: fr.l20.u2.k2, kind: learn, vocab: [fr.v.le-roman, fr.v.conseiller, fr.v.recommander],
+         sentences: [fr.s.le-roman-que-tu-m-as-conseille-est-genial, fr.s.je-te-le-recommande]}
+      - {id: fr.l20.u2.k3, kind: speaking, sentences: [fr.s.c-est-l-histoire-d-une-femme-qui-change-de-vie, fr.s.c-est-une-chanson-que-j-adore, fr.s.c-est-la-serie-que-je-regarde-en-ce-moment, fr.s.j-ai-un-ami-qui-habite-a-lyon]}
+      - {id: fr.l20.u2.k4, kind: checkpoint}
+  - id: fr.l20.u3
+    grammar: [fr.g.giving-opinions]
+    lessons:
+      - {id: fr.l20.u3.k1, kind: learn, vocab: [fr.v.je-pense-que, fr.v.je-trouve-que, fr.v.a-mon-avis, fr.v.excellent],
+         sentences: [fr.s.a-mon-avis-c-est-trop-long, fr.s.je-trouve-que-c-est-un-peu-ennuyeux]}
+      - {id: fr.l20.u3.k2, kind: learn, vocab: [fr.v.la-fin, fr.v.triste, fr.v.emouvant],
+         sentences: [fr.s.je-pense-que-les-acteurs-etaient-excellents-mais-la-fin-etait-triste, fr.s.le-film-etait-tres-emouvant]}
+      - {id: fr.l20.u3.k3, kind: review}
+      - {id: fr.l20.u3.k4, kind: checkpoint}
+  - id: fr.l20.u4
+    grammar: [fr.g.agreeing]
+    lessons:
+      - {id: fr.l20.u4.k1, kind: learn, vocab: [fr.v.je-ne-suis-pas-d-accord, fr.v.je-suis-d-accord, fr.v.j-ai-trouve],
+         sentences: [fr.s.je-ne-suis-pas-d-accord-moi-j-ai-trouve-la-fin-tres-belle, fr.s.je-suis-d-accord-avec-toi]}
+      - {id: fr.l20.u4.k2, kind: learn, vocab: [fr.v.tu-en-as-pense, fr.v.ca-m-a-plu],
+         sentences: [fr.s.ah-oui-et-qu-est-ce-que-tu-en-as-pense, fr.s.ca-m-a-beaucoup-plu, fr.s.on-ira-voir-le-prochain-film-ensemble]}
+      - {id: fr.l20.u4.k3, kind: speaking, sentences: [fr.s.je-pense-que-les-acteurs-etaient-excellents-mais-la-fin-etait-triste, fr.s.je-ne-suis-pas-d-accord-moi-j-ai-trouve-la-fin-tres-belle, fr.s.c-est-vrai-c-est-une-fin-qui-fait-reflechir, fr.s.a-mon-avis-c-est-trop-long]}
+      - {id: fr.l20.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

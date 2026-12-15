@@ -1,0 +1,43 @@
+id: fr.l14
+ordinal: 14
+stage: 2
+cefr: A2.2
+units:
+  - id: fr.l14.u1
+    grammar: [fr.g.quantity-de]
+    lessons:
+      - {id: fr.l14.u1.k1, kind: learn, vocab: [fr.v.un-compte, fr.v.l-argent, fr.v.retirer, fr.v.le-distributeur, fr.v.un-virement],
+         sentences: [fr.s.je-voudrais-ouvrir-un-compte, fr.s.je-voudrais-retirer-de-l-argent, fr.s.le-distributeur-ne-marche-pas, fr.s.je-dois-faire-un-virement, fr.s.vous-voulez-retirer-combien]}
+      - {id: fr.l14.u1.k2, kind: learn, vocab: [fr.v.assez, fr.v.gratuit, fr.v.payant, fr.v.les-frais, fr.v.par-mois],
+         sentences: [fr.s.je-n-ai-pas-assez-d-argent, fr.s.c-est-payant, fr.s.la-carte-coute-deux-euros-par-mois, fr.s.c-est-gratuit, fr.s.il-y-a-des-frais]}
+      - {id: fr.l14.u1.k3, kind: listening}
+      - {id: fr.l14.u1.k4, kind: checkpoint}
+  - id: fr.l14.u2
+    grammar: [fr.g.object-pronoun-les]
+    lessons:
+      - {id: fr.l14.u2.k1, kind: learn, vocab: [fr.v.une-piece-d-identite, fr.v.un-justificatif-de-domicile, fr.v.une-facture, fr.v.le-formulaire, fr.v.remplir],
+         sentences: [fr.s.vous-avez-une-piece-d-identite, fr.s.il-faut-un-justificatif-de-domicile, fr.s.voici-une-facture-d-electricite, fr.s.vous-pouvez-remplir-ce-formulaire]}
+      - {id: fr.l14.u2.k2, kind: learn, vocab: [fr.v.le-contrat, fr.v.le-bail, fr.v.une-copie, fr.v.plus-tard],
+         sentences: [fr.s.je-les-apporte-demain, fr.s.j-ai-mon-bail-a-la-maison, fr.s.vous-avez-une-copie-du-contrat, fr.s.vous-pouvez-l-envoyer-plus-tard]}
+      - {id: fr.l14.u2.k3, kind: speaking, sentences: [fr.s.je-voudrais-ouvrir-un-compte, fr.s.vous-avez-une-piece-d-identite, fr.s.voici-une-facture-d-electricite, fr.s.je-les-apporte-demain]}
+      - {id: fr.l14.u2.k4, kind: checkpoint}
+  - id: fr.l14.u3
+    grammar: [fr.g.reflexive-passe-compose]
+    lessons:
+      - {id: fr.l14.u3.k1, kind: learn, vocab: [fr.v.une-application, fr.v.en-ligne, fr.v.le-site, fr.v.telecharger, fr.v.s-inscrire],
+         sentences: [fr.s.il-y-a-une-application, fr.s.on-peut-tout-faire-en-ligne, fr.s.je-me-suis-inscrit-sur-le-site, fr.s.telechargez-l-application]}
+      - {id: fr.l14.u3.k2, kind: learn, vocab: [fr.v.creer, fr.v.l-identifiant, fr.v.valider, fr.v.le-courrier],
+         sentences: [fr.s.j-ai-cree-un-compte, fr.s.quel-est-votre-identifiant, fr.s.il-faut-valider-le-paiement, fr.s.la-carte-arrive-par-courrier]}
+      - {id: fr.l14.u3.k3, kind: review}
+      - {id: fr.l14.u3.k4, kind: checkpoint}
+  - id: fr.l14.u4
+    grammar: [fr.g.quel-agreement]
+    lessons:
+      - {id: fr.l14.u4.k1, kind: learn, vocab: [fr.v.la-mairie, fr.v.le-guichet, fr.v.faire-la-queue, fr.v.le-dossier],
+         sentences: [fr.s.il-faut-prendre-rendez-vous-a-la-mairie, fr.s.allez-au-guichet-numero-trois, fr.s.il-faut-faire-la-queue, fr.s.mon-dossier-est-complet]}
+      - {id: fr.l14.u4.k2, kind: learn, vocab: [fr.v.la-date-de-naissance, fr.v.la-nationalite, fr.v.marie, fr.v.celibataire],
+         sentences: [fr.s.quelle-est-votre-date-de-naissance, fr.s.quelle-est-votre-nationalite, fr.s.je-suis-marie, fr.s.je-suis-celibataire, fr.s.quels-documents-faut-il]}
+      - {id: fr.l14.u4.k3, kind: speaking, sentences: [fr.s.je-me-suis-inscrit-sur-le-site, fr.s.quels-documents-faut-il, fr.s.je-suis-celibataire, fr.s.il-faut-faire-la-queue]}
+      - {id: fr.l14.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

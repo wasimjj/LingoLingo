@@ -1,0 +1,178 @@
+# English overlay for level 12. Drafted by AI: not yet reviewed.
+fr.l12:
+  title: When things go wrong
+  description: Cancelled trains, lost or stolen things, and emergencies.
+  goals:
+    - {id: g1, review: draft_ai, text: "Deal with a cancelled or delayed train"}
+    - {id: g2, review: draft_ai, text: "Report something lost or stolen and describe it"}
+    - {id: g3, review: draft_ai, text: "Ask for help in an emergency"}
+fr.l12.u1:
+  title: The train is cancelled
+  description: Platforms, the next train, why it's late.
+  tip: 'À cause de + a noun, parce que + a sentence: à cause d''une grève, parce que le train est annulé.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask about the next train and whether your ticket is valid"}
+    - {id: g2, review: draft_ai, text: "Explain why you are late"}
+fr.l12.u1.k1: {title: "Cancelled"}
+fr.l12.u1.k2: {title: "Because of a strike"}
+fr.l12.u1.k3: {title: "Listen: at the station"}
+fr.l12.u1.k4: {title: "Checkpoint"}
+fr.l12.u2:
+  title: Lost and stolen
+  description: A wallet, the police station, when and where.
+  tip: 'Put est-ce que after a question word: où est-ce que…, quand est-ce que…, qu''est-ce que…'
+  goals:
+    - {id: g1, review: draft_ai, text: "Report that something was lost or stolen"}
+    - {id: g2, review: draft_ai, text: "Say when and where it happened and what was inside"}
+fr.l12.u2.k1: {title: "My wallet!"}
+fr.l12.u2.k2: {title: "When and where?"}
+fr.l12.u2.k3: {title: "At the police station"}
+fr.l12.u2.k4: {title: "Checkpoint"}
+fr.l12.u3:
+  title: Describe it, block it
+  description: Small, black, leather; blocking a card.
+  tip: 'Most adjectives come after the noun (un sac noir); a few short ones come before (un petit sac, un vieux sac).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe a lost object"}
+    - {id: g2, review: draft_ai, text: "Say what you have done about a lost card"}
+fr.l12.u3.k1: {title: "What does it look like?"}
+fr.l12.u3.k2: {title: "Block the card"}
+fr.l12.u3.k3: {title: "Review"}
+fr.l12.u3.k4: {title: "Checkpoint"}
+fr.l12.u4:
+  title: Emergencies
+  description: Help! Ambulance, police, fire brigade.
+  tip: 'Orders with vous end in -ez: appelez, restez. To say don''t: ne bougez pas.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Call for help and ask someone to call the emergency services"}
+    - {id: g2, review: draft_ai, text: "Say someone is hurt and understand simple instructions"}
+fr.l12.u4.k1: {title: "Help!"}
+fr.l12.u4.k2: {title: "Don't move"}
+fr.l12.u4.k3: {title: "In an emergency"}
+fr.l12.u4.k4: {title: "Checkpoint"}
+
+fr.v.annule: {gloss: ["cancelled", "canceled"], note: "Annulée for a la-word."}
+fr.v.le-quai: {gloss: ["the platform", "platform"], note: "Also a quay or riverbank."}
+fr.v.prochain: {gloss: ["next"], note: "Prochaine for a la-word: la semaine prochaine."}
+fr.v.malheureusement: {gloss: ["unfortunately", "sadly"]}
+fr.v.valable: {gloss: ["valid"]}
+fr.v.l-information: {gloss: ["the information", "information"]}
+fr.v.a-cause-de: {gloss: ["because of", "due to"]}
+fr.v.parce-que: {gloss: ["because"]}
+fr.v.la-greve: {gloss: ["the strike", "strike"]}
+fr.v.technique: {gloss: ["technical"]}
+fr.v.la-correspondance: {gloss: ["the connection", "connection", "the connecting train"]}
+fr.v.rater: {gloss: ["to miss", "miss"]}
+fr.v.le-portefeuille: {gloss: ["the wallet", "wallet"]}
+fr.v.j-ai-perdu: {gloss: ["I lost", "I've lost"]}
+fr.v.voler: {gloss: ["to steal", "steal", "to fly"], note: "On m'a volé … = someone stole my …"}
+fr.v.le-vol: {gloss: ["the theft", "theft", "the flight"]}
+fr.v.le-commissariat: {gloss: ["the police station", "police station"]}
+fr.v.declarer: {gloss: ["to report", "to declare", "report"]}
+fr.v.c-est-arrive: {gloss: ["it happened"]}
+fr.v.vers: {gloss: ["around", "towards", "about"], note: "Vers dix-huit heures = around 6 pm."}
+fr.v.le-sac: {gloss: ["the bag", "bag", "the handbag"]}
+fr.v.dedans: {gloss: ["inside", "in it"]}
+fr.v.le-permis: {gloss: ["the driving licence", "driving licence", "the licence", "driver's license"], note: "In full: le permis de conduire."}
+fr.v.il-est-comment: {gloss: ["what does it look like", "what is it like"]}
+fr.v.en-cuir: {gloss: ["leather", "made of leather"]}
+fr.v.la-carte-d-identite: {gloss: ["the ID card", "ID card", "identity card"]}
+fr.v.le-passeport: {gloss: ["the passport", "passport"]}
+fr.v.vieux: {gloss: ["old"], note: "Vieille for a la-word: une vieille voiture."}
+fr.v.bloquer: {gloss: ["to block", "to cancel", "block"]}
+fr.v.faire-opposition: {gloss: ["to stop a card", "to cancel a card", "to put a stop on"]}
+fr.v.retrouver: {gloss: ["to find", "to find again", "find"]}
+fr.v.pas-encore: {gloss: ["not yet"]}
+fr.v.si: {gloss: ["if"], note: "Si + il becomes s'il: s'il vous plaît."}
+fr.v.au-secours: {gloss: ["help!", "help"]}
+fr.v.une-urgence: {gloss: ["an emergency", "emergency"], note: "Les urgences = A&E, the emergency room."}
+fr.v.une-ambulance: {gloss: ["an ambulance", "ambulance"]}
+fr.v.les-pompiers: {gloss: ["the fire brigade", "firefighters", "the fire department"]}
+fr.v.la-police: {gloss: ["the police", "police"]}
+fr.v.blesse: {gloss: ["injured", "hurt", "wounded"], note: "Blessée for a woman."}
+fr.v.il-est-tombe: {gloss: ["he fell", "he has fallen"], note: "Elle est tombée = she fell."}
+fr.v.bouger: {gloss: ["to move", "move"]}
+fr.v.respirer: {gloss: ["to breathe", "breathe"]}
+fr.v.calme: {gloss: ["calm", "quiet"]}
+
+fr.s.le-train-pour-lyon-est-annule: {tr: "The train to Lyon is cancelled.", alt: ["The train to Lyon is canceled.", "The train for Lyon is cancelled.", "The train to Lyon has been cancelled."]}
+fr.s.a-quelle-heure-part-le-prochain-train: {tr: "What time does the next train leave?", alt: ["When does the next train leave?", "What time is the next train?"]}
+fr.s.le-prochain-part-a-onze-heures-trente-quai-quatre: {tr: "The next one leaves at half past eleven, platform four.", alt: ["The next one leaves at eleven thirty, platform four.", "The next one leaves at 11:30, platform 4."]}
+fr.s.malheureusement-il-est-annule: {tr: "Unfortunately, it's cancelled.", alt: ["Unfortunately, it is cancelled.", "Unfortunately it's been cancelled.", "Unfortunately, it's canceled."]}
+fr.s.mon-billet-est-valable-pour-ce-train: {tr: "Is my ticket valid for this train?", alt: ["Is my ticket valid on this train?"]}
+fr.s.merci-pour-l-information: {tr: "Thanks for the information.", alt: ["Thank you for the information.", "Thanks for the info."]}
+fr.s.le-train-est-annule-a-cause-d-une-greve: {tr: "The train is cancelled because of a strike.", alt: ["The train is canceled because of a strike.", "The train has been cancelled due to a strike."]}
+fr.s.il-y-a-un-probleme-technique: {tr: "There's a technical problem.", alt: ["There is a technical problem.", "There's a technical fault."]}
+fr.s.j-ai-rate-ma-correspondance: {tr: "I missed my connection.", alt: ["I've missed my connection.", "I missed my connecting train."]}
+fr.s.je-suis-en-retard-parce-que-le-train-est-annule: {tr: "I'm late because the train is cancelled.", alt: ["I'm late because the train was cancelled.", "I am late because the train is cancelled.", "I'm late because the train is canceled."]}
+fr.s.j-ai-perdu-mon-portefeuille: {tr: "I've lost my wallet.", alt: ["I lost my wallet."]}
+fr.s.on-m-a-vole-mon-portefeuille: {tr: "Someone stole my wallet.", alt: ["My wallet has been stolen.", "My wallet was stolen.", "Someone has stolen my wallet."]}
+fr.s.ou-est-le-commissariat: {tr: "Where's the police station?", alt: ["Where is the police station?"]}
+fr.s.je-voudrais-declarer-un-vol: {tr: "I'd like to report a theft.", alt: ["I would like to report a theft.", "I want to report a theft."]}
+fr.s.ou-et-quand-est-ce-que-c-est-arrive: {tr: "Where and when did it happen?", alt: ["When and where did it happen?"]}
+fr.s.hier-soir-dans-le-metro: {tr: "Last night, on the metro.", alt: ["Yesterday evening, on the metro.", "Last night, in the metro.", "Last night, on the underground."]}
+fr.s.vers-dix-huit-heures: {tr: "Around six in the evening.", alt: ["Around 6 pm.", "At about six pm.", "Around 18:00."]}
+fr.s.qu-est-ce-qu-il-y-a-dedans: {tr: "What's inside?", alt: ["What is inside?", "What's in it?", "What was in it?"]}
+fr.s.il-y-a-ma-carte-bancaire-et-mon-permis: {tr: "There's my bank card and my driving licence.", alt: ["My bank card and my driving licence are in it.", "There's my bank card and my driver's license.", "There is my bank card and my licence."]}
+fr.s.il-est-comment-votre-portefeuille: {tr: "What does your wallet look like?", alt: ["What's your wallet like?", "What is your wallet like?"]}
+fr.s.c-est-un-petit-portefeuille-noir: {tr: "It's a small black wallet.", alt: ["It is a small black wallet.", "It's a little black wallet."]}
+fr.s.il-est-noir-en-cuir: {tr: "It's black, made of leather.", alt: ["It's black leather.", "It is black and made of leather.", "It's black, leather."]}
+fr.s.dedans-il-y-a-ma-carte-d-identite: {tr: "My ID card is inside.", alt: ["Inside, there's my ID card.", "There's my identity card inside."]}
+fr.s.j-ai-perdu-mon-passeport: {tr: "I've lost my passport.", alt: ["I lost my passport."]}
+fr.s.c-est-un-vieux-sac-marron: {tr: "It's an old brown bag.", alt: ["It is an old brown bag."]}
+fr.s.il-faut-bloquer-la-carte-tout-de-suite: {tr: "You need to block the card right away.", alt: ["You must cancel the card immediately.", "You have to block the card straight away.", "The card must be blocked right away."]}
+fr.s.vous-avez-fait-opposition-sur-votre-carte: {tr: "Have you stopped your card?", alt: ["Have you cancelled your card?", "Have you blocked your card?", "Did you cancel your card?"]}
+fr.s.j-ai-appele-ma-banque: {tr: "I called my bank.", alt: ["I've called my bank.", "I phoned my bank."]}
+fr.s.non-pas-encore: {tr: "No, not yet."}
+fr.s.on-vous-appelle-si-on-le-retrouve: {tr: "We'll call you if we find it.", alt: ["We'll phone you if we find it.", "We call you if we find it."]}
+fr.s.au-secours: {tr: "Help!"}
+fr.s.c-est-une-urgence: {tr: "It's an emergency!", alt: ["It is an emergency!", "This is an emergency!"]}
+fr.s.appelez-une-ambulance: {tr: "Call an ambulance!"}
+fr.s.appelez-la-police: {tr: "Call the police!"}
+fr.s.le-numero-des-pompiers-c-est-le-dix-huit: {tr: "The number for the fire brigade is eighteen.", alt: ["The fire brigade's number is 18.", "The fire department's number is eighteen."]}
+fr.s.il-est-tombe-dans-l-escalier: {tr: "He fell on the stairs.", alt: ["He fell down the stairs.", "He has fallen on the stairs."]}
+fr.s.elle-est-blessee: {tr: "She's hurt.", alt: ["She is injured.", "She's injured.", "She is hurt."]}
+fr.s.ne-bougez-pas: {tr: "Don't move!", alt: ["Do not move!", "Don't move."]}
+fr.s.restez-calme: {tr: "Stay calm.", alt: ["Keep calm.", "Stay calm!"]}
+fr.s.respirez-lentement: {tr: "Breathe slowly."}
+
+fr.g.a-cause-de-parce-que:
+  title: "Because: à cause de, parce que"
+  summary: à cause d'une grève, parce que le train est annulé.
+  body: |
+    | | |
+    |---|---|
+    | **à cause de** + a noun | Le train est annulé **à cause d'**une grève. |
+    | **parce que** + a sentence | Je suis en retard **parce que** le train est annulé. |
+
+    *De* becomes *d'* before a vowel, and *à cause de + le* = **à cause du**.
+fr.g.est-ce-que-questions:
+  title: "Questions with est-ce que"
+  summary: où est-ce que…, quand est-ce que…, qu'est-ce que…
+  body: |
+    Put **est-ce que** after a question word, then a normal sentence:
+
+    - **Où est-ce que** c'est arrivé ? (Where did it happen?)
+    - **Quand est-ce que** vous partez ? (When are you leaving?)
+    - **Qu'est-ce qu'**il y a dedans ? (What's inside?)
+
+    In everyday speech, the question word can also go at the end: c'est arrivé **où** ?
+fr.g.adjective-position:
+  title: "Where adjectives go"
+  summary: un petit portefeuille noir, un vieux sac.
+  body: |
+    Most adjectives, like colours, come **after** the noun: un sac **noir**.
+    A few short, common ones come **before**: **petit, grand, vieux, jeune, beau, bon, nouveau**.
+
+    - un **petit** portefeuille **noir** (a small black wallet)
+    - un **vieux** sac **marron** (an old brown bag)
+fr.g.imperative-vous:
+  title: "Orders: appelez ! ne bougez pas !"
+  summary: appelez une ambulance, ne bougez pas.
+  body: |
+    To tell someone (vous) to do something, use the *vous* form without *vous*:
+
+    - vous appelez → **Appelez** une ambulance ! (Call an ambulance!)
+    - vous restez → **Restez** calme. (Stay calm.)
+
+    To say *don't*, put **ne … pas** around it: **Ne bougez pas !** (Don't move!)

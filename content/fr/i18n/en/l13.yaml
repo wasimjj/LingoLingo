@@ -1,0 +1,175 @@
+# English overlay for level 13. Drafted by AI: not yet reviewed.
+fr.l13:
+  title: Planning at work
+  description: Find a time, run a meeting, send documents and meet deadlines.
+  goals:
+    - {id: g1, review: draft_ai, text: "Arrange a time that suits everyone"}
+    - {id: g2, review: draft_ai, text: "Talk about meetings, emails and documents"}
+    - {id: g3, review: draft_ai, text: "Say what you have just done and what is still to do"}
+fr.l13.u1:
+  title: Are you free?
+  description: Free or busy, suggesting another time.
+  tip: 'Ça te va ? (with tu) and ça vous va ? (with vous) = does that suit you?'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say whether you are free or busy"}
+    - {id: g2, review: draft_ai, text: "Suggest another day or time"}
+fr.l13.u1.k1: {title: "Free or busy"}
+fr.l13.u1.k2: {title: "How about Thursday?"}
+fr.l13.u1.k3: {title: "Listen: finding a time"}
+fr.l13.u1.k4: {title: "Checkpoint"}
+fr.l13.u2:
+  title: Meetings
+  description: The agenda, a presentation, sending invitations.
+  tip: 'With aller + a verb, le, la or l'' go before the second verb: je vais l''envoyer.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about a meeting and a project"}
+    - {id: g2, review: draft_ai, text: "Say you'll take care of something"}
+fr.l13.u2.k1: {title: "The meeting"}
+fr.l13.u2.k2: {title: "I'll send it"}
+fr.l13.u2.k3: {title: "Set up a meeting"}
+fr.l13.u2.k4: {title: "Checkpoint"}
+fr.l13.u3:
+  title: Emails and documents
+  description: Attachments, printing, replying.
+  tip: 'Venir de + a verb = to have just done something: je viens d''envoyer le mail.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Send, open and print documents"}
+    - {id: g2, review: draft_ai, text: "Say you have just done something"}
+fr.l13.u3.k1: {title: "Attached"}
+fr.l13.u3.k2: {title: "I've just sent it"}
+fr.l13.u3.k3: {title: "Review"}
+fr.l13.u3.k4: {title: "Checkpoint"}
+fr.l13.u4:
+  title: Deadlines
+  description: When it's due, almost done, already sent.
+  tip: 'Déjà and presque go between avoir and the past participle: j''ai déjà envoyé, j''ai presque fini.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask and say when something is due"}
+    - {id: g2, review: draft_ai, text: "Say what you have already or almost finished"}
+fr.l13.u4.k1: {title: "When is it for?"}
+fr.l13.u4.k2: {title: "Almost done"}
+fr.l13.u4.k3: {title: "On time"}
+fr.l13.u4.k4: {title: "Checkpoint"}
+
+fr.v.libre: {gloss: ["free", "available"]}
+fr.v.pris: {gloss: ["busy", "taken"], note: "Prise when a woman says it."}
+fr.v.possible: {gloss: ["possible"], note: "Si possible = if possible."}
+fr.v.l-agenda: {gloss: ["the diary", "the planner", "the calendar", "diary"], note: "Not an agenda for a meeting: that's l'ordre du jour."}
+fr.v.plutot: {gloss: ["rather", "instead"]}
+fr.v.je-propose: {gloss: ["I suggest", "I propose"]}
+fr.v.quatorze: {gloss: ["fourteen"]}
+fr.v.seize: {gloss: ["sixteen"]}
+fr.v.dix-sept: {gloss: ["seventeen"]}
+fr.v.ca-vous-va: {gloss: ["does that suit you", "is that OK for you"]}
+fr.v.la-reunion: {gloss: ["the meeting", "meeting"]}
+fr.v.le-projet: {gloss: ["the project", "project", "the plan"]}
+fr.v.faire-le-point: {gloss: ["to review", "to take stock", "to catch up on"]}
+fr.v.l-ordre-du-jour: {gloss: ["the agenda", "agenda"]}
+fr.v.la-presentation: {gloss: ["the presentation", "presentation"]}
+fr.v.envoyer: {gloss: ["to send", "send"]}
+fr.v.une-invitation: {gloss: ["an invitation", "invitation", "an invite"]}
+fr.v.je-m-en-occupe: {gloss: ["I'll take care of it", "I'll deal with it", "I'm on it"]}
+fr.v.a-plus-tard: {gloss: ["see you later", "later"]}
+fr.v.un-mail: {gloss: ["an email", "email", "an e-mail"]}
+fr.v.la-piece-jointe: {gloss: ["the attachment", "attachment"], note: "En pièce jointe = attached."}
+fr.v.le-document: {gloss: ["the document", "document"]}
+fr.v.imprimer: {gloss: ["to print", "print"]}
+fr.v.ouvrir: {gloss: ["to open", "open"]}
+fr.v.repondre: {gloss: ["to reply", "to answer", "reply"]}
+fr.v.la-reponse: {gloss: ["the answer", "the reply", "answer", "reply"]}
+fr.v.signer: {gloss: ["to sign", "sign"]}
+fr.v.urgent: {gloss: ["urgent"], note: "Urgente for a la-word."}
+fr.v.la-date-limite: {gloss: ["the deadline", "deadline"]}
+fr.v.c-est-pour-quand: {gloss: ["when is it for", "when is it due"]}
+fr.v.a-temps: {gloss: ["on time", "in time"]}
+fr.v.en-avance: {gloss: ["early", "ahead of time"]}
+fr.v.terminer: {gloss: ["to finish", "to complete", "finish"]}
+fr.v.presque: {gloss: ["almost", "nearly"]}
+fr.v.deja: {gloss: ["already"]}
+fr.v.le-planning: {gloss: ["the schedule", "the timetable", "schedule"]}
+fr.v.le-client: {gloss: ["the client", "the customer", "client", "customer"], note: "La cliente for a woman."}
+
+fr.s.tu-es-libre-mardi-matin: {tr: "Are you free on Tuesday morning?", alt: ["Are you free Tuesday morning?"]}
+fr.s.desole-mardi-matin-je-suis-pris: {tr: "Sorry, I'm busy on Tuesday morning.", alt: ["Sorry, Tuesday morning I'm busy.", "Sorry, I'm not free on Tuesday morning."]}
+fr.s.jeudi-apres-midi-ca-te-va: {tr: "Does Thursday afternoon suit you?", alt: ["Is Thursday afternoon OK for you?", "Thursday afternoon, does that work for you?", "How about Thursday afternoon?"]}
+fr.s.non-ce-n-est-pas-possible: {tr: "No, that's not possible.", alt: ["No, it's not possible.", "No, that isn't possible."]}
+fr.s.plutot-a-quinze-heures-si-possible: {tr: "At three instead, if possible.", alt: ["Rather at three pm, if possible.", "Preferably at 3 pm, if possible.", "At three o'clock instead, if possible."]}
+fr.s.je-regarde-mon-agenda: {tr: "I'll look at my diary.", alt: ["I'm looking at my diary.", "I'll check my calendar.", "I'm checking my diary."]}
+fr.s.je-propose-jeudi-apres-midi: {tr: "I suggest Thursday afternoon.", alt: ["How about Thursday afternoon?"]}
+fr.s.a-quatorze-heures: {tr: "At two pm?", alt: ["At 2 pm?", "At two o'clock?", "At 14:00?"]}
+fr.s.quinze-heures-c-est-mieux-pour-moi: {tr: "Three pm is better for me.", alt: ["3 pm is better for me.", "Three o'clock is better for me."]}
+fr.s.seize-heures-ca-vous-va: {tr: "Does four pm suit you?", alt: ["Is 4 pm OK for you?", "Four o'clock, does that suit you?"]}
+fr.s.je-finis-a-dix-sept-heures: {tr: "I finish at five pm.", alt: ["I finish at 5 pm.", "I finish at five o'clock."]}
+fr.s.j-ai-une-reunion-a-midi: {tr: "I have a meeting at noon.", alt: ["I've got a meeting at midday.", "I have a meeting at twelve."]}
+fr.s.il-faut-faire-le-point-sur-le-projet: {tr: "We need to review the project.", alt: ["We need to catch up on the project.", "We have to take stock of the project."]}
+fr.s.la-reunion-est-annulee: {tr: "The meeting is cancelled.", alt: ["The meeting is canceled.", "The meeting has been cancelled."]}
+fr.s.voici-l-ordre-du-jour: {tr: "Here's the agenda.", alt: ["Here is the agenda."]}
+fr.s.je-vais-faire-une-presentation: {tr: "I'm going to give a presentation.", alt: ["I'm going to do a presentation.", "I'll give a presentation."]}
+fr.s.tu-peux-envoyer-une-invitation-a-l-equipe: {tr: "Can you send an invitation to the team?", alt: ["Could you send the team an invitation?", "Can you send the team an invite?"]}
+fr.s.oui-je-vais-l-envoyer-tout-de-suite: {tr: "Yes, I'll send it right away.", alt: ["Yes, I'm going to send it right away.", "Yes, I'll send it straight away."]}
+fr.s.je-m-en-occupe: {tr: "I'll take care of it.", alt: ["I'll deal with it.", "I'm on it."]}
+fr.s.a-plus-tard: {tr: "See you later!", alt: ["See you later."]}
+fr.s.je-t-envoie-un-mail: {tr: "I'll send you an email.", alt: ["I'm sending you an email.", "I'll email you."]}
+fr.s.le-document-est-en-piece-jointe: {tr: "The document is attached.", alt: ["The document is in the attachment.", "I've attached the document."]}
+fr.s.je-ne-peux-pas-ouvrir-le-document: {tr: "I can't open the document.", alt: ["I cannot open the document."]}
+fr.s.tu-peux-imprimer-ce-document: {tr: "Can you print this document?", alt: ["Could you print this document?"]}
+fr.s.je-viens-d-envoyer-le-mail: {tr: "I've just sent the email.", alt: ["I just sent the email.", "I have just sent the email."]}
+fr.s.elle-vient-de-partir: {tr: "She's just left.", alt: ["She just left.", "She has just left."]}
+fr.s.j-attends-ta-reponse: {tr: "I'm waiting for your reply.", alt: ["I'm waiting for your answer.", "I look forward to your reply."]}
+fr.s.je-reponds-tout-de-suite: {tr: "I'll reply right away.", alt: ["I'm replying right away.", "I'll answer straight away."]}
+fr.s.vous-pouvez-signer-ici: {tr: "Can you sign here?", alt: ["Could you sign here?", "Can you sign here, please?"]}
+fr.s.c-est-urgent: {tr: "Is it urgent?", alt: ["Is this urgent?"]}
+fr.s.c-est-pour-quand: {tr: "When is it for?", alt: ["When is it due?", "When do you need it?"]}
+fr.s.c-est-pour-vendredi: {tr: "It's for Friday.", alt: ["It's due on Friday.", "It's for Friday."]}
+fr.s.la-date-limite-c-est-lundi: {tr: "The deadline is Monday.", alt: ["The deadline is on Monday."]}
+fr.s.on-va-terminer-a-temps: {tr: "Are we going to finish on time?", alt: ["Will we finish on time?", "Are we going to finish in time?"]}
+fr.s.je-suis-en-avance: {tr: "I'm early.", alt: ["I am early.", "I'm ahead of time."]}
+fr.s.j-ai-presque-fini: {tr: "I've almost finished.", alt: ["I'm almost done.", "I have nearly finished.", "I've nearly finished."]}
+fr.s.j-ai-deja-envoye-le-document: {tr: "I've already sent the document.", alt: ["I already sent the document.", "I have already sent the document."]}
+fr.s.le-client-arrive-demain: {tr: "The client arrives tomorrow.", alt: ["The client is arriving tomorrow.", "The customer arrives tomorrow."]}
+fr.s.on-regarde-le-planning-ensemble: {tr: "Shall we look at the schedule together?", alt: ["Shall we go through the schedule together?", "Let's look at the schedule together?"]}
+
+fr.g.ca-te-va:
+  title: "Does that suit you? ça te va, ça vous va"
+  summary: jeudi, ça te va ? seize heures, ça vous va ?
+  body: |
+    | | |
+    |---|---|
+    | ça **me** va | it suits me |
+    | ça **te** va ? | does it suit you? (tu) |
+    | ça **vous** va ? | does it suit you? (vous) |
+
+    The person goes **before** the verb, as with *me* in Level 9. Also for clothes: cette robe **te** va bien (that dress suits you).
+fr.g.pronoun-futur-proche:
+  title: "I'll send it: je vais l'envoyer"
+  summary: je vais l'envoyer, je vais la faire.
+  body: |
+    With **aller + a verb** (Level 6), le / la / l' goes **before the second verb**, the one it belongs to:
+
+    - L'invitation ? Je vais **l'**envoyer. (I'll send it.)
+    - La présentation ? Je vais **la** faire. (I'll do it.)
+fr.g.venir-de-infinitive:
+  title: "Just done: je viens de…"
+  summary: je viens d'envoyer le mail, elle vient de partir.
+  body: |
+    **Venir de** + a verb = to have **just** done something:
+
+    - Je **viens d'**envoyer le mail. (I've just sent the email.)
+    - Elle **vient de** partir. (She's just left.)
+
+    | venir | |
+    |---|---|
+    | je / tu **viens** | |
+    | il / elle **vient** | |
+
+    Without a verb after it, *je viens de* means *I come from*: je viens de Lyon (Level 11).
+fr.g.adverbs-passe-compose:
+  title: "Already, almost: j'ai déjà…"
+  summary: j'ai déjà envoyé, j'ai presque fini.
+  body: |
+    Short words like **déjà** (already), **presque** (almost) and **bien** go **between avoir and the past participle**:
+
+    - J'ai **déjà** envoyé le document. (I've already sent the document.)
+    - J'ai **presque** fini. (I've almost finished.)
+
+    The opposite of *déjà* is *pas encore* (Level 12): je n'ai **pas encore** fini.

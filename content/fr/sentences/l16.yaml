@@ -1,0 +1,36 @@
+# Level 16 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.le-train-est-plus-rapide-que-le-bus, text: "Le train est plus rapide que le bus."}
+- {id: fr.s.le-bus-est-moins-cher-que-le-taxi, text: "Le bus est moins cher que le taxi."}
+- {id: fr.s.le-velo-est-plus-lent-que-la-voiture, text: "Le vélo est plus lent que la voiture."}
+- {id: fr.s.ma-valise-est-plus-lourde-que-ton-sac, text: "Ma valise est plus lourde que ton sac."}
+- {id: fr.s.ce-telephone-est-aussi-leger-que-l-autre, text: "Ce téléphone est aussi léger que l'autre."}
+- {id: fr.s.le-francais-est-plus-difficile-que-l-anglais, text: "Le français est plus difficile que l'anglais ?", alt: ["Le français est plus difficile que l'anglais."]}
+- {id: fr.s.c-est-difficile-de-choisir, text: "C'est difficile de choisir."}
+- {id: fr.s.ce-film-est-moins-interessant-que-le-livre, text: "Ce film est moins intéressant que le livre."}
+- {id: fr.s.ce-canape-est-plus-confortable-que-le-lit, text: "Ce canapé est plus confortable que le lit."}
+- {id: fr.s.le-metro-est-plus-pratique-que-la-voiture, text: "Le métro est plus pratique que la voiture."}
+- {id: fr.s.ce-restaurant-est-meilleur-que-l-autre, text: "Ce restaurant est meilleur que l'autre."}
+- {id: fr.s.c-est-le-meilleur-cafe-de-la-ville, text: "C'est le meilleur café de la ville."}
+- {id: fr.s.c-est-la-plus-belle-plage-de-france, text: "C'est la plus belle plage de France."}
+- {id: fr.s.c-est-le-moins-cher, text: "C'est le moins cher."}
+- {id: fr.s.c-est-pire-qu-avant, text: "C'est pire qu'avant."}
+- {id: fr.s.j-aime-mieux-la-montagne-que-la-mer, text: "J'aime mieux la montagne que la mer."}
+- {id: fr.s.il-fait-plus-chaud-dans-le-sud, text: "Il fait plus chaud dans le sud."}
+- {id: fr.s.il-pleut-plus-dans-le-nord, text: "Il pleut plus dans le nord."}
+- {id: fr.s.a-la-campagne-l-air-est-moins-pollue, text: "À la campagne, l'air est moins pollué."}
+- {id: fr.s.en-ville-il-y-a-plus-de-transports, text: "En ville, il y a plus de transports."}
+- {id: fr.s.il-y-a-plus-de-choix-ici, text: "Il y a plus de choix ici."}
+- {id: fr.s.il-y-a-autant-de-place-ici, text: "Il y a autant de place ici."}
+- {id: fr.s.j-ai-moins-de-temps-qu-avant, text: "J'ai moins de temps qu'avant."}
+- {id: fr.s.vous-cherchez-un-nouveau-telephone, text: "Vous cherchez un nouveau téléphone ?"}
+- {id: fr.s.quelle-est-la-difference-entre-ces-deux-modeles, text: "Quelle est la différence entre ces deux modèles ?"}
+- {id: fr.s.celui-ci-est-plus-grand, text: "Celui-ci est plus grand."}
+- {id: fr.s.l-appareil-photo-est-meilleur, text: "L'appareil photo est meilleur."}
+- {id: fr.s.et-il-est-plus-cher, text: "Et il est plus cher ?"}
+- {id: fr.s.oui-cent-euros-de-plus, text: "Oui, cent euros de plus."}
+- {id: fr.s.la-batterie-dure-aussi-longtemps, text: "La batterie dure aussi longtemps."}
+- {id: fr.s.je-prefere-le-moins-cher-il-est-aussi-rapide, text: "Je préfère le moins cher. Il est aussi rapide ?"}
+- {id: fr.s.pour-un-usage-normal-c-est-parfait, text: "Pour un usage normal, c'est parfait."}
+- {id: fr.s.la-qualite-est-meilleure, text: "La qualité est meilleure."}
+- {id: fr.s.j-hesite-entre-les-deux, text: "J'hésite entre les deux."}
+- {id: fr.s.je-prends-celle-ci, text: "Je prends celle-ci."}

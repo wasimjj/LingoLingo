@@ -1,0 +1,43 @@
+id: fr.l10
+ordinal: 10
+stage: 2
+cefr: A2.2
+units:
+  - id: fr.l10.u1
+    grammar: [fr.g.object-pronouns-le-la]
+    lessons:
+      - {id: fr.l10.u1.k1, kind: learn, vocab: [fr.v.rendre, fr.v.echanger, fr.v.un-echange, fr.v.un-remboursement, fr.v.le-ticket-de-caisse, fr.v.l-article],
+         sentences: [fr.s.je-voudrais-rendre-ce-pantalon, fr.s.je-voudrais-echanger-cet-article, fr.s.vous-avez-le-ticket-de-caisse, fr.s.je-voudrais-un-remboursement-s-il-vous-plait]}
+      - {id: fr.l10.u1.k2, kind: learn, vocab: [fr.v.seulement, fr.v.un-trou, fr.v.abime, fr.v.la-bonne-taille, fr.v.ca-me-va],
+         sentences: [fr.s.sans-ticket-je-peux-seulement-faire-un-echange, fr.s.il-y-a-un-trou, fr.s.le-pull-est-abime, fr.s.ce-n-est-pas-la-bonne-taille, fr.s.oui-ca-me-va, fr.s.non-je-l-ai-perdu]}
+      - {id: fr.l10.u1.k3, kind: listening}
+      - {id: fr.l10.u1.k4, kind: checkpoint}
+  - id: fr.l10.u2
+    grammar: [fr.g.ne-plus]
+    lessons:
+      - {id: fr.l10.u2.k1, kind: learn, vocab: [fr.v.un-souci, fr.v.un-probleme, fr.v.le-chauffage, fr.v.en-panne, fr.v.l-eau-chaude],
+         sentences: [fr.s.il-y-a-un-souci, fr.s.il-y-a-un-probleme-dans-ma-chambre, fr.s.le-chauffage-est-en-panne, fr.s.il-n-y-a-plus-d-eau-chaude, fr.s.qu-est-ce-qui-ne-va-pas]}
+      - {id: fr.l10.u2.k2, kind: learn, vocab: [fr.v.le-bruit, fr.v.bruyant, fr.v.casse, fr.v.reparer, fr.v.je-ne-peux-pas],
+         sentences: [fr.s.il-y-a-beaucoup-de-bruit, fr.s.la-chambre-est-tres-bruyante, fr.s.je-ne-peux-pas-dormir, fr.s.la-tele-est-cassee, fr.s.vous-pouvez-la-reparer-aujourd-hui]}
+      - {id: fr.l10.u2.k3, kind: speaking, sentences: [fr.s.il-y-a-un-probleme-dans-ma-chambre, fr.s.le-chauffage-est-en-panne, fr.s.il-n-y-a-plus-d-eau-chaude, fr.s.il-y-a-beaucoup-de-bruit]}
+      - {id: fr.l10.u2.k4, kind: checkpoint}
+  - id: fr.l10.u3
+    grammar: [fr.g.negative-passe-compose]
+    lessons:
+      - {id: fr.l10.u3.k1, kind: learn, vocab: [fr.v.le-plat, fr.v.froid, fr.v.sale, fr.v.le-verre, fr.v.la-fourchette, fr.v.il-manque],
+         sentences: [fr.s.excusez-moi-mon-plat-est-froid, fr.s.ce-verre-est-sale, fr.s.il-manque-une-fourchette, fr.s.je-n-ai-pas-commande-ca]}
+      - {id: fr.l10.u3.k2, kind: learn, vocab: [fr.v.attendre, fr.v.oublier, fr.v.changer, fr.v.normal],
+         sentences: [fr.s.nous-avons-attendu-trente-minutes, fr.s.vous-avez-oublie-mon-cafe, fr.s.vous-pouvez-changer-ce-verre, fr.s.ce-n-est-pas-normal]}
+      - {id: fr.l10.u3.k3, kind: review}
+      - {id: fr.l10.u3.k4, kind: checkpoint}
+  - id: fr.l10.u4
+    grammar: [fr.g.preferer]
+    lessons:
+      - {id: fr.l10.u4.k1, kind: learn, vocab: [fr.v.proposer, fr.v.je-prefere, fr.v.autre, fr.v.offert, fr.v.c-est-fait, fr.v.avec-plaisir],
+         sentences: [fr.s.je-peux-vous-proposer-une-autre-chambre, fr.s.je-voudrais-changer-de-chambre, fr.s.je-prefere-un-remboursement, fr.s.je-prefere-rester-ici, fr.s.le-petit-dejeuner-est-offert-demain, fr.s.voila-c-est-fait, fr.s.oui-avec-plaisir]}
+      - {id: fr.l10.u4.k2, kind: learn, vocab: [fr.v.pas-de-souci, fr.v.le-derangement, fr.v.rembourser, fr.v.une-solution],
+         sentences: [fr.s.desolee-pour-le-derangement, fr.s.pas-de-souci, fr.s.nous-allons-vous-rembourser, fr.s.il-y-a-une-solution]}
+      - {id: fr.l10.u4.k3, kind: speaking, sentences: [fr.s.je-voudrais-un-remboursement-s-il-vous-plait, fr.s.je-voudrais-changer-de-chambre, fr.s.je-prefere-rester-ici, fr.s.vous-avez-oublie-mon-cafe]}
+      - {id: fr.l10.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

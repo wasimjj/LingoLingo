@@ -1,0 +1,36 @@
+# Level 14 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.je-voudrais-ouvrir-un-compte, text: "Je voudrais ouvrir un compte, s'il vous plaît.", alt: ["Je voudrais ouvrir un compte.", "Je voudrais ouvrir un compte bancaire."]}
+- {id: fr.s.je-voudrais-retirer-de-l-argent, text: "Je voudrais retirer de l'argent."}
+- {id: fr.s.le-distributeur-ne-marche-pas, text: "Le distributeur ne marche pas."}
+- {id: fr.s.je-dois-faire-un-virement, text: "Je dois faire un virement."}
+- {id: fr.s.je-n-ai-pas-assez-d-argent, text: "Je n'ai pas assez d'argent."}
+- {id: fr.s.vous-voulez-retirer-combien, text: "Vous voulez retirer combien ?", alt: ["Combien voulez-vous retirer ?"]}
+- {id: fr.s.c-est-payant, text: "C'est payant ?", alt: ["Est-ce que c'est payant ?"]}
+- {id: fr.s.la-carte-coute-deux-euros-par-mois, text: "La carte coûte deux euros par mois.", alt: ["La carte coûte 2 euros par mois."]}
+- {id: fr.s.c-est-gratuit, text: "C'est gratuit.", alt: ["C'est gratuit !"]}
+- {id: fr.s.il-y-a-des-frais, text: "Il y a des frais ?", alt: ["Est-ce qu'il y a des frais ?"]}
+- {id: fr.s.vous-avez-une-piece-d-identite, text: "Vous avez une pièce d'identité ?", alt: ["Est-ce que vous avez une pièce d'identité ?"]}
+- {id: fr.s.il-faut-un-justificatif-de-domicile, text: "Il faut un justificatif de domicile."}
+- {id: fr.s.voici-une-facture-d-electricite, text: "Voici une facture d'électricité."}
+- {id: fr.s.vous-pouvez-remplir-ce-formulaire, text: "Vous pouvez remplir ce formulaire ?", alt: ["Vous pouvez remplir ce formulaire, s'il vous plaît ?"]}
+- {id: fr.s.je-les-apporte-demain, text: "Je les apporte demain."}
+- {id: fr.s.j-ai-mon-bail-a-la-maison, text: "J'ai mon bail à la maison."}
+- {id: fr.s.vous-avez-une-copie-du-contrat, text: "Vous avez une copie du contrat ?"}
+- {id: fr.s.vous-pouvez-l-envoyer-plus-tard, text: "Vous pouvez l'envoyer plus tard.", alt: ["Vous pouvez l'envoyer plus tard, si vous voulez."]}
+- {id: fr.s.il-y-a-une-application, text: "Il y a une application ?", alt: ["Est-ce qu'il y a une application ?"]}
+- {id: fr.s.on-peut-tout-faire-en-ligne, text: "On peut tout faire en ligne."}
+- {id: fr.s.je-me-suis-inscrit-sur-le-site, text: "Je me suis inscrit sur le site.", alt: ["Je me suis inscrite sur le site."]}
+- {id: fr.s.telechargez-l-application, text: "Téléchargez l'application."}
+- {id: fr.s.j-ai-cree-un-compte, text: "J'ai créé un compte."}
+- {id: fr.s.quel-est-votre-identifiant, text: "Quel est votre identifiant ?"}
+- {id: fr.s.il-faut-valider-le-paiement, text: "Il faut valider le paiement."}
+- {id: fr.s.la-carte-arrive-par-courrier, text: "La carte arrive par courrier."}
+- {id: fr.s.il-faut-prendre-rendez-vous-a-la-mairie, text: "Il faut prendre rendez-vous à la mairie."}
+- {id: fr.s.allez-au-guichet-numero-trois, text: "Allez au guichet numéro trois.", alt: ["Allez au guichet numéro 3."]}
+- {id: fr.s.il-faut-faire-la-queue, text: "Il faut faire la queue."}
+- {id: fr.s.mon-dossier-est-complet, text: "Mon dossier est complet ?", alt: ["Est-ce que mon dossier est complet ?"]}
+- {id: fr.s.quelle-est-votre-date-de-naissance, text: "Quelle est votre date de naissance ?"}
+- {id: fr.s.quelle-est-votre-nationalite, text: "Quelle est votre nationalité ?"}
+- {id: fr.s.je-suis-marie, text: "Je suis marié.", alt: ["Je suis mariée."]}
+- {id: fr.s.je-suis-celibataire, text: "Je suis célibataire."}
+- {id: fr.s.quels-documents-faut-il, text: "Quels documents faut-il ?", alt: ["Il faut quels documents ?"]}

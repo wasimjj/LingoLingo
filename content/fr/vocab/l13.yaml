@@ -1,0 +1,38 @@
+# Level 13: arranging a time, meetings, emails and documents, deadlines. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.libre, text: libre, pos: adjective, ipa: libʁ, syllables: [libre], stress: 0, emoji: "🟢", examples: [fr.s.tu-es-libre-mardi-matin], related: [fr.v.pris]}
+- {id: fr.v.pris, text: pris, pos: adjective, ipa: pʁi, syllables: [pris], stress: 0, emoji: "🔴", feminine: prise, feminine_ipa: pʁiz, examples: [fr.s.desole-mardi-matin-je-suis-pris], related: [fr.v.libre]}
+- {id: fr.v.possible, text: possible, pos: adjective, ipa: pɔ.sibl, syllables: [po, ssible], stress: 1, examples: [fr.s.non-ce-n-est-pas-possible, fr.s.plutot-a-quinze-heures-si-possible]}
+- {id: fr.v.l-agenda, text: l'agenda, pos: noun, gender: m, plural: les agendas, ipa: la.ʒɛ̃.da, syllables: [l'a, gen, da], stress: 2, emoji: "📒", examples: [fr.s.je-regarde-mon-agenda]}
+- {id: fr.v.plutot, text: plutôt, pos: adverb, ipa: ply.to, syllables: [plu, tôt], stress: 1, examples: [fr.s.plutot-a-quinze-heures-si-possible]}
+- {id: fr.v.je-propose, text: je propose, pos: expression, ipa: ʒə.pʁɔ.poz, syllables: [je, pro, pose], stress: 2, emoji: "💡", examples: [fr.s.je-propose-jeudi-apres-midi], related: [fr.v.proposer]}
+- {id: fr.v.quatorze, text: quatorze, pos: number, ipa: ka.tɔʁz, syllables: [qua, torze], stress: 1, emoji: "1️⃣", examples: [fr.s.a-quatorze-heures]}
+- {id: fr.v.seize, text: seize, pos: number, ipa: sɛz, syllables: [seize], stress: 0, examples: [fr.s.seize-heures-ca-vous-va]}
+- {id: fr.v.dix-sept, text: dix-sept, pos: number, ipa: di.sɛt, syllables: [dix, sept], stress: 1, examples: [fr.s.je-finis-a-dix-sept-heures]}
+- {id: fr.v.ca-vous-va, text: ça vous va, pos: expression, ipa: sa.vu.va, syllables: [ça, vous, va], stress: 2, emoji: "👌", examples: [fr.s.seize-heures-ca-vous-va], related: [fr.v.ca-me-va]}
+- {id: fr.v.la-reunion, text: la réunion, pos: noun, gender: f, plural: les réunions, ipa: la.ʁe.y.njɔ̃, syllables: [la, ré, u, nion], stress: 3, emoji: "👥", examples: [fr.s.j-ai-une-reunion-a-midi, fr.s.la-reunion-est-annulee]}
+- {id: fr.v.le-projet, text: le projet, pos: noun, gender: m, plural: les projets, ipa: lə.pʁɔ.ʒɛ, syllables: [le, pro, jet], stress: 2, emoji: "📁", examples: [fr.s.il-faut-faire-le-point-sur-le-projet]}
+- {id: fr.v.faire-le-point, text: faire le point, pos: expression, ipa: fɛʁ.lə.pwɛ̃, syllables: [faire, le, point], stress: 2, emoji: "📊", examples: [fr.s.il-faut-faire-le-point-sur-le-projet]}
+- {id: fr.v.l-ordre-du-jour, text: l'ordre du jour, pos: noun, gender: m, ipa: lɔʁ.dʁə.dy.ʒuʁ, syllables: [l'or, dre, du, jour], stress: 3, emoji: "📝", examples: [fr.s.voici-l-ordre-du-jour]}
+- {id: fr.v.la-presentation, text: la présentation, pos: noun, gender: f, plural: les présentations, ipa: la.pʁe.zɑ̃.ta.sjɔ̃, syllables: [la, pré, sen, ta, tion], stress: 4, emoji: "📽️", examples: [fr.s.je-vais-faire-une-presentation]}
+- {id: fr.v.envoyer, text: envoyer, pos: verb, ipa: ɑ̃.vwa.je, syllables: [en, vo, yer], stress: 2, emoji: "📤", examples: [fr.s.tu-peux-envoyer-une-invitation-a-l-equipe, fr.s.oui-je-vais-l-envoyer-tout-de-suite]}
+- {id: fr.v.une-invitation, text: une invitation, pos: noun, gender: f, plural: des invitations, ipa: y.nɛ̃.vi.ta.sjɔ̃, syllables: [une, in, vi, ta, tion], stress: 4, emoji: "💌", examples: [fr.s.tu-peux-envoyer-une-invitation-a-l-equipe]}
+- {id: fr.v.je-m-en-occupe, text: je m'en occupe, pos: expression, ipa: ʒə.mɑ̃.nɔ.kyp, syllables: [je, m'en, o, ccupe], stress: 3, emoji: "🙋", examples: [fr.s.je-m-en-occupe]}
+- {id: fr.v.a-plus-tard, text: à plus tard, pos: expression, ipa: a.ply.taʁ, syllables: [à, plus, tard], stress: 2, emoji: "👋", examples: [fr.s.a-plus-tard]}
+- {id: fr.v.un-mail, text: un mail, pos: noun, gender: m, plural: des mails, ipa: œ̃.mɛl, syllables: [un, mail], stress: 1, emoji: "📧", examples: [fr.s.je-t-envoie-un-mail]}
+- {id: fr.v.la-piece-jointe, text: la pièce jointe, pos: noun, gender: f, plural: les pièces jointes, ipa: la.pjɛs.ʒwɛ̃t, syllables: [la, pièce, jointe], stress: 2, emoji: "📎", examples: [fr.s.le-document-est-en-piece-jointe]}
+- {id: fr.v.le-document, text: le document, pos: noun, gender: m, plural: les documents, ipa: lə.dɔ.ky.mɑ̃, syllables: [le, do, cu, ment], stress: 3, emoji: "📄", examples: [fr.s.le-document-est-en-piece-jointe, fr.s.tu-peux-imprimer-ce-document]}
+- {id: fr.v.imprimer, text: imprimer, pos: verb, ipa: ɛ̃.pʁi.me, syllables: [im, pri, mer], stress: 2, emoji: "🖨️", examples: [fr.s.tu-peux-imprimer-ce-document]}
+- {id: fr.v.ouvrir, text: ouvrir, pos: verb, ipa: u.vʁiʁ, syllables: [ou, vrir], stress: 1, emoji: "📂", examples: [fr.s.je-ne-peux-pas-ouvrir-le-document]}
+- {id: fr.v.repondre, text: répondre, pos: verb, ipa: ʁe.pɔ̃dʁ, syllables: [ré, pondre], stress: 1, emoji: "↩️", examples: [fr.s.je-reponds-tout-de-suite], related: [fr.v.la-reponse]}
+- {id: fr.v.la-reponse, text: la réponse, pos: noun, gender: f, plural: les réponses, ipa: la.ʁe.pɔ̃s, syllables: [la, ré, ponse], stress: 2, emoji: "💬", examples: [fr.s.j-attends-ta-reponse], related: [fr.v.repondre]}
+- {id: fr.v.signer, text: signer, pos: verb, ipa: si.ɲe, syllables: [si, gner], stress: 1, emoji: "✍️", examples: [fr.s.vous-pouvez-signer-ici]}
+- {id: fr.v.urgent, text: urgent, pos: adjective, ipa: yʁ.ʒɑ̃, syllables: [ur, gent], stress: 1, emoji: "⏰", feminine: urgente, feminine_ipa: yʁ.ʒɑ̃t, examples: [fr.s.c-est-urgent]}
+- {id: fr.v.la-date-limite, text: la date limite, pos: noun, gender: f, plural: les dates limites, ipa: la.dat.li.mit, syllables: [la, date, li, mite], stress: 3, emoji: "📆", examples: [fr.s.la-date-limite-c-est-lundi]}
+- {id: fr.v.c-est-pour-quand, text: c'est pour quand, pos: expression, ipa: sɛ.puʁ.kɑ̃, syllables: [c'est, pour, quand], stress: 2, emoji: "❓", examples: [fr.s.c-est-pour-quand]}
+- {id: fr.v.a-temps, text: à temps, pos: expression, ipa: a.tɑ̃, syllables: [à, temps], stress: 1, emoji: "⏱️", examples: [fr.s.on-va-terminer-a-temps]}
+- {id: fr.v.en-avance, text: en avance, pos: expression, ipa: ɑ̃.na.vɑ̃s, syllables: [en, a, vance], stress: 2, emoji: "⏩", examples: [fr.s.je-suis-en-avance], related: [fr.v.en-retard]}
+- {id: fr.v.terminer, text: terminer, pos: verb, ipa: tɛʁ.mi.ne, syllables: [ter, mi, ner], stress: 2, emoji: "🏁", examples: [fr.s.on-va-terminer-a-temps]}
+- {id: fr.v.presque, text: presque, pos: adverb, ipa: pʁɛsk, syllables: [presque], stress: 0, examples: [fr.s.j-ai-presque-fini]}
+- {id: fr.v.deja, text: déjà, pos: adverb, ipa: de.ʒa, syllables: [dé, jà], stress: 1, examples: [fr.s.j-ai-deja-envoye-le-document]}
+- {id: fr.v.le-planning, text: le planning, pos: noun, gender: m, plural: les plannings, ipa: lə.pla.niŋ, syllables: [le, pla, nning], stress: 2, emoji: "🗓️", examples: [fr.s.on-regarde-le-planning-ensemble]}
+- {id: fr.v.le-client, text: le client, pos: noun, gender: m, plural: les clients, ipa: lə.kli.jɑ̃, syllables: [le, cli, ent], stress: 2, emoji: "🤝", feminine: cliente, feminine_ipa: kli.jɑ̃t, examples: [fr.s.le-client-arrive-demain]}

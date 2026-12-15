@@ -179,7 +179,7 @@
 - id: fr.sc.taxi
   category: transport
   cefr: A2.1
-  unlock_level: 5
+  unlock_level: 9
   setting: taxi
   characters: [{id: driver, voice: f}]
   vocab: [fr.v.le-taxi, fr.v.l-adresse, fr.v.la-rue, fr.v.combien, fr.v.la-carte-bancaire, fr.v.en-retard]
@@ -224,7 +224,7 @@
 - id: fr.sc.hotel-check-in
   category: hotel
   cefr: A2.1
-  unlock_level: 5
+  unlock_level: 9
   setting: hotel_reception
   characters: [{id: receptionist, voice: f}]
   vocab: [fr.v.l-hotel, fr.v.le-nom, fr.v.le-soir, fr.v.le-matin, fr.v.a-quelle-heure]
@@ -287,7 +287,7 @@
 - id: fr.sc.hotel-towels
   category: hotel
   cefr: A2.1
-  unlock_level: 5
+  unlock_level: 9
   setting: hotel_phone
   characters: [{id: reception, voice: m}]
   vocab: [fr.v.je-voudrais, fr.v.vous-pouvez, fr.v.encore, fr.v.merci-beaucoup]
@@ -332,7 +332,7 @@
 - id: fr.sc.hotel-problem-room
   category: hotel
   cefr: A2.2
-  unlock_level: 5
+  unlock_level: 10
   setting: hotel_reception
   characters: [{id: manager, voice: f}]
   vocab: [fr.v.excusez-moi, fr.v.desole, fr.v.vous-pouvez, fr.v.je-voudrais, fr.v.maintenant]

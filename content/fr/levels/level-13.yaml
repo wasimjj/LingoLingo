@@ -1,0 +1,43 @@
+id: fr.l13
+ordinal: 13
+stage: 2
+cefr: A2.2
+units:
+  - id: fr.l13.u1
+    grammar: [fr.g.ca-te-va]
+    lessons:
+      - {id: fr.l13.u1.k1, kind: learn, vocab: [fr.v.libre, fr.v.pris, fr.v.possible, fr.v.l-agenda, fr.v.plutot],
+         sentences: [fr.s.tu-es-libre-mardi-matin, fr.s.desole-mardi-matin-je-suis-pris, fr.s.jeudi-apres-midi-ca-te-va, fr.s.non-ce-n-est-pas-possible, fr.s.plutot-a-quinze-heures-si-possible, fr.s.je-regarde-mon-agenda]}
+      - {id: fr.l13.u1.k2, kind: learn, vocab: [fr.v.je-propose, fr.v.quatorze, fr.v.seize, fr.v.dix-sept, fr.v.ca-vous-va],
+         sentences: [fr.s.je-propose-jeudi-apres-midi, fr.s.a-quatorze-heures, fr.s.quinze-heures-c-est-mieux-pour-moi, fr.s.seize-heures-ca-vous-va, fr.s.je-finis-a-dix-sept-heures]}
+      - {id: fr.l13.u1.k3, kind: listening}
+      - {id: fr.l13.u1.k4, kind: checkpoint}
+  - id: fr.l13.u2
+    grammar: [fr.g.pronoun-futur-proche]
+    lessons:
+      - {id: fr.l13.u2.k1, kind: learn, vocab: [fr.v.la-reunion, fr.v.le-projet, fr.v.faire-le-point, fr.v.l-ordre-du-jour, fr.v.la-presentation],
+         sentences: [fr.s.j-ai-une-reunion-a-midi, fr.s.il-faut-faire-le-point-sur-le-projet, fr.s.la-reunion-est-annulee, fr.s.voici-l-ordre-du-jour, fr.s.je-vais-faire-une-presentation]}
+      - {id: fr.l13.u2.k2, kind: learn, vocab: [fr.v.envoyer, fr.v.une-invitation, fr.v.je-m-en-occupe, fr.v.a-plus-tard],
+         sentences: [fr.s.tu-peux-envoyer-une-invitation-a-l-equipe, fr.s.oui-je-vais-l-envoyer-tout-de-suite, fr.s.je-m-en-occupe, fr.s.a-plus-tard]}
+      - {id: fr.l13.u2.k3, kind: speaking, sentences: [fr.s.desole-mardi-matin-je-suis-pris, fr.s.je-propose-jeudi-apres-midi, fr.s.oui-je-vais-l-envoyer-tout-de-suite, fr.s.je-m-en-occupe]}
+      - {id: fr.l13.u2.k4, kind: checkpoint}
+  - id: fr.l13.u3
+    grammar: [fr.g.venir-de-infinitive]
+    lessons:
+      - {id: fr.l13.u3.k1, kind: learn, vocab: [fr.v.un-mail, fr.v.la-piece-jointe, fr.v.le-document, fr.v.imprimer, fr.v.ouvrir],
+         sentences: [fr.s.je-t-envoie-un-mail, fr.s.le-document-est-en-piece-jointe, fr.s.je-ne-peux-pas-ouvrir-le-document, fr.s.tu-peux-imprimer-ce-document]}
+      - {id: fr.l13.u3.k2, kind: learn, vocab: [fr.v.repondre, fr.v.la-reponse, fr.v.signer, fr.v.urgent],
+         sentences: [fr.s.je-viens-d-envoyer-le-mail, fr.s.elle-vient-de-partir, fr.s.j-attends-ta-reponse, fr.s.je-reponds-tout-de-suite, fr.s.vous-pouvez-signer-ici, fr.s.c-est-urgent]}
+      - {id: fr.l13.u3.k3, kind: review}
+      - {id: fr.l13.u3.k4, kind: checkpoint}
+  - id: fr.l13.u4
+    grammar: [fr.g.adverbs-passe-compose]
+    lessons:
+      - {id: fr.l13.u4.k1, kind: learn, vocab: [fr.v.la-date-limite, fr.v.c-est-pour-quand, fr.v.a-temps, fr.v.en-avance, fr.v.terminer],
+         sentences: [fr.s.c-est-pour-quand, fr.s.c-est-pour-vendredi, fr.s.la-date-limite-c-est-lundi, fr.s.on-va-terminer-a-temps, fr.s.je-suis-en-avance]}
+      - {id: fr.l13.u4.k2, kind: learn, vocab: [fr.v.presque, fr.v.deja, fr.v.le-planning, fr.v.le-client],
+         sentences: [fr.s.j-ai-presque-fini, fr.s.j-ai-deja-envoye-le-document, fr.s.le-client-arrive-demain, fr.s.on-regarde-le-planning-ensemble]}
+      - {id: fr.l13.u4.k3, kind: speaking, sentences: [fr.s.je-viens-d-envoyer-le-mail, fr.s.c-est-pour-quand, fr.s.j-ai-presque-fini, fr.s.j-ai-deja-envoye-le-document]}
+      - {id: fr.l13.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

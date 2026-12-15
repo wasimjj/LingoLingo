@@ -1,0 +1,183 @@
+# English overlay for level 9. Drafted by AI: not yet reviewed.
+fr.l09:
+  title: Travel and hotels
+  description: Book a room, check in, take a taxi and call reception.
+  goals:
+    - {id: g1, review: draft_ai, text: "Book a hotel room and check in"}
+    - {id: g2, review: draft_ai, text: "Find your room and ask for what you need"}
+    - {id: g3, review: draft_ai, text: "Take a taxi and pay for it"}
+fr.l09.u1:
+  title: Booking a room
+  description: Nights, double or single rooms, breakfast and wifi.
+  tip: 'Pour + a length of time says how long you plan to stay: pour deux nuits = for two nights.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Book a room for a number of nights"}
+    - {id: g2, review: draft_ai, text: "Check in and ask about breakfast and wifi"}
+fr.l09.u1.k1: {title: "A room for two nights"}
+fr.l09.u1.k2: {title: "At reception"}
+fr.l09.u1.k3: {title: "Listen: checking in"}
+fr.l09.u1.k4: {title: "Checkpoint"}
+fr.l09.u2:
+  title: At the hotel
+  description: Keys, floors, the lift; towels and pillows.
+  tip: 'Floors use ordinal numbers: premier (1st), deuxième (2nd), troisième (3rd). Au premier étage = on the first floor.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand which floor your room is on"}
+    - {id: g2, review: draft_ai, text: "Ask for towels or a pillow and say something doesn't work"}
+fr.l09.u2.k1: {title: "Your key, your floor"}
+fr.l09.u2.k2: {title: "Towels, please"}
+fr.l09.u2.k3: {title: "In the room"}
+fr.l09.u2.k4: {title: "Checkpoint"}
+fr.l09.u3:
+  title: By taxi
+  description: Where to, how long, paying the driver.
+  tip: 'Dans + a time means "in … from now": dans vingt minutes = in twenty minutes.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Tell a taxi driver where to go and ask how long it takes"}
+    - {id: g2, review: draft_ai, text: "Pay the driver and ask for a receipt"}
+fr.l09.u3.k1: {title: "To the airport"}
+fr.l09.u3.k2: {title: "Paying the driver"}
+fr.l09.u3.k3: {title: "Review"}
+fr.l09.u3.k4: {title: "Checkpoint"}
+fr.l09.u4:
+  title: Calling reception
+  description: On the phone, a wake-up call, checking out.
+  tip: 'Me (m'') goes before the verb: vous pouvez me réveiller ? = can you wake me up?'
+  goals:
+    - {id: g1, review: draft_ai, text: "Call reception and ask for something to be brought up"}
+    - {id: g2, review: draft_ai, text: "Ask about checking out and leaving your luggage"}
+fr.l09.u4.k1: {title: "Hello, reception?"}
+fr.l09.u4.k2: {title: "Checking out"}
+fr.l09.u4.k3: {title: "On the phone"}
+fr.l09.u4.k4: {title: "Checkpoint"}
+
+fr.v.reserver: {gloss: ["to book", "to reserve", "book", "reserve"]}
+fr.v.la-reservation: {gloss: ["the booking", "the reservation", "booking", "reservation"]}
+fr.v.une-nuit: {gloss: ["a night", "one night", "night"], note: "Bonne nuit = good night."}
+fr.v.pour: {gloss: ["for"]}
+fr.v.la-chambre-double: {gloss: ["the double room", "double room"]}
+fr.v.la-chambre-simple: {gloss: ["the single room", "single room"]}
+fr.v.complet: {gloss: ["full", "fully booked"], note: "Complète for a la-word."}
+fr.v.au-nom-de: {gloss: ["in the name of", "under the name"]}
+fr.v.compris: {gloss: ["included"], note: "Also means understood: j'ai compris = I understood."}
+fr.v.le-wifi: {gloss: ["the wifi", "wifi"]}
+fr.v.le-code: {gloss: ["the code", "code", "the password"]}
+fr.v.la-reception: {gloss: ["the reception", "reception", "the front desk"]}
+fr.v.la-cle: {gloss: ["the key", "key"]}
+fr.v.l-etage: {gloss: ["the floor", "floor", "storey"], note: "Le premier étage is one floor above the ground floor (le rez-de-chaussée)."}
+fr.v.premier: {gloss: ["first"], note: "Première for a la-word: la première rue."}
+fr.v.deuxieme: {gloss: ["second"]}
+fr.v.troisieme: {gloss: ["third"]}
+fr.v.l-ascenseur: {gloss: ["the lift", "the elevator", "lift", "elevator"]}
+fr.v.l-escalier: {gloss: ["the stairs", "the staircase", "stairs"]}
+fr.v.la-serviette: {gloss: ["the towel", "towel"], note: "Also a napkin at the table."}
+fr.v.l-oreiller: {gloss: ["the pillow", "pillow"]}
+fr.v.la-douche: {gloss: ["the shower", "shower"]}
+fr.v.j-ai-besoin-de: {gloss: ["I need"], note: "De becomes d' before a vowel: j'ai besoin d'un oreiller."}
+fr.v.ca-ne-marche-pas: {gloss: ["it doesn't work", "it's not working"]}
+fr.v.l-aeroport: {gloss: ["the airport", "airport"]}
+fr.v.beaucoup: {gloss: ["a lot", "lots", "much", "many"], note: "Beaucoup de + a noun: beaucoup de circulation."}
+fr.v.la-circulation: {gloss: ["the traffic", "traffic"]}
+fr.v.une-minute: {gloss: ["a minute", "one minute", "minute"]}
+fr.v.combien-de-temps: {gloss: ["how long"]}
+fr.v.environ: {gloss: ["about", "around", "roughly"]}
+fr.v.vite: {gloss: ["fast", "quickly", "quick"]}
+fr.v.presse: {gloss: ["in a hurry", "rushed"], note: "Pressée when a woman says it."}
+fr.v.ca-fait: {gloss: ["that's", "that comes to", "it comes to"], note: "Ça fait trente euros = that's thirty euros."}
+fr.v.la-monnaie: {gloss: ["the change", "change", "coins"]}
+fr.v.garder: {gloss: ["to keep", "keep"]}
+fr.v.le-recu: {gloss: ["the receipt", "receipt"]}
+fr.v.allo: {gloss: ["hello (on the phone)", "hello"], note: "Only on the phone."}
+fr.v.ici: {gloss: ["here", "this is (on the phone)"]}
+fr.v.apporter: {gloss: ["to bring", "bring"]}
+fr.v.quelqu-un: {gloss: ["someone", "somebody", "anyone"]}
+fr.v.monter: {gloss: ["to go up", "to come up", "go up", "come up"]}
+fr.v.reveiller: {gloss: ["to wake up", "to wake", "wake up"], note: "Se réveiller = to wake up yourself (Level 6)."}
+fr.v.la-valise: {gloss: ["the suitcase", "suitcase"]}
+fr.v.laisser: {gloss: ["to leave", "leave", "to let"]}
+fr.v.quitter: {gloss: ["to leave", "leave", "to check out of"]}
+fr.v.avant: {gloss: ["before"]}
+fr.v.bon-sejour: {gloss: ["enjoy your stay", "have a nice stay"]}
+
+fr.s.je-voudrais-reserver-une-chambre: {tr: "I'd like to book a room.", alt: ["I would like to book a room.", "I'd like to reserve a room.", "I would like to reserve a room."]}
+fr.s.pour-combien-de-nuits: {tr: "For how many nights?", alt: ["How many nights?", "For how many nights is it?"]}
+fr.s.pour-deux-nuits-s-il-vous-plait: {tr: "For two nights, please.", alt: ["Two nights, please.", "For 2 nights, please."]}
+fr.s.une-chambre-double-ou-une-chambre-simple: {tr: "A double room or a single room?", alt: ["A double or a single room?", "Double or single room?"]}
+fr.s.desole-l-hotel-est-complet: {tr: "Sorry, the hotel is full.", alt: ["Sorry, the hotel is fully booked.", "I'm sorry, the hotel is full."]}
+fr.s.bonsoir-j-ai-une-reservation: {tr: "Good evening, I have a booking.", alt: ["Good evening, I have a reservation.", "Good evening, I've got a booking."]}
+fr.s.c-est-au-nom-de-martin: {tr: "It's under the name Martin.", alt: ["It's in the name of Martin.", "The name is Martin.", "It's under Martin."]}
+fr.s.le-petit-dejeuner-est-compris: {tr: "Is breakfast included?", alt: ["Is the breakfast included?"]}
+fr.s.quel-est-le-code-wifi: {tr: "What's the wifi code?", alt: ["What is the wifi code?", "What's the wifi password?", "What is the wifi password?"]}
+fr.s.la-reception-est-a-droite: {tr: "Reception is on the right.", alt: ["The reception is on the right.", "Reception is to the right."]}
+fr.s.voici-votre-cle: {tr: "Here's your key.", alt: ["Here is your key."]}
+fr.s.votre-chambre-est-au-premier-etage: {tr: "Your room is on the first floor.", alt: ["Your room's on the first floor."]}
+fr.s.ma-chambre-est-au-troisieme-etage: {tr: "My room is on the third floor.", alt: ["My room's on the third floor."]}
+fr.s.l-ascenseur-est-en-face-de-la-reception: {tr: "The lift is opposite reception.", alt: ["The elevator is opposite reception.", "The lift is opposite the reception.", "The elevator is across from reception."]}
+fr.s.c-est-au-deuxieme-etage-je-prends-l-escalier: {tr: "It's on the second floor, I'll take the stairs.", alt: ["It's on the second floor, I'm taking the stairs.", "It's on the second floor; I'll take the stairs."]}
+fr.s.je-voudrais-des-serviettes-s-il-vous-plait: {tr: "I'd like some towels, please.", alt: ["I would like some towels, please.", "I'd like towels, please."]}
+fr.s.il-n-y-a-pas-de-serviettes-dans-la-chambre: {tr: "There are no towels in the room.", alt: ["There aren't any towels in the room."]}
+fr.s.j-ai-besoin-d-un-oreiller: {tr: "I need a pillow.", alt: ["I need another pillow."]}
+fr.s.la-douche-ne-marche-pas: {tr: "The shower doesn't work.", alt: ["The shower isn't working.", "The shower is not working."]}
+fr.s.a-l-aeroport-s-il-vous-plait: {tr: "To the airport, please."}
+fr.s.il-y-a-beaucoup-de-circulation: {tr: "There's a lot of traffic.", alt: ["There is a lot of traffic.", "There's lots of traffic."]}
+fr.s.on-arrive-dans-combien-de-temps: {tr: "How long until we get there?", alt: ["How soon will we get there?", "When do we arrive?", "How long until we arrive?"]}
+fr.s.environ-vingt-minutes: {tr: "About twenty minutes.", alt: ["Around twenty minutes.", "About 20 minutes."]}
+fr.s.vous-pouvez-aller-vite-s-il-vous-plait: {tr: "Can you go fast, please?", alt: ["Could you go quickly, please?", "Can you hurry, please?"]}
+fr.s.je-suis-presse: {tr: "I'm in a hurry.", alt: ["I am in a hurry."]}
+fr.s.ca-fait-trente-euros: {tr: "That's thirty euros.", alt: ["That comes to thirty euros.", "That's 30 euros.", "That'll be thirty euros."]}
+fr.s.gardez-la-monnaie: {tr: "Keep the change."}
+fr.s.je-voudrais-un-recu-s-il-vous-plait: {tr: "I'd like a receipt, please.", alt: ["I would like a receipt, please.", "Could I have a receipt, please?"]}
+fr.s.allo-la-reception: {tr: "Hello, is that reception?", alt: ["Hello, reception?"]}
+fr.s.bonsoir-ici-la-chambre-douze: {tr: "Good evening, this is room twelve.", alt: ["Good evening, it's room twelve.", "Good evening, this is room 12."]}
+fr.s.vous-pouvez-m-apporter-des-serviettes: {tr: "Can you bring me some towels?", alt: ["Could you bring me some towels?", "Can you bring me towels?"]}
+fr.s.quelqu-un-monte-dans-dix-minutes: {tr: "Someone is coming up in ten minutes.", alt: ["Someone will come up in ten minutes.", "Somebody is coming up in ten minutes.", "Someone's coming up in 10 minutes."]}
+fr.s.vous-pouvez-me-reveiller-a-sept-heures: {tr: "Can you wake me up at seven?", alt: ["Could you wake me up at seven?", "Can you wake me at seven o'clock?", "Can you wake me up at 7?"]}
+fr.s.il-faut-quitter-la-chambre-avant-midi: {tr: "You have to leave the room before noon.", alt: ["You must leave the room before midday.", "Check-out is before noon.", "You need to leave the room before noon."]}
+fr.s.je-peux-laisser-ma-valise-ici: {tr: "Can I leave my suitcase here?", alt: ["May I leave my suitcase here?", "Can I leave my case here?"]}
+fr.s.bon-sejour: {tr: "Enjoy your stay!", alt: ["Have a nice stay!", "Have a good stay!"]}
+fr.s.merci-pour-tout: {tr: "Thanks for everything!", alt: ["Thank you for everything!", "Thanks for everything."]}
+
+fr.g.pour-duration:
+  title: "How long you stay: pour"
+  summary: pour deux nuits, pour combien de nuits ?
+  body: |
+    **Pour** + a length of time says how long you plan something for:
+
+    - Une chambre **pour** deux nuits. (A room for two nights.)
+    - **Pour** combien de nuits ? (For how many nights?)
+
+    To book: **je voudrais réserver** + what you want.
+    *Je voudrais* + a verb, like *je voudrais un café* (Level 4), now with an action.
+fr.g.ordinals:
+  title: "First, second, third: premier, deuxième"
+  summary: au premier étage, au troisième étage.
+  body: |
+    | | |
+    |---|---|
+    | **premier** (première) | 1st |
+    | **deuxième** | 2nd |
+    | **troisième** | 3rd |
+    | **quatrième** | 4th |
+
+    Add **-ième** to the number: *quatre → quatrième*. Only *premier* is different.
+    On a floor: **au** premier étage, **au** deuxième étage.
+fr.g.dans-time:
+  title: "In twenty minutes: dans"
+  summary: dans dix minutes, dans combien de temps ?
+  body: |
+    **Dans** + a time = in … from now:
+
+    - Quelqu'un monte **dans** dix minutes. (Someone is coming up in ten minutes.)
+    - On arrive **dans** combien de temps ? (How long until we arrive?)
+
+    For roughly, add **environ**: environ vingt minutes.
+fr.g.object-pronouns-me:
+  title: "Me: vous pouvez me réveiller ?"
+  summary: me réveiller, m'apporter.
+  body: |
+    **Me** (me) goes **before** the verb, not after it as in English:
+
+    - Vous pouvez **me** réveiller ? (Can you wake me up?)
+    - Vous pouvez **m'**apporter des serviettes ? (Can you bring me towels?)
+
+    Before a vowel, me becomes **m'**.

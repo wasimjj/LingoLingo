@@ -1,0 +1,158 @@
+# English overlay for level 19. Drafted by AI: not yet reviewed.
+fr.l19:
+  title: Pronouns y and en
+  description: Say "there" and "some" without repeating yourself, and send a parcel at the post office.
+  goals:
+    - {id: g1, review: draft_ai, text: "Use y for places you go to"}
+    - {id: g2, review: draft_ai, text: "Use en for amounts and things you need"}
+    - {id: g3, review: draft_ai, text: "Send a parcel at the post office"}
+fr.l19.u1:
+  title: I go there
+  description: y for places and things you think about.
+  tip: 'y replaces à + a place: je vais à la piscine → j''y vais. It goes before the verb.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how often you go somewhere"}
+    - {id: g2, review: draft_ai, text: "Say you'll think about something"}
+fr.l19.u1.k1: {title: "I go there on Saturdays"}
+fr.l19.u1.k2: {title: "I'll think about it"}
+fr.l19.u1.k3: {title: "Listen: let's go!"}
+fr.l19.u1.k4: {title: "Checkpoint"}
+fr.l19.u2:
+  title: Some, one, a dozen
+  description: en for amounts.
+  tip: 'en replaces des / du / de + a thing: j''en voudrais une douzaine (I''d like a dozen of them). Keep the number at the end.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask for an amount of something in a shop"}
+    - {id: g2, review: draft_ai, text: "Say there is some or there is none left"}
+fr.l19.u2.k1: {title: "A dozen eggs"}
+fr.l19.u2.k2: {title: "Do you want some?"}
+fr.l19.u2.k3: {title: "At the market"}
+fr.l19.u2.k4: {title: "Checkpoint"}
+fr.l19.u3:
+  title: I need it
+  description: en after verbs with de.
+  tip: 'avoir besoin de, parler de: j''en ai besoin (I need it), on en parle (we talk about it).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say you need or don't need something"}
+    - {id: g2, review: draft_ai, text: "Ask what someone thinks of something"}
+fr.l19.u3.k1: {title: "Do you need the car?"}
+fr.l19.u3.k2: {title: "What do you think?"}
+fr.l19.u3.k3: {title: "Review"}
+fr.l19.u3.k4: {title: "Checkpoint"}
+fr.l19.u4:
+  title: At the post office
+  description: Sending a parcel abroad.
+  tip: 'In the negative, y and en stay before the verb: il n''y en a pas, je n''y suis jamais allé.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you want to send and where"}
+    - {id: g2, review: draft_ai, text: "Answer questions about what's inside"}
+fr.l19.u4.k1: {title: "A parcel to Morocco"}
+fr.l19.u4.k2: {title: "Anything fragile?"}
+fr.l19.u4.k3: {title: "At the counter"}
+fr.l19.u4.k4: {title: "Checkpoint"}
+
+fr.v.y: {gloss: ["there", "it"]}
+fr.v.j-y-vais: {gloss: ["I go there", "I'm going there"]}
+fr.v.on-y-va: {gloss: ["let's go", "shall we go?"]}
+fr.v.la-piscine: {gloss: ["the swimming pool", "the pool", "pool"]}
+fr.v.le-musee: {gloss: ["the museum", "museum"]}
+fr.v.par-semaine: {gloss: ["a week", "per week"]}
+fr.v.depuis-longtemps: {gloss: ["for a long time", "long"]}
+fr.v.penser-a: {gloss: ["to think about", "to remember"]}
+fr.v.j-y-pense: {gloss: ["I'm thinking about it", "I'll remember", "I think about it"]}
+fr.v.reflechir: {gloss: ["to think", "to think it over", "to reflect"]}
+fr.v.en: {gloss: ["some", "of it", "of them", "any"]}
+fr.v.des-oeufs: {gloss: ["eggs", "some eggs"]}
+fr.v.une-douzaine: {gloss: ["a dozen"]}
+fr.v.il-y-en-a: {gloss: ["there are some", "there is some"]}
+fr.v.il-n-y-en-a-plus: {gloss: ["there's none left", "there aren't any left"]}
+fr.v.une-bouteille: {gloss: ["a bottle"]}
+fr.v.tu-en-veux: {gloss: ["do you want some", "would you like some"]}
+fr.v.j-en-ai: {gloss: ["I have some", "I've got some"]}
+fr.v.les-tomates: {gloss: ["the tomatoes", "tomatoes"]}
+fr.v.j-en-ai-besoin: {gloss: ["I need it", "I need them", "I need some"]}
+fr.v.parler-de: {gloss: ["to talk about", "to speak about"]}
+fr.v.qu-est-ce-que-tu-en-penses: {gloss: ["what do you think of it", "what do you think"]}
+fr.v.j-en-suis-sur: {gloss: ["I'm sure of it", "I'm sure"]}
+fr.v.la-poste: {gloss: ["the post office", "post office"]}
+fr.v.le-colis: {gloss: ["the parcel", "the package", "parcel"]}
+fr.v.un-envoi: {gloss: ["a delivery", "a shipment", "something to send"]}
+fr.v.le-maroc: {gloss: ["Morocco"]}
+fr.v.tous-les-mois: {gloss: ["every month", "each month"]}
+fr.v.fragile: {gloss: ["fragile"]}
+fr.v.l-objet: {gloss: ["the object", "the item", "object"]}
+fr.v.les-vetements: {gloss: ["clothes", "the clothes", "clothing"]}
+fr.v.le-timbre: {gloss: ["the stamp", "stamp"]}
+fr.v.la-lettre: {gloss: ["the letter", "letter"]}
+
+fr.s.j-y-vais-le-samedi: {tr: "I go there on Saturdays.", alt: ["I go there on Saturday.", "I'm going there on Saturday."]}
+fr.s.on-y-va: {tr: "Shall we go?", alt: ["Let's go!", "Let's go."]}
+fr.s.tu-vas-souvent-a-la-piscine: {tr: "Do you often go to the pool?", alt: ["Do you go to the swimming pool often?"]}
+fr.s.oui-j-y-vais-deux-fois-par-semaine: {tr: "Yes, I go there twice a week.", alt: ["Yes, I go two times a week."]}
+fr.s.le-musee-est-ferme-on-y-va-demain: {tr: "The museum is closed, we'll go there tomorrow.", alt: ["The museum is closed; we're going there tomorrow.", "The museum's closed, let's go tomorrow."]}
+fr.s.je-n-y-suis-jamais-alle: {tr: "I've never been there.", alt: ["I have never been there.", "I never went there."]}
+fr.s.vous-y-habitez-depuis-longtemps: {tr: "Have you lived there long?", alt: ["Have you been living there for a long time?", "Have you lived there for a long time?"]}
+fr.s.ne-t-inquiete-pas-j-y-pense: {tr: "Don't worry, I'll remember.", alt: ["Don't worry, I'm thinking about it.", "Don't worry, I won't forget."]}
+fr.s.je-vais-y-reflechir: {tr: "I'll think about it.", alt: ["I'm going to think about it.", "I'll think it over."]}
+fr.s.vous-avez-des-oeufs: {tr: "Do you have any eggs?", alt: ["Have you got eggs?", "Do you have eggs?"]}
+fr.s.oui-il-y-en-a: {tr: "Yes, there are some.", alt: ["Yes, we have some.", "Yes, there is some."]}
+fr.s.j-en-voudrais-une-douzaine: {tr: "I'd like a dozen.", alt: ["I would like a dozen of them.", "I'd like a dozen, please."]}
+fr.s.j-en-prends-un-kilo: {tr: "I'll take a kilo.", alt: ["I'll have a kilo of them.", "I'm taking a kilo."]}
+fr.s.desole-il-n-y-en-a-plus: {tr: "Sorry, there's none left.", alt: ["Sorry, there aren't any left.", "Sorry, we've run out."]}
+fr.s.combien-en-voulez-vous: {tr: "How many would you like?", alt: ["How much would you like?", "How many do you want?"]}
+fr.s.tu-en-veux: {tr: "Do you want some?", alt: ["Would you like some?", "Want some?"]}
+fr.s.tu-as-une-bouteille-d-eau: {tr: "Do you have a bottle of water?", alt: ["Have you got a bottle of water?"]}
+fr.s.oui-j-en-ai-une: {tr: "Yes, I have one.", alt: ["Yes, I've got one."]}
+fr.s.les-tomates-j-en-ai-achete-trois-kilos: {tr: "The tomatoes? I bought three kilos.", alt: ["Tomatoes? I bought three kilos of them."]}
+fr.s.tu-as-besoin-de-la-voiture: {tr: "Do you need the car?"}
+fr.s.oui-j-en-ai-besoin-demain: {tr: "Yes, I need it tomorrow.", alt: ["Yes, I'll need it tomorrow."]}
+fr.s.non-je-n-en-ai-pas-besoin: {tr: "No, I don't need it.", alt: ["No, I don't need them.", "No, I don't need any."]}
+fr.s.on-en-parle-demain: {tr: "Shall we talk about it tomorrow?", alt: ["Let's talk about it tomorrow.", "Can we talk about it tomorrow?"]}
+fr.s.qu-est-ce-que-tu-en-penses: {tr: "What do you think of it?", alt: ["What do you think?", "What do you think about it?"]}
+fr.s.j-en-suis-sur: {tr: "I'm sure of it.", alt: ["I'm sure.", "I am sure of it."]}
+fr.s.bonjour-c-est-pour-un-envoi: {tr: "Hello, is it to send something?", alt: ["Hello, are you sending something?", "Hello, is this for a delivery?"]}
+fr.s.je-voudrais-envoyer-ce-colis-au-maroc: {tr: "I'd like to send this parcel to Morocco.", alt: ["I would like to send this package to Morocco."]}
+fr.s.vous-y-envoyez-souvent-des-colis: {tr: "Do you often send parcels there?", alt: ["Do you send parcels there often?"]}
+fr.s.oui-j-en-envoie-un-tous-les-mois-a-ma-famille: {tr: "Yes, I send one every month to my family.", alt: ["Yes, I send my family one every month."]}
+fr.s.il-y-a-des-objets-fragiles-dedans: {tr: "Is there anything fragile inside?", alt: ["Are there any fragile items inside?"]}
+fr.s.non-il-n-y-en-a-pas-ce-sont-des-vetements: {tr: "No, there isn't any. It's clothes.", alt: ["No, there aren't any. They're clothes.", "No, nothing fragile. It's clothes."]}
+fr.s.ca-arrivera-dans-cinq-jours-environ: {tr: "It'll arrive in about five days.", alt: ["It will get there in about five days."]}
+fr.s.je-voudrais-un-timbre-pour-cette-lettre: {tr: "I'd like a stamp for this letter.", alt: ["I would like a stamp for this letter."]}
+
+fr.g.pronoun-y:
+  title: "There: y"
+  summary: j'y vais, on y va, j'y pense.
+  body: |
+    **y** replaces *à* (or *en, dans, chez…*) + a place, and *à* + a thing:
+
+    - *Je vais **à la piscine*** → *J'**y** vais.*
+    - *Je pense **à ça*** → *J'**y** pense.*
+
+    It goes **before the verb**: *vous **y** habitez*. With two verbs, before the infinitive:
+    *je vais **y** réfléchir*.
+fr.g.pronoun-en-quantity:
+  title: "Some, one of them: en"
+  summary: j'en voudrais une douzaine, il y en a.
+  body: |
+    **en** replaces *des / du / de la* + a noun. Keep the number or amount at the end:
+
+    - *Vous avez **des œufs** ?* — *Oui, il y **en** a.*
+    - *J'**en** voudrais **une douzaine**.*
+    - *Tu as une bouteille ?* — *Oui, j'**en** ai **une**.*
+fr.g.pronoun-en-de:
+  title: "Of it, about it: en"
+  summary: j'en ai besoin, on en parle, tu en penses quoi ?
+  body: |
+    **en** also replaces *de* + a thing after verbs like *avoir besoin de*, *parler de*, *penser de*:
+
+    - *J'ai besoin **de la voiture*** → *J'**en** ai besoin.*
+    - *On parle **de ça** demain ?* → *On **en** parle demain ?*
+fr.g.y-en-negative:
+  title: "Not there, none: n'y, n'en"
+  summary: il n'y en a pas, je n'y suis jamais allé.
+  body: |
+    In the negative, **ne** comes before *y* / *en*, and **pas** after the verb:
+
+    - *Il **n'y en a pas**.* (there isn't any)
+    - *Je **n'en** ai **pas** besoin.*
+    - *Je **n'y** suis **jamais** allé.*

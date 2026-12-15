@@ -41,10 +41,10 @@ class CastRolesTest {
         assertNotNull(cast, Cast.byId(cast))
     }
 
-    /** Approved by the owner: every conversation has a face, and Marc's is David's. Lucas, a child, plays nobody yet. */
+    /** Approved by the owner: every conversation has a face (the six B1 faces are drafts), and Marc's is David's. Lucas, a child, plays nobody yet. */
     @Test fun everyConversationHasItsApprovedFace() {
         assertEquals(scenarios.keys, roles.entries.map { it.first }.toSet())
-        assertEquals(30, roles.entries.size)
+        assertEquals(36, roles.entries.size) // 30 approved + 6 drafted for Levels 15-20
         assertTrue(roles.entries.none { it.third == "lucas" })
     }
 

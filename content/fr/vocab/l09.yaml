@@ -1,0 +1,48 @@
+# Level 9: booking a hotel, the room, a taxi ride, calling reception. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.reserver, text: réserver, pos: verb, ipa: ʁe.zɛʁ.ve, syllables: [ré, ser, ver], stress: 2, emoji: "📅", examples: [fr.s.je-voudrais-reserver-une-chambre], related: [fr.v.la-reservation]}
+- {id: fr.v.la-reservation, text: la réservation, pos: noun, gender: f, plural: les réservations, ipa: la.ʁe.zɛʁ.va.sjɔ̃, syllables: [la, ré, ser, va, tion], stress: 4, emoji: "📝", examples: [fr.s.bonsoir-j-ai-une-reservation], related: [fr.v.reserver]}
+- {id: fr.v.une-nuit, text: une nuit, pos: noun, gender: f, plural: des nuits, ipa: yn.nɥi, syllables: [une, nuit], stress: 1, emoji: "🌙", examples: [fr.s.pour-deux-nuits-s-il-vous-plait, fr.s.pour-combien-de-nuits]}
+- {id: fr.v.pour, text: pour, pos: preposition, ipa: puʁ, syllables: [pour], stress: 0, examples: [fr.s.pour-deux-nuits-s-il-vous-plait, fr.s.merci-pour-tout]}
+- {id: fr.v.la-chambre-double, text: la chambre double, pos: noun, gender: f, plural: les chambres doubles, ipa: la.ʃɑ̃bʁ.dubl, syllables: [la, chambre, double], stress: 2, emoji: "🛏️", examples: [fr.s.une-chambre-double-ou-une-chambre-simple], related: [fr.v.la-chambre-simple]}
+- {id: fr.v.la-chambre-simple, text: la chambre simple, pos: noun, gender: f, plural: les chambres simples, ipa: la.ʃɑ̃bʁ.sɛ̃pl, syllables: [la, chambre, simple], stress: 2, examples: [fr.s.une-chambre-double-ou-une-chambre-simple], related: [fr.v.la-chambre-double]}
+- {id: fr.v.complet, text: complet, pos: adjective, ipa: kɔ̃.plɛ, syllables: [com, plet], stress: 1, emoji: "🚫", examples: [fr.s.desole-l-hotel-est-complet]}
+- {id: fr.v.au-nom-de, text: au nom de, pos: expression, ipa: o.nɔ̃.də, syllables: [au, nom, de], stress: 1, examples: [fr.s.c-est-au-nom-de-martin]}
+- {id: fr.v.compris, text: compris, pos: adjective, ipa: kɔ̃.pʁi, syllables: [com, pris], stress: 1, emoji: "✅", examples: [fr.s.le-petit-dejeuner-est-compris]}
+- {id: fr.v.le-wifi, text: le wifi, pos: noun, gender: m, ipa: lə.wi.fi, syllables: [le, wi, fi], stress: 2, emoji: "📶", examples: [fr.s.quel-est-le-code-wifi]}
+- {id: fr.v.le-code, text: le code, pos: noun, gender: m, plural: les codes, ipa: lə.kɔd, syllables: [le, code], stress: 1, emoji: "🔢", examples: [fr.s.quel-est-le-code-wifi]}
+- {id: fr.v.la-reception, text: la réception, pos: noun, gender: f, ipa: la.ʁe.sɛp.sjɔ̃, syllables: [la, ré, cep, tion], stress: 3, emoji: "🛎️", examples: [fr.s.la-reception-est-a-droite, fr.s.allo-la-reception]}
+- {id: fr.v.la-cle, text: la clé, pos: noun, gender: f, plural: les clés, ipa: la.kle, syllables: [la, clé], stress: 1, emoji: "🔑", examples: [fr.s.voici-votre-cle], related: [fr.v.les-cles]}
+- {id: fr.v.l-etage, text: l'étage, pos: noun, gender: m, plural: les étages, ipa: le.taʒ, syllables: [l'é, tage], stress: 1, emoji: "🏢", examples: [fr.s.votre-chambre-est-au-premier-etage]}
+- {id: fr.v.premier, text: premier, pos: adjective, ipa: pʁə.mje, syllables: [pre, mier], stress: 1, emoji: "1️⃣", examples: [fr.s.votre-chambre-est-au-premier-etage], related: [fr.v.deuxieme]}
+- {id: fr.v.deuxieme, text: deuxième, pos: adjective, ipa: dø.zjɛm, syllables: [deu, xième], stress: 1, emoji: "2️⃣", examples: [fr.s.c-est-au-deuxieme-etage-je-prends-l-escalier], related: [fr.v.premier, fr.v.troisieme]}
+- {id: fr.v.troisieme, text: troisième, pos: adjective, ipa: tʁwa.zjɛm, syllables: [troi, sième], stress: 1, emoji: "3️⃣", examples: [fr.s.ma-chambre-est-au-troisieme-etage], related: [fr.v.deuxieme]}
+- {id: fr.v.l-ascenseur, text: l'ascenseur, pos: noun, gender: m, plural: les ascenseurs, ipa: la.sɑ̃.sœʁ, syllables: [l'a, scen, seur], stress: 2, emoji: "🛗", examples: [fr.s.l-ascenseur-est-en-face-de-la-reception], related: [fr.v.l-escalier]}
+- {id: fr.v.l-escalier, text: l'escalier, pos: noun, gender: m, plural: les escaliers, ipa: lɛs.ka.lje, syllables: [l'es, ca, lier], stress: 2, emoji: "🪜", examples: [fr.s.c-est-au-deuxieme-etage-je-prends-l-escalier], related: [fr.v.l-ascenseur]}
+- {id: fr.v.la-serviette, text: la serviette, pos: noun, gender: f, plural: les serviettes, ipa: la.sɛʁ.vjɛt, syllables: [la, ser, viette], stress: 2, emoji: "🧺", examples: [fr.s.je-voudrais-des-serviettes-s-il-vous-plait, fr.s.il-n-y-a-pas-de-serviettes-dans-la-chambre]}
+- {id: fr.v.l-oreiller, text: l'oreiller, pos: noun, gender: m, plural: les oreillers, ipa: lɔ.ʁɛ.je, syllables: [l'o, rei, ller], stress: 2, emoji: "🛏️", examples: [fr.s.j-ai-besoin-d-un-oreiller]}
+- {id: fr.v.la-douche, text: la douche, pos: noun, gender: f, plural: les douches, ipa: la.duʃ, syllables: [la, douche], stress: 1, emoji: "🚿", examples: [fr.s.la-douche-ne-marche-pas]}
+- {id: fr.v.j-ai-besoin-de, text: j'ai besoin de, pos: expression, ipa: ʒe.bə.zwɛ̃.də, syllables: [j'ai, be, soin, de], stress: 2, emoji: "🙋", examples: [fr.s.j-ai-besoin-d-un-oreiller]}
+- {id: fr.v.ca-ne-marche-pas, text: ça ne marche pas, pos: expression, ipa: sa.nə.maʁʃ.pa, syllables: [ça, ne, marche, pas], stress: 3, emoji: "⚠️", examples: [fr.s.la-douche-ne-marche-pas]}
+- {id: fr.v.l-aeroport, text: l'aéroport, pos: noun, gender: m, plural: les aéroports, ipa: la.e.ʁɔ.pɔʁ, syllables: [l'a, é, ro, port], stress: 3, emoji: "✈️", examples: [fr.s.a-l-aeroport-s-il-vous-plait]}
+- {id: fr.v.beaucoup, text: beaucoup, pos: adverb, ipa: bo.ku, syllables: [beau, coup], stress: 1, examples: [fr.s.il-y-a-beaucoup-de-circulation]}
+- {id: fr.v.la-circulation, text: la circulation, pos: noun, gender: f, ipa: la.siʁ.ky.la.sjɔ̃, syllables: [la, cir, cu, la, tion], stress: 4, emoji: "🚗", examples: [fr.s.il-y-a-beaucoup-de-circulation]}
+- {id: fr.v.une-minute, text: une minute, pos: noun, gender: f, plural: des minutes, ipa: yn.mi.nyt, syllables: [une, mi, nute], stress: 2, emoji: "⏱️", examples: [fr.s.environ-vingt-minutes, fr.s.quelqu-un-monte-dans-dix-minutes]}
+- {id: fr.v.combien-de-temps, text: combien de temps, pos: expression, ipa: kɔ̃.bjɛ̃.də.tɑ̃, syllables: [com, bien, de, temps], stress: 3, emoji: "⏳", examples: [fr.s.on-arrive-dans-combien-de-temps]}
+- {id: fr.v.environ, text: environ, pos: adverb, ipa: ɑ̃.vi.ʁɔ̃, syllables: [en, vi, ron], stress: 2, examples: [fr.s.environ-vingt-minutes]}
+- {id: fr.v.vite, text: vite, pos: adverb, ipa: vit, syllables: [vite], stress: 0, emoji: "💨", examples: [fr.s.vous-pouvez-aller-vite-s-il-vous-plait]}
+- {id: fr.v.presse, text: pressé, pos: adjective, ipa: pʁɛ.se, feminine: pressée, feminine_ipa: pʁɛ.se, syllables: [pre, ssé], stress: 1, emoji: "🏃", examples: [fr.s.je-suis-presse]}
+- {id: fr.v.ca-fait, text: ça fait, pos: expression, ipa: sa.fɛ, syllables: [ça, fait], stress: 1, emoji: "🧾", examples: [fr.s.ca-fait-trente-euros]}
+- {id: fr.v.la-monnaie, text: la monnaie, pos: noun, gender: f, ipa: la.mɔ.nɛ, syllables: [la, mon, naie], stress: 2, emoji: "🪙", examples: [fr.s.gardez-la-monnaie]}
+- {id: fr.v.garder, text: garder, pos: verb, ipa: ɡaʁ.de, syllables: [gar, der], stress: 1, examples: [fr.s.gardez-la-monnaie]}
+- {id: fr.v.le-recu, text: le reçu, pos: noun, gender: m, plural: les reçus, ipa: lə.ʁə.sy, syllables: [le, re, çu], stress: 2, emoji: "🧾", examples: [fr.s.je-voudrais-un-recu-s-il-vous-plait]}
+- {id: fr.v.allo, text: allô, pos: interjection, ipa: a.lo, syllables: [a, llô], stress: 1, emoji: "📞", examples: [fr.s.allo-la-reception]}
+- {id: fr.v.ici, text: ici, pos: adverb, ipa: i.si, syllables: [i, ci], stress: 1, emoji: "📍", examples: [fr.s.bonsoir-ici-la-chambre-douze, fr.s.je-peux-laisser-ma-valise-ici]}
+- {id: fr.v.apporter, text: apporter, pos: verb, ipa: a.pɔʁ.te, syllables: [a, ppor, ter], stress: 2, emoji: "🤲", examples: [fr.s.vous-pouvez-m-apporter-des-serviettes]}
+- {id: fr.v.quelqu-un, text: quelqu'un, pos: pronoun, ipa: kɛl.kœ̃, syllables: [quel, qu'un], stress: 1, emoji: "🧑", examples: [fr.s.quelqu-un-monte-dans-dix-minutes]}
+- {id: fr.v.monter, text: monter, pos: verb, ipa: mɔ̃.te, syllables: [mon, ter], stress: 1, emoji: "⬆️", examples: [fr.s.quelqu-un-monte-dans-dix-minutes]}
+- {id: fr.v.reveiller, text: réveiller, pos: verb, ipa: ʁe.vɛ.je, syllables: [ré, vei, ller], stress: 2, emoji: "⏰", examples: [fr.s.vous-pouvez-me-reveiller-a-sept-heures]}
+- {id: fr.v.la-valise, text: la valise, pos: noun, gender: f, plural: les valises, ipa: la.va.liz, syllables: [la, va, lise], stress: 2, emoji: "🧳", examples: [fr.s.je-peux-laisser-ma-valise-ici]}
+- {id: fr.v.laisser, text: laisser, pos: verb, ipa: lɛ.se, syllables: [lai, sser], stress: 1, examples: [fr.s.je-peux-laisser-ma-valise-ici]}
+- {id: fr.v.quitter, text: quitter, pos: verb, ipa: ki.te, syllables: [qui, tter], stress: 1, emoji: "🚪", examples: [fr.s.il-faut-quitter-la-chambre-avant-midi]}
+- {id: fr.v.avant, text: avant, pos: preposition, ipa: a.vɑ̃, syllables: [a, vant], stress: 1, examples: [fr.s.il-faut-quitter-la-chambre-avant-midi], related: [fr.v.apres]}
+- {id: fr.v.bon-sejour, text: bon séjour, pos: expression, ipa: bɔ̃.se.ʒuʁ, syllables: [bon, sé, jour], stress: 2, emoji: "🌴", examples: [fr.s.bon-sejour]}

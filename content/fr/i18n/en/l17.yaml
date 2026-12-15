@@ -1,0 +1,177 @@
+# English overlay for level 17. Drafted by AI: not yet reviewed.
+fr.l17:
+  title: The future
+  description: Talk about plans and dreams, the weather to come, make promises, and plan a trip with a friend.
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you will do next summer and one day"}
+    - {id: g2, review: draft_ai, text: "Say what will happen if something else happens"}
+    - {id: g3, review: draft_ai, text: "Plan a trip with a friend"}
+fr.l17.u1:
+  title: Plans and dreams
+  description: Next year, one day.
+  tip: 'The futur simple: the infinitive + -ai, -as, -a: je voyager-ai, tu partir-as, on visiter-a.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you will do next year"}
+    - {id: g2, review: draft_ai, text: "Talk about a dream for one day"}
+fr.l17.u1.k1: {title: "Next summer"}
+fr.l17.u1.k2: {title: "One day"}
+fr.l17.u1.k3: {title: "Listen: holiday plans"}
+fr.l17.u1.k4: {title: "Checkpoint"}
+fr.l17.u2:
+  title: We'll see
+  description: Common verbs with their own future.
+  tip: 'Some verbs change their stem but keep the endings: aller → j''irai, faire → je ferai, être → je serai, avoir → j''aurai, pouvoir → je pourrai.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Use irai, ferai, serai, aurai, pourrai"}
+    - {id: g2, review: draft_ai, text: "Say what the weather will be like"}
+fr.l17.u2.k1: {title: "We'll go to Brittany"}
+fr.l17.u2.k2: {title: "The forecast"}
+fr.l17.u2.k3: {title: "My plans"}
+fr.l17.u2.k4: {title: "Checkpoint"}
+fr.l17.u3:
+  title: If the weather is nice
+  description: Conditions and promises.
+  tip: 'Si + present, then the future: s''il fait beau, on ira à la plage.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you will do if something happens"}
+    - {id: g2, review: draft_ai, text: "Make a promise"}
+fr.l17.u3.k1: {title: "If it rains"}
+fr.l17.u3.k2: {title: "I promise"}
+fr.l17.u3.k3: {title: "Review"}
+fr.l17.u3.k4: {title: "Checkpoint"}
+fr.l17.u4:
+  title: Planning a trip
+  description: Where, how and where to sleep.
+  tip: 'After quand about the future, French uses the future too: quand on sera en Bretagne (when we are in Brittany).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Decide where to go and how to travel"}
+    - {id: g2, review: draft_ai, text: "Share out the tasks for a trip"}
+fr.l17.u4.k1: {title: "Train or car?"}
+fr.l17.u4.k2: {title: "When we're there"}
+fr.l17.u4.k3: {title: "Planning with a friend"}
+fr.l17.u4.k4: {title: "Checkpoint"}
+
+fr.v.l-annee-prochaine: {gloss: ["next year"]}
+fr.v.cet-ete: {gloss: ["this summer"]}
+fr.v.voyager: {gloss: ["to travel"]}
+fr.v.l-etranger: {gloss: ["abroad", "foreign countries"]}
+fr.v.on-partira: {gloss: ["we'll leave", "we'll go away", "we will leave"]}
+fr.v.je-reserverai: {gloss: ["I'll book", "I will book", "I'll reserve"]}
+fr.v.un-jour: {gloss: ["one day", "someday"]}
+fr.v.je-parlerai: {gloss: ["I'll speak", "I will speak"]}
+fr.v.couramment: {gloss: ["fluently"]}
+fr.v.acheter: {gloss: ["to buy"]}
+fr.v.le-tour-du-monde: {gloss: ["a trip around the world", "round-the-world trip"], note: "Faire le tour du monde = to travel around the world."}
+fr.v.on-ira: {gloss: ["we'll go", "we will go"]}
+fr.v.la-bretagne: {gloss: ["Brittany"]}
+fr.v.il-fera: {gloss: ["it will be", "he will do"], note: "Il fera beau = it will be nice weather."}
+fr.v.on-pourra: {gloss: ["we'll be able to", "we can"]}
+fr.v.je-serai: {gloss: ["I'll be", "I will be"]}
+fr.v.j-aurai: {gloss: ["I'll have", "I will have"]}
+fr.v.on-verra: {gloss: ["we'll see"]}
+fr.v.je-viendrai: {gloss: ["I'll come", "I will come"]}
+fr.v.il-faudra: {gloss: ["we'll have to", "it will be necessary"]}
+fr.v.la-meteo: {gloss: ["the weather forecast", "the forecast", "the weather"]}
+fr.v.il-y-aura: {gloss: ["there will be"]}
+fr.v.le-soleil: {gloss: ["the sun", "sunshine", "sun"]}
+fr.v.s-il-pleut: {gloss: ["if it rains"]}
+fr.v.le-camping: {gloss: ["camping", "the campsite"], note: "Faire du camping = to go camping."}
+fr.v.louer: {gloss: ["to rent", "to hire"]}
+fr.v.promettre: {gloss: ["to promise"]}
+fr.v.je-te-promets: {gloss: ["I promise you", "I promise"]}
+fr.v.je-t-appellerai: {gloss: ["I'll call you", "I will call you"]}
+fr.v.je-t-enverrai: {gloss: ["I'll send you", "I will send you"]}
+fr.v.bonne-idee: {gloss: ["good idea"]}
+fr.v.on-prendra: {gloss: ["we'll take", "we will take"]}
+fr.v.on-arrivera: {gloss: ["we'll arrive", "we'll get there"]}
+fr.v.plus-vite: {gloss: ["faster", "more quickly", "sooner"]}
+fr.v.on-dormira: {gloss: ["we'll sleep", "we will sleep"]}
+fr.v.le-voyage: {gloss: ["the trip", "the journey", "trip"]}
+fr.v.s-occuper-de: {gloss: ["to take care of", "to deal with", "to look after"]}
+fr.v.quand-on-sera: {gloss: ["when we are", "when we're"], note: "About the future: quand + future."}
+
+fr.s.l-annee-prochaine-je-voyagerai-a-l-etranger: {tr: "Next year, I'll travel abroad.", alt: ["Next year I will travel abroad.", "Next year, I'm going to travel abroad."]}
+fr.s.cet-ete-on-partira-en-vacances: {tr: "This summer, we'll go on holiday.", alt: ["This summer we will go on vacation.", "This summer, we'll go away on holiday."]}
+fr.s.je-reserverai-un-petit-hotel-pres-de-la-mer: {tr: "I'll book a small hotel near the sea.", alt: ["I will book a little hotel near the sea.", "I'll reserve a small hotel by the sea."]}
+fr.s.tu-partiras-quand: {tr: "When will you leave?", alt: ["When are you leaving?", "When will you go?"]}
+fr.s.on-visitera-la-ville-a-pied: {tr: "We'll visit the town on foot.", alt: ["We will see the city on foot.", "We'll explore the town on foot."]}
+fr.s.un-jour-je-parlerai-francais-couramment: {tr: "One day, I'll speak French fluently.", alt: ["One day I will speak fluent French.", "Someday, I'll speak French fluently."]}
+fr.s.un-jour-j-acheterai-une-maison-a-la-campagne: {tr: "One day, I'll buy a house in the countryside.", alt: ["One day I will buy a house in the country.", "Someday, I'll buy a house in the countryside."]}
+fr.s.ils-partiront-faire-le-tour-du-monde: {tr: "They'll go on a trip around the world.", alt: ["They will travel around the world.", "They'll go round the world."]}
+fr.s.on-ira-en-bretagne: {tr: "We'll go to Brittany.", alt: ["We will go to Brittany."]}
+fr.s.il-fera-moins-chaud-qu-au-sud: {tr: "It'll be less hot than in the south.", alt: ["It will be cooler than in the south.", "It'll be less hot than down south."]}
+fr.s.on-pourra-dormir-dans-le-train: {tr: "We'll be able to sleep on the train.", alt: ["We can sleep on the train.", "We'll be able to sleep in the train."]}
+fr.s.je-serai-la-a-huit-heures: {tr: "I'll be there at eight o'clock.", alt: ["I will be there at eight.", "I'll be there at 8."]}
+fr.s.j-aurai-plus-de-temps-l-annee-prochaine: {tr: "I'll have more time next year.", alt: ["I will have more time next year."]}
+fr.s.on-verra: {tr: "We'll see."}
+fr.s.je-viendrai-avec-toi: {tr: "I'll come with you.", alt: ["I will come with you."]}
+fr.s.il-faudra-reserver-les-billets: {tr: "We'll have to book the tickets.", alt: ["We will need to book the tickets.", "We'll need to book the tickets."]}
+fr.s.la-meteo-dit-qu-il-fera-beau: {tr: "The forecast says it'll be nice.", alt: ["The weather forecast says the weather will be nice.", "The forecast says it will be fine."]}
+fr.s.demain-il-y-aura-du-soleil: {tr: "Tomorrow, it'll be sunny.", alt: ["Tomorrow there will be sunshine.", "Tomorrow it will be sunny."]}
+fr.s.s-il-fait-beau-on-ira-a-la-plage: {tr: "If the weather's nice, we'll go to the beach.", alt: ["If it's nice, we'll go to the beach.", "If the weather is good, we will go to the beach."]}
+fr.s.s-il-pleut-on-restera-a-la-maison: {tr: "If it rains, we'll stay at home.", alt: ["If it rains, we will stay home."]}
+fr.s.si-c-est-trop-cher-on-fera-du-camping: {tr: "If it's too expensive, we'll go camping.", alt: ["If it is too expensive, we will go camping."]}
+fr.s.on-louera-une-voiture: {tr: "We'll rent a car.", alt: ["We will hire a car.", "We'll hire a car."]}
+fr.s.je-t-appellerai-demain-pour-les-billets: {tr: "I'll call you tomorrow about the tickets.", alt: ["I will call you tomorrow about the tickets.", "I'll ring you tomorrow about the tickets."]}
+fr.s.je-te-promets-je-n-oublierai-pas: {tr: "I promise, I won't forget.", alt: ["I promise you, I won't forget.", "I promise I will not forget."]}
+fr.s.je-t-enverrai-les-photos: {tr: "I'll send you the photos.", alt: ["I will send you the pictures.", "I'll send you the pictures."]}
+fr.s.bonne-idee: {tr: "Good idea!"}
+fr.s.alors-on-part-ou-cet-ete: {tr: "So, where are we going this summer?", alt: ["So where shall we go this summer?", "So, where are we off to this summer?"]}
+fr.s.on-prendra-le-train-ou-la-voiture: {tr: "Will we take the train or the car?", alt: ["Shall we take the train or the car?", "Are we taking the train or the car?"]}
+fr.s.le-train-on-arrivera-plus-vite-et-on-pourra-dormir: {tr: "The train. We'll get there faster and we'll be able to sleep.", alt: ["The train. We will arrive faster and we can sleep."]}
+fr.s.et-on-dormira-ou: {tr: "And where will we sleep?", alt: ["And where will we stay?", "And where are we sleeping?"]}
+fr.s.quand-on-sera-en-bretagne-on-mangera-des-crepes: {tr: "When we're in Brittany, we'll eat crêpes.", alt: ["When we are in Brittany, we will eat pancakes.", "When we're in Brittany, we'll eat crepes."]}
+fr.s.je-m-occuperai-de-l-hotel: {tr: "I'll take care of the hotel.", alt: ["I will deal with the hotel.", "I'll sort out the hotel."]}
+fr.s.ce-sera-un-super-voyage: {tr: "It'll be a great trip!", alt: ["It will be a great trip.", "It's going to be a great trip!"]}
+
+fr.g.futur-simple:
+  title: "The future: je voyagerai"
+  summary: je voyagerai, on partira, tu partiras.
+  body: |
+    The **futur simple** says what will happen. Take the infinitive and add the endings
+    (an -re verb drops its *e*: *prendre → prendr-*):
+
+    | voyager | partir |
+    |---|---|
+    | je voyager**ai** | je partir**ai** |
+    | tu voyager**as** | tu partir**as** |
+    | il / on voyager**a** | il / on partir**a** |
+    | ils voyager**ont** | ils partir**ont** |
+
+    You already know the near future: *je vais voyager*. Both are fine in speech;
+    the futur simple sounds more like a plan or a promise.
+fr.g.futur-irregular:
+  title: "Irregular futures: j'irai, je ferai, je serai"
+  summary: on ira, il fera, on pourra, je serai, j'aurai.
+  body: |
+    Some verbs have their own stem. The endings never change.
+
+    | | |
+    |---|---|
+    | aller | j'**ir**ai, on **ir**a |
+    | faire | je **fer**ai, il **fer**a |
+    | être | je **ser**ai |
+    | avoir | j'**aur**ai, il y **aur**a |
+    | pouvoir | je **pourr**ai |
+    | venir | je **viendr**ai |
+    | voir | on **verr**a |
+    | il faut | il **faudr**a |
+    | envoyer | je t'**enverr**ai |
+fr.g.si-futur:
+  title: "If …, we'll …: si + present, future"
+  summary: s'il fait beau, on ira à la plage.
+  body: |
+    After **si** (if), use the **present**. The result is in the **future**:
+
+    - *S'il **fait** beau, on **ira** à la plage.*
+    - *S'il **pleut**, on **restera** à la maison.*
+
+    Si + il becomes **s'il**. Never put the future straight after *si*.
+fr.g.quand-futur:
+  title: "When we are there: quand + future"
+  summary: quand on sera en Bretagne, on mangera des crêpes.
+  body: |
+    English says "when we **are** there". French uses the **future** after *quand* when
+    you talk about the future:
+
+    - ***Quand on sera** en Bretagne, on mangera des crêpes.*

@@ -123,7 +123,7 @@
 - id: fr.sc.bank-account
   category: everyday
   cefr: B1.1
-  unlock_level: 5
+  unlock_level: 14
   setting: bank
   characters: [{id: advisor, voice: m}]
   vocab: [fr.v.la-banque, fr.v.l-adresse, fr.v.la-carte-bancaire, fr.v.je-voudrais, fr.v.vous-pouvez]
@@ -191,7 +191,7 @@
 - id: fr.sc.colleague-first-day
   category: work
   cefr: A2.1
-  unlock_level: 5
+  unlock_level: 11
   setting: office
   characters: [{id: colleague, voice: f}]
   vocab: [fr.v.enchante, fr.v.je-suis, fr.v.j-habite, fr.v.le-matin, fr.v.midi, fr.v.je-vais]
@@ -245,7 +245,7 @@
 - id: fr.sc.job-interview-basics
   category: work
   cefr: A2.2
-  unlock_level: 5
+  unlock_level: 11
   setting: office_interview
   characters: [{id: recruiter, voice: f}]
   vocab: [fr.v.je-parle, fr.v.anglais, fr.v.francais, fr.v.un-peu, fr.v.je-suis, fr.v.lundi]
@@ -294,7 +294,7 @@
 - id: fr.sc.schedule-meeting
   category: work
   cefr: B1.1
-  unlock_level: 5
+  unlock_level: 13
   setting: office
   characters: [{id: manager, voice: m}]
   vocab: [fr.v.mardi, fr.v.jeudi, fr.v.le-matin, fr.v.l-apres-midi, fr.v.a-quelle-heure, fr.v.d-accord]
@@ -407,7 +407,7 @@
 - id: fr.sc.train-delayed
   category: problems
   cefr: A2.2
-  unlock_level: 5
+  unlock_level: 12
   setting: station_platform
   characters: [{id: agent, voice: f}]
   vocab: [fr.v.le-train, fr.v.en-retard, fr.v.a-quelle-heure, fr.v.le-billet, fr.v.partir]
@@ -456,7 +456,7 @@
 - id: fr.sc.lost-wallet
   category: problems
   cefr: B1.1
-  unlock_level: 5
+  unlock_level: 12
   setting: police_station
   characters: [{id: officer, voice: m}]
   vocab: [fr.v.hier, fr.v.le-metro, fr.v.noir, fr.v.la-carte-bancaire, fr.v.le-numero, fr.v.l-adresse]

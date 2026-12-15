@@ -1,0 +1,169 @@
+# English overlay for level 14. Drafted by AI: not yet reviewed.
+fr.l14:
+  title: Paperwork
+  description: Open a bank account, bring the right documents, sign up online and deal with offices.
+  goals:
+    - {id: g1, review: draft_ai, text: "Open a bank account and ask about fees"}
+    - {id: g2, review: draft_ai, text: "Understand which documents you need and bring them"}
+    - {id: g3, review: draft_ai, text: "Give your personal details at an office"}
+fr.l14.u1:
+  title: At the bank
+  description: Accounts, cash machines, transfers, fees.
+  tip: 'After words of quantity, use de: assez d''argent, beaucoup de frais.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask to open an account or take out money"}
+    - {id: g2, review: draft_ai, text: "Ask whether something is free or what it costs"}
+fr.l14.u1.k1: {title: "Opening an account"}
+fr.l14.u1.k2: {title: "Is it free?"}
+fr.l14.u1.k3: {title: "Listen: at the bank"}
+fr.l14.u1.k4: {title: "Checkpoint"}
+fr.l14.u2:
+  title: Documents
+  description: ID, proof of address, bills, forms.
+  tip: 'Les replaces several things, before the verb: les documents ? Je les apporte demain.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand which documents are asked for"}
+    - {id: g2, review: draft_ai, text: "Say when you will bring them"}
+fr.l14.u2.k1: {title: "Your documents"}
+fr.l14.u2.k2: {title: "I'll bring them"}
+fr.l14.u2.k3: {title: "At the counter"}
+fr.l14.u2.k4: {title: "Checkpoint"}
+fr.l14.u3:
+  title: Online
+  description: Apps, websites, signing up.
+  tip: 'Reflexive verbs use être in the past: je me suis inscrit (inscrite for a woman).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about doing things online or in an app"}
+    - {id: g2, review: draft_ai, text: "Say you have signed up or created an account"}
+fr.l14.u3.k1: {title: "There's an app"}
+fr.l14.u3.k2: {title: "Create an account"}
+fr.l14.u3.k3: {title: "Review"}
+fr.l14.u3.k4: {title: "Checkpoint"}
+fr.l14.u4:
+  title: At the town hall
+  description: Queues, counters, your personal details.
+  tip: 'Quel changes with the noun: quel identifiant, quelle date, quels documents, quelles questions.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Find your way through an office: counters, queues, appointments"}
+    - {id: g2, review: draft_ai, text: "Give your date of birth, nationality and family status"}
+fr.l14.u4.k1: {title: "Take a number"}
+fr.l14.u4.k2: {title: "Your details"}
+fr.l14.u4.k3: {title: "Fill it in"}
+fr.l14.u4.k4: {title: "Checkpoint"}
+
+fr.v.un-compte: {gloss: ["an account", "account"], note: "Un compte bancaire = a bank account."}
+fr.v.l-argent: {gloss: ["the money", "money"], note: "Also silver."}
+fr.v.retirer: {gloss: ["to withdraw", "to take out", "withdraw"]}
+fr.v.le-distributeur: {gloss: ["the cash machine", "the ATM", "cash machine", "ATM"]}
+fr.v.un-virement: {gloss: ["a transfer", "a bank transfer", "transfer"]}
+fr.v.assez: {gloss: ["enough"], note: "Assez de + a noun: assez d'argent."}
+fr.v.gratuit: {gloss: ["free", "free of charge"], note: "Gratuite for a la-word."}
+fr.v.payant: {gloss: ["not free", "paid", "charged for"], note: "C'est payant ? = Do you have to pay for it?"}
+fr.v.les-frais: {gloss: ["the fees", "fees", "charges", "costs"]}
+fr.v.par-mois: {gloss: ["a month", "per month"]}
+fr.v.une-piece-d-identite: {gloss: ["an ID", "a form of ID", "ID", "identification"]}
+fr.v.un-justificatif-de-domicile: {gloss: ["a proof of address", "proof of address"]}
+fr.v.une-facture: {gloss: ["a bill", "an invoice", "bill", "invoice"]}
+fr.v.le-formulaire: {gloss: ["the form", "form"]}
+fr.v.remplir: {gloss: ["to fill in", "to fill out", "fill in"]}
+fr.v.le-contrat: {gloss: ["the contract", "contract"]}
+fr.v.le-bail: {gloss: ["the lease", "the tenancy agreement", "lease"]}
+fr.v.une-copie: {gloss: ["a copy", "copy"]}
+fr.v.plus-tard: {gloss: ["later"]}
+fr.v.une-application: {gloss: ["an app", "an application", "app"]}
+fr.v.en-ligne: {gloss: ["online"]}
+fr.v.le-site: {gloss: ["the website", "the site", "website"]}
+fr.v.telecharger: {gloss: ["to download", "download"]}
+fr.v.s-inscrire: {gloss: ["to sign up", "to register", "to enrol"]}
+fr.v.creer: {gloss: ["to create", "create"]}
+fr.v.l-identifiant: {gloss: ["the username", "the login", "username", "user ID"]}
+fr.v.valider: {gloss: ["to confirm", "to validate", "confirm"]}
+fr.v.le-courrier: {gloss: ["the post", "the mail", "post", "mail"], note: "Par courrier = by post."}
+fr.v.la-mairie: {gloss: ["the town hall", "town hall", "city hall"]}
+fr.v.le-guichet: {gloss: ["the counter", "the window", "counter", "ticket office"]}
+fr.v.faire-la-queue: {gloss: ["to queue", "to wait in line", "queue"]}
+fr.v.le-dossier: {gloss: ["the file", "the application", "file"]}
+fr.v.la-date-de-naissance: {gloss: ["the date of birth", "date of birth", "birth date"]}
+fr.v.la-nationalite: {gloss: ["the nationality", "nationality"]}
+fr.v.marie: {gloss: ["married"], note: "Mariée for a woman."}
+fr.v.celibataire: {gloss: ["single", "unmarried"]}
+
+fr.s.je-voudrais-ouvrir-un-compte: {tr: "I'd like to open an account, please.", alt: ["I would like to open an account, please.", "I'd like to open an account.", "I'd like to open a bank account."]}
+fr.s.je-voudrais-retirer-de-l-argent: {tr: "I'd like to withdraw some money.", alt: ["I would like to withdraw money.", "I'd like to take out some money.", "I'd like to withdraw money."]}
+fr.s.le-distributeur-ne-marche-pas: {tr: "The cash machine isn't working.", alt: ["The ATM isn't working.", "The cash machine doesn't work.", "The ATM doesn't work."]}
+fr.s.je-dois-faire-un-virement: {tr: "I have to make a transfer.", alt: ["I need to make a transfer.", "I must make a bank transfer.", "I have to make a bank transfer."]}
+fr.s.je-n-ai-pas-assez-d-argent: {tr: "I don't have enough money.", alt: ["I haven't got enough money.", "I do not have enough money."]}
+fr.s.vous-voulez-retirer-combien: {tr: "How much do you want to withdraw?", alt: ["How much would you like to withdraw?", "How much do you want to take out?"]}
+fr.s.c-est-payant: {tr: "Do I have to pay for it?", alt: ["Is there a charge?", "Is it free?", "Does it cost anything?"]}
+fr.s.la-carte-coute-deux-euros-par-mois: {tr: "The card costs two euros a month.", alt: ["The card costs 2 euros a month.", "The card costs two euros per month."]}
+fr.s.c-est-gratuit: {tr: "It's free.", alt: ["It is free.", "It's free of charge."]}
+fr.s.il-y-a-des-frais: {tr: "Are there any fees?", alt: ["Are there fees?", "Are there any charges?"]}
+fr.s.vous-avez-une-piece-d-identite: {tr: "Do you have some ID?", alt: ["Have you got any ID?", "Do you have ID?", "Do you have a form of ID?"]}
+fr.s.il-faut-un-justificatif-de-domicile: {tr: "You need a proof of address.", alt: ["You need proof of address.", "A proof of address is needed."]}
+fr.s.voici-une-facture-d-electricite: {tr: "Here's an electricity bill.", alt: ["Here is an electricity bill."]}
+fr.s.vous-pouvez-remplir-ce-formulaire: {tr: "Can you fill in this form?", alt: ["Could you fill in this form?", "Can you fill out this form?", "Can you fill in this form, please?"]}
+fr.s.je-les-apporte-demain: {tr: "I'll bring them tomorrow.", alt: ["I'm bringing them tomorrow.", "I will bring them tomorrow."]}
+fr.s.j-ai-mon-bail-a-la-maison: {tr: "My lease is at home.", alt: ["I have my lease at home.", "I've got my lease at home."]}
+fr.s.vous-avez-une-copie-du-contrat: {tr: "Do you have a copy of the contract?", alt: ["Have you got a copy of the contract?"]}
+fr.s.vous-pouvez-l-envoyer-plus-tard: {tr: "You can send it later.", alt: ["You can send it later on.", "You can send it later, if you like."]}
+fr.s.il-y-a-une-application: {tr: "Is there an app?", alt: ["Is there an application?"]}
+fr.s.on-peut-tout-faire-en-ligne: {tr: "You can do everything online.", alt: ["We can do everything online.", "Everything can be done online."]}
+fr.s.je-me-suis-inscrit-sur-le-site: {tr: "I signed up on the website.", alt: ["I've signed up on the website.", "I registered on the website.", "I've registered on the site."]}
+fr.s.telechargez-l-application: {tr: "Download the app.", alt: ["Download the application."]}
+fr.s.j-ai-cree-un-compte: {tr: "I've created an account.", alt: ["I created an account.", "I've made an account."]}
+fr.s.quel-est-votre-identifiant: {tr: "What's your username?", alt: ["What is your username?", "What's your login?", "What is your user ID?"]}
+fr.s.il-faut-valider-le-paiement: {tr: "You need to confirm the payment.", alt: ["You have to confirm the payment.", "The payment must be confirmed."]}
+fr.s.la-carte-arrive-par-courrier: {tr: "The card comes by post.", alt: ["The card arrives by post.", "The card will come in the mail.", "The card comes by mail."]}
+fr.s.il-faut-prendre-rendez-vous-a-la-mairie: {tr: "You need to make an appointment at the town hall.", alt: ["You have to book an appointment at the town hall.", "You need an appointment at the town hall.", "You need to make an appointment at city hall."]}
+fr.s.allez-au-guichet-numero-trois: {tr: "Go to counter number three.", alt: ["Go to window number three.", "Go to counter number 3."]}
+fr.s.il-faut-faire-la-queue: {tr: "You have to queue.", alt: ["You need to queue.", "You have to wait in line.", "You must queue."]}
+fr.s.mon-dossier-est-complet: {tr: "Is my file complete?", alt: ["Is my application complete?"]}
+fr.s.quelle-est-votre-date-de-naissance: {tr: "What's your date of birth?", alt: ["What is your date of birth?", "What's your birth date?"]}
+fr.s.quelle-est-votre-nationalite: {tr: "What's your nationality?", alt: ["What is your nationality?"]}
+fr.s.je-suis-marie: {tr: "I'm married.", alt: ["I am married."]}
+fr.s.je-suis-celibataire: {tr: "I'm single.", alt: ["I am single."]}
+fr.s.quels-documents-faut-il: {tr: "Which documents are needed?", alt: ["What documents do I need?", "Which documents do you need?", "What documents are needed?"]}
+
+fr.g.quantity-de:
+  title: "How much: assez de, beaucoup de"
+  summary: assez d'argent, beaucoup de frais, pas d'argent.
+  body: |
+    After a word of quantity, use **de** (d' before a vowel), never *du, de la, des*:
+
+    | | |
+    |---|---|
+    | **assez d'**argent | enough money |
+    | **beaucoup de** circulation | a lot of traffic (Level 9) |
+    | **trop de** bruit | too much noise |
+
+    Without a quantity: je voudrais retirer **de l'**argent (some money).
+fr.g.object-pronoun-les:
+  title: "Them: les"
+  summary: les documents ? Je les apporte demain.
+  body: |
+    **Les** replaces several things or people, before the verb, like *le* and *la* (Level 10):
+
+    - Les documents ? Je **les** apporte demain. (I'll bring them tomorrow.)
+    - Le bail ? Vous pouvez **l'**envoyer plus tard. (You can send it later.)
+fr.g.reflexive-passe-compose:
+  title: "I signed up: je me suis inscrit"
+  summary: je me suis inscrit, je me suis levé.
+  body: |
+    Reflexive verbs (*se lever*, *s'inscrire*, Level 6) use **être** in the past, and the past participle agrees:
+
+    - Je **me suis** inscrit sur le site. (A woman says: je me suis inscrit**e**.)
+    - Elle **s'est** levée tôt. (She got up early.)
+
+    Other verbs stay with avoir: j'**ai** créé un compte.
+fr.g.quel-agreement:
+  title: "Which: quel, quelle, quels, quelles"
+  summary: quel identifiant, quelle date, quels documents.
+  body: |
+    | | |
+    |---|---|
+    | **quel** identifiant | le-word |
+    | **quelle** date | la-word |
+    | **quels** documents | plural le-words |
+    | **quelles** questions | plural la-words |
+
+    All four sound the same. Quelle est votre nationalité ? = What is your nationality?

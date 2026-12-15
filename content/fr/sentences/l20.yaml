@@ -1,0 +1,20 @@
+# Level 20 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.c-est-l-histoire-d-une-femme-qui-change-de-vie, text: "C'est l'histoire d'une femme qui change de vie."}
+- {id: fr.s.c-est-un-acteur-qui-joue-tres-bien, text: "C'est un acteur qui joue très bien."}
+- {id: fr.s.j-ai-un-ami-qui-habite-a-lyon, text: "J'ai un ami qui habite à Lyon.", alt: ["J'ai une amie qui habite à Lyon."]}
+- {id: fr.s.l-actrice-qui-joue-la-mere-est-tres-connue, text: "L'actrice qui joue la mère est très connue."}
+- {id: fr.s.tu-as-aime-le-film-que-tu-as-vu-hier, text: "Alors, tu as aimé le film que tu as vu hier ?", alt: ["Tu as aimé le film que tu as vu hier ?"]}
+- {id: fr.s.c-est-la-serie-que-je-regarde-en-ce-moment, text: "C'est la série que je regarde en ce moment."}
+- {id: fr.s.c-est-une-chanson-que-j-adore, text: "C'est une chanson que j'adore."}
+- {id: fr.s.le-roman-que-tu-m-as-conseille-est-genial, text: "Le roman que tu m'as conseillé est génial."}
+- {id: fr.s.je-pense-que-les-acteurs-etaient-excellents-mais-la-fin-etait-triste, text: "Je pense que les acteurs étaient excellents, mais la fin était triste."}
+- {id: fr.s.a-mon-avis-c-est-trop-long, text: "À mon avis, c'est trop long."}
+- {id: fr.s.je-trouve-que-c-est-un-peu-ennuyeux, text: "Je trouve que c'est un peu ennuyeux."}
+- {id: fr.s.je-ne-suis-pas-d-accord-moi-j-ai-trouve-la-fin-tres-belle, text: "Je ne suis pas d'accord, moi, j'ai trouvé la fin très belle !", alt: ["Je ne suis pas d'accord. Moi, j'ai trouvé la fin très belle."]}
+- {id: fr.s.c-est-vrai-c-est-une-fin-qui-fait-reflechir, text: "C'est vrai, c'est une fin qui fait réfléchir."}
+- {id: fr.s.je-suis-d-accord-avec-toi, text: "Je suis d'accord avec toi."}
+- {id: fr.s.ah-oui-et-qu-est-ce-que-tu-en-as-pense, text: "Ah oui ? Et qu'est-ce que tu en as pensé ?"}
+- {id: fr.s.ca-m-a-beaucoup-plu, text: "Ça m'a beaucoup plu."}
+- {id: fr.s.le-film-etait-tres-emouvant, text: "Le film était très émouvant."}
+- {id: fr.s.je-te-le-recommande, text: "Je te le recommande."}
+- {id: fr.s.on-ira-voir-le-prochain-film-ensemble, text: "On ira voir le prochain film ensemble ?"}

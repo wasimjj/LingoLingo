@@ -1,0 +1,38 @@
+# Level 9 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.je-voudrais-reserver-une-chambre, text: "Je voudrais réserver une chambre.", alt: ["Je voudrais réserver une chambre, s'il vous plaît."]}
+- {id: fr.s.pour-combien-de-nuits, text: "Pour combien de nuits ?", alt: ["C'est pour combien de nuits ?"]}
+- {id: fr.s.pour-deux-nuits-s-il-vous-plait, text: "Pour deux nuits, s'il vous plaît.", alt: ["Pour 2 nuits, s'il vous plaît.", "Deux nuits, s'il vous plaît."]}
+- {id: fr.s.une-chambre-double-ou-une-chambre-simple, text: "Une chambre double ou une chambre simple ?"}
+- {id: fr.s.desole-l-hotel-est-complet, text: "Désolé, l'hôtel est complet.", alt: ["Désolée, l'hôtel est complet."]}
+- {id: fr.s.bonsoir-j-ai-une-reservation, text: "Bonsoir, j'ai une réservation.", alt: ["Bonsoir, j'ai réservé une chambre."]}
+- {id: fr.s.c-est-au-nom-de-martin, text: "C'est au nom de Martin.", alt: ["Au nom de Martin."]}
+- {id: fr.s.le-petit-dejeuner-est-compris, text: "Le petit-déjeuner est compris ?", alt: ["Est-ce que le petit-déjeuner est compris ?", "Le petit déjeuner est compris ?"]}
+- {id: fr.s.quel-est-le-code-wifi, text: "Quel est le code wifi ?", alt: ["C'est quoi, le code wifi ?", "Quel est le code du wifi ?"]}
+- {id: fr.s.la-reception-est-a-droite, text: "La réception est à droite."}
+- {id: fr.s.voici-votre-cle, text: "Voici votre clé."}
+- {id: fr.s.votre-chambre-est-au-premier-etage, text: "Votre chambre est au premier étage."}
+- {id: fr.s.ma-chambre-est-au-troisieme-etage, text: "Ma chambre est au troisième étage.", alt: ["Ma chambre est au 3e étage."]}
+- {id: fr.s.l-ascenseur-est-en-face-de-la-reception, text: "L'ascenseur est en face de la réception."}
+- {id: fr.s.c-est-au-deuxieme-etage-je-prends-l-escalier, text: "C'est au deuxième étage, je prends l'escalier.", alt: ["C'est au 2e étage, je prends l'escalier."]}
+- {id: fr.s.je-voudrais-des-serviettes-s-il-vous-plait, text: "Je voudrais des serviettes, s'il vous plaît."}
+- {id: fr.s.il-n-y-a-pas-de-serviettes-dans-la-chambre, text: "Il n'y a pas de serviettes dans la chambre."}
+- {id: fr.s.j-ai-besoin-d-un-oreiller, text: "J'ai besoin d'un oreiller.", alt: ["J'ai besoin d'un autre oreiller."]}
+- {id: fr.s.la-douche-ne-marche-pas, text: "La douche ne marche pas."}
+- {id: fr.s.a-l-aeroport-s-il-vous-plait, text: "À l'aéroport, s'il vous plaît.", alt: ["A l'aéroport, s'il vous plaît."]}
+- {id: fr.s.il-y-a-beaucoup-de-circulation, text: "Il y a beaucoup de circulation."}
+- {id: fr.s.on-arrive-dans-combien-de-temps, text: "On arrive dans combien de temps ?", alt: ["Dans combien de temps on arrive ?"]}
+- {id: fr.s.environ-vingt-minutes, text: "Environ vingt minutes.", alt: ["Environ 20 minutes."]}
+- {id: fr.s.vous-pouvez-aller-vite-s-il-vous-plait, text: "Vous pouvez aller vite, s'il vous plaît ?"}
+- {id: fr.s.je-suis-presse, text: "Je suis pressé.", alt: ["Je suis pressée."]}
+- {id: fr.s.ca-fait-trente-euros, text: "Ça fait trente euros.", alt: ["Ça fait 30 euros.", "Ça fait 30 €."]}
+- {id: fr.s.gardez-la-monnaie, text: "Gardez la monnaie."}
+- {id: fr.s.je-voudrais-un-recu-s-il-vous-plait, text: "Je voudrais un reçu, s'il vous plaît."}
+- {id: fr.s.allo-la-reception, text: "Allô, la réception ?"}
+- {id: fr.s.bonsoir-ici-la-chambre-douze, text: "Bonsoir, ici la chambre douze.", alt: ["Bonsoir, c'est la chambre douze.", "Bonsoir, ici la chambre 12."]}
+- {id: fr.s.vous-pouvez-m-apporter-des-serviettes, text: "Vous pouvez m'apporter des serviettes ?", alt: ["Est-ce que vous pouvez m'apporter des serviettes ?"]}
+- {id: fr.s.quelqu-un-monte-dans-dix-minutes, text: "Quelqu'un monte dans dix minutes.", alt: ["Quelqu'un monte dans 10 minutes."]}
+- {id: fr.s.vous-pouvez-me-reveiller-a-sept-heures, text: "Vous pouvez me réveiller à sept heures ?", alt: ["Vous pouvez me réveiller à 7 heures ?", "Est-ce que vous pouvez me réveiller à sept heures ?"]}
+- {id: fr.s.il-faut-quitter-la-chambre-avant-midi, text: "Il faut quitter la chambre avant midi."}
+- {id: fr.s.je-peux-laisser-ma-valise-ici, text: "Je peux laisser ma valise ici ?", alt: ["Est-ce que je peux laisser ma valise ici ?"]}
+- {id: fr.s.bon-sejour, text: "Bon séjour !"}
+- {id: fr.s.merci-pour-tout, text: "Merci pour tout !", alt: ["Merci pour tout."]}

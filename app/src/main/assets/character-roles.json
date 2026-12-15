@@ -30,6 +30,12 @@
     "fr.sc.wrong-order": {"waitress": "tina"},
     "fr.sc.lost-way": {"shopkeeper": "david"},
     "fr.sc.train-delayed": {"agent": "tina"},
-    "fr.sc.lost-wallet": {"officer": "david"}
+    "fr.sc.lost-wallet": {"officer": "david"},
+    "fr.sc.old-friend": {"friend": "sarah"},
+    "fr.sc.choose-phone": {"assistant": "james"},
+    "fr.sc.plan-trip": {"friend": "david"},
+    "fr.sc.rent-flat": {"landlady": "tina"},
+    "fr.sc.post-office": {"clerk": "sarah"},
+    "fr.sc.talk-film": {"friend": "tina"}
   }
 }
