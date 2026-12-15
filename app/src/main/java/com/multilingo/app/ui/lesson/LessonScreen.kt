@@ -93,6 +93,7 @@ import com.multilingo.app.ui.components.Centered
 import com.multilingo.app.ui.components.ExerciseSwap
 import com.multilingo.app.ui.components.PanelReveal
 import com.multilingo.app.ui.components.popIn
+import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.components.LoadingState
 import com.multilingo.app.ui.theme.LocalAppColors
 
@@ -183,7 +184,7 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                     }
                 }
             } else {
-                FeedbackPanel(vm, s.grade, ex, onContinue = { if (live) vm.continueSession() })
+                FeedbackPanel(vm, s.grade, ex, onContinue = { if (live) vm.continueSession() }, cheer = session.combo in CHEER_AT && s.grade.correct)
             }
           }
         }
@@ -284,17 +285,22 @@ internal fun PartSteps(parts: Int, done: Set<Int>, now: Int?, arriving: Int? = n
 internal fun PartSegments(parts: Int, done: Set<Int>, now: Int?, nowProgress: Float = 0f, label: String, modifier: Modifier = Modifier, height: Dp = 12.dp) =
     UnitSegments(List(parts) { i -> when { i in done -> 1f; i == now -> nowProgress.coerceIn(.12f, .99f); else -> 0f } }, List(parts) { 1 }, label, modifier, height)
 
+/** Right answers in a row that bring Kami in. */
+private val CHEER_AT = setOf(5, 10)
+
 private val PRAISE = listOf(R.string.feedback_nice, R.string.feedback_great, R.string.feedback_correct, R.string.feedback_excellent)
 
 @Composable
-private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, onContinue: () -> Unit) {
+private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, onContinue: () -> Unit, cheer: Boolean = false) {
     val c = LocalSoft.current
     val skipped = grade.note == GradeNote.SKIPPED
     // Said in full on a later try: the first try is still the one scored, but this is not a failure.
     val later = vm.speakSaidOnTry.takeIf { exercise is Exercise.Speak && !grade.correct && it > 1 }
+    // Every pair was matched in the end, with a slip on the way: done, so no failure colours; the note says what to practise.
+    val pairsDone = exercise is Exercise.MatchPairs && !grade.correct
     val (bg, fg) = when {
         skipped -> c.inset to c.muted
-        later != null -> c.warmSoft to c.onWarmSoft
+        later != null || pairsDone -> c.warmSoft to c.onWarmSoft
         grade.correct -> c.doneSoft to c.onDoneSoft
         else -> LocalAppColors.current.dangerContainer to c.danger
     }
@@ -312,7 +318,9 @@ private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, on
                 else -> stringResource(R.string.feedback_not_quite)
             }
             SoftRow(gap = Spacing.s) {
-                if (!skipped) if (grade.correct || later != null) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp), tint = fg) else Icon(Icons.Filled.Close, null, Modifier.size(22.dp), tint = fg)
+                // A run of right answers: Kami joins in, small and only at 5 and 10, never on every answer.
+                if (cheer) Buddy(Modifier.size(40.dp).popIn(), BuddyMood.HAPPY, BuddyAnim.CHEER, !LocalReduceMotion.current)
+                if (!skipped) if (grade.correct || later != null || pairsDone) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp), tint = fg) else Icon(Icons.Filled.Close, null, Modifier.size(22.dp), tint = fg)
                 Text(title, Modifier.weight(1f), style = SoftType.heading, color = fg)
             }
             if (later != null) Text(stringResource(R.string.feedback_said_on_try_body), style = SoftType.body, color = fg)

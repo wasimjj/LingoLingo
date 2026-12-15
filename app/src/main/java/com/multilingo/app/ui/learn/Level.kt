@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.learn
 
+import com.multilingo.app.ui.components.popIn
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -269,7 +270,7 @@ private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, level: Int,
 
 @Composable
 /** [current] is the id of the lesson the learner is on, worked out once by the caller: finding it walks the whole course. */
-internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, current: String?, startSession: (Boolean) -> Unit) {
+internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, current: String?, startSession: (Boolean) -> Unit, pulse: Boolean = false) {
     val c = LocalSoft.current
     val prog = vm.progression ?: return
     val st = prog.lessonState(k.id, vm.courseState())
@@ -284,7 +285,8 @@ internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int,
             .clickable(enabled = st != NodeState.LOCKED, role = Role.Button) { vm.startLesson(k.id, startSession) }
             .heightIn(min = 48.dp).padding(horizontal = Spacing.s, vertical = Spacing.xs).semantics(mergeDescendants = true) { contentDescription = a11y },
     ) {
-        status.Marker(number, 0f, 30.dp)
+        // [pulse]: just became the current lesson, so its marker bounces once.
+        Box(if (pulse) Modifier.popIn() else Modifier) { status.Marker(number, 0f, 30.dp) }
         Column(Modifier.weight(1f)) {
             Text(title, style = SoftType.strong, color = if (now) c.onAccentSoft else if (st == NodeState.LOCKED) c.muted else c.text)
             val (parts, done) = vm.lessonParts(k.id, level)

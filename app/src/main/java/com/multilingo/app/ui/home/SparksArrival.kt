@@ -54,6 +54,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.ui.components.rewardHaptic
+import com.multilingo.app.ui.components.countUp
 import com.multilingo.app.ui.soft.SoftTag
 import com.multilingo.app.ui.soft.Tone
 import com.multilingo.app.ui.theme.LocalReduceMotion
@@ -152,7 +153,9 @@ fun SparksCollect(amount: Int, balance: Int, taps: Channel<Unit>, landed: Mutabl
                 .shadow(6.dp, RoundedCornerShape(50)).background(c.surface, RoundedCornerShape(50)).padding(horizontal = 30.dp, vertical = 14.dp)) {
                 Text(stringResource(R.string.result_sparks, amount), style = SoftType.learn, color = c.accent)
             }
-            Text(stringResource(R.string.reward_sparks_balance, balance), Modifier.padding(top = 20.dp).graphicsLayer { alpha = if (arrived) 1f else 0f },
+            // Counts with the chip, so the two numbers never disagree while the Sparks land.
+            val total by countUp(balance, from = balance - amount, go = arrived, ms = 450)
+            Text(stringResource(R.string.reward_sparks_balance, total), Modifier.padding(top = 20.dp).graphicsLayer { alpha = if (arrived) 1f else 0f },
                 style = SoftType.body, color = c.muted)
         }
     }

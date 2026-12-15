@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.lesson
 
+import com.multilingo.app.ui.components.popIn
 import androidx.compose.ui.res.stringResource
 import com.multilingo.app.R
 import androidx.compose.foundation.layout.Spacer
@@ -198,7 +199,13 @@ private fun Sound(vm: AppViewModel, text: String) {
 @Composable
 internal fun Narrator(vm: AppViewModel, text: String, size: Dp = 32.dp) {
     val c = LocalSoft.current
-    vm.voices.narrator(text)?.let(Cast::byId)?.let { CharacterAvatar(it, size = size, expression = Expression.HAPPY, ring = c.line, background = c.inset) }
+    @Suppress("UNUSED_VARIABLE") val tick = vm.sessionTick // reacts to the answer just checked
+    // The speaker reacts to the answer: a small bounce when it is right, an encouraging face when it is not. Never a sad face.
+    val grade = vm.session?.lastGrade
+    vm.voices.narrator(text)?.let(Cast::byId)?.let {
+        CharacterAvatar(it, Modifier.popIn(grade?.correct), size = size, expression = if (grade?.correct == false) Expression.ENCOURAGING else Expression.HAPPY,
+            ring = c.line, background = c.inset)
+    }
 }
 
 @Composable

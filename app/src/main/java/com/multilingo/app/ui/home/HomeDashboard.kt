@@ -14,6 +14,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.ui.platform.LocalDensity
+import com.multilingo.app.ui.theme.LocalReduceMotion
+import com.multilingo.app.ui.theme.Motion
+import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,6 +80,32 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     // Opens at the current level: before it come the top row, the goal, and each earlier level with its units.
     val here = map.levels.indexOfFirst { it.status == StepStatus.CURRENT }
     val list = rememberLazyListState(if (here <= 0) 0 else 2 + map.levels.take(here).sumOf { 1 + it.units.size })
+    // The current lesson in the middle of the screen: at once on the first visit, gliding there when a lesson was just finished.
+    // Only when it changed, so coming back from another tab keeps the learner's own scrolling.
+    val target = remember(map, current) {
+        var i = 2
+        for (l in map.levels) {
+            i++ // the level header
+            for (u in l.units) { val k = u.unit.lessons.indexOfFirst { it.id == current }; if (k >= 0) return@remember i to k; i++ }
+        }
+        null
+    }
+    var centred by rememberSaveable { mutableStateOf<String?>(null) }
+    var pulse by remember { mutableStateOf<String?>(null) }
+    val reduce = LocalReduceMotion.current
+    val density = LocalDensity.current
+    LaunchedEffect(current) {
+        val (item, k) = target ?: return@LaunchedEffect
+        if (current == centred) return@LaunchedEffect
+        val first = centred == null
+        centred = current
+        val h = snapshotFlow { list.layoutInfo.viewportSize.height }.first { it > 0 }
+        // The unit line, then rows of about 56 dp: this is the middle of row k inside its unit.
+        val row = with(density) { (40.dp + 56.dp * k + 28.dp).toPx() } - h * .45f
+        val seen = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == item }
+        if (first || reduce || seen == null) { list.scrollToItem(item); list.scrollBy(row) }
+        else { list.animateScrollBy(seen.offset + row, tween(Motion.EMPHASIS, easing = Motion.Enter)); pulse = current }
+    }
 
     Box(Modifier.fillMaxSize()) {
     LazyScreen(greeting, onBack = null, state = list, gap = Spacing.m, actions = { SparksChip(vm.sparks, onClick = { go(Routes.SPARKS) }) }, bottom = {
@@ -88,7 +127,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                 item(key = "unit-${u.unit.id}") {
                     Column(Modifier.padding(start = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         UnitLine(u)
-                        u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, l.number, current, startSession) }
+                        u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, l.number, current, startSession, pulse = pulse == k.id) }
                         if (ui == l.units.lastIndex) LevelTestRow(vm, l, startSession)
                     }
                 }

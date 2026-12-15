@@ -126,16 +126,23 @@ import com.multilingo.app.ui.home.SparksCollect
 import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.components.Confetti
 import com.multilingo.app.ui.components.countUp
+import com.multilingo.app.ui.components.popIn
+import com.multilingo.app.data.Lesson
 import com.multilingo.app.ui.theme.Motion
 import com.multilingo.app.ui.components.GrowingFlame
 
 /**
  * The pages after a session, one message each: the result, then only what just happened. A finished level is the big
  * moment and gets its own short sequence instead of the result: the level, its XP, its Sparks, then the whole course.
+ * The goal reached, new achievements and the next lesson share one last page ([RewardPage.FINISH]).
  */
-enum class RewardPage { RESULT, UNIT, LEVEL, XP, SPARKS, COURSE, GOAL, FIRE, STREAK, MILESTONES }
+enum class RewardPage { RESULT, UNIT, LEVEL, XP, SPARKS, COURSE, FIRE, STREAK, FINISH }
 
-fun rewardPages(s: ResultSummary, levels: List<LevelPack>): List<RewardPage> = buildList {
+/**
+ * [hasNext]: a next lesson follows. Its card goes on the last page; a Sparks or streak page cannot carry it, so then it gets the
+ * last page of its own.
+ */
+fun rewardPages(s: ResultSummary, levels: List<LevelPack>, hasNext: Boolean = false): List<RewardPage> = buildList {
     when (if (s.partial) null else CourseMap.news(levels, s.before, s.after)) {
         is PathNews.LevelDone -> {
             add(RewardPage.LEVEL); add(RewardPage.XP)
@@ -145,12 +152,11 @@ fun rewardPages(s: ResultSummary, levels: List<LevelPack>): List<RewardPage> = b
         is PathNews.UnitDone -> { add(RewardPage.RESULT); add(RewardPage.UNIT) }
         null -> add(RewardPage.RESULT)
     }
-    if (s.goalJustReached) add(RewardPage.GOAL)
     // Every reward of Sparks gets the page where they fly into the balance; the level sequence already has it.
     if (s.sparks > 0 && RewardPage.SPARKS !in this) add(RewardPage.SPARKS)
     // The first whole lesson of the day: the streak gets its own moment, once a day. The fire first, then the days.
     if (s.streakExtended) { add(RewardPage.FIRE); add(RewardPage.STREAK) }
-    if (s.achievements.isNotEmpty()) add(RewardPage.MILESTONES)
+    if (s.goalJustReached || s.achievements.isNotEmpty() || hasNext && last() in setOf(RewardPage.SPARKS, RewardPage.STREAK)) add(RewardPage.FINISH)
 }
 
 /**
@@ -161,14 +167,14 @@ fun rewardPages(s: ResultSummary, levels: List<LevelPack>): List<RewardPage> = b
 fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onPractise: () -> Unit, onNextPart: () -> Unit) = SoftLayer(vm.profile.settings) {
     val c = LocalSoft.current
     val levels = vm.active?.levels.orEmpty()
-    val pages = remember(summary) { rewardPages(summary, levels) }
+    val nextLesson = remember(summary) { summary.lessonId?.takeIf { !summary.partial && summary.testLevel == null }?.let(vm::nextInUnit) }
+    val pages = remember(summary) { rewardPages(summary, levels, nextLesson != null) }
     var at by rememberSaveable { mutableIntStateOf(0) }
     val offer = if (summary.practised == null) summary.result.questionsToPractise else 0
     val page = pages[at.coerceIn(pages.indices)]
     val reduce = LocalReduceMotion.current
     val haptic = rewardHaptic()
     BackHandler { onContinue() }
-    val nextLesson = remember(summary) { summary.lessonId?.takeIf { !summary.partial && summary.testLevel == null }?.let(vm::nextInUnit) }
     // After a part, the next one starts by itself unless the learner touches the screen, leaves, or uses TalkBack.
     val context = LocalContext.current
     var auto by rememberSaveable(summary) { mutableStateOf(summary.partial &&
@@ -186,7 +192,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
             RewardPage.FIRE -> { vm.cue(Cue.STREAK); haptic() }
             // Shown here, so Home only lets these Sparks fly to the balance instead of announcing them again.
             RewardPage.SPARKS -> haptic()
-            RewardPage.MILESTONES -> haptic()
+            RewardPage.FINISH -> if (summary.goalJustReached || summary.achievements.isNotEmpty()) haptic()
             // A whole lesson done, or a bonus run with answers right: a lesson part or a weak run stays quiet.
             RewardPage.RESULT -> if ((!summary.partial && summary.result.kind == SessionKind.LESSON && summary.levelTestPassed != false) ||
                 (summary.bonusCorrect ?: 0) > 0 && summary.bonusRewarded) haptic()
@@ -201,6 +207,10 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
     val onSparks by rememberUpdatedState(page == RewardPage.SPARKS) // the tap that opens the page is not a skip
     // With TalkBack the fire stays at its peak until Continue, so it can be read.
     val fireAuto = remember { context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled != true }
+    // Once the Sparks have landed the sequence moves on by itself (not with TalkBack, which reads the page first).
+    LaunchedEffect(at, landed.value) {
+        if (page == RewardPage.SPARKS && landed.value && at < pages.lastIndex && fireAuto) { delay(SPARKS_ONWARD_MS); at++ }
+    }
     if (auto && page == RewardPage.RESULT) LaunchedEffect(Unit) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { // paused while the app is away
             while (left > 0) { delay(1000); left-- }
@@ -225,14 +235,15 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                     when (shown) {
                         RewardPage.RESULT -> ResultPage(summary, vm.active?.course, vm.totalXp)
                         RewardPage.UNIT, RewardPage.LEVEL -> ProgressPage(summary, levels)
+                        RewardPage.FINISH -> FinishPage(vm, summary, nextLesson)
                         RewardPage.XP -> { Title(stringResource(R.string.reward_xp_title)); XpEarned(summary, vm.totalXp) }
                         RewardPage.SPARKS -> {} // drawn over the whole screen below, so the balance sits where Home has it
                         RewardPage.COURSE -> CoursePage(summary, levels)
-                        RewardPage.GOAL -> GoalPage(summary)
                         RewardPage.FIRE -> FirePage(summary, fireAuto) { if (pages.getOrNull(at) == RewardPage.FIRE) at++ }
                         RewardPage.STREAK -> StreakPage(summary)
-                        RewardPage.MILESTONES -> MilestonePage(summary)
                     }
+                    // The last page carries the next lesson, in the middle of the screen.
+                    if (nextLesson != null && shown == pages.last() && shown != RewardPage.FINISH) NextCard(vm, nextLesson)
                 }
             }
         } }) {
@@ -272,6 +283,9 @@ internal fun confetti(s: ResultSummary, page: RewardPage): Int = when {
     s.result.accuracy >= 70 -> 50
     else -> 0
 }
+
+/** How long the landed Sparks stay before the next page. */
+private const val SPARKS_ONWARD_MS = 900L
 
 /** Seconds before the next part starts by itself. */
 private const val AUTO_SECONDS = 5
@@ -318,7 +332,6 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
     if (s.levelTestPassed == false) Text(stringResource(R.string.result_pass_mark, s.passMark ?: 0), style = SoftType.body, color = c.muted, textAlign = TextAlign.Center)
     if (!s.partial && (s.xp > 0 || r.kind == SessionKind.LESSON)) XpEarned(s, totalXp)
     if (!s.bonusRewarded) Muted(stringResource(R.string.bonus_no_rewards))
-    if (s.sparks > 0) Text(stringResource(R.string.result_sparks, s.sparks), style = SoftType.strong, color = c.accent)
     // Perfect lessons in a row: dots for the run, and plain words when it starts again.
     s.perfect?.let { n ->
         val dots = if (s.perfectDone) 3 else n
@@ -429,32 +442,56 @@ private fun CoursePage(s: ResultSummary, levels: List<LevelPack>) {
     Text(newsNext(news), style = SoftType.strong, color = c.accent, textAlign = TextAlign.Center)
 }
 
-/** Today's goal was reached by this session. */
+/**
+ * The last page: today's goal if this session reached it, new achievements, and the next lesson, each a card that pops in after
+ * the one before. Kami waves above them.
+ */
 @Composable
-private fun GoalPage(s: ResultSummary) {
+private fun FinishPage(vm: AppViewModel, s: ResultSummary, next: Lesson?) {
     val c = LocalSoft.current
-    SoftRing(if (arrived()) 1f else 0.8f, size = 132.dp.withText(), stroke = 10.dp, color = c.done) {
-        Text(stringResource(R.string.result_percent_value, 100), style = SoftType.learn, color = c.done)
+    Buddy(Modifier.size(if (next != null && !s.goalJustReached && s.achievements.isEmpty()) 96.dp else 120.dp), anim = BuddyAnim.WAVE, playing = greeting())
+    if (s.achievements.isNotEmpty()) Title(stringResource(R.string.reward_milestones))
+    else if (s.goalJustReached) Title(stringResource(R.string.goal_done_title))
+    if (s.goalJustReached) SoftCard(Modifier.popIn()) {
+        SoftRow(gap = Spacing.l) {
+            SoftRing(if (arrived()) 1f else 0.8f, size = 56.dp.withText(), stroke = 6.dp, color = c.done) {
+                Text(stringResource(R.string.result_percent_value, 100), style = SoftType.label, color = c.done)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text(stringResource(R.string.goal_done_title), style = SoftType.strong, color = c.text)
+                Muted(stringResource(R.string.goal_min_today, s.minutesToday))
+                // The reward for the goal: a 3× boost for 2 hours (saved for later if another one runs) and Sparks.
+                if ("goal|" in s.boostsEarned.joinToString()) Text(stringResource(if (s.boostWaits) R.string.result_goal_boost_saved else R.string.result_goal_boost),
+                    style = SoftType.small, color = c.warm)
+                if (s.goalSparks > 0) Text(stringResource(R.string.result_sparks, s.goalSparks), style = SoftType.small, color = c.accent)
+            }
+        }
     }
-    Title(stringResource(R.string.goal_done_title))
-    Muted(stringResource(R.string.goal_min_today, s.minutesToday))
-    // The reward for the goal: a 3× boost for 2 hours (saved for later if another one runs) and Sparks.
-    if ("goal|" in s.boostsEarned.joinToString()) Text(stringResource(if (s.boostWaits) R.string.result_goal_boost_saved else R.string.result_goal_boost),
-        style = SoftType.strong, color = c.warm, textAlign = TextAlign.Center)
-    if (s.goalSparks > 0) Text(stringResource(R.string.result_sparks, s.goalSparks), style = SoftType.strong, color = c.accent)
-}
-
-@Composable
-private fun MilestonePage(s: ResultSummary) {
-    val c = LocalSoft.current
-    Buddy(Modifier.size(120.dp), anim = BuddyAnim.WAVE, playing = greeting())
-    Title(stringResource(R.string.reward_milestones))
-    if (s.achievements.isNotEmpty()) SoftCard {
+    if (s.achievements.isNotEmpty()) SoftCard(Modifier.popIn()) {
         Muted(plural(R.plurals.result_new_achievements, s.achievements.size))
         s.achievements.forEach {
             SoftRow {
                 Icon(painterResource(R.drawable.ic_star), null, Modifier.size(24.dp), tint = c.guide)
                 Text(stringResource(achievementTitle(it)), Modifier.weight(1f), style = SoftType.strong, color = c.text)
+            }
+        }
+    }
+    if (next != null) NextCard(vm, next)
+}
+
+/** The next lesson as one card: where it is in its unit, its title, its number. The button under the page starts it. */
+@Composable
+private fun NextCard(vm: AppViewModel, next: Lesson) {
+    val c = LocalSoft.current
+    val unit = remember(next.id) { vm.active?.levels?.flatMap { it.units }?.firstOrNull { u -> u.lessons.any { it.id == next.id } } }
+    val number = (unit?.lessons?.indexOfFirst { it.id == next.id } ?: -1) + 1
+    SoftCard(Modifier.popIn().semantics(mergeDescendants = true) {}, border = c.accent.copy(alpha = .45f)) {
+        Text(stringResource(R.string.path_next), style = SoftType.label, color = c.accent)
+        SoftRow(gap = Spacing.m) {
+            StepStatus.OPEN.Marker(number.coerceAtLeast(1), 0f, 40.dp)
+            Column(Modifier.weight(1f)) {
+                Text(next.title ?: "", Modifier.semantics { heading() }, style = SoftType.heading, color = c.text)
+                if (unit != null) Muted(stringResource(R.string.lesson_where, unit.title, number, unit.lessons.size))
             }
         }
     }

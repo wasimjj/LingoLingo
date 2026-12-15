@@ -10,10 +10,9 @@ import com.multilingo.app.data.LevelTest
 import com.multilingo.app.data.UnitPack
 import com.multilingo.app.domain.CourseState
 import com.multilingo.app.ui.lesson.RewardPage
-import com.multilingo.app.ui.lesson.RewardPage.GOAL
 import com.multilingo.app.ui.lesson.RewardPage.LEVEL
 import com.multilingo.app.ui.lesson.RewardPage.UNIT
-import com.multilingo.app.ui.lesson.RewardPage.MILESTONES
+import com.multilingo.app.ui.lesson.RewardPage.FINISH
 import com.multilingo.app.ui.lesson.RewardPage.RESULT
 import com.multilingo.app.ui.lesson.rewardPages
 import org.junit.Assert.assertEquals
@@ -39,21 +38,29 @@ class RewardPagesTest {
         assertEquals(listOf(LEVEL, RewardPage.XP, RewardPage.COURSE), rewardPages(after(setOf("a", "b", "c"), setOf("a", "b", "c"), setOf(1)).copy(levelTestPassed = true), levels))
     @Test fun sparksEarnedForTheLevelGetTheirOwnPage() = assertEquals(listOf(LEVEL, RewardPage.XP, RewardPage.SPARKS, RewardPage.COURSE),
         rewardPages(after(setOf("a", "b", "c"), setOf("a", "b", "c"), setOf(1)).copy(levelTestPassed = true, sparks = 50), levels))
-    /** Sparks from a goal or a bonus run fly into the balance on their own page too, after the goal and before the streak; only once. */
+    /** Sparks from a goal or a bonus run fly into the balance on their own page too, before the streak; only once. The goal is on the last page. */
     @Test fun sparksOutsideALevelGetTheirPageOnce() {
-        assertEquals(listOf(RESULT, GOAL, RewardPage.SPARKS, RewardPage.FIRE, RewardPage.STREAK),
+        assertEquals(listOf(RESULT, RewardPage.SPARKS, RewardPage.FIRE, RewardPage.STREAK, FINISH),
             rewardPages(after(emptySet(), setOf("a")).copy(goalJustReached = true, streakExtended = true, sparks = 15), levels))
         assertEquals(1, rewardPages(after(setOf("a", "b", "c"), setOf("a", "b", "c"), setOf(1)).copy(levelTestPassed = true, sparks = 50), levels).count { it == RewardPage.SPARKS })
     }
     @Test fun aFailedTestShowsNoProgressPage() = assertEquals(listOf(RESULT), rewardPages(base.copy(level = 1, levelTestPassed = false), levels))
-    @Test fun goalStreakAndAchievementsEachGetTheirPage() = assertEquals(listOf(RESULT, UNIT, GOAL, RewardPage.FIRE, RewardPage.STREAK, MILESTONES),
+    @Test fun goalAndAchievementsShareTheLastPage() = assertEquals(listOf(RESULT, UNIT, RewardPage.FIRE, RewardPage.STREAK, FINISH),
         rewardPages(after(setOf("a"), setOf("a", "b")).copy(goalJustReached = true, streakExtended = true, achievements = listOf("first_lesson")), levels))
     /** The streak page comes once a day, with the first whole lesson; a part or a later lesson that day does not show it. */
     @Test fun streakPageOnlyWhenTheDayIsNewlyDone() {
         val base = after(setOf("a"), setOf("a"))
         assertEquals(listOf(RESULT, RewardPage.FIRE, RewardPage.STREAK), rewardPages(base.copy(streakExtended = true), levels))
         assertEquals(listOf(RESULT), rewardPages(base.copy(streakExtended = false), levels))
-        assertFalse(MILESTONES in rewardPages(base.copy(streakExtended = true), levels))
+        assertFalse(FINISH in rewardPages(base.copy(streakExtended = true), levels))
+    }
+    /** The next lesson's card sits on the last page; a Sparks or streak page cannot carry it, so it then gets the last page itself. */
+    @Test fun theNextLessonClosesTheSequence() {
+        val s = after(emptySet(), setOf("a"))
+        assertEquals(listOf(RESULT), rewardPages(s, levels, hasNext = true))
+        assertEquals(listOf(RESULT, RewardPage.SPARKS, FINISH), rewardPages(s.copy(sparks = 20), levels, hasNext = true))
+        assertEquals(listOf(RESULT, RewardPage.FIRE, RewardPage.STREAK, FINISH), rewardPages(s.copy(streakExtended = true), levels, hasNext = true))
+        assertEquals(listOf(RESULT, RewardPage.SPARKS), rewardPages(s.copy(sparks = 20), levels, hasNext = false))
     }
     @Test fun aPartShowsOnlyTheResult() = assertEquals(listOf(RESULT), rewardPages(after(setOf("a"), setOf("a", "b")).copy(part = 1, parts = 3), levels))
 }
@@ -71,7 +78,7 @@ class CelebrationTest {
         assertEquals(0, com.multilingo.app.ui.lesson.confetti(acc(100).copy(levelTestPassed = false), RESULT))
         assertEquals(140, com.multilingo.app.ui.lesson.confetti(base.copy(levelTestPassed = true), LEVEL))
         assertEquals(0, com.multilingo.app.ui.lesson.confetti(base.copy(level = 1), LEVEL))
-        assertEquals(0, com.multilingo.app.ui.lesson.confetti(acc(100), MILESTONES))
+        assertEquals(0, com.multilingo.app.ui.lesson.confetti(acc(100), FINISH))
         assertEquals(60, com.multilingo.app.ui.lesson.confetti(base, UNIT))
         assertEquals(listOf(45, 120, 120), listOf(3, 7, 30).map { com.multilingo.app.ui.lesson.confetti(base.copy(streak = it), RewardPage.STREAK) })
     }
