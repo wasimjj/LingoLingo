@@ -106,7 +106,7 @@
   level: 18
   review: draft_ai
   emoji: "🐕"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: dog, voice: m, guest: true}]
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: dog, voice: m, guest: true, emoji: "🐕"}]
   vocab: [fr.v.pourriez-vous, fr.v.fermer, fr.v.la-fenetre, fr.v.j-aimerais, fr.v.un-renseignement, fr.v.tu-devrais, fr.v.il-faudrait, fr.v.ca-vous-derangerait]
   new: [fr.v.le-chien]
   headline: "Un chien qui parle français"

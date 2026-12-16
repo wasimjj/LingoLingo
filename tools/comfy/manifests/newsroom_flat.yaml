@@ -1,0 +1,90 @@
+# Kami News backgrounds in the cast's own style (owner, 2026-12-16: "location pictures as per character style"): flat, outlined, muted.
+# No people: the cast stands in front of them in the app. 16:9, like a TV picture.
+workflow: txt2img_klein.json
+defaults: {width: 1024, height: 576, steps: 15, seeds: [11, 12]}
+items:
+  - id: studio
+    prompt: >-
+      An empty tv news studio, rounded anchor desk in the foreground centre, big blue screen behind with a simple city skyline at night, studio lights. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l01
+    prompt: >-
+      A small parisian café inside, round tables, chairs, a counter with a coffee machine, big window onto the street, morning light. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l02
+    prompt: >-
+      A street in old lyon with colourful old buildings, a phone box, plane trees, a bench, daytime. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l03
+    prompt: >-
+      A family living room with a sofa, framed family photos on the wall, toys on the rug, a window, warm afternoon light. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l04
+    prompt: >-
+      A small cosy kitchen, a tall white retro fridge on the right, wooden table, tiled wall, plants on the window sill. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l05
+    prompt: >-
+      A sunny street in marseille near the old port, boats, pale yellow buildings, a street corner with a small hotel entrance. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l06
+    prompt: >-
+      A town street in the morning, a bus shelter at the curb with a city bus stopped at it, a small bakery shop front across the street, trees. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l07
+    prompt: >-
+      A living room set for a birthday party in the evening, balloons, paper garlands, a table with a big birthday cake and wrapped presents. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l08
+    prompt: >-
+      A bright small gym, exercise mats, dumbbells on a rack, exercise bikes, a mirror wall, big windows. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l09
+    prompt: >-
+      A small hotel lobby, a reception desk with a bell and key hooks, a lift with closed metal doors, a plant, evening lamps. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l10
+    prompt: >-
+      A small french bistro in the evening, round tables with white tablecloths, empty plates and glasses of water, a blank chalkboard, warm lamps. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l11
+    prompt: >-
+      An open-plan office, desks with computers, plants, a coffee corner, big windows, daylight. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l12
+    prompt: >-
+      A train station platform, a train waiting, a big blank departures board, a clock, benches, travellers' suitcases. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l13
+    prompt: >-
+      An office meeting room, a long table with chairs, a blank whiteboard, a screen, coffee cups, a window with a city view. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l14
+    prompt: >-
+      A bank inside, a counter with glass windows, a waiting area with chairs, a plant, an atm in the wall, calm light. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l15
+    prompt: >-
+      A small french village square, an old stone primary school with a bell, a playground, plane trees, a fountain, sunny. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l16
+    prompt: >-
+      A mountain trail with green meadows, pine trees, snowy peaks behind, blue sky, a wooden signpost without writing. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l17
+    prompt: >-
+      The coast of brittany, a white lighthouse on rocks, the sea, grey clouds with a little sun coming through, wet sand. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l18
+    prompt: >-
+      A cosy living room, a big window, an armchair, a coffee table with a box of chocolates, a dog basket on the floor. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l19
+    prompt: >-
+      A small open-air french street market in the evening, wooden stalls with crates of tomatoes and vegetables, one empty egg tray, striped awnings, string lights. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"
+  - id: l20
+    seeds: [13, 14, 15, 16]
+    prompt: >-
+      An empty film studio set, a folded empty director's chair, film lights on stands, a camera on a tripod, a make-up mirror with round bulbs, a curtain. Flat 2D cartoon background for a children's animated series, matching flat vector characters: simple geometric shapes, clean bold dark outlines, flat colours with very little shading, soft muted pastel palette, uncluttered, wide eye-level view like a TV camera, empty scene, nobody in it, no people, no animals, no text, no letters, no signs, no logos.
+    negative: "person sitting, child, people, person, man, woman, face, animal, dog, text, letters, words, numbers, logo, watermark, photo, realistic, 3d render, painting, blurry"

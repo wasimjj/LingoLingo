@@ -183,6 +183,8 @@ data class EpisodePack(
     val review: ReviewState,
     /** Who a guest plays, in the learner's language ("The teacher"); presenters are shown by their own names. */
     val roleNames: Map<String, String> = emptyMap(),
+    /** A guest who is no person (the dog) is drawn as this picture; the cast member only lends the voice. */
+    val guestEmoji: Map<String, String> = emptyMap(),
 )
 
 /** [face] and [gesture] name an expression and a pose of the cast; [show] is a picture on the studio screen; [gag] is the joke's line. */
@@ -323,6 +325,7 @@ object PackParser {
             headline = e.getString("headline"), headlineTr = e.str("headline_tr"),
             cast = e.optJSONArray("cast")?.objects().orEmpty().map { it.getString("id") },
             roleNames = e.optJSONArray("cast")?.objects().orEmpty().mapNotNull { c -> c.str("name")?.let { c.getString("id") to it } }.toMap(),
+            guestEmoji = e.optJSONArray("cast")?.objects().orEmpty().mapNotNull { c -> c.str("emoji")?.let { c.getString("id") to it } }.toMap(),
             vocab = e.optJSONArray("vocab").strings(), new = e.optJSONArray("new").strings(),
             lines = e.getJSONArray("lines").objects().map { line(it.getString("id"), it) },
             outro = e.optJSONObject("outro").entries { k, o -> line(k, o) },

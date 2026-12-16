@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.multilingo.app.R
 import com.multilingo.app.data.EpisodeLine
 import com.multilingo.app.data.EpisodePack
@@ -115,10 +116,14 @@ fun NewsroomScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
     }
 }
 
-// shortcut: each episode's location picture is listed here; move it into the episode data once all 20 episodes have one.
+// Each French episode's location picture (flat, in the cast's style). Episodes without one fall back to the plain studio.
+// shortcut: listed here by hand; move it into the episode data when a second course gets episodes.
 private val LOCATIONS = mapOf(
-    "fr.nw.l04" to R.drawable.news_l04, "fr.nw.l06" to R.drawable.news_l06, "fr.nw.l07" to R.drawable.news_l07,
-    "fr.nw.l08" to R.drawable.news_l08, "fr.nw.l10" to R.drawable.news_l10, "fr.nw.l19" to R.drawable.news_l19,
+    "fr.nw.l01" to R.drawable.news_l01, "fr.nw.l02" to R.drawable.news_l02, "fr.nw.l03" to R.drawable.news_l03, "fr.nw.l04" to R.drawable.news_l04,
+    "fr.nw.l05" to R.drawable.news_l05, "fr.nw.l06" to R.drawable.news_l06, "fr.nw.l07" to R.drawable.news_l07, "fr.nw.l08" to R.drawable.news_l08,
+    "fr.nw.l09" to R.drawable.news_l09, "fr.nw.l10" to R.drawable.news_l10, "fr.nw.l11" to R.drawable.news_l11, "fr.nw.l12" to R.drawable.news_l12,
+    "fr.nw.l13" to R.drawable.news_l13, "fr.nw.l14" to R.drawable.news_l14, "fr.nw.l15" to R.drawable.news_l15, "fr.nw.l16" to R.drawable.news_l16,
+    "fr.nw.l17" to R.drawable.news_l17, "fr.nw.l18" to R.drawable.news_l18, "fr.nw.l19" to R.drawable.news_l19, "fr.nw.l20" to R.drawable.news_l20,
 )
 
 /** Where the desk's top edge is in news_studio, as a share of the picture's height: the anchor shows only above it. */
@@ -150,7 +155,10 @@ private fun Broadcast(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at:
                     } else {
                         lookOf(reporter)?.let { Presenter(it, line?.takeIf { l -> l.by == reporter }, at,
                             Modifier.align(Alignment.BottomStart).padding(start = w * 0.12f).offset(y = 30.dp).scale(1.3f)) }
-                        lookOf(guest)?.let { Presenter(it, line?.takeIf { l -> l.by == guest }, at,
+                        val animal = ep.guestEmoji[guest]
+                        if (animal != null) Text(animal, Modifier.align(Alignment.BottomEnd).padding(end = w * 0.14f, bottom = h * 0.06f)
+                            .popIn(line?.id?.takeIf { line.by == guest }).semantics { contentDescription = "" }, fontSize = 64.sp)
+                        else lookOf(guest)?.let { Presenter(it, line?.takeIf { l -> l.by == guest }, at,
                             Modifier.align(Alignment.BottomEnd).padding(end = w * 0.12f).offset(y = 30.dp).scale(1.3f)) }
                     }
                 }
