@@ -105,6 +105,8 @@ class SpeechInput(private val context: Context) {
         val r = SpeechRecognizer.createOnDeviceSpeechRecognizer(context).also { recognizer?.destroy(); recognizer = it }
         var answered = false
         var partial: String? = null
+        var before = "" // pieces the recognizer finished earlier in this try: at a pause it starts afresh and its result drops them
+        fun whole(t: String) = "$before $t".trim()
         var loud = false
         var began = false
         val t0 = SystemClock.elapsedRealtime()
@@ -118,9 +120,9 @@ class SpeechInput(private val context: Context) {
             override fun onResults(b: Bundle) {
                 val t = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull { it.isNotBlank() } ?: partial
                 if (BuildConfig.DEBUG) Log.i("Speech", "final at ${SystemClock.elapsedRealtime() - t0} ms: $t")
-                answer(t, if (t == null) SpeechProblem.NOT_UNDERSTOOD else null)
+                answer(t?.let(::whole), if (t == null) SpeechProblem.NOT_UNDERSTOOD else null)
             }
-            override fun onError(error: Int) = also { if (BuildConfig.DEBUG) Log.i("Speech", "error $error at ${SystemClock.elapsedRealtime() - t0} ms, last partial: $partial") }.let { if (partial != null) answer(partial, null) else answer(null, when (error) {
+            override fun onError(error: Int) = also { if (BuildConfig.DEBUG) Log.i("Speech", "error $error at ${SystemClock.elapsedRealtime() - t0} ms, last partial: $partial") }.let { if (partial != null) answer(whole(partial!!), null) else answer(null, when (error) {
                 SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> SpeechProblem.NOTHING_HEARD
                 SpeechRecognizer.ERROR_NO_MATCH -> SpeechProblem.NOT_UNDERSTOOD
                 SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE, SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED -> SpeechProblem.NO_LANGUAGE
@@ -147,7 +149,8 @@ class SpeechInput(private val context: Context) {
             override fun onPartialResults(b: Bundle?) {
                 b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull { it.isNotBlank() }?.let {
                     if (BuildConfig.DEBUG) Log.i("Speech", "partial at ${SystemClock.elapsedRealtime() - t0} ms: $it")
-                    partial = it; if (!answered && !gone) partialText(it)
+                    partial?.let { p -> if (newPiece(p, it)) before = whole(p) }
+                    partial = it; if (!answered && !gone) partialText(whole(it))
                 }
             }
             override fun onEvent(t: Int, b: Bundle?) {}
@@ -188,6 +191,16 @@ class SpeechInput(private val context: Context) {
         private const val MAX_MS = 8000
         private const val SILENCE_MS = 1500
         private var scriptAt = 0
+
+        /**
+         * The recognizer began a new piece after a pause instead of revising the last one. Measured on the DOOGEE N55 Pro:
+         * "connecter Jean voudrais une deuxième" then "les", and the final result was only "les gens". A one-word piece is
+         * still being revised ("V" then "j'y vais"), and a revision keeps its first word or grows.
+         */
+        fun newPiece(previous: String, next: String): Boolean {
+            val a = previous.trim().split(Regex("\\s+")); val b = next.trim().split(Regex("\\s+"))
+            return a.size >= 2 && b.size < a.size && !a[0].equals(b[0], ignoreCase = true)
+        }
 
         /** Same language and, when both name one, same country: "fr-FR" is "fr-FR" or "fr", not "fr-CA". */
         fun same(a: String, b: String): Boolean {

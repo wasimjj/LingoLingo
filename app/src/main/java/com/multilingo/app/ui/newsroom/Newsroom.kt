@@ -75,7 +75,7 @@ fun NewsroomScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
     val result = vm.lastResult?.takeIf { it.episodeId == id }
     val outro = if (end) result?.let { ep.outro[Newsroom.outro(it.result.accuracy)] } else null
     val line = if (end) outro else ep.lines[at]
-    LaunchedEffect(at, outro) { line?.let { vm.speakLine(ep.id, it.by, it.say) } }
+    LaunchedEffect(at, outro) { line?.let { vm.speakNews(ep.id, it.by, it.say) } }
 
     ScrollScreen(ep.title, onBack, bottom = {
         if (!end) SoftRow(gap = Spacing.s) {
@@ -155,7 +155,8 @@ private fun Subtitle(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine) {
     SoftCard(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
         SoftRow(gap = Spacing.s) {
             name?.let { Text(it, Modifier.weight(1f), style = SoftType.label, color = LocalSoft.current.accent) }
-            HearButton(stringResource(R.string.a11y_hear, line.say), { vm.speakLine(ep.id, line.by, line.say) })
+            QuietButton(stringResource(R.string.vocab_slower), { vm.speakNews(ep.id, line.by, line.say, slow = true) })
+            HearButton(stringResource(R.string.a11y_hear, line.say), { vm.speakNews(ep.id, line.by, line.say) })
         }
         TapWords(vm, line.say, SoftType.title)
         line.tr?.let { Muted(it) }

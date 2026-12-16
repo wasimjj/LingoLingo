@@ -771,6 +771,7 @@
     <string name="vocab_syllables_label">Syllables</string>
     <string name="vocab_stress_label">Stress</string>
     <string name="vocab_normal_speed">Normal speed</string>
+    <string name="vocab_slower">Slower</string>
     <string name="vocab_feminine_form">feminine</string>
     <string name="vocab_plural_form">plural</string>
     <string name="vocab_in_sentence">In a sentence</string>

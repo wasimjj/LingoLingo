@@ -725,6 +725,7 @@
     <string name="vocab_syllables_label">Silben</string>
     <string name="vocab_stress_label">Betonung</string>
     <string name="vocab_normal_speed">Normales Tempo</string>
+    <string name="vocab_slower">Langsamer</string>
     <string name="vocab_feminine_form">feminin</string>
     <string name="vocab_plural_form">Plural</string>
     <string name="vocab_in_sentence">Im Satz</string>

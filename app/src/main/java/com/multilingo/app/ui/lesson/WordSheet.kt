@@ -103,6 +103,7 @@ fun WordSheet(vm: AppViewModel) {
             }
             if (vm.canSay(say)) SoftRow {
                 SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.action_play_item, say), { vm.speak(say) }, size = 56.dp, filled = true)
+                QuietButton(stringResource(R.string.vocab_slower), { vm.speak(say, slow = true) }, Modifier.weight(1f))
                 QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(say, normal = true) }, Modifier.weight(1f))
                 Narrator(vm, say, 40.dp)
             } else Text(stringResource(R.string.ex_no_audio), style = SoftType.small, color = c.danger)

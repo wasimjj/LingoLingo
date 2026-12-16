@@ -725,6 +725,7 @@
     <string name="vocab_syllables_label">هجاها</string>
     <string name="vocab_stress_label">تکیه</string>
     <string name="vocab_normal_speed">سرعت عادی</string>
+    <string name="vocab_slower">آهسته‌تر</string>
     <string name="vocab_feminine_form">مؤنث</string>
     <string name="vocab_plural_form">جمع</string>
     <string name="vocab_in_sentence">در جمله</string>

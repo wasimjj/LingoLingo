@@ -747,6 +747,7 @@
     <string name="vocab_syllables_label">ہجے</string>
     <string name="vocab_stress_label">زور</string>
     <string name="vocab_normal_speed">عام رفتار</string>
+    <string name="vocab_slower">آہستہ</string>
     <string name="vocab_feminine_form">مؤنث</string>
     <string name="vocab_plural_form">جمع</string>
     <string name="vocab_in_sentence">جملے میں</string>

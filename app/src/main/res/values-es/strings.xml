@@ -754,6 +754,7 @@
     <string name="vocab_syllables_label">Sílabas</string>
     <string name="vocab_stress_label">Acento</string>
     <string name="vocab_normal_speed">Velocidad normal</string>
+    <string name="vocab_slower">Más lento</string>
     <string name="vocab_feminine_form">femenino</string>
     <string name="vocab_plural_form">plural</string>
     <string name="vocab_in_sentence">En una frase</string>

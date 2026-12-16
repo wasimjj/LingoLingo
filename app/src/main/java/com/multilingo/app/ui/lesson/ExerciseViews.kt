@@ -201,6 +201,7 @@ private fun Sound(vm: AppViewModel, text: String) {
     if (!can) Text(stringResource(R.string.ex_no_audio), style = SoftType.small, color = LocalSoft.current.danger)
     else SoftRow(gap = Spacing.s) {
         SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, text), { vm.speak(text) })
+        QuietButton(stringResource(R.string.vocab_slower), { vm.speak(text, slow = true) })
         QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(text, normal = true) })
         Spacer(Modifier.weight(1f))
         Narrator(vm, text)
@@ -227,6 +228,7 @@ private fun ListenPrompt(vm: AppViewModel, text: String, revealed: Boolean) {
         if (!vm.canSay(text)) Text(stringResource(R.string.ex_no_audio), style = SoftType.body, color = c.danger)
         else SoftRow {
             SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_play_sentence), { vm.speak(text) }, size = 72.dp, filled = true)
+            QuietButton(stringResource(R.string.vocab_slower), { vm.speak(text, slow = true) }, Modifier.weight(1f))
             QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(text, normal = true) }, Modifier.weight(1f))
             Narrator(vm, text, 40.dp)
         }
@@ -483,7 +485,8 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
     var heard by remember(turn) { mutableStateOf<String?>(null) }
     var listening by remember(turn) { mutableStateOf(false) }
     var soFar by remember(turn) { mutableStateOf("") } // what the recognizer has written down so far, while listening
-    // Tries at this sentence. Only the first is graded, as before; the others only fill in the words still missing.
+    // Tries at this sentence. The first is graded; if it is not right, the sentence still counts as right once every word has been
+    // heard over the tries, or, after the last try, if at least one word was (the owner's rule, 2026-12-16).
     var tries by remember(turn) { mutableStateOf(emptyList<String>()) }
     var revealed by remember(turn) { mutableStateOf(false) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -491,10 +494,10 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
     var carried by remember(turn) { mutableStateOf("") }
     var resumes by remember(turn) { mutableIntStateOf(0) }
     val slots = com.multilingo.app.domain.SpeechFeedback.live(exercise.text, tries, "$carried $soFar".trim().takeIf { listening && it.isNotBlank() })
-    fun finish() {
+    fun finish(pass: Boolean = false) {
         val first = tries.first(); heard = first
         vm.speakSaidOnTry = if (tries.size > 1 && com.multilingo.app.domain.SpeechFeedback.merged(exercise.text, tries).all { it.heard }) tries.size else 0
-        onSubmitNow(UserAnswer.Text(first))
+        onSubmitNow(UserAnswer.Text(if (pass) exercise.text else first))
     }
     fun tried(text: String) {
         tries = tries + text; soFar = ""
@@ -503,13 +506,13 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
         val now = com.multilingo.app.domain.SpeechFeedback.merged(exercise.text, tries)
         when {
             tries.size == 1 && com.multilingo.app.domain.Grader.grade(exercise, UserAnswer.Text(text)).correct -> finish()
-            now.all { it.heard } -> finish()
+            now.all { it.heard } -> finish(pass = true)
             tries.size >= MAX_SPEAK_TRIES -> {
                 // Not stuck: show the missing words, say each slowly, then go on.
                 revealed = true
                 scope.launch {
                     for (w in now.filter { !it.heard }) { vm.speak(w.text); kotlinx.coroutines.delay(1800) }
-                    finish()
+                    finish(pass = now.any { it.heard })
                 }
             }
         }
@@ -644,7 +647,7 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
 }
 
 /** Tries at one sentence before the missing words are shown and said, so nobody gets stuck on one sound. */
-private const val MAX_SPEAK_TRIES = 4
+private const val MAX_SPEAK_TRIES = 3
 /** Times one try listens on after the recognizer stops at a pause, and how long it waits for more speech each time. */
 private const val MAX_RESUMES = 2
 private const val RESUME_QUIET_MS = 2500L

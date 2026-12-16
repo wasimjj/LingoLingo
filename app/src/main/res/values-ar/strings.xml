@@ -841,6 +841,7 @@
     <string name="vocab_syllables_label">المقاطع</string>
     <string name="vocab_stress_label">النبر</string>
     <string name="vocab_normal_speed">السرعة العادية</string>
+    <string name="vocab_slower">أبطأ</string>
     <string name="vocab_feminine_form">مؤنث</string>
     <string name="vocab_plural_form">جمع</string>
     <string name="vocab_in_sentence">في جملة</string>

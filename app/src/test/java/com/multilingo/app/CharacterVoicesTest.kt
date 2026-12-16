@@ -86,9 +86,9 @@ class CharacterVoicesTest {
             assertEquals(VoiceSource.Device, voices.source(voices.tutor, t))
         val ui = File("src/main/java/com/multilingo/app/ui")
         val tutor = File(ui, "tutor/TutorScreen.kt").readText()
-        assertTrue("speakTutor(" in tutor && "speakLine(" !in tutor && "vm.say(" !in tutor && "vm.speak(" !in tutor)
+        assertTrue("speakTutor(" in tutor && "speakLine(" !in tutor && "speakNews(" !in tutor && "vm.say(" !in tutor && "vm.speak(" !in tutor)
         // Only conversations and the newsroom speak for people, and Settings to let them be heard.
-        val users = ui.walkTopDown().filter { it.extension == "kt" && it.name != "AppViewModel.kt" && ("vm.speakLine(" in it.readText() || "vm.say(" in it.readText()) }
+        val users = ui.walkTopDown().filter { it.extension == "kt" && it.name != "AppViewModel.kt" && ("vm.speakLine(" in it.readText() || "vm.say(" in it.readText() || "vm.speakNews(" in it.readText()) }
             .map { it.name }.toSet()
         assertEquals(setOf("Scenarios.kt", "Newsroom.kt", "SettingsScreen.kt"), users)
     }
