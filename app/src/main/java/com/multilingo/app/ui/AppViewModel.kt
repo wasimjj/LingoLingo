@@ -180,6 +180,9 @@ data class ResultSummary(
 /** Slow playback: about two thirds of normal speed, at the same pitch. */
 internal const val SLOW = 0.65f
 
+/** Lesson audio speeds up with the course: [SLOW] at Level 1, normal speed at Level 20. */
+internal fun narrationSpeed(level: Int) = SLOW + (1f - SLOW) * (level - 1).coerceIn(0, 19) / 19f
+
 /** One message in the tutor chat. */
 data class ChatLine(
     val fromLearner: Boolean,
@@ -673,10 +676,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * French being learned, words and sentences alike, in lessons, vocabulary and settings: slower by default (same pitch);
-     * [normal] plays it at the usual speed. Not conversations or the tutor (see [say]).
+     * French being learned, words and sentences alike, in lessons, vocabulary and settings: slower by default (same pitch),
+     * less so as the learner's level rises ([narrationSpeed]); [normal] plays it at the usual speed. Not conversations or the tutor (see [say]).
      */
-    fun speak(text: String, normal: Boolean = false) = play(voices.narration(text), text, slow = !normal)
+    fun speak(text: String, normal: Boolean = false) =
+        play(voices.narration(text), text, if (normal) 1f else narrationSpeed(position?.levelNumber ?: 1))
 
     /** False only if neither a recording nor the phone can say it. */
     fun canSay(text: String) = speaker.canSpeak || voices.narration(text) is VoiceSource.Clip
@@ -688,10 +692,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun speakLine(scenarioId: String, personId: String, text: String) = say(roles.castFor(scenarioId, personId), text)
 
     /** One thing sounds at a time: whatever was playing stops first. Without a recording, or if it fails, the phone says it. */
-    fun say(character: String?, text: String, slow: Boolean = false) = play(voices.source(character, text), text, slow)
+    fun say(character: String?, text: String, slow: Boolean = false) = play(voices.source(character, text), text, if (slow) SLOW else 1f)
 
-    private fun play(s: VoiceSource, text: String, slow: Boolean) {
-        val rate = profile.settings.speechRate * if (slow) SLOW else 1f
+    private fun play(s: VoiceSource, text: String, speed: Float) {
+        val rate = profile.settings.speechRate * speed
         when (s) {
             is VoiceSource.Clip -> {
                 speaker.stop()
