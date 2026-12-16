@@ -1,6 +1,7 @@
 """Records every scripted conversation line and everything lessons say, in the approved voices, and builds the app's voice assets.
 
     .tools/voice/.venv/Scripts/python tools/voice/record.py make [lang]     # VoxCPM2: one take per line, several if a take is rejected
+    .tools/voice/.venv/Scripts/python tools/voice/record.py phrase [lang]   # what is still missing, said inside a short phrase
     .tools/comfy_env/.venv/Scripts/python tools/voice/record.py pack [lang] # Opus files and manifests in app/src/main/assets/voices
 
 Who speaks comes from app/src/main/assets/character-roles.json, the voice from voices.json. A reference recording that is not exactly
@@ -283,6 +284,54 @@ def make():
     print("DONE", len(log), [(v["character"], v["kind"], v["text"], v["rejected"], v.get("heard"), v.get("sounds")) for v in log.values() if v["rejected"]], flush=True)
 
 
+PHRASE_SEEDS = tuple(range(40, 48))
+
+
+def phrase():
+    """For what still has no good take: the text said inside "Alors. … Merci." and the middle cut out at its pauses, so it is
+    neither the first nor the last thing the engine says (where words were misheard or cut off). A line is retried as it is."""
+    import gc
+    import numpy as np
+    import soundfile as sf
+    import torch
+    locked()
+    log = json.loads(LOG.read_text(encoding="utf-8"))
+    for s in PHRASE_SEEDS:
+        todo = [(c, t, k) for c, t, k in wanted() if log.get(name(c, t), {"rejected": ["not made"]})["rejected"]
+                and not (log[name(c, t)]["rejected"] == ["sounds"] and log[name(c, t)].get("per") == 0)]
+        print("seed", s, "open", len(todo), flush=True)
+        if not todo:
+            break
+        from voxcpm import VoxCPM
+        m = VoxCPM.from_pretrained(bench.local("voxcpm"), load_denoiser=False, optimize=False)
+        for c, text, kind in todo:
+            f = TAKES / f"{name(c, text)}-p{s}.wav"
+            bench.seed(s)
+            ref = str(ROOT / VOICES[c]["reference"])
+            said = spoken(c, text, kind) if kind == "line" else f"Alors. {spoken(c, text, kind)} Merci."
+            w = np.asarray(m.generate(text=said, prompt_wav_path=ref, prompt_text=DEMO, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10), dtype=np.float32).squeeze()
+            sf.write(f, w, m.tts_model.sample_rate)
+        del m
+        gc.collect(); torch.cuda.empty_cache()
+        from judge import Judge
+        from phonemes import Ear
+        judge, ear = Judge(gpu=True), Ear()
+        refs = {c: judge(ROOT / v["reference"], DEMO, detect=False) for c, v in VOICES.items()}
+        for c, text, kind in todo:
+            f = TAKES / f"{name(c, text)}-p{s}.wav"
+            parts = [f] if kind == "line" else thirds(f)[1:2]  # the middle of exactly three stretches, or nothing
+            for g in parts:
+                x = assess(g, c, text, kind, judge, ear, refs)
+                old = log[name(c, text)]
+                if not x["rejected"] or (x["rejected"] == ["sounds"] and x.get("per") == 0) or rank(x) > rank(old):
+                    log[name(c, text)] = {**old, **x, "tried": old.get("tried", []) + [f"p{s}"]}
+        LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
+        del judge, ear
+        gc.collect(); torch.cuda.empty_cache()
+    print("DONE", [(v["character"], v["kind"], v["text"], v["rejected"], v.get("heard")) for v in log.values() if v["rejected"]
+                   and not (v["rejected"] == ["sounds"] and v.get("per") == 0)], flush=True)
+
+
 def pack():
     from page import opus
     locked()
@@ -325,4 +374,4 @@ def pack():
 
 
 if __name__ == "__main__":
-    {"make": make, "pack": pack}[sys.argv[1]]()
+    {"make": make, "phrase": phrase, "pack": pack}[sys.argv[1]]()

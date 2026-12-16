@@ -29,7 +29,7 @@ Each level has 4 units and 16 lessons (8 learn, 2 speaking, 1 listening, 1 revie
 | IPA | Checked against espeak. The remaining differences are o/ɔ, a dropped schwa or espeak mistakes (it reads "y" as the letter name and "œufs" as "œuf") |
 | Sentence length | Median 5–7 words per level; no sentence over twice its level's median |
 | Phone (QA app) | Levels 1–19 marked done; Level 20 shown on Home with its titles; Level 20 lesson 1 played; all six new conversations listed at B1.1; "Talking about a film" played to the end, 4 of 4 goals. QA data backed up and restored (checksum matches) |
-| Audio | 1,799 clips for Levels 9–20, Kami News and conversation lines; 11 texts use the phone's voice. Human-checked: 0 (see Audio) |
+| Audio | 1,808 clips for Levels 9–20, Kami News and conversation lines; 2 texts use the phone's voice. Human-checked: 0 (see Audio) |
 | Native review | Not done (needs a native French speaker) |
 
 ## Where the approved placement went
@@ -54,19 +54,19 @@ Recorded on 2026-12-16 (VoxCPM2, the five approved voices, 33 rounds) and checke
 | Texts | Clip in the app | Phone voice instead |
 |---|---|---|
 | Level 9: sentences / words / tiles | 37 / 50 / 19 | 0 |
-| Levels 10–20: sentences | 376 | 2: Vous avez des œufs ? (heard "oeufs"), J'ai déjà envoyé le document. (cut off) |
-| Levels 10–20: words | 539 | 5: autant de, les documents, parler de, quand on sera, s'occuper de (all cut off) |
-| Levels 10–20: tiles | 334 | 3: queue (heard "Cue"), œufs (heard "oeuf"), quelles (cut off) |
+| Levels 10–20: sentences | 378 | 0 |
+| Levels 10–20: words | 544 | 0 |
+| Levels 10–20: tiles | 335 | 2: queue (heard "Cue"), œufs (heard "oeuf") |
 | Kami News lines (20 episodes) | 251 | 0 |
-| Conversation lines | 193 | 1: "Parfait. Je t'appellerai demain pour les billets." (David, no usable take) |
+| Conversation lines | 194 | 0 |
 
-"Cut off" clips passed the recorder but end while still loud, so I dropped them. 22 single words and tiles in Levels 10–20, plus "une nuit" in Level 9, are kept although the speaker check put them closer to another cast member's voice. That check is weak on one or two syllables, and they passed the recorder's pitch check. They're listed in `tools/voice/recordings-fr.json` (`closest`).
+7 takes that ended while still loud were dropped. These texts, plus 8 the recognizer misheard and 1 conversation line, were then recorded again inside "Alors. … Merci.", keeping only the middle (`record.py phrase`). 10 of these 16 texts now have a clip. 22 single words and tiles in Levels 10–20, plus "une nuit" in Level 9, are kept although the speaker check put them closer to another cast member's voice. That check is weak on one or two syllables, and they passed the recorder's pitch check. They're listed in `tools/voice/recordings-fr.json` (`closest`).
 
 Phone (QA app, DOOGEE N55 Pro): Level 20 lesson 1, all 7 words and sentences played as clips in David's voice; the Level 19 Kami News episode, all 11 lines played as clips in the right voices. Lesson audio played at 1.0× at Level 20 and 0.69× at Level 3 (the new speed ramp). QA data backed up and restored (checksum matches).
 
 ## Known issues
 
-1. **10 texts in Levels 10–20 and 1 conversation line have no clip** (table above). Over the whole course, 16 texts fall back to the phone's voice. Retakes didn't help, so they need a different method, such as recording them inside a short phrase.
+1. **6 texts in the whole course have no clip** and use the phone's voice: queue and œufs (Levels 10–20), ans and y (David), bu (Sarah) and août (Tina). They are single sounds the speech recognizer writes as another word ("Cue", "B", "Out"), even inside a phrase. A native listener could accept a take by ear instead.
 2. **"Durand" and "France" were added to the names list** in WordLookupTest, so those words need no meaning entry.
 3. **Two glossary ids were renamed** because they clashed with existing ones: fr.w.passe → fr.w.passe-noun (Level 11), and the new "ferme" (it closes) is fr.w.ferme-verb.
 4. **"Talking about a film" still shows a phrase to practise after a perfect score.** That's how the results card already works; it isn't new in these levels.

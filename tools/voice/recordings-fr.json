@@ -1574,20 +1574,25 @@
    "voice": "david.v2",
    "kind": "line",
    "text": "Parfait. Je t'appellerai demain pour les billets.",
-   "take": "55f7924cf063-33.wav",
-   "heard": null,
-   "heard_ipa": null,
-   "wrong": null,
-   "sounds": null,
-   "per": null,
-   "same": null,
-   "closest": null,
-   "voiced": 0.09,
-   "f0": null,
-   "audio_s": 4.0,
-   "rejected": [
-    "no voice or odd length"
-   ]
+   "take": "55f7924cf063-p41.wav",
+   "heard": "Parfait, je t'appellerai demain pour les billets.",
+   "heard_ipa": "paʁfɛʃtapɛlʁɛdəmɛ̃poʁlebie",
+   "wrong": [
+    "ʒ>ʃ",
+    "ə>-",
+    "e>ɛ",
+    "u>o",
+    "j>-",
+    "ɛ>e"
+   ],
+   "sounds": 0.159,
+   "per": 0.0,
+   "same": 0.84,
+   "closest": "david",
+   "voiced": 0.5,
+   "f0": 115,
+   "audio_s": 2.72,
+   "rejected": []
   },
   {
    "character": "david",
@@ -9045,22 +9050,22 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "y",
-   "take": "21c7941a8692-23a.wav",
-   "heard": "I.",
-   "heard_ipa": "i",
+   "take": "21c7941a8692-p46b.wav",
+   "heard": "Yves.",
+   "heard_ipa": "is",
    "wrong": [
     "g>-",
     "ʁ>-",
     "ɛ>-",
-    "k>-"
+    "k>s"
    ],
    "sounds": 0.8,
    "per": 0.8,
-   "same": 0.17,
+   "same": 0.36,
    "closest": "david",
-   "voiced": 0.75,
-   "f0": 108,
-   "audio_s": 0.46,
+   "voiced": 0.46,
+   "f0": 1,
+   "audio_s": 0.48,
    "rejected": [
     "sounds"
    ]
@@ -23247,22 +23252,20 @@
    "voice": "james.v1",
    "kind": "tile",
    "text": "quelles",
-   "take": "644822f65822-9.wav",
-   "heard": "Qu'elle",
-   "heard_ipa": "kal",
+   "take": "644822f65822-p40b.wav",
+   "heard": "Quelle ?",
+   "heard_ipa": "kɛm",
    "wrong": [
-    "ɛ>a"
+    "l>m"
    ],
    "sounds": 0.333,
-   "per": null,
-   "same": 0.16,
+   "per": 0.0,
+   "same": 0.44,
    "closest": "james",
-   "voiced": 0.85,
-   "f0": 239,
-   "audio_s": 1.44,
-   "rejected": [
-    "cut off at the end (validate.py)"
-   ]
+   "voiced": 0.64,
+   "f0": 266,
+   "audio_s": 0.5,
+   "rejected": []
   },
   {
    "character": "james",
@@ -24326,20 +24329,18 @@
    "voice": "james.v1",
    "kind": "word",
    "text": "autant de",
-   "take": "b74ba4b4f28d-8.wav",
-   "heard": "Autant de...",
+   "take": "b74ba4b4f28d-p40b.wav",
+   "heard": "Autant d'eux.",
    "heard_ipa": "otɑ̃də",
    "wrong": [],
    "sounds": 0.0,
-   "per": null,
-   "same": 0.46,
+   "per": 0.167,
+   "same": 0.45,
    "closest": "james",
-   "voiced": 0.94,
-   "f0": 131,
-   "audio_s": 0.96,
-   "rejected": [
-    "cut off at the end (validate.py)"
-   ]
+   "voiced": 0.76,
+   "f0": 241,
+   "audio_s": 0.71,
+   "rejected": []
   },
   {
    "character": "james",
@@ -27042,20 +27043,18 @@
    "voice": "james.v1",
    "kind": "word",
    "text": "les documents",
-   "take": "d6c23cc00ee4-9.wav",
+   "take": "d6c23cc00ee4-p40b.wav",
    "heard": "Les documents",
    "heard_ipa": "ledokymɑ̃",
    "wrong": [],
    "sounds": 0.0,
-   "per": null,
-   "same": 0.61,
+   "per": 0.0,
+   "same": 0.55,
    "closest": "james",
-   "voiced": 0.83,
-   "f0": 142,
-   "audio_s": 1.12,
-   "rejected": [
-    "cut off at the end (validate.py)"
-   ]
+   "voiced": 0.79,
+   "f0": 129,
+   "audio_s": 0.75,
+   "rejected": []
   },
   {
    "character": "james",
@@ -27941,23 +27940,21 @@
    "voice": "james.v1",
    "kind": "word",
    "text": "parler de",
-   "take": "0eb884e9e980-8.wav",
-   "heard": "Parlez de...",
-   "heard_ipa": "paʁlid",
+   "take": "0eb884e9e980-p40b.wav",
+   "heard": "Parlez d'eux.",
+   "heard_ipa": "paʁlidø",
    "wrong": [
     "e>i",
-    "ə>-"
+    "ə>ø"
    ],
-   "sounds": 0.186,
-   "per": null,
-   "same": 0.53,
+   "sounds": 0.214,
+   "per": 0.143,
+   "same": 0.63,
    "closest": "james",
-   "voiced": 0.94,
-   "f0": 129,
-   "audio_s": 0.96,
-   "rejected": [
-    "cut off at the end (validate.py)"
-   ]
+   "voiced": 0.81,
+   "f0": 123,
+   "audio_s": 0.77,
+   "rejected": []
   },
   {
    "character": "james",
@@ -34988,21 +34985,24 @@
    "voice": "sarah.v1",
    "kind": "sentence",
    "text": "Vous avez des œufs ?",
-   "take": "8f768527f6e8-22.wav",
-   "heard": "Vous avez des oeufs ?",
-   "heard_ipa": "vuzavedezy",
+   "take": "8f768527f6e8-p44b.wav",
+   "heard": "Vous avez des œufs ?",
+   "heard_ipa": "uzavidezø",
    "wrong": [
-    "f>-"
+    "v>-",
+    "e>i",
+    "y>-",
+    "f>ø"
    ],
-   "sounds": 0.091,
-   "per": 0.182,
-   "same": 0.61,
+   "sounds": 0.364,
+   "per": 0.0,
+   "same": 0.58,
    "closest": "sarah",
-   "voiced": 1.0,
-   "f0": 208,
-   "audio_s": 1.28,
+   "voiced": 0.97,
+   "f0": 203,
+   "audio_s": 0.82,
    "rejected": [
-    "words"
+    "sounds"
    ]
   },
   {
@@ -48664,25 +48664,27 @@
    "voice": "tina.v1",
    "kind": "sentence",
    "text": "J'ai déjà envoyé le document.",
-   "take": "0131dfa4957e-7.wav",
+   "take": "0131dfa4957e-p42b.wav",
    "heard": "J'ai déjà envoyé le document.",
-   "heard_ipa": "ʒedeʒɛ̃vwajelədɔkim",
+   "heard_ipa": "ʃedeʒɑ̃vajɛldɔkimɑ̃",
    "wrong": [
+    "ʒ>ʃ",
     "a>-",
-    "2>1",
+    "w>-",
+    "e>ɛ",
+    "ə>-",
     "o>ɔ",
-    "y>i",
-    "2>-"
+    "y>i"
    ],
-   "sounds": 0.2,
-   "per": null,
-   "same": 0.68,
+   "sounds": 0.265,
+   "per": 0.0,
+   "same": 0.72,
    "closest": "tina",
-   "voiced": 0.84,
-   "f0": 232,
-   "audio_s": 1.44,
+   "voiced": 0.85,
+   "f0": 224,
+   "audio_s": 1.36,
    "rejected": [
-    "cut off at the end (validate.py)"
+    "sounds"
    ]
   },
   {
@@ -53059,22 +53061,20 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "n'est",
-   "take": "8e27e88027f2-22b.wav",
+   "take": "8e27e88027f2-p43b.wav",
    "heard": "Né.",
-   "heard_ipa": "n",
+   "heard_ipa": "neː",
    "wrong": [
-    "ɛ>-"
+    "ɛ>e"
    ],
-   "sounds": 0.5,
+   "sounds": 0.25,
    "per": 0.5,
-   "same": 0.34,
+   "same": 0.25,
    "closest": "tina",
-   "voiced": 0.78,
-   "f0": 297,
-   "audio_s": 0.37,
-   "rejected": [
-    "sounds"
-   ]
+   "voiced": 0.92,
+   "f0": 205,
+   "audio_s": 0.51,
+   "rejected": []
   },
   {
    "character": "tina",
@@ -59035,22 +59035,22 @@
    "voice": "tina.v1",
    "kind": "word",
    "text": "quand on sera",
-   "take": "3e142543e411-9.wav",
-   "heard": "Quand on sera",
-   "heard_ipa": "kɑ̃tɔ̃sʁa",
+   "take": "3e142543e411-p42b.wav",
+   "heard": "Quand on sera.",
+   "heard_ipa": "kɑ̃tɔ̃fa",
    "wrong": [
-    "ə>-"
+    "s>-",
+    "ə>-",
+    "ʁ>f"
    ],
-   "sounds": 0.037,
-   "per": null,
-   "same": 0.13,
-   "closest": "sarah",
-   "voiced": 0.54,
-   "f0": 230,
-   "audio_s": 1.28,
-   "rejected": [
-    "cut off at the end (validate.py)"
-   ]
+   "sounds": 0.287,
+   "per": 0.0,
+   "same": 0.52,
+   "closest": "tina",
+   "voiced": 0.3,
+   "f0": 272,
+   "audio_s": 0.74,
+   "rejected": []
   },
   {
    "character": "tina",
@@ -59248,23 +59248,21 @@
    "voice": "tina.v1",
    "kind": "word",
    "text": "s'occuper de",
-   "take": "ffe905b38b62-7.wav",
+   "take": "ffe905b38b62-p42b.wav",
    "heard": "S'occuper de",
-   "heard_ipa": "sokyped",
+   "heard_ipa": "sokipedə",
    "wrong": [
     "ɔ>o",
-    "ə>-"
+    "y>i"
    ],
-   "sounds": 0.1,
-   "per": null,
-   "same": 0.49,
+   "sounds": 0.188,
+   "per": 0.0,
+   "same": 0.57,
    "closest": "tina",
-   "voiced": 0.58,
-   "f0": 218,
-   "audio_s": 0.8,
-   "rejected": [
-    "cut off at the end (validate.py)"
-   ]
+   "voiced": 0.88,
+   "f0": 349,
+   "audio_s": 0.84,
+   "rejected": []
   },
   {
    "character": "tina",
