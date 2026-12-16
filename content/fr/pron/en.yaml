@@ -854,6 +854,29 @@ entries:
   fr.v.le-bouton: {respelling: luh boo-TOHN}
   fr.v.appuyer-sur: {respelling: a-pwee-YAY sur}
   fr.v.le-chien: {respelling: luh SHYAN}
+  fr.v.le-chauffeur: {respelling: luh shoh-FUR}
+  fr.v.descendre: {respelling: day-SAHNDR}
+  fr.v.tout-seul: {respelling: too SUL}
+  fr.v.donner: {respelling: do-NAY}
+  fr.v.le-frigo: {respelling: luh free-GOH}
+  fr.v.dire: {respelling: DEER}
+  fr.v.la-voisine: {respelling: la vwa-ZEEN}
+  fr.v.vide: {respelling: VEED}
+  fr.v.le-cadeau: {respelling: luh ka-DOH}
+  fr.v.les-fleurs: {respelling: lay FLUR}
+  fr.v.connaitre: {respelling: ko-NETR}
+  fr.v.les-jumeaux: {respelling: lay zhu-MOH}
+  fr.v.le-professeur: {respelling: luh pro-fe-SUR}
+  fr.v.sportif: {respelling: spor-TEEF}
+  fr.v.courir: {respelling: koo-REER}
+  fr.v.nager: {respelling: na-ZHAY}
+  fr.v.les-eleves: {respelling: lay zay-LEV}
+  fr.v.le-cuisinier: {respelling: luh kwee-zee-NYAY}
+  fr.v.le-dessert: {respelling: luh day-SAIR}
+  fr.v.le-menu: {respelling: luh muh-NU}
+  fr.v.le-patron: {respelling: luh pa-TROHN}
+  fr.v.delicieux: {respelling: day-lee-SYUH}
+  fr.v.parler: {respelling: par-LAY}
 sounds:
   - id: nasal-an
     review: draft_ai

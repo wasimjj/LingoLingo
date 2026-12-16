@@ -2,3 +2,26 @@
 - {id: fr.v.le-bouton, text: le bouton, pos: noun, gender: m, plural: les boutons, ipa: lə.bu.tɔ̃, syllables: [le, bou, ton], stress: 2, emoji: "🔘", examples: []}
 - {id: fr.v.appuyer-sur, text: appuyer sur, pos: verb, ipa: a.pɥi.je.syʁ, syllables: [a, ppu, yer, sur], stress: 2, emoji: "👆", examples: []}
 - {id: fr.v.le-chien, text: le chien, pos: noun, gender: m, plural: les chiens, ipa: lə.ʃjɛ̃, syllables: [le, chien], stress: 1, emoji: "🐕", examples: []}
+- {id: fr.v.le-chauffeur, text: le chauffeur, pos: noun, gender: m, plural: les chauffeurs, ipa: lə.ʃo.fœʁ, syllables: [le, chau, ffeur], stress: 2, emoji: "🚌", examples: []}
+- {id: fr.v.descendre, text: descendre, pos: verb, ipa: de.sɑ̃dʁ, syllables: [des, cendre], stress: 1, emoji: "⬇️", examples: []}
+- {id: fr.v.tout-seul, text: tout seul, pos: expression, ipa: tu.sœl, syllables: [tout, seul], stress: 1, emoji: "🧍", examples: []}
+- {id: fr.v.donner, text: donner, pos: verb, ipa: dɔ.ne, syllables: [do, nner], stress: 1, emoji: "🤲", examples: []}
+- {id: fr.v.le-frigo, text: le frigo, pos: noun, gender: m, plural: les frigos, ipa: lə.fʁi.ɡo, syllables: [le, fri, go], stress: 2, emoji: "🧊", examples: []}
+- {id: fr.v.dire, text: dire, pos: verb, ipa: diʁ, syllables: [dire], stress: 0, emoji: "💬", examples: []}
+- {id: fr.v.la-voisine, text: la voisine, pos: noun, gender: f, plural: les voisines, ipa: la.vwa.zin, syllables: [la, voi, sine], stress: 2, emoji: "🏘️", examples: []}
+- {id: fr.v.vide, text: vide, pos: adjective, ipa: vid, syllables: [vide], stress: 0, emoji: "🫙", examples: []}
+- {id: fr.v.le-cadeau, text: le cadeau, pos: noun, gender: m, plural: les cadeaux, ipa: lə.ka.do, syllables: [le, ca, deau], stress: 2, emoji: "🎁", examples: []}
+- {id: fr.v.les-fleurs, text: les fleurs, pos: noun, gender: f, ipa: le.flœʁ, syllables: [les, fleurs], stress: 1, emoji: "💐", examples: []}
+- {id: fr.v.connaitre, text: connaître, pos: verb, ipa: kɔ.nɛtʁ, syllables: [co, nnaître], stress: 1, emoji: "🤝", examples: []}
+- {id: fr.v.les-jumeaux, text: les jumeaux, pos: noun, gender: m, ipa: le.ʒy.mo, syllables: [les, ju, meaux], stress: 2, emoji: "👯", examples: []}
+- {id: fr.v.le-professeur, text: le professeur, pos: noun, gender: m, plural: les professeurs, ipa: lə.pʁɔ.fɛ.sœʁ, syllables: [le, pro, fe, sseur], stress: 3, emoji: "🧑‍🏫", examples: []}
+- {id: fr.v.sportif, text: sportif, pos: adjective, ipa: spɔʁ.tif, syllables: [spor, tif], stress: 1, emoji: "💪", examples: []}
+- {id: fr.v.courir, text: courir, pos: verb, ipa: ku.ʁiʁ, syllables: [cou, rir], stress: 1, emoji: "🏃", examples: []}
+- {id: fr.v.nager, text: nager, pos: verb, ipa: na.ʒe, syllables: [na, ger], stress: 1, emoji: "🏊", examples: []}
+- {id: fr.v.les-eleves, text: les élèves, pos: noun, gender: m, ipa: le.ze.lɛv, syllables: [les, é, lèves], stress: 2, emoji: "🧑‍🎓", examples: []}
+- {id: fr.v.le-cuisinier, text: le cuisinier, pos: noun, gender: m, plural: les cuisiniers, ipa: lə.kɥi.zi.nje, syllables: [le, cui, si, nier], stress: 3, emoji: "👨‍🍳", examples: []}
+- {id: fr.v.le-dessert, text: le dessert, pos: noun, gender: m, plural: les desserts, ipa: lə.de.sɛʁ, syllables: [le, de, ssert], stress: 2, emoji: "🍰", examples: []}
+- {id: fr.v.le-menu, text: le menu, pos: noun, gender: m, plural: les menus, ipa: lə.mə.ny, syllables: [le, me, nu], stress: 2, emoji: "📋", examples: []}
+- {id: fr.v.le-patron, text: le patron, pos: noun, gender: m, plural: les patrons, ipa: lə.pa.tʁɔ̃, syllables: [le, pa, tron], stress: 2, emoji: "🤵", examples: []}
+- {id: fr.v.delicieux, text: délicieux, pos: adjective, ipa: de.li.sjø, syllables: [dé, li, cieux], stress: 2, emoji: "😋", examples: []}
+- {id: fr.v.parler, text: parler, pos: verb, ipa: paʁ.le, syllables: [par, ler], stress: 1, emoji: "🗣️", examples: []}

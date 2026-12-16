@@ -43,8 +43,21 @@ def test_rules_reject_what_the_proposal_forbids():
     assert any("not taught by level 9" in e for e in _errors(course, later)[0])
 
     many = copy.deepcopy(good)
-    many["new"] = many["new"] + ["fr.v.le-roman", "fr.v.la-serie"]
-    assert any("at most 3 new words" in e for e in _errors(course, many)[0])
+    many["new"] = many["new"] + [v for v in course.vocab if v not in course.taught_by(9, newsroom.AFTER_UNIT) and v not in good["new"]][:9]
+    assert any("at most 10 new words" in e for e in _errors(course, many)[0])
+
+    guest = copy.deepcopy(good)  # a guest on location: allowed, and may speak
+    guest["cast"] = guest["cast"] + [{"id": "driver", "voice": "m", "guest": True}]
+    guest["lines"][1] = {**guest["lines"][1], "by": "driver"}
+    assert _errors(course, guest)[0] == []
+
+    three = copy.deepcopy(good)  # a third presenter is not a guest
+    three["cast"] = three["cast"] + [{"id": "driver", "voice": "m"}]
+    assert any("exactly two presenters" in e for e in _errors(course, three)[0])
+
+    closing = copy.deepcopy(guest)  # only presenters close the show
+    closing["outro"]["high"] = {**closing["outro"]["high"], "by": "driver"}
+    assert any("outro.high" in e for e in _errors(course, closing)[0])
 
     off_story = copy.deepcopy(good)
     off_story["challenge"][0]["word"] = "fr.v.bonjour"  # a question about a word the story does not use

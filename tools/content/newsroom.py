@@ -8,9 +8,10 @@ Source (content/<course>/newsroom/*.yaml):
     - id: fr.nw.l09
       level: 9                        # shown in this level, between its units 2 and 3
       emoji: "🛗"                     # the backdrop picture
-      cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]   # faces and voices: app/src/main/assets/character-roles.json
+      cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: driver, voice: m, guest: true}]   # the anchor, the reporter, then any
+                                      # guests the reporter meets on location; faces and voices: app/src/main/assets/character-roles.json
       vocab: [fr.v.l-ascenseur]       # taught words the story uses (taught at this level or before)
-      new: [fr.v.le-bouton]           # at most 3 words introduced by the story (vocab entries no lesson teaches)
+      new: [fr.v.le-bouton]           # at most 10 words introduced by the story (vocab entries no lesson teaches)
       headline: "Vingt minutes dans l'ascenseur !"
       lines:
         - {id: l1, by: anchor, say: "Bonsoir !", face: happy, gesture: wave, show: "🧳", gag: false, beat: 0.6}
@@ -42,7 +43,7 @@ FACES = {"neutral", "happy", "sad", "confused", "thinking", "surprised", "encour
 GESTURES = {"idle", "wave", "talk", "explain", "think", "celebrate"}
 TYPES = {"meaning", "write", "blank", "listen", "order", "build", "truefalse"}
 OUTRO = ("high", "mid", "low")
-MAX_NEW = 3
+MAX_NEW = 10  # raised from 3 by the owner (2026-12-16), for longer stories with guests
 AFTER_UNIT = 2  # the app opens an episode once Unit 2 of its level is done (ui/learn/Level.kt), so later units' words are not known yet
 PUNCT = ".,!?¿¡;:\"“”«»()…"  # what the app strips from a tile (AnswerChecker.tokenize)
 LINE_ID = re.compile(r"^[a-z0-9_]+$")
@@ -68,9 +69,11 @@ def validate_episode(course, eid: str, ep: dict) -> None:
         rep.err(w, f"level {level} has more than one episode")
     if ep.get("review", "draft_ai") not in ("draft_ai", "draft_human", "reviewed", "published"):
         rep.err(w, f"unknown review state {ep.get('review')!r}")
-    cast = {c.get("id") for c in ep.get("cast", [])}
-    if len(cast) != 2:
-        rep.err(w, "needs exactly two presenters in 'cast'")
+    members = ep.get("cast", [])
+    cast = {c.get("id") for c in members}
+    presenters = [c.get("id") for c in members if not c.get("guest")]
+    if len(presenters) != 2 or [c.get("id") for c in members[:2]] != presenters or len(cast) != len(members):
+        rep.err(w, "'cast' needs exactly two presenters, first, then any guests (guest: true), each id once")
     taught = course.taught_by(level, AFTER_UNIT)
     for v in ep.get("vocab", []):
         if v not in course.vocab:
@@ -117,7 +120,7 @@ def validate_episode(course, eid: str, ep: dict) -> None:
     outro = ep.get("outro") or {}
     for k in OUTRO:
         o = outro.get(k) or {}
-        if o.get("by") not in cast or not o.get("say"):
+        if o.get("by") not in presenters or not o.get("say"):
             rep.err(w, f"outro.{k} needs a presenter ('by') and a line ('say')")
     qs = ep.get("challenge") or []
     if not 5 <= len(qs) <= 10:
@@ -176,7 +179,7 @@ def episode_out(course, eid: str, ep: dict, t) -> dict:
         "id": eid, "level": ep["level"], "emoji": ep.get("emoji"), "title": t(eid, "title"),
         "review": ep.get("review", "draft_ai"),
         "headline": ep["headline"], "headline_tr": t(eid, "headline"),
-        "cast": [{"id": c["id"], "voice": c.get("voice")} for c in ep["cast"]],
+        "cast": [{"id": c["id"], "voice": c.get("voice"), "guest": bool(c.get("guest"))} for c in ep["cast"]],
         "vocab": ep.get("vocab", []), "new": ep.get("new", []),
         "lines": [{"id": ln["id"], "by": ln["by"], "say": ln["say"], "tr": lines.get(ln["id"]),
                    "face": ln.get("face", "neutral"), "gesture": ln.get("gesture", "talk"), "show": ln.get("show"),

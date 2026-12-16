@@ -129,8 +129,12 @@ private const val DESK_TOP = 0.64f
 @Composable
 private fun Broadcast(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at: Int, location: Int) {
     val anchor = ep.cast.firstOrNull()
+    val reporter = ep.cast.getOrNull(1)
     val who = line?.by ?: anchor
-    val look = who?.let { vm.roles.castFor(ep.id, it) }?.let(Cast::byId)
+    fun lookOf(id: String?) = id?.let { vm.roles.castFor(ep.id, it) }?.let(Cast::byId)
+    val look = lookOf(who)
+    // On location the reporter stands with the guest last heard (cast after the two presenters), as in a street interview.
+    val guest = ep.lines.take(at + 1).lastOrNull { it.by != anchor && it.by != reporter }?.by
     val reduce = LocalReduceMotion.current
     BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(SoftShape.control)).background(Color.Black)) {
         val h = maxHeight; val w = maxWidth
@@ -140,7 +144,12 @@ private fun Broadcast(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at:
                 if (look != null) {
                     if (studio) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(h * DESK_TOP).clipToBounds(), contentAlignment = Alignment.BottomCenter) {
                         Presenter(look, line, at, Modifier.offset(y = 48.dp).scale(1.4f)) // the desk hides everything below the waist
-                    } else Presenter(look, line, at, Modifier.align(Alignment.BottomStart).padding(start = w * 0.12f).offset(y = 30.dp).scale(1.3f))
+                    } else {
+                        lookOf(reporter)?.let { Presenter(it, line?.takeIf { l -> l.by == reporter }, at,
+                            Modifier.align(Alignment.BottomStart).padding(start = w * 0.12f).offset(y = 30.dp).scale(1.3f)) }
+                        lookOf(guest)?.let { Presenter(it, line?.takeIf { l -> l.by == guest }, at,
+                            Modifier.align(Alignment.BottomEnd).padding(end = w * 0.12f).offset(y = 30.dp).scale(1.3f)) }
+                    }
                 }
             }
         }
@@ -167,7 +176,7 @@ private fun Broadcast(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at:
 @Composable
 private fun Studio(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at: Int) {
     val c = LocalSoft.current
-    val looks = ep.cast.map { who -> vm.roles.castFor(ep.id, who)?.let(Cast::byId) }
+    val looks = ep.cast.take(2).map { who -> vm.roles.castFor(ep.id, who)?.let(Cast::byId) }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.control)).background(c.inset)) {
         Row(Modifier.fillMaxWidth().background(c.surface).padding(horizontal = Spacing.m, vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -181,7 +190,7 @@ private fun Studio(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at: In
                 contentAlignment = Alignment.Center) {
                 Text(line?.show ?: ep.emoji.orEmpty(), Modifier.popIn(line?.show).semantics { contentDescription = "" }, style = SoftType.title)
             }
-            ep.cast.forEachIndexed { i, who ->
+            ep.cast.take(2).forEachIndexed { i, who ->
                 val look = looks.getOrNull(i) ?: return@forEachIndexed
                 Presenter(look, line?.takeIf { it.by == who }, at, Modifier.align(if (i == 0) Alignment.BottomStart else Alignment.BottomEnd)
                     .padding(horizontal = maxWidth * 0.08f).offset(y = (-28).dp))

@@ -710,3 +710,16 @@
 - {id: "fr.w.choisis", text: "choisis", ipa: "ʃwa.zi", of: "choisir", review: "draft_ai"}
 # Kami Newsroom forms. Drafted by AI: not yet reviewed.
 - {id: "fr.w.appuie", text: "appuie", ipa: "a.pɥi", of: "appuyer sur", review: "draft_ai"}
+- {id: "fr.w.descend", text: "descend", ipa: "de.sɑ̃", of: "descendre", review: "draft_ai"}
+- {id: "fr.w.donne", text: "donne", ipa: "dɔn", of: "donner", review: "draft_ai"}
+- {id: "fr.w.dis", text: "dis", ipa: "di", of: "dire", review: "draft_ai"}
+- {id: "fr.w.repond", text: "répond", ipa: "ʁe.pɔ̃", of: "répondre", review: "draft_ai"}
+- {id: "fr.w.ecoutez", text: "écoutez", ipa: "e.ku.te", of: "écouter", review: "draft_ai"}
+- {id: "fr.w.ouvre", text: "ouvre", ipa: "uvʁ", of: "ouvrir", review: "draft_ai"}
+- {id: "fr.w.connait", text: "connaît", ipa: "kɔ.nɛ", of: "connaître", review: "draft_ai"}
+- {id: "fr.w.apporte-pp", text: "apporté", ipa: "a.pɔʁ.te", of: "apporter", review: "draft_ai"}
+- {id: "fr.w.courez", text: "courez", ipa: "ku.ʁe", of: "courir", review: "draft_ai"}
+- {id: "fr.w.cours-v", text: "cours", ipa: "kuʁ", of: "courir", review: "draft_ai"}
+- {id: "fr.w.nagez", text: "nagez", ipa: "na.ʒe", of: "nager", review: "draft_ai"}
+- {id: "fr.w.attendez", text: "attendez", ipa: "a.tɑ̃.de", of: "attendre", review: "draft_ai"}
+- {id: "fr.w.desserts", text: "desserts", ipa: "de.sɛʁ", of: "le dessert", review: "draft_ai"}

@@ -41,13 +41,15 @@ class CastRolesTest {
         assertNotNull(cast, Cast.byId(cast))
     }
 
-    /** Approved by the owner: every conversation has a face (the six B1 faces are drafts), and Marc's is David's. Lucas, a child, plays nobody yet. */
+    /** Approved by the owner: every conversation has a face (the six B1 faces are drafts), and Marc's is David's. Lucas, a child, plays nobody in conversations;
+     *  since 2026-12-16 he may be a guest in Kami News (the owner's brief). */
     @Test fun everyConversationHasItsApprovedFace() {
         val (episodes, convs) = roles.entries.partition { ".nw." in it.first }
         assertEquals(scenarios.keys, convs.map { it.first }.toSet())
         assertEquals(36, convs.size) // 30 approved + 6 drafted for Levels 15-20
-        assertEquals(setOf("anchor", "reporter"), episodes.map { it.second }.toSet()) // newsroom casts: drafts, see docs/NEWSROOM_PROPOSAL.md
-        assertTrue(roles.entries.none { it.third == "lucas" })
+        // Newsroom casts (drafts): every episode has its anchor and reporter; guests are checked by the content compiler.
+        episodes.groupBy { it.first }.values.forEach { e -> assertTrue(e.map { it.second }.containsAll(listOf("anchor", "reporter"))) }
+        assertTrue(convs.none { it.third == "lucas" })
     }
 
     @Test fun oneCastMemberCanPlaySeveralPeople() {

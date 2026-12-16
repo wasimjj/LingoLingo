@@ -102,36 +102,51 @@
 - id: fr.nw.l04
   level: 4
   review: draft_ai
-  emoji: "🍰"
-  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}]
-  vocab: [fr.v.le-cafe, fr.v.le-the, fr.v.le-lait, fr.v.le-sucre, fr.v.le-croissant, fr.v.le-gateau, fr.v.le-chocolat, fr.v.l-eau, fr.v.je-voudrais, fr.v.avec, fr.v.sans, fr.v.j-ai-soif, fr.v.j-aime]
-  new: []
-  headline: "Beaucoup de sucre… et sans sucre !"
+  emoji: "🧊"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: petit, voice: m, guest: true}, {id: neighbour, voice: f, guest: true}]
+  vocab: [fr.v.un-ami, fr.v.timide, fr.v.le-fromage, fr.v.le-pain, fr.v.le-chocolat, fr.v.j-aime, fr.v.j-ai-faim, fr.v.monsieur, fr.v.madame]
+  new: [fr.v.le-frigo, fr.v.la-cuisine, fr.v.dire, fr.v.repondre, fr.v.ecouter, fr.v.le-bruit, fr.v.la-voisine, fr.v.ouvrir, fr.v.vide]
+  headline: "Un homme parle avec un frigo !"
   lines:
-    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
-    - {id: l2, by: reporter, say: "Bonsoir ! Je m'appelle Tina. Aujourd'hui, au café…", face: happy, gesture: wave, show: "☕"}
-    - {id: l3, by: anchor, say: "Au café ? J'aime le café !", face: happy, gesture: talk}
-    - {id: l4, by: reporter, say: "Monsieur Paul : « Je voudrais un thé avec du lait, s'il vous plaît. »", face: neutral, gesture: talk, show: "🍵"}
-    - {id: l5, by: anchor, say: "Avec du sucre ?", face: thinking, gesture: think}
-    - {id: l6, by: reporter, say: "Oui : un sucre, deux, trois, quatre… dix !", face: surprised, gesture: explain, show: "🍬"}
-    - {id: l7, by: anchor, say: "Dix ! Et il mange un croissant ?", face: confused, gesture: think}
-    - {id: l8, by: reporter, say: "Non ! Il mange un gâteau au chocolat…", face: neutral, gesture: talk, show: "🍰"}
-    - {id: l9, by: reporter, say: "« …sans sucre, s'il vous plaît ! »", face: surprised, gesture: explain, show: "🙃", gag: true, beat: 1.2}
-    - {id: l10, by: anchor, say: "Sans sucre ! Très bien, monsieur !", face: happy, gesture: talk}
-    - {id: l11, by: reporter, say: "Moi, j'ai soif. Je prends de l'eau !", face: happy, gesture: celebrate, show: "💧"}
+    - {id: l1, by: anchor, say: "Bonjour ! C'est Kami Info.", face: neutral, gesture: wave}
+    - {id: l2, by: anchor, say: "Aujourd'hui : un homme parle avec un frigo !", face: surprised, gesture: talk, show: "🧊"}
+    - {id: l3, by: anchor, say: "David est dans la cuisine. David ?", face: neutral, gesture: explain}
+    - {id: l4, by: reporter, say: "Bonjour, Sarah ! Je suis avec monsieur Petit.", face: happy, gesture: wave}
+    - {id: l5, by: petit, say: "Bonjour ! Et voici Frigo, mon ami.", face: happy, gesture: explain, show: "🧊"}
+    - {id: l6, by: reporter, say: "Votre ami… c'est un frigo ?", face: confused, gesture: think}
+    - {id: l7, by: petit, say: "Oui ! Je dis : « Bonjour, Frigo ! »", face: happy, gesture: wave}
+    - {id: l8, by: anchor, say: "Et il répond ?", face: thinking, gesture: think}
+    - {id: l9, by: petit, say: "Oui ! Écoutez… Il dit bonjour !", face: happy, gesture: explain, show: "🔊"}
+    - {id: l10, by: reporter, say: "Monsieur… c'est un bruit.", face: confused, gesture: talk, gag: true, beat: 1.0}
+    - {id: l11, by: petit, say: "Non, non ! Il parle. Mais il est timide.", face: neutral, gesture: talk}
+    - {id: l12, by: anchor, say: "Et on mange quoi, avec Frigo ?", face: thinking, gesture: think}
+    - {id: l13, by: petit, say: "Je dis : « Frigo, on mange quoi ? »", face: neutral, gesture: talk}
+    - {id: l14, by: petit, say: "Et il dit : « Du fromage et du pain ! »", face: happy, gesture: explain, show: "🧀"}
+    - {id: l15, by: reporter, say: "Il aime le fromage ?", face: thinking, gesture: talk}
+    - {id: l16, by: petit, say: "Oui, beaucoup ! Et moi, j'aime le chocolat.", face: happy, gesture: celebrate, show: "🍫"}
+    - {id: l17, by: reporter, say: "Et voici la voisine. Bonjour, madame !", face: happy, gesture: explain}
+    - {id: l18, by: neighbour, say: "Bonjour. Monsieur Petit parle avec Frigo… beaucoup !", face: neutral, gesture: talk}
+    - {id: l19, by: anchor, say: "Et Frigo répond ?", face: thinking, gesture: think}
+    - {id: l20, by: neighbour, say: "Non ! Frigo fait du bruit. Beaucoup de bruit !", face: neutral, gesture: explain, show: "🔊"}
+    - {id: l21, by: reporter, say: "Monsieur Petit, on ouvre Frigo ?", face: thinking, gesture: talk}
+    - {id: l22, by: petit, say: "Oui. Mais il est timide !", face: neutral, gesture: talk}
+    - {id: l23, by: reporter, say: "Il est vide ! Pas de fromage, pas de pain !", face: surprised, gesture: explain, show: "🫙"}
+    - {id: l24, by: petit, say: "Frigo n'est pas timide…", face: thinking, gesture: think}
+    - {id: l25, by: petit, say: "…il a faim !", face: surprised, gesture: explain, gag: true, beat: 1.2}
+    - {id: l26, by: anchor, say: "Monsieur Petit, Frigo a faim ! Du fromage, s'il vous plaît !", face: happy, gesture: celebrate, show: "🧀"}
   outro:
-    high: {by: anchor, say: "Très bien ! Un croissant, s'il vous plaît !"}
-    mid: {by: anchor, say: "Pas mal ! Un thé avec du lait ?"}
-    low: {by: reporter, say: "Moi, j'ai faim… et j'ai soif !"}
+    high: {by: anchor, say: "Très bien ! Au revoir !"}
+    mid: {by: anchor, say: "Pas mal ! Bonjour, Frigo !"}
+    low: {by: reporter, say: "Moi, j'ai faim… et mon frigo est vide !"}
   challenge:
-    - {type: meaning, word: fr.v.le-sucre}
-    - {type: write, word: fr.v.le-the}
-    - {type: blank, line: l4, answer: lait, options: [pain, poisson], word: fr.v.le-lait}
-    - {type: truefalse, id: q4, say: "Monsieur Paul : « Je voudrais un café. »", answer: false}
-    - {type: listen, line: l11, word: fr.v.l-eau}
-    - {type: order, line: l3, word: fr.v.j-aime, accept: ["Au café ? J'aime le café !"]}
-    - {type: truefalse, id: q7, say: "Le gâteau est au chocolat.", answer: true}
-    - {type: build, word: fr.v.je-voudrais, tiles: [Je, voudrais, un, thé, avec, du, lait, sans], accept: ["Je voudrais un thé avec du lait.", "Je voudrais un thé sans lait."]}
+    - {type: meaning, word: fr.v.vide}
+    - {type: write, word: fr.v.la-cuisine}
+    - {type: blank, line: l16, answer: chocolat, options: [bruit, frigo], word: fr.v.le-chocolat}
+    - {type: truefalse, id: q4, say: "Frigo répond : « Bonjour ! »", answer: false}
+    - {type: listen, line: l25, word: fr.v.j-ai-faim}
+    - {type: order, line: l5, word: fr.v.un-ami, accept: ["Bonjour ! Et voici Frigo, mon ami."]}
+    - {type: truefalse, id: q7, say: "Monsieur Petit parle avec Frigo.", answer: true}
+    - {type: build, word: fr.v.le-frigo, tiles: [Le, frigo, est, vide, timide, pain], accept: ["Le frigo est vide.", "Le frigo est timide."]}
 
 - id: fr.nw.l05
   level: 5
@@ -168,98 +183,146 @@
 - id: fr.nw.l06
   level: 6
   review: draft_ai
-  emoji: "⏰"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
-  vocab: [fr.v.je-me-reveille, fr.v.je-me-leve, fr.v.je-me-douche, fr.v.je-m-habille, fr.v.le-petit-dejeuner, fr.v.je-me-couche, fr.v.tot, fr.v.toujours, fr.v.tous-les-jours, fr.v.d-habitude]
-  new: []
-  headline: "Quatre heures : très tôt !"
+  emoji: "🐕"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: driver, voice: m, guest: true}]
+  vocab: [fr.v.le-bus, fr.v.l-arret-de-bus, fr.v.le-billet, fr.v.la-boulangerie, fr.v.le-croissant, fr.v.le-petit-dejeuner, fr.v.tous-les-jours, fr.v.toujours, fr.v.je-travaille, fr.v.monsieur]
+  new: [fr.v.le-chien, fr.v.le-chauffeur, fr.v.monter, fr.v.descendre, fr.v.le-sac, fr.v.tout-seul, fr.v.donner]
+  headline: "Un chien monte dans le bus tout seul !"
   lines:
-    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
-    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui : Karim et sa journée.", face: happy, gesture: wave}
-    - {id: l3, by: reporter, say: "Karim : « Je me réveille à quatre heures. Tous les jours ! »", face: neutral, gesture: talk, show: "⏰"}
-    - {id: l4, by: anchor, say: "Quatre heures ? Très tôt !", face: surprised, gesture: talk}
-    - {id: l5, by: reporter, say: "« Je me lève, je me douche, je m'habille… »", face: neutral, gesture: explain, show: "🚿"}
-    - {id: l6, by: reporter, say: "« …et je prends le petit-déjeuner. »", face: neutral, gesture: talk, show: "🥐"}
-    - {id: l7, by: anchor, say: "Et il travaille ?", face: thinking, gesture: think}
-    - {id: l8, by: reporter, say: "Non ! « À cinq heures, je me couche. »", face: surprised, gesture: explain, show: "🛏️", gag: true, beat: 1.2}
-    - {id: l9, by: anchor, say: "Toujours ?", face: confused, gesture: think}
-    - {id: l10, by: reporter, say: "Toujours. Karim : « J'aime le petit-déjeuner ! »", face: happy, gesture: celebrate, show: "🥐"}
+    - {id: l1, by: anchor, say: "Bonsoir ! C'est Kami Info.", face: neutral, gesture: wave}
+    - {id: l2, by: anchor, say: "Ce matin, en ville, un chien monte dans le bus… tout seul !", face: surprised, gesture: talk, show: "🐕"}
+    - {id: l3, by: anchor, say: "James est à l'arrêt de bus. James ?", face: neutral, gesture: explain}
+    - {id: l4, by: reporter, say: "Bonsoir, Tina ! Je suis à l'arrêt Gare.", face: happy, gesture: wave, show: "🚏"}
+    - {id: l5, by: reporter, say: "Voici le chauffeur du bus. Bonjour, monsieur !", face: happy, gesture: explain}
+    - {id: l6, by: driver, say: "Bonjour ! Le chien monte tous les jours à huit heures.", face: neutral, gesture: talk, show: "🕗"}
+    - {id: l7, by: reporter, say: "Il a un billet ?", face: thinking, gesture: think, show: "🎫"}
+    - {id: l8, by: driver, say: "Non. Mais il a un sac !", face: neutral, gesture: explain, show: "👜"}
+    - {id: l9, by: anchor, say: "Un sac ? Qu'est-ce qu'il y a dans le sac ?", face: confused, gesture: think}
+    - {id: l10, by: driver, say: "Je ne comprends pas. Il ne parle pas !", face: confused, gesture: talk, gag: true, beat: 1.0}
+    - {id: l11, by: reporter, say: "Et dans le bus, il fait quoi ?", face: thinking, gesture: talk}
+    - {id: l12, by: driver, say: "Rien ! Il est très gentil.", face: happy, gesture: talk}
+    - {id: l13, by: reporter, say: "Et il descend où ?", face: thinking, gesture: think}
+    - {id: l14, by: driver, say: "Toujours à l'arrêt Boulangerie.", face: neutral, gesture: explain, show: "🥖"}
+    - {id: l15, by: anchor, say: "La boulangerie ? Il a faim ?", face: happy, gesture: talk}
+    - {id: l16, by: reporter, say: "Je monte dans le bus avec le chien !", face: encouraging, gesture: explain, show: "🚌"}
+    - {id: l17, by: driver, say: "La boulangerie ! La boulangerie !", face: neutral, gesture: talk}
+    - {id: l18, by: reporter, say: "Le chien descend. Il va à la boulangerie !", face: surprised, gesture: explain}
+    - {id: l19, by: reporter, say: "Il donne le sac… et voici deux croissants dans le sac !", face: surprised, gesture: explain, show: "🥐"}
+    - {id: l20, by: anchor, say: "Deux croissants ? Pour un chien ?", face: surprised, gesture: think}
+    - {id: l21, by: reporter, say: "Le chien monte encore dans le bus…", face: neutral, gesture: talk}
+    - {id: l22, by: reporter, say: "…et il donne le sac au chauffeur !", face: surprised, gesture: explain, gag: true, beat: 1.2}
+    - {id: l23, by: driver, say: "Merci, mon chien ! Mon petit-déjeuner !", face: happy, gesture: celebrate, show: "🥐"}
+    - {id: l24, by: reporter, say: "Monsieur… c'est votre chien ?", face: surprised, gesture: think}
+    - {id: l25, by: driver, say: "Oui ! Moi, je travaille. Le chien fait les courses.", face: happy, gesture: talk}
+    - {id: l26, by: anchor, say: "Un chien fait les courses… sans billet !", face: happy, gesture: celebrate, gag: true, beat: 1.2}
   outro:
-    high: {by: anchor, say: "Très bien ! Bonne journée !"}
-    mid: {by: anchor, say: "Pas mal ! Et maintenant… le petit-déjeuner !"}
-    low: {by: reporter, say: "Moi, d'habitude, je me lève tard !"}
+    high: {by: anchor, say: "Très bien ! C'était Kami Info. Au revoir !"}
+    mid: {by: anchor, say: "Pas mal ! Et maintenant… le bus !"}
+    low: {by: reporter, say: "Moi, je n'ai pas de chien… je fais les courses !"}
   challenge:
-    - {type: meaning, word: fr.v.toujours}
-    - {type: write, word: fr.v.le-petit-dejeuner}
-    - {type: blank, line: l5, answer: douche, options: [rentre, finis], word: fr.v.je-me-douche}
-    - {type: truefalse, id: q4, say: "Karim : « Je me réveille à six heures. »", answer: false}
-    - {type: listen, line: l3, word: fr.v.je-me-reveille}
-    - {type: order, line: l4, word: fr.v.tot, accept: ["Quatre heures ? Très tôt !"]}
-    - {type: truefalse, id: q7, say: "Karim : « Je me couche à cinq heures. »", answer: true}
-    - {type: build, word: fr.v.je-me-leve, tiles: [Je, me, lève, tôt, tard, douche], accept: ["Je me lève tôt.", "Je me lève tard."]}
+    - {type: meaning, word: fr.v.le-chauffeur}
+    - {type: write, word: fr.v.le-sac}
+    - {type: blank, line: l6, answer: monte, options: [mange, parle], word: fr.v.monter}
+    - {type: truefalse, id: q4, say: "Le chien a un billet.", answer: false}
+    - {type: listen, line: l23, word: fr.v.le-petit-dejeuner}
+    - {type: order, line: l8, word: fr.v.le-sac, accept: ["Non. Mais il a un sac !"]}
+    - {type: truefalse, id: q7, say: "Le chien mange les croissants.", answer: false}
+    - {type: build, word: fr.v.le-chien, tiles: [Le, chien, fait, les, courses, monte, billet], accept: ["Le chien fait les courses."]}
 
 - id: fr.nw.l07
   level: 7
   review: draft_ai
-  emoji: "🎬"
-  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}]
-  vocab: [fr.v.hier-soir, fr.v.j-ai-vu, fr.v.le-film, fr.v.toute-la-journee, fr.v.vraiment, fr.v.je-ne-comprends-pas, fr.v.anglais, fr.v.combien, fr.v.encore]
-  new: []
-  headline: "Un film, cinq fois !"
+  emoji: "🎂"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: karim, voice: m, guest: true}, {id: lea, voice: f, guest: true}]
+  vocab: [fr.v.l-anniversaire, fr.v.le-gateau, fr.v.la-musique, fr.v.le-frere]
+  new: [fr.v.le-cadeau, fr.v.les-fleurs, fr.v.connaitre, fr.v.apporter, fr.v.les-jumeaux]
+  headline: "Un homme à la fête… mais pas la bonne fête !"
   lines:
-    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
-    - {id: l2, by: reporter, say: "Bonsoir ! Hier soir, Karim a vu un film au cinéma.", face: happy, gesture: explain, show: "🎬"}
-    - {id: l3, by: anchor, say: "Un bon film ?", face: thinking, gesture: think}
-    - {id: l4, by: reporter, say: "Karim : « J'ai vu le film. Et encore. Et encore ! »", face: neutral, gesture: talk, show: "🔁"}
-    - {id: l5, by: anchor, say: "Combien de fois ?", face: thinking, gesture: talk}
-    - {id: l6, by: reporter, say: "Cinq fois ! Toute la journée !", face: surprised, gesture: explain, show: "🖐️"}
-    - {id: l7, by: anchor, say: "Vraiment ? Il aime le film ?", face: confused, gesture: think}
-    - {id: l8, by: reporter, say: "Non ! « Je ne comprends pas le film… »", face: neutral, gesture: talk}
-    - {id: l9, by: reporter, say: "« …c'est un film en anglais ! »", face: surprised, gesture: explain, show: "🇬🇧", gag: true, beat: 1.2}
-    - {id: l10, by: anchor, say: "Karim, je parle anglais. Moi, je comprends !", face: happy, gesture: celebrate}
+    - {id: l1, by: anchor, say: "Bonsoir ! Ici Kami Info.", face: neutral, gesture: wave}
+    - {id: l2, by: anchor, say: "Samedi soir, un homme est à une fête d'anniversaire… mais ce n'est pas la bonne fête !", face: surprised, gesture: talk, show: "🎂"}
+    - {id: l3, by: anchor, say: "Tina est à la fête. Tina ?", face: neutral, gesture: explain}
+    - {id: l4, by: reporter, say: "Bonsoir, James ! Ici, il y a de la musique, un gâteau… et beaucoup de gens !", face: happy, gesture: celebrate, show: "🎶"}
+    - {id: l5, by: reporter, say: "Voici Karim. Bonsoir, Karim !", face: happy, gesture: explain}
+    - {id: l6, by: karim, say: "Bonsoir ! J'ai apporté des fleurs, un gâteau et un cadeau.", face: happy, gesture: explain, show: "💐"}
+    - {id: l7, by: reporter, say: "C'est pour Léa ?", face: thinking, gesture: talk}
+    - {id: l8, by: karim, say: "Léa ? Non ! C'est pour mon ami Paul. C'est l'anniversaire de Paul !", face: happy, gesture: talk, show: "🎁"}
+    - {id: l9, by: reporter, say: "Karim… ici, c'est l'anniversaire de Léa.", face: confused, gesture: think}
+    - {id: l10, by: karim, say: "Léa ? Je ne connais pas Léa !", face: surprised, gesture: talk, gag: true, beat: 1.0}
+    - {id: l11, by: anchor, say: "Il ne connaît pas Léa… et il est à la fête ?", face: surprised, gesture: think}
+    - {id: l12, by: reporter, say: "Voici Léa. Bonsoir, Léa !", face: happy, gesture: explain}
+    - {id: l13, by: lea, say: "Bonsoir ! Je ne connais pas ce monsieur… mais il a apporté un gâteau !", face: happy, gesture: talk, show: "🎂"}
+    - {id: l14, by: karim, say: "Pardon, madame ! C'est le numéro douze ?", face: confused, gesture: think}
+    - {id: l15, by: lea, say: "Non ! Ici, c'est le numéro vingt !", face: happy, gesture: explain, show: "🏠"}
+    - {id: l16, by: anchor, say: "Alors, Karim… au revoir ?", face: thinking, gesture: talk}
+    - {id: l17, by: reporter, say: "Non ! Il a mangé du gâteau… beaucoup de gâteau !", face: happy, gesture: explain, show: "🍰"}
+    - {id: l18, by: karim, say: "Mais… c'est Paul ! Paul est ici !", face: surprised, gesture: explain}
+    - {id: l19, by: reporter, say: "Paul est ici ?", face: surprised, gesture: think}
+    - {id: l20, by: lea, say: "Paul ? C'est mon frère !", face: surprised, gesture: talk}
+    - {id: l21, by: lea, say: "Nous sommes jumeaux. C'est aussi l'anniversaire de Paul !", face: happy, gesture: celebrate, show: "👯"}
+    - {id: l22, by: karim, say: "Alors… c'est la bonne fête !", face: happy, gesture: celebrate, gag: true, beat: 1.2}
+    - {id: l23, by: lea, say: "Et mon cadeau, alors ?", face: thinking, gesture: think}
+    - {id: l24, by: karim, say: "Les fleurs… c'est pour vous !", face: happy, gesture: explain, show: "💐"}
+    - {id: l25, by: anchor, say: "Un cadeau pour Paul, des fleurs pour Léa… et du gâteau pour Kami Info ?", face: happy, gesture: celebrate}
   outro:
-    high: {by: anchor, say: "Très bien ! Vraiment très bien !"}
-    mid: {by: anchor, say: "Pas mal ! Encore une fois ?"}
-    low: {by: reporter, say: "Moi, je ne comprends pas le film !"}
+    high: {by: anchor, say: "Très bien ! Joyeux anniversaire, Léa et Paul !"}
+    mid: {by: anchor, say: "Pas mal ! Encore du gâteau ?"}
+    low: {by: reporter, say: "Moi, je ne connais pas Paul… mais j'aime le gâteau !"}
   challenge:
-    - {type: meaning, word: fr.v.vraiment}
-    - {type: write, word: fr.v.le-film}
-    - {type: blank, line: l2, answer: vu, options: [bu, lu], word: fr.v.j-ai-vu}
-    - {type: truefalse, id: q4, say: "Karim a vu le film deux fois.", answer: false}
-    - {type: listen, line: l8, word: fr.v.je-ne-comprends-pas}
-    - {type: order, line: l6, word: fr.v.toute-la-journee, accept: ["Cinq fois ! Toute la journée !"]}
-    - {type: truefalse, id: q7, say: "Le film est en anglais.", answer: true}
-    - {type: build, word: fr.v.hier-soir, tiles: [Hier, soir, "j'ai", vu, un, film, lu, matin], accept: ["Hier soir, j'ai vu un film."]}
+    - {type: meaning, word: fr.v.le-cadeau}
+    - {type: write, word: fr.v.le-gateau}
+    - {type: blank, line: l10, answer: connais, options: [mange, aime], word: fr.v.connaitre}
+    - {type: truefalse, id: q4, say: "Ici, c'est le numéro douze.", answer: false}
+    - {type: listen, line: l6, word: fr.v.apporter}
+    - {type: order, line: l20, word: fr.v.le-frere, accept: ["Paul ? C'est mon frère !"]}
+    - {type: truefalse, id: q7, say: "Paul est le frère de Léa.", answer: true}
+    - {type: build, word: fr.v.apporter, tiles: [Karim, a, apporté, un, gâteau, cadeau, mangé], accept: ["Karim a apporté un gâteau.", "Karim a apporté un cadeau.", "Karim a mangé un gâteau."]}
 
 - id: fr.nw.l08
   level: 8
   review: draft_ai
-  emoji: "🔑"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
-  vocab: [fr.v.les-cles, fr.v.la-maison, fr.v.la-cuisine, fr.v.le-lit, fr.v.le-canape, fr.v.la-salle-de-bains, fr.v.dans, fr.v.sous, fr.v.sur, fr.v.le-manteau, fr.v.en-retard]
-  new: []
-  headline: "Où sont les clés ?"
+  emoji: "🏋️"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: hugo, voice: m, guest: true}, {id: lea, voice: f, guest: true}]
+  vocab: [fr.v.le-sport, fr.v.faire-du-sport, fr.v.jamais, fr.v.fatigue, fr.v.la-natation, fr.v.le-velo, fr.v.vraiment, fr.v.enfin]
+  new: [fr.v.le-professeur, fr.v.sportif, fr.v.courir, fr.v.nager, fr.v.les-eleves, fr.v.le-dos]
+  headline: "Un professeur de sport… sans sport !"
   lines:
-    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
-    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, Léa cherche les clés.", face: neutral, gesture: explain, show: "🔑"}
-    - {id: l3, by: anchor, say: "Les clés de la maison ?", face: thinking, gesture: think}
-    - {id: l4, by: reporter, say: "Oui. Dans la cuisine ? Non.", face: neutral, gesture: talk, show: "🍳"}
-    - {id: l5, by: reporter, say: "Sous le lit ? Non. Sur le canapé ? Non.", face: neutral, gesture: explain, show: "🛋️"}
-    - {id: l6, by: anchor, say: "Dans la salle de bains ?", face: thinking, gesture: talk}
-    - {id: l7, by: reporter, say: "Non ! Et Léa est très en retard.", face: surprised, gesture: talk, show: "⏰"}
-    - {id: l8, by: anchor, say: "Et alors ?", face: confused, gesture: think}
-    - {id: l9, by: reporter, say: "Les clés sont… dans le manteau. Et le manteau est sur Léa !", face: surprised, gesture: explain, show: "🧥", gag: true, beat: 1.2}
-    - {id: l10, by: anchor, say: "Sur Léa ! Bonne journée, Léa !", face: happy, gesture: wave}
+    - {id: l1, by: anchor, say: "Bonsoir ! C'est Kami Info.", face: neutral, gesture: wave}
+    - {id: l2, by: anchor, say: "Ce soir : un professeur de sport… et il ne fait jamais de sport !", face: surprised, gesture: talk, show: "🏋️"}
+    - {id: l3, by: anchor, say: "Sarah est dans une salle de sport. Sarah ?", face: neutral, gesture: explain}
+    - {id: l4, by: reporter, say: "Bonsoir, David ! Je suis avec Hugo. Il est professeur ici.", face: happy, gesture: wave}
+    - {id: l5, by: hugo, say: "Bonsoir ! Moi, je suis très sportif !", face: happy, gesture: celebrate, show: "💪"}
+    - {id: l6, by: reporter, say: "Super ! Vous courez tous les jours ?", face: happy, gesture: talk, show: "🏃"}
+    - {id: l7, by: hugo, say: "Non. Je regarde les élèves… et je suis très fatigué !", face: neutral, gesture: explain}
+    - {id: l8, by: anchor, say: "Il regarde… et il est fatigué ?", face: confused, gesture: think, gag: true, beat: 1.0}
+    - {id: l9, by: reporter, say: "Et la natation ? Vous nagez ?", face: thinking, gesture: talk, show: "🏊"}
+    - {id: l10, by: hugo, say: "Je ne peux pas. J'ai mal au dos.", face: sad, gesture: talk}
+    - {id: l11, by: reporter, say: "Et le vélo ?", face: thinking, gesture: talk, show: "🚲"}
+    - {id: l12, by: hugo, say: "Non, il fait trop chaud.", face: neutral, gesture: talk, show: "☀️"}
+    - {id: l13, by: reporter, say: "Mais… il fait froid aujourd'hui !", face: surprised, gesture: explain, show: "🥶"}
+    - {id: l14, by: hugo, say: "Vraiment ? Alors… il fait trop froid.", face: thinking, gesture: think, gag: true, beat: 1.0}
+    - {id: l15, by: reporter, say: "Voici Léa. Bonjour, Léa !", face: happy, gesture: explain}
+    - {id: l16, by: lea, say: "Bonjour ! Hugo est un très bon professeur…", face: happy, gesture: talk}
+    - {id: l17, by: lea, say: "…mais il ne fait jamais de sport. Jamais !", face: neutral, gesture: explain}
+    - {id: l18, by: anchor, say: "Hugo, vous faites quoi, le soir ?", face: thinking, gesture: think}
+    - {id: l19, by: hugo, say: "Le soir, je travaille… dans la salle de sport de mon ami !", face: happy, gesture: explain}
+    - {id: l20, by: reporter, say: "Et vous faites du sport ?", face: thinking, gesture: talk}
+    - {id: l21, by: hugo, say: "Non ! Je regarde. C'est mon sport !", face: happy, gesture: celebrate, gag: true, beat: 1.2}
+    - {id: l22, by: anchor, say: "Alors, Hugo, quel sport faites-vous vraiment ?", face: confused, gesture: think}
+    - {id: l23, by: hugo, say: "Je cours…", face: neutral, gesture: talk}
+    - {id: l24, by: reporter, say: "Enfin !", face: happy, gesture: celebrate}
+    - {id: l25, by: hugo, say: "…au bus. Tous les jours !", face: happy, gesture: explain, show: "🚌"}
+    - {id: l26, by: lea, say: "Et il pleut ? Alors, il reste dans le bus !", face: happy, gesture: talk, show: "🌧️"}
+    - {id: l27, by: anchor, say: "Un professeur très sportif… dans le bus !", face: happy, gesture: celebrate}
   outro:
-    high: {by: anchor, say: "Très bien ! Voilà les clés !"}
-    mid: {by: anchor, say: "Pas mal ! Où sont les clés ?"}
-    low: {by: reporter, say: "Moi, je cherche mes clés… dans le manteau !"}
+    high: {by: anchor, say: "Très bien ! C'était Kami Info !"}
+    mid: {by: anchor, say: "Pas mal ! Vous faites du sport ?"}
+    low: {by: reporter, say: "Moi aussi, je suis fatigué… et je regarde !"}
   challenge:
-    - {type: meaning, word: fr.v.les-cles}
-    - {type: write, word: fr.v.la-cuisine}
-    - {type: blank, line: l9, answer: manteau, options: [salon, lit], word: fr.v.le-manteau}
-    - {type: truefalse, id: q4, say: "Les clés sont sous le lit.", answer: false}
-    - {type: listen, line: l3, word: fr.v.la-maison}
-    - {type: order, line: l6, word: fr.v.la-salle-de-bains, accept: ["Dans la salle de bains ?"]}
-    - {type: truefalse, id: q7, say: "Léa est en retard.", answer: true}
-    - {type: build, word: fr.v.sur, tiles: [Les, clés, sont, sur, le, canapé, sous, lit], accept: ["Les clés sont sur le canapé.", "Les clés sont sous le canapé.", "Les clés sont sur le lit.", "Les clés sont sous le lit."]}
+    - {type: meaning, word: fr.v.nager}
+    - {type: write, word: fr.v.le-velo}
+    - {type: blank, line: l10, answer: dos, options: [vélo, sport], word: fr.v.le-dos}
+    - {type: truefalse, id: q4, say: "Hugo court tous les jours.", answer: false}
+    - {type: listen, line: l17, word: fr.v.jamais}
+    - {type: order, line: l5, word: fr.v.sportif, accept: ["Bonsoir ! Moi, je suis très sportif !"]}
+    - {type: truefalse, id: q7, say: "Le soir, Hugo travaille dans une salle de sport.", answer: true}
+    - {type: build, word: fr.v.jamais, tiles: [Hugo, ne, fait, jamais, de, sport, vélo, court], accept: ["Hugo ne fait jamais de sport.", "Hugo ne fait jamais de vélo."]}

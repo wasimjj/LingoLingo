@@ -37,36 +37,54 @@
 - id: fr.nw.l10
   level: 10
   review: draft_ai
-  emoji: "🧶"
-  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}]
-  vocab: [fr.v.un-probleme, fr.v.le-ticket-de-caisse, fr.v.abime, fr.v.un-trou, fr.v.un-echange, fr.v.un-remboursement, fr.v.un-souci, fr.v.ca-me-va, fr.v.le-pull, fr.v.le-magasin]
-  new: []
-  headline: "Un pull avec un trou !"
+  emoji: "🍽️"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: owner, voice: m, guest: true}, {id: customer, voice: f, guest: true}, {id: boy, voice: m, guest: true}]
+  vocab: [fr.v.le-restaurant, fr.v.depuis, fr.v.j-ai-commande, fr.v.le-poisson, fr.v.desole, fr.v.le-supermarche, fr.v.le-cinema, fr.v.seulement, fr.v.le-garcon]
+  new: [fr.v.le-cuisinier, fr.v.le-dessert, fr.v.attendre, fr.v.le-menu, fr.v.le-patron, fr.v.delicieux, fr.v.parler]
+  headline: "Un restaurant… sans cuisinier !"
   lines:
-    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
-    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, un problème au magasin.", face: neutral, gesture: explain, show: "🛍️"}
-    - {id: l3, by: anchor, say: "Un problème ? Quel problème ?", face: thinking, gesture: think}
-    - {id: l4, by: reporter, say: "Un monsieur arrive avec un pull et le ticket de caisse.", face: neutral, gesture: talk, show: "🧾"}
-    - {id: l5, by: reporter, say: "« Bonjour, madame. Ce pull est abîmé. Il y a un trou ! »", face: neutral, gesture: explain, show: "🧶"}
-    - {id: l6, by: anchor, say: "Un trou ? Où ?", face: thinking, gesture: talk}
-    - {id: l7, by: reporter, say: "« Ici ! Je voudrais un échange ou un remboursement. »", face: encouraging, gesture: talk, show: "🔄"}
-    - {id: l8, by: anchor, say: "Et madame ?", face: confused, gesture: think}
-    - {id: l9, by: reporter, say: "« Monsieur… ce trou, c'est pour la tête ! »", face: surprised, gesture: explain, show: "🙃", gag: true, beat: 1.2}
-    - {id: l10, by: anchor, say: "Pour la tête ! Pas de souci, monsieur !", face: happy, gesture: talk}
-    - {id: l11, by: reporter, say: "Et le pull ? Il me va très bien !", face: happy, gesture: celebrate, show: "👕"}
+    - {id: l1, by: anchor, say: "Bonsoir ! C'est Kami Info.", face: neutral, gesture: wave}
+    - {id: l2, by: anchor, say: "Ce soir : un restaurant… sans cuisinier !", face: surprised, gesture: talk, show: "🍽️"}
+    - {id: l3, by: anchor, say: "David est au restaurant. David ?", face: neutral, gesture: explain}
+    - {id: l4, by: reporter, say: "Bonsoir, Tina ! Ici, il y a beaucoup de gens.", face: happy, gesture: wave}
+    - {id: l5, by: reporter, say: "Voici le patron. Bonsoir, monsieur !", face: happy, gesture: explain}
+    - {id: l6, by: owner, say: "Bonsoir ! Tout va très bien !", face: happy, gesture: celebrate}
+    - {id: l7, by: reporter, say: "Je voudrais le menu, s'il vous plaît.", face: neutral, gesture: talk, show: "📋"}
+    - {id: l8, by: owner, say: "Bien sûr ! Aujourd'hui, il y a… de l'eau.", face: happy, gesture: explain, show: "💧"}
+    - {id: l9, by: reporter, say: "De l'eau ? Et après ?", face: confused, gesture: think}
+    - {id: l10, by: owner, say: "Après… encore de l'eau !", face: happy, gesture: talk, gag: true, beat: 1.0}
+    - {id: l11, by: anchor, say: "Et le cuisinier, il est où ?", face: thinking, gesture: think}
+    - {id: l12, by: owner, say: "Il est parti faire les courses. Il arrive !", face: neutral, gesture: explain, show: "🛒"}
+    - {id: l13, by: reporter, say: "Il est parti à quelle heure ?", face: thinking, gesture: talk}
+    - {id: l14, by: owner, say: "Ce matin.", face: neutral, gesture: talk, gag: true, beat: 1.2}
+    - {id: l15, by: reporter, say: "Madame, bonsoir ! Vous attendez depuis combien de temps ?", face: neutral, gesture: explain}
+    - {id: l16, by: customer, say: "Depuis deux heures ! J'ai commandé du poisson. Et je n'ai rien !", face: sad, gesture: explain, show: "🐟"}
+    - {id: l17, by: owner, say: "Madame… attendre, c'est le menu du jour !", face: happy, gesture: talk}
+    - {id: l18, by: customer, say: "Je voudrais parler au patron !", face: sad, gesture: talk}
+    - {id: l19, by: owner, say: "C'est moi. Et je suis d'accord avec vous.", face: sad, gesture: think}
+    - {id: l20, by: reporter, say: "Mais ce petit garçon aime le restaurant. Bonsoir !", face: happy, gesture: explain}
+    - {id: l21, by: boy, say: "Bonsoir ! Moi, j'ai mangé trois desserts !", face: happy, gesture: celebrate, show: "🍰"}
+    - {id: l22, by: anchor, say: "Trois desserts ? Il y a des desserts ?", face: surprised, gesture: think}
+    - {id: l23, by: boy, say: "Oui ! Le cuisinier fait seulement des desserts !", face: happy, gesture: talk}
+    - {id: l24, by: owner, say: "Attendez… le cuisinier téléphone !", face: surprised, gesture: explain, show: "📱"}
+    - {id: l25, by: owner, say: "« Le supermarché est fermé. Je suis au cinéma. »", face: surprised, gesture: talk, show: "🎬"}
+    - {id: l26, by: customer, say: "Bon… Alors, je prends un dessert.", face: neutral, gesture: talk}
+    - {id: l27, by: owner, say: "Désolé, madame. Le petit garçon a mangé le dernier !", face: sad, gesture: explain}
+    - {id: l28, by: boy, say: "C'était délicieux !", face: happy, gesture: celebrate, gag: true, beat: 1.2}
+    - {id: l29, by: anchor, say: "Un restaurant sans cuisinier… mais avec des desserts délicieux !", face: happy, gesture: celebrate}
   outro:
-    high: {by: anchor, say: "Très bien ! Pas de souci !"}
-    mid: {by: anchor, say: "Pas mal ! Un échange ?"}
-    low: {by: reporter, say: "Un problème ? Il y a un trou… pour la tête !"}
+    high: {by: anchor, say: "Très bien ! C'était délicieux !"}
+    mid: {by: anchor, say: "Pas mal ! Un dessert ?"}
+    low: {by: reporter, say: "Moi, j'attends le cuisinier… depuis deux heures !"}
   challenge:
-    - {type: meaning, word: fr.v.un-trou}
-    - {type: write, word: fr.v.un-probleme}
-    - {type: blank, line: l7, answer: échange, options: [bruit, chauffage], word: fr.v.un-echange}
-    - {type: truefalse, id: q4, say: "Le monsieur n'a pas le ticket de caisse.", answer: false}
-    - {type: listen, line: l5, word: fr.v.abime}
-    - {type: order, line: l10, word: fr.v.un-souci, accept: ["Pour la tête ! Pas de souci, monsieur !"]}
-    - {type: truefalse, id: q7, say: "Le trou, c'est pour la tête.", answer: true}
-    - {type: build, word: fr.v.un-remboursement, tiles: [Je, voudrais, un, remboursement, échange, trou], accept: ["Je voudrais un remboursement.", "Je voudrais un échange."]}
+    - {type: meaning, word: fr.v.le-cuisinier}
+    - {type: write, word: fr.v.le-dessert}
+    - {type: blank, line: l15, answer: attendez, options: [faites, avez], word: fr.v.attendre}
+    - {type: truefalse, id: q4, say: "Le cuisinier est au supermarché.", answer: false}
+    - {type: listen, line: l16, word: fr.v.j-ai-commande}
+    - {type: order, line: l18, word: fr.v.parler, accept: ["Je voudrais parler au patron !"]}
+    - {type: truefalse, id: q7, say: "Le petit garçon a mangé trois desserts.", answer: true}
+    - {type: build, word: fr.v.delicieux, tiles: [Le, dessert, était, délicieux, poisson, patron], accept: ["Le dessert était délicieux.", "Le poisson était délicieux."]}
 
 - id: fr.nw.l11
   level: 11
