@@ -116,7 +116,10 @@ fun NewsroomScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
 }
 
 // shortcut: each episode's location picture is listed here; move it into the episode data once all 20 episodes have one.
-private val LOCATIONS = mapOf("fr.nw.l19" to R.drawable.news_l19)
+private val LOCATIONS = mapOf(
+    "fr.nw.l04" to R.drawable.news_l04, "fr.nw.l06" to R.drawable.news_l06, "fr.nw.l07" to R.drawable.news_l07,
+    "fr.nw.l08" to R.drawable.news_l08, "fr.nw.l10" to R.drawable.news_l10, "fr.nw.l19" to R.drawable.news_l19,
+)
 
 /** Where the desk's top edge is in news_studio, as a share of the picture's height: the anchor shows only above it. */
 private const val DESK_TOP = 0.64f

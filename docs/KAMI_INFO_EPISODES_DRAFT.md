@@ -1,6 +1,8 @@
 # Kami Info: five new episodes (draft for review)
 
-Status: **AI draft, nothing built.** Written 2026-12-16 from your brief. Every line still needs a native French review.
+Status: **AI draft.** Written 2026-12-16 from your brief. Every line still needs a native French review.
+
+**Built 2026-12-16** (owner: "raise limit, add guest, replace old episode"). The limit is now 10 new words, guests are allowed, and the five stories replace the old episodes of Levels 4, 6, 7, 8 and 10. To keep every word taught, the built scripts are reworded versions of the ones below: same stories, plainer words, 25–29 lines, 5–9 new words each. Names the course doesn't teach were changed (Thomas → Karim, Marie → Léa, Max → Hugo; Rex and Mr Bonfils are unnamed). The built text is in content/fr/newsroom/a1.yaml and a2.yaml.
 
 ## Before you read: what doesn't fit the app yet
 
