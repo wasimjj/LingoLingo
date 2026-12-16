@@ -278,6 +278,7 @@
     <string name="ex_true">درست</string>
     <string name="ex_false">نادرست</string>
     <string name="newsroom_name">اخبار کامی</string>
+    <string name="newsroom_live">● زنده</string>
     <string name="newsroom_card">یک خبر خنده‌دار با واژه‌های این سطح</string>
     <string name="newsroom_opens">بعد از واحد %1$d باز می‌شود</string>
     <string name="newsroom_next">خط بعدی</string>

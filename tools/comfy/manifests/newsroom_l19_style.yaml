@@ -1,0 +1,29 @@
+# Kami News as real TV news (owner, 2026-12-16): backgrounds only, no people; the cast stands in front of them in the app.
+# Two styles for the owner to choose from, on Level 19's episode (the market). 16:9, like a TV picture.
+workflow: txt2img_klein.json
+defaults: {width: 1024, height: 576, steps: 15, seeds: [11, 12]}
+items:
+  - id: painted_studio
+    prompt: >-
+      Realistic digital painting of an empty modern TV news studio, glossy curved anchor desk in the foreground center,
+      large blue video wall behind it with an abstract city skyline at night, warm studio spotlights, shallow depth of field,
+      evening news atmosphere, cinematic lighting, nobody in the scene, no people, no text, no letters, no logo.
+    negative: "people, person, man, woman, face, text, letters, words, logo, watermark, cartoon, blurry"
+  - id: painted_market
+    prompt: >-
+      Realistic digital painting of a small open-air French street market in the evening, wooden stalls with crates of
+      tomatoes and vegetables, one empty egg tray on a stall, striped awnings, string lights, cobblestones, soft warm light,
+      eye-level view like a TV camera on location, nobody in the scene, no people, no text, no letters, no signs.
+    negative: "people, person, man, woman, face, text, letters, words, logo, watermark, cartoon, blurry"
+  - id: flat_studio
+    prompt: >-
+      Clean flat 2D vector illustration of an empty TV news studio, rounded anchor desk in the foreground center, big screen
+      behind with a simple city skyline, soft blue and coral palette, gentle gradients, modern animated series style,
+      nobody in the scene, no people, no text, no letters, no logo.
+    negative: "people, person, face, text, letters, words, logo, watermark, photo, 3d render, blurry"
+  - id: flat_market
+    prompt: >-
+      Clean flat 2D vector illustration of a small French street market, wooden stalls with tomatoes and vegetables, one
+      empty egg tray, striped awnings, cobblestones, soft blue and coral palette, gentle gradients, modern animated series
+      style, eye-level view, nobody in the scene, no people, no text, no letters, no signs.
+    negative: "people, person, face, text, letters, words, logo, watermark, photo, 3d render, blurry"

@@ -358,6 +358,7 @@
     <string name="ex_true">صحيح</string>
     <string name="ex_false">خطأ</string>
     <string name="newsroom_name">أخبار كامي</string>
+    <string name="newsroom_live">● مباشر</string>
     <string name="newsroom_card">خبر طريف بكلمات هذا المستوى</string>
     <string name="newsroom_opens">يُفتح بعد الوحدة %1$d</string>
     <string name="newsroom_next">السطر التالي</string>

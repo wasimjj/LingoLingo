@@ -228,6 +228,11 @@ def assess(f, c, text, kind, judge, ear, refs):
     return x
 
 
+def accepted(e):
+    """What pack keeps: no doubt, or only the phoneme check doubts what recognition heard exactly. make and phrase leave it alone."""
+    return not e["rejected"] or (e["rejected"] == ["sounds"] and e.get("per") == 0)
+
+
 def make():
     """Rounds: the speaking model makes takes of everything still missing, then leaves the GPU to the checks. May be interrupted and started again."""
     import gc
@@ -242,7 +247,7 @@ def make():
     for n, s in enumerate(SEEDS):
         def open_(c, t, k):
             e = log.get(name(c, t))
-            return e is None or e["rejected"] or (s < THREE and len(e.get("tried", [])) < SEVERAL[k])
+            return e is None or not accepted(e) or (s < THREE and len(e.get("tried", [])) < SEVERAL[k])
         todo = [(c, t, k) for c, t, k in everything if open_(c, t, k) and s not in log.get(name(c, t), {}).get("tried", [])]
         if not todo:
             continue
@@ -297,8 +302,7 @@ def phrase():
     locked()
     log = json.loads(LOG.read_text(encoding="utf-8"))
     for s in PHRASE_SEEDS:
-        todo = [(c, t, k) for c, t, k in wanted() if log.get(name(c, t), {"rejected": ["not made"]})["rejected"]
-                and not (log[name(c, t)]["rejected"] == ["sounds"] and log[name(c, t)].get("per") == 0)]
+        todo = [(c, t, k) for c, t, k in wanted() if not accepted(log.get(name(c, t), {"rejected": ["not made"]}))]
         print("seed", s, "open", len(todo), flush=True)
         if not todo:
             break
@@ -347,7 +351,7 @@ def pack():
     for c, text, _ in wanted():
         e = log.get(name(c, text), {"rejected": ["not made"]})
         # Speech recognition heard exactly the right sounds and only the phoneme check doubts it: kept, and listed as weak.
-        if e["rejected"] and not (e["rejected"] == ["sounds"] and e.get("per") == 0):
+        if not accepted(e):
             missing.append((c, text, e["rejected"]))
         else:
             put(c, text, TAKES / e["take"])

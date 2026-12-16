@@ -90,6 +90,28 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "line",
+   "text": "Alors, on y va ! Merci et bonsoir !",
+   "take": "451159f5a043-7.wav",
+   "heard": "Alors, on y va. Merci et bonsoir.",
+   "heard_ipa": "alɔʁɑ̃nivamɛʁsiebɑ̃swa",
+   "wrong": [
+    "3>2",
+    "3>2",
+    "ʁ>-"
+   ],
+   "sounds": 0.095,
+   "per": 0.0,
+   "same": 0.74,
+   "closest": "david",
+   "voiced": 0.44,
+   "f0": 99,
+   "audio_s": 4.0,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
    "text": "Aujourd'hui… il pleut.",
    "take": "436f17819f9f-7.wav",
    "heard": "Aujourd'hui, il pleut.",
@@ -282,6 +304,28 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "line",
+   "text": "Bonsoir ! C'est Kami Info.",
+   "take": "1f8ddea7c63f-7.wav",
+   "heard": "Bonsoir, c'est Camille Info.",
+   "heard_ipa": "mɔ̃swasekamiɛ̃fo",
+   "wrong": [
+    "b>m",
+    "ʁ>-",
+    "ɛ>e"
+   ],
+   "sounds": 0.167,
+   "per": 0.059,
+   "same": 0.74,
+   "closest": "david",
+   "voiced": 0.58,
+   "f0": 89,
+   "audio_s": 3.52,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
    "text": "Bonsoir ! Ce soir, c'est vraiment drôle.",
    "take": "b778e2769f9a-7.wav",
    "heard": "Bonsoir, ce soir, c'est vraiment drôle.",
@@ -453,6 +497,29 @@
    "voiced": 0.39,
    "f0": 88,
    "audio_s": 3.52,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
+   "text": "Ce soir, au marché, il n'y a plus d'œufs !",
+   "take": "73d95d31a7d8-8.wav",
+   "heard": "Ce soir, au marché, il n'y a plus d'œuf.",
+   "heard_ipa": "səswaʁomaʁʃeinjaplydɔf",
+   "wrong": [
+    "l>-",
+    "i>j",
+    "e>-",
+    "y>ɔ"
+   ],
+   "sounds": 0.146,
+   "per": 0.0,
+   "same": 0.8,
+   "closest": "david",
+   "voiced": 0.5,
+   "f0": 93,
+   "audio_s": 3.68,
    "rejected": []
   },
   {
@@ -1231,6 +1298,27 @@
    "voiced": 0.62,
    "f0": 91,
    "audio_s": 4.8,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
+   "text": "Mais où sont les gens ?",
+   "take": "ed2615f605a9-7.wav",
+   "heard": "Mais où sont les gens ?",
+   "heard_ipa": "meusɔ̃leʒɑ̃",
+   "wrong": [
+    "ɛ>e",
+    "z>-"
+   ],
+   "sounds": 0.15,
+   "per": 0.0,
+   "same": 0.69,
+   "closest": "david",
+   "voiced": 0.69,
+   "f0": 107,
+   "audio_s": 2.56,
    "rejected": []
   },
   {
@@ -29459,6 +29547,29 @@
    "character": "sarah",
    "voice": "sarah.v1",
    "kind": "line",
+   "text": "Bonsoir ! Je suis au marché. Il fait très chaud !",
+   "take": "0b22f9415ae6-7.wav",
+   "heard": "Bonsoir, je suis au marché, il fait très chaud.",
+   "heard_ipa": "bɑ̃swaʁʒəsizɑ̃maʁʃeilfetʁɛʃo",
+   "wrong": [
+    "3>2",
+    "y>-",
+    "o>2",
+    "ɛ>e"
+   ],
+   "sounds": 0.111,
+   "per": 0.0,
+   "same": 0.77,
+   "closest": "sarah",
+   "voiced": 0.61,
+   "f0": 214,
+   "audio_s": 4.16,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "line",
    "text": "Bonsoir ! Kami Info !",
    "take": "a8eaab6e9e61-7.wav",
    "heard": "Bonsoir, Camille Info.",
@@ -30118,6 +30229,30 @@
    "voiced": 0.87,
    "f0": 256,
    "audio_s": 4.16,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "line",
+   "text": "Le vendeur : « Des œufs ? Il n'y en a plus ! »",
+   "take": "387c84746e7a-7.wav",
+   "heard": "Le vendeur. Des œufs ? Il n'y en a plus.",
+   "heard_ipa": "ləvɑ̃dɛʁdezəinjɑ̃naply",
+   "wrong": [
+    "œ>ɛ",
+    "y>-",
+    "f>ə",
+    "l>-",
+    "i>j"
+   ],
+   "sounds": 0.205,
+   "per": 0.0,
+   "same": 0.7,
+   "closest": "sarah",
+   "voiced": 0.79,
+   "f0": 282,
+   "audio_s": 4.0,
    "rejected": []
   },
   {
@@ -31207,6 +31342,27 @@
    "character": "sarah",
    "voice": "sarah.v1",
    "kind": "line",
+   "text": "Une femme : « Une douzaine d'œufs, s'il vous plaît ! »",
+   "take": "871f899fe50b-7.wav",
+   "heard": "Une femme, une douzaine d'œufs s'il vous plaît.",
+   "heard_ipa": "ynfamynduzɛndœfsilvuplɛ",
+   "wrong": [
+    "e>-",
+    "y>œ"
+   ],
+   "sounds": 0.083,
+   "per": 0.0,
+   "same": 0.84,
+   "closest": "sarah",
+   "voiced": 0.84,
+   "f0": 200,
+   "audio_s": 3.36,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "line",
    "text": "Une heure ? Vraiment ?",
    "take": "d20387bd136d-7.wav",
    "heard": "Une heure ? Vraiment ?",
@@ -31360,6 +31516,27 @@
    "voiced": 0.91,
    "f0": 203,
    "audio_s": 1.44,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "line",
+   "text": "À la piscine ! Le vendeur aussi : il y va deux fois par semaine.",
+   "take": "449bc24b84ef-7.wav",
+   "heard": "À la piscine, le vendeur aussi, il y va deux fois par semaine.",
+   "heard_ipa": "alapisinləvɑ̃dəʁosiilivadəfwapaʁsəmɛn",
+   "wrong": [
+    "œ>ə",
+    "ø>ə"
+   ],
+   "sounds": 0.028,
+   "per": 0.0,
+   "same": 0.8,
+   "closest": "sarah",
+   "voiced": 0.81,
+   "f0": 220,
+   "audio_s": 5.76,
    "rejected": []
   },
   {

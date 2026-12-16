@@ -289,6 +289,7 @@
     <string name="ex_true">سچ</string>
     <string name="ex_false">غلط</string>
     <string name="newsroom_name">کامی نیوز</string>
+    <string name="newsroom_live">● براہِ راست</string>
     <string name="newsroom_card">اس لیول کے الفاظ کے ساتھ ایک مزاحیہ خبر</string>
     <string name="newsroom_opens">یونٹ %1$d کے بعد کھلے گا</string>
     <string name="newsroom_next">اگلی لائن</string>

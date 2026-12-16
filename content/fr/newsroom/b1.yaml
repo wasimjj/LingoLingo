@@ -145,17 +145,18 @@
   new: []
   headline: "Au marché, il n'y en a plus !"
   lines:
-    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
-    - {id: l2, by: reporter, say: "Bonsoir ! Je suis au marché.", face: happy, gesture: explain, show: "🧺"}
-    - {id: l3, by: anchor, say: "Une douzaine d'œufs, s'il vous plaît !", face: happy, gesture: talk}
-    - {id: l4, by: reporter, say: "Des œufs ? Il n'y en a plus !", face: surprised, gesture: explain, show: "🥚"}
+    - {id: l1, by: anchor, say: "Bonsoir ! C'est Kami Info.", face: happy, gesture: wave}
+    - {id: l2, by: anchor, say: "Ce soir, au marché, il n'y a plus d'œufs !", face: surprised, gesture: explain, show: "🥚"}
+    - {id: l3, by: reporter, say: "Bonsoir ! Je suis au marché. Il fait très chaud !", face: happy, gesture: wave, show: "🧺"}
+    - {id: l3b, by: reporter, say: "Une femme : « Une douzaine d'œufs, s'il vous plaît ! »", face: neutral, gesture: talk}
+    - {id: l4, by: reporter, say: "Le vendeur : « Des œufs ? Il n'y en a plus ! »", face: surprised, gesture: explain, show: "🥚"}
     - {id: l5, by: anchor, say: "Et des tomates ?", face: thinking, gesture: think}
     - {id: l6, by: reporter, say: "Des tomates ? Il y en a… deux !", face: surprised, gesture: explain, show: "🍅", gag: true, beat: 1.2}
     - {id: l7, by: anchor, say: "Et une bouteille d'eau ?", face: confused, gesture: talk}
     - {id: l8, by: reporter, say: "Oui ! J'en ai une !", face: happy, gesture: talk, show: "💧"}
-    - {id: l9, by: anchor, say: "Alors, on va à la piscine ?", face: encouraging, gesture: talk}
-    - {id: l10, by: reporter, say: "Oui ! J'y vais deux fois par semaine !", face: happy, gesture: explain, show: "🏊"}
-    - {id: l11, by: anchor, say: "Super ! On y va !", face: happy, gesture: celebrate}
+    - {id: l9, by: anchor, say: "Mais où sont les gens ?", face: confused, gesture: think}
+    - {id: l10, by: reporter, say: "À la piscine ! Le vendeur aussi : il y va deux fois par semaine.", face: happy, gesture: explain, show: "🏊", gag: true, beat: 1.2}
+    - {id: l11, by: anchor, say: "Alors, on y va ! Merci et bonsoir !", face: happy, gesture: celebrate}
   outro:
     high: {by: anchor, say: "Très bien ! On y va !"}
     mid: {by: anchor, say: "Pas mal ! Tu en veux encore ?"}
@@ -166,7 +167,7 @@
     - {type: blank, line: l4, answer: plus, options: [ai, veux], word: fr.v.il-n-y-en-a-plus}
     - {type: truefalse, id: q4, say: "Au marché, il y a des œufs.", answer: false}
     - {type: listen, line: l8, word: fr.v.j-en-ai}
-    - {type: order, line: l10, word: fr.v.par-semaine, accept: ["Oui ! J'y vais deux fois par semaine !"]}
+    - {type: order, line: l6, word: fr.v.il-y-en-a, accept: ["Des tomates ? Il y en a… deux !"]}
     - {type: truefalse, id: q7, say: "Au marché, il y a deux tomates.", answer: true}
     - {type: build, word: fr.v.on-y-va, tiles: [Super, "on", "y", va, en, piscine], accept: ["Super, on y va !"]}
 

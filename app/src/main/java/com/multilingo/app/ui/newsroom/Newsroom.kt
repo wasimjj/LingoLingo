@@ -1,6 +1,17 @@
 package com.multilingo.app.ui.newsroom
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.multilingo.app.ui.theme.LocalReduceMotion
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -86,7 +97,7 @@ fun NewsroomScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
             QuietButton(stringResource(R.string.newsroom_again), { at = 0 }, Modifier.fillMaxWidth())
         }
     }) {
-        Studio(vm, ep, line, at)
+        LOCATIONS[ep.id]?.let { Broadcast(vm, ep, line, at, it) } ?: Studio(vm, ep, line, at)
         line?.let { Subtitle(vm, ep, it) }
         if (!end) Muted(stringResource(R.string.newsroom_line, at + 1, ep.lines.size))
         result?.let { Text(stringResource(R.string.scenario_best_score, vm.episodeBest(id) ?: it.result.accuracy), style = SoftType.strong, color = LocalSoft.current.text) }
@@ -100,6 +111,54 @@ fun NewsroomScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
                     LinkRow(v.text, v.gloss.firstOrNull(), { onVocab(v.id) }, end = { HearButton(stringResource(R.string.a11y_hear, v.text), { vm.speak(v.text) }) })
                 }
             }
+        }
+    }
+}
+
+// shortcut: each episode's location picture is listed here; move it into the episode data once all 20 episodes have one.
+private val LOCATIONS = mapOf("fr.nw.l19" to R.drawable.news_l19)
+
+/** Where the desk's top edge is in news_studio, as a share of the picture's height: the anchor shows only above it. */
+private const val DESK_TOP = 0.64f
+
+/**
+ * Kami News as TV news (owner, 2026-12-16): the anchor's lines are shot in the studio, behind the desk; the reporter's lines
+ * on location, in the episode's picture. A cut between the two, the channel's tag and LIVE, Kami as the channel's logo,
+ * the speaker's name bar and the headline running on the ticker.
+ */
+@Composable
+private fun Broadcast(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at: Int, location: Int) {
+    val anchor = ep.cast.firstOrNull()
+    val who = line?.by ?: anchor
+    val look = who?.let { vm.roles.castFor(ep.id, it) }?.let(Cast::byId)
+    val reduce = LocalReduceMotion.current
+    BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(SoftShape.control)).background(Color.Black)) {
+        val h = maxHeight; val w = maxWidth
+        Crossfade(who == anchor, animationSpec = tween(if (reduce) 0 else 350), label = "cutTransition") { studio ->
+            Box(Modifier.fillMaxSize()) {
+                Image(painterResource(if (studio) R.drawable.news_studio else location), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                if (look != null) {
+                    if (studio) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(h * DESK_TOP).clipToBounds(), contentAlignment = Alignment.BottomCenter) {
+                        Presenter(look, line, at, Modifier.offset(y = 48.dp).scale(1.4f)) // the desk hides everything below the waist
+                    } else Presenter(look, line, at, Modifier.align(Alignment.BottomStart).padding(start = w * 0.12f).offset(y = 30.dp).scale(1.3f))
+                }
+            }
+        }
+        Row(Modifier.align(Alignment.TopStart).padding(Spacing.s), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.newsroom_name), Modifier.clip(RoundedCornerShape(3.dp)).background(OnAir).padding(horizontal = 6.dp, vertical = 2.dp),
+                style = SoftType.label, color = Color.White)
+            Text(stringResource(R.string.newsroom_live), Modifier.clip(RoundedCornerShape(3.dp)).background(Color.Black.copy(alpha = .55f))
+                .padding(horizontal = 6.dp, vertical = 2.dp), style = SoftType.label, color = Color.White)
+        }
+        KamiAvatar(Modifier.align(Alignment.TopEnd).padding(Spacing.s), size = 30.dp, expression = if (line?.gag == true) Expression.SURPRISED else Expression.HAPPY)
+        Column(Modifier.align(Alignment.BottomStart).fillMaxWidth()) {
+            look?.let {
+                Text(it.name, Modifier.padding(start = Spacing.s).background(Color.White).padding(horizontal = 8.dp, vertical = 2.dp),
+                    style = SoftType.label, color = Color(0xFF111111))
+            }
+            Text(stringResource(R.string.newsroom_ticker, ep.headline), Modifier.fillMaxWidth().background(OnAir.copy(alpha = .92f))
+                .then(if (reduce) Modifier else Modifier.basicMarquee(iterations = Int.MAX_VALUE)).padding(horizontal = Spacing.s, vertical = 3.dp),
+                style = SoftType.label, color = Color.White, maxLines = 1)
         }
     }
 }

@@ -298,6 +298,7 @@
     <string name="ex_true">Verdadero</string>
     <string name="ex_false">Falso</string>
     <string name="newsroom_name">Noticias Kami</string>
+    <string name="newsroom_live">● EN DIRECTO</string>
     <string name="newsroom_card">Una noticia divertida con las palabras de este nivel</string>
     <string name="newsroom_opens">Se abre tras la unidad %1$d</string>
     <string name="newsroom_next">Línea siguiente</string>

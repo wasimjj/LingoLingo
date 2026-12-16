@@ -300,6 +300,8 @@
     <string name="ex_true">True</string>
     <string name="ex_false">False</string>
     <string name="newsroom_name">Kami News</string>
+    <string name="newsroom_live">● LIVE</string>
+    <string name="newsroom_ticker" translatable="false">%1$s   •   %1$s   •   %1$s</string>
     <string name="newsroom_card">A funny news story with this level\'s words</string>
     <string name="newsroom_opens">Opens after Unit %1$d</string>
     <string name="newsroom_next">Next line</string>
