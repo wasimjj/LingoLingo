@@ -311,7 +311,7 @@ internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int,
 
 /** Kami Newsroom: optional and replayable, open once the unit before it is done. */
 @Composable
-private fun EpisodeCard(vm: AppViewModel, ep: com.multilingo.app.data.EpisodePack, unit: Int, unitDone: Boolean, onEpisode: (String) -> Unit) {
+internal fun EpisodeCard(vm: AppViewModel, ep: com.multilingo.app.data.EpisodePack, unit: Int, unitDone: Boolean, onEpisode: (String) -> Unit) {
     val c = LocalSoft.current
     val best = vm.episodeBest(ep.id)
     val open = unitDone || best != null

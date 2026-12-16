@@ -57,6 +57,7 @@ import com.multilingo.app.ui.soft.SoftRing
 import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.theme.SoftShape
 import com.multilingo.app.ui.soft.withText
+import com.multilingo.app.ui.learn.EpisodeCard
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
@@ -78,15 +79,21 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     val next = nextAction(vm, position, startSession)
     val greeting = vm.profile.name.takeIf { it.isNotBlank() }?.let { stringResource(R.string.home_greeting_named, it) } ?: stringResource(R.string.home_greeting)
     // Opens at the current level: before it come the top row, the goal, and each earlier level with its units.
+    // The level's newsroom episode follows Unit 2 (or the only unit) once it is open: optional, never in the way.
+    fun episodeAt(l: LevelView) = l.level.episode?.let { vm.active?.episodes?.get(it) }
+        ?.takeIf { l.units.getOrNull(minOf(1, l.units.lastIndex))?.status == StepStatus.DONE || vm.episodeBest(it.id) != null }
     val here = map.levels.indexOfFirst { it.status == StepStatus.CURRENT }
-    val list = rememberLazyListState(if (here <= 0) 0 else 2 + map.levels.take(here).sumOf { 1 + it.units.size })
+    val list = rememberLazyListState(if (here <= 0) 0 else 2 + map.levels.take(here).sumOf { 1 + it.units.size + (if (episodeAt(it) != null) 1 else 0) })
     // The current lesson in the middle of the screen: at once on the first visit, gliding there when a lesson was just finished.
     // Only when it changed, so coming back from another tab keeps the learner's own scrolling.
     val target = remember(map, current) {
         var i = 2
         for (l in map.levels) {
             i++ // the level header
-            for (u in l.units) { val k = u.unit.lessons.indexOfFirst { it.id == current }; if (k >= 0) return@remember i to k; i++ }
+            l.units.forEachIndexed { ui, u ->
+                val k = u.unit.lessons.indexOfFirst { it.id == current }; if (k >= 0) return@remember i to k; i++
+                if (ui == minOf(1, l.units.lastIndex) && episodeAt(l) != null) i++
+            }
         }
         null
     }
@@ -131,6 +138,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                         if (ui == l.units.lastIndex) LevelTestRow(vm, l, startSession)
                     }
                 }
+                if (ui == minOf(1, l.units.lastIndex)) episodeAt(l)?.let { ep -> item(key = "episode-${ep.id}") { Box(Modifier.padding(start = Spacing.xl)) { EpisodeCard(vm, ep, ui + 1, true) { go(Routes.news(it)) } } } }
             }
         }
         if (position == null || next == null) item(key = "done") {
