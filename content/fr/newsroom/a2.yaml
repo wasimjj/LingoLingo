@@ -3,7 +3,7 @@
   level: 9
   review: draft_ai
   emoji: "🛗"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: man, voice: m, guest: true}]
   vocab: [fr.v.l-ascenseur, fr.v.la-cle, fr.v.la-reception, fr.v.l-etage, fr.v.troisieme, fr.v.l-escalier, fr.v.la-chambre-simple, fr.v.une-nuit, fr.v.l-heure]
   new: [fr.v.le-bouton, fr.v.appuyer-sur]
   headline: "Une heure dans l'ascenseur !"
@@ -17,7 +17,8 @@
     - {id: l7, by: anchor, say: "Une heure ? Vraiment ?", face: confused, gesture: think}
     - {id: l8, by: reporter, say: "Il n'appuie pas sur le bouton !", face: surprised, gesture: explain, show: "🔘", gag: true, beat: 1.2}
     - {id: l9, by: anchor, say: "Enfin, une femme appuie sur le bouton.", face: happy, gesture: talk, show: "👆"}
-    - {id: l10, by: reporter, say: "Et le monsieur ? « Cet ascenseur, ça ne marche pas ! »", face: confused, gesture: explain, show: "🤷"}
+    - {id: l10, by: reporter, say: "Et le monsieur ?", face: confused, gesture: explain, show: "🤷"}
+    - {id: l10q, by: man, say: "Cet ascenseur, ça ne marche pas !", face: neutral, gesture: talk}
     - {id: l11, by: anchor, say: "Bonne nuit, monsieur !", face: happy, gesture: wave}
     - {id: l12, by: reporter, say: "Moi, ce soir, je prends l'escalier !", face: happy, gesture: celebrate, show: "🪜"}
   outro:
@@ -90,7 +91,7 @@
   level: 11
   review: draft_ai
   emoji: "👨‍🍳"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: hugo, voice: m, guest: true}]
   vocab: [fr.v.le-bureau, fr.v.le-collegue, fr.v.nouveau, fr.v.bienvenue, fr.v.tout-le-monde, fr.v.l-equipe, fr.v.le-chef, fr.v.la-cantine, fr.v.la-pause, fr.v.dejeuner]
   new: []
   headline: "Le nouveau chef !"
@@ -98,7 +99,8 @@
     - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
     - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, au bureau, il y a un nouveau collègue.", face: neutral, gesture: explain, show: "🏢"}
     - {id: l3, by: anchor, say: "Bienvenue ! Il s'appelle comment ?", face: happy, gesture: talk}
-    - {id: l4, by: reporter, say: "Il s'appelle Hugo. « Bonjour tout le monde ! Je suis le nouveau chef ! »", face: encouraging, gesture: talk, show: "👔"}
+    - {id: l4, by: reporter, say: "Il s'appelle Hugo.", face: encouraging, gesture: talk, show: "👔"}
+    - {id: l4q, by: hugo, say: "Bonjour tout le monde ! Je suis le nouveau chef !", face: neutral, gesture: talk}
     - {id: l5, by: anchor, say: "Le nouveau chef ! Et l'équipe ?", face: surprised, gesture: talk}
     - {id: l6, by: reporter, say: "Tout le monde travaille très, très bien. Pas de pause !", face: neutral, gesture: explain, show: "💼"}
     - {id: l7, by: anchor, say: "Et à midi ?", face: thinking, gesture: think}
@@ -156,17 +158,17 @@
   level: 13
   review: draft_ai
   emoji: "📅"
-  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}]
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: lea, voice: f, guest: true}, {id: paul, voice: m, guest: true}]
   vocab: [fr.v.je-propose, fr.v.ca-vous-va, fr.v.pris, fr.v.plutot, fr.v.possible, fr.v.libre, fr.v.la-reunion, fr.v.une-invitation, fr.v.l-ordre-du-jour, fr.v.envoyer, fr.v.a-plus-tard, fr.v.quatorze, fr.v.seize]
   new: []
   headline: "Une réunion sur les réunions"
   lines:
     - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
     - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, au bureau, Léa propose une réunion.", face: neutral, gesture: explain, show: "📅"}
-    - {id: l3, by: reporter, say: "« Lundi à quatorze heures, ça vous va ? »", face: encouraging, gesture: talk}
+    - {id: l3, by: lea, say: "Lundi à quatorze heures, ça vous va ?", face: encouraging, gesture: talk}
     - {id: l4, by: anchor, say: "Et l'équipe ?", face: thinking, gesture: think}
-    - {id: l5, by: reporter, say: "Paul : « Non, lundi, je suis pris. Plutôt mardi ? »", face: neutral, gesture: talk, show: "📆"}
-    - {id: l6, by: reporter, say: "Hugo : « Mardi, ce n'est pas possible. Jeudi à seize heures ? »", face: neutral, gesture: explain}
+    - {id: l5, by: paul, say: "Non, lundi, je suis pris. Plutôt mardi ?", face: neutral, gesture: talk, show: "📆"}
+    - {id: l6, by: lea, say: "Mardi, ce n'est pas possible. Jeudi à seize heures ?", face: neutral, gesture: explain}
     - {id: l7, by: anchor, say: "Et jeudi ? Tout le monde est libre ?", face: confused, gesture: talk}
     - {id: l8, by: reporter, say: "Oui ! Léa envoie l'invitation. Et l'ordre du jour…", face: happy, gesture: talk, show: "📧"}
     - {id: l9, by: reporter, say: "…« Il y a trop de réunions ! »", face: surprised, gesture: explain, show: "🙃", gag: true, beat: 1.2}
@@ -189,7 +191,7 @@
   level: 14
   review: draft_ai
   emoji: "📄"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: bank, voice: f, guest: true}, {id: karim, voice: m, guest: true}]
   vocab: [fr.v.un-compte, fr.v.un-justificatif-de-domicile, fr.v.une-facture, fr.v.le-formulaire, fr.v.remplir, fr.v.plus-tard, fr.v.le-distributeur, fr.v.gratuit, fr.v.une-copie, fr.v.l-argent]
   new: []
   headline: "Un compte, une facture… et encore un compte !"
@@ -197,9 +199,9 @@
     - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
     - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, Karim a besoin d'un compte à la banque.", face: neutral, gesture: explain, show: "🏦"}
     - {id: l3, by: anchor, say: "Un compte ? Très bien !", face: happy, gesture: talk}
-    - {id: l4, by: reporter, say: "La banque : « Il faut un justificatif de domicile. »", face: neutral, gesture: talk, show: "📄"}
+    - {id: l4, by: bank, say: "Il faut un justificatif de domicile.", face: neutral, gesture: talk, show: "📄"}
     - {id: l5, by: anchor, say: "Et Karim ?", face: thinking, gesture: think}
-    - {id: l6, by: reporter, say: "Karim : « Une facture, c'est possible ? »", face: encouraging, gesture: talk}
+    - {id: l6, by: karim, say: "Une facture, c'est possible ?", face: encouraging, gesture: talk}
     - {id: l7, by: reporter, say: "Oui. Mais pour la facture, il faut un compte à la banque…", face: neutral, gesture: explain, show: "🧾"}
     - {id: l8, by: anchor, say: "Et pour le compte ?", face: confused, gesture: talk}
     - {id: l9, by: reporter, say: "…il faut un justificatif de domicile !", face: surprised, gesture: explain, show: "🔁", gag: true, beat: 1.2}

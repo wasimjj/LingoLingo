@@ -4,7 +4,7 @@
   level: 15
   review: draft_ai
   emoji: "🏫"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: teacher, voice: f, guest: true}]
   vocab: [fr.v.le-village, fr.v.quand-j-etais-petit, fr.v.j-habitais, fr.v.l-ecole, fr.v.la-maitresse, fr.v.les-maths, fr.v.je-detestais, fr.v.tu-te-souviens, fr.v.un-copain, fr.v.ca-alors]
   new: []
   headline: "Tu te souviens de la maîtresse ?"
@@ -13,11 +13,11 @@
     - {id: l2, by: reporter, say: "Bonsoir ! Voilà mon village. Quand j'étais petit, j'habitais ici !", face: happy, gesture: explain, show: "🏡"}
     - {id: l3, by: anchor, say: "Ça alors ! Et l'école ?", face: surprised, gesture: talk}
     - {id: l4, by: reporter, say: "Voilà l'école ! Et voilà la maîtresse !", face: happy, gesture: explain, show: "🏫"}
-    - {id: l5, by: reporter, say: "La maîtresse : « David ! Tu te souviens de moi ? »", face: encouraging, gesture: talk}
+    - {id: l5, by: teacher, say: "David ! Tu te souviens de moi ?", face: encouraging, gesture: talk}
     - {id: l6, by: anchor, say: "Et ta matière préférée, David ?", face: thinking, gesture: think}
     - {id: l7, by: reporter, say: "Les maths ? Non ! Je détestais les maths !", face: confused, gesture: talk}
-    - {id: l8, by: reporter, say: "La maîtresse : « Pas de problème, David… »", face: neutral, gesture: talk}
-    - {id: l9, by: reporter, say: "« …voilà les maths pour demain ! »", face: surprised, gesture: explain, show: "📚", gag: true, beat: 1.2}
+    - {id: l8, by: teacher, say: "Pas de problème, David…", face: neutral, gesture: talk}
+    - {id: l9, by: teacher, say: "…voilà les maths pour demain !", face: surprised, gesture: explain, show: "📚", gag: true, beat: 1.2}
     - {id: l10, by: anchor, say: "Ça alors ! Au revoir, David !", face: happy, gesture: wave}
     - {id: l11, by: reporter, say: "Un copain pour les maths, s'il vous plaît !", face: encouraging, gesture: celebrate, show: "🙋"}
   outro:
@@ -106,7 +106,7 @@
   level: 18
   review: draft_ai
   emoji: "🐕"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: dog, voice: m, guest: true}]
   vocab: [fr.v.pourriez-vous, fr.v.fermer, fr.v.la-fenetre, fr.v.j-aimerais, fr.v.un-renseignement, fr.v.tu-devrais, fr.v.il-faudrait, fr.v.ca-vous-derangerait]
   new: [fr.v.le-chien]
   headline: "Un chien qui parle français"
@@ -114,13 +114,13 @@
     - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
     - {id: l2, by: reporter, say: "Bonsoir ! Voici un chien… et il parle français !", face: happy, gesture: explain, show: "🐕"}
     - {id: l3, by: anchor, say: "Un chien qui parle ? Ça alors !", face: surprised, gesture: talk}
-    - {id: l4, by: reporter, say: "Le chien : « Pourriez-vous fermer la fenêtre ? »", face: neutral, gesture: talk, show: "🪟"}
+    - {id: l4, by: dog, say: "Pourriez-vous fermer la fenêtre ?", face: neutral, gesture: talk, show: "🪟"}
     - {id: l5, by: anchor, say: "Très bien, le chien !", face: happy, gesture: talk}
-    - {id: l6, by: reporter, say: "Le chien : « J'aimerais un renseignement. »", face: neutral, gesture: talk}
+    - {id: l6, by: dog, say: "J'aimerais un renseignement.", face: neutral, gesture: talk}
     - {id: l7, by: anchor, say: "Oui ?", face: thinking, gesture: think}
-    - {id: l8, by: reporter, say: "« Où est mon chocolat ? »", face: surprised, gesture: explain, show: "🍫", gag: true, beat: 1.2}
+    - {id: l8, by: dog, say: "Où est mon chocolat ?", face: surprised, gesture: explain, show: "🍫", gag: true, beat: 1.2}
     - {id: l9, by: anchor, say: "Le chocolat, c'est pour moi ! Tu devrais attendre !", face: encouraging, gesture: talk}
-    - {id: l10, by: reporter, say: "Le chien : « Ça vous dérangerait de manger maintenant ? »", face: encouraging, gesture: talk}
+    - {id: l10, by: dog, say: "Ça vous dérangerait de manger maintenant ?", face: encouraging, gesture: talk}
     - {id: l11, by: anchor, say: "Il faudrait un sandwich pour le chien !", face: happy, gesture: celebrate, show: "🥪"}
   outro:
     high: {by: anchor, say: "Très bien ! Bon chien !"}
@@ -140,7 +140,7 @@
   level: 19
   review: draft_ai
   emoji: "🥚"
-  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}]
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: woman, voice: f, guest: true}, {id: seller, voice: m, guest: true}]
   vocab: [fr.v.des-oeufs, fr.v.une-douzaine, fr.v.il-n-y-en-a-plus, fr.v.il-y-en-a, fr.v.les-tomates, fr.v.une-bouteille, fr.v.j-en-ai, fr.v.la-piscine, fr.v.j-y-vais, fr.v.par-semaine, fr.v.on-y-va]
   new: []
   headline: "Au marché, il n'y en a plus !"
@@ -148,8 +148,8 @@
     - {id: l1, by: anchor, say: "Bonsoir ! C'est Kami Info.", face: happy, gesture: wave}
     - {id: l2, by: anchor, say: "Ce soir, au marché, il n'y a plus d'œufs !", face: surprised, gesture: explain, show: "🥚"}
     - {id: l3, by: reporter, say: "Bonsoir ! Je suis au marché. Il fait très chaud !", face: happy, gesture: wave, show: "🧺"}
-    - {id: l3b, by: reporter, say: "Une femme : « Une douzaine d'œufs, s'il vous plaît ! »", face: neutral, gesture: talk}
-    - {id: l4, by: reporter, say: "Le vendeur : « Des œufs ? Il n'y en a plus ! »", face: surprised, gesture: explain, show: "🥚"}
+    - {id: l3b, by: woman, say: "Une douzaine d'œufs, s'il vous plaît !", face: neutral, gesture: talk}
+    - {id: l4, by: seller, say: "Des œufs ? Il n'y en a plus !", face: surprised, gesture: explain, show: "🥚"}
     - {id: l5, by: anchor, say: "Et des tomates ?", face: thinking, gesture: think}
     - {id: l6, by: reporter, say: "Des tomates ? Il y en a… deux !", face: surprised, gesture: explain, show: "🍅", gag: true, beat: 1.2}
     - {id: l7, by: anchor, say: "Et une bouteille d'eau ?", face: confused, gesture: talk}
@@ -175,7 +175,7 @@
   level: 20
   review: draft_ai
   emoji: "🎬"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: actor, voice: m, guest: true}]
   vocab: [fr.v.l-acteur, fr.v.connu, fr.v.la-serie, fr.v.recommander, fr.v.changer-de-vie, fr.v.qui, fr.v.c-est-vrai, fr.v.le-roman, fr.v.la-chanson, fr.v.en-ce-moment]
   new: []
   headline: "L'acteur recommande… l'acteur !"
@@ -183,13 +183,13 @@
     - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
     - {id: l2, by: reporter, say: "Bonsoir ! Je suis avec un acteur très connu !", face: happy, gesture: explain, show: "🎬"}
     - {id: l3, by: anchor, say: "Ça alors ! Une série à recommander en ce moment ?", face: surprised, gesture: talk}
-    - {id: l4, by: reporter, say: "L'acteur : « Oui ! La série Changer de vie. »", face: neutral, gesture: talk, show: "📺"}
+    - {id: l4, by: actor, say: "Oui ! La série Changer de vie.", face: neutral, gesture: talk, show: "📺"}
     - {id: l5, by: anchor, say: "C'est vrai ? Elle est bien ?", face: thinking, gesture: think}
-    - {id: l6, by: reporter, say: "« C'est l'histoire d'un homme qui change de vie. »", face: neutral, gesture: explain}
+    - {id: l6, by: actor, say: "C'est l'histoire d'un homme qui change de vie.", face: neutral, gesture: explain}
     - {id: l7, by: anchor, say: "Et l'acteur, qui est-ce ?", face: confused, gesture: talk}
-    - {id: l8, by: reporter, say: "L'acteur : « C'est… moi ! »", face: surprised, gesture: explain, show: "😎", gag: true, beat: 1.2}
+    - {id: l8, by: actor, say: "C'est… moi !", face: surprised, gesture: explain, show: "😎", gag: true, beat: 1.2}
     - {id: l9, by: anchor, say: "Et un roman ? Une chanson ?", face: thinking, gesture: talk}
-    - {id: l10, by: reporter, say: "« Le roman ? C'est moi. La chanson ? C'est moi ! »", face: happy, gesture: explain, show: "🎤"}
+    - {id: l10, by: actor, say: "Le roman ? C'est moi. La chanson ? C'est moi !", face: happy, gesture: explain, show: "🎤"}
     - {id: l11, by: anchor, say: "Merci et au revoir ! C'était Kami Info !", face: happy, gesture: celebrate}
   outro:
     high: {by: anchor, say: "Très bien ! Je recommande Kami Info !"}

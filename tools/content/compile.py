@@ -65,7 +65,7 @@ I18N_FIELDS = {
     "grammar": ({"title", "body", "summary"}, {"title", "body"}),
     "scenario": ({"title", "description", "context", "objectives", "hints", "turns", "characters", "review_note"},  # see scenarios.py
                  {"title", "description"}),
-    "episode": ({"title", "headline", "lines", "outro", "statements", "challenge"}, {"title", "headline"}),  # see newsroom.py
+    "episode": ({"title", "headline", "lines", "outro", "statements", "challenge", "roles"}, {"title", "headline"}),  # see newsroom.py
 }
 
 

@@ -2,16 +2,17 @@
 fr.nw.l15:
   title: Do you remember the teacher?
   headline: "Do you remember the teacher?"
+  roles: {teacher: "The teacher"}
   lines:
     l1: "Good evening! Kami News!"
     l2: "Good evening! Here's my village. When I was little, I lived here!"
     l3: "Well, well! And the school?"
     l4: "Here's the school! And here's the teacher!"
-    l5: "The teacher: \"David! Do you remember me?\""
+    l5: "David! Do you remember me?"
     l6: "And your favourite subject, David?"
     l7: "Maths? No! I hated maths!"
-    l8: "The teacher: \"No problem, David…\""
-    l9: "\"…here's some maths for tomorrow!\""
+    l8: "No problem, David…"
+    l9: "…here's some maths for tomorrow!"
     l10: "Well, well! Goodbye, David!"
     l11: "A friend to help with maths, please!"
   outro:
@@ -77,17 +78,18 @@ fr.nw.l17:
 fr.nw.l18:
   title: A dog that speaks French
   headline: "A dog that speaks French"
+  roles: {dog: "The dog"}
   lines:
     l1: "Good evening! Kami News!"
     l2: "Good evening! Here's a dog… and he speaks French!"
     l3: "A talking dog? Well, well!"
-    l4: "The dog: \"Could you close the window?\""
+    l4: "Could you close the window?"
     l5: "Very good, dog!"
-    l6: "The dog: \"I'd like some information.\""
+    l6: "I'd like some information."
     l7: "Yes?"
-    l8: "\"Where's my chocolate?\""
+    l8: "Where's my chocolate?"
     l9: "The chocolate is for me! You should wait!"
-    l10: "The dog: \"Would you mind eating now?\""
+    l10: "Would you mind eating now?"
     l11: "The dog needs a sandwich!"
   outro:
     high: "Very good! Good dog!"
@@ -103,12 +105,13 @@ fr.v.le-chien: {gloss: ["the dog", "dog"]}
 fr.nw.l19:
   title: At the market, there are none left
   headline: "At the market, there are none left!"
+  roles: {woman: "A woman", seller: "The seller"}
   lines:
     l1: "Good evening! This is Kami News."
     l2: "Tonight, at the market, there are no more eggs!"
     l3: "Good evening! I'm at the market. It's very hot!"
-    l3b: "A woman: \"A dozen eggs, please!\""
-    l4: "The seller: \"Eggs? There are none left!\""
+    l3b: "A dozen eggs, please!"
+    l4: "Eggs? There are none left!"
     l5: "And tomatoes?"
     l6: "Tomatoes? There are… two!"
     l7: "And a bottle of water?"
@@ -129,17 +132,18 @@ fr.nw.l19:
 fr.nw.l20:
   title: The actor recommends… the actor
   headline: "The actor recommends… the actor!"
+  roles: {actor: "The actor"}
   lines:
     l1: "Good evening! Kami News!"
     l2: "Good evening! I'm with a very famous actor!"
     l3: "Well, well! A series to recommend at the moment?"
-    l4: "The actor: \"Yes! The series Change Your Life.\""
+    l4: "Yes! The series Change Your Life."
     l5: "Really? Is it good?"
-    l6: "\"It's the story of a man who changes his life.\""
+    l6: "It's the story of a man who changes his life."
     l7: "And the actor, who is it?"
-    l8: "The actor: \"It's… me!\""
+    l8: "It's… me!"
     l9: "And a novel? A song?"
-    l10: "\"The novel? It's me. The song? It's me!\""
+    l10: "The novel? It's me. The song? It's me!"
     l11: "Thank you and goodbye! That was Kami News!"
   outro:
     high: "Very good! I recommend Kami News!"

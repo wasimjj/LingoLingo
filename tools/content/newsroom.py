@@ -179,7 +179,8 @@ def episode_out(course, eid: str, ep: dict, t) -> dict:
         "id": eid, "level": ep["level"], "emoji": ep.get("emoji"), "title": t(eid, "title"),
         "review": ep.get("review", "draft_ai"),
         "headline": ep["headline"], "headline_tr": t(eid, "headline"),
-        "cast": [{"id": c["id"], "voice": c.get("voice"), "guest": bool(c.get("guest"))} for c in ep["cast"]],
+        "cast": [{"id": c["id"], "voice": c.get("voice"), "guest": bool(c.get("guest")), "name": (t(eid, "roles", {}) or {}).get(c["id"])}
+                 for c in ep["cast"]],
         "vocab": ep.get("vocab", []), "new": ep.get("new", []),
         "lines": [{"id": ln["id"], "by": ln["by"], "say": ln["say"], "tr": lines.get(ln["id"]),
                    "face": ln.get("face", "neutral"), "gesture": ln.get("gesture", "talk"), "show": ln.get("show"),

@@ -165,7 +165,7 @@ private fun Broadcast(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at:
         KamiAvatar(Modifier.align(Alignment.TopEnd).padding(Spacing.s), size = 30.dp, expression = if (line?.gag == true) Expression.SURPRISED else Expression.HAPPY)
         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth()) {
             look?.let {
-                Text(it.name, Modifier.padding(start = Spacing.s).background(Color.White).padding(horizontal = 8.dp, vertical = 2.dp),
+                Text(ep.roleNames[who] ?: it.name, Modifier.padding(start = Spacing.s).background(Color.White).padding(horizontal = 8.dp, vertical = 2.dp),
                     style = SoftType.label, color = Color(0xFF111111))
             }
             Text(stringResource(R.string.newsroom_ticker, ep.headline), Modifier.fillMaxWidth().background(OnAir.copy(alpha = .92f))
@@ -179,7 +179,10 @@ private fun Broadcast(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at:
 @Composable
 private fun Studio(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at: Int) {
     val c = LocalSoft.current
-    val looks = ep.cast.take(2).map { who -> vm.roles.castFor(ep.id, who)?.let(Cast::byId) }
+    // The anchor, and beside them whoever spoke last of the others: the reporter, or a guest with their own face and voice.
+    val side = ep.lines.take(at + 1).lastOrNull { it.by != ep.cast.firstOrNull() }?.by ?: ep.cast.getOrNull(1)
+    val shown = listOfNotNull(ep.cast.firstOrNull(), side)
+    val looks = shown.map { who -> vm.roles.castFor(ep.id, who)?.let(Cast::byId) }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.control)).background(c.inset)) {
         Row(Modifier.fillMaxWidth().background(c.surface).padding(horizontal = Spacing.m, vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -193,7 +196,7 @@ private fun Studio(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine?, at: In
                 contentAlignment = Alignment.Center) {
                 Text(line?.show ?: ep.emoji.orEmpty(), Modifier.popIn(line?.show).semantics { contentDescription = "" }, style = SoftType.title)
             }
-            ep.cast.take(2).forEachIndexed { i, who ->
+            shown.forEachIndexed { i, who ->
                 val look = looks.getOrNull(i) ?: return@forEachIndexed
                 Presenter(look, line?.takeIf { it.by == who }, at, Modifier.align(if (i == 0) Alignment.BottomStart else Alignment.BottomEnd)
                     .padding(horizontal = maxWidth * 0.08f).offset(y = (-28).dp))
@@ -222,7 +225,7 @@ private fun Presenter(look: Look, line: EpisodeLine?, at: Int, modifier: Modifie
 /** What is said, word by word tappable, who says it, and its meaning. Read out to screen readers as it changes. */
 @Composable
 private fun Subtitle(vm: AppViewModel, ep: EpisodePack, line: EpisodeLine) {
-    val name = vm.roles.castFor(ep.id, line.by)?.let(Cast::byId)?.name
+    val name = ep.roleNames[line.by] ?: vm.roles.castFor(ep.id, line.by)?.let(Cast::byId)?.name
     SoftCard(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
         SoftRow(gap = Spacing.s) {
             name?.let { Text(it, Modifier.weight(1f), style = SoftType.label, color = LocalSoft.current.accent) }

@@ -26,7 +26,8 @@ class NewsroomTest {
 
     @Test fun theEpisodeIsParsedWithItsLevel() {
         assertEquals("fr.nw.l09", packs.flatMap { it.levels }.single { it.ordinal == 9 }.episode)
-        assertEquals(listOf("anchor", "reporter"), ep.cast)
+        assertEquals(listOf("anchor", "reporter", "man"), ep.cast) // presenters first, then the guest (the man in the lift)
+        assertEquals("The man", ep.roleNames["man"])
         assertEquals(setOf("high", "mid", "low"), ep.outro.keys)
         assertTrue(ep.lines.single { it.gag }.show != null)
         assertEquals(ReviewState.DRAFT_AI, ep.review)
@@ -69,7 +70,8 @@ class NewsroomTest {
         val roles = com.multilingo.app.domain.CastRoles.parse(File("src/main/assets/character-roles.json").readText())
         for (e in packs.flatMap { it.episodes.values }) {
             e.cast.forEach { assertNotNull("${e.id}/$it", roles.castFor(e.id, it)) }
-            for (l in e.lines.filter { "«" !in it.say }) Regex("Je m'appelle (\\w+)").find(l.say)?.let { assertEquals("${e.id}/${l.id}", it.groupValues[1].lowercase(), roles.castFor(e.id, l.by)) }
+            // Only presenters: a guest says their own name ("Je m'appelle Sam") and may be played by anyone.
+            for (l in e.lines.filter { "«" !in it.say && it.by in e.cast.take(2) }) Regex("Je m'appelle (\\w+)").find(l.say)?.let { assertEquals("${e.id}/${l.id}", it.groupValues[1].lowercase(), roles.castFor(e.id, l.by)) }
         }
     }
 

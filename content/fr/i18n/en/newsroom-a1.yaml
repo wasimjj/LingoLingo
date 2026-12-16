@@ -2,16 +2,18 @@
 fr.nw.l01:
   title: "Hello, madam…?"
   headline: "Hello, madam…?"
+  roles: {sam: "Sam"}
   lines:
     l1: "Good evening! Kami News!"
     l2: "Good evening! My name is Sarah."
-    l3: "At the café, Sam: \"Hello, madam!\""
+    l3: "At the café…"
+    l3q: "Hello, madam!"
     l4: "And the lady?"
     l5: "Nothing."
-    l6: "Sam: \"Hello, madam! My name is Sam. Nice to meet you!\""
+    l6: "Hello, madam! My name is Sam. Nice to meet you!"
     l7: "And the lady?"
     l8: "Nothing! The lady is…"
-    l9: "Sam: \"Sorry, madam! Goodbye!\""
+    l9: "Sorry, madam! Goodbye!"
     l10: "Thank you, Sarah! See you soon!"
   outro:
     high: "Thank you very much! Have a good day!"
@@ -26,16 +28,17 @@ fr.nw.l01:
 fr.nw.l02:
   title: "Paul's number"
   headline: "Paul's number"
+  roles: {lea: "Léa", paul: "Paul"}
   lines:
     l1: "Good evening! Kami News!"
     l2: "Good evening! My name is James."
     l3: "James, today, in Lyon…"
-    l4: "Léa: \"Paul, your phone number, please!\""
+    l4: "Paul, your phone number, please!"
     l5: "And Paul?"
-    l6: "Paul: \"Zero, six, twelve, fifteen, thirty, twenty, eleven, nine…\""
-    l7: "\"…eight, seven, three, four, five, two, ten…\""
+    l6: "Zero, six, twelve, fifteen, thirty, twenty, eleven, nine…"
+    l7: "…eight, seven, three, four, five, two, ten…"
     l8: "And Léa?"
-    l9: "Léa: \"Thank you, Paul. I'm very tired!\""
+    l9: "Thank you, Paul. I'm very tired!"
     l10: "Thank you, James! See you soon!"
   outro:
     high: "Very good! Thank you very much!"
@@ -74,6 +77,7 @@ fr.nw.l03:
 fr.nw.l04:
   title: "A man talks to a fridge!"
   headline: "A man talks to a fridge!"
+  roles: {petit: "Mr Petit", neighbour: "The neighbour"}
   lines:
     l1: "Hello! This is Kami News."
     l2: "Today: a man talks to a fridge!"
@@ -119,13 +123,14 @@ fr.v.vide: {gloss: ["empty"]}
 fr.nw.l05:
   title: "Where is the hotel?"
   headline: "Where is the hotel?"
+  roles: {man: "A man", lady: "A lady"}
   lines:
     l1: "Good evening! Kami News!"
     l2: "Good evening! Today, in Marseille…"
     l3: "A man is looking for the hotel. He has a map."
-    l4: "\"Excuse me, madam, where is the hotel?\""
+    l4: "Excuse me, madam, where is the hotel?"
     l5: "And the lady?"
-    l6: "\"Turn left, then right, then straight on…\""
+    l6: "Turn left, then right, then straight on…"
     l7: "And the hotel? Is it far?"
     l8: "No! The hotel is opposite… opposite the man!"
     l9: "Very close! Thank you, madam!"
@@ -142,6 +147,7 @@ fr.nw.l05:
 fr.nw.l06:
   title: "A dog gets on the bus alone!"
   headline: "A dog gets on the bus alone!"
+  roles: {driver: "The driver"}
   lines:
     l1: "Good evening! This is Kami News."
     l2: "This morning, in town, a dog gets on the bus… all alone!"
@@ -187,6 +193,7 @@ fr.v.donner: {gloss: ["to give"], note: "Il donne le sac = he gives the bag."}
 fr.nw.l07:
   title: "A man at the party… but not the right party!"
   headline: "A man at the party… but not the right party!"
+  roles: {karim: "Karim", lea: "Léa"}
   lines:
     l1: "Good evening! This is Kami News."
     l2: "On Saturday evening, a man is at a birthday party… but it isn't the right party!"
@@ -231,6 +238,7 @@ fr.v.les-jumeaux: {gloss: ["twins", "the twins"]}
 fr.nw.l08:
   title: "A sports teacher… without sport!"
   headline: "A sports teacher… without sport!"
+  roles: {hugo: "Hugo", lea: "Léa"}
   lines:
     l1: "Good evening! This is Kami News."
     l2: "Tonight: a sports teacher… and he never does any sport!"

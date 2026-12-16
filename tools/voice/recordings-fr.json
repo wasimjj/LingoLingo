@@ -618,6 +618,26 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "line",
+   "text": "C'est l'histoire d'un homme qui change de vie.",
+   "take": "b12bcf61e81c-7.wav",
+   "heard": "C'est l'histoire d'un homme qui change de vie.",
+   "heard_ipa": "sɛlistwaʁdanɔmkiʃɑ̃ʒdəvi",
+   "wrong": [
+    "1>a"
+   ],
+   "sounds": 0.043,
+   "per": 0.0,
+   "same": 0.87,
+   "closest": "david",
+   "voiced": 0.7,
+   "f0": 93,
+   "audio_s": 2.72,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
    "text": "C'est noté. Bon courage !",
    "take": "4723afc380d7-7.wav",
    "heard": "C'est noté. Bon courage.",
@@ -632,6 +652,26 @@
    "voiced": 0.39,
    "f0": 88,
    "audio_s": 3.52,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
+   "text": "C'est… moi !",
+   "take": "496acf068132-7.wav",
+   "heard": "C'est... moi.",
+   "heard_ipa": "seːmwa",
+   "wrong": [
+    "ɛ>e"
+   ],
+   "sounds": 0.1,
+   "per": 0.0,
+   "same": 0.32,
+   "closest": "david",
+   "voiced": 0.94,
+   "f0": 84,
+   "audio_s": 3.36,
    "rejected": []
   },
   {
@@ -1033,6 +1073,26 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "line",
+   "text": "Et le monsieur ?",
+   "take": "5b0b433eb908-7.wav",
+   "heard": "Et le monsieur.",
+   "heard_ipa": "ɛləməsjø",
+   "wrong": [
+    "e>ɛ"
+   ],
+   "sounds": 0.062,
+   "per": 0.0,
+   "same": 0.53,
+   "closest": "david",
+   "voiced": 0.69,
+   "f0": 87,
+   "audio_s": 1.76,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
    "text": "Et le monsieur ? « Cet ascenseur, ça ne marche pas ! »",
    "take": "0d49937ed460-7.wav",
    "heard": "Et le monsieur, cet ascenseur, ça ne marche pas.",
@@ -1390,6 +1450,24 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "line",
+   "text": "Il s'appelle Hugo.",
+   "take": "96adbcc14c3b-7.wav",
+   "heard": "Il s'appelle Hugo.",
+   "heard_ipa": "ilsapɛlyɡo",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.68,
+   "closest": "david",
+   "voiced": 0.54,
+   "f0": 75,
+   "audio_s": 2.08,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
    "text": "Il s'appelle Hugo. « Bonjour tout le monde ! Je suis le nouveau chef ! »",
    "take": "97602924067a-7.wav",
    "heard": "Il s'appelle Hugo. Bonjour tout le monde, je suis le nouveau chef.",
@@ -1630,6 +1708,27 @@
    "voiced": 0.45,
    "f0": 98,
    "audio_s": 4.8,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
+   "text": "Le roman ? C'est moi. La chanson ? C'est moi !",
+   "take": "8e723d864a25-7.wav",
+   "heard": "Le roman ? C'est moi. La chanson ? C'est moi.",
+   "heard_ipa": "ləʁomɑ̃semwalaʃɑ̃sɔ̃semwa",
+   "wrong": [
+    "ɛ>e",
+    "ɛ>e"
+   ],
+   "sounds": 0.045,
+   "per": 0.0,
+   "same": 0.8,
+   "closest": "david",
+   "voiced": 0.48,
+   "f0": 59,
+   "audio_s": 4.64,
    "rejected": []
   },
   {
@@ -2219,6 +2318,26 @@
    "closest": "david",
    "voiced": 0.56,
    "f0": 100,
+   "audio_s": 3.2,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
+   "text": "Oui ! La série Changer de vie.",
+   "take": "e4659c76d9d1-7.wav",
+   "heard": "Oui, la série changeait de vie.",
+   "heard_ipa": "welaseʁiʃɑ̃ʒedəvi",
+   "wrong": [
+    "i>e"
+   ],
+   "sounds": 0.062,
+   "per": 0.059,
+   "same": 0.81,
+   "closest": "david",
+   "voiced": 0.5,
+   "f0": 93,
    "audio_s": 3.2,
    "rejected": []
   },
@@ -2867,6 +2986,27 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "line",
+   "text": "Une facture, c'est possible ?",
+   "take": "8a197f3fb7ef-7.wav",
+   "heard": "Une facture, c'est possible.",
+   "heard_ipa": "ynfaktyʁseposibl",
+   "wrong": [
+    "ɛ>e",
+    "ɔ>o"
+   ],
+   "sounds": 0.062,
+   "per": 0.0,
+   "same": 0.68,
+   "closest": "david",
+   "voiced": 0.6,
+   "f0": 93,
+   "audio_s": 3.04,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
    "text": "Une réunion sur les réunions ! À plus tard !",
    "take": "1590849bf17b-9.wav",
    "heard": "Une réunion sur les réunions. A plus tard.",
@@ -3067,6 +3207,26 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "line",
+   "text": "Zéro, six, douze, quinze, trente, vingt, onze, neuf…",
+   "take": "3819aa1b271f-7.wav",
+   "heard": "0, 6, 12, 15, 30, 20, 11, 9",
+   "heard_ipa": "zeʁosisduzkɛ̃ztʁɑ̃tvɛ̃ɔ̃znəf",
+   "wrong": [
+    "œ>ə"
+   ],
+   "sounds": 0.021,
+   "per": 0.0,
+   "same": 0.81,
+   "closest": "david",
+   "voiced": 0.42,
+   "f0": 95,
+   "audio_s": 6.88,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
    "text": "« Pardon, madame, où est l'hôtel ? »",
    "take": "54d3e96c49f8-7.wav",
    "heard": "Pardon madame, où est l'hôtel ?",
@@ -3210,6 +3370,28 @@
    "voiced": 0.54,
    "f0": 100,
    "audio_s": 2.88,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "line",
+   "text": "…huit, sept, trois, quatre, cinq, deux, dix…",
+   "take": "3c042f967c9b-7.wav",
+   "heard": "8, 7, 3, 4, 5, 2, 10.",
+   "heard_ipa": "vitsɛttwakatsɛ̃kdødis",
+   "wrong": [
+    "y>v",
+    "ʁ>-",
+    "ʁ>-"
+   ],
+   "sounds": 0.136,
+   "per": 0.0,
+   "same": 0.78,
+   "closest": "david",
+   "voiced": 0.56,
+   "f0": 104,
+   "audio_s": 6.08,
    "rejected": []
   },
   {
@@ -16113,6 +16295,30 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "line",
+   "text": "Bonjour tout le monde ! Je suis le nouveau chef !",
+   "take": "d43eff16c229-7.wav",
+   "heard": "Bonjour tout le monde, je suis le nouveau chef.",
+   "heard_ipa": "bɑ̃ʒyʁtulmɑ̃dʒəsilənuvɔʃɛf",
+   "wrong": [
+    "3>2",
+    "u>y",
+    "3>2",
+    "y>-",
+    "o>ɔ"
+   ],
+   "sounds": 0.14,
+   "per": 0.0,
+   "same": 0.75,
+   "closest": "james",
+   "voiced": 0.81,
+   "f0": 121,
+   "audio_s": 3.2,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "line",
    "text": "Bonjour, asseyez-vous. Qu'est-ce que je peux faire pour vous ?",
    "take": "a3a3e0ca83b0-7.wav",
    "heard": "Bonjour, asseyez-vous. Qu'est-ce que je peux faire pour vous ?",
@@ -16175,6 +16381,42 @@
    "voiced": 0.87,
    "f0": 217,
    "audio_s": 2.88,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "line",
+   "text": "Bonjour, madame !",
+   "take": "c447ba714dbd-7.wav",
+   "heard": "Bonjour madame.",
+   "heard_ipa": "bɔ̃ʒuʁmadam",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.5,
+   "closest": "james",
+   "voiced": 1.0,
+   "f0": 214,
+   "audio_s": 2.08,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "line",
+   "text": "Bonjour, madame ! Je m'appelle Sam. Enchanté !",
+   "take": "fe799ac32d8c-7.wav",
+   "heard": "Bonjour madame, je m'appelle Sam, enchanté...",
+   "heard_ipa": "bɔ̃ʒuʁmadamʒəmapɛlsamɑ̃ʃɑ̃te",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.76,
+   "closest": "james",
+   "voiced": 0.72,
+   "f0": 156,
+   "audio_s": 3.68,
    "rejected": []
   },
   {
@@ -16557,6 +16799,26 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "line",
+   "text": "Cet ascenseur, ça ne marche pas !",
+   "take": "44160adbde5e-7.wav",
+   "heard": "Cet ascenseur, ça ne marche pas.",
+   "heard_ipa": "sɛtasɑ̃sœʁsanəmaʁʃəpa",
+   "wrong": [
+    "->ə"
+   ],
+   "sounds": 0.016,
+   "per": 0.0,
+   "same": 0.56,
+   "closest": "james",
+   "voiced": 0.42,
+   "f0": 111,
+   "audio_s": 2.88,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "line",
    "text": "Cool. Elle est sympa, la fête, non ?",
    "take": "a2ccdcb1ac5d-7.wav",
    "heard": "Cool ! Elle est sympa la fête, non ?",
@@ -16636,6 +16898,29 @@
    "voiced": 0.57,
    "f0": 129,
    "audio_s": 3.2,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "line",
+   "text": "Des œufs ? Il n'y en a plus !",
+   "take": "6c15505e8f2f-8.wav",
+   "heard": "Des œufs ? Il n'y en a plus.",
+   "heard_ipa": "dezəinjɑ̃naply",
+   "wrong": [
+    "y>-",
+    "f>ə",
+    "l>-",
+    "i>j"
+   ],
+   "sounds": 0.233,
+   "per": 0.0,
+   "same": 0.76,
+   "closest": "james",
+   "voiced": 0.89,
+   "f0": 156,
+   "audio_s": 2.4,
    "rejected": []
   },
   {
@@ -17746,6 +18031,28 @@
    "character": "james",
    "voice": "james.v1",
    "kind": "line",
+   "text": "Non, lundi, je suis pris. Plutôt mardi ?",
+   "take": "98dfbba39a71-7.wav",
+   "heard": "Non, lundi je suis pris. Plutôt mardi ?",
+   "heard_ipa": "nɑ̃lɑ̃diʒəsypʁiplytomaʁdi",
+   "wrong": [
+    "3>2",
+    "1>2",
+    "i>-"
+   ],
+   "sounds": 0.083,
+   "per": 0.0,
+   "same": 0.78,
+   "closest": "james",
+   "voiced": 0.7,
+   "f0": 114,
+   "audio_s": 3.68,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "line",
    "text": "Non, non ! Il parle. Mais il est timide.",
    "take": "2251eef03581-7.wav",
    "heard": "Non, non, il parle, mais il est timide.",
@@ -18032,6 +18339,49 @@
    "voiced": 0.81,
    "f0": 208,
    "audio_s": 1.12,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "line",
+   "text": "Pardon, madame ! Au revoir !",
+   "take": "652c552613e0-7.wav",
+   "heard": "— Pardon, madame. Au revoir.",
+   "heard_ipa": "paʁdɔ̃madamɔʁvwa",
+   "wrong": [
+    "o>ɔ",
+    "ə>-",
+    "ʁ>-"
+   ],
+   "sounds": 0.106,
+   "per": 0.0,
+   "same": 0.55,
+   "closest": "james",
+   "voiced": 0.83,
+   "f0": 166,
+   "audio_s": 2.4,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "line",
+   "text": "Pardon, madame, où est l'hôtel ?",
+   "take": "92a7b427a326-7.wav",
+   "heard": "Pardon, madame, où est l'hôtel ?",
+   "heard_ipa": "paʁdɔ̃madamwelotɛl",
+   "wrong": [
+    "u>w",
+    "ɛ>e"
+   ],
+   "sounds": 0.059,
+   "per": 0.0,
+   "same": 0.65,
+   "closest": "james",
+   "voiced": 0.85,
+   "f0": 126,
+   "audio_s": 2.72,
    "rejected": []
   },
   {
@@ -31101,6 +31451,29 @@
    "character": "lucas",
    "voice": "lucas.v1",
    "kind": "line",
+   "text": "J'aimerais un renseignement.",
+   "take": "12e2af528f33-7.wav",
+   "heard": "J'aimerais un renseignement.",
+   "heard_ipa": "ʒɛmʁɛɛ̃ʁɑ̃senjəmɑ̃",
+   "wrong": [
+    "z>-",
+    "ɛ>e",
+    "->n",
+    "ɲ>j"
+   ],
+   "sounds": 0.233,
+   "per": 0.0,
+   "same": 0.76,
+   "closest": "lucas",
+   "voiced": 0.78,
+   "f0": 253,
+   "audio_s": 2.24,
+   "rejected": []
+  },
+  {
+   "character": "lucas",
+   "voice": "lucas.v1",
+   "kind": "line",
    "text": "Oui ! Le cuisinier fait seulement des desserts !",
    "take": "41d48908cefe-7.wav",
    "heard": "Oui, le cuisinier fait seulement des desserts.",
@@ -31117,6 +31490,71 @@
    "voiced": 0.8,
    "f0": 284,
    "audio_s": 4.32,
+   "rejected": []
+  },
+  {
+   "character": "lucas",
+   "voice": "lucas.v1",
+   "kind": "line",
+   "text": "Où est mon chocolat ?",
+   "take": "e2de2834ccc8-7.wav",
+   "heard": "Où est mon chocolat ?",
+   "heard_ipa": "emoʃokola",
+   "wrong": [
+    "u>-",
+    "ɛ>e",
+    "3>o"
+   ],
+   "sounds": 0.25,
+   "per": 0.0,
+   "same": 0.76,
+   "closest": "lucas",
+   "voiced": 0.78,
+   "f0": 297,
+   "audio_s": 1.92,
+   "rejected": []
+  },
+  {
+   "character": "lucas",
+   "voice": "lucas.v1",
+   "kind": "line",
+   "text": "Pourriez-vous fermer la fenêtre ?",
+   "take": "83a66353d08b-7.wav",
+   "heard": "Pourriez-vous fermer la fenêtre ?",
+   "heard_ipa": "pujevufɛʁmelafənɛtʁ",
+   "wrong": [
+    "ʁ>-"
+   ],
+   "sounds": 0.05,
+   "per": 0.0,
+   "same": 0.72,
+   "closest": "lucas",
+   "voiced": 0.89,
+   "f0": 260,
+   "audio_s": 2.4,
+   "rejected": []
+  },
+  {
+   "character": "lucas",
+   "voice": "lucas.v1",
+   "kind": "line",
+   "text": "Ça vous dérangerait de manger maintenant ?",
+   "take": "8ebaba8a8d05-7.wav",
+   "heard": "Ça vous dérangerait de manger maintenant ?",
+   "heard_ipa": "savudeʁʒʁedəmɑ̃ʒemapnɑ̃",
+   "wrong": [
+    "2>-",
+    "ɛ>e",
+    "1>a",
+    "t>p"
+   ],
+   "sounds": 0.159,
+   "per": 0.0,
+   "same": 0.8,
+   "closest": "lucas",
+   "voiced": 0.99,
+   "f0": 294,
+   "audio_s": 2.4,
    "rejected": []
   },
   {
@@ -31182,6 +31620,29 @@
    "f0": 228,
    "audio_s": 3.84,
    "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "line",
+   "text": "Au café…",
+   "take": "37e796130a8e-7.wav",
+   "heard": "Au café",
+   "heard_ipa": "ukafi",
+   "wrong": [
+    "o>u",
+    "e>i"
+   ],
+   "sounds": 0.4,
+   "per": 0.0,
+   "same": 0.49,
+   "closest": "sarah",
+   "voiced": 0.7,
+   "f0": 243,
+   "audio_s": 1.44,
+   "rejected": [
+    "sounds"
+   ]
   },
   {
    "character": "sarah",
@@ -32594,6 +33055,26 @@
    "character": "sarah",
    "voice": "sarah.v1",
    "kind": "line",
+   "text": "Merci, Paul. Je suis très fatiguée !",
+   "take": "309864de0670-7.wav",
+   "heard": "Merci Paul, je suis très fatiguée.",
+   "heard_ipa": "mɛʁsipɔlʒəsytʁɛfatiɡe",
+   "wrong": [
+    "i>-"
+   ],
+   "sounds": 0.045,
+   "per": 0.0,
+   "same": 0.66,
+   "closest": "sarah",
+   "voiced": 0.65,
+   "f0": 233,
+   "audio_s": 3.04,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "line",
    "text": "Moi aussi, je suis fatigué… et je regarde !",
    "take": "b9affe870d3c-7.wav",
    "heard": "Moi aussi, je suis fatiguée et je regarde.",
@@ -33170,6 +33651,26 @@
    "character": "sarah",
    "voice": "sarah.v1",
    "kind": "line",
+   "text": "Paul, votre numéro de téléphone, s'il vous plaît !",
+   "take": "e3489924aa01-7.wav",
+   "heard": "Paul, votre numéro de téléphone, s'il vous plaît.",
+   "heard_ipa": "pɔlvɔtʁnymeʁodətelefɔnsilvuplɛ",
+   "wrong": [
+    "o>ɔ"
+   ],
+   "sounds": 0.017,
+   "per": 0.0,
+   "same": 0.8,
+   "closest": "sarah",
+   "voiced": 0.94,
+   "f0": 202,
+   "audio_s": 3.36,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "line",
    "text": "Plus grande que le père ?",
    "take": "7e75aa7c59e8-7.wav",
    "heard": "plus grande que le père,",
@@ -33442,6 +33943,30 @@
    "voiced": 0.87,
    "f0": 215,
    "audio_s": 1.6,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "line",
+   "text": "Tournez à gauche, puis à droite, puis tout droit…",
+   "take": "2d47aa0e042c-7.wav",
+   "heard": "Tournez à gauche, puis à droite, puis tout droit.",
+   "heard_ipa": "tyʁneaɡoʃpyjadʁwatpitudʁwa",
+   "wrong": [
+    "u>y",
+    "z>-",
+    "i>j",
+    "z>-",
+    "y>-"
+   ],
+   "sounds": 0.155,
+   "per": 0.0,
+   "same": 0.77,
+   "closest": "sarah",
+   "voiced": 0.71,
+   "f0": 199,
+   "audio_s": 3.36,
    "rejected": []
   },
   {
@@ -48670,6 +49195,28 @@
    "character": "tina",
    "voice": "tina.v1",
    "kind": "line",
+   "text": "David ! Tu te souviens de moi ?",
+   "take": "643ef17b06f3-7.wav",
+   "heard": "David, tu te souviens de moi ?",
+   "heard_ipa": "davidtitasuvjɛ̃ʁdəmwa",
+   "wrong": [
+    "y>i",
+    "ə>a",
+    "->ʁ"
+   ],
+   "sounds": 0.158,
+   "per": 0.0,
+   "same": 0.78,
+   "closest": "tina",
+   "voiced": 0.87,
+   "f0": 284,
+   "audio_s": 1.76,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "line",
    "text": "David est au restaurant. David ?",
    "take": "ff155f75b67d-7.wav",
    "heard": "David est au restaurant. David ?",
@@ -49491,6 +50038,24 @@
    "character": "tina",
    "voice": "tina.v1",
    "kind": "line",
+   "text": "Lundi à quatorze heures, ça vous va ?",
+   "take": "840c0e4b1514-7.wav",
+   "heard": "Lundi à 14h, ça vous va ?",
+   "heard_ipa": "lɛ̃diakatɔʁzœʁsavuva",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.82,
+   "closest": "tina",
+   "voiced": 0.68,
+   "f0": 272,
+   "audio_s": 2.56,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "line",
    "text": "Malheureusement, il est annulé à cause d'un problème technique.",
    "take": "959f1e34af8b-7.wav",
    "heard": "Malheureusement, il est annulé à cause d'un problème technique.",
@@ -49508,6 +50073,29 @@
    "voiced": 0.78,
    "f0": 229,
    "audio_s": 3.52,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "line",
+   "text": "Mardi, ce n'est pas possible. Jeudi à seize heures ?",
+   "take": "552bb4a3cca7-7.wav",
+   "heard": "Mardi, ce n'est pas possible. Jeudi, à 16h.",
+   "heard_ipa": "maʁdisənepaposiblʒədiasɛzɛʁ",
+   "wrong": [
+    "ɛ>e",
+    "ɔ>o",
+    "ø>ə",
+    "œ>ɛ"
+   ],
+   "sounds": 0.093,
+   "per": 0.0,
+   "same": 0.79,
+   "closest": "tina",
+   "voiced": 0.75,
+   "f0": 244,
+   "audio_s": 2.88,
    "rejected": []
   },
   {
@@ -49558,8 +50146,8 @@
    "voice": "tina.v1",
    "kind": "line",
    "text": "Merci, David ! Il faudra un manteau !",
-   "take": "de3c63ca96b1-7.wav",
-   "heard": "Merci David, il faudra un manteau.",
+   "take": "de3c63ca96b1-8.wav",
+   "heard": "Merci David. Il faudra un manteau ?",
    "heard_ipa": "mɛʁsidavidifodʁamɑ̃to",
    "wrong": [
     "l>-",
@@ -49567,11 +50155,11 @@
    ],
    "sounds": 0.091,
    "per": 0.0,
-   "same": 0.58,
+   "same": 0.57,
    "closest": "tina",
-   "voiced": 0.65,
-   "f0": 268,
-   "audio_s": 2.4,
+   "voiced": 0.83,
+   "f0": 228,
+   "audio_s": 3.68,
    "rejected": []
   },
   {
@@ -50063,6 +50651,27 @@
    "voiced": 0.85,
    "f0": 274,
    "audio_s": 2.56,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "line",
+   "text": "Pas de problème, David…",
+   "take": "fc9ac43eea37-7.wav",
+   "heard": "Pas de problème, David.",
+   "heard_ipa": "padpʁoblɛmdavid",
+   "wrong": [
+    "ə>-",
+    "ɔ>o"
+   ],
+   "sounds": 0.05,
+   "per": 0.0,
+   "same": 0.69,
+   "closest": "tina",
+   "voiced": 0.87,
+   "f0": 214,
+   "audio_s": 1.6,
    "rejected": []
   },
   {
@@ -50884,6 +51493,27 @@
    "character": "tina",
    "voice": "tina.v1",
    "kind": "line",
+   "text": "Une douzaine d'œufs, s'il vous plaît !",
+   "take": "411b592236e7-7.wav",
+   "heard": "Une douzaine d'œufs, s'il vous plaît.",
+   "heard_ipa": "ynduzɛndɔfsilvuplɛ",
+   "wrong": [
+    "e>-",
+    "y>ɔ"
+   ],
+   "sounds": 0.105,
+   "per": 0.0,
+   "same": 0.68,
+   "closest": "tina",
+   "voiced": 0.86,
+   "f0": 260,
+   "audio_s": 1.44,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "line",
    "text": "Une pièce d'identité et vos trois derniers bulletins de salaire.",
    "take": "3fd65a64cbbf-7.wav",
    "heard": "Une pièce d'identité et vos trois derniers bulletins de salaire.",
@@ -51153,6 +51783,29 @@
    "rejected": [
     "sounds"
    ]
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "line",
+   "text": "…voilà les maths pour demain !",
+   "take": "9a3a58ca570b-7.wav",
+   "heard": "Voilà les maths pour demain.",
+   "heard_ipa": "vwalalematpoʁdəma",
+   "wrong": [
+    "θ>-",
+    "s>t",
+    "u>o",
+    "1>a"
+   ],
+   "sounds": 0.222,
+   "per": 0.0,
+   "same": 0.73,
+   "closest": "tina",
+   "voiced": 0.87,
+   "f0": 225,
+   "audio_s": 1.44,
+   "rejected": []
   },
   {
    "character": "tina",

@@ -2,6 +2,7 @@
 fr.nw.l09:
   title: One hour in the lift
   headline: "One hour in the lift!"
+  roles: {man: "The man"}
   lines:
     l1: "Good evening! This is Kami News!"
     l2: "Good evening! Tonight, it's really funny."
@@ -12,7 +13,8 @@ fr.nw.l09:
     l7: "One hour? Really?"
     l8: "He doesn't press the button!"
     l9: "Finally, a woman presses the button."
-    l10: "And the man? \"This lift doesn't work!\""
+    l10: "And the man?"
+    l10q: "This lift doesn't work!"
     l11: "Good night, sir!"
     l12: "Me, tonight, I'm taking the stairs!"
   outro:
@@ -30,6 +32,7 @@ fr.v.appuyer-sur: {gloss: ["to press", "to push"], note: "Appuyer sur le bouton 
 fr.nw.l10:
   title: "A restaurant… without a cook!"
   headline: "A restaurant… without a cook!"
+  roles: {owner: "The owner", customer: "A customer", boy: "A boy"}
   lines:
     l1: "Good evening! This is Kami News."
     l2: "Tonight: a restaurant… without a cook!"
@@ -79,11 +82,13 @@ fr.v.parler: {gloss: ["to speak", "to talk"]}
 fr.nw.l11:
   title: "The new chef!"
   headline: "The new chef!"
+  roles: {hugo: "Hugo, the chef"}
   lines:
     l1: "Good evening! Kami News!"
     l2: "Good evening! Today, at the office, there's a new colleague."
     l3: "Welcome! What's his name?"
-    l4: "His name is Hugo. \"Hello everyone! I'm the new boss!\""
+    l4: "His name is Hugo."
+    l4q: "Hello everyone! I'm the new boss!"
     l5: "The new boss! And the team?"
     l6: "Everyone works very, very hard. No break!"
     l7: "And at noon?"
@@ -127,13 +132,14 @@ fr.nw.l12:
 fr.nw.l13:
   title: "A meeting about meetings"
   headline: "A meeting about meetings"
+  roles: {lea: "Léa", paul: "Paul"}
   lines:
     l1: "Good evening! Kami News!"
     l2: "Good evening! Today, at the office, Léa suggests a meeting."
-    l3: "\"Monday at two o'clock, does that suit you?\""
+    l3: "Monday at two o'clock, does that suit you?"
     l4: "And the team?"
-    l5: "Paul: \"No, on Monday I'm busy. Tuesday instead?\""
-    l6: "Hugo: \"Tuesday isn't possible. Thursday at four?\""
+    l5: "No, on Monday I'm busy. Tuesday instead?"
+    l6: "Tuesday isn't possible. Thursday at four?"
     l7: "And Thursday? Is everyone free?"
     l8: "Yes! Léa sends the invitation. And the agenda…"
     l9: "…\"There are too many meetings!\""
@@ -151,13 +157,14 @@ fr.nw.l13:
 fr.nw.l14:
   title: "An account, a bill… and an account again!"
   headline: "An account, a bill… and an account again!"
+  roles: {bank: "The bank", karim: "Karim"}
   lines:
     l1: "Good evening! Kami News!"
     l2: "Good evening! Today, Karim needs an account at the bank."
     l3: "An account? Very good!"
-    l4: "The bank: \"You need proof of address.\""
+    l4: "You need proof of address."
     l5: "And Karim?"
-    l6: "Karim: \"Is a bill all right?\""
+    l6: "Is a bill all right?"
     l7: "Yes. But for the bill, you need a bank account…"
     l8: "And for the account?"
     l9: "…you need proof of address!"

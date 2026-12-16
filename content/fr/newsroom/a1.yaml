@@ -4,20 +4,21 @@
   level: 1
   review: draft_ai
   emoji: "🗿"
-  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}]
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: sam, voice: m, guest: true}]
   vocab: [fr.v.bonjour, fr.v.madame, fr.v.monsieur, fr.v.je-m-appelle, fr.v.enchante, fr.v.pardon, fr.v.au-revoir, fr.v.merci, fr.v.a-bientot, fr.v.une-amie]
   new: []
   headline: "Bonjour, madame… ?"
   lines:
     - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
     - {id: l2, by: reporter, say: "Bonsoir ! Je m'appelle Sarah.", face: happy, gesture: wave}
-    - {id: l3, by: reporter, say: "Au café, Sam : « Bonjour, madame ! »", face: neutral, gesture: explain, show: "☕"}
+    - {id: l3, by: reporter, say: "Au café…", face: neutral, gesture: explain, show: "☕"}
+    - {id: l3q, by: sam, say: "Bonjour, madame !", face: neutral, gesture: talk}
     - {id: l4, by: anchor, say: "Et madame ?", face: thinking, gesture: think}
     - {id: l5, by: reporter, say: "Rien.", face: neutral, gesture: talk}
-    - {id: l6, by: reporter, say: "Sam : « Bonjour, madame ! Je m'appelle Sam. Enchanté ! »", face: encouraging, gesture: talk, show: "👋"}
+    - {id: l6, by: sam, say: "Bonjour, madame ! Je m'appelle Sam. Enchanté !", face: encouraging, gesture: talk, show: "👋"}
     - {id: l7, by: anchor, say: "Et madame ?", face: confused, gesture: think}
     - {id: l8, by: reporter, say: "Rien ! Madame, c'est…", face: surprised, gesture: explain, show: "🗿", gag: true, beat: 1.2}
-    - {id: l9, by: reporter, say: "Sam : « Pardon, madame ! Au revoir ! »", face: happy, gesture: talk, show: "🗿"}
+    - {id: l9, by: sam, say: "Pardon, madame ! Au revoir !", face: happy, gesture: talk, show: "🗿"}
     - {id: l10, by: anchor, say: "Merci, Sarah ! À bientôt !", face: happy, gesture: wave}
   outro:
     high: {by: anchor, say: "Merci beaucoup ! Bonne journée !"}
@@ -26,10 +27,10 @@
   challenge:
     - {type: meaning, word: fr.v.madame}
     - {type: write, word: fr.v.merci}
-    - {type: blank, line: l3, answer: Bonjour, options: [Merci, Pardon], word: fr.v.bonjour}
+    - {type: blank, line: l3q, answer: Bonjour, options: [Merci, Pardon], word: fr.v.bonjour}
     - {type: truefalse, id: q4, say: "Madame, c'est une amie de Sam.", answer: false}
     - {type: listen, line: l6, word: fr.v.je-m-appelle}
-    - {type: order, line: l9, word: fr.v.pardon, accept: ["Sam : « Pardon, madame ! Au revoir ! »"]}
+    - {type: order, line: l9, word: fr.v.pardon, accept: ["Pardon, madame ! Au revoir !"]}
     - {type: truefalse, id: q7, say: "Sam est au café.", answer: true}
     - {type: build, word: fr.v.enchante, tiles: [Bonjour, je, m'appelle, Sam, Enchanté, merci], accept: ["Bonjour, je m'appelle Sam.", "Bonjour, je m'appelle Sam. Enchanté !"]}
 
@@ -37,7 +38,7 @@
   level: 2
   review: draft_ai
   emoji: "📱"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: lea, voice: f, guest: true}, {id: paul, voice: m, guest: true}]
   vocab: [fr.v.le-numero, fr.v.le-telephone, fr.v.zero, fr.v.six, fr.v.douze, fr.v.quinze, fr.v.trente, fr.v.vingt, fr.v.fatigue]
   new: []
   headline: "Le numéro de Paul"
@@ -45,12 +46,12 @@
     - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
     - {id: l2, by: reporter, say: "Bonsoir ! Je m'appelle James.", face: happy, gesture: wave}
     - {id: l3, by: anchor, say: "James, aujourd'hui, à Lyon…", face: neutral, gesture: explain, show: "🏙️"}
-    - {id: l4, by: reporter, say: "Léa : « Paul, votre numéro de téléphone, s'il vous plaît ! »", face: neutral, gesture: talk, show: "📱"}
+    - {id: l4, by: lea, say: "Paul, votre numéro de téléphone, s'il vous plaît !", face: neutral, gesture: talk, show: "📱"}
     - {id: l5, by: anchor, say: "Et Paul ?", face: thinking, gesture: think}
-    - {id: l6, by: reporter, say: "Paul : « Zéro, six, douze, quinze, trente, vingt, onze, neuf… »", face: neutral, gesture: talk, show: "🔢"}
-    - {id: l7, by: reporter, say: "« …huit, sept, trois, quatre, cinq, deux, dix… »", face: surprised, gesture: explain, show: "🔢"}
+    - {id: l6, by: paul, say: "Zéro, six, douze, quinze, trente, vingt, onze, neuf…", face: neutral, gesture: talk, show: "🔢"}
+    - {id: l7, by: paul, say: "…huit, sept, trois, quatre, cinq, deux, dix…", face: surprised, gesture: explain, show: "🔢"}
     - {id: l8, by: anchor, say: "Et Léa ?", face: confused, gesture: think}
-    - {id: l9, by: reporter, say: "Léa : « Merci, Paul. Je suis très fatiguée ! »", face: surprised, gesture: explain, show: "😴", gag: true, beat: 1.2}
+    - {id: l9, by: lea, say: "Merci, Paul. Je suis très fatiguée !", face: surprised, gesture: explain, show: "😴", gag: true, beat: 1.2}
     - {id: l10, by: anchor, say: "Merci, James ! À bientôt !", face: happy, gesture: wave}
   outro:
     high: {by: anchor, say: "Très bien ! Merci beaucoup !"}
@@ -62,7 +63,7 @@
     - {type: blank, line: l9, answer: fatiguée, options: [anglais, grande], word: fr.v.fatigue}
     - {type: truefalse, id: q4, say: "C'est le numéro de Léa.", answer: false}
     - {type: listen, line: l4, word: fr.v.le-numero}
-    - {type: order, line: l9, word: fr.v.fatigue, accept: ["Léa : « Merci, Paul. Je suis très fatiguée ! »"]}
+    - {type: order, line: l9, word: fr.v.fatigue, accept: ["Merci, Paul. Je suis très fatiguée !"]}
     - {type: truefalse, id: q7, say: "Léa est fatiguée.", answer: true}
     - {type: build, word: fr.v.le-numero, tiles: [Votre, numéro, de, téléphone, "s'il", vous, plaît, adresse], accept: ["Votre numéro de téléphone, s'il vous plaît."]}
 
@@ -152,7 +153,7 @@
   level: 5
   review: draft_ai
   emoji: "🗺️"
-  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: man, voice: m, guest: true}, {id: lady, voice: f, guest: true}]
   vocab: [fr.v.l-hotel, fr.v.le-plan, fr.v.je-cherche, fr.v.ou, fr.v.a-gauche, fr.v.a-droite, fr.v.tout-droit, fr.v.tournez, fr.v.en-face-de, fr.v.loin, fr.v.pres]
   new: []
   headline: "Où est l'hôtel ?"
@@ -160,9 +161,9 @@
     - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
     - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, à Marseille…", face: happy, gesture: wave, show: "🌊"}
     - {id: l3, by: reporter, say: "Un monsieur cherche l'hôtel. Il a un plan.", face: neutral, gesture: explain, show: "🗺️"}
-    - {id: l4, by: reporter, say: "« Pardon, madame, où est l'hôtel ? »", face: neutral, gesture: talk}
+    - {id: l4, by: man, say: "Pardon, madame, où est l'hôtel ?", face: neutral, gesture: talk}
     - {id: l5, by: anchor, say: "Et madame ?", face: thinking, gesture: think}
-    - {id: l6, by: reporter, say: "« Tournez à gauche, puis à droite, puis tout droit… »", face: encouraging, gesture: explain, show: "↩️"}
+    - {id: l6, by: lady, say: "Tournez à gauche, puis à droite, puis tout droit…", face: encouraging, gesture: explain, show: "↩️"}
     - {id: l7, by: anchor, say: "Et l'hôtel ? C'est loin ?", face: confused, gesture: think}
     - {id: l8, by: reporter, say: "Non ! L'hôtel est en face… en face de monsieur !", face: surprised, gesture: explain, show: "🏨", gag: true, beat: 1.2}
     - {id: l9, by: anchor, say: "Très près ! Merci, madame !", face: happy, gesture: talk}

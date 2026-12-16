@@ -181,6 +181,8 @@ data class EpisodePack(
     val outro: Map<String, EpisodeLine>,
     val challenge: List<ChallengeItem>,
     val review: ReviewState,
+    /** Who a guest plays, in the learner's language ("The teacher"); presenters are shown by their own names. */
+    val roleNames: Map<String, String> = emptyMap(),
 )
 
 /** [face] and [gesture] name an expression and a pose of the cast; [show] is a picture on the studio screen; [gag] is the joke's line. */
@@ -320,6 +322,7 @@ object PackParser {
             id = id, level = e.getInt("level"), emoji = e.str("emoji"), title = e.str("title") ?: e.getString("headline"),
             headline = e.getString("headline"), headlineTr = e.str("headline_tr"),
             cast = e.optJSONArray("cast")?.objects().orEmpty().map { it.getString("id") },
+            roleNames = e.optJSONArray("cast")?.objects().orEmpty().mapNotNull { c -> c.str("name")?.let { c.getString("id") to it } }.toMap(),
             vocab = e.optJSONArray("vocab").strings(), new = e.optJSONArray("new").strings(),
             lines = e.getJSONArray("lines").objects().map { line(it.getString("id"), it) },
             outro = e.optJSONObject("outro").entries { k, o -> line(k, o) },
