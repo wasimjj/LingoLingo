@@ -183,8 +183,11 @@ internal const val SLOW = 0.65f
 /** Fastest default for lessons and Kami News, at Level 20: still a little slower than normal (the owner found 1.0 too fast). */
 internal const val TOP_SPEED = 0.85f
 
-/** Lesson audio speeds up with the course: [SLOW] at Level 1, [TOP_SPEED] at Level 20. "Slower" and "Normal speed" are always there. */
+/** Lesson audio speeds up with the course: [SLOW] at Level 1, [TOP_SPEED] at Level 20. The speaker plays this; "Slower" plays [slower] of it. */
 internal fun narrationSpeed(level: Int) = SLOW + (TOP_SPEED - SLOW) * (level - 1).coerceIn(0, 19) / 19f
+
+/** "Slower": always clearly slower than the speaker at this level, never below half speed. */
+internal fun slower(speed: Float) = (speed * 0.75f).coerceAtLeast(0.5f)
 
 /** One message in the tutor chat. */
 data class ChatLine(
@@ -680,16 +683,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * French being learned, words and sentences alike, in lessons, vocabulary and settings: slower by default (same pitch),
-     * less so as the learner's level rises ([narrationSpeed]); [normal] plays it at the usual speed, [slow] at [SLOW]. Not conversations or the tutor (see [say]).
+     * less so as the learner's level rises ([narrationSpeed]); [normal] plays it at the usual speed, [slow] at [slower] than the level's speed. Not conversations or the tutor (see [say]).
      */
     fun speak(text: String, normal: Boolean = false, slow: Boolean = false) =
-        play(voices.narration(text), text, if (normal) 1f else if (slow) SLOW else levelSpeed)
+        play(voices.narration(text), text, if (normal) 1f else if (slow) slower(levelSpeed) else levelSpeed)
 
     private val levelSpeed get() = narrationSpeed(position?.levelNumber ?: 1)
 
-    /** A Kami News line, in its presenter's voice, at the lesson speed of the learner's level, or [slow]. */
+    /** A Kami News line, in its presenter's voice, at the lesson speed of the learner's level, or [slow] ([slower]). */
     fun speakNews(episodeId: String, personId: String, text: String, slow: Boolean = false) =
-        play(voices.source(roles.castFor(episodeId, personId), text), text, if (slow) SLOW else levelSpeed)
+        play(voices.source(roles.castFor(episodeId, personId), text), text, if (slow) slower(levelSpeed) else levelSpeed)
 
     /** False only if neither a recording nor the phone can say it. */
     fun canSay(text: String) = speaker.canSpeak || voices.narration(text) is VoiceSource.Clip

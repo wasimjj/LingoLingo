@@ -202,7 +202,6 @@ private fun Sound(vm: AppViewModel, text: String) {
     else SoftRow(gap = Spacing.s) {
         SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, text), { vm.speak(text) })
         QuietButton(stringResource(R.string.vocab_slower), { vm.speak(text, slow = true) })
-        QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(text, normal = true) })
         Spacer(Modifier.weight(1f))
         Narrator(vm, text)
     }
@@ -229,7 +228,6 @@ private fun ListenPrompt(vm: AppViewModel, text: String, revealed: Boolean) {
         else SoftRow {
             SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_play_sentence), { vm.speak(text) }, size = 72.dp, filled = true)
             QuietButton(stringResource(R.string.vocab_slower), { vm.speak(text, slow = true) }, Modifier.weight(1f))
-            QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(text, normal = true) }, Modifier.weight(1f))
             Narrator(vm, text, 40.dp)
         }
         // Always there, so the tiles below stay where they are when the text appears.
