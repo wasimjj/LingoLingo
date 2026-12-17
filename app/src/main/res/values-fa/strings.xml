@@ -360,7 +360,6 @@
     <string name="reward_unit_complete">«%1$s» کامل شد</string>
     <string name="reward_next">بعدی: %1$s</string>
     <string name="reward_next_test">بعدی: آزمون سطح</string>
-    <string name="reward_milestones">دستاوردهای تازه</string>
     <string name="result_accuracy">دقت</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">مجموع: %1$d XP</string>
@@ -380,10 +379,6 @@
     <string name="boost_title_short">تقویت XP</string>
     <string name="result_come_back">فردا برگردید تا ادامه دهید.</string>
     <string name="result_pass_mark">برای قبولی %1$d%% لازم است. سطح را مرور کنید و دوباره امتحان کنید — محدودیتی نیست.</string>
-    <plurals name="result_new_achievements">
-        <item quantity="one">🏅 دستاورد تازه!</item>
-        <item quantity="other">🏅 دستاورد تازه!</item>
-    </plurals>
     <plurals name="result_show_mistakes">
         <item quantity="one">دیدن %1$d اشتباه</item>
         <item quantity="other">دیدن %1$d اشتباه</item>
@@ -754,4 +749,29 @@
     <string name="profile_current_tag">فعلی</string>
     <string name="a11y_achieved">به دست آمده</string>
     <string name="a11y_not_yet">هنوز به دست نیامده</string>
+    <!-- Unlocks and the weekly leaderboard -->
+    <string name="unlock_achievement">دستاورد باز شد!</string>
+    <string name="unlock_item">مورد تازه باز شد</string>
+    <string name="unlock_boost">تقویت XP باز شد</string>
+    <string name="unlock_running">در حال اجرا</string>
+    <string name="ach_new">تازه</string>
+    <string name="board_title">رده‌بندی هفته</string>
+    <string name="board_body">XP این هفته شرکت‌کنندگان</string>
+    <string name="board_join_body">XP این هفته خود را با زبان‌آموزان دیگر مقایسه کنید. اگر شرکت کنید، آن‌ها فقط نام شما (%1$s) و XP این هفته شما را می‌بینند. هر زمان می‌توانید خارج شوید.</string>
+    <string name="board_join">شرکت</string>
+    <string name="board_leave">خروج از رده‌بندی</string>
+    <string name="board_sign_in">برای دیدن رده‌بندی وارد شوید. درس‌ها بدون حساب هم کار می‌کنند.</string>
+    <string name="board_you">شما</string>
+    <string name="board_xp" tools:ignore="PluralsCandidate">%1$d XP</string>
+    <string name="board_next" tools:ignore="PluralsCandidate">%1$d XP تا رتبه %2$d</string>
+    <string name="board_first">شما در رتبه اول هستید</string>
+    <string name="board_row" tools:ignore="PluralsCandidate">رتبه %1$d، %2$s، %3$d XP</string>
+    <plurals name="rank_up">
+        <item quantity="one">%1$d رتبه بالاتر</item>
+        <item quantity="other">%1$d رتبه بالاتر</item>
+    </plurals>
+    <plurals name="rank_down">
+        <item quantity="one">%1$d رتبه پایین‌تر</item>
+        <item quantity="other">%1$d رتبه پایین‌تر</item>
+    </plurals>
 </resources>

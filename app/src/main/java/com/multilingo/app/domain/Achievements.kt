@@ -25,6 +25,9 @@ data class Achievement(val id: String, val tier: AchievementTier, val target: In
     fun unlocked(s: LearnerStats): Boolean = measure(s) >= target
 }
 
+/** [NEW]: unlocked, and not yet seen in the list of achievements. */
+enum class AchievementState { LOCKED, IN_PROGRESS, NEW, UNLOCKED }
+
 object Achievements {
     val all: List<Achievement> = listOf(
         Achievement("first_lesson", AchievementTier.BRONZE, 1) { it.lessonsCompleted },
@@ -46,6 +49,12 @@ object Achievements {
         Achievement("tutor_1", AchievementTier.BRONZE, 1) { it.tutorConversations },
         Achievement("speaker_20", AchievementTier.SILVER, 20) { it.speakingExercises },
     )
+
+    fun state(a: Achievement, stats: LearnerStats, unlocked: Set<String>, new: Collection<String>): AchievementState = when {
+        a.id in unlocked -> if (a.id in new) AchievementState.NEW else AchievementState.UNLOCKED
+        a.progress(stats) > 0 -> AchievementState.IN_PROGRESS
+        else -> AchievementState.LOCKED
+    }
 
     fun byId(id: String) = all.firstOrNull { it.id == id }
 

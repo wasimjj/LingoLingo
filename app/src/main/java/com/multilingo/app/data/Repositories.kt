@@ -37,6 +37,11 @@ class ProfileStore(context: Context) {
     fun tipSeen(tip: String) = prefs.getBoolean("tip_$tip", false)
     fun markTip(tip: String) = prefs.edit { putBoolean("tip_$tip", true) }
 
+    /** Where the learner stood when they last looked at the weekly board; null when they are not on it. */
+    var boardSeen: com.multilingo.app.domain.BoardSeen?
+        get() = com.multilingo.app.domain.BoardSeen.parse(prefs.getString("board_seen", null))
+        set(v) = prefs.edit { putString("board_seen", v?.toString()) }
+
     private companion object {
         const val KEY = "profile_v1"
     }

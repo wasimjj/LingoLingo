@@ -16,6 +16,8 @@ android {
         versionName = "1.1.0"
         // Release builds ship with online features switched off until a production URL exists.
         buildConfigField("String", "API_BASE_URL", "\"\"")
+        // The QA menu (Me → QA menu): only in the separate QA app, debug or release.
+        buildConfigField("boolean", "QA", project.hasProperty("qaApp").toString())
     }
 
     buildTypes {

@@ -45,6 +45,7 @@ import com.multilingo.app.ui.Routes
 import com.multilingo.app.ui.characters.Buddy
 import com.multilingo.app.ui.characters.BuddyAnim
 import com.multilingo.app.ui.components.LazyScreen
+import com.multilingo.app.ui.components.popIn
 import com.multilingo.app.ui.learn.LessonRow
 import com.multilingo.app.ui.learn.Marker
 import com.multilingo.app.ui.learn.Segments
@@ -110,8 +111,12 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
         // The unit line, then rows of about 56 dp: this is the middle of row k inside its unit.
         val row = with(density) { (40.dp + 56.dp * k + 28.dp).toPx() } - h * .45f
         val seen = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == item }
-        if (first || reduce || seen == null) { list.scrollToItem(item); list.scrollBy(row) }
-        else { list.animateScrollBy(seen.offset + row, tween(Motion.EMPHASIS, easing = Motion.Enter)); pulse = current }
+        if (first || reduce) { list.scrollToItem(item); list.scrollBy(row) }
+        else {
+            // Off screen (a new level, or the learner had scrolled away): it glides there too, so nobody has to search for what opened.
+            if (seen == null) list.animateScrollToItem(item, row.toInt()) else list.animateScrollBy(seen.offset + row, tween(Motion.EMPHASIS, easing = Motion.Enter))
+            pulse = current
+        }
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -129,7 +134,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
         }
         item(key = "goal") { GoalRow(vm) { go(Routes.GOAL) } }
         map.levels.forEach { l ->
-            item(key = "level-${l.number}") { LevelHeader(l) { go(Routes.level(l.number)) } }
+            item(key = "level-${l.number}") { LevelHeader(l, pulse != null && pulse == l.units.firstOrNull()?.unit?.lessons?.firstOrNull()?.id) { go(Routes.level(l.number)) } }
             l.units.forEachIndexed { ui, u ->
                 item(key = "unit-${u.unit.id}") {
                     Column(Modifier.padding(start = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -151,14 +156,14 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     }
 }
 
-/** A level on the path: its marker, title and where it stands. Tapping opens its details (grammar, outcomes, talks). */
+/** A level on the path: its marker, title and where it stands. Tapping opens its details (grammar, outcomes, talks). [pulse]: just opened, so its marker bounces once. */
 @Composable
-private fun LevelHeader(l: LevelView, onOpen: () -> Unit) {
+private fun LevelHeader(l: LevelView, pulse: Boolean, onOpen: () -> Unit) {
     val c = LocalSoft.current
     val later = l.status == StepStatus.LOCKED || l.status == StepStatus.NEXT
     SoftRow(Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.small)).clickable(role = Role.Button, onClick = onOpen)
         .heightIn(min = 48.dp).padding(top = Spacing.s), Spacing.m) {
-        l.status.Marker(l.number, l.progress)
+        Box(if (pulse) Modifier.popIn() else Modifier) { l.status.Marker(l.number, l.progress) }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(R.string.reward_level, l.number, l.level.title), Modifier.semantics { heading() }, style = SoftType.heading,
                 color = if (later) c.muted else c.text)

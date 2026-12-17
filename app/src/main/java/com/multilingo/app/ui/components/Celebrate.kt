@@ -30,10 +30,6 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import com.multilingo.app.R
-import android.os.Build
-import android.view.HapticFeedbackConstants
-import androidx.compose.ui.platform.LocalView
-import com.multilingo.app.ui.theme.LocalHapticsEnabled
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.LocalSoft
 import kotlin.math.PI
@@ -104,18 +100,5 @@ fun GrowingFlame(tint: Color, modifier: Modifier = Modifier, fill: Brush? = null
             rotationZ = (flicker - .5f) * 4f
             if (fill != null) compositingStrategy = CompositingStrategy.Offscreen
         }.then(if (fill != null) Modifier.drawWithContent { drawContent(); drawRect(fill, blendMode = BlendMode.SrcAtop) } else Modifier), tint = tint)
-    }
-}
-
-/**
- * One very light tick for a reward moment (Sparks landing, a lesson or the day's streak done), never for an ordinary tap or answer.
- * Off with the app's haptics setting; the phone's own touch-feedback setting applies too. A single tick, so it cannot overlap audio.
- */
-@Composable
-fun rewardHaptic(): () -> Unit {
-    val view = LocalView.current
-    val on = LocalHapticsEnabled.current
-    return remember(view, on) {
-        { if (on) view.performHapticFeedback(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.CLOCK_TICK) }
     }
 }

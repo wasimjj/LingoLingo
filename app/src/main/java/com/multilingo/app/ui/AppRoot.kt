@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import com.multilingo.app.i18n.resolve
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -52,6 +53,7 @@ import com.multilingo.app.ui.lesson.WordSheet
 import com.multilingo.app.ui.home.SparksScreen
 import com.multilingo.app.ui.lesson.LessonScreen
 import com.multilingo.app.ui.lesson.ResultScreen
+import com.multilingo.app.ui.me.LeaderboardScreen
 import com.multilingo.app.ui.me.MeScreen
 import com.multilingo.app.ui.me.ProfileScreen
 import com.multilingo.app.ui.me.ProgressScreen
@@ -82,6 +84,8 @@ object Routes {
     const val SPARKS = "sparks"
     const val SOUNDS = "sounds"
     const val NEWS = "news/{id}"
+    const val QA = "qa"
+    const val LEADERBOARD = "leaderboard"
     fun level(n: Int) = "level/$n"
     fun vocab(id: String) = "vocab/$id"
     fun scenario(id: String) = "scenario/$id"
@@ -134,6 +138,9 @@ private fun MainNav(vm: AppViewModel) {
     val startSession: (Boolean) -> Unit = { started -> if (started) nav.navigate(Routes.SESSION) { launchSingleTop = true } }
 
     WordSheet(vm)
+    vm.unlocks.firstOrNull()?.let { u -> key(u, vm.unlocks.size) {
+        UnlockDialog(u, vm::unlockSeen, (u as? Unlock.Theme)?.let { t -> { vm.unlockSeen(); vm.startBonus(t.level, startSession) } })
+    } }
     val rail = showBar && com.multilingo.app.ui.components.shortScreen()
     Scaffold(bottomBar = {
         if (showBar && !rail) NavigationBar {
@@ -207,9 +214,11 @@ private fun MainNav(vm: AppViewModel) {
             composable(Routes.ME) { MeScreen(vm, go) }
             composable(Routes.PROGRESS) { ProgressScreen(vm, onBack = back) }
             composable(Routes.PROFILE) { ProfileScreen(vm, onBack = back) }
+            composable(Routes.LEADERBOARD) { LeaderboardScreen(vm, onBack = back, go = go) }
             composable(Routes.GOAL) { DailyGoalScreen(vm, onBack = back, go = go, startSession = startSession) }
             composable(Routes.SETTINGS) { SettingsScreen(vm, onBack = back) }
             composable(Routes.SPARKS) { SparksScreen(vm, onBack = back, startSession = startSession) }
+            if (com.multilingo.app.BuildConfig.QA) composable(Routes.QA) { com.multilingo.app.ui.qa.QaMenu(vm, onBack = back, startSession = startSession) }
             composable(Routes.SOUNDS) { com.multilingo.app.ui.learn.SoundsScreen(vm, onBack = back) }
             composable(Routes.NEWS) { e -> com.multilingo.app.ui.newsroom.NewsroomScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back,
                 onVocab = { go(Routes.vocab(it)) }, startSession = startSession) }

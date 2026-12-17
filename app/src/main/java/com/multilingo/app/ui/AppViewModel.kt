@@ -40,6 +40,9 @@ import com.multilingo.app.domain.Xp
 import com.multilingo.app.domain.Sparks
 import com.multilingo.app.domain.TimeGoal
 import com.multilingo.app.domain.GoalPlan
+import com.multilingo.app.domain.Board
+import com.multilingo.app.domain.BoardRow
+import com.multilingo.app.domain.BoardSeen
 import com.multilingo.app.domain.Boosts
 import com.multilingo.app.domain.BoostState
 import com.multilingo.app.domain.Boost
@@ -476,9 +479,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun boostState(now: Long = steadyNow()): BoostState = Boosts.at(progress.boosts, now)
 
     fun canBuyFreeze() = streakState.freezes < StreakCalculator.MAX_FREEZES && sparks >= Sparks.FREEZE
-    fun buyFreeze(): Boolean = (canBuyFreeze() && c.repo.spendSparks(Sparks.FREEZE, "freeze")).also { if (it) refresh() }
+    fun buyFreeze(): Boolean = (canBuyFreeze() && c.repo.spendSparks(Sparks.FREEZE, "freeze")).also { if (it) { refresh(); unlocks += Unlock.Freeze(c.repo.streak().freezes) } }
     fun ownsTheme(level: Int) = level in progress.themes
-    fun buyTheme(level: Int): Boolean = active?.let { a -> !ownsTheme(level) && c.repo.spendSparks(Sparks.THEME, "theme|${a.course.id}|$level") }.also { if (it == true) refresh() } == true
+    fun buyTheme(level: Int): Boolean = active?.let { a -> !ownsTheme(level) && c.repo.spendSparks(Sparks.THEME, "theme|${a.course.id}|$level") }.also { if (it == true) {
+        refresh()
+        unlocks += Unlock.Theme(level, active?.levels?.firstOrNull { l -> l.ordinal == level }?.title.orEmpty())
+    } } == true
+
+    /** Shown one at a time over the current screen (see UnlockDialog). Everything in it is already saved: showing it, or not, changes nothing. */
+    val unlocks = mutableStateListOf<Unlock>()
+    fun unlockSeen() { unlocks.removeFirstOrNull() }
+    /** The boosts with these [keys] as stored; the newest one [waits] if another is running. */
+    private fun boosters(keys: List<String>, waits: Boolean): List<Unlock.Booster> = c.repo.boosts().filter { it.id in keys }
+        .map { Unlock.Booster(it.mult, it.minutes, it.source, waits && it.id == keys.last()) }
+    fun boostersOf(s: ResultSummary): List<Unlock.Booster> = if (s.boostsEarned.isEmpty()) emptyList() else boosters(s.boostsEarned, s.boostWaits)
+
+    /** Unlocked since the list of achievements was last opened on this phone. */
+    fun newAchievements(): ArrayList<String> = unlockedAchievements().filterTo(ArrayList()) { c.profiles.tipSeen("new|$it") && !c.profiles.tipSeen("viewed|$it") }
+    fun achievementsViewed(ids: List<String>) = ids.forEach { c.profiles.markTip("viewed|$it") }
 
     /** What a lesson's first completion pays at least: the exercise bonus is only known at the end. */
     fun lessonXpAtLeast(l: com.multilingo.app.data.LessonPack, level: Int): Int =
@@ -499,7 +517,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** The boost starts now, the moment it is claimed. */
     fun claimOffer() {
         val o = pendingOffer() ?: return
-        c.repo.addBoost("offer|${o.at}", o.mult, o.minutes, "offer", steadyNow(save = true))
+        val now = steadyNow(save = true)
+        val key = "offer|${o.at}"
+        if (c.repo.addBoost(key, o.mult, o.minutes, "offer", now)) unlocks += boosters(listOf(key), Boosts.at(c.repo.boosts(), now).waiting.any { it.boost.id == key })
         c.profiles.saveOffers(c.profiles.offers().map { if (it.at == o.at) it.copy(claimed = true) else it })
         offersTick++
         refresh()
@@ -594,7 +614,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 }?.takeIf { !it.second.isFinished && active === a }
             } finally { starting = false }
             if (s != null) {
-                if (s.first.act != Activity.MistakePractice) lastResult = null // practice returns to the result
+                if (s.first.act != Activity.MistakePractice) { lastResult = null; rankUp = null } // practice returns to the result
                 activity = s.first.act
                 session = s.second
                 sessionTick++
@@ -623,6 +643,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val done = c.repo.parts(a.course.id, lessonId, parts.size)
             val at = parts.indices.firstOrNull { it !in done } ?: parts.lastIndex
             Plan(Activity.Lesson(level, lessonId, lesson.kind, parts[at], parts.size), SessionKind.LESSON, lessonId, gen.forLesson(lesson, o.copy(level = level), parts, at))
+        }
+    }
+
+    /** QA menu only: marks lessons and level tests done without playing them. */
+    fun qaComplete(lessons: List<String>, tests: List<Int>) {
+        if (!com.multilingo.app.BuildConfig.QA) return
+        val course = active?.course?.id ?: return
+        viewModelScope.launch {
+            withContext(NonCancellable + Dispatchers.Default) { c.records.batch { c.repo.markDone(course, lessons, tests) } }
+            refresh()
         }
     }
 
@@ -835,7 +865,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val streakAfter = c.repo.streak()
         // A lesson part that is not the last earns no Sparks: achievements reached meanwhile unlock, and pay, with the whole lesson.
         val newAch = if (act is Activity.Lesson && lessonDone == null) emptyList() else Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements())
-        newAch.forEach { c.repo.unlockAchievement(it.id) }
+        newAch.forEach { c.repo.unlockAchievement(it.id); c.profiles.markTip("new|${it.id}") }
         val stateAfter = c.repo.courseState(course)
         val prog = Progression(a.levels)
         val courseDone = prog.next(stateAfter) == NextStep.CourseComplete && prog.next(stateBefore) != NextStep.CourseComplete
@@ -908,8 +938,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val a = active ?: return
         val sc = scenario?.scenario ?: return
         viewModelScope.launch {
-            withContext(NonCancellable + Dispatchers.Default) {
-                c.records.batch {
+            val won = withContext(NonCancellable + Dispatchers.Default) {
+                val won = c.records.batch {
                     val previous = c.repo.scenarios(a.course.id)[sc.id]?.best
                     val now = steadyNow(save = true)
                     val millisBefore = c.repo.timeOn(today)
@@ -921,12 +951,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     val mult = if (previous == null || percent > previous) Boosts.at(c.repo.boosts(), now).multiplier else 1
                     c.repo.addXp(a.course.id, base * mult, Activity.SCENARIO, base = base, mult = mult)
                     val newAch = Achievements.newlyUnlocked(c.repo.stats(), c.repo.achievements())
-                    newAch.forEach { c.repo.unlockAchievement(it.id) }
-                    reward(c.repo, a.course.id, a.levels, today, null, now, millisBefore, before, before, null, false, newAch, c.repo.streak().current, null)
+                    newAch.forEach { c.repo.unlockAchievement(it.id); c.profiles.markTip("new|${it.id}") }
+                    val earned = reward(c.repo, a.course.id, a.levels, today, null, now, millisBefore, before, before, null, false, newAch, c.repo.streak().current, null)
+                    (if (earned.boosts.isEmpty()) emptyList() else boosters(earned.boosts, earned.waits)) + newAch.sortedByDescending { it.tier }.map { Unlock.Badge(it.id) }
                 }
                 c.records.flush()
+                won
             }
             refresh()
+            unlocks += won
             if (c.api.session != null) syncNow(quiet = true)
         }
     }
@@ -1026,6 +1059,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { c.api.logout() }
         c.records.setCursor(0)
         c.tokens.lastSyncedAt = 0
+        board = null; rankUp = null; c.profiles.boardSeen = null
         account = account.copy(email = null, message = UiText.res(R.string.account_signed_out), lastSyncedAt = 0)
     }
 
@@ -1048,14 +1082,58 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     if (r.pulled > 0) profile = withContext(Dispatchers.IO) { readProfile() }
                     refresh()
                     account = account.copy(busy = false, lastSyncedAt = now, syncError = null, message = if (quiet) account.message else UiText.res(R.string.account_synced))
+                    if (boardOpened || c.profiles.boardSeen != null) loadBoard() // the XP is on the server now, so the ranking has it
                 }
                 is RecordSyncResult.Failed -> {
                     val out = c.api.session == null
                     account = account.copy(busy = false, email = if (out) null else account.email, syncError = r.message,
                         message = if (quiet && !out) account.message else r.message)
+                    boardError = r.message
                 }
             }
             syncing = false
+        }
+    }
+
+    // --- weekly leaderboard ---------------------------------------------------------------------------
+
+    /** The ranking as the server last sent it; null until it has. */
+    var board by mutableStateOf<Board?>(null)
+        private set
+    var boardError by mutableStateOf<UiText?>(null)
+        private set
+    /** Old and new place, when the session just finished moved the learner up this week. */
+    var rankUp by mutableStateOf<Pair<Int, Int>?>(null)
+        private set
+    private var boardOpened = false
+    /** The name the others see: the one the account was created with. */
+    val boardName: String get() = c.api.session?.profileName.orEmpty()
+    fun boardSeen(): BoardSeen? = c.profiles.boardSeen
+    fun boardShown(me: BoardRow) { c.profiles.boardSeen = BoardSeen(me.id, me.rank, me.xp) }
+
+    /** Sends new XP first, then asks for the ranking (see [syncNow]). */
+    fun openBoard() {
+        if (c.api.session == null) return
+        boardOpened = true
+        boardError = null
+        syncNow(quiet = true)
+    }
+
+    fun joinBoard(on: Boolean) {
+        viewModelScope.launch { loadBoard(on); if (!on && board?.joined == false) c.profiles.boardSeen = null }
+    }
+
+    private suspend fun loadBoard(join: Boolean? = null) {
+        when (val r = c.api.board(join)) {
+            is ApiResult.Ok -> {
+                val old = board?.me
+                val me = r.value.me
+                if (old != null && me != null && old.id == me.id && me.rank < old.rank) rankUp = old.rank to me.rank
+                board = r.value
+                boardError = null
+            }
+            is ApiResult.Failure -> boardError = r.message
+            is ApiResult.Offline -> boardError = r.message
         }
     }
 

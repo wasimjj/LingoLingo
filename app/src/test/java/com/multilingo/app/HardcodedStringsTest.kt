@@ -11,7 +11,7 @@ import java.io.File
  * baseline is zero, so any new English literal in a UI parameter or a user-facing message fails the build.
  *
  * Not counted: course content (it comes from the content packs), the characters' proper names, internal
- * codes and identifiers, and comments.
+ * codes and identifiers, comments, and the QA menu, which only the QA app has.
  */
 class HardcodedStringsTest {
     companion object {
@@ -30,7 +30,7 @@ class HardcodedStringsTest {
         private fun isComment(line: String) = line.trimStart().let { it.startsWith("*") || it.startsWith("//") || it.startsWith("/*") }
 
         fun scan(root: File): Map<String, Int> = root.walkTopDown()
-            .filter { it.isFile && it.extension == "kt" }
+            .filter { it.isFile && it.extension == "kt" && it.name != "QaMenu.kt" }
             .associate { f ->
                 f.relativeTo(root).invariantSeparatorsPath.removePrefix("com/multilingo/app/") to f.readLines()
                     .filterNot(::isComment)

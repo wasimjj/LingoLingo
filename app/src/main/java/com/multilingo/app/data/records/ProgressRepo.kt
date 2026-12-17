@@ -1,5 +1,6 @@
 package com.multilingo.app.data.records
 
+import com.multilingo.app.domain.Achievements
 import com.multilingo.app.domain.Boost
 import com.multilingo.app.domain.CourseState
 import com.multilingo.app.domain.GoalPlan
@@ -102,6 +103,17 @@ class ProgressRepo(
         val key = "$courseId|$level"
         val best = maxOf(store.get("level_test", key)?.data?.optInt("best") ?: 0, accuracy)
         write("level_test", key, JSONObject().put("passed", true).put("best", best))
+    }
+
+    /**
+     * Test data for the QA menu: lessons and level tests done without XP. What is already done keeps its record. Achievements this
+     * reaches are unlocked at once, so the next real lesson does not show and pay them all.
+     */
+    fun markDone(courseId: String, lessons: List<String>, tests: List<Int>) {
+        val state = courseState(courseId)
+        lessons.filter { it !in state.completedLessons }.forEach { completeLesson(courseId, it, 90) }
+        tests.filter { it !in state.passedLevelTests }.forEach { passLevelTest(courseId, it, 90) }
+        Achievements.newlyUnlocked(stats(), achievements()).forEach { unlockAchievement(it.id) }
     }
 
     /** XP is an append-only event log; each award has a unique key. */

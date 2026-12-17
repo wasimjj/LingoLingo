@@ -45,8 +45,13 @@ class RewardPagesTest {
         assertEquals(1, rewardPages(after(setOf("a", "b", "c"), setOf("a", "b", "c"), setOf(1)).copy(levelTestPassed = true, sparks = 50), levels).count { it == RewardPage.SPARKS })
     }
     @Test fun aFailedTestShowsNoProgressPage() = assertEquals(listOf(RESULT), rewardPages(base.copy(level = 1, levelTestPassed = false), levels))
-    @Test fun goalAndAchievementsShareTheLastPage() = assertEquals(listOf(RESULT, UNIT, RewardPage.FIRE, RewardPage.STREAK, FINISH),
-        rewardPages(after(setOf("a"), setOf("a", "b")).copy(goalJustReached = true, streakExtended = true, achievements = listOf("first_lesson")), levels))
+    @Test fun aBoostAndAchievementsEachGetOneUnlockPageBeforeTheGoal() = assertEquals(
+        listOf(RESULT, UNIT, RewardPage.FIRE, RewardPage.STREAK, RewardPage.BOOST, RewardPage.ACHIEVEMENT, FINISH),
+        rewardPages(after(setOf("a"), setOf("a", "b")).copy(goalJustReached = true, streakExtended = true, boostsEarned = listOf("goal|x", "perfect|3"),
+            achievements = listOf("first_lesson", "perfect_1")), levels))
+    /** An unlock page carries the next lesson's card itself, so it costs no extra tap. */
+    @Test fun anUnlockPageCarriesTheNextLesson() = assertEquals(listOf(RESULT, RewardPage.ACHIEVEMENT),
+        rewardPages(after(emptySet(), setOf("a")).copy(achievements = listOf("first_lesson")), levels, hasNext = true))
     /** The streak page comes once a day, with the first whole lesson; a part or a later lesson that day does not show it. */
     @Test fun streakPageOnlyWhenTheDayIsNewlyDone() {
         val base = after(setOf("a"), setOf("a"))
@@ -81,6 +86,7 @@ class CelebrationTest {
         assertEquals(0, com.multilingo.app.ui.lesson.confetti(acc(100), FINISH))
         assertEquals(40, com.multilingo.app.ui.lesson.confetti(acc(100).copy(goalJustReached = true), FINISH))
         assertEquals(60, com.multilingo.app.ui.lesson.confetti(base, UNIT))
+        assertEquals(0, com.multilingo.app.ui.lesson.confetti(base.copy(achievements = listOf("first_lesson")), RewardPage.ACHIEVEMENT))
         assertEquals(listOf(45, 120, 120), listOf(3, 7, 30).map { com.multilingo.app.ui.lesson.confetti(base.copy(streak = it), RewardPage.STREAK) })
     }
 

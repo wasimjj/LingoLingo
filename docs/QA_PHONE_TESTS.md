@@ -3,6 +3,21 @@
 Phone: the owner's DOOGEE N55 Pro, **QA app only** ("MultiLingo QA", package com.multilingo.app.qa), debug build.
 A result is written here only after the test was done on the phone. "Not run" means not done yet.
 
+## QA menu (QA app only)
+
+**Me → QA menu.** Builds made with `-PqaApp` have it, debug and release; the real app does not.
+
+- Filter by type (Learn, Listening, Speaking, Review, Checkpoint, Level test) and by level.
+- Tap a lesson or test to open it, even when the course still locks it. Finishing it counts as usual.
+- **Mark done**, **Complete unit** and **Complete 1–N** finish lessons without playing them: no XP, no Sparks, no streak day.
+  There is no undo, only the full reset in Settings.
+- **Reward previews** plays every unlock, the level-up, both leaderboard movements and each haptic with sample data. Nothing is saved.
+- **Sample leaderboard** (inside Reward previews) works without a server: made-up learners, buttons to earn XP, let two others pass you, or reset. It keeps its own state in a QA-only file, so leaving and coming back must not replay a movement. Your real progress is not touched.
+  To feel the haptics, the phone's own vibration and touch feedback must be on (Android Settings → Sound & vibration).
+
+To try the real leaderboard on a USB phone: start the server on the PC, `adb reverse tcp:8000 tcp:8000`, and install a debug build made
+with `-PqaApp -PapiBaseUrl=http://127.0.0.1:8000`. It then appears under Me. Release builds have no server address yet, so they hide it.
+
 ## 1. Real microphone (Android on-device recognizer, no scripts)
 
 Prepared: scripted speech removed (files/qa_speech absent), debug logs for ready / voice / quiet / partial / final / error

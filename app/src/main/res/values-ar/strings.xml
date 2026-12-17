@@ -440,7 +440,6 @@
     <string name="reward_unit_complete">اكتملت “%1$s”</string>
     <string name="reward_next">التالي: %1$s</string>
     <string name="reward_next_test">التالي: اختبار المستوى</string>
-    <string name="reward_milestones">إنجازات جديدة</string>
     <string name="result_accuracy">الدقة</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">المجموع: %1$d XP</string>
@@ -464,14 +463,6 @@
     <string name="boost_title_short">مضاعف XP</string>
     <string name="result_come_back">عُد غدًا لتواصل السلسلة.</string>
     <string name="result_pass_mark">تحتاج %1$d%% للنجاح. راجع المستوى وحاول مجددًا — لا حدّ للمحاولات.</string>
-    <plurals name="result_new_achievements">
-        <item quantity="zero">🏅 إنجازات جديدة!</item>
-        <item quantity="one">🏅 إنجاز جديد!</item>
-        <item quantity="two">🏅 إنجازان جديدان!</item>
-        <item quantity="few">🏅 إنجازات جديدة!</item>
-        <item quantity="many">🏅 إنجازات جديدة!</item>
-        <item quantity="other">🏅 إنجازات جديدة!</item>
-    </plurals>
     <plurals name="result_show_mistakes">
         <item quantity="zero">أظهر %1$d أخطاء</item>
         <item quantity="one">أظهر الخطأ</item>
@@ -874,4 +865,37 @@
     <string name="profile_current_tag">الحالية</string>
     <string name="a11y_achieved">تحقّق</string>
     <string name="a11y_not_yet">لم يتحقق بعد</string>
+    <!-- Unlocks and the weekly leaderboard -->
+    <string name="unlock_achievement">فُتح إنجاز!</string>
+    <string name="unlock_item">فُتح عنصر جديد</string>
+    <string name="unlock_boost">فُتح مضاعف XP</string>
+    <string name="unlock_running">يعمل الآن</string>
+    <string name="ach_new">جديد</string>
+    <string name="board_title">ترتيب الأسبوع</string>
+    <string name="board_body">نقاط XP هذا الأسبوع للمشاركين</string>
+    <string name="board_join_body">قارن نقاط XP هذا الأسبوع مع متعلمين آخرين. إذا شاركت، سيرون اسمك (%1$s) ونقاطك لهذا الأسبوع فقط. يمكنك المغادرة في أي وقت.</string>
+    <string name="board_join">المشاركة</string>
+    <string name="board_leave">مغادرة الترتيب</string>
+    <string name="board_sign_in">سجّل الدخول لرؤية الترتيب. الدروس تعمل بدون حساب.</string>
+    <string name="board_you">أنت</string>
+    <string name="board_xp" tools:ignore="PluralsCandidate">%1$d XP</string>
+    <string name="board_next" tools:ignore="PluralsCandidate">%1$d XP للوصول إلى المركز %2$d</string>
+    <string name="board_first">أنت في المركز الأول</string>
+    <string name="board_row" tools:ignore="PluralsCandidate">المركز %1$d، %2$s، %3$d XP</string>
+    <plurals name="rank_up">
+        <item quantity="zero">تقدمت %1$d مركز</item>
+        <item quantity="one">تقدمت مركزًا واحدًا (%1$d)</item>
+        <item quantity="two">تقدمت مركزين (%1$d)</item>
+        <item quantity="few">تقدمت %1$d مراكز</item>
+        <item quantity="many">تقدمت %1$d مركزًا</item>
+        <item quantity="other">تقدمت %1$d مركز</item>
+    </plurals>
+    <plurals name="rank_down">
+        <item quantity="zero">تراجعت %1$d مركز</item>
+        <item quantity="one">تراجعت مركزًا واحدًا (%1$d)</item>
+        <item quantity="two">تراجعت مركزين (%1$d)</item>
+        <item quantity="few">تراجعت %1$d مراكز</item>
+        <item quantity="many">تراجعت %1$d مركزًا</item>
+        <item quantity="other">تراجعت %1$d مركز</item>
+    </plurals>
 </resources>

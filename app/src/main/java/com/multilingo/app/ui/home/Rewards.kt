@@ -126,7 +126,7 @@ fun BoostSheet(vm: AppViewModel, onDismiss: () -> Unit) {
     }
 }
 
-private fun source(s: String) = when (s) { "goal" -> R.string.boost_from_goal; "perfect" -> R.string.boost_from_perfect; else -> R.string.boost_from_offer }
+internal fun source(s: String) = when (s) { "goal" -> R.string.boost_from_goal; "perfect" -> R.string.boost_from_perfect; else -> R.string.boost_from_offer }
 
 /** 5, 10, 15, 20, 30 or 45 minutes, or a custom value from 5 to 60. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -160,7 +160,6 @@ fun GoalChooser(selected: Int, onPick: (Int) -> Unit) {
 @Composable
 fun SparksScreen(vm: AppViewModel, onBack: () -> Unit, startSession: (Boolean) -> Unit) {
     val c = LocalSoft.current
-    var note by remember { mutableStateOf<String?>(null) }
     LazyScreen(stringResource(R.string.sparks_title), onBack = onBack) {
         item {
             SoftCard {
@@ -174,7 +173,7 @@ fun SparksScreen(vm: AppViewModel, onBack: () -> Unit, startSession: (Boolean) -
         item {
             val freezes = vm.streakState.freezes
             ShopRow(stringResource(R.string.shop_freeze), stringResource(R.string.shop_freeze_body, freezes, StreakCalculator.MAX_FREEZES), Sparks.FREEZE,
-                enabled = vm.canBuyFreeze()) { note = if (vm.buyFreeze()) "ok" else null }
+                enabled = vm.canBuyFreeze()) { vm.buyFreeze() }
         }
         vm.bonusLevels().forEach { lv ->
             item {

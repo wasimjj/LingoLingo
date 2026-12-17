@@ -36,8 +36,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -53,7 +51,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
-import com.multilingo.app.ui.components.rewardHaptic
+import com.multilingo.app.ui.components.Buzz
+import com.multilingo.app.ui.components.rememberHaptics
+import com.multilingo.app.ui.components.spark
 import com.multilingo.app.ui.components.countUp
 import com.multilingo.app.ui.soft.SoftTag
 import com.multilingo.app.ui.soft.Tone
@@ -95,7 +95,7 @@ private const val PIECES = 10
 fun SparksCollect(amount: Int, balance: Int, taps: Channel<Unit>, landed: MutableState<Boolean>) {
     val c = LocalSoft.current
     val reduce = LocalReduceMotion.current
-    val haptic = rewardHaptic()
+    val haptics = rememberHaptics()
     val done = landed.value || reduce
     val appear = remember { Animatable(if (done) 1f else 0f) }
     val t = remember { Animatable(if (done) 1f else 0f) }
@@ -107,14 +107,14 @@ fun SparksCollect(amount: Int, balance: Int, taps: Channel<Unit>, landed: Mutabl
     val spin = if (done) 0f else rememberInfiniteTransition(label = "ring")
         .animateFloat(0f, (2 * PI).toFloat(), infiniteRepeatable(tween(6000, easing = LinearEasing)), label = "spin").value
     LaunchedEffect(Unit) {
-        if (done) { if (!landed.value) { landed.value = true; haptic() }; return@LaunchedEffect }
+        if (done) { if (!landed.value) { landed.value = true; haptics.play(Buzz.REWARD) }; return@LaunchedEffect }
         launch { appear.animateTo(1f, spring(dampingRatio = .55f, stiffness = 300f)) }
         withTimeoutOrNull(SHOW_MS) { taps.receive() }
         val fly = launch { t.animateTo(1f, tween(FLY_MS, easing = LinearEasing)) }
         withTimeoutOrNull((FLY_MS * LAND).toLong()) { taps.receive(); fly.cancel(); t.snapTo(1f) }
         arrived = true
         landed.value = true
-        haptic()
+        haptics.play(Buzz.REWARD)
         pop.animateTo(1.25f, tween(90))
         pop.animateTo(1f, spring(dampingRatio = .45f, stiffness = 600f))
     }
@@ -141,7 +141,7 @@ fun SparksCollect(amount: Int, balance: Int, taps: Channel<Unit>, landed: Mutabl
                 val ctrl = Offset((start.x + end.x) / 2 + (if (i % 2 == 0) 1 else -1) * 30.dp.toPx(), minOf(start.y, end.y) - 40.dp.toPx())
                 val at = start * ((1 - e) * (1 - e)) + ctrl * (2 * (1 - e) * e) + end * (e * e)
                 val r = a0 * (9.dp.toPx() - 5.dp.toPx() * e) * (if (p == 0f) .85f + .15f * sin(spin * 3 + i) else 1f)
-                star(at, r, c.guide.copy(alpha = 1f - .4f * e))
+                spark(at, r, c.guide.copy(alpha = 1f - .4f * e))
             }
         }
         Column(Modifier.align(Alignment.Center).semantics(mergeDescendants = true) { contentDescription = spoken; liveRegion = LiveRegionMode.Polite },
@@ -159,14 +159,4 @@ fun SparksCollect(amount: Int, balance: Int, taps: Channel<Unit>, landed: Mutabl
                 style = SoftType.body, color = c.muted)
         }
     }
-}
-
-/** A four-pointed Spark. */
-private fun DrawScope.star(at: Offset, r: Float, color: Color) {
-    val w = r * .32f
-    val path = Path().apply {
-        moveTo(at.x, at.y - r); lineTo(at.x + w, at.y - w); lineTo(at.x + r, at.y); lineTo(at.x + w, at.y + w)
-        lineTo(at.x, at.y + r); lineTo(at.x - w, at.y + w); lineTo(at.x - r, at.y); lineTo(at.x - w, at.y - w); close()
-    }
-    drawPath(path, color)
 }

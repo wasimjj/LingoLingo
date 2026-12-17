@@ -387,7 +387,6 @@
     <string name="reward_unit_complete">“%1$s” complete</string>
     <string name="reward_next">Next: %1$s</string>
     <string name="reward_next_test">Next: the level test</string>
-    <string name="reward_milestones">New milestones</string>
     <string name="result_accuracy">Accuracy</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">Total: %1$d XP</string>
@@ -407,10 +406,6 @@
     <string name="boost_title_short">XP boost</string>
     <string name="result_come_back">Come back tomorrow to keep it going.</string>
     <string name="result_pass_mark">You need %1$d%% to pass. Review the level and try again — there\'s no limit.</string>
-    <plurals name="result_new_achievements">
-        <item quantity="one">🏅 New achievement!</item>
-        <item quantity="other">🏅 New achievements!</item>
-    </plurals>
     <plurals name="result_show_mistakes">
         <item quantity="one">See %1$d mistake</item>
         <item quantity="other">See %1$d mistakes</item>
@@ -801,4 +796,29 @@
     <string name="profile_current_tag">Current</string>
     <string name="a11y_achieved">Achieved</string>
     <string name="a11y_not_yet">Not yet achieved</string>
+    <!-- Unlocks and the weekly leaderboard -->
+    <string name="unlock_achievement">Achievement unlocked!</string>
+    <string name="unlock_item">New item unlocked</string>
+    <string name="unlock_boost">XP boost unlocked</string>
+    <string name="unlock_running">Running now</string>
+    <string name="ach_new">New</string>
+    <string name="board_title">Weekly leaderboard</string>
+    <string name="board_body">This week\'s XP among learners who joined</string>
+    <string name="board_join_body">Compare this week\'s XP with other learners. If you join, they see your name (%1$s) and your XP for the week, nothing else. You can leave at any time.</string>
+    <string name="board_join">Join</string>
+    <string name="board_leave">Leave the leaderboard</string>
+    <string name="board_sign_in">Sign in to see the leaderboard. Lessons work without an account.</string>
+    <string name="board_you">You</string>
+    <string name="board_xp" tools:ignore="PluralsCandidate">%1$d XP</string>
+    <string name="board_next" tools:ignore="PluralsCandidate">%1$d XP to place %2$d</string>
+    <string name="board_first">You\'re in first place</string>
+    <string name="board_row" tools:ignore="PluralsCandidate">Place %1$d, %2$s, %3$d XP</string>
+    <plurals name="rank_up">
+        <item quantity="one">Moved up %1$d place</item>
+        <item quantity="other">Moved up %1$d places</item>
+    </plurals>
+    <plurals name="rank_down">
+        <item quantity="one">%1$d place down</item>
+        <item quantity="other">%1$d places down</item>
+    </plurals>
 </resources>

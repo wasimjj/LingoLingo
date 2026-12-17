@@ -47,6 +47,8 @@ import com.multilingo.app.ui.soft.SoftSegments
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.components.ChunkyButton
+import com.multilingo.app.ui.components.Buzz
+import com.multilingo.app.ui.components.HapticFeedbackManager
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.ToggleRow
 
@@ -71,7 +73,10 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
 
             Section(stringResource(R.string.settings_sound)) {
                 ToggleRow(stringResource(R.string.settings_sfx), null, s.sound) { v -> vm.updateSettings { it.copy(sound = v) } }
-                ToggleRow(stringResource(R.string.settings_haptics), stringResource(R.string.settings_haptics_sub), s.haptics) { v -> vm.updateSettings { it.copy(haptics = v) } }
+                ToggleRow(stringResource(R.string.settings_haptics), stringResource(R.string.settings_haptics_sub), s.haptics) { v ->
+                    vm.updateSettings { it.copy(haptics = v) }
+                    if (v) HapticFeedbackManager(context, true).play(Buzz.ITEM) // a sample of what was just switched on
+                }
                 ToggleRow(stringResource(R.string.settings_listening), stringResource(R.string.settings_listening_sub), s.listeningExercises) { v -> vm.updateSettings { it.copy(listeningExercises = v) } }
                 ToggleRow(stringResource(R.string.settings_autoplay), stringResource(R.string.settings_autoplay_sub), s.autoPlayAudio) { v -> vm.updateSettings { it.copy(autoPlayAudio = v) } }
                 Text(stringResource(R.string.settings_rate, "%.1f".format(rate)), style = SoftType.strong)

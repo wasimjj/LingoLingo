@@ -1,6 +1,8 @@
 package com.multilingo.app.net
 import com.multilingo.app.i18n.UiText
 import com.multilingo.app.R
+import com.multilingo.app.domain.Board
+import com.multilingo.app.domain.BoardRow
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -12,6 +14,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URL
+import java.time.LocalDate
 
 /** Result of a server call. Messages are safe to show to the learner. */
 sealed interface ApiResult<out T> {
@@ -93,6 +96,17 @@ class ApiClient(
         return authed("POST", "/v1/profiles/$pid/sync", JSONObject().put("since", since).put("changes", changes))
     }
 
+    /** This week's leaderboard; with [join], joins or leaves it first (see server api/leaderboard.py). */
+    suspend fun board(join: Boolean? = null): ApiResult<Board> {
+        val pid = session?.profileId ?: return ApiResult.Failure(401, UiText.res(R.string.net_not_signed_in))
+        val r = if (join == null) authed("GET", "/v1/leaderboard/$pid") else authed("PUT", "/v1/leaderboard/$pid", JSONObject().put("joined", join))
+        return when (r) {
+            is ApiResult.Ok -> runCatching { parseBoard(r.value) }.fold({ ApiResult.Ok(it) }) { ApiResult.Failure(500, UiText.res(R.string.net_unexpected_response)) }
+            is ApiResult.Failure -> r
+            is ApiResult.Offline -> r
+        }
+    }
+
     /** Raw authenticated POST for feature endpoints (tutor, scenarios). */
     suspend fun postJson(path: String, body: JSONObject): ApiResult<JSONObject> = authed("POST", path, body)
 
@@ -165,6 +179,13 @@ class ApiClient(
             else -> UiText.res(R.string.net_request_failed, code)
         }
     }
+}
+
+internal fun parseBoard(o: JSONObject): Board {
+    val rows = o.getJSONArray("rows")
+    return Board(o.getBoolean("joined"), LocalDate.parse(o.getString("week_start")), LocalDate.parse(o.getString("week_end")),
+        if (o.isNull("to_next")) null else o.getInt("to_next"),
+        (0 until rows.length()).map { rows.getJSONObject(it) }.map { BoardRow(it.getString("id"), it.getInt("rank"), it.getString("name"), it.getInt("xp"), it.getBoolean("me")) })
 }
 
 private inline fun <T, R> ApiResult<T>.map(f: (T) -> R): ApiResult<R> = when (this) {

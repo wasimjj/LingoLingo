@@ -37,7 +37,7 @@ import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.Motion
 
 /** Tier colours, light to deep. Decoration only (the title says what was earned), the same in every theme. */
-private fun tierColors(t: AchievementTier?): List<Color> = when (t) {
+internal fun tierColors(t: AchievementTier?): List<Color> = when (t) {
     AchievementTier.GOLD -> listOf(Color(0xFFFFD970), Color(0xFFD99A0B))
     AchievementTier.SILVER -> listOf(Color(0xFFC9D1DA), Color(0xFF6F7C8A))
     AchievementTier.BRONZE, null -> listOf(Color(0xFFF0B98A), Color(0xFFB5652B))

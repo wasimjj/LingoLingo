@@ -380,7 +380,6 @@
     <string name="reward_unit_complete">« %1$s » terminé</string>
     <string name="reward_next">Ensuite : %1$s</string>
     <string name="reward_next_test">Ensuite : le test de niveau</string>
-    <string name="reward_milestones">Nouvelles étapes</string>
     <string name="result_accuracy">Précision</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">Total : %1$d XP</string>
@@ -401,11 +400,6 @@
     <string name="boost_title_short">Bonus d\'XP</string>
     <string name="result_come_back">Revenez demain pour continuer.</string>
     <string name="result_pass_mark">Il faut %1$d %% pour réussir. Révisez le niveau et réessayez — sans limite.</string>
-    <plurals name="result_new_achievements">
-        <item quantity="one">🏅 Nouveau succès !</item>
-        <item quantity="many">🏅 Nouveaux succès !</item>
-        <item quantity="other">🏅 Nouveaux succès !</item>
-    </plurals>
     <plurals name="result_show_mistakes">
         <item quantity="one">Voir %1$d erreur</item>
         <item quantity="many">Voir %1$d erreurs</item>
@@ -784,4 +778,31 @@
     <string name="profile_current_tag">Actuel</string>
     <string name="a11y_achieved">Obtenu</string>
     <string name="a11y_not_yet">Pas encore obtenu</string>
+    <!-- Unlocks and the weekly leaderboard -->
+    <string name="unlock_achievement">Succès débloqué !</string>
+    <string name="unlock_item">Nouvel objet débloqué</string>
+    <string name="unlock_boost">Bonus d\'XP débloqué</string>
+    <string name="unlock_running">En cours</string>
+    <string name="ach_new">Nouveau</string>
+    <string name="board_title">Classement de la semaine</string>
+    <string name="board_body">Les XP de la semaine des participants</string>
+    <string name="board_join_body">Comparez vos XP de la semaine avec ceux d\'autres apprenants. Si vous participez, ils voient votre nom (%1$s) et vos XP de la semaine, rien d\'autre. Vous pouvez vous retirer à tout moment.</string>
+    <string name="board_join">Participer</string>
+    <string name="board_leave">Quitter le classement</string>
+    <string name="board_sign_in">Connectez-vous pour voir le classement. Les leçons fonctionnent sans compte.</string>
+    <string name="board_you">Vous</string>
+    <string name="board_xp" tools:ignore="PluralsCandidate">%1$d XP</string>
+    <string name="board_next" tools:ignore="PluralsCandidate">Encore %1$d XP pour la place %2$d</string>
+    <string name="board_first">Vous êtes à la première place</string>
+    <string name="board_row" tools:ignore="PluralsCandidate">Place %1$d, %2$s, %3$d XP</string>
+    <plurals name="rank_up">
+        <item quantity="one">%1$d place gagnée</item>
+        <item quantity="many">%1$d places gagnées</item>
+        <item quantity="other">%1$d places gagnées</item>
+    </plurals>
+    <plurals name="rank_down">
+        <item quantity="one">%1$d place de moins</item>
+        <item quantity="many">%1$d places de moins</item>
+        <item quantity="other">%1$d places de moins</item>
+    </plurals>
 </resources>
