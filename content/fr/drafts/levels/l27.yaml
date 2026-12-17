@@ -1,0 +1,182 @@
+# Level 27 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 27
+cefr: B1.2
+stage: 3
+title: Work and careers
+description: Say what others want you to do, react with feelings, write a formal email and talk about yourself in an interview.
+goals:
+  - Say what someone wants or wishes, with the subjunctive
+  - React to news with feelings (content que, dommage que)
+  - Write a short formal email and present yourself in an interview
+units:
+  - title: My boss wants me to…
+    description: vouloir que, souhaiter que + subjunctive.
+    tip: 'Different people? vouloir que + subjunctive: je veux que tu viennes. Same person? infinitive: je veux venir.'
+    goals: [Say what someone wants you to do, Talk about your job and career]
+    grammar:
+      id: fr.g.subjunctive-wishes
+      title: "Wanting someone to do something"
+      summary: Mon chef veut que je finisse le rapport.
+      body: |
+        After **vouloir que, souhaiter que, préférer que, aimer que**, the second verb is in the **subjunctive**:
+
+        - *Mon chef **veut que** je **finisse** le rapport.*
+        - *Je **souhaite que** tu **réussisses**.*
+        - *Mes parents **veulent que** je **change** de carrière.*
+
+        -ir verbs like *finir* add **-iss-**: *que je finisse, que tu réussisses*. *prendre* → *que je prenne*.
+    lessons:
+      - title: The report
+        vocab:
+          - [souhaiter, verb, swɛ.te, sou-hai-ter, "🌠", [to wish, to hope], sweh-TAY]
+          - [le rapport, noun, lə.ʁa.pɔʁ, le-ra-pport, "📄", [the report], luh ra-POR, {g: m, pl: les rapports}]
+          - [réussir, verb, ʁe.y.siʁ, ré-u-ssir, "🏆", [to succeed, to pass], ray-ew-SEER]
+        sentences:
+          - ["Mon chef veut que je finisse le rapport ce soir.", "My boss wants me to finish the report tonight.", []]
+          - ["Je souhaite que tu réussisses ton entretien.", "I hope you do well in your interview.", ["I wish you success in your interview."]]
+          - ["Je voudrais que vous lisiez ce rapport.", "I'd like you to read this report.", []]
+      - title: A new job
+        vocab:
+          - [le poste, noun, lə.pɔst, le-poste, "💼", [the job, the position], luh POST, {g: m}]
+          - [la carrière, noun, la.ka.ʁjɛʁ, la-ca-rrière, "📈", [the career], la ka-RYAIR, {g: f}]
+          - [la promotion, noun, la.pʁɔ.mo.sjɔ̃, la-pro-mo-tion, "⬆️", [the promotion], la pro-mo-SYOHN, {g: f}]
+        sentences:
+          - ["Elle veut que je prenne le poste.", "She wants me to take the job.", []]
+          - ["Mes parents veulent que je change de carrière.", "My parents want me to change careers.", []]
+          - ["J'espère avoir une promotion cette année.", "I hope to get a promotion this year.", []]
+    third: "Listen: what does the boss want?"
+  - title: I'm glad you're here
+    description: Feelings + que + subjunctive.
+    tip: 'Je suis content que tu sois là. C''est dommage que tu partes. The feeling is in the first part, the subjunctive in the second.'
+    goals: [Say you're glad, sorry or surprised about something, Say goodbye to a colleague]
+    grammar:
+      id: fr.g.subjunctive-feelings
+      title: "Feelings + subjunctive"
+      summary: Je suis content que tu sois là. C'est dommage que tu partes.
+      body: |
+        After a feeling + **que**, use the subjunctive:
+
+        | | |
+        |---|---|
+        | *Je suis **content que** tu **sois** là.* | glad |
+        | *C'est **dommage que** tu **partes**.* | a pity |
+        | *Ça m'**étonne qu'**il ne **soit** pas venu.* | surprised |
+        | *J'ai **peur qu'**il **soit** en retard.* | afraid |
+        | *Je **regrette que** tu ne **puisses** pas venir.* | sorry |
+    lessons:
+      - title: What a pity!
+        vocab:
+          - [content, adjective, kɔ̃.tɑ̃, con-tent, "😀", [glad, happy, pleased], kohn-TAHN, {fem: contente, fem_ipa: kɔ̃.tɑ̃t}]
+          - [étonner, verb, e.tɔ.ne, é-to-nner, "😮", [to surprise], ay-to-NAY]
+          - [dommage, noun, dɔ.maʒ, do-mmage, "😕", [a pity, a shame], do-MAZH, {g: m, note: "c'est dommage = it's a pity"}]
+        sentences:
+          - ["Je suis content que tu sois là.", "I'm glad you're here.", [], ["Je suis contente que tu sois là."]]
+          - ["Ça m'étonne qu'il ne soit pas venu.", "I'm surprised he didn't come.", []]
+          - ["C'est dommage que tu partes.", "It's a shame you're leaving.", ["It's a pity you're leaving."]]
+      - title: Your leaving party
+        vocab:
+          - [regretter, verb, ʁə.ɡʁɛ.te, re-gre-tter, "😔", [to be sorry, to regret, to miss], ruh-greh-TAY]
+          - [le départ, noun, lə.de.paʁ, le-dé-part, "👋", [the departure, leaving], luh day-PAR, {g: m}]
+          - [pouvoir, verb, pu.vwaʁ, pou-voir, "💪", [to be able to, can], poo-VWAR, {ex: puisses}]
+        sentences:
+          - ["Je regrette que tu ne puisses pas venir.", "I'm sorry you can't come.", []]
+          - ["J'ai peur qu'il soit en retard.", "I'm afraid he'll be late.", []]
+          - ["Tout le monde est triste de ton départ.", "Everyone is sad that you're leaving.", []]
+    third: Glad or sorry?
+  - title: A formal email
+    description: Writing to a company.
+    tip: 'Start with Madame, Monsieur, end with Cordialement. Use vous and the conditionnel to be polite.'
+    goals: [Write a short email to apply for a job, Ask about the salary politely]
+    grammar:
+      id: fr.g.formal-email
+      title: "Writing a formal email"
+      summary: Madame, Monsieur… Veuillez trouver ci-joint… Cordialement.
+      body: |
+        | | |
+        |---|---|
+        | **Madame, Monsieur,** | Dear Sir or Madam, |
+        | **Je vous écris au sujet de** votre annonce. | I am writing about… |
+        | **Veuillez trouver ci-joint** mon CV. | Please find attached… |
+        | **Je reste à votre disposition.** | I am available for any questions. |
+        | **Cordialement,** | Kind regards, |
+
+        **Veuillez** + verb is a very polite "please" in writing.
+    lessons:
+      - title: Please find attached
+        vocab:
+          - [veuillez, verb, vœ.je, veu-illez, "📝", [please], vuh-YAY, {note: "veuillez + verb = please (formal, written)"}]
+          - [ci-joint, adjective, si.ʒwɛ̃, ci-joint, "📎", [attached, enclosed], see-ZHWAN]
+          - [cordialement, adverb, kɔʁ.dja.lə.mɑ̃, cor-dia-le-ment, "✉️", [kind regards, best regards], kor-dyal-MAHN]
+        sentences:
+          - ["Veuillez trouver ci-joint mon CV.", "Please find my CV attached.", ["Please find attached my CV."]]
+          - ["Je reste à votre disposition.", "I remain at your disposal.", ["Please let me know if you have any questions."]]
+          - ["Cordialement, Sarah Martin.", "Kind regards, Sarah Martin.", ["Best regards, Sarah Martin."]]
+      - title: The job advert
+        vocab:
+          - [l'annonce, noun, la.nɔ̃s, l'a-nnonce, "📢", [the advert, the ad, the job ad], la-NOHNSS, {g: f, pl: les annonces}]
+          - [la candidature, noun, la.kɑ̃.di.da.tyʁ, la-can-di-da-ture, "📨", [the application], la kahn-dee-da-TEWR, {g: f}]
+          - [le salaire, noun, lə.sa.lɛʁ, le-sa-laire, "💶", [the salary, the pay], luh sa-LAIR, {g: m}]
+        sentences:
+          - ["Je vous écris au sujet de votre annonce.", "I am writing about your advert.", ["I'm writing regarding your job ad."]]
+          - ["Je vous envoie ma candidature pour le poste de vendeur.", "I'm sending you my application for the sales job.", []]
+          - ["Quel est le salaire proposé ?", "What is the salary?", ["What salary are you offering?"]]
+    third: Review
+  - title: Tell me about yourself
+    description: Presenting yourself in an interview.
+    tip: 'Je suis quelqu''un de + adjective = I am a … person. Mon point fort, c''est… = My strength is…'
+    goals: [Describe your strengths and weaknesses, Say where you see yourself in the future]
+    grammar:
+      id: fr.g.interview
+      title: "Talking about yourself in an interview"
+      summary: Je suis quelqu'un de motivé. Mon point fort, c'est l'organisation.
+      body: |
+        - **Je suis quelqu'un de** + adjective (masculine form): *quelqu'un **de** très motivé*.
+        - **Mon point fort, c'est…** / **Mon défaut, c'est que…**
+        - **J'ai envie de** + verb: *J'ai envie d'évoluer.* — I'd like to…
+        - **Comment vous voyez-vous dans cinq ans ?** — Where do you see yourself in five years?
+    lessons:
+      - title: My strengths
+        vocab:
+          - [motivé, adjective, mɔ.ti.ve, mo-ti-vé, "🔥", [motivated], mo-tee-VAY, {fem: motivée, fem_ipa: mɔ.ti.ve}]
+          - [le point fort, noun, lə.pwɛ̃.fɔʁ, le-point-fort, "💪", [the strong point, the strength], luh pwan FOR, {g: m}]
+          - [le défaut, noun, lə.de.fo, le-dé-faut, "🙈", [the weakness, the flaw, the fault], luh day-FOH, {g: m, pl: les défauts}]
+        sentences:
+          - ["Je suis quelqu'un de très motivé.", "I'm a very motivated person.", []]
+          - ["Mon point fort, c'est l'organisation.", "My strength is organisation.", []]
+          - ["Mon défaut, c'est que je parle trop.", "My weakness is that I talk too much.", []]
+      - title: In five years
+        vocab:
+          - [l'envie, noun, lɑ̃.vi, l'en-vie, "✨", [the wish, the desire], lahn-VEE, {g: f, note: "avoir envie de = to want to, to feel like"}]
+          - [évoluer, verb, e.vɔ.lɥe, é-vo-luer, "📈", [to progress, to develop, to move up], ay-vo-LWAY]
+          - [l'avenir, noun, la.və.niʁ, l'a-ve-nir, "🔭", [the future], la-vuh-NEER, {g: m}]
+        sentences:
+          - ["J'ai envie d'évoluer dans l'entreprise.", "I'd like to move up in the company.", []]
+          - ["Comment vous voyez-vous dans cinq ans ?", "Where do you see yourself in five years?", []]
+          - ["Je pense souvent à mon avenir.", "I often think about my future.", []]
+    third: The interview
+glossary:
+  - ["j'espère", ʒɛs.pɛʁ, espérer, ["I hope"]]
+  - [espère, ɛs.pɛʁ, espérer, [hope, hopes]]
+  - [année, a.ne, l'an, [year], "cette année = this year"]
+  - [disposition, dis.po.zi.sjɔ̃, "", [disposal], "à votre disposition = at your disposal"]
+  - ["d'évoluer", de.vɔ.lɥe, de + évoluer, [to progress, to move up]]
+  - [fort, fɔʁ, "", [strong, loud], "le point fort = the strength"]
+  - [organisation, ɔʁ.ɡa.ni.za.sjɔ̃, "", [organisation]]
+  - ["l'organisation", lɔʁ.ɡa.ni.za.sjɔ̃, "", [organisation, the organisation]]
+  - [finisse, fi.nis, finir, [finish], "que je finisse (subjunctive)"]
+  - [lisiez, li.zje, lire, [read], "que vous lisiez (subjunctive)"]
+  - ["m'étonne", me.tɔn, me + étonner, [surprises me]]
+  - [étonne, e.tɔn, étonner, [surprises]]
+  - [partes, paʁt, partir, [leave], "que tu partes (subjunctive)"]
+  - [prenne, pʁɛn, prendre, [take], "que je prenne (subjunctive)"]
+  - [proposé, pʁɔ.po.ze, proposer, [offered, suggested]]
+  - [puisses, pɥis, pouvoir, [can, be able to], "que tu puisses (subjunctive)"]
+  - [regrette, ʁə.ɡʁɛt, regretter, ["am sorry", regret]]
+  - [réussisses, ʁe.y.sis, réussir, [succeed, pass], "que tu réussisses (subjunctive)"]
+  - [souhaite, swɛt, souhaiter, [wish, hope]]
+  - [sujet, sy.ʒɛ, "", [subject, topic], "au sujet de = about, regarding"]
+  - [trouver, tʁu.ve, "", [to find]]
+  - [veulent, vœl, vouloir, [want]]
+  - [voyez-vous, vwa.je.vu, voir, [do you see]]
+  - [écris, e.kʁi, écrire, [write, am writing]]
+  - [sois, swa, être, [be, are], "que tu sois (subjunctive)"]

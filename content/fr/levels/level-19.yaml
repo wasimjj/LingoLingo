@@ -1,0 +1,43 @@
+id: fr.l19
+ordinal: 19
+stage: 2
+cefr: B1.1
+units:
+  - id: fr.l19.u1
+    grammar: [fr.g.pronoun-y]
+    lessons:
+      - {id: fr.l19.u1.k1, kind: learn, vocab: [fr.v.y, fr.v.j-y-vais, fr.v.on-y-va, fr.v.la-piscine, fr.v.le-musee, fr.v.par-semaine],
+         sentences: [fr.s.j-y-vais-le-samedi, fr.s.on-y-va, fr.s.tu-vas-souvent-a-la-piscine, fr.s.oui-j-y-vais-deux-fois-par-semaine, fr.s.le-musee-est-ferme-on-y-va-demain]}
+      - {id: fr.l19.u1.k2, kind: learn, vocab: [fr.v.depuis-longtemps, fr.v.penser-a, fr.v.j-y-pense, fr.v.reflechir],
+         sentences: [fr.s.vous-y-habitez-depuis-longtemps, fr.s.ne-t-inquiete-pas-j-y-pense, fr.s.je-vais-y-reflechir]}
+      - {id: fr.l19.u1.k3, kind: listening}
+      - {id: fr.l19.u1.k4, kind: checkpoint}
+  - id: fr.l19.u2
+    grammar: [fr.g.pronoun-en-quantity]
+    lessons:
+      - {id: fr.l19.u2.k1, kind: learn, vocab: [fr.v.en, fr.v.des-oeufs, fr.v.une-douzaine, fr.v.il-y-en-a, fr.v.il-n-y-en-a-plus],
+         sentences: [fr.s.vous-avez-des-oeufs, fr.s.oui-il-y-en-a, fr.s.j-en-voudrais-une-douzaine, fr.s.j-en-prends-un-kilo, fr.s.desole-il-n-y-en-a-plus]}
+      - {id: fr.l19.u2.k2, kind: learn, vocab: [fr.v.une-bouteille, fr.v.tu-en-veux, fr.v.j-en-ai, fr.v.les-tomates],
+         sentences: [fr.s.combien-en-voulez-vous, fr.s.tu-en-veux, fr.s.tu-as-une-bouteille-d-eau, fr.s.oui-j-en-ai-une, fr.s.les-tomates-j-en-ai-achete-trois-kilos]}
+      - {id: fr.l19.u2.k3, kind: speaking, sentences: [fr.s.j-y-vais-le-samedi, fr.s.oui-j-y-vais-deux-fois-par-semaine, fr.s.j-en-voudrais-une-douzaine, fr.s.oui-il-y-en-a]}
+      - {id: fr.l19.u2.k4, kind: checkpoint}
+  - id: fr.l19.u3
+    grammar: [fr.g.pronoun-en-de]
+    lessons:
+      - {id: fr.l19.u3.k1, kind: learn, vocab: [fr.v.j-en-ai-besoin, fr.v.parler-de],
+         sentences: [fr.s.tu-as-besoin-de-la-voiture, fr.s.oui-j-en-ai-besoin-demain, fr.s.non-je-n-en-ai-pas-besoin, fr.s.on-en-parle-demain]}
+      - {id: fr.l19.u3.k2, kind: learn, vocab: [fr.v.qu-est-ce-que-tu-en-penses, fr.v.j-en-suis-sur],
+         sentences: [fr.s.qu-est-ce-que-tu-en-penses, fr.s.j-en-suis-sur, fr.s.je-n-y-suis-jamais-alle]}
+      - {id: fr.l19.u3.k3, kind: review}
+      - {id: fr.l19.u3.k4, kind: checkpoint}
+  - id: fr.l19.u4
+    grammar: [fr.g.y-en-negative]
+    lessons:
+      - {id: fr.l19.u4.k1, kind: learn, vocab: [fr.v.la-poste, fr.v.le-colis, fr.v.un-envoi, fr.v.le-maroc, fr.v.tous-les-mois],
+         sentences: [fr.s.bonjour-c-est-pour-un-envoi, fr.s.je-voudrais-envoyer-ce-colis-au-maroc, fr.s.vous-y-envoyez-souvent-des-colis, fr.s.oui-j-en-envoie-un-tous-les-mois-a-ma-famille]}
+      - {id: fr.l19.u4.k2, kind: learn, vocab: [fr.v.fragile, fr.v.l-objet, fr.v.les-vetements, fr.v.le-timbre, fr.v.la-lettre],
+         sentences: [fr.s.il-y-a-des-objets-fragiles-dedans, fr.s.non-il-n-y-en-a-pas-ce-sont-des-vetements, fr.s.ca-arrivera-dans-cinq-jours-environ, fr.s.je-voudrais-un-timbre-pour-cette-lettre]}
+      - {id: fr.l19.u4.k3, kind: speaking, sentences: [fr.s.je-voudrais-envoyer-ce-colis-au-maroc, fr.s.oui-j-en-envoie-un-tous-les-mois-a-ma-famille, fr.s.non-il-n-y-en-a-pas-ce-sont-des-vetements, fr.s.non-je-n-en-ai-pas-besoin]}
+      - {id: fr.l19.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

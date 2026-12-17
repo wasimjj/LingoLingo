@@ -1,0 +1,30 @@
+# Level 18 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.j-aimerais-un-renseignement-s-il-vous-plait, text: "J'aimerais un renseignement, s'il vous plaît."}
+- {id: fr.s.pourriez-vous-m-aider, text: "Pourriez-vous m'aider ?"}
+- {id: fr.s.pourriez-vous-parler-plus-lentement, text: "Pourriez-vous parler plus lentement ?"}
+- {id: fr.s.auriez-vous-un-stylo, text: "Auriez-vous un stylo ?"}
+- {id: fr.s.je-voudrais-savoir-a-quelle-heure-ca-ferme, text: "Je voudrais savoir à quelle heure ça ferme."}
+- {id: fr.s.ce-serait-possible-demain, text: "Ce serait possible demain ?"}
+- {id: fr.s.ca-vous-derangerait-de-fermer-la-fenetre, text: "Ça vous dérangerait de fermer la fenêtre ?"}
+- {id: fr.s.ce-serait-gentil, text: "Ce serait gentil.", alt: ["Ce serait gentil !"]}
+- {id: fr.s.on-pourrait-aller-au-cinema, text: "On pourrait aller au cinéma.", alt: ["On pourrait aller au cinéma ?"]}
+- {id: fr.s.mon-reve-ce-serait-d-habiter-a-paris, text: "Mon rêve, ce serait d'habiter à Paris."}
+- {id: fr.s.tu-devrais-te-reposer, text: "Tu devrais te reposer."}
+- {id: fr.s.a-ta-place-je-prendrais-le-train, text: "À ta place, je prendrais le train."}
+- {id: fr.s.il-faudrait-partir-tot, text: "Il faudrait partir tôt."}
+- {id: fr.s.tu-as-un-conseil, text: "Tu as un conseil ?", alt: ["Tu as un conseil pour moi ?"]}
+- {id: fr.s.si-j-avais-le-temps-je-voyagerais-plus, text: "Si j'avais le temps, je voyagerais plus."}
+- {id: fr.s.si-j-etais-riche-j-acheterais-une-grande-maison, text: "Si j'étais riche, j'achèterais une grande maison."}
+- {id: fr.s.si-j-avais-une-voiture-j-irais-a-la-campagne, text: "Si j'avais une voiture, j'irais à la campagne."}
+- {id: fr.s.qu-est-ce-que-tu-ferais-a-ma-place, text: "Qu'est-ce que tu ferais à ma place ?"}
+- {id: fr.s.l-appartement-est-tres-lumineux, text: "L'appartement est très lumineux."}
+- {id: fr.s.il-est-meuble, text: "Il est meublé ?"}
+- {id: fr.s.il-y-a-un-balcon, text: "Il y a un balcon ?"}
+- {id: fr.s.il-y-a-combien-de-pieces, text: "Il y a combien de pièces ?", alt: ["Combien de pièces il y a ?"]}
+- {id: fr.s.vous-venez-pour-l-appartement, text: "Bonjour, vous venez pour l'appartement ?", alt: ["Vous venez pour l'appartement ?"]}
+- {id: fr.s.je-voudrais-savoir-combien-coute-le-loyer, text: "Je voudrais savoir combien coûte le loyer."}
+- {id: fr.s.huit-cents-euros-par-mois-charges-comprises, text: "Huit cents euros par mois, charges comprises.", alt: ["800 euros par mois, charges comprises."]}
+- {id: fr.s.est-ce-qu-il-serait-possible-de-le-visiter-aujourd-hui, text: "Est-ce qu'il serait possible de le visiter aujourd'hui ?"}
+- {id: fr.s.vous-pourriez-emmenager-le-premier-mars, text: "Vous pourriez emménager le premier mars.", alt: ["Vous pourriez emménager le 1er mars."]}
+- {id: fr.s.ce-serait-parfait-quels-documents-faudrait-il, text: "Ce serait parfait. Quels documents faudrait-il ?"}
+- {id: fr.s.une-piece-d-identite-et-vos-trois-derniers-bulletins-de-salaire, text: "Une pièce d'identité et vos trois derniers bulletins de salaire."}

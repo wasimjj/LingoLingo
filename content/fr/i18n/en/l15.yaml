@@ -1,0 +1,176 @@
+# English overlay for level 15. Drafted by AI: not yet reviewed.
+fr.l15:
+  title: Memories
+  description: Talk about your childhood, your school days, how life used to be, and tell a short story.
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe where you lived and what you did as a child"}
+    - {id: g2, review: draft_ai, text: "Say how things used to be and what has changed"}
+    - {id: g3, review: draft_ai, text: "Tell a short story in the past"}
+fr.l15.u1:
+  title: Childhood
+  description: Where you lived, who you played with.
+  tip: 'The imparfait describes the past: j''habitais (I lived / I used to live), on jouait (we used to play).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say where you lived as a child"}
+    - {id: g2, review: draft_ai, text: "Recognise an old friend and remember together"}
+fr.l15.u1.k1: {title: "When I was little"}
+fr.l15.u1.k2: {title: "Do you remember me?"}
+fr.l15.u1.k3: {title: "Listen: my old street"}
+fr.l15.u1.k4: {title: "Checkpoint"}
+fr.l15.u2:
+  title: School days
+  description: Teachers, classes, favourite subjects.
+  tip: 'Être and avoir in the imparfait: j''étais (I was), j''avais (I had).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe your school and your teachers"}
+    - {id: g2, review: draft_ai, text: "Say which subjects you loved or hated"}
+fr.l15.u2.k1: {title: "My school"}
+fr.l15.u2.k2: {title: "My favourite subject"}
+fr.l15.u2.k3: {title: "Tell me about school"}
+fr.l15.u2.k4: {title: "Checkpoint"}
+fr.l15.u3:
+  title: How things used to be
+  description: Before and now; habits and holidays.
+  tip: 'The imparfait is for habits: tous les samedis, chaque été, on allait à la mer.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Compare life before and now"}
+    - {id: g2, review: draft_ai, text: "Say what you used to do regularly"}
+fr.l15.u3.k1: {title: "Before and now"}
+fr.l15.u3.k2: {title: "Every summer"}
+fr.l15.u3.k3: {title: "Review"}
+fr.l15.u3.k4: {title: "Checkpoint"}
+fr.l15.u4:
+  title: Telling a story
+  description: The setting, then what happened.
+  tip: 'Imparfait for the background, passé composé for what happened: il pleuvait quand je suis arrivé.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Set the scene and say what happened"}
+    - {id: g2, review: draft_ai, text: "Catch up with an old friend"}
+fr.l15.u4.k1: {title: "It was raining"}
+fr.l15.u4.k2: {title: "The good old days"}
+fr.l15.u4.k3: {title: "My story"}
+fr.l15.u4.k4: {title: "Checkpoint"}
+
+fr.v.quand-j-etais-petit: {gloss: ["when I was little", "when I was a child", "when I was small"], note: "A woman says: quand j'étais petite."}
+fr.v.j-habitais: {gloss: ["I lived", "I used to live"]}
+fr.v.on-jouait: {gloss: ["we played", "we used to play"]}
+fr.v.le-village: {gloss: ["the village", "village"]}
+fr.v.la-campagne: {gloss: ["the countryside", "the country", "countryside"]}
+fr.v.le-quartier: {gloss: ["the neighbourhood", "the area", "neighbourhood", "district"]}
+fr.v.ca-alors: {gloss: ["well I never", "wow", "no way"]}
+fr.v.tu-te-souviens: {gloss: ["do you remember", "you remember"], note: "Tu te souviens de moi ? = Do you remember me?"}
+fr.v.le-voisin: {gloss: ["the neighbour", "neighbour", "neighbor"], note: "La voisine for a woman."}
+fr.v.un-copain: {gloss: ["a friend", "a mate", "a pal"], note: "Also a boyfriend."}
+fr.v.une-copine: {gloss: ["a friend", "a girlfriend"], note: "Ma meilleure copine = my best friend."}
+fr.v.l-ecole: {gloss: ["the school", "school", "primary school"]}
+fr.v.la-maitresse: {gloss: ["the teacher", "the primary school teacher"], note: "The teacher at primary school; le maître for a man."}
+fr.v.la-classe: {gloss: ["the class", "class", "the classroom"]}
+fr.v.le-lycee: {gloss: ["the secondary school", "high school", "the sixth-form college"]}
+fr.v.j-etais: {gloss: ["I was", "I used to be"]}
+fr.v.j-avais: {gloss: ["I had", "I used to have"]}
+fr.v.les-maths: {gloss: ["maths", "math", "mathematics"]}
+fr.v.l-histoire: {gloss: ["history", "the story", "story"]}
+fr.v.la-matiere-preferee: {gloss: ["the favourite subject", "favourite subject", "favorite subject"]}
+fr.v.j-adorais: {gloss: ["I loved", "I used to love"]}
+fr.v.je-detestais: {gloss: ["I hated", "I used to hate"]}
+fr.v.autrefois: {gloss: ["in the past", "in the old days", "once"]}
+fr.v.il-y-avait: {gloss: ["there was", "there were", "there used to be"]}
+fr.v.simple: {gloss: ["simple", "easy"]}
+fr.v.internet: {gloss: ["the internet", "internet"]}
+fr.v.le-portable: {gloss: ["the mobile phone", "the mobile", "mobile", "cell phone"]}
+fr.v.chaque: {gloss: ["each", "every"]}
+fr.v.tous-les-samedis: {gloss: ["every Saturday", "on Saturdays"]}
+fr.v.la-mer: {gloss: ["the sea", "sea", "the seaside"]}
+fr.v.les-grandes-vacances: {gloss: ["the summer holidays", "summer holidays", "the summer vacation"]}
+fr.v.soudain: {gloss: ["suddenly", "all of a sudden"]}
+fr.v.il-pleuvait: {gloss: ["it was raining"]}
+fr.v.il-faisait-nuit: {gloss: ["it was dark", "it was night"]}
+fr.v.je-dormais: {gloss: ["I was sleeping", "I was asleep"]}
+fr.v.entendre: {gloss: ["to hear", "hear"]}
+fr.v.le-bon-vieux-temps: {gloss: ["the good old days"]}
+fr.v.raconter: {gloss: ["to tell", "to tell about", "tell"]}
+fr.v.on-s-est-rencontres: {gloss: ["we met"]}
+fr.v.il-y-a-longtemps: {gloss: ["a long time ago", "long ago"]}
+
+fr.s.quand-j-etais-petit-j-habitais-a-la-campagne: {tr: "When I was little, I lived in the countryside.", alt: ["When I was a child, I lived in the country.", "When I was little, I used to live in the countryside.", "When I was small, I lived in the countryside."]}
+fr.s.on-jouait-dans-la-rue: {tr: "We used to play in the street.", alt: ["We played in the street.", "We would play in the street."]}
+fr.s.j-habitais-dans-un-petit-village: {tr: "I lived in a small village.", alt: ["I used to live in a small village.", "I lived in a little village."]}
+fr.s.mon-quartier-etait-tres-calme: {tr: "My neighbourhood was very quiet.", alt: ["My neighborhood was very quiet.", "My area was very calm.", "My neighbourhood was very calm."]}
+fr.s.tu-habitais-dans-ma-rue: {tr: "You used to live in my street!", alt: ["You lived on my street!", "You used to live on my street!"]}
+fr.s.ca-alors-c-est-toi: {tr: "Well I never! Is that you?", alt: ["Wow! Is it you?", "No way! Is that you?"]}
+fr.s.tu-te-souviens-de-moi: {tr: "Do you remember me?"}
+fr.s.c-etait-mon-voisin: {tr: "He was my neighbour.", alt: ["He was my neighbor.", "That was my neighbour."]}
+fr.s.on-etait-copains-a-l-ecole: {tr: "We were friends at school.", alt: ["We were mates at school.", "We used to be friends at school."]}
+fr.s.elle-etait-ma-meilleure-copine: {tr: "She was my best friend."}
+fr.s.j-allais-a-l-ecole-a-pied: {tr: "I used to walk to school.", alt: ["I went to school on foot.", "I walked to school.", "I used to go to school on foot."]}
+fr.s.j-adorais-la-maitresse: {tr: "I loved the teacher.", alt: ["I loved my teacher.", "I adored the teacher."]}
+fr.s.notre-classe-etait-petite: {tr: "Our class was small.", alt: ["Our classroom was small."]}
+fr.s.au-lycee-j-avais-beaucoup-d-amis: {tr: "At secondary school, I had lots of friends.", alt: ["In high school, I had a lot of friends.", "At high school I had many friends."]}
+fr.s.j-etais-bon-en-maths: {tr: "I was good at maths.", alt: ["I was good at math.", "I was good at mathematics."]}
+fr.s.ma-matiere-preferee-c-etait-l-histoire: {tr: "My favourite subject was history.", alt: ["My favorite subject was history."]}
+fr.s.je-detestais-les-maths: {tr: "I hated maths.", alt: ["I hated math.", "I used to hate maths."]}
+fr.s.autrefois-la-vie-etait-simple: {tr: "In the past, life was simple.", alt: ["Life used to be simple.", "In the old days, life was simple."]}
+fr.s.avant-il-n-y-avait-pas-d-internet: {tr: "Before, there was no internet.", alt: ["There used to be no internet.", "In the past, there was no internet."]}
+fr.s.maintenant-tout-le-monde-a-un-portable: {tr: "Now everyone has a mobile.", alt: ["Now, everybody has a mobile phone.", "Now everyone has a cell phone."]}
+fr.s.il-y-avait-une-boulangerie-ici: {tr: "There used to be a bakery here.", alt: ["There was a bakery here."]}
+fr.s.on-jouait-au-foot-tous-les-samedis: {tr: "We used to play football every Saturday.", alt: ["We played football every Saturday.", "We used to play soccer every Saturday."]}
+fr.s.chaque-ete-on-allait-a-la-mer: {tr: "Every summer, we went to the seaside.", alt: ["Every summer we used to go to the sea.", "Each summer, we went to the seaside."]}
+fr.s.on-passait-les-grandes-vacances-chez-ma-grand-mere: {tr: "We spent the summer holidays at my grandmother's.", alt: ["We used to spend the summer holidays at my grandmother's.", "We spent the summer holidays at my grandma's."]}
+fr.s.mon-pere-travaillait-beaucoup: {tr: "My father worked a lot.", alt: ["My dad worked a lot.", "My father used to work a lot."]}
+fr.s.il-pleuvait-quand-je-suis-arrive: {tr: "It was raining when I arrived.", alt: ["It was raining when I got there."]}
+fr.s.je-dormais-quand-le-telephone-a-sonne: {tr: "I was sleeping when the phone rang.", alt: ["I was asleep when the phone rang."]}
+fr.s.soudain-j-ai-entendu-un-bruit: {tr: "Suddenly, I heard a noise.", alt: ["Suddenly I heard a noise.", "All of a sudden, I heard a noise."]}
+fr.s.il-faisait-nuit-et-il-faisait-froid: {tr: "It was dark and it was cold.", alt: ["It was night and it was cold."]}
+fr.s.on-prend-un-cafe-pour-parler-du-bon-vieux-temps: {tr: "Shall we have a coffee and talk about the good old days?", alt: ["Shall we get a coffee and talk about the good old days?", "Let's have a coffee and talk about the old days?"]}
+fr.s.maintenant-je-travaille-dans-un-bureau-mais-avant-j-etais-serveur: {tr: "Now I work in an office, but before, I was a waiter.", alt: ["Now I work in an office, but I used to be a waiter.", "Now I work in an office but before I was a waitress."]}
+fr.s.raconte-moi: {tr: "Tell me!", alt: ["Tell me about it!", "Tell me."]}
+fr.s.on-s-est-rencontres-il-y-a-longtemps: {tr: "We met a long time ago.", alt: ["We met long ago."]}
+
+fr.g.imparfait:
+  title: "Used to: the imparfait"
+  summary: j'habitais, on jouait, tu habitais.
+  body: |
+    The **imparfait** describes the past: how things were, what used to happen.
+    Take the *nous* form of the present, drop *-ons*, add the ending:
+
+    | habiter (nous habit-ons) | |
+    |---|---|
+    | j'habit**ais** | I lived / used to live |
+    | tu habit**ais** | |
+    | il / elle / on habit**ait** | |
+
+    All three sound the same: *-ais* and *-ait* are both said like *è*.
+fr.g.imparfait-etre-avoir:
+  title: "I was, I had: j'étais, j'avais"
+  summary: j'étais bon en maths, j'avais beaucoup d'amis.
+  body: |
+    | être | avoir |
+    |---|---|
+    | j'**étais** | j'**avais** |
+    | tu **étais** | tu **avais** |
+    | il / elle **était** | il / elle **avait** |
+
+    *C'était* = it was: ma matière préférée, **c'était** l'histoire.
+    *Il y avait* = there was / there were.
+fr.g.imparfait-habits:
+  title: "Habits in the past"
+  summary: tous les samedis, chaque été, on allait…
+  body: |
+    For something that happened **regularly**, use the imparfait, often with a time word:
+
+    - On jouait au foot **tous les samedis**. (We used to play football every Saturday.)
+    - **Chaque été**, on allait à la mer. (Every summer, we went to the seaside.)
+
+    **Avant** … **maintenant** compares then and now: avant, il n'y avait pas d'internet.
+fr.g.imparfait-passe-compose:
+  title: "Background and events"
+  summary: il pleuvait quand je suis arrivé.
+  body: |
+    In a story, the two past tenses work together:
+
+    | | |
+    |---|---|
+    | **imparfait** | the background, what was going on: il pleuvait, je dormais |
+    | **passé composé** | what happened, the event: je suis arrivé, le téléphone a sonné |
+
+    - Je **dormais** quand le téléphone **a sonné**. (I was sleeping when the phone rang.)

@@ -26,7 +26,7 @@ data class SessionResult(
     val activeMillis: Long = durationMillis,
 ) {
     /** How many questions mistake practice asks (see ExerciseGenerator.forMistakes). */
-    val questionsToPractise: Int get() = mistakes.filter { it.exercise !is Exercise.MatchPairs }.let { same ->
+    val questionsToPractise: Int get() = mistakes.filter { !it.exercise.perItem }.let { same ->
         val asked = same.flatMap { it.exercise.items }.toSet()
         same.size + mistakes.flatMap { (it.answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty() }.distinct().count { it !in asked }
     }
@@ -100,10 +100,10 @@ class LessonSession(
             firstTryTotal++
             if (grade.correct) firstTryCorrect++ else firstMistakes += FirstMistake(entry.exercise, answer)
         }
-        if (entry.exercise is Exercise.MatchPairs) {
+        if (entry.exercise.perItem) {
             val bad = (answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty()
             missed += bad
-            seenCorrect += entry.exercise.refs.filter { it !in bad }
+            seenCorrect += entry.exercise.items.filter { it !in bad }
         } else if (grade.correct) {
             seenCorrect += entry.exercise.items
         } else {
@@ -133,14 +133,16 @@ class LessonSession(
         val accuracy = if (firstTryTotal == 0) 100 else (firstTryCorrect * 100) / firstTryTotal
         val base = if (kind == SessionKind.LESSON) LESSON_XP else PRACTICE_XP
         val bonus = if (accuracy == 100 && firstTryTotal > 0) PERFECT_BONUS else 0
+        // Shown as the lesson's time: wall-clock time would count a part left open in the background for hours.
+        val activeMillis = active + minOf(clock() - lastAt, GoalPlan.MAX_GAP_MS).coerceAtLeast(0)
         return SessionResult(
             kind = kind,
             courseId = courseId,
             lessonId = lessonId,
             xp = base + bonus,
             accuracy = accuracy,
-            durationMillis = clock() - startedAt,
-            activeMillis = active + minOf(clock() - lastAt, GoalPlan.MAX_GAP_MS).coerceAtLeast(0),
+            durationMillis = activeMillis,
+            activeMillis = activeMillis,
             bestCombo = bestCombo,
             missed = missed.toSet(),
             mastered = (seenCorrect - missed).toSet(),

@@ -1,0 +1,43 @@
+id: fr.l12
+ordinal: 12
+stage: 2
+cefr: A2.2
+units:
+  - id: fr.l12.u1
+    grammar: [fr.g.a-cause-de-parce-que]
+    lessons:
+      - {id: fr.l12.u1.k1, kind: learn, vocab: [fr.v.annule, fr.v.le-quai, fr.v.prochain, fr.v.malheureusement, fr.v.valable, fr.v.l-information],
+         sentences: [fr.s.le-train-pour-lyon-est-annule, fr.s.a-quelle-heure-part-le-prochain-train, fr.s.le-prochain-part-a-onze-heures-trente-quai-quatre, fr.s.malheureusement-il-est-annule, fr.s.mon-billet-est-valable-pour-ce-train, fr.s.merci-pour-l-information]}
+      - {id: fr.l12.u1.k2, kind: learn, vocab: [fr.v.a-cause-de, fr.v.parce-que, fr.v.la-greve, fr.v.technique, fr.v.la-correspondance, fr.v.rater],
+         sentences: [fr.s.le-train-est-annule-a-cause-d-une-greve, fr.s.il-y-a-un-probleme-technique, fr.s.j-ai-rate-ma-correspondance, fr.s.je-suis-en-retard-parce-que-le-train-est-annule]}
+      - {id: fr.l12.u1.k3, kind: listening}
+      - {id: fr.l12.u1.k4, kind: checkpoint}
+  - id: fr.l12.u2
+    grammar: [fr.g.est-ce-que-questions]
+    lessons:
+      - {id: fr.l12.u2.k1, kind: learn, vocab: [fr.v.le-portefeuille, fr.v.j-ai-perdu, fr.v.voler, fr.v.le-vol, fr.v.le-commissariat, fr.v.declarer],
+         sentences: [fr.s.j-ai-perdu-mon-portefeuille, fr.s.on-m-a-vole-mon-portefeuille, fr.s.ou-est-le-commissariat, fr.s.je-voudrais-declarer-un-vol]}
+      - {id: fr.l12.u2.k2, kind: learn, vocab: [fr.v.c-est-arrive, fr.v.vers, fr.v.le-sac, fr.v.dedans, fr.v.le-permis],
+         sentences: [fr.s.ou-et-quand-est-ce-que-c-est-arrive, fr.s.hier-soir-dans-le-metro, fr.s.vers-dix-huit-heures, fr.s.qu-est-ce-qu-il-y-a-dedans, fr.s.il-y-a-ma-carte-bancaire-et-mon-permis]}
+      - {id: fr.l12.u2.k3, kind: speaking, sentences: [fr.s.j-ai-perdu-mon-portefeuille, fr.s.je-voudrais-declarer-un-vol, fr.s.hier-soir-dans-le-metro, fr.s.il-y-a-ma-carte-bancaire-et-mon-permis]}
+      - {id: fr.l12.u2.k4, kind: checkpoint}
+  - id: fr.l12.u3
+    grammar: [fr.g.adjective-position]
+    lessons:
+      - {id: fr.l12.u3.k1, kind: learn, vocab: [fr.v.il-est-comment, fr.v.en-cuir, fr.v.la-carte-d-identite, fr.v.le-passeport, fr.v.vieux],
+         sentences: [fr.s.il-est-comment-votre-portefeuille, fr.s.c-est-un-petit-portefeuille-noir, fr.s.il-est-noir-en-cuir, fr.s.dedans-il-y-a-ma-carte-d-identite, fr.s.j-ai-perdu-mon-passeport, fr.s.c-est-un-vieux-sac-marron]}
+      - {id: fr.l12.u3.k2, kind: learn, vocab: [fr.v.bloquer, fr.v.faire-opposition, fr.v.retrouver, fr.v.pas-encore, fr.v.si],
+         sentences: [fr.s.il-faut-bloquer-la-carte-tout-de-suite, fr.s.vous-avez-fait-opposition-sur-votre-carte, fr.s.j-ai-appele-ma-banque, fr.s.non-pas-encore, fr.s.on-vous-appelle-si-on-le-retrouve]}
+      - {id: fr.l12.u3.k3, kind: review}
+      - {id: fr.l12.u3.k4, kind: checkpoint}
+  - id: fr.l12.u4
+    grammar: [fr.g.imperative-vous]
+    lessons:
+      - {id: fr.l12.u4.k1, kind: learn, vocab: [fr.v.au-secours, fr.v.une-urgence, fr.v.une-ambulance, fr.v.les-pompiers, fr.v.la-police],
+         sentences: [fr.s.au-secours, fr.s.c-est-une-urgence, fr.s.appelez-une-ambulance, fr.s.appelez-la-police, fr.s.le-numero-des-pompiers-c-est-le-dix-huit]}
+      - {id: fr.l12.u4.k2, kind: learn, vocab: [fr.v.blesse, fr.v.il-est-tombe, fr.v.bouger, fr.v.respirer, fr.v.calme],
+         sentences: [fr.s.il-est-tombe-dans-l-escalier, fr.s.elle-est-blessee, fr.s.ne-bougez-pas, fr.s.restez-calme, fr.s.respirez-lentement]}
+      - {id: fr.l12.u4.k3, kind: speaking, sentences: [fr.s.c-est-une-urgence, fr.s.appelez-une-ambulance, fr.s.il-est-tombe-dans-l-escalier, fr.s.ne-bougez-pas]}
+      - {id: fr.l12.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

@@ -1,0 +1,164 @@
+# English overlay for level 18. Drafted by AI: not yet reviewed.
+fr.l18:
+  title: Polite requests
+  description: Ask politely, give advice, imagine "if…", and visit a flat to rent.
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask for things politely"}
+    - {id: g2, review: draft_ai, text: "Give and ask for advice"}
+    - {id: g3, review: draft_ai, text: "Ask about a flat to rent and what documents you need"}
+fr.l18.u1:
+  title: Would you…?
+  description: Polite questions and requests.
+  tip: 'The conditionnel softens a request: je voudrais, j''aimerais, pourriez-vous…?'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask a stranger for help politely"}
+    - {id: g2, review: draft_ai, text: "Ask if something would be possible"}
+fr.l18.u1.k1: {title: "Could you help me?"}
+fr.l18.u1.k2: {title: "Would you mind?"}
+fr.l18.u1.k3: {title: "Listen: at the information desk"}
+fr.l18.u1.k4: {title: "Checkpoint"}
+fr.l18.u2:
+  title: Advice
+  description: Suggestions, dreams and advice.
+  tip: 'Tu devrais… (you should), à ta place, je… (if I were you, I''d…), on pourrait… (we could).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Suggest doing something"}
+    - {id: g2, review: draft_ai, text: "Give advice to a friend"}
+fr.l18.u2.k1: {title: "You should rest"}
+fr.l18.u2.k2: {title: "What would you do?"}
+fr.l18.u2.k3: {title: "Asking and advising"}
+fr.l18.u2.k4: {title: "Checkpoint"}
+fr.l18.u3:
+  title: If I had…
+  description: Imagining, and describing a flat.
+  tip: 'Si + imparfait, then the conditionnel: si j''avais le temps, je voyagerais.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you would do if…"}
+    - {id: g2, review: draft_ai, text: "Describe and ask about a flat"}
+fr.l18.u3.k1: {title: "If I were rich"}
+fr.l18.u3.k2: {title: "Is it furnished?"}
+fr.l18.u3.k3: {title: "Review"}
+fr.l18.u3.k4: {title: "Checkpoint"}
+fr.l18.u4:
+  title: Visiting a flat
+  description: Rent, dates and documents.
+  tip: 'Hundreds: cent, deux cents, huit cents. The s goes when another number follows: huit cent cinquante.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask about the rent and the date to move in"}
+    - {id: g2, review: draft_ai, text: "Ask which documents are needed"}
+fr.l18.u4.k1: {title: "How much is the rent?"}
+fr.l18.u4.k2: {title: "Which documents?"}
+fr.l18.u4.k3: {title: "At the flat"}
+fr.l18.u4.k4: {title: "Checkpoint"}
+
+fr.v.j-aimerais: {gloss: ["I'd like", "I would like"]}
+fr.v.un-renseignement: {gloss: ["some information", "a piece of information", "information"]}
+fr.v.pourriez-vous: {gloss: ["could you", "would you"]}
+fr.v.auriez-vous: {gloss: ["would you have", "do you have"]}
+fr.v.un-stylo: {gloss: ["a pen", "pen"]}
+fr.v.savoir: {gloss: ["to know"]}
+fr.v.fermer: {gloss: ["to close", "to shut"]}
+fr.v.ce-serait: {gloss: ["it would be", "that would be"]}
+fr.v.ca-vous-derangerait: {gloss: ["would you mind", "would it bother you"]}
+fr.v.la-fenetre: {gloss: ["the window", "window"]}
+fr.v.on-pourrait: {gloss: ["we could"]}
+fr.v.j-irais: {gloss: ["I'd go", "I would go"]}
+fr.v.je-ferais: {gloss: ["I'd do", "I would do"]}
+fr.v.le-reve: {gloss: ["the dream", "dream"]}
+fr.v.tu-devrais: {gloss: ["you should", "you ought to"]}
+fr.v.a-ta-place: {gloss: ["if I were you", "in your place"]}
+fr.v.il-faudrait: {gloss: ["we should", "it would be necessary", "you'd need to"]}
+fr.v.le-conseil: {gloss: ["the advice", "a piece of advice", "tip"]}
+fr.v.si-j-avais: {gloss: ["if I had"]}
+fr.v.si-j-etais: {gloss: ["if I were", "if I was"]}
+fr.v.je-voyagerais: {gloss: ["I'd travel", "I would travel"]}
+fr.v.riche: {gloss: ["rich"]}
+fr.v.lumineux: {gloss: ["bright", "full of light", "light"]}
+fr.v.meuble: {gloss: ["furnished"]}
+fr.v.le-balcon: {gloss: ["the balcony", "balcony"]}
+fr.v.la-piece: {gloss: ["the room", "room"]}
+fr.v.le-loyer: {gloss: ["the rent", "rent"]}
+fr.v.les-charges: {gloss: ["the bills", "service charges", "bills"]}
+fr.v.huit-cents: {gloss: ["eight hundred", "800"]}
+fr.v.emmenager: {gloss: ["to move in"]}
+fr.v.le-premier: {gloss: ["the first", "the 1st"]}
+fr.v.la-piece-d-identite: {gloss: ["ID", "an identity document", "proof of identity"]}
+fr.v.le-bulletin-de-salaire: {gloss: ["the payslip", "payslip", "pay stub"]}
+fr.v.dernier: {gloss: ["last", "latest"]}
+
+fr.s.j-aimerais-un-renseignement-s-il-vous-plait: {tr: "I'd like some information, please.", alt: ["I would like some information, please.", "I'd like to ask something, please."]}
+fr.s.pourriez-vous-m-aider: {tr: "Could you help me?", alt: ["Would you help me?", "Could you help me, please?"]}
+fr.s.pourriez-vous-parler-plus-lentement: {tr: "Could you speak more slowly?", alt: ["Could you talk more slowly?"]}
+fr.s.auriez-vous-un-stylo: {tr: "Would you have a pen?", alt: ["Do you have a pen?", "Have you got a pen?"]}
+fr.s.je-voudrais-savoir-a-quelle-heure-ca-ferme: {tr: "I'd like to know what time it closes.", alt: ["I would like to know when it closes."]}
+fr.s.ce-serait-possible-demain: {tr: "Would it be possible tomorrow?", alt: ["Would tomorrow be possible?"]}
+fr.s.ca-vous-derangerait-de-fermer-la-fenetre: {tr: "Would you mind closing the window?", alt: ["Would you mind shutting the window?"]}
+fr.s.ce-serait-gentil: {tr: "That would be kind.", alt: ["That would be nice.", "That would be very kind."]}
+fr.s.on-pourrait-aller-au-cinema: {tr: "We could go to the cinema.", alt: ["We could go to the movies.", "Could we go to the cinema?"]}
+fr.s.mon-reve-ce-serait-d-habiter-a-paris: {tr: "My dream would be to live in Paris.", alt: ["My dream is to live in Paris."]}
+fr.s.tu-devrais-te-reposer: {tr: "You should rest.", alt: ["You ought to rest.", "You should get some rest."]}
+fr.s.a-ta-place-je-prendrais-le-train: {tr: "If I were you, I'd take the train.", alt: ["In your place, I would take the train.", "If I were you I would take the train."]}
+fr.s.il-faudrait-partir-tot: {tr: "We should leave early.", alt: ["We'd need to leave early.", "We ought to leave early."]}
+fr.s.tu-as-un-conseil: {tr: "Do you have any advice?", alt: ["Have you got any advice?", "Any advice?"]}
+fr.s.si-j-avais-le-temps-je-voyagerais-plus: {tr: "If I had the time, I'd travel more.", alt: ["If I had time, I would travel more."]}
+fr.s.si-j-etais-riche-j-acheterais-une-grande-maison: {tr: "If I were rich, I'd buy a big house.", alt: ["If I was rich, I would buy a big house.", "If I were rich, I would buy a large house."]}
+fr.s.si-j-avais-une-voiture-j-irais-a-la-campagne: {tr: "If I had a car, I'd go to the countryside.", alt: ["If I had a car, I would go to the country."]}
+fr.s.qu-est-ce-que-tu-ferais-a-ma-place: {tr: "What would you do if you were me?", alt: ["What would you do in my place?", "What would you do in my shoes?"]}
+fr.s.l-appartement-est-tres-lumineux: {tr: "The flat is very bright.", alt: ["The apartment is very bright.", "The flat gets a lot of light."]}
+fr.s.il-est-meuble: {tr: "Is it furnished?"}
+fr.s.il-y-a-un-balcon: {tr: "Is there a balcony?"}
+fr.s.il-y-a-combien-de-pieces: {tr: "How many rooms are there?", alt: ["How many rooms does it have?"]}
+fr.s.vous-venez-pour-l-appartement: {tr: "Hello, are you here about the flat?", alt: ["Hello, have you come about the apartment?", "Are you here about the flat?"]}
+fr.s.je-voudrais-savoir-combien-coute-le-loyer: {tr: "I'd like to know how much the rent is.", alt: ["I would like to know how much the rent costs."]}
+fr.s.huit-cents-euros-par-mois-charges-comprises: {tr: "Eight hundred euros a month, bills included.", alt: ["800 euros a month, bills included.", "Eight hundred euros per month, including bills."]}
+fr.s.est-ce-qu-il-serait-possible-de-le-visiter-aujourd-hui: {tr: "Would it be possible to see it today?", alt: ["Would it be possible to visit it today?", "Could I see it today?"]}
+fr.s.vous-pourriez-emmenager-le-premier-mars: {tr: "You could move in on the first of March.", alt: ["You could move in on 1 March.", "You could move in on March first."]}
+fr.s.ce-serait-parfait-quels-documents-faudrait-il: {tr: "That would be perfect. Which documents would be needed?", alt: ["That would be perfect. What documents would you need?"]}
+fr.s.une-piece-d-identite-et-vos-trois-derniers-bulletins-de-salaire: {tr: "ID and your last three payslips.", alt: ["Proof of identity and your last three payslips."]}
+
+fr.g.conditionnel-politeness:
+  title: "Polite requests: pourriez-vous, j'aimerais"
+  summary: j'aimerais, pourriez-vous, ce serait possible ?
+  body: |
+    The **conditionnel** makes a request softer and more polite:
+
+    | direct | polite |
+    |---|---|
+    | je veux | je **voudrais** |
+    | j'aime | j'**aimerais** |
+    | vous pouvez ? | **pourriez**-vous ? |
+    | c'est possible ? | ce **serait** possible ? |
+
+    Endings: *-ais, -ais, -ait, -ions, -iez, -aient*, the same as the imparfait.
+fr.g.conditionnel-advice:
+  title: "Advice: tu devrais, à ta place"
+  summary: tu devrais te reposer, à ta place je prendrais le train.
+  body: |
+    The conditionnel uses the **future stem** with the **imparfait endings**:
+    *prendr- + ais → je prendrais*, *fer- + ais → je ferais*, *pourr- + ait → on pourrait*.
+
+    - **Tu devrais** te reposer. (you should)
+    - **À ta place**, je **prendrais** le train. (if I were you)
+    - **On pourrait** aller au cinéma. (we could)
+fr.g.si-imparfait-conditionnel:
+  title: "If I had…: si + imparfait, conditionnel"
+  summary: si j'avais le temps, je voyagerais.
+  body: |
+    To imagine, use **si + imparfait**, then the **conditionnel**:
+
+    - *Si j'**avais** le temps, je **voyagerais** plus.*
+    - *Si j'**étais** riche, j'**achèterais** une grande maison.*
+
+    Never put the conditionnel straight after *si*.
+fr.g.hundreds:
+  title: "Hundreds: cent, deux cents"
+  summary: cent, huit cents euros, huit cent cinquante.
+  body: |
+    | | |
+    |---|---|
+    | 100 | **cent** |
+    | 200 | deux **cents** |
+    | 800 | huit **cents** |
+    | 850 | huit **cent** cinquante |
+
+    *Cents* takes an **s** only when no number follows. *Un* is never said before *cent*.

@@ -1,0 +1,34 @@
+# Level 19: the pronouns y and en: places, quantities, opinions, at the post office. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.y, text: "y", pos: pronoun, ipa: i, syllables: ["y"], stress: 0, emoji: "📍", examples: [fr.s.j-y-vais-le-samedi], note: "There, or it after à: j'y vais, j'y pense."}
+- {id: fr.v.j-y-vais, text: j'y vais, pos: expression, ipa: ʒi.vɛ, syllables: [j'y, vais], stress: 1, emoji: "🚶", examples: [fr.s.j-y-vais-le-samedi, fr.s.oui-j-y-vais-deux-fois-par-semaine]}
+- {id: fr.v.on-y-va, text: on y va, pos: expression, ipa: ɔ̃.ni.va, syllables: [on, y, va], stress: 2, emoji: "🏃", examples: [fr.s.on-y-va]}
+- {id: fr.v.la-piscine, text: la piscine, pos: noun, gender: f, plural: les piscines, ipa: la.pi.sin, syllables: [la, pi, scine], stress: 2, emoji: "🏊", examples: [fr.s.tu-vas-souvent-a-la-piscine]}
+- {id: fr.v.le-musee, text: le musée, pos: noun, gender: m, plural: les musées, ipa: lə.my.ze, syllables: [le, mu, sée], stress: 2, emoji: "🏛️", examples: [fr.s.le-musee-est-ferme-on-y-va-demain]}
+- {id: fr.v.par-semaine, text: par semaine, pos: expression, ipa: paʁ.sə.mɛn, syllables: [par, se, maine], stress: 2, emoji: "📆", examples: [fr.s.oui-j-y-vais-deux-fois-par-semaine]}
+- {id: fr.v.depuis-longtemps, text: depuis longtemps, pos: expression, ipa: də.pɥi.lɔ̃.tɑ̃, syllables: [de, puis, long, temps], stress: 3, emoji: "⏳", examples: [fr.s.vous-y-habitez-depuis-longtemps]}
+- {id: fr.v.penser-a, text: penser à, pos: verb, ipa: pɑ̃.se.a, syllables: [pen, ser, à], stress: 1, emoji: "💭", examples: [fr.s.ne-t-inquiete-pas-j-y-pense], related: [fr.v.j-y-pense]}
+- {id: fr.v.j-y-pense, text: j'y pense, pos: expression, ipa: ʒi.pɑ̃s, syllables: [j'y, pense], stress: 1, emoji: "💭", examples: [fr.s.ne-t-inquiete-pas-j-y-pense]}
+- {id: fr.v.reflechir, text: réfléchir, pos: verb, ipa: ʁe.fle.ʃiʁ, syllables: [ré, flé, chir], stress: 2, emoji: "🤔", examples: [fr.s.je-vais-y-reflechir]}
+- {id: fr.v.en, text: en, pos: pronoun, ipa: ɑ̃, syllables: [en], stress: 0, emoji: "🔢", examples: [fr.s.j-en-voudrais-une-douzaine], note: "Some, of it, of them: j'en voudrais une douzaine."}
+- {id: fr.v.des-oeufs, text: des œufs, pos: noun, gender: m, ipa: de.zø, syllables: [des, œufs], stress: 1, emoji: "🥚", examples: [fr.s.vous-avez-des-oeufs], note: "Un œuf (œ̃.nœf), des œufs (de.zø): the f is silent in the plural."}
+- {id: fr.v.une-douzaine, text: une douzaine, pos: noun, gender: f, ipa: yn.du.zɛn, syllables: [une, dou, zaine], stress: 2, emoji: "🥚", examples: [fr.s.j-en-voudrais-une-douzaine]}
+- {id: fr.v.il-y-en-a, text: il y en a, pos: expression, ipa: il.jɑ̃.na, syllables: [il, y en, a], stress: 2, examples: [fr.s.oui-il-y-en-a]}
+- {id: fr.v.il-n-y-en-a-plus, text: il n'y en a plus, pos: expression, ipa: il.ni.jɑ̃.na.ply, syllables: [il, n'y, en, a, plus], stress: 4, emoji: "🚫", examples: [fr.s.desole-il-n-y-en-a-plus]}
+- {id: fr.v.une-bouteille, text: une bouteille, pos: noun, gender: f, plural: des bouteilles, ipa: yn.bu.tɛj, syllables: [une, bou, teille], stress: 2, emoji: "🍾", examples: [fr.s.tu-as-une-bouteille-d-eau]}
+- {id: fr.v.tu-en-veux, text: tu en veux, pos: expression, ipa: ty.ɑ̃.vø, syllables: [tu, en, veux], stress: 2, emoji: "🫴", examples: [fr.s.tu-en-veux]}
+- {id: fr.v.j-en-ai, text: j'en ai, pos: expression, ipa: ʒɑ̃.ne, syllables: [j'en, ai], stress: 1, examples: [fr.s.oui-j-en-ai-une]}
+- {id: fr.v.les-tomates, text: les tomates, pos: noun, gender: f, ipa: le.tɔ.mat, syllables: [les, to, mates], stress: 2, emoji: "🍅", examples: [fr.s.les-tomates-j-en-ai-achete-trois-kilos]}
+- {id: fr.v.j-en-ai-besoin, text: j'en ai besoin, pos: expression, ipa: ʒɑ̃.ne.bə.zwɛ̃, syllables: [j'en, ai, be, soin], stress: 3, examples: [fr.s.oui-j-en-ai-besoin-demain]}
+- {id: fr.v.parler-de, text: parler de, pos: verb, ipa: paʁ.le.də, syllables: [par, ler, de], stress: 1, emoji: "🗣️", examples: [fr.s.on-en-parle-demain]}
+- {id: fr.v.qu-est-ce-que-tu-en-penses, text: qu'est-ce que tu en penses, pos: expression, ipa: kɛs.kə.ty.ɑ̃.pɑ̃s, syllables: [qu'est, ce que, tu, en, penses], stress: 4, emoji: "🤔", examples: [fr.s.qu-est-ce-que-tu-en-penses]}
+- {id: fr.v.j-en-suis-sur, text: j'en suis sûr, pos: expression, ipa: ʒɑ̃.sɥi.syʁ, syllables: [j'en, suis, sûr], stress: 2, emoji: "💯", examples: [fr.s.j-en-suis-sur], note: "A woman says: j'en suis sûre."}
+- {id: fr.v.la-poste, text: la poste, pos: noun, gender: f, ipa: la.pɔst, syllables: [la, poste], stress: 1, emoji: "🏤", examples: [fr.s.bonjour-c-est-pour-un-envoi]}
+- {id: fr.v.le-colis, text: le colis, pos: noun, gender: m, plural: les colis, ipa: lə.kɔ.li, syllables: [le, co, lis], stress: 2, emoji: "📦", examples: [fr.s.je-voudrais-envoyer-ce-colis-au-maroc]}
+- {id: fr.v.un-envoi, text: un envoi, pos: noun, gender: m, ipa: œ̃.nɑ̃.vwa, syllables: [un, en, voi], stress: 2, emoji: "📮", examples: [fr.s.bonjour-c-est-pour-un-envoi]}
+- {id: fr.v.le-maroc, text: le Maroc, pos: noun, gender: m, ipa: lə.ma.ʁɔk, syllables: [le, ma, roc], stress: 2, emoji: "🇲🇦", examples: [fr.s.je-voudrais-envoyer-ce-colis-au-maroc], note: "Au Maroc = to / in Morocco."}
+- {id: fr.v.tous-les-mois, text: tous les mois, pos: expression, ipa: tu.le.mwa, syllables: [tous, les, mois], stress: 2, emoji: "🗓️", examples: [fr.s.oui-j-en-envoie-un-tous-les-mois-a-ma-famille]}
+- {id: fr.v.fragile, text: fragile, pos: adjective, ipa: fʁa.ʒil, syllables: [fra, gile], stress: 1, emoji: "🥂", examples: [fr.s.il-y-a-des-objets-fragiles-dedans]}
+- {id: fr.v.l-objet, text: l'objet, pos: noun, gender: m, plural: les objets, ipa: lɔb.ʒɛ, syllables: [l'ob, jet], stress: 1, emoji: "🏺", examples: [fr.s.il-y-a-des-objets-fragiles-dedans]}
+- {id: fr.v.les-vetements, text: les vêtements, pos: noun, gender: m, ipa: le.vɛt.mɑ̃, syllables: [les, vête, ments], stress: 2, emoji: "👕", examples: [fr.s.non-il-n-y-en-a-pas-ce-sont-des-vetements]}
+- {id: fr.v.le-timbre, text: le timbre, pos: noun, gender: m, plural: les timbres, ipa: lə.tɛ̃bʁ, syllables: [le, timbre], stress: 1, emoji: "📯", examples: [fr.s.je-voudrais-un-timbre-pour-cette-lettre]}
+- {id: fr.v.la-lettre, text: la lettre, pos: noun, gender: f, plural: les lettres, ipa: la.lɛtʁ, syllables: [la, lettre], stress: 1, emoji: "✉️", examples: [fr.s.je-voudrais-un-timbre-pour-cette-lettre]}

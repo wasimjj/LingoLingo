@@ -1,0 +1,34 @@
+# Level 19 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.j-y-vais-le-samedi, text: "J'y vais le samedi."}
+- {id: fr.s.on-y-va, text: "On y va ?", alt: ["On y va !", "On y va."]}
+- {id: fr.s.tu-vas-souvent-a-la-piscine, text: "Tu vas souvent à la piscine ?"}
+- {id: fr.s.oui-j-y-vais-deux-fois-par-semaine, text: "Oui, j'y vais deux fois par semaine."}
+- {id: fr.s.le-musee-est-ferme-on-y-va-demain, text: "Le musée est fermé, on y va demain."}
+- {id: fr.s.je-n-y-suis-jamais-alle, text: "Je n'y suis jamais allé.", alt: ["Je n'y suis jamais allée."]}
+- {id: fr.s.vous-y-habitez-depuis-longtemps, text: "Vous y habitez depuis longtemps ?"}
+- {id: fr.s.ne-t-inquiete-pas-j-y-pense, text: "Ne t'inquiète pas, j'y pense."}
+- {id: fr.s.je-vais-y-reflechir, text: "Je vais y réfléchir."}
+- {id: fr.s.vous-avez-des-oeufs, text: "Vous avez des œufs ?"}
+- {id: fr.s.oui-il-y-en-a, text: "Oui, il y en a."}
+- {id: fr.s.j-en-voudrais-une-douzaine, text: "J'en voudrais une douzaine."}
+- {id: fr.s.j-en-prends-un-kilo, text: "J'en prends un kilo."}
+- {id: fr.s.desole-il-n-y-en-a-plus, text: "Désolé, il n'y en a plus.", alt: ["Désolée, il n'y en a plus."]}
+- {id: fr.s.combien-en-voulez-vous, text: "Combien en voulez-vous ?"}
+- {id: fr.s.tu-en-veux, text: "Tu en veux ?"}
+- {id: fr.s.tu-as-une-bouteille-d-eau, text: "Tu as une bouteille d'eau ?"}
+- {id: fr.s.oui-j-en-ai-une, text: "Oui, j'en ai une."}
+- {id: fr.s.les-tomates-j-en-ai-achete-trois-kilos, text: "Les tomates ? J'en ai acheté trois kilos."}
+- {id: fr.s.tu-as-besoin-de-la-voiture, text: "Tu as besoin de la voiture ?"}
+- {id: fr.s.oui-j-en-ai-besoin-demain, text: "Oui, j'en ai besoin demain."}
+- {id: fr.s.non-je-n-en-ai-pas-besoin, text: "Non, je n'en ai pas besoin."}
+- {id: fr.s.on-en-parle-demain, text: "On en parle demain ?"}
+- {id: fr.s.qu-est-ce-que-tu-en-penses, text: "Qu'est-ce que tu en penses ?"}
+- {id: fr.s.j-en-suis-sur, text: "J'en suis sûr.", alt: ["J'en suis sûre."]}
+- {id: fr.s.bonjour-c-est-pour-un-envoi, text: "Bonjour, c'est pour un envoi ?"}
+- {id: fr.s.je-voudrais-envoyer-ce-colis-au-maroc, text: "Je voudrais envoyer ce colis au Maroc."}
+- {id: fr.s.vous-y-envoyez-souvent-des-colis, text: "Vous y envoyez souvent des colis ?"}
+- {id: fr.s.oui-j-en-envoie-un-tous-les-mois-a-ma-famille, text: "Oui, j'en envoie un tous les mois à ma famille."}
+- {id: fr.s.il-y-a-des-objets-fragiles-dedans, text: "Il y a des objets fragiles dedans ?"}
+- {id: fr.s.non-il-n-y-en-a-pas-ce-sont-des-vetements, text: "Non, il n'y en a pas. Ce sont des vêtements."}
+- {id: fr.s.ca-arrivera-dans-cinq-jours-environ, text: "Ça arrivera dans cinq jours environ."}
+- {id: fr.s.je-voudrais-un-timbre-pour-cette-lettre, text: "Je voudrais un timbre pour cette lettre."}

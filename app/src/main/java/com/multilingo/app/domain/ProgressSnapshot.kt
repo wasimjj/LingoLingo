@@ -53,7 +53,7 @@ data class ProgressSnapshot(
     companion object {
         fun of(repo: ProgressRepo, courseId: String?, today: LocalDate): ProgressSnapshot {
             val xp = repo.xpByDay()
-            val streak = repo.streak(xp)
+            val streak = repo.streak()
             val total = xp.values.sum()
             val base = ProgressSnapshot(todayXp = xp[today] ?: 0, totalXp = total, streak = streak, xpByDay = xp,
                 stats = repo.stats(streak, total), achievements = repo.achievements(),

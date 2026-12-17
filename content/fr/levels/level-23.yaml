@@ -1,0 +1,43 @@
+id: fr.l23
+ordinal: 23
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l23.u1
+    grammar: [fr.g.direct-pronouns]
+    lessons:
+      - {id: fr.l23.u1.k1, kind: learn, vocab: [fr.v.ranger, fr.v.le-linge, fr.v.la-machine-a-laver],
+         sentences: [fr.s.le-linge-je-le-mets-dans-la-machine-a-laver, fr.s.ta-chambre-tu-la-ranges-quand, fr.s.les-cles-je-les-ai-trouvees-sous-le-canape]}
+      - {id: fr.l23.u1.k2, kind: learn, vocab: [fr.v.l-aspirateur, fr.v.la-poubelle, fr.v.le-menage],
+         sentences: [fr.s.l-aspirateur-je-l-ai-passe-ce-matin, fr.s.la-poubelle-je-vais-la-sortir, fr.s.je-fais-le-menage-le-samedi]}
+      - {id: fr.l23.u1.k3, kind: listening}
+      - {id: fr.l23.u1.k4, kind: checkpoint}
+  - id: fr.l23.u2
+    grammar: [fr.g.indirect-pronouns]
+    lessons:
+      - {id: fr.l23.u2.k1, kind: learn, vocab: [fr.v.lui, fr.v.leur, fr.v.telephoner],
+         sentences: [fr.s.je-lui-telephone-ce-soir, fr.s.je-leur-ai-donne-un-cadeau]}
+      - {id: fr.l23.u2.k2, kind: learn, vocab: [fr.v.preter, fr.v.emprunter, fr.v.la-verite],
+         sentences: [fr.s.tu-peux-me-preter-ton-velo, fr.s.j-ai-emprunte-la-voiture-de-mon-frere, fr.s.tu-leur-as-dit-la-verite, fr.s.dis-lui-la-verite]}
+      - {id: fr.l23.u2.k3, kind: speaking, sentences: [fr.s.le-linge-je-le-mets-dans-la-machine-a-laver, fr.s.les-cles-je-les-ai-trouvees-sous-le-canape, fr.s.l-aspirateur-je-l-ai-passe-ce-matin, fr.s.j-ai-emprunte-la-voiture-de-mon-frere]}
+      - {id: fr.l23.u2.k4, kind: checkpoint}
+  - id: fr.l23.u3
+    grammar: [fr.g.imperative-pronouns]
+    lessons:
+      - {id: fr.l23.u3.k1, kind: learn, vocab: [fr.v.toucher, fr.v.poser, fr.v.jeter],
+         sentences: [fr.s.ne-le-touche-pas-c-est-fragile, fr.s.pose-le-sur-la-table, fr.s.ne-jette-pas-ca]}
+      - {id: fr.l23.u3.k2, kind: learn, vocab: [fr.v.montrer, fr.v.expliquer, fr.v.vas-y],
+         sentences: [fr.s.montre-moi-ta-nouvelle-chambre, fr.s.explique-lui-le-probleme, fr.s.vas-y-je-t-ecoute]}
+      - {id: fr.l23.u3.k3, kind: review}
+      - {id: fr.l23.u3.k4, kind: checkpoint}
+  - id: fr.l23.u4
+    grammar: [fr.g.house-rules]
+    lessons:
+      - {id: fr.l23.u4.k1, kind: learn, vocab: [fr.v.le-colocataire, fr.v.le-droit, fr.v.inviter],
+         sentences: [fr.s.mon-colocataire-ne-fait-jamais-la-vaisselle, fr.s.on-a-le-droit-d-inviter-des-amis, fr.s.je-peux-inviter-ma-copine-ce-soir]}
+      - {id: fr.l23.u4.k2, kind: learn, vocab: [fr.v.interdit, fr.v.chacun, fr.v.c-est-a-toi],
+         sentences: [fr.s.il-est-interdit-de-fumer-dans-l-appartement, fr.s.c-est-a-toi-de-sortir-la-poubelle, fr.s.chacun-fait-le-menage-une-fois-par-semaine]}
+      - {id: fr.l23.u4.k3, kind: speaking, sentences: [fr.s.mon-colocataire-ne-fait-jamais-la-vaisselle, fr.s.il-est-interdit-de-fumer-dans-l-appartement, fr.s.chacun-fait-le-menage-une-fois-par-semaine, fr.s.je-peux-inviter-ma-copine-ce-soir]}
+      - {id: fr.l23.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

@@ -1,0 +1,45 @@
+# Level 1: greetings, introductions, survival expressions. Source language only (American English). Drafted by AI: not yet reviewed.
+# ipa: broad General American transcription, syllables separated by "."; syllables: spoken syllables in English spelling;
+# stress: index of the syllable that carries the main stress.
+- {id: en.v.hello, text: hello, pos: interjection, ipa: hə.ˈloʊ, syllables: [hel, lo], stress: 1, emoji: "👋", examples: [en.s.hello-mrs-smith], related: [en.v.hi, en.v.good-morning]}
+- {id: en.v.hi, text: hi, pos: interjection, register: informal, ipa: haɪ, syllables: [hi], stress: 0, emoji: "🙋", examples: [en.s.hi-how-are-you], related: [en.v.hello]}
+- {id: en.v.good-morning, text: good morning, pos: expression, ipa: ɡʊd.ˈmɔr.nɪŋ, syllables: [good, mor, ning], stress: 1, emoji: "☀️", examples: [en.s.good-morning-mr-brown], related: [en.v.good-evening, en.v.hello]}
+- {id: en.v.good-evening, text: good evening, pos: expression, register: formal, ipa: ɡʊd.ˈiv.nɪŋ, syllables: [good, eve, ning], stress: 1, emoji: "🌙", examples: [en.s.good-evening-mrs-smith], related: [en.v.good-morning]}
+- {id: en.v.goodbye, text: goodbye, pos: interjection, ipa: ɡʊd.ˈbaɪ, syllables: [good, bye], stress: 1, emoji: "🖐️", examples: [en.s.goodbye-see-you-soon], related: [en.v.see-you-soon]}
+- {id: en.v.see-you-soon, text: see you soon, pos: expression, ipa: ˈsi.jə.ˈsun, syllables: [see, you, soon], stress: 2, examples: [en.s.goodbye-see-you-soon], related: [en.v.goodbye]}
+- {id: en.v.have-a-nice-day, text: have a nice day, pos: expression, ipa: hæv.ə.ˈnaɪs.ˈdeɪ, syllables: [have, a, nice, day], stress: 3, emoji: "😊", examples: [en.s.have-a-nice-day]}
+- {id: en.v.thank-you, text: thank you, pos: expression, ipa: ˈθæŋk.ju, syllables: [thank, you], stress: 0, emoji: "🙏", examples: [en.s.no-thank-you], related: [en.v.thanks, en.v.thank-you-very-much, en.v.you-re-welcome]}
+- {id: en.v.thanks, text: thanks, pos: interjection, register: informal, ipa: θæŋks, syllables: [thanks], stress: 0, examples: [en.s.thanks-tom], related: [en.v.thank-you]}
+- {id: en.v.thank-you-very-much, text: thank you very much, pos: expression, ipa: ˈθæŋk.ju.ˈvɛ.ri.ˈmʌtʃ, syllables: [thank, you, ve, ry, much], stress: 4, examples: [en.s.thank-you-very-much], related: [en.v.thank-you]}
+- {id: en.v.please, text: please, pos: adverb, ipa: pliz, syllables: [please], stress: 0, examples: [en.s.a-coffee-please]}
+- {id: en.v.you-re-welcome, text: you're welcome, pos: expression, ipa: jʊr.ˈwɛl.kəm, syllables: [you're, wel, come], stress: 1, examples: [en.s.you-re-welcome], related: [en.v.thank-you]}
+- {id: en.v.sorry, text: sorry, pos: interjection, ipa: ˈsɑ.ri, syllables: [sor, ry], stress: 0, emoji: "😔", examples: [en.s.sorry], related: [en.v.excuse-me]}
+- {id: en.v.excuse-me, text: excuse me, pos: expression, ipa: ɪk.ˈskjuz.mi, syllables: [ex, cuse, me], stress: 1, examples: [en.s.excuse-me-mr-brown], related: [en.v.sorry]}
+- {id: en.v.yes, text: "yes", pos: adverb, ipa: jɛs, syllables: ["yes"], stress: 0, emoji: "✅", examples: [en.s.yes-please], related: [en.v.no]}
+- {id: en.v.no, text: "no", pos: adverb, ipa: noʊ, syllables: ["no"], stress: 0, emoji: "❌", examples: [en.s.no-thank-you], related: [en.v.yes]}
+- {id: en.v.mr, text: Mr., pos: noun, ipa: ˈmɪs.tɚ, syllables: [mis, ter], stress: 0, emoji: "👨", examples: [en.s.good-morning-mr-brown], related: [en.v.mrs]}
+- {id: en.v.mrs, text: Mrs., pos: noun, ipa: ˈmɪs.ɪz, syllables: [mis, sus], stress: 0, emoji: "👩", examples: [en.s.hello-mrs-smith], related: [en.v.mr]}
+- {id: en.v.my-name-is, text: my name is, pos: expression, ipa: maɪ.ˈneɪm.ɪz, syllables: [my, name, is], stress: 1, examples: [en.s.my-name-is-emma], related: [en.v.first-name]}
+- {id: en.v.nice-to-meet-you, text: nice to meet you, pos: expression, ipa: ˈnaɪs.tə.ˈmit.ju, syllables: [nice, to, meet, you], stress: 2, emoji: "🤝", examples: [en.s.nice-to-meet-you-tom]}
+- {id: en.v.first-name, text: first name, pos: noun, plural: first names, ipa: ˈfɝst.neɪm, syllables: [first, name], stress: 0, emoji: "🪪", examples: [en.s.my-first-name-is-sam], related: [en.v.last-name]}
+- {id: en.v.last-name, text: last name, pos: noun, plural: last names, ipa: ˈlæst.neɪm, syllables: [last, name], stress: 0, examples: [en.s.your-last-name-please], related: [en.v.first-name]}
+- {id: en.v.i-am, text: I am, pos: expression, ipa: aɪ.ˈæm, syllables: [I, am], stress: 1, examples: [en.s.i-m-sam], related: [en.v.you-are]}
+- {id: en.v.you-are, text: you are, pos: expression, ipa: ju.ˈɑr, syllables: [you, are], stress: 1, examples: [en.s.you-are-my-friend], related: [en.v.i-am]}
+- {id: en.v.and, text: and, pos: conjunction, ipa: ænd, syllables: [and], stress: 0, examples: [en.s.i-m-emma-and-you]}
+- {id: en.v.too, text: too, pos: adverb, ipa: tu, syllables: [too], stress: 0, examples: [en.s.me-too]}
+- {id: en.v.a-friend, text: a friend, pos: noun, plural: friends, ipa: ə.ˈfrɛnd, syllables: [a, friend], stress: 1, emoji: "🧑‍🤝‍🧑", examples: [en.s.this-is-my-friend]}
+- {id: en.v.how-are-you, text: how are you, pos: expression, ipa: ˈhaʊ.ɚ.ju, syllables: [how, are, you], stress: 0, emoji: "🙂", examples: [en.s.hi-how-are-you, en.s.how-are-you-today]}
+- {id: en.v.fine, text: fine, pos: adjective, ipa: faɪn, syllables: [fine], stress: 0, emoji: "👍", examples: [en.s.i-m-fine-thank-you], related: [en.v.very-well, en.v.bad]}
+- {id: en.v.very-well, text: very well, pos: expression, ipa: ˈvɛ.ri.ˈwɛl, syllables: [ve, ry, well], stress: 2, examples: [en.s.very-well-and-you], related: [en.v.fine]}
+- {id: en.v.not-bad, text: not bad, pos: expression, register: informal, ipa: ˈnɑt.ˈbæd, syllables: [not, bad], stress: 1, examples: [en.s.not-bad-and-you], related: [en.v.fine, en.v.bad]}
+- {id: en.v.bad, text: bad, pos: adjective, ipa: bæd, syllables: [bad], stress: 0, emoji: "👎", examples: [en.s.today-is-a-bad-day], related: [en.v.fine]}
+- {id: en.v.tired, text: tired, pos: adjective, ipa: ˈtaɪ.ɚd, syllables: [tired], stress: 0, emoji: "😴", examples: [en.s.i-m-tired]}
+- {id: en.v.i-don-t-understand, text: I don't understand, pos: expression, ipa: aɪ.ˈdoʊnt.ʌn.dɚ.ˈstænd, syllables: [I, don't, un, der, stand], stress: 4, emoji: "🤷", examples: [en.s.i-don-t-understand]}
+- {id: en.v.repeat, text: repeat, pos: verb, ipa: rɪ.ˈpit, syllables: [re, peat], stress: 1, emoji: "🔁", examples: [en.s.can-you-repeat-please]}
+- {id: en.v.slowly, text: slowly, pos: adverb, ipa: ˈsloʊ.li, syllables: [slow, ly], stress: 0, emoji: "🐢", examples: [en.s.more-slowly-please]}
+- {id: en.v.ok, text: OK, pos: expression, ipa: ˌoʊ.ˈkeɪ, syllables: [O, K], stress: 1, emoji: "👌", examples: [en.s.ok-thank-you]}
+- {id: en.v.i-speak, text: I speak, pos: expression, ipa: aɪ.ˈspik, syllables: [I, speak], stress: 1, emoji: "🗣️", examples: [en.s.i-speak-german]}
+- {id: en.v.a-little, text: a little, pos: expression, ipa: ə.ˈlɪ.təl, syllables: [a, lit, tle], stress: 1, emoji: "🤏", examples: [en.s.i-speak-a-little-english]}
+- {id: en.v.english, text: English, pos: noun, ipa: ˈɪŋ.ɡlɪʃ, syllables: [Eng, lish], stress: 0, emoji: "🇬🇧", examples: [en.s.i-speak-a-little-english], related: [en.v.french, en.v.german]}
+- {id: en.v.french, text: French, pos: noun, ipa: frɛntʃ, syllables: [French], stress: 0, emoji: "🇫🇷", examples: [en.s.do-you-speak-french], related: [en.v.english]}
+- {id: en.v.german, text: German, pos: noun, ipa: ˈdʒɝ.mən, syllables: [Ger, man], stress: 0, emoji: "🇩🇪", examples: [en.s.i-speak-german], related: [en.v.english]}

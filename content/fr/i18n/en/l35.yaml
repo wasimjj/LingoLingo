@@ -1,0 +1,135 @@
+# English overlay for level 35. Drafted by AI: not yet reviewed.
+fr.l35:
+  title: "How it's made"
+  description: "Use the passive to say what is made, built or decided, get things done for you, and explain how something works."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what is made or was built with the passive"}
+    - {id: g2, review: draft_ai, text: "Understand passive news and notices (a été arrêté, est réservé)"}
+    - {id: g3, review: draft_ai, text: "Say what you had done for you, and explain a process step by step"}
+fr.l35.u1:
+  title: "Made in France"
+  description: "The passive with être + past participle."
+  tip: "Passive = être + past participle, which agrees: ces voitures sont fabriquées. par = by."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say where something is made"}
+    - {id: g2, review: draft_ai, text: "Say who built something"}
+fr.l35.u1.k1: {title: "The old bridge"}
+fr.l35.u1.k2: {title: "The factory"}
+fr.l35.u1.k3: {title: "Listen: how is it made?"}
+fr.l35.u1.k4: {title: "Checkpoint"}
+fr.l35.u2:
+  title: "The suspect was arrested"
+  description: "The passive in news and notices."
+  tip: "Future passive: sera + past participle (sera inauguré). You see the passive a lot on signs: l'accès est réservé…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand news in the passive"}
+    - {id: g2, review: draft_ai, text: "Understand signs and notices"}
+fr.l35.u2.k1: {title: "In the news"}
+fr.l35.u2.k2: {title: "Staff only"}
+fr.l35.u2.k3: {title: "Read the signs"}
+fr.l35.u2.k4: {title: "Checkpoint"}
+fr.l35.u3:
+  title: "I had my hair cut"
+  description: "se faire + infinitive, faire + infinitive."
+  tip: "se faire + infinitive = to have something done to you. faire réparer = to have something repaired."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you had done for you"}
+    - {id: g2, review: draft_ai, text: "Say what happened to you"}
+fr.l35.u3.k1: {title: "At the hairdresser's"}
+fr.l35.u3.k2: {title: "Getting it repaired"}
+fr.l35.u3.k3: {title: "Review"}
+fr.l35.u3.k4: {title: "Checkpoint"}
+fr.l35.u4:
+  title: "All you have to do is…"
+  description: "Explaining how something works."
+  tip: "Il suffit de + infinitive = all you have to do is… Une fois que = once."
+  goals:
+    - {id: g1, review: draft_ai, text: "Explain how to use a machine"}
+    - {id: g2, review: draft_ai, text: "Follow a recipe"}
+fr.l35.u4.k1: {title: "The instructions"}
+fr.l35.u4.k2: {title: "The recipe"}
+fr.l35.u4.k3: {title: "Explain how it works"}
+fr.l35.u4.k4: {title: "Checkpoint"}
+
+fr.s.ces-voitures-sont-fabriquees-en-france: {tr: "These cars are made in France."}
+fr.s.le-pont-a-ete-construit-il-y-a-cent-ans: {tr: "The bridge was built a hundred years ago."}
+fr.s.cette-maison-a-ete-construite-par-mon-grand-pere: {tr: "This house was built by my grandfather."}
+fr.s.ce-produit-est-fabrique-dans-une-petite-usine: {tr: "This product is made in a small factory."}
+fr.s.internet-a-ete-invente-il-y-a-plus-de-trente-ans: {tr: "The internet was invented more than thirty years ago."}
+fr.s.tous-nos-produits-sont-testes: {tr: "All our products are tested."}
+fr.s.le-suspect-a-ete-arrete-hier-soir: {tr: "The suspect was arrested last night."}
+fr.s.le-nouveau-musee-sera-inaugure-en-mai: {tr: "The new museum will be opened in May."}
+fr.s.la-route-sera-fermee-pendant-deux-jours: {tr: "The road will be closed for two days."}
+fr.s.l-acces-est-reserve-au-personnel: {tr: "Staff only.", alt: ["Access is reserved for staff."]}
+fr.s.les-resultats-seront-publies-demain: {tr: "The results will be published tomorrow."}
+fr.s.le-parking-est-reserve-aux-clients: {tr: "The car park is for customers only."}
+fr.s.je-me-suis-fait-couper-les-cheveux: {tr: "I had my hair cut."}
+fr.s.elle-se-fait-aider-par-sa-soeur: {tr: "She gets help from her sister."}
+fr.s.je-vais-chez-le-coiffeur-demain: {tr: "I'm going to the hairdresser's tomorrow."}
+fr.s.il-s-est-fait-voler-son-portefeuille: {tr: "He had his wallet stolen."}
+fr.s.je-dois-faire-reparer-ma-voiture-chez-le-garagiste: {tr: "I need to get my car repaired at the garage."}
+fr.s.on-a-fait-installer-une-nouvelle-cuisine: {tr: "We had a new kitchen fitted."}
+fr.s.il-suffit-de-brancher-l-appareil: {tr: "You just have to plug the device in."}
+fr.s.lis-le-mode-d-emploi-avant-de-commencer: {tr: "Read the instructions before you start."}
+fr.s.il-suffit-d-appuyer-sur-ce-bouton: {tr: "All you have to do is press this button."}
+fr.s.une-fois-que-c-est-melange-on-met-au-four: {tr: "Once it's mixed, you put it in the oven."}
+fr.s.tu-as-la-recette-du-gateau: {tr: "Do you have the cake recipe?"}
+fr.s.melange-la-farine-et-le-sucre: {tr: "Mix the flour and the sugar."}
+fr.g.passive:
+  title: "The passive: est fabriqué, a été construit"
+  summary: "Ces voitures sont fabriquées en France. Le pont a été construit il y a cent ans."
+  body: |
+    **être** (in any tense) + **past participle**, which agrees with the subject:
+
+    - present: *Ces voitures **sont fabriquées** en France.*
+    - passé composé: *Le pont **a été construit** il y a cent ans.*
+    - with **par** for who did it: *Cette maison a été construite **par** mon grand-père.*
+fr.v.fabriquer: {gloss: ["to make", "to manufacture"]}
+fr.v.construire: {gloss: ["to build"]}
+fr.v.le-pont: {gloss: ["the bridge"]}
+fr.v.l-usine: {gloss: ["the factory"]}
+fr.v.le-produit: {gloss: ["the product"]}
+fr.v.inventer: {gloss: ["to invent"]}
+fr.g.passive-tenses:
+  title: "The passive in news and notices"
+  summary: "Le suspect a été arrêté. Le musée sera inauguré en mai."
+  body: |
+    | | |
+    |---|---|
+    | past | *Le suspect **a été arrêté** hier soir.* |
+    | future | *Le nouveau musée **sera inauguré** en mai.* |
+    | future, plural | *Les résultats **seront publiés** demain.* |
+    | present, on a sign | *L'accès **est réservé** au personnel.* |
+fr.v.arreter: {gloss: ["to stop", "to arrest"]}
+fr.v.le-suspect: {gloss: ["the suspect"]}
+fr.v.inaugurer: {gloss: ["to open officially", "to inaugurate"]}
+fr.v.l-acces: {gloss: ["access", "entry"]}
+fr.v.reserve: {gloss: ["reserved", "booked"]}
+fr.v.le-personnel: {gloss: ["the staff"]}
+fr.g.se-faire:
+  title: "Getting things done: se faire couper, faire réparer"
+  summary: "Je me suis fait couper les cheveux. Je dois faire réparer ma voiture."
+  body: |
+    - **se faire** + infinitive: something is done to you. *Je **me suis fait couper** les cheveux.* *Il **s'est fait voler** son portefeuille.*
+    - **faire** + infinitive: you get someone to do it. *Je dois **faire réparer** ma voiture.* *On a **fait installer** une cuisine.*
+
+    *fait* does not agree here: *elle s'est **fait** couper les cheveux*.
+fr.v.se-faire: {gloss: ["to have (something) done", "to get (done)"]}
+fr.v.couper: {gloss: ["to cut"]}
+fr.v.le-coiffeur: {gloss: ["the hairdresser"]}
+fr.v.le-garagiste: {gloss: ["the mechanic", "the garage owner"]}
+fr.v.installer: {gloss: ["to install", "to fit"]}
+fr.v.faire-reparer: {gloss: ["to have repaired", "to get fixed"]}
+fr.g.processes:
+  title: "Explaining a process"
+  summary: "Il suffit de brancher l'appareil. Une fois que c'est mélangé…"
+  body: |
+    - **Il suffit de** + infinitive: *Il suffit d'appuyer sur ce bouton.* — All you have to do is…
+    - **Une fois que** …: *Une fois que c'est mélangé, on met au four.* — Once…
+    - Instructions in a recipe or manual often use the imperative or the infinitive: *Mélange la farine…* / *Mélanger la farine…*
+fr.v.il-suffit-de: {gloss: ["all you have to do is", "you just have to"]}
+fr.v.le-mode-d-emploi: {gloss: ["the instructions", "the user manual"]}
+fr.v.brancher: {gloss: ["to plug in", "to connect"]}
+fr.v.une-fois-que: {gloss: ["once"]}
+fr.v.la-recette: {gloss: ["the recipe"]}
+fr.v.melanger: {gloss: ["to mix"]}

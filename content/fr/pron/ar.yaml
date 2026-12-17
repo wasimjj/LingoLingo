@@ -1,0 +1,66 @@
+# Pronunciation guides for ARABIC speakers learning French, written in Arabic script. Level 1 trial.
+# Drafted by AI, not yet checked by a native Arabic speaker or a French teacher. Missing entries fall back to English.
+# Syllables are separated by "-". French puts a light stress on the last syllable, so it is not marked.
+general:
+  stress: >-
+    لا يوجد في الفرنسية نبر قوي على الكلمة. اجعل المقاطع متساوية الطول، والمقطع الأخير من الكلمة أو الجملة أطول وأقوى قليلًا.
+    المقاطع مفصولة بـ "-".
+  symbols:
+    ج: 'كالجيم الشامية الناعمة (مثل s في الإنجليزية measure)، بلا صوت "د" في أولها'
+    غ: 'حرف r الفرنسي: غين خفيفة من أقصى الحلق، لا راء ملفوفة'
+    پ: 'حرف p: كالباء لكن بلا اهتزاز في الحلق'
+    ڤ: 'حرف v: كالفاء لكن مع اهتزاز في الحلق'
+    گ: 'حرف g: كالجيم المصرية (g)'
+    يُو: 'حرف u الفرنسي: قل "ي" مع ضمّ الشفتين كما في "و"'
+    ـُ: 'صوت قصير خفيف مثل الضمة (حرف e في je وle)'
+    يه: 'حرف é: كالياء الممالة نحو الكسرة، كما في "كافيه"'
+    ن: 'في آخر المقطع: صوت أنفي؛ أخرج الهواء من الأنف ولا تنطق النون كاملة'
+  silent_letters: الحروف الأخيرة في الكلمة لا تُنطق عادةً (salut، vous، et، anglais)، إلا c وr وf وl غالبًا.
+  liaison: الحرف الأخير الصامت يُنطق إذا بدأت الكلمة التالية بحرف متحرك (vous‿êtes → ڤو-زيت).
+entries:
+  fr.v.bonjour: {respelling: بون-جوغ}
+  fr.v.salut: {respelling: سا-ليُو, stress: حرف t لا يُنطق.}
+  fr.v.bonsoir: {respelling: بون-سْواغ}
+  fr.v.au-revoir: {respelling: أو غُ-ڤْواغ, stress: في الكلام السريع تُسمع غالبًا "أو-ڤْواغ".}
+  fr.v.a-bientot: {respelling: آ بيان-تو}
+  fr.v.bonne-journee: {respelling: بون جوغ-نيه}
+  fr.v.merci: {respelling: ميغ-سي}
+  fr.v.merci-beaucoup: {respelling: ميغ-سي بو-كو}
+  fr.v.s-il-vous-plait: {respelling: سيل ڤو پْليه}
+  fr.v.s-il-te-plait: {respelling: سيل تُ پْليه}
+  fr.v.de-rien: {respelling: دُ غيان}
+  fr.v.pardon: {respelling: پاغ-دون}
+  fr.v.excusez-moi: {respelling: إكس-كيُو-زيه-مْوا}
+  fr.v.oui: {respelling: وي}
+  fr.v.non: {respelling: نون}
+  fr.v.madame: {respelling: ما-دام}
+  fr.v.monsieur: {respelling: مُ-سْيُو, stress: المقطع الأول يُكتب "mon" لكنه يُنطق "مُ".}
+  fr.v.je-m-appelle: {respelling: جُ ما-پيل}
+  fr.v.enchante: {respelling: آن-شان-تيه}
+  fr.v.je-suis: {respelling: جُ سْوي, stress: '"ui": حرف u ينزلق بسرعة إلى "ي".'}
+  fr.v.tu-es: {respelling: تيُو إيه}
+  fr.v.vous-etes: {respelling: ڤو زيت, stress: liaison؛ حرف s في vous يُنطق هنا "ز".}
+  fr.v.et: {respelling: إيه}
+  fr.v.aussi: {respelling: أو-سي}
+  fr.v.un-ami: {respelling: أن نا-مي, stress: liaison؛ حرف n في un يتصل بالكلمة التالية.}
+  fr.v.une-amie: {respelling: يُون نا-مي}
+  fr.v.le-prenom: {respelling: لُ پْريه-نون}
+  fr.v.le-nom: {respelling: لُ نون}
+  fr.v.ca-va: {respelling: سا ڤا}
+  fr.v.bien: {respelling: بيان}
+  fr.v.tres-bien: {respelling: تْغيه بيان}
+  fr.v.pas-mal: {respelling: پا مال}
+  fr.v.mal: {respelling: مال}
+  fr.v.fatigue: {respelling: فا-تي-گيه}
+  fr.v.je-ne-comprends-pas: {respelling: جُ نُ كون-پْغان پا}
+  fr.v.repetez: {respelling: غيه-پيه-تيه}
+  fr.v.lentement: {respelling: لانت-مان}
+  fr.v.un-peu: {respelling: أن پُو, stress: في peu اضمم شفتيك وقل "إيه".}
+  fr.v.d-accord: {respelling: دا-كوغ}
+  fr.v.je-parle: {respelling: جُ پاغل}
+  fr.v.anglais: {respelling: آن-گْليه}
+  fr.v.francais: {respelling: فْغان-سيه}
+  fr.v.un: {respelling: أن}
+  fr.v.aujourd-hui: {respelling: أو-جوغ-دْوي}
+  fr.v.mon: {respelling: مون}
+  fr.v.le-cafe: {respelling: لُ كا-فيه}

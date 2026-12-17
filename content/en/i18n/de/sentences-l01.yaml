@@ -1,0 +1,42 @@
+# Deutsche Übersetzungen der Sätze von Level 1. `alt` listet weitere akzeptierte deutsche Antworten. Von KI entworfen: noch nicht geprüft.
+en.s.hello-mrs-smith: {tr: "Hallo, Frau Smith.", alt: ["Guten Tag, Frau Smith."]}
+en.s.hi-how-are-you: {tr: "Hi! Wie geht's?", alt: ["Hallo! Wie geht's?", "Hallo! Wie geht es dir?", "Hi! Wie geht es dir?"]}
+en.s.good-morning-mr-brown: {tr: "Guten Morgen, Herr Brown."}
+en.s.goodbye-see-you-soon: {tr: "Auf Wiedersehen, bis bald!", alt: ["Tschüss, bis bald!", "Auf Wiedersehen, bis später!"]}
+en.s.good-evening-mrs-smith: {tr: "Guten Abend, Frau Smith."}
+en.s.have-a-nice-day: {tr: "Schönen Tag noch!", alt: ["Einen schönen Tag!", "Schönen Tag!"]}
+en.s.thank-you-very-much: {tr: "Vielen Dank, Frau Smith.", alt: ["Danke sehr, Frau Smith.", "Danke schön, Frau Smith."]}
+en.s.a-coffee-please: {tr: "Einen Kaffee, bitte.", alt: ["Ein Kaffee, bitte."]}
+en.s.you-re-welcome: {tr: "Gern geschehen, Herr Brown.", alt: ["Bitte, Herr Brown.", "Gerne, Herr Brown."]}
+en.s.thanks-tom: {tr: "Danke, Tom!"}
+en.s.sorry: {tr: "Entschuldigung, Frau Smith.", alt: ["Tut mir leid, Frau Smith."]}
+en.s.excuse-me-mr-brown: {tr: "Entschuldigen Sie, Herr Brown.", alt: ["Entschuldigung, Herr Brown."]}
+en.s.yes-please: {tr: "Ja, bitte.", alt: ["Ja, gerne."]}
+en.s.no-thank-you: {tr: "Nein, danke."}
+en.s.my-name-is-emma: {tr: "Ich heiße Emma.", alt: ["Mein Name ist Emma.", "Ich bin Emma."]}
+en.s.nice-to-meet-you-tom: {tr: "Freut mich, Tom.", alt: ["Schön, dich kennenzulernen, Tom.", "Freut mich, dich kennenzulernen, Tom."]}
+en.s.what-s-your-name: {tr: "Wie heißt du?", alt: ["Wie heißen Sie?", "Wie ist dein Name?", "Wie ist Ihr Name?"]}
+en.s.my-first-name-is-sam: {tr: "Mein Vorname ist Sam."}
+en.s.your-last-name-please: {tr: "Ihr Nachname, bitte?", alt: ["Dein Nachname, bitte?"]}
+en.s.nice-to-meet-you-too: {tr: "Freut mich auch.", alt: ["Mich auch.", "Ebenfalls, freut mich."]}
+en.s.i-m-sam: {tr: "Ich bin Sam."}
+en.s.you-are-my-friend: {tr: "Du bist mein Freund.", alt: ["Du bist meine Freundin.", "Sie sind mein Freund.", "Sie sind meine Freundin."]}
+en.s.are-you-mrs-diallo: {tr: "Sind Sie Frau Diallo?"}
+en.s.i-m-emma-and-you: {tr: "Ich bin Emma, und du?", alt: ["Ich bin Emma, und Sie?", "Ich heiße Emma, und du?", "Ich heiße Emma, und Sie?"]}
+en.s.me-too: {tr: "Ich auch."}
+en.s.this-is-my-friend: {tr: "Das ist meine Freundin Ines."}
+en.s.i-m-karim: {tr: "Ich bin Karim.", alt: ["Ich heiße Karim."]}
+en.s.you-are-paul: {tr: "Du bist Paul.", alt: ["Sie sind Paul."]}
+en.s.i-m-fine-thank-you: {tr: "Mir geht's gut, danke.", alt: ["Mir geht es gut, danke.", "Gut, danke."]}
+en.s.very-well-and-you: {tr: "Sehr gut, danke. Und dir?", alt: ["Sehr gut, danke. Und Ihnen?", "Sehr gut, danke. Und du?"]}
+en.s.not-bad-and-you: {tr: "Nicht schlecht, und dir?", alt: ["Nicht schlecht, und Ihnen?", "Nicht schlecht, und du?"]}
+en.s.how-are-you-today: {tr: "Wie geht's dir heute?", alt: ["Wie geht es dir heute?", "Wie geht es Ihnen heute?", "Wie geht's heute?"]}
+en.s.today-is-a-bad-day: {tr: "Heute ist ein schlechter Tag."}
+en.s.i-m-tired: {tr: "Ich bin müde."}
+en.s.i-don-t-understand: {tr: "Ich verstehe nicht.", alt: ["Ich verstehe das nicht.", "Das verstehe ich nicht."]}
+en.s.can-you-repeat-please: {tr: "Können Sie das bitte wiederholen?", alt: ["Kannst du das bitte wiederholen?", "Können Sie bitte wiederholen?", "Kannst du bitte wiederholen?"]}
+en.s.more-slowly-please: {tr: "Langsamer, bitte.", alt: ["Bitte langsamer."]}
+en.s.ok-thank-you: {tr: "Okay, danke.", alt: ["OK, danke.", "In Ordnung, danke."]}
+en.s.i-speak-a-little-english: {tr: "Ich spreche ein bisschen Englisch.", alt: ["Ich spreche ein wenig Englisch."]}
+en.s.do-you-speak-french: {tr: "Sprechen Sie Französisch?", alt: ["Sprichst du Französisch?"]}
+en.s.i-speak-german: {tr: "Ich spreche Deutsch."}

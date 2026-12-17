@@ -30,6 +30,7 @@
 - {id: fr.s.a-la-boulangerie, text: "Je vais à la boulangerie."}
 - {id: fr.s.une-baguette-svp, text: "Une baguette, s'il vous plaît."}
 - {id: fr.s.le-magasin-est-ferme, text: "Le magasin est fermé le dimanche."}
+- {id: fr.s.vous-acceptez-la-carte-bancaire, text: "Vous acceptez la carte bancaire ?"}
 - {id: fr.s.je-peux-payer-par-carte, text: "Je peux payer par carte ?", alt: ["Est-ce que je peux payer par carte ?", "Je peux payer par carte bancaire ?"]}
 - {id: fr.s.un-kilo-de-pommes, text: "Un kilo de pommes, s'il vous plaît."}
 - {id: fr.s.je-voudrais-un-the, text: "Je voudrais un thé, s'il vous plaît."}

@@ -6,6 +6,8 @@
     <!-- Speaking practice: recorded and recognized on the phone, never uploaded. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Short pulses for rewards (Settings → Haptic feedback). Asks the learner nothing. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Text-to-speech engine discovery on Android 11+ (package visibility). -->
     <queries>

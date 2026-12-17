@@ -1,0 +1,43 @@
+id: fr.l36
+ordinal: 36
+stage: 4
+cefr: B2.1
+units:
+  - id: fr.l36.u1
+    grammar: [fr.g.futur-anterieur]
+    lessons:
+      - {id: fr.l36.u1.k1, kind: learn, vocab: [fr.v.des-que, fr.v.lorsque],
+         sentences: [fr.s.je-t-appellerai-des-que-je-serai-arrive, fr.s.lorsque-tu-auras-fini-tu-pourras-sortir, fr.s.des-que-j-aurai-termine-je-t-aide]}
+      - {id: fr.l36.u1.k2, kind: learn, vocab: [fr.v.d-ici, fr.v.la-mise-a-jour, fr.v.la-solution],
+         sentences: [fr.s.d-ici-demain-j-aurai-tout-termine, fr.s.la-mise-a-jour-sera-installee-dans-une-heure, fr.s.dans-dix-ans-on-aura-trouve-une-solution]}
+      - {id: fr.l36.u1.k3, kind: listening}
+      - {id: fr.l36.u1.k4, kind: checkpoint}
+  - id: fr.l36.u2
+    grammar: [fr.g.probability]
+    lessons:
+      - {id: fr.l36.u2.k1, kind: learn, vocab: [fr.v.il-se-peut-que, fr.v.probablement, fr.v.sans-doute],
+         sentences: [fr.s.il-se-peut-qu-il-pleuve-demain, fr.s.il-viendra-sans-doute-plus-tard, fr.s.probablement-oui]}
+      - {id: fr.l36.u2.k2, kind: learn, vocab: [fr.v.le-robot, fr.v.remplacer, fr.v.le-metier],
+         sentences: [fr.s.les-robots-vont-remplacer-certains-metiers, fr.s.il-se-peut-que-ce-metier-disparaisse]}
+      - {id: fr.l36.u2.k3, kind: speaking, sentences: [fr.s.la-mise-a-jour-sera-installee-dans-une-heure, fr.s.les-robots-vont-remplacer-certains-metiers, fr.s.dans-dix-ans-on-aura-trouve-une-solution, fr.s.lorsque-tu-auras-fini-tu-pourras-sortir]}
+      - {id: fr.l36.u2.k4, kind: checkpoint}
+  - id: fr.l36.u3
+    grammar: [fr.g.emphasis]
+    lessons:
+      - {id: fr.l36.u3.k1, kind: learn, vocab: [fr.v.la-recherche, fr.v.le-chercheur, fr.v.decouvrir],
+         sentences: [fr.s.c-est-une-chercheuse-qui-a-decouvert-ce-vaccin, fr.s.la-recherche-avance-tres-vite, fr.s.c-est-ici-qu-ils-ont-fait-cette-decouverte]}
+      - {id: fr.l36.u3.k2, kind: learn, vocab: [fr.v.l-intelligence-artificielle, fr.v.fasciner, fr.v.le-danger],
+         sentences: [fr.s.ce-qui-me-fascine-c-est-l-intelligence-artificielle, fr.s.c-est-le-danger-qui-m-inquiete, fr.s.c-est-toi-qui-as-raison]}
+      - {id: fr.l36.u3.k3, kind: review}
+      - {id: fr.l36.u3.k4, kind: checkpoint}
+  - id: fr.l36.u4
+    grammar: [fr.g.trends]
+    lessons:
+      - {id: fr.l36.u4.k1, kind: learn, vocab: [fr.v.l-ecran, fr.v.de-plus-en-plus, fr.v.de-moins-en-moins],
+         sentences: [fr.s.on-passe-de-plus-en-plus-de-temps-devant-les-ecrans, fr.s.les-jeunes-lisent-de-moins-en-moins]}
+      - {id: fr.l36.u4.k2, kind: learn, vocab: [fr.v.se-deconnecter, fr.v.dependant, fr.v.les-donnees],
+         sentences: [fr.s.je-me-deconnecte-le-week-end, fr.s.il-est-devenu-dependant-a-son-telephone, fr.s.protegez-vos-donnees-personnelles]}
+      - {id: fr.l36.u4.k3, kind: speaking, sentences: [fr.s.ce-qui-me-fascine-c-est-l-intelligence-artificielle, fr.s.on-passe-de-plus-en-plus-de-temps-devant-les-ecrans, fr.s.c-est-une-chercheuse-qui-a-decouvert-ce-vaccin, fr.s.c-est-ici-qu-ils-ont-fait-cette-decouverte]}
+      - {id: fr.l36.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

@@ -1,0 +1,142 @@
+# English overlay for level 20. Drafted by AI: not yet reviewed.
+fr.l20:
+  title: Opinions
+  description: Describe people and things with qui and que, give your opinion, agree and disagree, and talk about a film.
+  goals:
+    - {id: g1, review: draft_ai, text: "Join two ideas with qui and que"}
+    - {id: g2, review: draft_ai, text: "Give your opinion and say why"}
+    - {id: g3, review: draft_ai, text: "Talk about a film with a friend, agreeing or disagreeing"}
+fr.l20.u1:
+  title: A woman who…
+  description: qui to describe people and things.
+  tip: 'qui is followed by a verb: une femme qui change de vie, un acteur qui joue bien.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what a film or book is about"}
+    - {id: g2, review: draft_ai, text: "Describe a person with qui"}
+fr.l20.u1.k1: {title: "The story of a woman who…"}
+fr.l20.u1.k2: {title: "A famous actress"}
+fr.l20.u1.k3: {title: "Listen: what's it about?"}
+fr.l20.u1.k4: {title: "Checkpoint"}
+fr.l20.u2:
+  title: The film that you saw
+  description: que for things you watch, read and love.
+  tip: 'que is followed by a subject: le film que tu as vu, la chanson que j''adore.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about a series, a song or a book you like"}
+    - {id: g2, review: draft_ai, text: "Recommend something"}
+fr.l20.u2.k1: {title: "The series I'm watching"}
+fr.l20.u2.k2: {title: "I recommend it"}
+fr.l20.u2.k3: {title: "My favourites"}
+fr.l20.u2.k4: {title: "Checkpoint"}
+fr.l20.u3:
+  title: In my opinion
+  description: Giving an opinion.
+  tip: 'je pense que, je trouve que, à mon avis: all followed by a full sentence.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you think of a film"}
+    - {id: g2, review: draft_ai, text: "Say what you liked and what you didn't"}
+fr.l20.u3.k1: {title: "I think that…"}
+fr.l20.u3.k2: {title: "A sad ending"}
+fr.l20.u3.k3: {title: "Review"}
+fr.l20.u3.k4: {title: "Checkpoint"}
+fr.l20.u4:
+  title: Talking about a film
+  description: Agreeing and disagreeing with a friend.
+  tip: 'Je suis d''accord / je ne suis pas d''accord. Add moi to stress your own view: moi, j''ai trouvé…'
+  goals:
+    - {id: g1, review: draft_ai, text: "Agree or disagree politely"}
+    - {id: g2, review: draft_ai, text: "Talk about a film you saw with a friend"}
+fr.l20.u4.k1: {title: "I don't agree"}
+fr.l20.u4.k2: {title: "What did you think?"}
+fr.l20.u4.k3: {title: "After the film"}
+fr.l20.u4.k4: {title: "Checkpoint"}
+
+fr.v.qui: {gloss: ["who", "that", "which"]}
+fr.v.changer-de-vie: {gloss: ["to change your life", "to start a new life"]}
+fr.v.la-vie: {gloss: ["life", "the life"]}
+fr.v.l-acteur: {gloss: ["the actor", "actor"]}
+fr.v.l-actrice: {gloss: ["the actress", "actress", "the actor"]}
+fr.v.connu: {gloss: ["famous", "well known", "known"]}
+fr.v.que: {gloss: ["that", "which", "who", "whom"]}
+fr.v.la-serie: {gloss: ["the series", "the TV series", "series", "show"]}
+fr.v.en-ce-moment: {gloss: ["at the moment", "right now", "currently"]}
+fr.v.la-chanson: {gloss: ["the song", "song"]}
+fr.v.le-roman: {gloss: ["the novel", "novel"]}
+fr.v.conseiller: {gloss: ["to recommend", "to advise"]}
+fr.v.je-pense-que: {gloss: ["I think that", "I think"]}
+fr.v.je-trouve-que: {gloss: ["I find that", "I think that", "I think"]}
+fr.v.a-mon-avis: {gloss: ["in my opinion", "I think"]}
+fr.v.excellent: {gloss: ["excellent"]}
+fr.v.la-fin: {gloss: ["the end", "the ending", "end"]}
+fr.v.triste: {gloss: ["sad"]}
+fr.v.je-ne-suis-pas-d-accord: {gloss: ["I don't agree", "I disagree"]}
+fr.v.je-suis-d-accord: {gloss: ["I agree"]}
+fr.v.j-ai-trouve: {gloss: ["I found", "I thought"]}
+fr.v.c-est-vrai: {gloss: ["that's true", "it's true", "true"]}
+fr.v.faire-reflechir: {gloss: ["to make you think", "thought-provoking"]}
+fr.v.tu-en-as-pense: {gloss: ["you thought of it", "you thought about it"], note: "Qu'est-ce que tu en as pensé ? = what did you think of it?"}
+fr.v.ca-m-a-plu: {gloss: ["I liked it", "I enjoyed it"]}
+fr.v.emouvant: {gloss: ["moving", "touching"]}
+fr.v.recommander: {gloss: ["to recommend"]}
+
+fr.s.c-est-l-histoire-d-une-femme-qui-change-de-vie: {tr: "It's the story of a woman who changes her life.", alt: ["It's about a woman who changes her life.", "It is the story of a woman who starts a new life."]}
+fr.s.c-est-un-acteur-qui-joue-tres-bien: {tr: "He's an actor who acts very well.", alt: ["He's an actor who plays very well.", "It's an actor who acts really well."]}
+fr.s.j-ai-un-ami-qui-habite-a-lyon: {tr: "I have a friend who lives in Lyon.", alt: ["I've got a friend who lives in Lyon."]}
+fr.s.l-actrice-qui-joue-la-mere-est-tres-connue: {tr: "The actress who plays the mother is very famous.", alt: ["The actress who plays the mother is very well known.", "The actor who plays the mother is very famous."]}
+fr.s.tu-as-aime-le-film-que-tu-as-vu-hier: {tr: "So, did you like the film you saw yesterday?", alt: ["So, did you like the movie you saw yesterday?", "Did you like the film that you saw yesterday?"]}
+fr.s.c-est-la-serie-que-je-regarde-en-ce-moment: {tr: "It's the series I'm watching at the moment.", alt: ["That's the show I'm watching right now.", "It's the series that I'm watching at the moment."]}
+fr.s.c-est-une-chanson-que-j-adore: {tr: "It's a song I love.", alt: ["It's a song that I love.", "That's a song I love."]}
+fr.s.le-roman-que-tu-m-as-conseille-est-genial: {tr: "The novel you recommended to me is great.", alt: ["The novel that you recommended is brilliant.", "The book you recommended is great."]}
+fr.s.je-pense-que-les-acteurs-etaient-excellents-mais-la-fin-etait-triste: {tr: "I think the actors were excellent, but the ending was sad.", alt: ["I think that the actors were excellent but the ending was sad."]}
+fr.s.a-mon-avis-c-est-trop-long: {tr: "In my opinion, it's too long.", alt: ["I think it's too long."]}
+fr.s.je-trouve-que-c-est-un-peu-ennuyeux: {tr: "I find it a bit boring.", alt: ["I think it's a bit boring.", "I find that it's a little boring."]}
+fr.s.je-ne-suis-pas-d-accord-moi-j-ai-trouve-la-fin-tres-belle: {tr: "I don't agree, I found the ending very beautiful!", alt: ["I disagree. I thought the ending was really beautiful.", "I don't agree, I thought the end was very beautiful!"]}
+fr.s.c-est-vrai-c-est-une-fin-qui-fait-reflechir: {tr: "That's true, it's an ending that makes you think.", alt: ["True, it's an ending that makes you think.", "That's true, it's a thought-provoking ending."]}
+fr.s.je-suis-d-accord-avec-toi: {tr: "I agree with you."}
+fr.s.ah-oui-et-qu-est-ce-que-tu-en-as-pense: {tr: "Really? And what did you think of it?", alt: ["Oh yes? And what did you think of it?", "Really? And what did you think?"]}
+fr.s.ca-m-a-beaucoup-plu: {tr: "I really liked it.", alt: ["I liked it a lot.", "I really enjoyed it."]}
+fr.s.le-film-etait-tres-emouvant: {tr: "The film was very moving.", alt: ["The movie was very moving.", "The film was very touching."]}
+fr.s.je-te-le-recommande: {tr: "I recommend it to you.", alt: ["I recommend it.", "I'd recommend it."]}
+fr.s.on-ira-voir-le-prochain-film-ensemble: {tr: "Shall we go and see the next film together?", alt: ["Shall we see the next movie together?", "We'll go and see the next film together?"]}
+
+fr.g.relative-qui:
+  title: "Who, that: qui"
+  summary: une femme qui change de vie, un ami qui habite à Lyon.
+  body: |
+    **qui** joins two ideas. It is the **subject** of the next verb, so a verb follows it:
+
+    - *C'est une femme. **Elle** change de vie.* → *C'est une femme **qui change** de vie.*
+    - *J'ai un ami **qui habite** à Lyon.*
+
+    *qui* is for people **and** things: *une fin **qui** fait réfléchir*.
+fr.g.relative-que:
+  title: "That, which: que"
+  summary: le film que tu as vu, la chanson que j'adore.
+  body: |
+    **que** is the **object**: a subject (*tu, je, on…*) follows it:
+
+    - *Tu as vu **le film**.* → *le film **que tu** as vu*
+    - *C'est une chanson **que j'**adore.* (que → qu' before a vowel)
+
+    English often drops "that"; French never drops *que*.
+fr.g.giving-opinions:
+  title: "In my opinion: je pense que, je trouve que"
+  summary: je pense que…, je trouve que…, à mon avis…
+  body: |
+    | | |
+    |---|---|
+    | **Je pense que** les acteurs étaient excellents. | I think (that) |
+    | **Je trouve que** c'est un peu ennuyeux. | I find (that) |
+    | **À mon avis**, c'est trop long. | in my opinion |
+
+    After *penser* and *trouver*, *que* is never dropped.
+    To talk about a film you saw: *c'était…* (imparfait) for how it was, *j'ai trouvé…* for your reaction.
+fr.g.agreeing:
+  title: "Agreeing and disagreeing"
+  summary: je suis d'accord, je ne suis pas d'accord, moi, je…
+  body: |
+    - **Je suis d'accord** (avec toi). — I agree (with you).
+    - **Je ne suis pas d'accord.** — I don't agree.
+    - **C'est vrai.** — That's true.
+
+    Put **moi** first to stress your own view: ***Moi**, j'ai trouvé la fin très belle.*

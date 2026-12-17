@@ -1,0 +1,143 @@
+# English overlay for level 25. Drafted by AI: not yet reviewed.
+fr.l25:
+  title: "In the news"
+  description: "Tell what had happened before, ask questions indirectly, say where news comes from and check it."
+  goals:
+    - {id: g1, review: draft_ai, text: "Tell a news story with what had happened before (plus-que-parfait)"}
+    - {id: g2, review: draft_ai, text: "Ask and report questions inside a sentence"}
+    - {id: g3, review: draft_ai, text: "Say where information comes from and whether it is true"}
+fr.l25.u1:
+  title: "It had already happened"
+  description: "The plus-que-parfait."
+  tip: "Plus-que-parfait = imparfait of avoir / être + past participle: j'avais lu, il était parti. It is one step further back in the past."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what had happened before something else"}
+    - {id: g2, review: draft_ai, text: "Tell a short news story"}
+fr.l25.u1.k1: {title: "In the paper"}
+fr.l25.u1.k2: {title: "The thief had run away"}
+fr.l25.u1.k3: {title: "Listen: the news"}
+fr.l25.u1.k4: {title: "Checkpoint"}
+fr.l25.u2:
+  title: "I wonder if…"
+  description: "Questions inside a sentence."
+  tip: "No inversion and no est-ce que inside a sentence: Où habite-t-il ? → Je ne sais pas où il habite."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you wonder or don't know"}
+    - {id: g2, review: draft_ai, text: "Report what someone asked"}
+fr.l25.u2.k1: {title: "I wonder"}
+fr.l25.u2.k2: {title: "The journalist asked"}
+fr.l25.u2.k3: {title: "Ask indirectly"}
+fr.l25.u2.k4: {title: "Checkpoint"}
+fr.l25.u3:
+  title: "According to the radio"
+  description: "Saying where news comes from."
+  tip: "selon / d'après + source. Il paraît que… = apparently, I've heard that…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Say where you heard something"}
+    - {id: g2, review: draft_ai, text: "Say that something is only a rumour"}
+fr.l25.u3.k1: {title: "According to the radio"}
+fr.l25.u3.k2: {title: "Apparently…"}
+fr.l25.u3.k3: {title: "Review"}
+fr.l25.u3.k4: {title: "Checkpoint"}
+fr.l25.u4:
+  title: "Is it true?"
+  description: "Sharing and checking information online."
+  tip: "faux / fausse = false, fake. Ça vient d'où ? = Where does it come from?"
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about what you saw online"}
+    - {id: g2, review: draft_ai, text: "Say that you check the source"}
+fr.l25.u4.k1: {title: "Shared online"}
+fr.l25.u4.k2: {title: "Check the source"}
+fr.l25.u4.k3: {title: "Is it true or fake?"}
+fr.l25.u4.k4: {title: "Checkpoint"}
+
+fr.s.j-avais-lu-la-nouvelle-dans-le-journal: {tr: "I had read the news in the paper."}
+fr.s.l-accident-avait-eu-lieu-la-veille: {tr: "The accident had happened the day before.", alt: ["The accident had taken place the day before."]}
+fr.s.quand-je-suis-arrive-le-film-avait-deja-commence: {tr: "When I arrived, the film had already started."}
+fr.s.quand-la-police-est-arrivee-le-voleur-s-etait-enfui: {tr: "When the police arrived, the thief had run away.", alt: ["By the time the police arrived, the thief had escaped."]}
+fr.s.un-temoin-avait-vu-la-voiture: {tr: "A witness had seen the car."}
+fr.s.personne-n-avait-rien-entendu: {tr: "Nobody had heard anything."}
+fr.s.je-me-demande-si-c-est-vrai: {tr: "I wonder if it's true."}
+fr.s.il-veut-savoir-pourquoi-tu-n-es-pas-venu: {tr: "He wants to know why you didn't come."}
+fr.s.je-ne-sais-pas-ou-il-habite: {tr: "I don't know where he lives."}
+fr.s.le-journaliste-a-demande-ce-qui-s-etait-passe: {tr: "The journalist asked what had happened."}
+fr.s.la-police-ne-sait-pas-encore-qui-a-fait-ca: {tr: "The police don't know yet who did it."}
+fr.s.l-enquete-continue: {tr: "The investigation is continuing.", alt: ["The investigation goes on."]}
+fr.s.selon-la-radio-la-greve-continue-demain: {tr: "According to the radio, the strike continues tomorrow."}
+fr.s.d-apres-le-journal-il-y-a-eu-trois-blesses: {tr: "According to the paper, three people were injured.", alt: ["According to the newspaper, there were three injured."]}
+fr.s.il-parait-que-le-musee-va-fermer: {tr: "Apparently the museum is going to close.", alt: ["I've heard the museum is going to close."]}
+fr.s.apparemment-ce-n-est-qu-une-rumeur: {tr: "Apparently it's only a rumour."}
+fr.s.on-dit-que-les-prix-vont-augmenter: {tr: "People say prices are going to go up.", alt: ["They say prices will rise."]}
+fr.s.elle-a-partage-la-video-sur-les-reseaux-sociaux: {tr: "She shared the video on social media."}
+fr.s.tout-le-monde-a-vu-cette-video: {tr: "Everyone has seen this video."}
+fr.s.il-faut-toujours-verifier-la-source: {tr: "You should always check the source."}
+fr.s.c-est-une-fausse-information: {tr: "It's fake news.", alt: ["It's false information."]}
+fr.s.ca-vient-d-ou-cette-histoire: {tr: "Where does this story come from?"}
+fr.g.plus-que-parfait:
+  title: "Had done: the plus-que-parfait"
+  summary: "Quand la police est arrivée, le voleur s'était enfui."
+  body: |
+    Use it for something that happened **before** another past event:
+
+    - *Quand je suis arrivé, le film **avait** déjà **commencé**.*
+    - *Quand la police est arrivée, le voleur **s'était enfui**.*
+
+    Form: **avoir** or **être** in the imparfait + past participle. The same verbs take *être* as in the passé composé:
+    *j'**avais** lu, nous **avions** vu, il **était** parti, elle **s'était** levée*.
+fr.v.le-journal: {gloss: ["the newspaper", "the news"]}
+fr.v.l-accident: {gloss: ["the accident"]}
+fr.v.le-lieu: {gloss: ["the place"], note: "avoir lieu = to take place"}
+fr.v.la-veille: {gloss: ["the day before", "the eve"]}
+fr.v.le-voleur: {gloss: ["the thief"]}
+fr.v.s-enfuir: {gloss: ["to run away", "to escape"]}
+fr.v.le-temoin: {gloss: ["the witness"]}
+fr.g.indirect-questions:
+  title: "Questions inside a sentence"
+  summary: "Je me demande si c'est vrai. Je ne sais pas où il habite."
+  body: |
+    | Direct question | Inside a sentence |
+    |---|---|
+    | *Est-ce que c'est vrai ?* | *Je me demande **si** c'est vrai.* |
+    | *Où est-ce qu'il habite ?* | *Je ne sais pas **où** il habite.* |
+    | *Pourquoi tu n'es pas venu ?* | *Il veut savoir **pourquoi** tu n'es pas venu.* |
+    | *Qu'est-ce qui s'est passé ?* | *Il a demandé **ce qui** s'était passé.* |
+
+    *est-ce que* → **si**, *qu'est-ce que* → **ce que**, *qu'est-ce qui* → **ce qui**.
+fr.v.se-demander: {gloss: ["to wonder"]}
+fr.v.pourquoi: {gloss: ["why"]}
+fr.v.venir: {gloss: ["to come"]}
+fr.v.demander: {gloss: ["to ask"]}
+fr.v.le-journaliste: {gloss: ["the journalist"]}
+fr.v.l-enquete: {gloss: ["the investigation", "the inquiry"]}
+fr.g.sources:
+  title: "According to: selon, d'après, il paraît que"
+  summary: "Selon la radio… Il paraît que…"
+  body: |
+    - **Selon** la radio, … / **D'après** le journal, … — according to
+    - **Il paraît que** le musée va fermer. — Apparently / I've heard that…
+    - **Apparemment**, … — apparently
+    - **On dit que** … — People say that…
+
+    These show that you are repeating, not stating a fact yourself.
+fr.v.selon: {gloss: ["according to"]}
+fr.v.d-apres: {gloss: ["according to"]}
+fr.v.la-radio: {gloss: ["the radio"]}
+fr.v.il-parait-que: {gloss: ["apparently", "I've heard that"]}
+fr.v.apparemment: {gloss: ["apparently"]}
+fr.v.la-rumeur: {gloss: ["the rumour"]}
+fr.g.checking-facts:
+  title: "Checking information"
+  summary: "Il faut vérifier la source. C'est une fausse information."
+  body: |
+    - **Il faut vérifier** la source. — You have to check the source.
+    - **C'est une fausse information.** — It's fake news.
+    - **Ça vient d'où ?** — Where does it come from?
+    - **Elle a partagé** la vidéo. — She shared the video.
+
+    *faux* is irregular: *un faux compte, une **fausse** information, des **faux** chiffres*.
+fr.v.les-reseaux-sociaux: {gloss: ["social media", "social networks"]}
+fr.v.partager: {gloss: ["to share"]}
+fr.v.la-video: {gloss: ["the video"]}
+fr.v.verifier: {gloss: ["to check"]}
+fr.v.faux: {gloss: ["false", "fake", "wrong"]}
+fr.v.la-source: {gloss: ["the source"]}

@@ -1,0 +1,169 @@
+# Level 24 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 24
+cefr: B1.2
+stage: 3
+title: Choosing and buying
+description: Say what you want and which one, compare whose things are whose, and sort out an online order.
+goals:
+  - Say exactly what you want with ce qui and ce que
+  - Choose between things with lequel, celui-là and le mien
+  - Follow up an online order and ask for a refund
+units:
+  - title: What I'm looking for
+    description: ce qui and ce que.
+    tip: 'ce que = what, when a subject follows (ce que tu veux). ce qui = what, when a verb follows (ce qui me plaît).'
+    goals: [Say what you want, Say what you like about something]
+    grammar:
+      id: fr.g.ce-qui-ce-que
+      title: "What: ce qui, ce que"
+      summary: Dis-moi ce que tu veux. Ce qui me plaît, c'est la couleur.
+      body: |
+        In the middle of a sentence, English "what" is **ce que** or **ce qui**:
+
+        - **ce que** + subject + verb: *Dis-moi **ce que tu** veux.* *C'est exactement **ce que je** cherchais.*
+        - **ce qui** + verb: ***Ce qui** me plaît, c'est la couleur.* ***Ce qui** m'intéresse, c'est le prix.*
+
+        It is the same choice as *que* / *qui* (Level 20), with *ce* for "the thing".
+    lessons:
+      - title: Tell me what you want
+        vocab:
+          - [ce que, pronoun, sə.kə, ce-que, "❔", [what, that which], suh KUH]
+          - [ce qui, pronoun, sə.ki, ce-qui, "❕", [what, that which], suh KEE]
+          - [plaire, verb, plɛʁ, plaire, "😍", [to please], PLAIR, {note: "ça me plaît = I like it", ex: plaît}]
+        sentences:
+          - ["Dis-moi ce que tu veux.", "Tell me what you want.", []]
+          - ["Ce qui me plaît, c'est la couleur.", "What I like is the colour.", ["What I like about it is the colour."]]
+          - ["Je ne sais pas ce que je vais acheter.", "I don't know what I'm going to buy.", []]
+      - title: Just what I wanted
+        vocab:
+          - [exactement, adverb, ɛg.zak.tə.mɑ̃, e-xac-te-ment, "🎯", [exactly], eg-zak-tuh-MAHN]
+          - [intéresser, verb, ɛ̃.te.ʁe.se, in-té-re-sser, "🧐", [to interest], an-tay-reh-SAY]
+          - [l'idée, noun, li.de, l'i-dée, "💡", [the idea], lee-DAY, {g: f, pl: les idées}]
+        sentences:
+          - ["C'est exactement ce que je cherchais.", "It's exactly what I was looking for.", []]
+          - ["Ce qui m'intéresse, c'est le prix.", "What interests me is the price.", ["What I care about is the price."]]
+          - ["Tu as une idée de cadeau ?", "Do you have an idea for a present?", ["Any gift ideas?"]]
+    third: "Listen: what does she want?"
+  - title: Which one?
+    description: lequel, laquelle, celui-là, celle-là.
+    tip: 'lequel / laquelle = which one? celui-là / celle-là = that one. They agree with the thing: le pull → lequel, la robe → laquelle.'
+    goals: [Ask which one someone prefers, Point to the one you want]
+    grammar:
+      id: fr.g.lequel-celui
+      title: "Which one? That one: lequel, celui-là"
+      summary: Lequel tu préfères ? Je préfère celle-là.
+      body: |
+        | | masculine | feminine |
+        |---|---|---|
+        | which one? | **lequel** | **laquelle** |
+        | this one / that one | **celui-ci / celui-là** | **celle-ci / celle-là** |
+        | the one (that…) | **celui qui / que** | **celle qui / que** |
+
+        *Je voudrais **celle qui** est dans la vitrine.* = I'd like the one in the window.
+    lessons:
+      - title: Which one do you prefer?
+        vocab:
+          - [lequel, pronoun, lə.kɛl, le-quel, "🤔", [which one, which], luh-KEL, {fem: laquelle, fem_ipa: la.kɛl}]
+          - [celui-là, pronoun, sə.lɥi.la, ce-lui-là, "👉", [that one], suh-lwee-LA, {fem: celle-là, fem_ipa: sɛl.la}]
+          - [le rayon, noun, lə.ʁɛ.jɔ̃, le-ra-yon, "🏬", [the department, the aisle, the section], luh reh-YOHN, {g: m, pl: les rayons}]
+        sentences:
+          - ["Lequel tu préfères ?", "Which one do you prefer?", []]
+          - ["Je préfère celle-là, la bleue.", "I prefer that one, the blue one.", []]
+          - ["Le rayon des chaussures est à quel étage ?", "Which floor is the shoe department on?", []]
+      - title: The one in the window
+        vocab:
+          - [la vitrine, noun, la.vi.tʁin, la-vi-trine, "🪟", [the shop window], la vee-TREEN, {g: f}]
+          - [en solde, expression, ɑ̃.sɔld, en-solde, "🏷️", [on sale, reduced], ahn SOLD]
+          - [la marque, noun, la.maʁk, la-marque, "™️", [the brand], la MARK, {g: f, pl: les marques}]
+        sentences:
+          - ["Je voudrais celle qui est dans la vitrine.", "I'd like the one in the window.", ["I would like the one that's in the window."]]
+          - ["Ces chaussures sont en solde ?", "Are these shoes on sale?", []]
+          - ["Celui-ci est d'une bonne marque.", "This one is a good brand.", ["This one is from a good brand."]]
+    third: In the shop
+  - title: Is it yours?
+    description: le mien, le tien, le sien.
+    tip: 'le mien / la mienne agree with the thing owned, not the owner: c''est le sien = it''s his OR hers.'
+    goals: [Say whose something is, Compare your things with someone else's]
+    grammar:
+      id: fr.g.possessive-pronouns
+      title: "Mine, yours, his, hers"
+      summary: C'est le tien ? Non, c'est le sien.
+      body: |
+        | | masculine | feminine |
+        |---|---|---|
+        | mine | **le mien** | **la mienne** |
+        | yours (tu) | **le tien** | **la tienne** |
+        | his / hers | **le sien** | **la sienne** |
+
+        They agree with the **thing**: *ta valise* → *la mienne*. **C'est à qui ?** = Whose is it? → *C'est à moi.*
+    lessons:
+      - title: It's yours
+        vocab:
+          - [le mien, pronoun, lə.mjɛ̃, le-mien, "🙋", [mine], luh MYAN]
+          - [le tien, pronoun, lə.tjɛ̃, le-tien, "🫵", [yours], luh TYAN]
+          - [le sien, pronoun, lə.sjɛ̃, le-sien, "👤", [his, hers], luh SYAN]
+        sentences:
+          - ["Ce n'est pas mon sac, c'est le tien.", "It's not my bag, it's yours.", []]
+          - ["Ton téléphone est plus récent que le mien.", "Your phone is newer than mine.", []]
+          - ["Ce manteau, c'est le sien ?", "Is this coat his?", ["Is this coat hers?"]]
+      - title: Whose is it?
+        vocab:
+          - [la mienne, pronoun, la.mjɛn, la-mienne, "🙋", [mine], la MYEN]
+          - [le parapluie, noun, lə.pa.ʁa.plɥi, le-pa-ra-pluie, "☂️", [the umbrella], luh pa-ra-PLWEE, {g: m, pl: les parapluies}]
+          - [à qui, expression, a.ki, à-qui, "❓", ["whose", "to whom"], a KEE]
+        sentences:
+          - ["C'est à qui, ce parapluie ?", "Whose umbrella is this?", []]
+          - ["Ta valise est plus lourde que la mienne.", "Your suitcase is heavier than mine.", []]
+          - ["Ce n'est pas ma clé, c'est la sienne.", "It's not my key, it's hers.", ["It's not my key, it's his."]]
+    third: Review
+  - title: My order
+    description: Ordering online, delivery and refunds.
+    tip: 'Je n''ai toujours pas reçu… = I still haven''t received… Est-ce qu''il serait possible de… ? is a very polite way to ask.'
+    goals: [Ask about a delivery, Complain politely and ask for a refund]
+    grammar:
+      id: fr.g.polite-complaint
+      title: "Complaining politely"
+      summary: Je n'ai toujours pas reçu ma commande. Est-ce qu'il serait possible de… ?
+      body: |
+        - **Je n'ai toujours pas reçu** ma commande. — I still haven't received my order.
+        - **Est-ce qu'il serait possible de** + verb ? — Would it be possible to…?
+        - **Le colis sera livré** demain. — The parcel will be delivered tomorrow.
+
+        *toujours pas* = still not. *serait* is the conditionnel of *être* (Level 18): it makes the request softer.
+    lessons:
+      - title: Delivery
+        vocab:
+          - [la livraison, noun, la.li.vʁɛ.zɔ̃, la-li-vrai-son, "🚚", [the delivery], la lee-vreh-ZOHN, {g: f}]
+          - [livrer, verb, li.vʁe, li-vrer, "📦", [to deliver], lee-VRAY]
+          - [le délai, noun, lə.de.lɛ, le-dé-lai, "⏳", [the delivery time, the wait, the deadline], luh day-LEH, {g: m, pl: les délais}]
+        sentences:
+          - ["J'ai commandé un pull en ligne.", "I ordered a jumper online.", ["I ordered a sweater online."]]
+          - ["La livraison est gratuite ?", "Is delivery free?", []]
+          - ["Le colis sera livré demain.", "The parcel will be delivered tomorrow.", []]
+          - ["Quel est le délai de livraison ?", "How long does delivery take?", ["What is the delivery time?"]]
+      - title: Still nothing
+        vocab:
+          - [suivre, verb, sɥivʁ, suivre, "📍", [to follow, to track], SWEEVR]
+          - [la commande, noun, la.kɔ.mɑ̃d, la-co-mmande, "🧾", [the order], la ko-MAHND, {g: f, pl: les commandes}]
+          - [toujours pas, adverb, tu.ʒuʁ.pa, tou-jours-pas, "⌛", [still not], too-zhoor PA]
+        sentences:
+          - ["Je peux suivre ma commande en ligne ?", "Can I track my order online?", []]
+          - ["Je n'ai toujours pas reçu ma commande.", "I still haven't received my order.", []]
+          - ["Est-ce qu'il serait possible d'être remboursé ?", "Would it be possible to get a refund?", ["Could I possibly get a refund?"]]
+    third: Call customer service
+glossary:
+  - [celle, sɛl, celui, [the one, that one], "celle qui… = the one that…"]
+  - [cherchais, ʃɛʁ.ʃɛ, chercher, [was looking for]]
+  - ["m'intéresse", mɛ̃.te.ʁɛs, me + intéresser, [interests me]]
+  - [livré, li.vʁe, livrer, [delivered]]
+  - [préfères, pʁe.fɛʁ, préférer, [prefer]]
+  - [remboursé, ʁɑ̃.buʁ.se, rembourser, [refunded, paid back]]
+  - [récent, ʁe.sɑ̃, "", [recent, new]]
+  - [sienne, sjɛn, le sien, [his, hers], "la sienne = his / hers (a feminine thing)"]
+  - [Dis-moi, di.mwa, dire, [tell me]]
+  - ["d'être", dɛtʁ, de + être, [to be]]
+  - [mien, mjɛ̃, le mien, [mine]]
+  - [mienne, mjɛn, le mien, [mine]]
+  - [sien, sjɛ̃, le sien, [his, hers]]
+  - [tien, tjɛ̃, le tien, [yours]]
+  - [solde, sɔld, "", [sale, balance], "en solde = on sale"]

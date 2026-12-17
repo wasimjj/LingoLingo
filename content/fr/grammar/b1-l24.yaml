@@ -1,0 +1,5 @@
+# Level 24: Choosing and buying. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.ce-qui-ce-que", cefr: "B1.2", examples: ["fr.s.dis-moi-ce-que-tu-veux", "fr.s.ce-qui-me-plait-c-est-la-couleur", "fr.s.je-ne-sais-pas-ce-que-je-vais-acheter"]}
+- {id: "fr.g.lequel-celui", cefr: "B1.2", examples: ["fr.s.lequel-tu-preferes", "fr.s.je-prefere-celle-la-la-bleue", "fr.s.le-rayon-des-chaussures-est-a-quel-etage"]}
+- {id: "fr.g.possessive-pronouns", cefr: "B1.2", examples: ["fr.s.ce-n-est-pas-mon-sac-c-est-le-tien", "fr.s.ton-telephone-est-plus-recent-que-le-mien", "fr.s.ce-manteau-c-est-le-sien"]}
+- {id: "fr.g.polite-complaint", cefr: "B1.2", examples: ["fr.s.j-ai-commande-un-pull-en-ligne", "fr.s.la-livraison-est-gratuite", "fr.s.le-colis-sera-livre-demain"]}

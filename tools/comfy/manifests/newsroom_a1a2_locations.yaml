@@ -1,0 +1,35 @@
+# Kami News on location (owner, 2026-12-16): backgrounds for the five new episodes, in the approved painted style of Level 19.
+# No people: the cast stands in front of them in the app. 16:9, like a TV picture.
+workflow: txt2img_klein.json
+defaults: {width: 1024, height: 576, steps: 15, seeds: [11, 12]}
+items:
+  - id: l04_kitchen
+    prompt: >-
+      Realistic digital painting of a small cosy French apartment kitchen in the morning, a tall white retro fridge on the right,
+      wooden table, tiled wall, plants on the window sill, soft warm light, eye-level view like a TV camera on location,
+      nobody in the scene, no people, no text, no letters, no signs.
+    negative: "people, person, man, woman, face, text, letters, words, logo, watermark, cartoon, blurry"
+  - id: l06_busstop
+    prompt: >-
+      Realistic digital painting of a French town street in the morning, a bus shelter at the curb, a city bus stopped at it,
+      a small bakery shop front with baguettes in the window across the street, plane trees, soft warm light,
+      eye-level view like a TV camera on location, nobody in the scene, no people, no animals, no text, no letters, no signs.
+    negative: "people, person, man, woman, face, dog, text, letters, words, logo, watermark, cartoon, blurry"
+  - id: l07_party
+    prompt: >-
+      Realistic digital painting of a living room set for a birthday party in the evening, balloons, paper garlands,
+      a table with a big birthday cake and wrapped presents, string lights, warm cosy light,
+      eye-level view like a TV camera on location, nobody in the scene, no people, no text, no letters, no signs.
+    negative: "people, person, man, woman, face, text, letters, words, logo, watermark, cartoon, blurry"
+  - id: l08_gym
+    prompt: >-
+      Realistic digital painting of a bright small neighbourhood gym, exercise mats, dumbbells on a rack, exercise bikes,
+      a big mirror wall, large windows, soft daylight, eye-level view like a TV camera on location,
+      nobody in the scene, no people, no text, no letters, no signs.
+    negative: "people, person, man, woman, face, text, letters, words, logo, watermark, cartoon, blurry"
+  - id: l10_restaurant
+    prompt: >-
+      Realistic digital painting of a small French bistro restaurant in the evening, round tables with white tablecloths,
+      empty plates and glasses of water, a chalkboard without writing, warm lamps, wooden bar, eye-level view like a TV camera
+      on location, nobody in the scene, no people, no text, no letters, no signs.
+    negative: "people, person, man, woman, face, text, letters, words, logo, watermark, cartoon, blurry, food"

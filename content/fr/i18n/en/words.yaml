@@ -415,3 +415,309 @@ fr.w.vais: {gloss: ["go (with je)"], note: "Je vais = I go; I'm going."}
 fr.w.voudrais: {gloss: ["would like (with je)"], note: "Je voudrais = I would like."}
 fr.w.age: {gloss: ["age"], note: "Quel âge avez-vous ? = How old are you?"}
 fr.w.vingt-cinq: {gloss: ["twenty-five"]}
+fr.w.acceptez: {gloss: ["(you) accept", "(you) take"], note: "Vous acceptez la carte ? = Do you take cards?"}
+fr.w.bancaire: {gloss: ["bank (as in bank card)"], note: "Une carte bancaire = a bank card."}
+# Level 6 forms. Drafted by AI: not yet reviewed.
+fr.w.j-ecoute: {gloss: ["I listen to", "I listen"]}
+fr.w.aimes: {gloss: ["like", "love (with tu)"]}
+fr.w.chaud: {gloss: ["hot", "warm"], note: "Il fait chaud = it's hot (weather)."}
+fr.w.couche: {gloss: ["go to bed (with je me)"], note: "Je me couche = I go to bed."}
+fr.w.courses: {gloss: ["shopping", "groceries"], note: "Faire les courses = to do the (food) shopping."}
+fr.w.douche: {gloss: ["shower"], note: "Je me douche = I have a shower."}
+fr.w.fait-il: {gloss: ["is it (in a weather question)"], note: "Quel temps fait-il ? = What's the weather like?"}
+fr.w.finis: {gloss: ["finish (with je or tu)"]}
+fr.w.joue: {gloss: ["play (with je)", "plays"], note: "Je joue au foot = I play football."}
+fr.w.lis: {gloss: ["read (with je or tu)"]}
+fr.w.leve: {gloss: ["get up (with je me)"], note: "Je me lève = I get up."}
+fr.w.m-habille: {gloss: ["get dressed (with je)"], note: "Je m'habille = I get dressed."}
+fr.w.neige: {gloss: ["snows", "snow"], note: "Il neige = it's snowing."}
+fr.w.pleuvoir: {gloss: ["to rain"], note: "Il va pleuvoir = it's going to rain."}
+fr.w.regarde: {gloss: ["watch", "look at (with je)"]}
+fr.w.rentre: {gloss: ["go home", "come home (with je)"]}
+fr.w.reveille: {gloss: ["wake up (with je me)"], note: "Je me réveille = I wake up."}
+fr.w.temps: {gloss: ["weather", "time"], note: "Quel temps fait-il ? = What's the weather like?"}
+fr.w.travailler: {gloss: ["to work"]}
+fr.w.travailles: {gloss: ["work (with tu)"]}
+fr.w.travaillez: {gloss: ["work (with vous)"]}
+fr.w.football: {gloss: ["football", "soccer"]}
+# Level 7 forms. Drafted by AI: not yet reviewed.
+fr.w.aime-2: {gloss: ["liked", "loved"], note: "Vous avez aimé le film ? = Did you like the film?"}
+fr.w.alle: {gloss: ["gone", "went"], note: "Je suis allé = I went."}
+fr.w.allee: {gloss: ["gone", "went (a woman)"], note: "Elle est allée = she went."}
+fr.w.alles: {gloss: ["gone", "went (several people)"], note: "Nous sommes allés = we went."}
+fr.w.allees: {gloss: ["gone", "went (several women)"], note: "Nous sommes allées = we went (all women)."}
+fr.w.arrivee: {gloss: ["arrived (a woman)"], note: "Je suis arrivée = I arrived (said by a woman)."}
+fr.w.bu: {gloss: ["drunk", "drank"], note: "J'ai bu = I drank."}
+fr.w.dernier: {gloss: ["last"], note: "Le week-end dernier = last weekend."}
+fr.w.derniere: {gloss: ["last"], note: "La semaine dernière = last week."}
+fr.w.ecoute-2: {gloss: ["listened", "listened to"], note: "J'ai écouté = I listened."}
+fr.w.etaient: {gloss: ["were"], note: "Comment étaient tes vacances ? = How was your holiday?"}
+fr.w.fini: {gloss: ["finished"], note: "J'ai fini = I finished."}
+fr.w.joue-2: {gloss: ["played"], note: "On a joué au foot = we played football."}
+fr.w.lu: {gloss: ["read (past)"], note: "J'ai lu = I read."}
+fr.w.mange-2: {gloss: ["eaten", "ate"], note: "J'ai mangé = I ate."}
+fr.w.n-ai: {gloss: ["have (in a no sentence)"], note: "Je n'ai pas = I don't have, I didn't."}
+fr.w.parti: {gloss: ["left", "gone"], note: "Il est parti = he left."}
+fr.w.partie: {gloss: ["left (a woman)"], note: "Je suis partie = I left (said by a woman)."}
+fr.w.pris: {gloss: ["taken", "took"], note: "J'ai pris le train = I took the train."}
+fr.w.regarde-2: {gloss: ["watched", "looked at"], note: "J'ai regardé = I watched."}
+fr.w.rentre-2: {gloss: ["got home", "came back"], note: "Je suis rentré = I got home."}
+fr.w.rentree: {gloss: ["got home (a woman)"], note: "Je suis rentrée = I got home (said by a woman)."}
+fr.w.reste-2: {gloss: ["stayed"], note: "Je suis resté = I stayed."}
+fr.w.restee: {gloss: ["stayed (a woman)"], note: "Je suis restée = I stayed (said by a woman)."}
+fr.w.tes: {gloss: ["your (with tu, more than one thing)"], note: "Tes vacances = your holiday."}
+fr.w.toute: {gloss: ["all", "the whole"], note: "Toute la journée = all day."}
+fr.w.travaille-2: {gloss: ["worked"], note: "J'ai travaillé = I worked."}
+fr.w.vu: {gloss: ["seen", "saw"], note: "J'ai vu = I saw."}
+# Level 8 forms. Drafted by AI: not yet reviewed.
+fr.w.bains: {gloss: ["baths"], note: "La salle de bains = the bathroom."}
+fr.w.salle: {gloss: ["room", "hall"], note: "La salle de bains = the bathroom."}
+fr.w.devez: {gloss: ["must", "have to (with vous)"], note: "Vous devez = you must."}
+fr.w.dois: {gloss: ["must", "have to (with je or tu)"], note: "Je dois = I must."}
+fr.w.petites: {gloss: ["small", "little"], note: "Petit with -es for several feminine things: petites chaussures."}
+fr.w.porte: {gloss: ["wear", "wears", "carry"], note: "From porter. Je porte une chemise = I'm wearing a shirt. Also la porte = the door."}
+fr.w.prendre: {gloss: ["to take", "to have (food, drink)"]}
+fr.w.reposer: {gloss: ["rest"], note: "Se reposer = to rest. Tu dois te reposer = you must rest."}
+fr.w.trouve: {gloss: ["find", "is (located)"], note: "Où se trouve … ? = Where is …?"}
+# Forms used by the conversation-support sentences, Levels 7–8. Drafted by AI: not yet reviewed.
+fr.w.payez: {gloss: ["pay (with vous)"], note: "Vous payez à la caisse = you pay at the till."}
+fr.w.perdue: {gloss: ["lost (a woman)"], note: "Je suis perdue = I'm lost (said by a woman)."}
+fr.w.faites-vous: {gloss: ["do you do", "are you (size)"], note: "Quelle taille faites-vous ? = What size are you?"}
+fr.w.preferez-vous: {gloss: ["do you prefer"], note: "Quelle couleur préférez-vous ? = Which colour do you prefer?"}
+fr.w.d-essayage: {gloss: ["fitting (as in fitting room)"], note: "La cabine d'essayage = the fitting room."}
+# Level 9 forms. Drafted by AI: not yet reviewed.
+fr.w.gardez: {gloss: ["keep (with vous)"], note: "Gardez la monnaie = keep the change."}
+fr.w.besoin: {gloss: ["need"], note: "J'ai besoin de = I need."}
+fr.w.d-un: {gloss: ["of a", "a (after besoin de)"], note: "De + un: j'ai besoin d'un oreiller = I need a pillow."}
+fr.w.double: {gloss: ["double"], note: "Une chambre double = a double room."}
+fr.w.m-apporter: {gloss: ["bring me"], note: "Vous pouvez m'apporter … ? = Can you bring me …?"}
+fr.w.marche: {gloss: ["works", "walks"], note: "Ça ne marche pas = it doesn't work."}
+fr.w.n-y: {gloss: ["there (not)"], note: "Il n'y a pas de … = there is no …"}
+# Level 10 forms. Drafted by AI: not yet reviewed.
+fr.w.allons: {gloss: ["go (with nous)", "are going"], note: "Nous allons + a verb = we are going to."}
+fr.w.attendu: {gloss: ["waited"], note: "Nous avons attendu = we waited."}
+fr.w.chaude: {gloss: ["hot", "warm"], note: "Chaud with -e for a la-word: l'eau chaude."}
+fr.w.l-ai: {gloss: ["have … it"], note: "Je l'ai perdu = I've lost it."}
+fr.w.manque: {gloss: ["is missing", "misses"], note: "Il manque … = … is missing."}
+fr.w.oublie: {gloss: ["forgotten", "forgot"], note: "Vous avez oublié = you forgot."}
+fr.w.panne: {gloss: ["breakdown"], note: "En panne = not working, broken down."}
+fr.w.plaisir: {gloss: ["pleasure"], note: "Avec plaisir = with pleasure."}
+fr.w.prefere: {gloss: ["prefer"], note: "Je préfère = I prefer."}
+# Level 11 forms. Drafted by AI: not yet reviewed.
+fr.w.apprends: {gloss: ["learn (with je or tu)"], note: "J'apprends vite = I learn fast."}
+fr.w.j-apprends: {gloss: ["I learn", "I'm learning"]}
+fr.w.commencer: {gloss: ["to start", "to begin"]}
+fr.w.d-experience: {gloss: ["of experience", "experience"], note: "Deux ans d'expérience = two years' experience."}
+fr.w.d-ou: {gloss: ["where from", "from where"], note: "Vous venez d'où ? = Where are you from?"}
+fr.w.dejeune: {gloss: ["have lunch"], note: "On déjeune ensemble ? = Shall we have lunch together?"}
+fr.w.mot: {gloss: ["word"], note: "Le mot de passe = the password."}
+fr.w.parler: {gloss: ["to speak", "to talk"]}
+fr.w.parlez-vous: {gloss: ["do you speak"]}
+fr.w.partiel: {gloss: ["partial"], note: "À temps partiel = part-time."}
+fr.w.passe-noun: {gloss: ["pass"], note: "Le mot de passe = the password."}
+fr.w.plein: {gloss: ["full"], note: "À plein temps = full-time."}
+fr.w.veux: {gloss: ["want (with je or tu)"], note: "Tu veux un café ? = Do you want a coffee?"}
+fr.w.vie: {gloss: ["life"], note: "Qu'est-ce que tu fais dans la vie ? = What do you do for a living?"}
+fr.w.manger: {gloss: ["to eat"]}
+fr.w.rappelle: {gloss: ["call back (with je)"], note: "Je vous rappelle demain = I'll call you back tomorrow."}
+# Level 12 forms. Drafted by AI: not yet reviewed.
+fr.w.respirez: {gloss: ["breathe (to vous)"], note: "Respirez lentement = breathe slowly."}
+fr.w.restez: {gloss: ["stay (to vous)"], note: "Restez calme = stay calm."}
+fr.w.appele: {gloss: ["called", "phoned"], note: "J'ai appelé = I called."}
+fr.w.bougez: {gloss: ["move (to vous)"], note: "Ne bougez pas = don't move."}
+fr.w.cuir: {gloss: ["leather"], note: "En cuir = made of leather."}
+fr.w.d-identite: {gloss: ["identity", "ID"], note: "La carte d'identité = the ID card."}
+fr.w.d-une: {gloss: ["of a", "a"], note: "À cause d'une grève = because of a strike."}
+fr.w.dix-huit: {gloss: ["eighteen"]}
+fr.w.est-ce: {gloss: ["is it"], note: "Est-ce que … ? turns a sentence into a question."}
+fr.w.m-a: {gloss: ["has … me", "… me"], note: "On m'a volé mon portefeuille = someone stole my wallet."}
+fr.w.parce: {gloss: ["because (with que)"], note: "Parce que = because."}
+fr.w.qu-il: {gloss: ["that he", "that it"], note: "Qu'est-ce qu'il y a ? = What is there?"}
+fr.w.rate: {gloss: ["missed"], note: "J'ai raté = I missed."}
+fr.w.secours: {gloss: ["help", "rescue"], note: "Au secours ! = Help!"}
+fr.w.tombe: {gloss: ["fallen", "fell"], note: "Il est tombé = he fell."}
+fr.w.vole: {gloss: ["stolen", "stole"], note: "On m'a volé … = someone stole my …"}
+# Level 13 forms. Drafted by AI: not yet reviewed.
+fr.w.j-attends: {gloss: ["I'm waiting", "I wait"], note: "J'attends ta réponse = I'm waiting for your reply."}
+fr.w.attends: {gloss: ["wait (with je or tu)"]}
+fr.w.avance: {gloss: ["advance"], note: "En avance = early."}
+fr.w.d-envoyer: {gloss: ["sent", "to send"], note: "Je viens d'envoyer = I've just sent."}
+fr.w.date: {gloss: ["date"], note: "La date limite = the deadline."}
+fr.w.envoye: {gloss: ["sent"], note: "J'ai envoyé = I sent."}
+fr.w.jointe: {gloss: ["attached", "joined"], note: "En pièce jointe = attached."}
+fr.w.l-envoyer: {gloss: ["send it"], note: "Je vais l'envoyer = I'll send it."}
+fr.w.l-ordre: {gloss: ["the order"], note: "L'ordre du jour = the agenda."}
+fr.w.limite: {gloss: ["limit"], note: "La date limite = the deadline."}
+fr.w.m-en: {gloss: ["myself … of it"], note: "Je m'en occupe = I'll take care of it."}
+fr.w.occupe-verb: {gloss: ["take care", "deal with"], note: "Je m'en occupe = I'll take care of it."}
+fr.w.propose: {gloss: ["suggest", "propose"], note: "Je propose = I suggest."}
+fr.w.reponds: {gloss: ["reply", "answer (with je or tu)"]}
+fr.w.t-envoie: {gloss: ["send you"], note: "Je t'envoie un mail = I'll send you an email."}
+fr.w.envoie: {gloss: ["send", "sends"]}
+fr.w.ta: {gloss: ["your (with tu)"], note: "Ta for a la-word: ta réponse."}
+fr.w.vient: {gloss: ["comes", "has just (with de + verb)"], note: "Elle vient de partir = she has just left."}
+fr.w.finir: {gloss: ["to finish"]}
+# Level 14 forms. Drafted by AI: not yet reviewed.
+fr.w.quels: {gloss: ["which", "what"], note: "Quel for several le-words: quels documents."}
+fr.w.telechargez: {gloss: ["download (to vous)"]}
+fr.w.cree: {gloss: ["created"], note: "J'ai créé = I created."}
+fr.w.d-argent: {gloss: ["money", "of money"], note: "Assez d'argent = enough money."}
+fr.w.d-electricite: {gloss: ["electricity", "of electricity"], note: "Une facture d'électricité = an electricity bill."}
+fr.w.electricite: {gloss: ["electricity"]}
+fr.w.faut-il: {gloss: ["is needed", "do you need"], note: "Quels documents faut-il ? = Which documents are needed?"}
+fr.w.inscrit: {gloss: ["signed up", "registered"], note: "Je me suis inscrit = I signed up."}
+fr.w.inscrite: {gloss: ["signed up (a woman)", "registered"]}
+fr.w.l-application: {gloss: ["the app", "the application"]}
+fr.w.naissance: {gloss: ["birth"], note: "La date de naissance = the date of birth."}
+fr.w.paiement: {gloss: ["payment"]}
+fr.w.peut: {gloss: ["can"], note: "On peut = you can, we can."}
+fr.w.queue: {gloss: ["queue", "line", "tail"], note: "Faire la queue = to queue."}
+# Level 15 forms. Drafted by AI: not yet reviewed.
+fr.w.j-allais: {gloss: ["I went", "I used to go"], note: "J'allais à l'école à pied = I used to walk to school."}
+fr.w.notre: {gloss: ["our"], note: "Notre classe = our class."}
+fr.w.raconte-moi: {gloss: ["tell me"]}
+fr.w.raconte: {gloss: ["tell"]}
+fr.w.allais: {gloss: ["went", "used to go (with je or tu)"]}
+fr.w.allait: {gloss: ["went", "used to go"], note: "On allait à la mer = we used to go to the seaside."}
+fr.w.avait: {gloss: ["had"], note: "Il y avait = there was."}
+fr.w.d-amis: {gloss: ["friends", "of friends"], note: "Beaucoup d'amis = lots of friends."}
+fr.w.d-internet: {gloss: ["internet"], note: "Pas d'internet = no internet."}
+fr.w.dormais: {gloss: ["was sleeping"]}
+fr.w.detestais: {gloss: ["hated", "used to hate"]}
+fr.w.entendu: {gloss: ["heard"], note: "J'ai entendu = I heard."}
+fr.w.faisait: {gloss: ["was", "did"], note: "Il faisait froid = it was cold."}
+fr.w.grandes: {gloss: ["big", "great"], note: "Les grandes vacances = the summer holidays."}
+fr.w.habitais: {gloss: ["lived", "used to live"]}
+fr.w.jouait: {gloss: ["played", "used to play"]}
+fr.w.longtemps: {gloss: ["a long time", "long"], note: "Il y a longtemps = a long time ago."}
+fr.w.matiere: {gloss: ["subject"], note: "Ma matière préférée = my favourite subject."}
+fr.w.meilleure: {gloss: ["best", "better"], note: "Ma meilleure copine = my best friend."}
+fr.w.passait: {gloss: ["spent", "used to spend"]}
+fr.w.pleuvait: {gloss: ["was raining"]}
+fr.w.prend: {gloss: ["take", "have"], note: "On prend un café ? = Shall we have a coffee?"}
+fr.w.preferee: {gloss: ["favourite"]}
+fr.w.rencontres: {gloss: ["met"], note: "On s'est rencontrés = we met."}
+fr.w.s-est: {gloss: ["has … (with a reflexive verb)"], note: "On s'est rencontrés = we met."}
+fr.w.samedis: {gloss: ["Saturdays"]}
+fr.w.sonne: {gloss: ["rang"], note: "Le téléphone a sonné = the phone rang."}
+fr.w.souviens: {gloss: ["remember"], note: "Tu te souviens ? = Do you remember?"}
+fr.w.travaillait: {gloss: ["worked", "used to work"]}
+fr.w.connais: {gloss: ["know"], note: "Je connais un café = I know a café."}
+fr.w.juste: {gloss: ["just", "right"], note: "Juste ici = right here."}
+fr.w.petits: {gloss: ["little", "small"], note: "Quand on était petits = when we were little."}
+fr.w.vrai: {gloss: ["true"], note: "C'est vrai = that's true."}
+# Level 16 forms. Drafted by AI: not yet reviewed.
+fr.w.l-autre-form: {gloss: ["the other one","the other"], note: "Aussi léger que l'autre = as light as the other one."}
+fr.w.qu-avant: {gloss: ["than before"], note: "Que becomes qu' before a vowel."}
+fr.w.l-anglais: {gloss: ["English"], note: "Plus difficile que l'anglais = harder than English."}
+fr.w.l-appareil: {gloss: ["the device","the camera"], note: "L'appareil photo = the camera."}
+fr.w.photo: {gloss: ["photo","picture"], note: "L'appareil photo = the camera."}
+fr.w.j-hesite: {gloss: ["I can't decide","I'm hesitating"]}
+fr.w.hesite: {gloss: ["hesitate","can't decide"]}
+fr.w.dure: {gloss: ["lasts"], note: "La batterie dure = the battery lasts."}
+fr.w.usage: {gloss: ["use","usage"], note: "Un usage normal = normal use."}
+fr.w.autant: {gloss: ["as much","as many"], note: "Autant de place = as much room."}
+# Level 17 forms. Drafted by AI: not yet reviewed.
+fr.w.l-annee: {gloss: ["the year", "year"], note: "L'année prochaine = next year."}
+fr.w.arrivera: {gloss: ["will arrive", "will get there"]}
+fr.w.aura: {gloss: ["will have"], note: "Il y aura = there will be."}
+fr.w.crepes: {gloss: ["crêpes", "pancakes"], note: "A speciality of Brittany."}
+fr.w.dormira: {gloss: ["will sleep"]}
+fr.w.faudra: {gloss: ["will be necessary", "will have to"], note: "Il faudra = we'll have to."}
+fr.w.fera: {gloss: ["will do", "will make", "will be (weather)"], note: "Il fera beau = it'll be nice."}
+fr.w.idee: {gloss: ["idea"]}
+fr.w.ira: {gloss: ["will go"]}
+fr.w.j-acheterai: {gloss: ["I'll buy", "I will buy"]}
+fr.w.acheterai: {gloss: ["will buy"]}
+fr.w.louera: {gloss: ["will rent", "will hire"]}
+fr.w.m-occuperai: {gloss: ["I'll take care", "I'll deal"], note: "Je m'occuperai de… = I'll take care of…"}
+fr.w.occuperai: {gloss: ["will take care"]}
+fr.w.mangera: {gloss: ["will eat"]}
+fr.w.n-oublierai: {gloss: ["won't forget"], note: "Je n'oublierai pas = I won't forget."}
+fr.w.oublierai: {gloss: ["will forget"]}
+fr.w.parlerai: {gloss: ["will speak"]}
+fr.w.partira: {gloss: ["will leave", "will go away"]}
+fr.w.partiras: {gloss: ["will leave"], note: "Tu partiras = you'll leave."}
+fr.w.partiront: {gloss: ["will leave", "will go"], note: "Ils partiront = they'll leave."}
+fr.w.photos: {gloss: ["photos", "pictures"]}
+fr.w.pourra: {gloss: ["will be able to", "can"]}
+fr.w.prendra: {gloss: ["will take"]}
+fr.w.promets: {gloss: ["promise"], note: "Je te promets = I promise."}
+fr.w.qu-au: {gloss: ["than in the", "than at the"], note: "Que + au."}
+fr.w.restera: {gloss: ["will stay"]}
+fr.w.reserverai: {gloss: ["will book", "will reserve"]}
+fr.w.sera: {gloss: ["will be"], note: "Ce sera = it'll be."}
+fr.w.serai: {gloss: ["will be"], note: "Je serai = I'll be."}
+fr.w.t-appellerai: {gloss: ["I'll call you", "will call you"]}
+fr.w.t-enverrai: {gloss: ["I'll send you", "will send you"]}
+fr.w.tour: {gloss: ["tour", "trip around"], note: "Le tour du monde = a trip around the world."}
+fr.w.verra: {gloss: ["will see"], note: "On verra = we'll see."}
+fr.w.viendrai: {gloss: ["will come"]}
+fr.w.visitera: {gloss: ["will visit"]}
+fr.w.voyagerai: {gloss: ["will travel"]}
+# Level 18 forms. Drafted by AI: not yet reviewed.
+fr.w.bulletins: {gloss: ["payslips", "slips"], note: "Bulletins de salaire = payslips."}
+fr.w.cents: {gloss: ["hundred"], note: "Huit cents = eight hundred."}
+fr.w.comprises: {gloss: ["included"], note: "Charges comprises = bills included."}
+fr.w.d-habiter: {gloss: ["to live"], note: "Ce serait d'habiter à Paris = it would be to live in Paris."}
+fr.w.habiter: {gloss: ["to live"]}
+fr.w.derniers: {gloss: ["last"]}
+fr.w.devrais: {gloss: ["should", "ought to"], note: "Tu devrais = you should."}
+fr.w.derangerait: {gloss: ["would bother", "would mind"], note: "Ça vous dérangerait de… = would you mind…"}
+fr.w.faudrait: {gloss: ["would be needed", "should"], note: "Il faudrait = we should."}
+fr.w.faudrait-il: {gloss: ["would be needed"], note: "Quels documents faudrait-il ? = which documents would be needed?"}
+fr.w.ferais: {gloss: ["would do"]}
+fr.w.ferme-verb: {gloss: ["closes", "shuts"], note: "Ça ferme = it closes."}
+fr.w.j-acheterais: {gloss: ["I'd buy", "I would buy"]}
+fr.w.acheterais: {gloss: ["would buy"]}
+fr.w.pourrait: {gloss: ["could"], note: "On pourrait = we could."}
+fr.w.pourriez: {gloss: ["could"], note: "Vous pourriez = you could."}
+fr.w.prendrais: {gloss: ["would take"]}
+fr.w.salaire: {gloss: ["salary", "pay"]}
+fr.w.serait: {gloss: ["would be"], note: "Ce serait = it would be."}
+fr.w.voyagerais: {gloss: ["would travel"]}
+fr.w.vos: {gloss: ["your"], note: "Plural of votre: vos bulletins = your payslips."}
+# Level 19 forms. Drafted by AI: not yet reviewed.
+fr.w.j-en: {gloss: ["I … some", "I … of it"], note: "J'en voudrais = I'd like some."}
+fr.w.j-y: {gloss: ["I … there", "I … about it"], note: "J'y vais = I go there."}
+fr.w.n-en: {gloss: ["not … any", "not … of it"], note: "Je n'en ai pas besoin = I don't need it."}
+fr.w.achete: {gloss: ["bought"], note: "J'en ai acheté = I bought some."}
+fr.w.envoyez: {gloss: ["send"], note: "Vous envoyez = you send."}
+fr.w.fragiles: {gloss: ["fragile"]}
+fr.w.habitez: {gloss: ["live"], note: "Vous habitez = you live."}
+fr.w.pense: {gloss: ["think"], note: "J'y pense = I'm thinking about it."}
+fr.w.penses: {gloss: ["think"], note: "Tu en penses quoi ? = what do you think of it?"}
+fr.w.t-inquiete: {gloss: ["worry"], note: "Ne t'inquiète pas = don't worry."}
+fr.w.inquiete: {gloss: ["worry", "worried"]}
+fr.w.voulez-vous: {gloss: ["do you want", "would you like"], note: "Combien en voulez-vous ? = how many would you like?"}
+fr.w.sure: {gloss: ["sure"], note: "A woman says: j'en suis sûre."}
+# Level 20 forms. Drafted by AI: not yet reviewed.
+fr.w.avis: {gloss: ["opinion", "view"], note: "À mon avis = in my opinion."}
+fr.w.change: {gloss: ["changes", "change"]}
+fr.w.conseille: {gloss: ["recommended", "advised"], note: "Tu m'as conseillé = you recommended to me."}
+fr.w.excellents: {gloss: ["excellent"]}
+fr.w.habite: {gloss: ["lives", "live"]}
+fr.w.j-adore: {gloss: ["I love"]}
+fr.w.adore: {gloss: ["love", "loves"]}
+fr.w.m-as: {gloss: ["have … me", "(you) … me"], note: "Tu m'as conseillé = you recommended to me."}
+fr.w.moment: {gloss: ["moment"], note: "En ce moment = at the moment."}
+fr.w.pense-pp: {gloss: ["thought"], note: "Tu en as pensé = you thought of it."}
+fr.w.plu: {gloss: ["pleased"], note: "Ça m'a plu = I liked it."}
+fr.w.recommande: {gloss: ["recommend"], note: "Je te le recommande = I recommend it to you."}
+fr.w.trouve-pp: {gloss: ["found", "thought"], note: "J'ai trouvé la fin belle = I thought the ending was beautiful."}
+fr.w.choisis: {gloss: ["choose"], note: "Je choisis = I choose."}
+# Kami Newsroom forms. Drafted by AI: not yet reviewed.
+fr.w.appuie: {gloss: ["press", "presses"], note: "Il appuie sur le bouton = he presses the button."}
+fr.w.descend: {gloss: ["gets off", "goes down"], note: "Le chien descend = the dog gets off."}
+fr.w.donne: {gloss: ["gives", "give"], note: "Il donne le sac = he gives the bag."}
+fr.w.dis: {gloss: ["say"], note: "Je dis = I say."}
+fr.w.repond: {gloss: ["answers", "answer"], note: "Il répond = it answers."}
+fr.w.ecoutez: {gloss: ["listen"], note: "Écoutez ! = Listen! (to several people, or politely)."}
+fr.w.ouvre: {gloss: ["open", "opens"], note: "On ouvre = we open."}
+fr.w.connait: {gloss: ["knows"], note: "Il ne connaît pas Léa = he doesn't know Léa."}
+fr.w.apporte-pp: {gloss: ["brought"], note: "J'ai apporté un gâteau = I brought a cake."}
+fr.w.courez: {gloss: ["run"], note: "Vous courez ? = Do you run?"}
+fr.w.cours-v: {gloss: ["run"], note: "Je cours = I run."}
+fr.w.nagez: {gloss: ["swim"], note: "Vous nagez ? = Do you swim?"}
+fr.w.attendez: {gloss: ["wait", "are waiting"], note: "Vous attendez = you are waiting. Attendez ! = Wait!"}
+fr.w.desserts: {gloss: ["desserts"]}

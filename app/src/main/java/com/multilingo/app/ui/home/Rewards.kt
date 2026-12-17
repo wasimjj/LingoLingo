@@ -73,25 +73,21 @@ internal fun ticking(vm: AppViewModel): Long {
     return now
 }
 
-/** Sparks and the running boost, for the top of Home. A tap on either explains it. */
+/** The running boost (or the ones saved for later), on the Sparks page: a tap opens what it is and lets Sparks extend it. */
 @Composable
-fun RewardChips(vm: AppViewModel, onSparks: () -> Unit) {
+private fun BoostRow(vm: AppViewModel) {
     val now = ticking(vm)
-    val boost = vm.boostState(now).active
+    val s = vm.boostState(now)
+    val boost = s.active
+    if (boost == null && s.waiting.isEmpty()) return
     var sheet by remember { mutableStateOf(false) }
-    SoftRow(gap = Spacing.s) {
-        Chip(stringResource(R.string.sparks_amount, vm.sparks), stringResource(R.string.sparks_a11y, vm.sparks), Tone.GUIDE, onSparks)
-        if (boost != null) Chip(stringResource(R.string.boost_chip, boost.boost.mult, clock(boost.endsAt - now)),
-            stringResource(R.string.boost_a11y, boost.boost.mult, timeOfDay(boost.endsAt)), Tone.WARM) { sheet = true }
-        else if (vm.boostState(now).waiting.isNotEmpty()) Chip(stringResource(R.string.boost_saved_chip), stringResource(R.string.boost_saved_chip), Tone.NEUTRAL) { sheet = true }
+    val text = if (boost != null) stringResource(R.string.boost_chip, boost.boost.mult, clock(boost.endsAt - now)) else stringResource(R.string.boost_saved_chip)
+    val label = if (boost != null) stringResource(R.string.boost_a11y, boost.boost.mult, timeOfDay(boost.endsAt)) else text
+    SoftCard(onClick = { sheet = true }, modifier = Modifier.semantics { contentDescription = label }) {
+        SoftRow { Text(stringResource(R.string.boost_title_short), Modifier.weight(1f), style = SoftType.strong); SoftTag(text, if (boost != null) Tone.WARM else Tone.NEUTRAL) }
     }
     if (sheet) BoostSheet(vm) { sheet = false }
 }
-
-@Composable
-private fun Chip(text: String, label: String, tone: Tone, onClick: () -> Unit) =
-    Column(Modifier.clip(RoundedCornerShape(50)).clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp)
-        .semantics { contentDescription = label }, verticalArrangement = Arrangement.Center) { SoftTag(text, tone) }
 
 /** The running boost, why it came, what it applies to, and the ones waiting. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,6 +104,12 @@ fun BoostSheet(vm: AppViewModel, onDismiss: () -> Unit) {
                 Text(stringResource(R.string.boost_title, a.boost.mult), style = SoftType.learn, color = c.warm)
                 Text(stringResource(R.string.boost_left, clock(a.endsAt - now), timeOfDay(a.endsAt)), style = SoftType.strong)
                 Muted(stringResource(source(a.boost.source)))
+                // Optional: more time for Sparks, at most Sparks.EXTEND_MAX_MIN minutes per boost (Boosts.canExtend).
+                val room = Sparks.EXTEND_MAX_MIN - a.boost.extended
+                Sparks.EXTEND.filter { Boosts.canExtend(s, now, it.first) }.forEach { (m, price) ->
+                    ShopRow(stringResource(R.string.boost_extend, m), stringResource(R.string.boost_extend_body, timeOfDay(a.endsAt + m * 60_000L), room),
+                        price, enabled = vm.sparks >= price) { vm.extendBoost(m) }
+                }
             } else Text(stringResource(R.string.boost_none), style = SoftType.heading)
             Muted(stringResource(R.string.boost_counts))
             if (s.waiting.isNotEmpty()) {
@@ -119,12 +121,12 @@ fun BoostSheet(vm: AppViewModel, onDismiss: () -> Unit) {
                 }
             }
             HorizontalDivider(color = c.line)
-            Muted(stringResource(R.string.boost_rules, Boosts.MAX_MULT, Boosts.MAX_WAITING))
+            Muted(stringResource(R.string.boost_rules, Boosts.MAX_MULT))
         }
     }
 }
 
-private fun source(s: String) = when (s) { "goal" -> R.string.boost_from_goal; "perfect" -> R.string.boost_from_perfect; else -> R.string.boost_from_offer }
+internal fun source(s: String) = when (s) { "goal" -> R.string.boost_from_goal; "perfect" -> R.string.boost_from_perfect; else -> R.string.boost_from_offer }
 
 /** 5, 10, 15, 20, 30 or 45 minutes, or a custom value from 5 to 60. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -158,7 +160,6 @@ fun GoalChooser(selected: Int, onPick: (Int) -> Unit) {
 @Composable
 fun SparksScreen(vm: AppViewModel, onBack: () -> Unit, startSession: (Boolean) -> Unit) {
     val c = LocalSoft.current
-    var note by remember { mutableStateOf<String?>(null) }
     LazyScreen(stringResource(R.string.sparks_title), onBack = onBack) {
         item {
             SoftCard {
@@ -166,12 +167,13 @@ fun SparksScreen(vm: AppViewModel, onBack: () -> Unit, startSession: (Boolean) -
                 Muted(stringResource(R.string.sparks_body))
             }
         }
+        item { BoostRow(vm) }
         item { BonusCard(vm, startSession) }
         item { SoftHeading(stringResource(R.string.sparks_shop)) }
         item {
             val freezes = vm.streakState.freezes
             ShopRow(stringResource(R.string.shop_freeze), stringResource(R.string.shop_freeze_body, freezes, StreakCalculator.MAX_FREEZES), Sparks.FREEZE,
-                enabled = vm.canBuyFreeze()) { note = if (vm.buyFreeze()) "ok" else null }
+                enabled = vm.canBuyFreeze()) { vm.buyFreeze() }
         }
         vm.bonusLevels().forEach { lv ->
             item {
@@ -218,26 +220,25 @@ fun BonusCard(vm: AppViewModel, startSession: (Boolean) -> Unit) {
     val open = vm.bonusLevels().isNotEmpty()
     SoftCard {
         SoftRow { SoftHeading(stringResource(R.string.bonus_title), Modifier.weight(1f)); SoftTag(stringResource(R.string.bonus_optional), Tone.GUIDE) }
-        Muted(stringResource(R.string.bonus_body, vm.bonusSeconds, Xp.BONUS_MAX, 15, Sparks.EXTRA_TIME.first()))
+        Muted(stringResource(R.string.bonus_body, vm.bonusSeconds, Xp.BONUS_MAX, 15, Sparks.EXTRA_TIME[0].second, Sparks.EXTRA_TIME[1].second))
         if (!open) Muted(stringResource(R.string.bonus_locked))
         else if (vm.bonusRunsToday >= Sparks.BONUS_RUNS_PER_DAY) Muted(stringResource(R.string.bonus_no_rewards))
-        val label = if (vm.bonusFree) stringResource(R.string.bonus_start_free) else stringResource(R.string.bonus_start_paid, Sparks.EXTRA_RUN)
-        SoftButton(label, { vm.startBonus(null, startSession) }, Modifier.fillMaxWidth(), enabled = open && (vm.bonusFree || vm.sparks >= Sparks.EXTRA_RUN))
+        SoftButton(stringResource(R.string.bonus_start_free), { vm.startBonus(null, startSession) }, Modifier.fillMaxWidth(), enabled = open)
     }
 }
 
-/** Above a bonus run: the time left. At 10 s left it stops and offers more time for Sparks, at most twice. */
+/** Above a bonus run: the time left. At 10 s left it stops and offers more time for Sparks, up to Sparks.EXTRA_TIME_MAX_S in all. */
 @Composable
 fun BonusTimer(vm: AppViewModel, onTimeUp: () -> Unit) {
     val c = LocalSoft.current
     var left by remember { mutableLongStateOf(vm.bonusSeconds * 1000L) }
-    var bought by remember { mutableIntStateOf(0) }
+    var added by remember { mutableIntStateOf(0) } // extra seconds bought in this run
     var offering by remember { mutableStateOf(false) }
     var declined by remember { mutableStateOf(false) }
     LaunchedEffect(offering) {
         while (!offering && left > 0) {
             delay(100); left -= 100
-            if (left <= 10_000 && !declined && bought < Sparks.EXTRA_TIME.size && vm.sparks >= Sparks.EXTRA_TIME[bought]) offering = true
+            if (left <= 10_000 && !declined && Sparks.extraTime(added).any { vm.sparks >= it.second }) offering = true
         }
         if (left <= 0) onTimeUp()
     }
@@ -247,13 +248,15 @@ fun BonusTimer(vm: AppViewModel, onTimeUp: () -> Unit) {
             Muted(stringResource(R.string.bonus_timer_note), Modifier.weight(1f))
         }
         if (offering) {
-            Text(stringResource(R.string.bonus_more_time, Sparks.EXTRA_TIME[bought]), style = SoftType.strong)
+            Text(stringResource(R.string.bonus_more_time), style = SoftType.strong)
             SoftRow {
                 QuietButton(stringResource(R.string.bonus_no_thanks), { declined = true; offering = false }, Modifier.weight(1f))
-                SoftButton(stringResource(R.string.bonus_buy_time, Sparks.EXTRA_TIME[bought]), {
-                    if (vm.buyBonusTime(bought)) { bought++; left += 30_000 }
-                    offering = false
-                }, Modifier.weight(1f))
+                Sparks.extraTime(added).filter { vm.sparks >= it.second }.forEach { (sec, price) ->
+                    SoftButton(stringResource(R.string.bonus_buy_time, sec, price), {
+                        if (vm.buyBonusTime(sec, added)) { added += sec; left += sec * 1000L }
+                        offering = false
+                    }, Modifier.weight(1f))
+                }
             }
         }
     }

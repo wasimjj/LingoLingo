@@ -1,0 +1,26 @@
+# Level 21: Telling a story. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.tout-a-coup", text: "tout à coup", pos: "expression", ipa: "tu.ta.ku", syllables: ["tou", "ta", "coup"], stress: 2, emoji: "⚡", examples: ["fr.s.tout-a-coup-quelqu-un-a-crie"]}
+- {id: "fr.v.sortir", text: "sortir", pos: "verb", ipa: "sɔʁ.tiʁ", syllables: ["sor", "tir"], stress: 1, emoji: "🚪", examples: ["fr.s.il-pleuvait-quand-j-ai-voulu-sortir"]}
+- {id: "fr.v.crier", text: "crier", pos: "verb", ipa: "kʁi.je", syllables: ["cri", "er"], stress: 1, emoji: "📣", examples: ["fr.s.tout-a-coup-quelqu-un-a-crie"]}
+- {id: "fr.v.traverser", text: "traverser", pos: "verb", ipa: "tʁa.vɛʁ.se", syllables: ["tra", "ver", "ser"], stress: 2, emoji: "🚸", examples: ["fr.s.je-traversais-la-rue-quand-mon-telephone-a-sonne"]}
+- {id: "fr.v.pendant-que", text: "pendant que", pos: "conjunction", ipa: "pɑ̃.dɑ̃.kə", syllables: ["pen", "dant", "que"], stress: 2, emoji: "⏳", examples: ["fr.s.pendant-que-je-dormais-il-a-neige"]}
+- {id: "fr.v.au-moment-ou", text: "au moment où", pos: "expression", ipa: "o.mɔ.mɑ̃.u", syllables: ["au", "mo", "ment", "où"], stress: 3, emoji: "⏱️", examples: ["fr.s.au-moment-ou-je-suis-arrive-le-train-partait"]}
+- {id: "fr.v.qu-est-ce-qui-s-est-passe", text: "qu'est-ce qui s'est passé", pos: "expression", ipa: "kɛs.ki.sɛ.pa.se", syllables: ["qu'est", "ce", "qui", "s'est", "pa", "ssé"], stress: 5, emoji: "❓", examples: ["fr.s.qu-est-ce-qui-s-est-passe"]}
+- {id: "fr.v.en-train-de", text: "en train de", pos: "expression", ipa: "ɑ̃.tʁɛ̃.də", syllables: ["en", "train", "de"], stress: 1, emoji: "🔄", examples: ["fr.s.j-etais-en-train-de-faire-la-cuisine-quand-tu-as-appele"]}
+- {id: "fr.v.faire-la-cuisine", text: "faire la cuisine", pos: "expression", ipa: "fɛʁ.la.kɥi.zin", syllables: ["faire", "la", "cui", "sine"], stress: 3, emoji: "🍳", examples: ["fr.s.j-etais-en-train-de-faire-la-cuisine-quand-tu-as-appele"]}
+- {id: "fr.v.la-vaisselle", text: "la vaisselle", pos: "noun", gender: "f", ipa: "la.vɛ.sɛl", syllables: ["la", "vai", "sselle"], stress: 2, emoji: "🍽️", examples: ["fr.s.il-est-en-train-de-faire-la-vaisselle"]}
+- {id: "fr.v.je-venais-de", text: "je venais de", pos: "expression", ipa: "ʒə.və.nɛ.də", syllables: ["je", "ve", "nais", "de"], stress: 2, emoji: "⏮️", examples: ["fr.s.je-venais-de-rentrer-quand-il-a-commence-a-pleuvoir"]}
+- {id: "fr.v.a-peine", text: "à peine", pos: "adverb", ipa: "a.pɛn", syllables: ["à", "peine"], stress: 1, emoji: "🤏", examples: ["fr.s.j-avais-a-peine-fini-mon-cafe"]}
+- {id: "fr.v.juste", text: "juste", pos: "adverb", ipa: "ʒyst", syllables: ["juste"], stress: 0, emoji: "☝️", examples: ["fr.s.elle-venait-juste-de-partir"]}
+- {id: "fr.v.au-debut", text: "au début", pos: "expression", ipa: "o.de.by", syllables: ["au", "dé", "but"], stress: 2, emoji: "🏁", examples: ["fr.s.au-debut-tout-allait-bien"]}
+- {id: "fr.v.puis", text: "puis", pos: "adverb", ipa: "pɥi", syllables: ["puis"], stress: 0, emoji: "➡️", examples: ["fr.s.puis-le-ciel-est-devenu-noir"]}
+- {id: "fr.v.finalement", text: "finalement", pos: "adverb", ipa: "fi.nal.mɑ̃", syllables: ["fi", "nale", "ment"], stress: 2, emoji: "🏁", examples: ["fr.s.finalement-on-est-rentres-a-pied"]}
+- {id: "fr.v.le-ciel", text: "le ciel", pos: "noun", gender: "m", ipa: "lə.sjɛl", syllables: ["le", "ciel"], stress: 1, emoji: "🌌", examples: ["fr.s.puis-le-ciel-est-devenu-noir"]}
+- {id: "fr.v.l-orage", text: "l'orage", pos: "noun", gender: "m", plural: "les orages", ipa: "lɔ.ʁaʒ", syllables: ["l'o", "rage"], stress: 1, emoji: "⛈️", examples: ["fr.s.il-y-avait-un-orage-et-j-avais-peur"]}
+- {id: "fr.v.la-peur", text: "la peur", pos: "noun", gender: "f", ipa: "la.pœʁ", syllables: ["la", "peur"], stress: 1, emoji: "😨", examples: ["fr.s.il-y-avait-un-orage-et-j-avais-peur"]}
+- {id: "fr.v.ah-bon", text: "ah bon", pos: "interjection", ipa: "a.bɔ̃", syllables: ["ah", "bon"], stress: 1, emoji: "😮", examples: ["fr.s.ah-bon-et-alors-qu-est-ce-que-tu-as-fait"]}
+- {id: "fr.v.et-alors", text: "et alors", pos: "expression", ipa: "e.a.lɔʁ", syllables: ["et", "a", "lors"], stress: 2, emoji: "👂", examples: ["fr.s.ah-bon-et-alors-qu-est-ce-que-tu-as-fait"]}
+- {id: "fr.v.quelle-histoire", text: "quelle histoire", pos: "expression", ipa: "kɛ.lis.twaʁ", syllables: ["que", "llis", "toire"], stress: 2, emoji: "😲", examples: ["fr.s.quelle-histoire-tu-as-eu-de-la-chance"]}
+- {id: "fr.v.la-chance", text: "la chance", pos: "noun", gender: "f", ipa: "la.ʃɑ̃s", syllables: ["la", "chance"], stress: 1, emoji: "🍀", examples: ["fr.s.quelle-histoire-tu-as-eu-de-la-chance"]}
+- {id: "fr.v.tu-plaisantes", text: "tu plaisantes", pos: "expression", ipa: "ty.plɛ.zɑ̃t", syllables: ["tu", "plai", "santes"], stress: 2, emoji: "😄", examples: ["fr.s.tu-plaisantes-tu-n-as-pas-eu-peur"]}
+- {id: "fr.v.heureusement", text: "heureusement", pos: "adverb", ipa: "œ.ʁøz.mɑ̃", syllables: ["heu", "reuse", "ment"], stress: 2, emoji: "😌", examples: ["fr.s.heureusement-personne-n-a-ete-blesse"]}

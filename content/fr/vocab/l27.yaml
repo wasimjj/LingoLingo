@@ -1,0 +1,25 @@
+# Level 27: Work and careers. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.souhaiter", text: "souhaiter", pos: "verb", ipa: "swɛ.te", syllables: ["sou", "hai", "ter"], stress: 2, emoji: "🌠", examples: ["fr.s.je-souhaite-que-tu-reussisses-ton-entretien"]}
+- {id: "fr.v.le-rapport", text: "le rapport", pos: "noun", gender: "m", plural: "les rapports", ipa: "lə.ʁa.pɔʁ", syllables: ["le", "ra", "pport"], stress: 2, emoji: "📄", examples: ["fr.s.mon-chef-veut-que-je-finisse-le-rapport-ce-soir"]}
+- {id: "fr.v.reussir", text: "réussir", pos: "verb", ipa: "ʁe.y.siʁ", syllables: ["ré", "u", "ssir"], stress: 2, emoji: "🏆", examples: ["fr.s.je-souhaite-que-tu-reussisses-ton-entretien"]}
+- {id: "fr.v.le-poste", text: "le poste", pos: "noun", gender: "m", ipa: "lə.pɔst", syllables: ["le", "poste"], stress: 1, emoji: "💼", examples: ["fr.s.elle-veut-que-je-prenne-le-poste"]}
+- {id: "fr.v.la-carriere", text: "la carrière", pos: "noun", gender: "f", ipa: "la.ka.ʁjɛʁ", syllables: ["la", "ca", "rrière"], stress: 2, emoji: "📈", examples: ["fr.s.mes-parents-veulent-que-je-change-de-carriere"]}
+- {id: "fr.v.la-promotion", text: "la promotion", pos: "noun", gender: "f", ipa: "la.pʁɔ.mo.sjɔ̃", syllables: ["la", "pro", "mo", "tion"], stress: 3, emoji: "⬆️", examples: ["fr.s.j-espere-avoir-une-promotion-cette-annee"]}
+- {id: "fr.v.content", text: "content", pos: "adjective", ipa: "kɔ̃.tɑ̃", syllables: ["con", "tent"], stress: 1, emoji: "😀", feminine: "contente", feminine_ipa: "kɔ̃.tɑ̃t", examples: ["fr.s.je-suis-content-que-tu-sois-la"]}
+- {id: "fr.v.etonner", text: "étonner", pos: "verb", ipa: "e.tɔ.ne", syllables: ["é", "to", "nner"], stress: 2, emoji: "😮", examples: ["fr.s.ca-m-etonne-qu-il-ne-soit-pas-venu"]}
+- {id: "fr.v.dommage", text: "dommage", pos: "noun", gender: "m", ipa: "dɔ.maʒ", syllables: ["do", "mmage"], stress: 1, emoji: "😕", examples: ["fr.s.c-est-dommage-que-tu-partes"]}
+- {id: "fr.v.regretter", text: "regretter", pos: "verb", ipa: "ʁə.ɡʁɛ.te", syllables: ["re", "gre", "tter"], stress: 2, emoji: "😔", examples: ["fr.s.je-regrette-que-tu-ne-puisses-pas-venir"]}
+- {id: "fr.v.le-depart", text: "le départ", pos: "noun", gender: "m", ipa: "lə.de.paʁ", syllables: ["le", "dé", "part"], stress: 2, emoji: "👋", examples: ["fr.s.tout-le-monde-est-triste-de-ton-depart"]}
+- {id: "fr.v.pouvoir", text: "pouvoir", pos: "verb", ipa: "pu.vwaʁ", syllables: ["pou", "voir"], stress: 1, emoji: "💪", examples: ["fr.s.je-regrette-que-tu-ne-puisses-pas-venir"]}
+- {id: "fr.v.veuillez", text: "veuillez", pos: "verb", ipa: "vœ.je", syllables: ["veu", "illez"], stress: 1, emoji: "📝", examples: ["fr.s.veuillez-trouver-ci-joint-mon-cv"]}
+- {id: "fr.v.ci-joint", text: "ci-joint", pos: "adjective", ipa: "si.ʒwɛ̃", syllables: ["ci", "joint"], stress: 1, emoji: "📎", examples: ["fr.s.veuillez-trouver-ci-joint-mon-cv"]}
+- {id: "fr.v.cordialement", text: "cordialement", pos: "adverb", ipa: "kɔʁ.dja.lə.mɑ̃", syllables: ["cor", "dia", "le", "ment"], stress: 3, emoji: "✉️", examples: ["fr.s.cordialement-sarah-martin"]}
+- {id: "fr.v.l-annonce", text: "l'annonce", pos: "noun", gender: "f", plural: "les annonces", ipa: "la.nɔ̃s", syllables: ["l'a", "nnonce"], stress: 1, emoji: "📢", examples: ["fr.s.je-vous-ecris-au-sujet-de-votre-annonce"]}
+- {id: "fr.v.la-candidature", text: "la candidature", pos: "noun", gender: "f", ipa: "la.kɑ̃.di.da.tyʁ", syllables: ["la", "can", "di", "da", "ture"], stress: 4, emoji: "📨", examples: ["fr.s.je-vous-envoie-ma-candidature-pour-le-poste-de-vendeur"]}
+- {id: "fr.v.le-salaire", text: "le salaire", pos: "noun", gender: "m", ipa: "lə.sa.lɛʁ", syllables: ["le", "sa", "laire"], stress: 2, emoji: "💶", examples: ["fr.s.quel-est-le-salaire-propose"]}
+- {id: "fr.v.motive", text: "motivé", pos: "adjective", ipa: "mɔ.ti.ve", syllables: ["mo", "ti", "vé"], stress: 2, emoji: "🔥", feminine: "motivée", feminine_ipa: "mɔ.ti.ve", examples: ["fr.s.je-suis-quelqu-un-de-tres-motive"]}
+- {id: "fr.v.le-point-fort", text: "le point fort", pos: "noun", gender: "m", ipa: "lə.pwɛ̃.fɔʁ", syllables: ["le", "point", "fort"], stress: 2, emoji: "💪", examples: ["fr.s.mon-point-fort-c-est-l-organisation"]}
+- {id: "fr.v.le-defaut", text: "le défaut", pos: "noun", gender: "m", plural: "les défauts", ipa: "lə.de.fo", syllables: ["le", "dé", "faut"], stress: 2, emoji: "🙈", examples: ["fr.s.mon-defaut-c-est-que-je-parle-trop"]}
+- {id: "fr.v.l-envie", text: "l'envie", pos: "noun", gender: "f", ipa: "lɑ̃.vi", syllables: ["l'en", "vie"], stress: 1, emoji: "✨", examples: ["fr.s.j-ai-envie-d-evoluer-dans-l-entreprise"]}
+- {id: "fr.v.evoluer", text: "évoluer", pos: "verb", ipa: "e.vɔ.lɥe", syllables: ["é", "vo", "luer"], stress: 2, emoji: "📈", examples: ["fr.s.j-ai-envie-d-evoluer-dans-l-entreprise"]}
+- {id: "fr.v.l-avenir", text: "l'avenir", pos: "noun", gender: "m", ipa: "la.və.niʁ", syllables: ["l'a", "ve", "nir"], stress: 2, emoji: "🔭", examples: ["fr.s.je-pense-souvent-a-mon-avenir"]}

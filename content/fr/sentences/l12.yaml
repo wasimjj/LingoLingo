@@ -1,0 +1,41 @@
+# Level 12 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.le-train-pour-lyon-est-annule, text: "Le train pour Lyon est annulé.", alt: ["Le train pour Lyon est annulé ?"]}
+- {id: fr.s.a-quelle-heure-part-le-prochain-train, text: "À quelle heure part le prochain train ?", alt: ["Le prochain train part à quelle heure ?", "A quelle heure part le prochain train ?"]}
+- {id: fr.s.le-prochain-part-a-onze-heures-trente-quai-quatre, text: "Le prochain part à onze heures trente, quai quatre.", alt: ["Le prochain part à 11 h 30, quai 4."]}
+- {id: fr.s.malheureusement-il-est-annule, text: "Malheureusement, il est annulé."}
+- {id: fr.s.mon-billet-est-valable-pour-ce-train, text: "Mon billet est valable pour ce train ?", alt: ["Est-ce que mon billet est valable pour ce train ?"]}
+- {id: fr.s.merci-pour-l-information, text: "Merci pour l'information.", alt: ["Merci beaucoup pour l'information."]}
+- {id: fr.s.le-train-est-annule-a-cause-d-une-greve, text: "Le train est annulé à cause d'une grève."}
+- {id: fr.s.il-y-a-un-probleme-technique, text: "Il y a un problème technique."}
+- {id: fr.s.j-ai-rate-ma-correspondance, text: "J'ai raté ma correspondance."}
+- {id: fr.s.je-suis-en-retard-parce-que-le-train-est-annule, text: "Je suis en retard parce que le train est annulé."}
+- {id: fr.s.j-ai-perdu-mon-portefeuille, text: "J'ai perdu mon portefeuille."}
+- {id: fr.s.on-m-a-vole-mon-portefeuille, text: "On m'a volé mon portefeuille."}
+- {id: fr.s.ou-est-le-commissariat, text: "Où est le commissariat ?", alt: ["Le commissariat est où ?"]}
+- {id: fr.s.je-voudrais-declarer-un-vol, text: "Je voudrais déclarer un vol."}
+- {id: fr.s.ou-et-quand-est-ce-que-c-est-arrive, text: "Où et quand est-ce que c'est arrivé ?"}
+- {id: fr.s.hier-soir-dans-le-metro, text: "Hier soir, dans le métro.", alt: ["Dans le métro, hier soir."]}
+- {id: fr.s.vers-dix-huit-heures, text: "Vers dix-huit heures.", alt: ["Vers 18 heures.", "Vers 18 h."]}
+- {id: fr.s.qu-est-ce-qu-il-y-a-dedans, text: "Qu'est-ce qu'il y a dedans ?"}
+- {id: fr.s.il-y-a-ma-carte-bancaire-et-mon-permis, text: "Il y a ma carte bancaire et mon permis."}
+- {id: fr.s.il-est-comment-votre-portefeuille, text: "Il est comment, votre portefeuille ?", alt: ["Comment est votre portefeuille ?"]}
+- {id: fr.s.c-est-un-petit-portefeuille-noir, text: "C'est un petit portefeuille noir."}
+- {id: fr.s.il-est-noir-en-cuir, text: "Il est noir, en cuir.", alt: ["Il est noir et en cuir."]}
+- {id: fr.s.dedans-il-y-a-ma-carte-d-identite, text: "Dedans, il y a ma carte d'identité.", alt: ["Il y a ma carte d'identité dedans."]}
+- {id: fr.s.j-ai-perdu-mon-passeport, text: "J'ai perdu mon passeport."}
+- {id: fr.s.c-est-un-vieux-sac-marron, text: "C'est un vieux sac marron."}
+- {id: fr.s.il-faut-bloquer-la-carte-tout-de-suite, text: "Il faut bloquer la carte tout de suite."}
+- {id: fr.s.vous-avez-fait-opposition-sur-votre-carte, text: "Vous avez fait opposition sur votre carte ?"}
+- {id: fr.s.j-ai-appele-ma-banque, text: "J'ai appelé ma banque.", alt: ["Oui, j'ai appelé ma banque."]}
+- {id: fr.s.non-pas-encore, text: "Non, pas encore.", alt: ["Pas encore."]}
+- {id: fr.s.on-vous-appelle-si-on-le-retrouve, text: "On vous appelle si on le retrouve."}
+- {id: fr.s.au-secours, text: "Au secours !"}
+- {id: fr.s.c-est-une-urgence, text: "C'est une urgence !", alt: ["C'est une urgence."]}
+- {id: fr.s.appelez-une-ambulance, text: "Appelez une ambulance !", alt: ["Appelez une ambulance, vite !"]}
+- {id: fr.s.appelez-la-police, text: "Appelez la police !"}
+- {id: fr.s.le-numero-des-pompiers-c-est-le-dix-huit, text: "Le numéro des pompiers, c'est le dix-huit.", alt: ["Le numéro des pompiers, c'est le 18."]}
+- {id: fr.s.il-est-tombe-dans-l-escalier, text: "Il est tombé dans l'escalier."}
+- {id: fr.s.elle-est-blessee, text: "Elle est blessée."}
+- {id: fr.s.ne-bougez-pas, text: "Ne bougez pas !", alt: ["Ne bougez pas."]}
+- {id: fr.s.restez-calme, text: "Restez calme.", alt: ["Restez calme !"]}
+- {id: fr.s.respirez-lentement, text: "Respirez lentement."}

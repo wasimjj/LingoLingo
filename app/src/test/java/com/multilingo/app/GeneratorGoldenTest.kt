@@ -33,7 +33,7 @@ class GeneratorGoldenTest {
         }
         val md = MessageDigest.getInstance("SHA-256")
         for (seed in 1..4) for (lesson in course.lessons.filter { LessonParts.teaches(it.kind) }) for (listening in listOf(true, false)) {
-            val o = GeneratorOptions(listening = listening)
+            val o = GeneratorOptions(listening = listening, crosswords = false)
             val gen = ExerciseGenerator(course, Random(seed), noRule)
             gen.forLesson(lesson, o).forEach { md.update(it.toString().toByteArray()) }
             val refs = lesson.words.indices.map { ItemRef(lesson.id, ItemKind.WORD, it) } + lesson.sentences.indices.map { ItemRef(lesson.id, ItemKind.SENTENCE, it) }

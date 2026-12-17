@@ -1,6 +1,7 @@
 """Records every scripted conversation line and everything lessons say, in the approved voices, and builds the app's voice assets.
 
     .tools/voice/.venv/Scripts/python tools/voice/record.py make [lang]     # VoxCPM2: one take per line, several if a take is rejected
+    .tools/voice/.venv/Scripts/python tools/voice/record.py phrase [lang]   # what is still missing, said inside a short phrase
     .tools/comfy_env/.venv/Scripts/python tools/voice/record.py pack [lang] # Opus files and manifests in app/src/main/assets/voices
 
 Who speaks comes from app/src/main/assets/character-roles.json, the voice from voices.json. A reference recording that is not exactly
@@ -27,7 +28,8 @@ LOG = TAKES / "log.json"
 ESPEAK = {"fr": "fr-fr", "es": "es", "de": "de"}
 # The same words, punctuated the way the engine says them properly. What the app shows does not change.
 SPOKEN = {("david", "Parfait. On commence !"): "Parfait, on commence !"}
-SEEDS = tuple(range(7, 13)) + tuple(range(20, 28))
+SEEDS = tuple(range(7, 13)) + tuple(range(20, 28)) + tuple(range(30, 34))
+EXCLAIM = 30  # from this seed on, a word or tile still without a good take is said with "!" instead of "."
 
 
 def locked():
@@ -42,7 +44,14 @@ def tokens(sentence):
 
 
 def content():
-    return json.loads((ROOT / "content-packs" / "build" / f"{LANG}-en-s01.json").read_text(encoding="utf-8"))
+    """Every stage pack of the course, merged: levels in order, vocabulary, sentences and scenarios together."""
+    out = {"levels": [], "vocab": {}, "sentences": {}, "scenarios": {}, "episodes": {}}
+    for f in sorted((ROOT / "content-packs" / "build").glob(f"{LANG}-en-s[0-9][0-9].json")):
+        p = json.loads(f.read_text(encoding="utf-8"))
+        out["levels"] += p["levels"]
+        for k in ("vocab", "sentences", "scenarios", "episodes"):
+            out[k].update(p.get(k, {}))
+    return out
 
 
 def narration():
@@ -96,6 +105,10 @@ def wanted():
         for who in {t["by"] for t in sc["turns"]}:
             if c := roles.get(sid, {}).get(who):
                 out.update({(c, x): "line" for x in sc.get("retry", [])})
+    for eid, ep in pack["episodes"].items():  # Kami Newsroom: the cast says its lines and outros
+        for t in ep["lines"] + list(ep["outro"].values()):
+            if c := roles.get(eid, {}).get(t["by"]):
+                out[(c, t["say"])] = "line"
     for t, (c, kind) in narration().items():
         out.setdefault((c, t), kind)
     return sorted((c, t, k) for (c, t), k in out.items())
@@ -115,7 +128,7 @@ def name(c, text):
 def phones(text):
     # How speech recognition writes prices, times and weights.
     for a, b in ((r"(\d+)[,.](\d\d)\s*(?:€|euros?)", r"\1 euros \2"), (r"(\d+)\s*€", r"\1 euros"), (r"(\d+)\s*h\s*(\d\d)", r"\1 heures \2"), (r"(\d+)\s*h\b", r"\1 heures"),
-                 (r"\b1\s*kg\b", "un kilo"), (r"(\d+)\s*kg\b", r"\1 kilos")):
+                 (r"\b1\s*kg\b", "un kilo"), (r"(\d+)\s*kg\b", r"\1 kilos"), (r"(?i)\bwifi\b", "wi-fi")):  # espeak reads "wifi" as English
         text = re.sub(a, b, text)
     p = subprocess.run(["C:/Program Files/eSpeak NG/espeak-ng", "-q", "--ipa", "-v", ESPEAK[LANG], text], capture_output=True).stdout.decode("utf-8", "replace")
     return re.sub(r"\([a-z-]+\)|[\sˈˌː‿\u0361.-]+", "", p)
@@ -215,6 +228,11 @@ def assess(f, c, text, kind, judge, ear, refs):
     return x
 
 
+def accepted(e):
+    """What pack keeps: no doubt, or only the phoneme check doubts what recognition heard exactly. make and phrase leave it alone."""
+    return not e["rejected"] or (e["rejected"] == ["sounds"] and e.get("per") == 0)
+
+
 def make():
     """Rounds: the speaking model makes takes of everything still missing, then leaves the GPU to the checks. May be interrupted and started again."""
     import gc
@@ -229,7 +247,7 @@ def make():
     for n, s in enumerate(SEEDS):
         def open_(c, t, k):
             e = log.get(name(c, t))
-            return e is None or e["rejected"] or (s < THREE and len(e.get("tried", [])) < SEVERAL[k])
+            return e is None or not accepted(e) or (s < THREE and len(e.get("tried", [])) < SEVERAL[k])
         todo = [(c, t, k) for c, t, k in everything if open_(c, t, k) and s not in log.get(name(c, t), {}).get("tried", [])]
         if not todo:
             continue
@@ -241,7 +259,10 @@ def make():
             if not f.exists():
                 bench.seed(s)
                 ref = str(ROOT / VOICES[c]["reference"])
-                w = np.asarray(m.generate(text=" ".join([spoken(c, text, kind)] * (3 if s >= THREE and kind in ("word", "tile") else 1)), prompt_wav_path=ref, prompt_text=DEMO, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10), dtype=np.float32).squeeze()
+                said = spoken(c, text, kind)
+                if s >= EXCLAIM and kind in ("word", "tile"):
+                    said = said.rstrip(".") + " !"
+                w = np.asarray(m.generate(text=" ".join([said] * (3 if s >= THREE and kind in ("word", "tile") else 1)), prompt_wav_path=ref, prompt_text=DEMO, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10), dtype=np.float32).squeeze()
                 sf.write(f, w, sr)
         print("round", s, "made", len(todo), flush=True)
         del m
@@ -268,6 +289,53 @@ def make():
     print("DONE", len(log), [(v["character"], v["kind"], v["text"], v["rejected"], v.get("heard"), v.get("sounds")) for v in log.values() if v["rejected"]], flush=True)
 
 
+PHRASE_SEEDS = tuple(range(40, 48))
+
+
+def phrase():
+    """For what still has no good take: the text said inside "Alors. … Merci." and the middle cut out at its pauses, so it is
+    neither the first nor the last thing the engine says (where words were misheard or cut off). A line is retried as it is."""
+    import gc
+    import numpy as np
+    import soundfile as sf
+    import torch
+    locked()
+    log = json.loads(LOG.read_text(encoding="utf-8"))
+    for s in PHRASE_SEEDS:
+        todo = [(c, t, k) for c, t, k in wanted() if not accepted(log.get(name(c, t), {"rejected": ["not made"]}))]
+        print("seed", s, "open", len(todo), flush=True)
+        if not todo:
+            break
+        from voxcpm import VoxCPM
+        m = VoxCPM.from_pretrained(bench.local("voxcpm"), load_denoiser=False, optimize=False)
+        for c, text, kind in todo:
+            f = TAKES / f"{name(c, text)}-p{s}.wav"
+            bench.seed(s)
+            ref = str(ROOT / VOICES[c]["reference"])
+            said = spoken(c, text, kind) if kind == "line" else f"Alors. {spoken(c, text, kind)} Merci."
+            w = np.asarray(m.generate(text=said, prompt_wav_path=ref, prompt_text=DEMO, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10), dtype=np.float32).squeeze()
+            sf.write(f, w, m.tts_model.sample_rate)
+        del m
+        gc.collect(); torch.cuda.empty_cache()
+        from judge import Judge
+        from phonemes import Ear
+        judge, ear = Judge(gpu=True), Ear()
+        refs = {c: judge(ROOT / v["reference"], DEMO, detect=False) for c, v in VOICES.items()}
+        for c, text, kind in todo:
+            f = TAKES / f"{name(c, text)}-p{s}.wav"
+            parts = [f] if kind == "line" else thirds(f)[1:2]  # the middle of exactly three stretches, or nothing
+            for g in parts:
+                x = assess(g, c, text, kind, judge, ear, refs)
+                old = log[name(c, text)]
+                if not x["rejected"] or (x["rejected"] == ["sounds"] and x.get("per") == 0) or rank(x) > rank(old):
+                    log[name(c, text)] = {**old, **x, "tried": old.get("tried", []) + [f"p{s}"]}
+        LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
+        del judge, ear
+        gc.collect(); torch.cuda.empty_cache()
+    print("DONE", [(v["character"], v["kind"], v["text"], v["rejected"], v.get("heard")) for v in log.values() if v["rejected"]
+                   and not (v["rejected"] == ["sounds"] and v.get("per") == 0)], flush=True)
+
+
 def pack():
     from page import opus
     locked()
@@ -283,7 +351,7 @@ def pack():
     for c, text, _ in wanted():
         e = log.get(name(c, text), {"rejected": ["not made"]})
         # Speech recognition heard exactly the right sounds and only the phoneme check doubts it: kept, and listed as weak.
-        if e["rejected"] and not (e["rejected"] == ["sounds"] and e.get("per") == 0):
+        if not accepted(e):
             missing.append((c, text, e["rejected"]))
         else:
             put(c, text, TAKES / e["take"])
@@ -310,4 +378,4 @@ def pack():
 
 
 if __name__ == "__main__":
-    {"make": make, "pack": pack}[sys.argv[1]]()
+    {"make": make, "phrase": phrase, "pack": pack}[sys.argv[1]]()

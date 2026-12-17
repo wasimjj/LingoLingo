@@ -1,0 +1,43 @@
+id: fr.l37
+ordinal: 37
+stage: 4
+cefr: B2.2
+units:
+  - id: fr.l37.u1
+    grammar: [fr.g.concession]
+    lessons:
+      - {id: fr.l37.u1.k1, kind: learn, vocab: [fr.v.malgre, fr.v.pourtant, fr.v.embaucher],
+         sentences: [fr.s.malgre-tout-on-reste-optimistes, fr.s.malgre-la-crise-l-entreprise-a-embauche, fr.s.il-a-beaucoup-travaille-pourtant-il-a-echoue]}
+      - {id: fr.l37.u1.k2, kind: learn, vocab: [fr.v.la-crise, fr.v.echouer, fr.v.le-chiffre-d-affaires],
+         sentences: [fr.s.le-chiffre-d-affaires-a-augmente-malgre-la-crise, fr.s.on-a-embauche-trois-personnes, fr.s.pourtant-les-ventes-ont-baisse]}
+      - {id: fr.l37.u1.k3, kind: listening}
+      - {id: fr.l37.u1.k4, kind: checkpoint}
+  - id: fr.l37.u2
+    grammar: [fr.g.contrast]
+    lessons:
+      - {id: fr.l37.u2.k1, kind: learn, vocab: [fr.v.alors-que, fr.v.tandis-que, fr.v.quand-meme],
+         sentences: [fr.s.il-est-parti-alors-que-la-reunion-n-etait-pas-finie, fr.s.moi-je-travaille-le-soir-tandis-que-lui-travaille-le-matin, fr.s.c-est-cher-mais-je-l-achete-quand-meme]}
+      - {id: fr.l37.u2.k2, kind: learn, vocab: [fr.v.le-concurrent, fr.v.baisser, fr.v.la-part-de-marche],
+         sentences: [fr.s.nos-concurrents-ont-baisse-leurs-prix, fr.s.on-a-perdu-des-parts-de-marche]}
+      - {id: fr.l37.u2.k3, kind: speaking, sentences: [fr.s.moi-je-travaille-le-soir-tandis-que-lui-travaille-le-matin, fr.s.il-est-parti-alors-que-la-reunion-n-etait-pas-finie, fr.s.le-chiffre-d-affaires-a-augmente-malgre-la-crise, fr.s.il-a-beaucoup-travaille-pourtant-il-a-echoue]}
+      - {id: fr.l37.u2.k4, kind: checkpoint}
+  - id: fr.l37.u3
+    grammar: [fr.g.negotiating]
+    lessons:
+      - {id: fr.l37.u3.k1, kind: learn, vocab: [fr.v.le-compromis, fr.v.la-remise, fr.v.negocier],
+         sentences: [fr.s.on-pourrait-trouver-un-compromis, fr.s.vous-pouvez-nous-faire-une-remise, fr.s.il-faut-negocier-le-prix]}
+      - {id: fr.l37.u3.k2, kind: learn, vocab: [fr.v.qu-en-pensez-vous, fr.v.l-offre, fr.v.le-devis],
+         sentences: [fr.s.voici-notre-offre-qu-en-pensez-vous, fr.s.je-vous-envoie-le-devis-demain, fr.s.c-est-notre-derniere-offre]}
+      - {id: fr.l37.u3.k3, kind: review}
+      - {id: fr.l37.u3.k4, kind: checkpoint}
+  - id: fr.l37.u4
+    grammar: [fr.g.figures]
+    lessons:
+      - {id: fr.l37.u4.k1, kind: learn, vocab: [fr.v.le-bilan, fr.v.en-hausse, fr.v.en-baisse],
+         sentences: [fr.s.le-bilan-de-l-annee-est-positif, fr.s.les-ventes-sont-en-hausse-de-dix-pour-cent, fr.s.les-depenses-sont-en-baisse]}
+      - {id: fr.l37.u4.k2, kind: learn, vocab: [fr.v.par-rapport-a, fr.v.l-objectif, fr.v.atteindre],
+         sentences: [fr.s.c-est-mieux-par-rapport-a-l-annee-derniere, fr.s.on-a-atteint-notre-objectif, fr.s.quel-est-l-objectif-pour-l-annee-prochaine]}
+      - {id: fr.l37.u4.k3, kind: speaking, sentences: [fr.s.quel-est-l-objectif-pour-l-annee-prochaine, fr.s.les-ventes-sont-en-hausse-de-dix-pour-cent, fr.s.c-est-mieux-par-rapport-a-l-annee-derniere, fr.s.voici-notre-offre-qu-en-pensez-vous]}
+      - {id: fr.l37.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

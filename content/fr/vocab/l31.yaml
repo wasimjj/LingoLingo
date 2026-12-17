@@ -1,0 +1,25 @@
+# Level 31: Society. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.douter", text: "douter", pos: "verb", ipa: "du.te", syllables: ["dou", "ter"], stress: 1, emoji: "🤨", examples: ["fr.s.je-doute-qu-il-ait-raison"]}
+- {id: "fr.v.la-societe", text: "la société", pos: "noun", gender: "f", ipa: "la.sɔ.sje.te", syllables: ["la", "so", "cié", "té"], stress: 3, emoji: "🏙️", examples: ["fr.s.la-societe-a-besoin-de-changement"]}
+- {id: "fr.v.le-changement", text: "le changement", pos: "noun", gender: "m", plural: "les changements", ipa: "lə.ʃɑ̃ʒ.mɑ̃", syllables: ["le", "change", "ment"], stress: 2, emoji: "🔄", examples: ["fr.s.la-societe-a-besoin-de-changement"]}
+- {id: "fr.v.la-raison", text: "la raison", pos: "noun", gender: "f", ipa: "la.ʁɛ.zɔ̃", syllables: ["la", "rai", "son"], stress: 2, emoji: "✅", examples: ["fr.s.je-doute-qu-il-ait-raison"]}
+- {id: "fr.v.certain", text: "certain", pos: "adjective", ipa: "sɛʁ.tɛ̃", syllables: ["cer", "tain"], stress: 1, emoji: "💯", feminine: "certaine", feminine_ipa: "sɛʁ.tɛn", examples: ["fr.s.je-ne-suis-pas-certain-qu-il-comprenne"]}
+- {id: "fr.v.le-resultat", text: "le résultat", pos: "noun", gender: "m", plural: "les résultats", ipa: "lə.ʁe.zyl.ta", syllables: ["le", "ré", "sul", "tat"], stress: 3, emoji: "📊", examples: ["fr.s.il-n-est-pas-sur-que-le-resultat-soit-bon"]}
+- {id: "fr.v.bien-que", text: "bien que", pos: "conjunction", ipa: "bjɛ̃.kə", syllables: ["bien", "que"], stress: 1, emoji: "↔️", examples: ["fr.s.bien-que-ce-soit-difficile-on-continue-a-lutter"]}
+- {id: "fr.v.meme-si", text: "même si", pos: "conjunction", ipa: "mɛm.si", syllables: ["même", "si"], stress: 1, emoji: "💪", examples: ["fr.s.meme-si-c-est-difficile-il-faut-essayer"]}
+- {id: "fr.v.le-chomage", text: "le chômage", pos: "noun", gender: "m", ipa: "lə.ʃo.maʒ", syllables: ["le", "chô", "mage"], stress: 2, emoji: "📉", examples: ["fr.s.le-chomage-a-baisse-cette-annee"]}
+- {id: "fr.v.l-egalite", text: "l'égalité", pos: "noun", gender: "f", ipa: "le.ɡa.li.te", syllables: ["l'é", "ga", "li", "té"], stress: 3, emoji: "⚖️", examples: ["fr.s.il-faut-lutter-pour-l-egalite"]}
+- {id: "fr.v.injuste", text: "injuste", pos: "adjective", ipa: "ɛ̃.ʒyst", syllables: ["in", "juste"], stress: 1, emoji: "😠", examples: ["fr.s.c-est-injuste-que-les-femmes-gagnent-moins"]}
+- {id: "fr.v.lutter", text: "lutter", pos: "verb", ipa: "ly.te", syllables: ["lu", "tter"], stress: 1, emoji: "✊", examples: ["fr.s.il-faut-lutter-pour-l-egalite"]}
+- {id: "fr.v.d-un-cote", text: "d'un côté", pos: "expression", ipa: "dœ̃.ko.te", syllables: ["d'un", "cô", "té"], stress: 2, emoji: "⬅️", examples: ["fr.s.d-un-cote-c-est-pratique-de-l-autre-c-est-cher"]}
+- {id: "fr.v.par-contre", text: "par contre", pos: "expression", ipa: "paʁ.kɔ̃tʁ", syllables: ["par", "contre"], stress: 1, emoji: "↩️", examples: ["fr.s.par-contre-il-y-a-un-gros-inconvenient"]}
+- {id: "fr.v.l-avantage", text: "l'avantage", pos: "noun", gender: "m", plural: "les avantages", ipa: "la.vɑ̃.taʒ", syllables: ["l'a", "van", "tage"], stress: 2, emoji: "➕", examples: ["fr.s.le-principal-avantage-c-est-le-prix"]}
+- {id: "fr.v.l-inconvenient", text: "l'inconvénient", pos: "noun", gender: "m", plural: "les inconvénients", ipa: "lɛ̃.kɔ̃.ve.njɑ̃", syllables: ["l'in", "con", "vé", "nient"], stress: 3, emoji: "➖", examples: ["fr.s.par-contre-il-y-a-un-gros-inconvenient"]}
+- {id: "fr.v.il-est-vrai-que", text: "il est vrai que", pos: "expression", ipa: "i.lɛ.vʁɛ.kə", syllables: ["i", "lest", "vrai", "que"], stress: 2, emoji: "☑️", examples: ["fr.s.il-est-vrai-que-c-est-rapide-mais-c-est-cher"]}
+- {id: "fr.v.le-debat", text: "le débat", pos: "noun", gender: "m", ipa: "lə.de.ba", syllables: ["le", "dé", "bat"], stress: 2, emoji: "🗣️", examples: ["fr.s.le-debat-etait-tres-interessant"]}
+- {id: "fr.v.l-association", text: "l'association", pos: "noun", gender: "f", plural: "les associations", ipa: "la.sɔ.sja.sjɔ̃", syllables: ["l'a", "sso", "cia", "tion"], stress: 3, emoji: "🤝", examples: ["fr.s.je-suis-benevole-dans-une-association"]}
+- {id: "fr.v.benevole", text: "bénévole", pos: "noun", gender: "mf", plural: "bénévoles", ipa: "be.ne.vɔl", syllables: ["bé", "né", "vole"], stress: 2, emoji: "🙋", examples: ["fr.s.je-suis-benevole-dans-une-association"]}
+- {id: "fr.v.s-engager", text: "s'engager", pos: "verb", ipa: "sɑ̃.ɡa.ʒe", syllables: ["s'en", "ga", "ger"], stress: 2, emoji: "✊", examples: ["fr.s.elle-s-engage-pour-l-environnement"]}
+- {id: "fr.v.ca-vaut-la-peine", text: "ça vaut la peine", pos: "expression", ipa: "sa.vo.la.pɛn", syllables: ["ça", "vaut", "la", "peine"], stress: 3, emoji: "💎", examples: ["fr.s.ca-vaut-la-peine-d-aider-les-autres"]}
+- {id: "fr.v.les-sans-abri", text: "les sans-abri", pos: "noun", gender: "m", ipa: "le.sɑ̃.za.bʁi", syllables: ["les", "san", "za", "bri"], stress: 3, emoji: "🏚️", examples: ["fr.s.on-distribue-des-repas-aux-sans-abri"]}
+- {id: "fr.v.solidaire", text: "solidaire", pos: "adjective", plural: "solidaires", ipa: "sɔ.li.dɛʁ", syllables: ["so", "li", "daire"], stress: 2, emoji: "🫶", examples: ["fr.s.les-gens-du-quartier-sont-tres-solidaires"]}

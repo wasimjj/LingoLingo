@@ -1,0 +1,147 @@
+# English overlay for level 27. Drafted by AI: not yet reviewed.
+fr.l27:
+  title: "Work and careers"
+  description: "Say what others want you to do, react with feelings, write a formal email and talk about yourself in an interview."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what someone wants or wishes, with the subjunctive"}
+    - {id: g2, review: draft_ai, text: "React to news with feelings (content que, dommage que)"}
+    - {id: g3, review: draft_ai, text: "Write a short formal email and present yourself in an interview"}
+fr.l27.u1:
+  title: "My boss wants me to…"
+  description: "vouloir que, souhaiter que + subjunctive."
+  tip: "Different people? vouloir que + subjunctive: je veux que tu viennes. Same person? infinitive: je veux venir."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what someone wants you to do"}
+    - {id: g2, review: draft_ai, text: "Talk about your job and career"}
+fr.l27.u1.k1: {title: "The report"}
+fr.l27.u1.k2: {title: "A new job"}
+fr.l27.u1.k3: {title: "Listen: what does the boss want?"}
+fr.l27.u1.k4: {title: "Checkpoint"}
+fr.l27.u2:
+  title: "I'm glad you're here"
+  description: "Feelings + que + subjunctive."
+  tip: "Je suis content que tu sois là. C'est dommage que tu partes. The feeling is in the first part, the subjunctive in the second."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say you're glad"}
+    - {id: g2, review: draft_ai, text: "sorry or surprised about something"}
+    - {id: g3, review: draft_ai, text: "Say goodbye to a colleague"}
+fr.l27.u2.k1: {title: "What a pity!"}
+fr.l27.u2.k2: {title: "Your leaving party"}
+fr.l27.u2.k3: {title: "Glad or sorry?"}
+fr.l27.u2.k4: {title: "Checkpoint"}
+fr.l27.u3:
+  title: "A formal email"
+  description: "Writing to a company."
+  tip: "Start with Madame, Monsieur, end with Cordialement. Use vous and the conditionnel to be polite."
+  goals:
+    - {id: g1, review: draft_ai, text: "Write a short email to apply for a job"}
+    - {id: g2, review: draft_ai, text: "Ask about the salary politely"}
+fr.l27.u3.k1: {title: "Please find attached"}
+fr.l27.u3.k2: {title: "The job advert"}
+fr.l27.u3.k3: {title: "Review"}
+fr.l27.u3.k4: {title: "Checkpoint"}
+fr.l27.u4:
+  title: "Tell me about yourself"
+  description: "Presenting yourself in an interview."
+  tip: "Je suis quelqu'un de + adjective = I am a … person. Mon point fort, c'est… = My strength is…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe your strengths and weaknesses"}
+    - {id: g2, review: draft_ai, text: "Say where you see yourself in the future"}
+fr.l27.u4.k1: {title: "My strengths"}
+fr.l27.u4.k2: {title: "In five years"}
+fr.l27.u4.k3: {title: "The interview"}
+fr.l27.u4.k4: {title: "Checkpoint"}
+
+fr.s.mon-chef-veut-que-je-finisse-le-rapport-ce-soir: {tr: "My boss wants me to finish the report tonight."}
+fr.s.je-souhaite-que-tu-reussisses-ton-entretien: {tr: "I hope you do well in your interview.", alt: ["I wish you success in your interview."]}
+fr.s.je-voudrais-que-vous-lisiez-ce-rapport: {tr: "I'd like you to read this report."}
+fr.s.elle-veut-que-je-prenne-le-poste: {tr: "She wants me to take the job."}
+fr.s.mes-parents-veulent-que-je-change-de-carriere: {tr: "My parents want me to change careers."}
+fr.s.j-espere-avoir-une-promotion-cette-annee: {tr: "I hope to get a promotion this year."}
+fr.s.je-suis-content-que-tu-sois-la: {tr: "I'm glad you're here."}
+fr.s.ca-m-etonne-qu-il-ne-soit-pas-venu: {tr: "I'm surprised he didn't come."}
+fr.s.c-est-dommage-que-tu-partes: {tr: "It's a shame you're leaving.", alt: ["It's a pity you're leaving."]}
+fr.s.je-regrette-que-tu-ne-puisses-pas-venir: {tr: "I'm sorry you can't come."}
+fr.s.j-ai-peur-qu-il-soit-en-retard: {tr: "I'm afraid he'll be late."}
+fr.s.tout-le-monde-est-triste-de-ton-depart: {tr: "Everyone is sad that you're leaving."}
+fr.s.veuillez-trouver-ci-joint-mon-cv: {tr: "Please find my CV attached.", alt: ["Please find attached my CV."]}
+fr.s.je-reste-a-votre-disposition: {tr: "I remain at your disposal.", alt: ["Please let me know if you have any questions."]}
+fr.s.cordialement-sarah-martin: {tr: "Kind regards, Sarah Martin.", alt: ["Best regards, Sarah Martin."]}
+fr.s.je-vous-ecris-au-sujet-de-votre-annonce: {tr: "I am writing about your advert.", alt: ["I'm writing regarding your job ad."]}
+fr.s.je-vous-envoie-ma-candidature-pour-le-poste-de-vendeur: {tr: "I'm sending you my application for the sales job."}
+fr.s.quel-est-le-salaire-propose: {tr: "What is the salary?", alt: ["What salary are you offering?"]}
+fr.s.je-suis-quelqu-un-de-tres-motive: {tr: "I'm a very motivated person."}
+fr.s.mon-point-fort-c-est-l-organisation: {tr: "My strength is organisation."}
+fr.s.mon-defaut-c-est-que-je-parle-trop: {tr: "My weakness is that I talk too much."}
+fr.s.j-ai-envie-d-evoluer-dans-l-entreprise: {tr: "I'd like to move up in the company."}
+fr.s.comment-vous-voyez-vous-dans-cinq-ans: {tr: "Where do you see yourself in five years?"}
+fr.s.je-pense-souvent-a-mon-avenir: {tr: "I often think about my future."}
+fr.g.subjunctive-wishes:
+  title: "Wanting someone to do something"
+  summary: "Mon chef veut que je finisse le rapport."
+  body: |
+    After **vouloir que, souhaiter que, préférer que, aimer que**, the second verb is in the **subjunctive**:
+
+    - *Mon chef **veut que** je **finisse** le rapport.*
+    - *Je **souhaite que** tu **réussisses**.*
+    - *Mes parents **veulent que** je **change** de carrière.*
+
+    -ir verbs like *finir* add **-iss-**: *que je finisse, que tu réussisses*. *prendre* → *que je prenne*.
+fr.v.souhaiter: {gloss: ["to wish", "to hope"]}
+fr.v.le-rapport: {gloss: ["the report"]}
+fr.v.reussir: {gloss: ["to succeed", "to pass"]}
+fr.v.le-poste: {gloss: ["the job", "the position"]}
+fr.v.la-carriere: {gloss: ["the career"]}
+fr.v.la-promotion: {gloss: ["the promotion"]}
+fr.g.subjunctive-feelings:
+  title: "Feelings + subjunctive"
+  summary: "Je suis content que tu sois là. C'est dommage que tu partes."
+  body: |
+    After a feeling + **que**, use the subjunctive:
+
+    | | |
+    |---|---|
+    | *Je suis **content que** tu **sois** là.* | glad |
+    | *C'est **dommage que** tu **partes**.* | a pity |
+    | *Ça m'**étonne qu'**il ne **soit** pas venu.* | surprised |
+    | *J'ai **peur qu'**il **soit** en retard.* | afraid |
+    | *Je **regrette que** tu ne **puisses** pas venir.* | sorry |
+fr.v.content: {gloss: ["glad", "happy", "pleased"]}
+fr.v.etonner: {gloss: ["to surprise"]}
+fr.v.dommage: {gloss: ["a pity", "a shame"], note: "c'est dommage = it's a pity"}
+fr.v.regretter: {gloss: ["to be sorry", "to regret", "to miss"]}
+fr.v.le-depart: {gloss: ["the departure", "leaving"]}
+fr.v.pouvoir: {gloss: ["to be able to", "can"]}
+fr.g.formal-email:
+  title: "Writing a formal email"
+  summary: "Madame, Monsieur… Veuillez trouver ci-joint… Cordialement."
+  body: |
+    | | |
+    |---|---|
+    | **Madame, Monsieur,** | Dear Sir or Madam, |
+    | **Je vous écris au sujet de** votre annonce. | I am writing about… |
+    | **Veuillez trouver ci-joint** mon CV. | Please find attached… |
+    | **Je reste à votre disposition.** | I am available for any questions. |
+    | **Cordialement,** | Kind regards, |
+
+    **Veuillez** + verb is a very polite "please" in writing.
+fr.v.veuillez: {gloss: ["please"], note: "veuillez + verb = please (formal, written)"}
+fr.v.ci-joint: {gloss: ["attached", "enclosed"]}
+fr.v.cordialement: {gloss: ["kind regards", "best regards"]}
+fr.v.l-annonce: {gloss: ["the advert", "the ad", "the job ad"]}
+fr.v.la-candidature: {gloss: ["the application"]}
+fr.v.le-salaire: {gloss: ["the salary", "the pay"]}
+fr.g.interview:
+  title: "Talking about yourself in an interview"
+  summary: "Je suis quelqu'un de motivé. Mon point fort, c'est l'organisation."
+  body: |
+    - **Je suis quelqu'un de** + adjective (masculine form): *quelqu'un **de** très motivé*.
+    - **Mon point fort, c'est…** / **Mon défaut, c'est que…**
+    - **J'ai envie de** + verb: *J'ai envie d'évoluer.* — I'd like to…
+    - **Comment vous voyez-vous dans cinq ans ?** — Where do you see yourself in five years?
+fr.v.motive: {gloss: ["motivated"]}
+fr.v.le-point-fort: {gloss: ["the strong point", "the strength"]}
+fr.v.le-defaut: {gloss: ["the weakness", "the flaw", "the fault"]}
+fr.v.l-envie: {gloss: ["the wish", "the desire"], note: "avoir envie de = to want to, to feel like"}
+fr.v.evoluer: {gloss: ["to progress", "to develop", "to move up"]}
+fr.v.l-avenir: {gloss: ["the future"]}

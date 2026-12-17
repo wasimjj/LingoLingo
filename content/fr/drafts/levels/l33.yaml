@@ -1,0 +1,182 @@
+# Level 33 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 33
+cefr: B2.1
+stage: 4
+title: Regrets
+description: Say what you should or could have done, imagine a different past, apologise and look back on your choices.
+goals:
+  - Say what you should have done with the conditionnel passé
+  - Imagine a different past with si + plus-que-parfait
+  - Apologise, forgive and look back on a decision
+units:
+  - title: I should have…
+    description: j'aurais dû, j'aurais pu.
+    tip: 'j''aurais dû + infinitive = I should have. j''aurais pu + infinitive = I could have.'
+    goals: [Say what you should have done, Say what you missed]
+    grammar:
+      id: fr.g.conditionnel-passe
+      title: "Should have, could have"
+      summary: J'aurais dû partir plus tôt. J'aurais pu accepter.
+      body: |
+        The **conditionnel passé** = *avoir / être* in the conditionnel + past participle.
+
+        | | |
+        |---|---|
+        | *J'**aurais dû** partir plus tôt.* | I should have left earlier. |
+        | *Tu **aurais dû** me prévenir !* | You should have told me! |
+        | *J'**aurais pu** accepter ce poste.* | I could have taken that job. |
+        | *Il **aurait pu** nous aider.* | He could have helped us. |
+    lessons:
+      - title: I should have left earlier
+        vocab:
+          - [j'aurais dû, expression, ʒɔ.ʁɛ.dy, j'au-rais-dû, "😩", ["I should have"], zho-reh DEW]
+          - [se tromper, verb, sə.tʁɔ̃.pe, se-trom-per, "🙃", [to be wrong, to make a mistake], suh trohm-PAY]
+          - [prévoir, verb, pʁe.vwaʁ, pré-voir, "🗓️", [to plan, to expect, to foresee], pray-VWAR, {ex: prévu}]
+        sentences:
+          - ["J'aurais dû partir plus tôt.", "I should have left earlier.", []]
+          - ["Je me suis trompé de route.", "I took the wrong road.", [], ["Je me suis trompée de route."]]
+          - ["Je n'avais pas prévu ça.", "I hadn't planned for that.", ["I didn't expect that."]]
+      - title: A missed chance
+        vocab:
+          - [j'aurais pu, expression, ʒɔ.ʁɛ.py, j'au-rais-pu, "🤷", ["I could have"], zho-reh PEW]
+          - [manquer, verb, mɑ̃.ke, man-quer, "😞", [to miss, to be missing], mahn-KAY]
+          - [l'occasion, noun, lɔ.ka.zjɔ̃, l'o-cca-sion, "🎟️", [the chance, the opportunity], lo-ka-ZYOHN, {g: f}]
+        sentences:
+          - ["J'aurais pu accepter ce poste.", "I could have taken that job.", []]
+          - ["Tu as manqué une belle occasion.", "You missed a great opportunity.", []]
+          - ["Tu aurais dû me prévenir !", "You should have told me!", []]
+    third: "Listen: what went wrong?"
+  - title: If I had known…
+    description: si + plus-que-parfait, then conditionnel passé.
+    tip: 'Si j''avais su, je serais venu. si + plus-que-parfait, then the conditionnel passé.'
+    goals: [Imagine a different past, Talk about a chance meeting]
+    grammar:
+      id: fr.g.si-plus-que-parfait
+      title: "If I had…, I would have…"
+      summary: Si j'avais su, je serais venu.
+      body: |
+        **si** + **plus-que-parfait**, then **conditionnel passé**:
+
+        - *Si j'**avais su**, je **serais venu**.*
+        - *Si tu m'**avais demandé**, je t'**aurais aidé**.*
+        - *Si on **ne s'était pas rencontrés**, ma vie **aurait été** différente.*
+
+        It is about the past: it did not happen.
+    lessons:
+      - title: If I had known
+        vocab:
+          - [si j'avais su, expression, si.ʒa.vɛ.sy, si-j'a-vais-su, "🤦", ["if I had known"], see zha-veh SEW]
+          - [le réveil, noun, lə.ʁe.vɛj, le-ré-veil, "⏰", [the alarm clock, waking up], luh ray-VAY, {g: m}]
+          - [à l'heure, expression, a.lœʁ, à-l'heure, "🕘", [on time], a LUHR]
+        sentences:
+          - ["Si j'avais su, je serais venu.", "If I had known, I would have come.", [], ["Si j'avais su, je serais venue."]]
+          - ["Si le réveil avait sonné, je serais arrivé à l'heure.", "If the alarm had gone off, I would have arrived on time.", []]
+          - ["Si tu m'avais demandé, je t'aurais aidé.", "If you had asked me, I would have helped you.", []]
+      - title: By chance
+        vocab:
+          - [rencontrer, verb, ʁɑ̃.kɔ̃.tʁe, ren-con-trer, "🤝", [to meet], rahn-kohn-TRAY]
+          - [le hasard, noun, lə.a.zaʁ, le-ha-sard, "🎲", [chance, luck], luh a-ZAR, {g: m, note: "par hasard = by chance"}]
+          - [différent, adjective, di.fe.ʁɑ̃, di-ffé-rent, "🔀", [different], dee-fay-RAHN, {fem: différente, fem_ipa: di.fe.ʁɑ̃t}]
+        sentences:
+          - ["Si on ne s'était pas rencontrés, ma vie aurait été différente.", "If we hadn't met, my life would have been different.", []]
+          - ["On s'est rencontrés par hasard.", "We met by chance.", []]
+          - ["Si j'avais pris le train, je ne t'aurais jamais rencontré.", "If I had taken the train, I would never have met you.", [], ["Si j'avais pris le train, je ne t'aurais jamais rencontrée."]]
+    third: What if…?
+  - title: It's not my fault
+    description: Excuses, apologies and forgiveness.
+    tip: 'Je ne l''ai pas fait exprès = I didn''t do it on purpose. Tu m''en veux ? = Are you angry with me?'
+    goals: [Apologise and explain, Forgive someone]
+    grammar:
+      id: fr.g.apologies
+      title: "Apologising"
+      summary: Ce n'est pas ma faute ! Je ne l'ai pas fait exprès.
+      body: |
+        - **Ce n'est pas ma faute.** — It's not my fault.
+        - **Je ne l'ai pas fait exprès.** — I didn't do it on purpose.
+        - **Je m'excuse / Excuse-moi.** — I'm sorry.
+        - **Tu m'en veux ?** — Are you angry with me? (*en vouloir à quelqu'un*)
+        - **Pardonne-moi.** — Forgive me. **Promis !** — I promise!
+    lessons:
+      - title: Not on purpose
+        vocab:
+          - [la faute, noun, la.fot, la-faute, "☝️", [the fault, the mistake], la FOHT, {g: f}]
+          - [exprès, adverb, ɛks.pʁɛ, ex-près, "🎯", [on purpose, deliberately], eks-PREH]
+          - [s'excuser, verb, sɛks.ky.ze, s'ex-cu-ser, "🙇", [to apologise], seks-kew-ZAY]
+        sentences:
+          - ["Ce n'est pas ma faute !", "It's not my fault!", []]
+          - ["Je ne l'ai pas fait exprès.", "I didn't do it on purpose.", []]
+          - ["Il s'est excusé tout de suite.", "He apologised straight away.", []]
+      - title: Forgive me
+        vocab:
+          - [tu m'en veux, expression, ty.mɑ̃.vø, tu-m'en-veux, "😟", ["are you angry with me?"], tew mahn VUH]
+          - [pardonner, verb, paʁ.dɔ.ne, par-do-nner, "🕊️", [to forgive], par-do-NAY]
+          - [promis, interjection, pʁɔ.mi, pro-mis, "🤞", ["I promise!", promised], pro-MEE]
+        sentences:
+          - ["Tu m'en veux encore ?", "Are you still angry with me?", []]
+          - ["Pardonne-moi, je ne recommencerai pas.", "Forgive me, I won't do it again.", []]
+          - ["Promis, je ferai attention.", "I promise, I'll be careful.", []]
+    third: Review
+  - title: Looking back
+    description: Hindsight, lessons and decisions.
+    tip: 'Avec le recul = with hindsight. Si c''était à refaire, je… = If I had to do it again, I would…'
+    goals: [Look back on a decision, Say what you learned]
+    grammar:
+      id: fr.g.looking-back
+      title: "Looking back"
+      summary: Avec le recul, c'était une erreur. Si c'était à refaire…
+      body: |
+        - **Avec le recul**, … — with hindsight
+        - **Si c'était à refaire**, je + conditionnel — if I had to do it again
+        - **J'en ai tiré une leçon.** — I learned a lesson from it.
+        - **J'avais tort / J'avais raison.** — I was wrong / right.
+        - **J'assume mes choix.** — I stand by my choices.
+    lessons:
+      - title: With hindsight
+        vocab:
+          - [le recul, noun, lə.ʁə.kyl, le-re-cul, "🔙", [hindsight, distance], luh ruh-KEWL, {g: m, note: "avec le recul = with hindsight"}]
+          - [refaire, verb, ʁə.fɛʁ, re-faire, "🔁", [to do again, to redo], ruh-FAIR]
+          - [la leçon, noun, la.lə.sɔ̃, la-le-çon, "📝", [the lesson], la luh-SOHN, {g: f}]
+        sentences:
+          - ["Avec le recul, c'était une erreur.", "With hindsight, it was a mistake.", []]
+          - ["Si c'était à refaire, je le referais.", "If I had to do it again, I'd do the same.", []]
+          - ["J'en ai tiré une leçon.", "I learned a lesson from it.", []]
+      - title: My choices
+        vocab:
+          - [la décision, noun, la.de.si.zjɔ̃, la-dé-ci-sion, "⚖️", [the decision], la day-see-ZYOHN, {g: f, pl: les décisions}]
+          - [assumer, verb, a.sy.me, a-ssu-mer, "🧍", [to take responsibility for, to accept], a-sew-MAY]
+          - [le tort, noun, lə.tɔʁ, le-tort, "❌", [wrong], luh TOR, {g: m, note: "avoir tort = to be wrong"}]
+        sentences:
+          - ["C'était la bonne décision.", "It was the right decision.", []]
+          - ["J'assume mes choix.", "I stand by my choices.", []]
+          - ["J'avais tort, je le reconnais.", "I was wrong, I admit it.", []]
+    third: Look back on a choice
+glossary:
+  - ["j'assume", ʒa.sym, assumer, ["I stand by", "I take responsibility for"]]
+  - [assume, a.sym, assumer, [stand by, take responsibility for]]
+  - ["j'aurais", ʒɔ.ʁɛ, avoir, ["I would have"]]
+  - [aurais, ɔ.ʁɛ, avoir, [would have], "tu aurais dû = you should have"]
+  - [aurait, ɔ.ʁɛ, avoir, [would have]]
+  - [aidé, e.de, aider, [helped]]
+  - [avais, a.vɛ, avoir, [had]]
+  - [dû, dy, devoir, [had to], "j'aurais dû = I should have"]
+  - [excusé, ɛks.ky.ze, s'excuser, [apologised]]
+  - [ferai, fə.ʁe, faire, [will do, will make]]
+  - ["m'avais", ma.vɛ, me + avais, [had me, had to me]]
+  - [manqué, mɑ̃.ke, manquer, [missed]]
+  - ["n'avais", na.vɛ, ne + avais, [had not]]
+  - [pardonne-moi, paʁ.dɔn.mwa, pardonner, [forgive me]]
+  - [prévu, pʁe.vy, prévoir, [planned, expected]]
+  - [pu, py, pouvoir, [been able to], "j'aurais pu = I could have"]
+  - [recommencerai, ʁə.kɔ.mɑ̃s.ʁe, recommencer, [will do again, will start again]]
+  - [reconnais, ʁə.kɔ.nɛ, reconnaître, [admit, recognise]]
+  - [referais, ʁə.fə.ʁɛ, refaire, [would do again]]
+  - [rencontré, ʁɑ̃.kɔ̃.tʁe, rencontrer, [met]]
+  - [rencontrée, ʁɑ̃.kɔ̃.tʁe, rencontrer, [met]]
+  - [route, ʁut, la route, [road, way]]
+  - [serais, sə.ʁɛ, être, [would be], "je serais venu = I would have come"]
+  - [su, sy, savoir, [known], "si j'avais su = if I had known"]
+  - ["t'aurais", tɔ.ʁɛ, te + aurais, [would have you, would have to you]]
+  - [tiré, ti.ʁe, tirer, [drawn, pulled], "tirer une leçon = to learn a lesson"]
+  - [trompé, tʁɔ̃.pe, se tromper, [wrong, mistaken], "je me suis trompé de route = I took the wrong road"]
+  - [trompée, tʁɔ̃.pe, se tromper, [wrong, mistaken]]
+  - [venue, və.ny, venir, [come, came]]

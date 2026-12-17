@@ -1,0 +1,56 @@
+# Ausspracheführer für DEUTSCHSPRACHIGE, die (amerikanisches) Englisch lernen. Von KI entworfen: noch nicht geprüft.
+# Die Umschrift nutzt deutsche Schreibweise; die Silbe in GROSSBUCHSTABEN ist betont.
+general:
+  stress: >-
+    Wie im Deutschen hat jedes Wort eine betonte Silbe. Unbetonte Silben werden im Englischen aber oft zu einem
+    kurzen „ö/e“ (wie in „bitte“) abgeschwächt. Die GROSSBUCHSTABEN in den Führern zeigen die betonte Silbe.
+  symbols:
+    th: Zungenspitze zwischen die Zähne, dann pusten (thank you); weder „s“ noch „f“
+    w: mit runden Lippen wie ein kurzes „u“ (well → uell), nicht wie das deutsche w
+    r: Zunge nach hinten biegen, ohne den Gaumen zu berühren; kein Zäpfchen-r
+    ä: ein offenes, langes ä (bad, thank), offener als im Deutschen
+    s: ein s am Wortanfang ist stimmlos (see, sorry), nicht wie im deutschen „Sonne“
+  final_consonants: Am Wortende klingen b, d und g weich, anders als im Deutschen (bad ≠ „bät“, friend ≠ „frent“).
+entries:
+  en.v.hello: {respelling: hö-LOU}
+  en.v.hi: {respelling: HEI}
+  en.v.good-morning: {respelling: gud MOOR-ning}
+  en.v.good-evening: {respelling: gud IIW-ning, stress: "Das w ist hier ein englisches v: Oberlippe nicht runden."}
+  en.v.goodbye: {respelling: gud-BEI}
+  en.v.see-you-soon: {respelling: ßii-ju SUUN, stress: "Stimmloses s am Anfang."}
+  en.v.have-a-nice-day: {respelling: häw ö neiß DEI}
+  en.v.thank-you: {respelling: THÄNK-ju, stress: "th: Zunge zwischen die Zähne."}
+  en.v.thanks: {respelling: THÄNKS}
+  en.v.thank-you-very-much: {respelling: THÄNK-ju wä-ri MATSCH, stress: "Das v in very ist ein deutsches w."}
+  en.v.please: {respelling: PLIIS, stress: "Das s am Ende klingt weich wie ein deutsches s in „Rose“."}
+  en.v.you-re-welcome: {respelling: jur UELL-köm}
+  en.v.sorry: {respelling: ßA-ri}
+  en.v.excuse-me: {respelling: ik-SKJUUS mi}
+  en.v.yes: {respelling: JESS}
+  en.v.no: {respelling: NOU}
+  en.v.mr: {respelling: MISS-tr}
+  en.v.mrs: {respelling: MISS-is}
+  en.v.my-name-is: {respelling: mei NEIM is}
+  en.v.nice-to-meet-you: {respelling: NEISS tö MIIT-ju}
+  en.v.first-name: {respelling: FÖRST neim}
+  en.v.last-name: {respelling: LÄST neim}
+  en.v.i-am: {respelling: ei ÄM, stress: "Gesprochen: I'm = EIM."}
+  en.v.you-are: {respelling: ju AAR}
+  en.v.and: {respelling: ÄND, stress: "Im Satz oft nur „änd“ oder „ön“. Das d bleibt weich."}
+  en.v.too: {respelling: TUU}
+  en.v.a-friend: {respelling: ö FRÄND, stress: "Das d am Ende weich lassen, nicht „frent“."}
+  en.v.how-are-you: {respelling: HAU ar ju}
+  en.v.fine: {respelling: FEIN}
+  en.v.very-well: {respelling: wä-ri UELL}
+  en.v.not-bad: {respelling: nat BÄD}
+  en.v.bad: {respelling: BÄD}
+  en.v.tired: {respelling: TEI-örd}
+  en.v.i-don-t-understand: {respelling: ei DOUNT an-dr-STÄND}
+  en.v.repeat: {respelling: ri-PIIT}
+  en.v.slowly: {respelling: SLOU-li}
+  en.v.ok: {respelling: ou-KEI}
+  en.v.i-speak: {respelling: ei SPIIK, stress: "s und p getrennt sprechen, nicht „schpiik“."}
+  en.v.a-little: {respelling: ö LI-döl, stress: "Im Amerikanischen klingt das t zwischen Vokalen fast wie ein schnelles d."}
+  en.v.english: {respelling: ING-glisch}
+  en.v.french: {respelling: FRÄNTSCH}
+  en.v.german: {respelling: DSCHÖR-mön}

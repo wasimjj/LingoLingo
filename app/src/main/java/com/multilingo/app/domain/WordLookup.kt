@@ -22,7 +22,8 @@ class WordLookup(vocab: Collection<VocabEntry>, words: Collection<WordEntry>) {
         for (v in vocab) {
             val info = WordInfo(v.text, v.ipa, v.gloss, v.note, v.review.startsWith("draft"))
             add(v.text, info, v.pos)
-            v.plural?.let { add(it, info, v.pos) }
+            // A plural is shown as itself, "a form of" the taught word: no singular IPA or note (œil → yeux).
+            v.plural?.let { add(it, WordInfo(it, null, v.gloss, null, info.draft, v.text), v.pos) }
             v.feminine?.let { add(it, WordInfo(it, v.feminineIpa, v.gloss, v.note, info.draft), v.pos) }
         }
         for (w in words) forms.putIfAbsent(key(w.text), WordInfo(w.text, w.ipa, w.gloss, w.note, w.review.startsWith("draft"), w.of))
@@ -31,7 +32,7 @@ class WordLookup(vocab: Collection<VocabEntry>, words: Collection<WordEntry>) {
 
     private fun add(form: String, info: WordInfo, pos: String) {
         forms.putIfAbsent(key(form), info)
-        // "le prénom" is taught with its article; sentences also say "mon prénom".
+        // "le prénom" / "a friend" is taught with its article; sentences also say "mon prénom" / "my friend".
         if (pos == "noun") articles.find(key(form))?.let { forms.putIfAbsent(key(form).substring(it.range.last + 1), info) }
     }
 
@@ -63,7 +64,7 @@ class WordLookup(vocab: Collection<VocabEntry>, words: Collection<WordEntry>) {
     private companion object {
         val token = Regex("[\\p{L}\\p{M}\\d]+(?:['’\\-][\\p{L}\\p{M}\\d]+)*['’]?")
         val piece = Regex("[\\p{L}\\p{M}\\d]+['’]?")
-        val articles = Regex("^(?:le |la |les |un |une |des |l')")
-        fun key(s: String) = s.lowercase(Locale.ROOT).replace('’', '\'')
+        val articles = Regex("^(?:le |la |les |un |une |des |l'|a |an |the )")
+        fun key(s: String) = s.lowercase(Locale.ROOT).replace('’', '\'').trimEnd('.') // "Mr." is taught with its dot; sentence tokens have none
     }
 }

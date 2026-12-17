@@ -1,0 +1,43 @@
+id: fr.l38
+ordinal: 38
+stage: 4
+cefr: B2.2
+units:
+  - id: fr.l38.u1
+    grammar: [fr.g.relative-lequel]
+    lessons:
+      - {id: fr.l38.u1.k1, kind: learn, vocab: [fr.v.l-artiste, fr.v.le-tableau, fr.v.l-exposition],
+         sentences: [fr.s.c-est-l-artiste-avec-lequel-j-ai-travaille, fr.s.voici-le-tableau-pour-lequel-il-est-celebre, fr.s.l-exposition-dans-laquelle-on-est-alles-etait-superbe]}
+      - {id: fr.l38.u1.k2, kind: learn, vocab: [fr.v.la-raison-pour-laquelle, fr.v.le-peintre, fr.v.peindre],
+         sentences: [fr.s.c-est-la-raison-pour-laquelle-je-suis-venu, fr.s.ce-peintre-a-peint-ce-tableau-a-paris, fr.s.la-salle-dans-laquelle-il-peignait-est-ouverte-au-public]}
+      - {id: fr.l38.u1.k3, kind: listening}
+      - {id: fr.l38.u1.k4, kind: checkpoint}
+  - id: fr.l38.u2
+    grammar: [fr.g.auquel-duquel]
+    lessons:
+      - {id: fr.l38.u2.k1, kind: learn, vocab: [fr.v.auquel, fr.v.le-concours, fr.v.participer],
+         sentences: [fr.s.c-est-le-concours-auquel-j-ai-participe, fr.s.la-conference-a-laquelle-j-assiste-est-passionnante, fr.s.c-est-un-projet-auquel-je-pense-depuis-longtemps]}
+      - {id: fr.l38.u2.k2, kind: learn, vocab: [fr.v.duquel, fr.v.le-parc, fr.v.la-statue],
+         sentences: [fr.s.le-parc-pres-duquel-j-habite-est-immense, fr.s.il-y-a-une-statue-au-milieu-du-parc]}
+      - {id: fr.l38.u2.k3, kind: speaking, sentences: [fr.s.la-salle-dans-laquelle-il-peignait-est-ouverte-au-public, fr.s.l-exposition-dans-laquelle-on-est-alles-etait-superbe, fr.s.la-conference-a-laquelle-j-assiste-est-passionnante, fr.s.c-est-un-projet-auquel-je-pense-depuis-longtemps]}
+      - {id: fr.l38.u2.k4, kind: checkpoint}
+  - id: fr.l38.u3
+    grammar: [fr.g.ce-a-quoi]
+    lessons:
+      - {id: fr.l38.u3.k1, kind: learn, vocab: [fr.v.ce-a-quoi, fr.v.s-attendre-a, fr.v.la-piece-de-theatre],
+         sentences: [fr.s.ce-n-est-pas-ce-a-quoi-je-m-attendais, fr.s.la-piece-de-theatre-etait-un-peu-longue, fr.s.c-est-exactement-ce-a-quoi-je-pensais]}
+      - {id: fr.l38.u3.k2, kind: learn, vocab: [fr.v.le-spectacle, fr.v.l-ambiance, fr.v.applaudir],
+         sentences: [fr.s.l-ambiance-du-spectacle-etait-incroyable, fr.s.tout-le-public-a-applaudi]}
+      - {id: fr.l38.u3.k3, kind: review}
+      - {id: fr.l38.u3.k4, kind: checkpoint}
+  - id: fr.l38.u4
+    grammar: [fr.g.nuance]
+    lessons:
+      - {id: fr.l38.u4.k1, kind: learn, vocab: [fr.v.l-oeuvre, fr.v.le-chef-d-oeuvre, fr.v.decevant],
+         sentences: [fr.s.ce-film-est-un-vrai-chef-d-oeuvre, fr.s.la-fin-etait-plutot-decevante, fr.s.c-est-une-oeuvre-tres-originale]}
+      - {id: fr.l38.u4.k2, kind: learn, vocab: [fr.v.original, fr.v.pas-du-tout, fr.v.la-critique],
+         sentences: [fr.s.je-n-ai-pas-du-tout-aime, fr.s.les-critiques-sont-excellentes, fr.s.c-est-assez-original-mais-un-peu-long]}
+      - {id: fr.l38.u4.k3, kind: speaking, sentences: [fr.s.l-ambiance-du-spectacle-etait-incroyable, fr.s.la-piece-de-theatre-etait-un-peu-longue, fr.s.c-est-assez-original-mais-un-peu-long, fr.s.ce-n-est-pas-ce-a-quoi-je-m-attendais]}
+      - {id: fr.l38.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

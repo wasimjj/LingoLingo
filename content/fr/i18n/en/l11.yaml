@@ -1,0 +1,183 @@
+# English overlay for level 11. Drafted by AI: not yet reviewed.
+fr.l11:
+  title: Work
+  description: Talk about jobs, meet new colleagues, get through a job interview and the phone at work.
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you do and where you work"}
+    - {id: g2, review: draft_ai, text: "Get to know new colleagues"}
+    - {id: g3, review: draft_ai, text: "Answer simple job interview questions"}
+fr.l11.u1:
+  title: Jobs
+  description: Nurse, teacher, engineer; office and company.
+  tip: 'No article before a job: je suis infirmière = I am a nurse.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what job you and others do"}
+    - {id: g2, review: draft_ai, text: "Say where and how much you work"}
+fr.l11.u1.k1: {title: "What do you do?"}
+fr.l11.u1.k2: {title: "Where I work"}
+fr.l11.u1.k3: {title: "Listen: jobs"}
+fr.l11.u1.k4: {title: "Checkpoint"}
+fr.l11.u2:
+  title: First day
+  description: New colleagues, where you're from, lunch together.
+  tip: 'In everyday French, on often means "we": on mange à la cantine = we eat in the canteen.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Introduce yourself to colleagues and say where you come from"}
+    - {id: g2, review: draft_ai, text: "Accept an invitation to lunch or a break"}
+fr.l11.u2.k1: {title: "The new colleague"}
+fr.l11.u2.k2: {title: "Lunch together"}
+fr.l11.u2.k3: {title: "Say hello to the team"}
+fr.l11.u2.k4: {title: "Checkpoint"}
+fr.l11.u3:
+  title: Job interview
+  description: Experience, languages, when you can start.
+  tip: 'Pendant + a time for something finished: j''ai travaillé pendant trois ans = I worked for three years.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about your experience and languages"}
+    - {id: g2, review: draft_ai, text: "Say when you are available to start"}
+fr.l11.u3.k1: {title: "My experience"}
+fr.l11.u3.k2: {title: "When can you start?"}
+fr.l11.u3.k3: {title: "Review"}
+fr.l11.u3.k4: {title: "Checkpoint"}
+fr.l11.u4:
+  title: On the phone at work
+  description: Messages, calling back, computer trouble.
+  tip: 'Vouloir = to want: tu veux un café ? vous voulez laisser un message ?'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask for someone on the phone and take or leave a message"}
+    - {id: g2, review: draft_ai, text: "Ask a colleague for help with a computer problem"}
+fr.l11.u4.k1: {title: "Can I speak to…?"}
+fr.l11.u4.k2: {title: "Computer trouble"}
+fr.l11.u4.k3: {title: "At work"}
+fr.l11.u4.k4: {title: "Checkpoint"}
+
+fr.v.le-travail: {gloss: ["the work", "the job", "work", "job"]}
+fr.v.infirmier: {gloss: ["nurse", "a nurse"], note: "Infirmière for a woman."}
+fr.v.vendeur: {gloss: ["sales assistant", "shop assistant", "salesman"], note: "Vendeuse for a woman."}
+fr.v.professeur: {gloss: ["teacher", "a teacher"], note: "Professeure for a woman; often shortened to prof."}
+fr.v.ingenieur: {gloss: ["engineer", "an engineer"], note: "Ingénieure for a woman."}
+fr.v.etudiant: {gloss: ["student", "a student"], note: "Étudiante for a woman."}
+fr.v.le-bureau: {gloss: ["the office", "office", "the desk"]}
+fr.v.l-entreprise: {gloss: ["the company", "the business", "company", "firm"]}
+fr.v.le-chef: {gloss: ["the boss", "boss", "the manager"], note: "Also a chef in a kitchen."}
+fr.v.a-temps-partiel: {gloss: ["part-time"]}
+fr.v.a-plein-temps: {gloss: ["full-time"]}
+fr.v.le-collegue: {gloss: ["the colleague", "colleague"], note: "La collègue for a woman."}
+fr.v.l-equipe: {gloss: ["the team", "team"]}
+fr.v.nouveau: {gloss: ["new"], note: "Nouvelle for a la-word: la nouvelle collègue."}
+fr.v.bienvenue: {gloss: ["welcome"]}
+fr.v.je-viens-de: {gloss: ["I come from", "I'm from"], note: "Vous venez d'où ? = Where are you from?"}
+fr.v.on-se-tutoie: {gloss: ["shall we say tu", "let's use tu"], note: "Tutoyer = to say tu to someone."}
+fr.v.dejeuner: {gloss: ["to have lunch", "have lunch", "lunch"], note: "Le déjeuner = lunch."}
+fr.v.la-cantine: {gloss: ["the canteen", "canteen", "the cafeteria"]}
+fr.v.la-pause: {gloss: ["the break", "break"]}
+fr.v.tout-le-monde: {gloss: ["everyone", "everybody"]}
+fr.v.ensemble: {gloss: ["together"]}
+fr.v.un-entretien: {gloss: ["an interview", "a job interview", "interview"]}
+fr.v.l-experience: {gloss: ["the experience", "experience"]}
+fr.v.la-vente: {gloss: ["sales", "selling", "the sale"]}
+fr.v.comme: {gloss: ["as", "like"], note: "J'ai travaillé comme serveur = I worked as a waiter."}
+fr.v.pendant: {gloss: ["for", "during"]}
+fr.v.une-langue: {gloss: ["a language", "language"], note: "Also the tongue."}
+fr.v.disponible: {gloss: ["available", "free"]}
+fr.v.tout-de-suite: {gloss: ["right away", "straight away", "immediately"]}
+fr.v.a-partir-de: {gloss: ["from", "starting from", "as of"]}
+fr.v.apprendre: {gloss: ["to learn", "learn"]}
+fr.v.le-cv: {gloss: ["the CV", "the résumé", "CV", "résumé"]}
+fr.v.appeler: {gloss: ["to call", "to phone", "call"]}
+fr.v.rappeler: {gloss: ["to call back", "call back", "to ring back"]}
+fr.v.un-message: {gloss: ["a message", "message"]}
+fr.v.occupe: {gloss: ["busy"], note: "Occupée for a woman."}
+fr.v.absent: {gloss: ["absent", "away", "not in"], note: "Absente for a woman."}
+fr.v.l-ordinateur: {gloss: ["the computer", "computer"]}
+fr.v.l-imprimante: {gloss: ["the printer", "printer"]}
+fr.v.le-mot-de-passe: {gloss: ["the password", "password"]}
+fr.v.aider: {gloss: ["to help", "help"]}
+fr.v.vous-voulez: {gloss: ["you want", "do you want", "would you like"]}
+fr.v.tu-veux: {gloss: ["you want", "do you want"]}
+
+fr.s.qu-est-ce-que-tu-fais-dans-la-vie: {tr: "What do you do for a living?", alt: ["What do you do?", "What's your job?"]}
+fr.s.je-suis-infirmiere: {tr: "I'm a nurse.", alt: ["I am a nurse."]}
+fr.s.il-est-vendeur-dans-un-magasin: {tr: "He's a sales assistant in a shop.", alt: ["He is a shop assistant in a shop.", "He's a salesman in a shop.", "He works as a sales assistant in a shop.", "He's a sales assistant in a store."]}
+fr.s.ma-mere-est-professeure: {tr: "My mother is a teacher.", alt: ["My mum is a teacher.", "My mother's a teacher."]}
+fr.s.mon-frere-est-ingenieur: {tr: "My brother is an engineer.", alt: ["My brother's an engineer."]}
+fr.s.je-suis-etudiant: {tr: "I'm a student.", alt: ["I am a student."]}
+fr.s.j-aime-mon-travail: {tr: "I like my job.", alt: ["I like my work.", "I love my job."]}
+fr.s.je-travaille-dans-un-bureau: {tr: "I work in an office."}
+fr.s.je-travaille-pour-une-grande-entreprise: {tr: "I work for a big company.", alt: ["I work for a large company.", "I work for a big firm."]}
+fr.s.mon-chef-est-sympa: {tr: "My boss is nice.", alt: ["My boss is friendly.", "My manager is nice."]}
+fr.s.je-travaille-a-temps-partiel: {tr: "I work part-time.", alt: ["I work part time."]}
+fr.s.elle-travaille-a-plein-temps: {tr: "She works full-time.", alt: ["She works full time."]}
+fr.s.vous-etes-le-nouveau-collegue: {tr: "Are you the new colleague?", alt: ["You're the new colleague?"]}
+fr.s.bienvenue-dans-l-equipe: {tr: "Welcome to the team!", alt: ["Welcome to the team."]}
+fr.s.vous-venez-d-ou: {tr: "Where are you from?", alt: ["Where do you come from?"]}
+fr.s.je-viens-de-lyon: {tr: "I'm from Lyon.", alt: ["I come from Lyon.", "I am from Lyon."]}
+fr.s.on-se-tutoie: {tr: "Shall we use tu?", alt: ["Shall we say tu to each other?", "Can we use tu?", "Shall we be informal?"]}
+fr.s.tu-viens-dejeuner-avec-nous: {tr: "Are you coming to lunch with us?", alt: ["Do you want to have lunch with us?", "Are you coming for lunch with us?", "Coming to lunch with us?"]}
+fr.s.on-mange-a-la-cantine: {tr: "We eat in the canteen.", alt: ["We eat at the canteen.", "We're eating in the canteen."]}
+fr.s.on-fait-une-pause: {tr: "Shall we take a break?", alt: ["Shall we have a break?", "Let's take a break?"]}
+fr.s.ici-tout-le-monde-se-dit-tu: {tr: "Here, everyone uses tu.", alt: ["Here everyone says tu.", "Everyone uses tu here."]}
+fr.s.on-dejeune-ensemble-demain: {tr: "Shall we have lunch together tomorrow?", alt: ["Lunch together tomorrow?", "Shall we eat together tomorrow?"]}
+fr.s.j-ai-un-entretien-demain: {tr: "I have an interview tomorrow.", alt: ["I've got an interview tomorrow.", "I have a job interview tomorrow."]}
+fr.s.j-ai-deux-ans-d-experience-dans-la-vente: {tr: "I have two years' experience in sales.", alt: ["I've got two years of experience in sales.", "I have two years of experience in sales.", "I have 2 years' experience in sales."]}
+fr.s.j-ai-travaille-comme-serveur-pendant-trois-ans: {tr: "I worked as a waiter for three years.", alt: ["I worked as a waitress for three years.", "I was a waiter for three years.", "I worked as a waiter for 3 years."]}
+fr.s.quelles-langues-parlez-vous: {tr: "Which languages do you speak?", alt: ["What languages do you speak?"]}
+fr.s.je-parle-trois-langues: {tr: "I speak three languages.", alt: ["I speak 3 languages."]}
+fr.s.vous-etes-disponible-quand: {tr: "When are you available?", alt: ["When are you free?", "When can you start?"]}
+fr.s.je-suis-disponible-tout-de-suite: {tr: "I'm available right away.", alt: ["I am available right away.", "I'm available immediately.", "I can start right away."]}
+fr.s.je-peux-commencer-a-partir-de-lundi: {tr: "I can start from Monday.", alt: ["I can start on Monday.", "I can begin from Monday."]}
+fr.s.j-apprends-vite: {tr: "I learn fast.", alt: ["I learn quickly.", "I'm a fast learner."]}
+fr.s.voici-mon-cv: {tr: "Here's my CV.", alt: ["Here is my CV.", "Here's my résumé.", "Here is my resume."]}
+fr.s.je-peux-parler-a-madame-durand: {tr: "Can I speak to Mrs Durand?", alt: ["May I speak to Mrs Durand?", "Can I speak to Ms Durand?", "Could I speak to Mrs Durand?"]}
+fr.s.elle-est-occupee: {tr: "She's busy.", alt: ["She is busy."]}
+fr.s.il-est-absent-aujourd-hui: {tr: "He's not in today.", alt: ["He is away today.", "He's absent today.", "He isn't in today."]}
+fr.s.vous-voulez-laisser-un-message: {tr: "Would you like to leave a message?", alt: ["Do you want to leave a message?"]}
+fr.s.vous-pouvez-me-rappeler-demain: {tr: "Can you call me back tomorrow?", alt: ["Could you call me back tomorrow?", "Can you ring me back tomorrow?"]}
+fr.s.je-vous-appelle-demain: {tr: "I'll call you tomorrow.", alt: ["I'll phone you tomorrow.", "I'm calling you tomorrow."]}
+fr.s.tu-veux-un-cafe: {tr: "Do you want a coffee?", alt: ["Would you like a coffee?", "Want a coffee?"]}
+fr.s.mon-ordinateur-ne-marche-pas: {tr: "My computer isn't working.", alt: ["My computer doesn't work.", "My computer is not working."]}
+fr.s.l-imprimante-est-en-panne: {tr: "The printer isn't working.", alt: ["The printer is broken.", "The printer is out of order.", "The printer doesn't work."]}
+fr.s.j-ai-oublie-mon-mot-de-passe: {tr: "I've forgotten my password.", alt: ["I forgot my password."]}
+fr.s.tu-peux-m-aider: {tr: "Can you help me?", alt: ["Could you help me?"]}
+
+fr.g.jobs-no-article:
+  title: "Jobs: je suis infirmière"
+  summary: je suis infirmière, il est vendeur.
+  body: |
+    After **être**, a job has **no article** in French:
+
+    - Je suis **infirmière**. (I'm *a* nurse.)
+    - Mon frère est **ingénieur**. (My brother is *an* engineer.)
+
+    Many jobs change for a woman: infirmier → **infirmière**, vendeur → **vendeuse**, étudiant → **étudiante**.
+fr.g.on-nous:
+  title: "On = we"
+  summary: on mange, on fait une pause ?
+  body: |
+    In everyday French, **on** often means **we**. Its verb looks like the *il / elle* form:
+
+    - **On** mange à la cantine. (We eat in the canteen.)
+    - **On** fait une pause ? (Shall we take a break?)
+
+    As a question, it's an invitation: **on** déjeune ensemble ? (Shall we have lunch together?)
+fr.g.pendant-depuis:
+  title: "For: pendant and depuis"
+  summary: pendant trois ans, depuis deux jours.
+  body: |
+    | | |
+    |---|---|
+    | **pendant** + time | finished: J'ai travaillé **pendant** trois ans. (I worked for three years.) |
+    | **depuis** + time | still going on: J'ai mal **depuis** deux jours. (Level 8) |
+
+    For how much experience: J'ai deux ans **d'**expérience.
+fr.g.vouloir:
+  title: "Want: je veux, vous voulez"
+  summary: tu veux un café ? vous voulez laisser un message ?
+  body: |
+    | vouloir | |
+    |---|---|
+    | je **veux** | I want |
+    | tu **veux** | you want |
+    | vous **voulez** | you want |
+
+    **Vouloir** + a thing or + a verb. To ask politely, *je voudrais* (Level 4) is softer than *je veux*.

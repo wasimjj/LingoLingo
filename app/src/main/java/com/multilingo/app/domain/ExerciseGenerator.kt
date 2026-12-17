@@ -16,6 +16,10 @@ data class GeneratorOptions(
     val maxReviewItems: Int = 10,
     /** Include speaking exercises (needs a speech recognizer on the device). */
     val speaking: Boolean = true,
+    /** The course level the session belongs to: crosswords grow with it. */
+    val level: Int = 1,
+    /** Off only in tests that compare with exercises recorded before crosswords existed. */
+    val crosswords: Boolean = true,
 )
 
 /**
@@ -74,11 +78,11 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
     fun forLesson(lesson: Lesson, options: GeneratorOptions = GeneratorOptions(), parts: List<LessonPart> = emptyList(), at: Int = 0): List<Exercise> {
         val part = parts.getOrNull(at) ?: LessonPart(0, lesson.words.indices.toList(), lesson.sentences.indices.toList())
         val match = if (parts.isEmpty()) part.words.take(5).takeIf { part.words.size >= 3 }.orEmpty() else LessonParts.matchWords(parts, at)
-        return full(lesson, options, part, match)
+        return full(lesson, options, part, match, crossword = parts.isEmpty() || at == LessonParts.crosswordPart(parts))
     }
 
     /** A full lesson: introduce each word, match pairs, then sentence work in a mixed order. */
-    private fun full(lesson: Lesson, options: GeneratorOptions, part: LessonPart, match: List<Int>): List<Exercise> {
+    private fun full(lesson: Lesson, options: GeneratorOptions, part: LessonPart, match: List<Int>, crossword: Boolean): List<Exercise> {
         if (lesson.kind == LessonKind.SPEAKING) return forSpeaking(lesson, options, part)
         val intro = ArrayList<Exercise>()
         val wordRefs = part.words.map { ItemRef(lesson.id, ItemKind.WORD, it) }
@@ -88,7 +92,12 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
             else selectTranslation(ref, w, fromTarget = true)
         }
         val practice = ArrayList<Exercise>()
-        if (match.isNotEmpty()) practice += matchPairs(match.map { ItemRef(lesson.id, ItemKind.WORD, it) to lesson.words[it] })
+        // Lessons that go back over known words (checkpoints, reviews) ask them as a crossword instead of pairs, in one part only.
+        if (match.isNotEmpty()) {
+            val pairs = match.map { ItemRef(lesson.id, ItemKind.WORD, it) to lesson.words[it] }
+            val known = options.crosswords && crossword && (lesson.kind == LessonKind.CHECKPOINT || lesson.kind == LessonKind.REVIEW)
+            ((if (known) crossword(pairs + wordRefs.map { it to lesson.words[it.index] } + earlier(lesson), options.level) else null) ?: matchPairs(pairs))?.let { practice += it }
+        }
         // Lessons that teach ask two questions per sentence. Listening, review and checkpoint lessons go over every sentence the unit
         // taught so far, so one question each: two made a sentence come up 6 to 8 times in a unit (tools/content/repetition.py).
         val revisit = !LessonParts.teaches(lesson.kind)
@@ -144,7 +153,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         val chosen = refs.distinctBy { it.key }.shuffled(random).take(options.maxReviewItems)
         val out = ArrayList<Exercise>()
         val words = chosen.filter { it.kind == ItemKind.WORD }.mapNotNull { r -> (course.resolve(r) as? Word)?.let { r to it } }
-        if (words.size >= 4) out += matchPairs(words.take(5))
+        if (words.size >= 4) ((if (options.crosswords && random.nextBoolean()) crossword(words, options.level) else null) ?: matchPairs(words.take(5)))?.let { out += it }
         for (ref in chosen) {
             when (val item = course.resolve(ref)) {
                 is Word -> out += when (random.nextInt(3)) {
@@ -165,7 +174,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
 
     /** The questions answered wrong the first time and nothing else. Of a matching exercise only the pairs that were wrong. */
     fun forMistakes(mistakes: List<FirstMistake>): List<Exercise> {
-        val same = mistakes.map { it.exercise }.filter { it !is Exercise.MatchPairs }
+        val same = mistakes.map { it.exercise }.filter { !it.perItem }
         val asked = same.flatMap { it.items }.toSet()
         val pairs = mistakes.flatMap { (it.answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty() }.distinct().filter { it !in asked }
         return same + pairs.mapNotNull { ref -> (course.resolve(ref) as? Word)?.let { selectTranslation(ref, it, fromTarget = true) } }
@@ -209,10 +218,36 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         )
     }
 
-    private fun matchPairs(words: List<Pair<ItemRef, Word>>): Exercise {
+    /** Words of the lessons before [lesson]: met already, so fair for a crossword. */
+    private fun earlier(lesson: Lesson): List<Pair<ItemRef, Word>> {
+        val before = course.lessons.takeWhile { it.id != lesson.id }.map { it.id }.toSet()
+        return texts.allWords.filter { it.first.lessonId in before }.shuffled(random)
+    }
+
+    /**
+     * A crossword of [Crosswords.size] words for [level], the first of [words] preferred. Only single words (an article is
+     * allowed) whose meanings differ, so every clue has one answer. Null when they do not fit together.
+     */
+    private fun crossword(words: List<Pair<ItemRef, Word>>, level: Int): Exercise? {
+        val n = Crosswords.size(level)
+        val pool = words.distinctBy { it.first.key }.mapNotNull { (ref, w) -> Crosswords.term(w.target)?.let { Triple(ref, w, it) } }
+            .distinctBy { Crosswords.letters(it.third.first) }
+            .fold(emptyList<Triple<ItemRef, Word, Pair<String, String?>>>()) { kept, t -> if (kept.any { texts.rivals(it.second, t.second) || same(it.second.native, t.second.native) }) kept else kept + t }
+            .take(12)
+        val spots = Crosswords.layout(pool.map { Crosswords.letters(it.third.first)!! }, n, random) ?: return null
+        val entries = pool.zip(spots).mapNotNull { (t, s) ->
+            s?.let { CrossEntry(t.first, t.third.first, Crosswords.letters(t.third.first)!!, t.second.native, t.third.second, s.row, s.col, s.across) }
+        }
+        // Numbered as in a printed crossword: top to bottom, then left to right.
+        return Exercise.Crossword(entries.sortedWith(compareBy({ it.row }, { it.col }, { !it.across })))
+    }
+
+    /** Null when fewer than two pairs are left once words with the same meaning are dropped (hello, hi, good morning). */
+    private fun matchPairs(words: List<Pair<ItemRef, Word>>): Exercise? {
         val pairs = words.distinctBy { it.second.native.lowercase() }.distinctBy { it.second.target.lowercase() }
             .fold(emptyList<Pair<ItemRef, Word>>()) { kept, p -> if (kept.any { texts.rivals(it.second, p.second) }) kept else kept + p }
         val n = pairs.size
+        if (n < 2) return null
         return Exercise.MatchPairs(
             pairs = pairs.map { it.second.target to it.second.native },
             refs = pairs.map { it.first },

@@ -1,0 +1,6 @@
+# Level 7 grammar topics. Drafted by AI: not yet reviewed.
+- {id: fr.g.passe-compose-avoir, cefr: A2.1, examples: [fr.s.hier-j-ai-travaille-toute-la-journee, fr.s.hier-soir-j-ai-regarde-un-film, fr.s.tu-as-mange]}
+- {id: fr.g.passe-compose-irregular, cefr: A2.1, examples: [fr.s.samedi-j-ai-fait-les-courses, fr.s.j-ai-pris-le-train-pour-lyon, fr.s.je-n-ai-pas-vu-le-film]}
+- {id: fr.g.passe-compose-etre, cefr: A2.1, examples: [fr.s.samedi-je-suis-alle-au-cinema, fr.s.elle-est-allee-a-la-plage, fr.s.nous-sommes-alles-a-paris-en-train]}
+- {id: fr.g.sequence-words, cefr: A2.1, examples: [fr.s.d-abord-j-ai-pris-le-petit-dejeuner, fr.s.ensuite-je-suis-alle-au-marche, fr.s.enfin-je-suis-rentre-a-la-maison]}
+- {id: fr.g.c-etait, cefr: A2.1, examples: [fr.s.oui-c-etait-super, fr.s.le-film-c-etait-genial, fr.s.non-c-etait-un-peu-ennuyeux]}

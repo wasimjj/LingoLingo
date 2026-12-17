@@ -1,0 +1,44 @@
+# Level 8 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.j-habite-dans-un-appartement, text: "J'habite dans un appartement."}
+- {id: fr.s.dans-mon-appartement-il-y-a-deux-chambres, text: "Dans mon appartement, il y a deux chambres.", alt: ["Il y a deux chambres dans mon appartement.", "Dans mon appartement, il y a 2 chambres."]}
+- {id: fr.s.la-cuisine-est-petite, text: "La cuisine est petite."}
+- {id: fr.s.le-salon-est-tres-grand, text: "Le salon est très grand."}
+- {id: fr.s.ou-est-la-salle-de-bains, text: "Où est la salle de bains ?", alt: ["La salle de bains est où ?", "Où se trouve la salle de bains ?"]}
+- {id: fr.s.le-livre-est-sur-la-table, text: "Le livre est sur la table."}
+- {id: fr.s.le-telephone-est-sous-le-canape, text: "Le téléphone est sous le canapé."}
+- {id: fr.s.les-cles-sont-dans-la-cuisine, text: "Les clés sont dans la cuisine."}
+- {id: fr.s.ou-sont-mes-cles, text: "Où sont mes clés ?", alt: ["Mes clés sont où ?"]}
+- {id: fr.s.aujourd-hui-je-porte-une-chemise-bleue, text: "Aujourd'hui, je porte une chemise bleue.", alt: ["Je porte une chemise bleue aujourd'hui."]}
+- {id: fr.s.elle-porte-une-robe-noire, text: "Elle porte une robe noire."}
+- {id: fr.s.il-fait-froid-prends-ton-manteau, text: "Il fait froid, prends ton manteau !", alt: ["Il fait froid, prends ton manteau."]}
+- {id: fr.s.j-aime-ce-pull, text: "J'aime ce pull."}
+- {id: fr.s.je-peux-essayer-cette-robe, text: "Je peux essayer cette robe ?", alt: ["Est-ce que je peux essayer cette robe ?", "Puis-je essayer cette robe ?"]}
+- {id: fr.s.ces-chaussures-sont-trop-petites, text: "Ces chaussures sont trop petites."}
+- {id: fr.s.ce-pantalon-est-trop-grand, text: "Ce pantalon est trop grand."}
+- {id: fr.s.je-prends-cette-chemise, text: "Je prends cette chemise."}
+- {id: fr.s.j-ai-mal-a-la-tete, text: "J'ai mal à la tête."}
+- {id: fr.s.j-ai-mal-au-ventre, text: "J'ai mal au ventre."}
+- {id: fr.s.il-a-mal-au-dos, text: "Il a mal au dos."}
+- {id: fr.s.je-suis-malade-aujourd-hui, text: "Je suis malade aujourd'hui.", alt: ["Aujourd'hui, je suis malade."]}
+- {id: fr.s.tu-as-mal-ou, text: "Tu as mal où ?", alt: ["Où est-ce que tu as mal ?", "Où as-tu mal ?"]}
+- {id: fr.s.j-ai-de-la-fievre, text: "J'ai de la fièvre."}
+- {id: fr.s.j-ai-un-rhume, text: "J'ai un rhume."}
+- {id: fr.s.j-ai-mal-a-la-gorge, text: "J'ai mal à la gorge."}
+- {id: fr.s.je-vais-chez-le-medecin, text: "Je vais chez le médecin."}
+- {id: fr.s.il-faut-boire-de-l-eau, text: "Il faut boire de l'eau."}
+- {id: fr.s.tu-dois-te-reposer, text: "Tu dois te reposer."}
+- {id: fr.s.je-dois-aller-a-la-pharmacie, text: "Je dois aller à la pharmacie."}
+- {id: fr.s.il-faut-dormir-huit-heures, text: "Il faut dormir huit heures.", alt: ["Il faut dormir 8 heures."]}
+- {id: fr.s.vous-devez-prendre-ce-medicament, text: "Vous devez prendre ce médicament."}
+- {id: fr.s.tu-dois-rester-au-lit, text: "Tu dois rester au lit."}
+- {id: fr.s.ca-va-mieux-aujourd-hui, text: "Ça va mieux aujourd'hui ?", alt: ["Est-ce que ça va mieux aujourd'hui ?", "Aujourd'hui, ça va mieux ?"]}
+- {id: fr.s.oui-je-vais-mieux-merci, text: "Oui, je vais mieux, merci."}
+- {id: fr.s.bon-retablissement, text: "Bon rétablissement !"}
+# Added for the conversations at the pharmacy, the doctor's and the clothes shop. Drafted by AI: not yet reviewed.
+- {id: fr.s.quelle-taille-faites-vous, text: "Quelle taille faites-vous ?", alt: ["Vous faites quelle taille ?"]}
+- {id: fr.s.quelle-couleur-preferez-vous, text: "Quelle couleur préférez-vous ?", alt: ["Vous préférez quelle couleur ?"]}
+- {id: fr.s.les-cabines-d-essayage-sont-au-fond, text: "Les cabines d'essayage sont au fond."}
+- {id: fr.s.vous-payez-a-la-caisse, text: "Vous payez à la caisse.", alt: ["Vous pouvez payer à la caisse."]}
+- {id: fr.s.j-ai-mal-a-la-gorge-depuis-deux-jours, text: "J'ai mal à la gorge depuis deux jours.", alt: ["J'ai mal à la gorge depuis 2 jours.", "Depuis deux jours, j'ai mal à la gorge."]}
+- {id: fr.s.je-voudrais-un-rendez-vous, text: "Je voudrais un rendez-vous avec le médecin.", alt: ["Je voudrais prendre rendez-vous avec le médecin."]}
+- {id: fr.s.prenez-un-comprime-trois-fois-par-jour, text: "Prenez un comprimé trois fois par jour.", alt: ["Prenez un comprimé 3 fois par jour."]}

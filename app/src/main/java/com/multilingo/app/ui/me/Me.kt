@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,7 +32,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.data.LanguagePrefs
+import com.multilingo.app.domain.AchievementState
 import com.multilingo.app.domain.Achievements
+import com.multilingo.app.domain.Sparks
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.Routes
 import com.multilingo.app.ui.components.ScreenScaffold
@@ -94,6 +97,13 @@ fun achievementTitle(id: String): Int = when (id) {
     else -> error("No title for achievement $id")
 }
 
+/** The title resource holds the name, then how it is earned ("First steps · finish a lesson"): the two apart. */
+@Composable
+internal fun achievementText(id: String): Pair<String, String?> {
+    val parts = stringResource(achievementTitle(id)).split(stringResource(R.string.dot_separator), limit = 2)
+    return parts[0] to parts.getOrNull(1)
+}
+
 @Composable
 fun MeScreen(vm: AppViewModel, go: (String) -> Unit) {
     val stats = vm.stats()
@@ -107,10 +117,16 @@ fun MeScreen(vm: AppViewModel, go: (String) -> Unit) {
         ))
         SoftCard(gap = 0.dp, padding = Spacing.m) {
             LinkRow(stringResource(R.string.me_progress), stringResource(R.string.me_progress_body), { go(Routes.PROGRESS) })
+            // Needs a server: without one there are no other learners to show, and none are invented.
+            if (vm.account.configured) {
+                HorizontalDivider(color = c.line)
+                LinkRow(stringResource(R.string.board_title), stringResource(R.string.board_body), { go(Routes.LEADERBOARD) })
+            }
             HorizontalDivider(color = c.line)
             LinkRow(stringResource(R.string.me_profile), stringResource(R.string.me_profile_body), { go(Routes.PROFILE) })
             HorizontalDivider(color = c.line)
             LinkRow(stringResource(R.string.settings_title), stringResource(R.string.me_settings_body), { go(Routes.SETTINGS) })
+            if (com.multilingo.app.BuildConfig.QA) { HorizontalDivider(color = c.line); com.multilingo.app.ui.qa.QaLink(go) }
         }
     }
 }
@@ -142,6 +158,8 @@ fun ProgressScreen(vm: AppViewModel, onBack: () -> Unit) {
     val stats = vm.stats()
     val streak = vm.streakState
     val unlocked = vm.unlockedAchievements()
+    val new = rememberSaveable { vm.newAchievements() } // marked "New" this once; opening the list celebrates nothing again
+    LaunchedEffect(Unit) { vm.achievementsViewed(new) }
     ScreenScaffold(stringResource(R.string.progress_title), onBack = onBack) {
         Tiles(listOf(
             Stat(R.drawable.ic_flame, vm.displayedStreak.toString(), stringResource(R.string.stat_current_streak)),
@@ -170,14 +188,25 @@ fun ProgressScreen(vm: AppViewModel, onBack: () -> Unit) {
         }
         SectionCard(stringResource(R.string.progress_achievements, unlocked.size, Achievements.all.size)) {
             Achievements.all.forEach { ach ->
-                val got = ach.id in unlocked
+                val st = Achievements.state(ach, stats, unlocked, new)
+                val got = st == AchievementState.UNLOCKED || st == AchievementState.NEW
                 val c = LocalSoft.current
                 val state = stringResource(if (got) R.string.a11y_achieved else R.string.a11y_not_yet)
-                SoftRow(Modifier.heightIn(min = 40.dp).semantics(mergeDescendants = true) { stateDescription = state }) {
-                    Icon(painterResource(R.drawable.ic_star), null, Modifier.size(22.dp), tint = if (got) c.warm else c.line)
+                val (name, how) = achievementText(ach.id)
+                SoftRow(Modifier.heightIn(min = 48.dp).semantics(mergeDescendants = true) { stateDescription = state }) {
+                    AchievementBadge(ach.id, got, size = 36.dp)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        Text(stringResource(achievementTitle(ach.id)), style = if (got) SoftType.strong else SoftType.body, color = if (got) c.text else c.muted)
-                        if (!got) SoftProgress(ach.progress(stats).toFloat() / ach.target, height = 6.dp)
+                        Text(name, style = SoftType.strong, color = if (got) c.text else c.muted)
+                        how?.let { Muted(it) }
+                        if (st == AchievementState.IN_PROGRESS) SoftProgress(ach.progress(stats).toFloat() / ach.target, height = 6.dp)
+                    }
+                    when (st) {
+                        AchievementState.NEW -> SoftTag(stringResource(R.string.ach_new), Tone.DONE)
+                        AchievementState.UNLOCKED -> Icon(painterResource(R.drawable.ic_check), null, Modifier.size(20.dp), tint = c.done)
+                        else -> Column(horizontalAlignment = Alignment.End) { // what it pays, and how far along it is
+                            SoftTag(stringResource(R.string.sparks_amount, Sparks.achievement(ach.tier)), Tone.GUIDE)
+                            if (st == AchievementState.IN_PROGRESS) Muted("${ach.progress(stats)}/${ach.target}")
+                        }
                     }
                 }
             }

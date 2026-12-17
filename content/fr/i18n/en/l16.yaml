@@ -1,0 +1,186 @@
+# English overlay for level 16. Drafted by AI: not yet reviewed.
+fr.l16:
+  title: Comparing
+  description: Compare things, places and prices, say what is best, and choose a phone in a shop.
+  goals:
+    - {id: g1, review: draft_ai, text: "Compare two things with plus, moins and aussi"}
+    - {id: g2, review: draft_ai, text: "Say what is better, worse and the best"}
+    - {id: g3, review: draft_ai, text: "Compare two products and choose one in a shop"}
+fr.l16.u1:
+  title: Faster, slower
+  description: More, less and as … as.
+  tip: 'plus … que (more … than), moins … que (less … than), aussi … que (as … as). The adjective still agrees: ma valise est plus lourde.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Compare two things"}
+    - {id: g2, review: draft_ai, text: "Say something is easier or harder"}
+fr.l16.u1.k1: {title: "Faster than the bus"}
+fr.l16.u1.k2: {title: "Easier, more comfortable"}
+fr.l16.u1.k3: {title: "Listen: which is better?"}
+fr.l16.u1.k4: {title: "Checkpoint"}
+fr.l16.u2:
+  title: Better and worse
+  description: meilleur, mieux, pire; comparing places.
+  tip: 'Not "plus bon": say meilleur (better, with nouns) and mieux (better, with verbs). Worse is pire.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what is better or worse"}
+    - {id: g2, review: draft_ai, text: "Compare places and the weather"}
+fr.l16.u2.k1: {title: "Better than the other"}
+fr.l16.u2.k2: {title: "North and south"}
+fr.l16.u2.k3: {title: "What do you prefer?"}
+fr.l16.u2.k4: {title: "Checkpoint"}
+fr.l16.u3:
+  title: The best
+  description: The most, the least; more and fewer things.
+  tip: 'The best: le meilleur café, la plus belle plage. With nouns: plus de, moins de, autant de (more, less, as much).'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what is the best or the cheapest"}
+    - {id: g2, review: draft_ai, text: "Compare amounts: more time, more choice"}
+fr.l16.u3.k1: {title: "The best café in town"}
+fr.l16.u3.k2: {title: "More choice, less time"}
+fr.l16.u3.k3: {title: "Review"}
+fr.l16.u3.k4: {title: "Checkpoint"}
+fr.l16.u4:
+  title: Choosing a phone
+  description: Compare two models and decide.
+  tip: 'This one: celui-ci (masculine), celle-ci (feminine). Je prends celle-ci: I''ll take this one.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask about the difference between two products"}
+    - {id: g2, review: draft_ai, text: "Compare price and quality, then choose"}
+fr.l16.u4.k1: {title: "Which model?"}
+fr.l16.u4.k2: {title: "A hundred euros more"}
+fr.l16.u4.k3: {title: "In the phone shop"}
+fr.l16.u4.k4: {title: "Checkpoint"}
+
+fr.v.plus: {gloss: ["more", "-er"]}
+fr.v.moins: {gloss: ["less", "fewer"]}
+fr.v.rapide: {gloss: ["fast", "quick"]}
+fr.v.lent: {gloss: ["slow"]}
+fr.v.lourd: {gloss: ["heavy"]}
+fr.v.leger: {gloss: ["light", "lightweight"]}
+fr.v.facile: {gloss: ["easy"]}
+fr.v.difficile: {gloss: ["difficult", "hard"]}
+fr.v.interessant: {gloss: ["interesting"]}
+fr.v.confortable: {gloss: ["comfortable"]}
+fr.v.pratique: {gloss: ["practical", "handy", "convenient"]}
+fr.v.meilleur: {gloss: ["better", "best"]}
+fr.v.le-plus: {gloss: ["the most", "most"]}
+fr.v.le-moins: {gloss: ["the least", "least"]}
+fr.v.pire: {gloss: ["worse", "worst"]}
+fr.v.la-montagne: {gloss: ["the mountains", "the mountain", "mountain"]}
+fr.v.le-sud: {gloss: ["the south", "south"]}
+fr.v.le-nord: {gloss: ["the north", "north"]}
+fr.v.l-air: {gloss: ["the air", "air"]}
+fr.v.pollue: {gloss: ["polluted"]}
+fr.v.le-modele: {gloss: ["the model", "model"]}
+fr.v.la-difference: {gloss: ["the difference", "difference"]}
+fr.v.l-appareil-photo: {gloss: ["the camera", "camera"]}
+fr.v.la-batterie: {gloss: ["the battery", "battery"]}
+fr.v.durer: {gloss: ["to last"]}
+fr.v.celui-ci: {gloss: ["this one"], note: "For a masculine noun."}
+fr.v.celle-ci: {gloss: ["this one"], note: "For a feminine noun."}
+fr.v.cent: {gloss: ["a hundred", "one hundred", "100"]}
+fr.v.entre: {gloss: ["between"]}
+fr.v.parfait: {gloss: ["perfect"]}
+fr.v.de-plus: {gloss: ["more", "extra"]}
+fr.v.autant-de: {gloss: ["as much", "as many"]}
+fr.v.le-temps: {gloss: ["time", "the time"]}
+fr.v.la-place: {gloss: ["room", "space", "the space"]}
+fr.v.les-transports: {gloss: ["transport", "public transport", "transportation"]}
+fr.v.choisir: {gloss: ["to choose"]}
+fr.v.le-choix: {gloss: ["the choice", "choice"]}
+fr.v.la-qualite: {gloss: ["the quality", "quality"]}
+fr.v.hesiter: {gloss: ["to hesitate", "can't decide"]}
+
+fr.s.le-train-est-plus-rapide-que-le-bus: {tr: "The train is faster than the bus.", alt: ["The train is quicker than the bus."]}
+fr.s.le-bus-est-moins-cher-que-le-taxi: {tr: "The bus is cheaper than the taxi.", alt: ["The bus is less expensive than the taxi.", "The bus is cheaper than a taxi."]}
+fr.s.le-velo-est-plus-lent-que-la-voiture: {tr: "The bike is slower than the car.", alt: ["Cycling is slower than the car.", "The bicycle is slower than the car."]}
+fr.s.ma-valise-est-plus-lourde-que-ton-sac: {tr: "My suitcase is heavier than your bag."}
+fr.s.ce-telephone-est-aussi-leger-que-l-autre: {tr: "This phone is as light as the other one.", alt: ["This phone is as light as the other."]}
+fr.s.le-francais-est-plus-difficile-que-l-anglais: {tr: "Is French harder than English?", alt: ["French is harder than English.", "Is French more difficult than English?"]}
+fr.s.c-est-difficile-de-choisir: {tr: "It's hard to choose.", alt: ["It's difficult to choose."]}
+fr.s.ce-film-est-moins-interessant-que-le-livre: {tr: "This film is less interesting than the book.", alt: ["This movie is less interesting than the book.", "The film is less interesting than the book."]}
+fr.s.ce-canape-est-plus-confortable-que-le-lit: {tr: "This sofa is more comfortable than the bed.", alt: ["This couch is more comfortable than the bed."]}
+fr.s.le-metro-est-plus-pratique-que-la-voiture: {tr: "The metro is more practical than the car.", alt: ["The underground is handier than the car.", "The subway is more convenient than the car."]}
+fr.s.ce-restaurant-est-meilleur-que-l-autre: {tr: "This restaurant is better than the other one.", alt: ["This restaurant is better than the other."]}
+fr.s.c-est-le-meilleur-cafe-de-la-ville: {tr: "It's the best coffee in town.", alt: ["It's the best café in town.", "This is the best coffee in the city."]}
+fr.s.c-est-la-plus-belle-plage-de-france: {tr: "It's the most beautiful beach in France.", alt: ["It's the nicest beach in France.", "This is the most beautiful beach in France."]}
+fr.s.c-est-le-moins-cher: {tr: "It's the cheapest.", alt: ["It's the cheapest one.", "This is the least expensive."]}
+fr.s.c-est-pire-qu-avant: {tr: "It's worse than before."}
+fr.s.j-aime-mieux-la-montagne-que-la-mer: {tr: "I prefer the mountains to the sea.", alt: ["I like the mountains better than the sea.", "I prefer the mountains to the seaside."]}
+fr.s.il-fait-plus-chaud-dans-le-sud: {tr: "It's warmer in the south.", alt: ["It's hotter in the south."]}
+fr.s.il-pleut-plus-dans-le-nord: {tr: "It rains more in the north."}
+fr.s.a-la-campagne-l-air-est-moins-pollue: {tr: "In the countryside, the air is less polluted.", alt: ["In the country, the air is less polluted."]}
+fr.s.en-ville-il-y-a-plus-de-transports: {tr: "In town, there's more transport.", alt: ["In the city, there's more public transport.", "In town there is more transport."]}
+fr.s.il-y-a-plus-de-choix-ici: {tr: "There's more choice here.", alt: ["There is more choice here."]}
+fr.s.il-y-a-autant-de-place-ici: {tr: "There's as much room here.", alt: ["There is as much space here.", "There's just as much room here."]}
+fr.s.j-ai-moins-de-temps-qu-avant: {tr: "I have less time than before.", alt: ["I've got less time than before."]}
+fr.s.vous-cherchez-un-nouveau-telephone: {tr: "Are you looking for a new phone?"}
+fr.s.quelle-est-la-difference-entre-ces-deux-modeles: {tr: "What's the difference between these two models?", alt: ["What is the difference between these two models?"]}
+fr.s.celui-ci-est-plus-grand: {tr: "This one is bigger.", alt: ["This one is larger."]}
+fr.s.l-appareil-photo-est-meilleur: {tr: "The camera is better."}
+fr.s.et-il-est-plus-cher: {tr: "And is it more expensive?", alt: ["And it's more expensive?", "And does it cost more?"]}
+fr.s.oui-cent-euros-de-plus: {tr: "Yes, a hundred euros more.", alt: ["Yes, one hundred euros more.", "Yes, 100 euros more."]}
+fr.s.la-batterie-dure-aussi-longtemps: {tr: "The battery lasts just as long.", alt: ["The battery lasts as long."]}
+fr.s.je-prefere-le-moins-cher-il-est-aussi-rapide: {tr: "I prefer the cheaper one. Is it as fast?", alt: ["I prefer the cheapest one. Is it as fast?", "I'd rather have the cheaper one. Is it as quick?"]}
+fr.s.pour-un-usage-normal-c-est-parfait: {tr: "For normal use, it's perfect.", alt: ["For everyday use, it's perfect."]}
+fr.s.la-qualite-est-meilleure: {tr: "The quality is better."}
+fr.s.j-hesite-entre-les-deux: {tr: "I can't decide between the two.", alt: ["I'm hesitating between the two.", "I'm torn between the two."]}
+fr.s.je-prends-celle-ci: {tr: "I'll take this one.", alt: ["I'm taking this one."]}
+
+fr.g.comparatives:
+  title: "More, less, as: plus, moins, aussi"
+  summary: plus rapide que, moins cher que, aussi léger que.
+  body: |
+    Put **plus**, **moins** or **aussi** before the adjective and **que** after it:
+
+    | | |
+    |---|---|
+    | Le train est **plus** rapide **que** le bus. | faster than |
+    | Le bus est **moins** cher **que** le taxi. | cheaper than (less expensive) |
+    | Il est **aussi** léger **que** l'autre. | as light as |
+
+    The adjective still agrees: *ma valise est plus lourd**e***.
+    Before a vowel, *que* becomes *qu'*: *qu'avant*.
+fr.g.meilleur-mieux:
+  title: "Better: meilleur and mieux"
+  summary: ce restaurant est meilleur, j'aime mieux la montagne.
+  body: |
+    *Bon* has its own comparative: **meilleur** (never *plus bon*). It agrees: *la qualité est meilleur**e***.
+
+    *Bien* becomes **mieux**, used with verbs: *j'aime **mieux** la montagne que la mer*.
+
+    **Pire** means worse: *c'est pire qu'avant*.
+fr.g.superlative:
+  title: "The best, the most: le plus, le meilleur"
+  summary: le meilleur café, la plus belle plage, le moins cher.
+  body: |
+    Add **le / la / les** to the comparative:
+
+    | | |
+    |---|---|
+    | c'est **le meilleur** café de la ville | the best |
+    | c'est **la plus** belle plage de France | the most beautiful |
+    | c'est **le moins** cher | the cheapest |
+
+    "In" after a superlative is **de**: *de la ville*, *de France*.
+fr.g.plus-de-moins-de:
+  title: "More time, less choice: plus de, moins de"
+  summary: plus de choix, moins de temps, autant de place.
+  body: |
+    With a noun, use **de**, with no article:
+
+    | | |
+    |---|---|
+    | **plus de** choix | more choice |
+    | **moins de** temps | less time |
+    | **autant de** place | as much room |
+
+    With a verb, just **plus** or **moins**: *il pleut **plus** dans le nord*.
+fr.g.celui-ci:
+  title: "This one: celui-ci, celle-ci"
+  summary: celui-ci est plus grand, je prends celle-ci.
+  body: |
+    To avoid repeating the noun, say **celui-ci** (masculine) or **celle-ci** (feminine):
+
+    - *le téléphone* → **celui-ci** est plus grand
+    - *la valise* → je prends **celle-ci**

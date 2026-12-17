@@ -1,0 +1,239 @@
+# English overlay for level 6. Drafted by AI: not yet reviewed.
+fr.l06:
+  title: My day and free time
+  description: Talk about your daily routine, how often you do things, your hobbies, the weather and your plans.
+  goals:
+    - {id: g1, review: reviewed, approved: "81eea085542b", text: "Describe your daily routine with times"}
+    - {id: g2, review: reviewed, approved: "89e89d4251d4", text: "Say how often you do things and talk about your hobbies"}
+    - {id: g3, review: reviewed, approved: "a3cc79f28cb5", text: "Talk about the weather and say what you are going to do"}
+fr.l06.u1:
+  title: My daily routine
+  description: Getting up, work, going to bed.
+  tip: 'Many daily-routine verbs take "me" in French: je me lève (I get up), literally "I get myself up".'
+  goals:
+    - {id: g1, review: reviewed, approved: "5f48caaf017b", text: "Say when you get up, start work and go to bed"}
+    - {id: g2, review: reviewed, approved: "8c21235b4983", text: "Ask someone whether they work today"}
+fr.l06.u1.k1: {title: "In the morning"}
+fr.l06.u1.k2: {title: "Work and evening"}
+fr.l06.u1.k3: {title: "Listen: my day"}
+fr.l06.u1.k4: {title: "Checkpoint"}
+fr.l06.u2:
+  title: How often?
+  description: Always, often, sometimes, never.
+  tip: 'Jamais needs "ne" before the verb: je ne mange jamais = I never eat. In speech, people often drop the "ne".'
+  goals:
+    - {id: g1, review: reviewed, approved: "cdb2b1b38897", text: "Say how often you do something"}
+    - {id: g2, review: reviewed, approved: "faf552b35b29", text: "Talk about your weekend habits"}
+fr.l06.u2.k1: {title: "Always, often, never"}
+fr.l06.u2.k2: {title: "Weekends and habits"}
+fr.l06.u2.k3: {title: "Talk about your week"}
+fr.l06.u2.k4: {title: "Checkpoint"}
+fr.l06.u3:
+  title: Free time
+  description: Sport, books, TV, music and films.
+  tip: 'Sports you play: jouer au foot. Activities you do: faire du sport, faire de la natation.'
+  goals:
+    - {id: g1, review: reviewed, approved: "f495b4bc780c", text: "Say which sports you play or do"}
+    - {id: g2, review: reviewed, approved: "7f7eda1f4e7d", text: "Talk about what you like to do in your free time"}
+fr.l06.u3.k1: {title: "Sport"}
+fr.l06.u3.k2: {title: "Books, TV and music"}
+fr.l06.u3.k3: {title: "Going out"}
+fr.l06.u3.k4: {title: "Review"}
+fr.l06.u3.k5: {title: "Checkpoint"}
+fr.l06.u4:
+  title: Weather and plans
+  description: Sun, rain, seasons and what you are going to do.
+  tip: 'To talk about the near future, use aller + a verb: je vais visiter = I am going to visit.'
+  goals:
+    - {id: g1, review: reviewed, approved: "e4262fa183b8", text: "Ask about and describe the weather"}
+    - {id: g2, review: reviewed, approved: "6f1834536ee9", text: "Say what you are going to do this weekend"}
+fr.l06.u4.k1: {title: "What's the weather like?"}
+fr.l06.u4.k2: {title: "This weekend"}
+fr.l06.u4.k3: {title: "Weather and plans"}
+fr.l06.u4.k4: {title: "Checkpoint"}
+
+fr.v.je-me-reveille: {gloss: ["I wake up"]}
+fr.v.je-me-leve: {gloss: ["I get up"], note: "Different from je me réveille (I wake up): you can wake up and stay in bed."}
+fr.v.je-me-douche: {gloss: ["I shower", "I take a shower", "I have a shower"]}
+fr.v.je-m-habille: {gloss: ["I get dressed"]}
+fr.v.le-petit-dejeuner: {gloss: ["breakfast", "the breakfast"]}
+fr.v.tot: {gloss: ["early"]}
+fr.v.je-travaille: {gloss: ["I work", "I'm working", "I am working"]}
+fr.v.je-commence: {gloss: ["I start", "I begin"]}
+fr.v.je-finis: {gloss: ["I finish"]}
+fr.v.je-rentre: {gloss: ["I go home", "I come home", "I get home"]}
+fr.v.je-me-couche: {gloss: ["I go to bed"]}
+fr.v.tard: {gloss: ["late"], note: "Late in the day. Late for an appointment is en retard."}
+fr.v.toujours: {gloss: ["always", "still"]}
+fr.v.souvent: {gloss: ["often"]}
+fr.v.parfois: {gloss: ["sometimes"]}
+fr.v.jamais: {gloss: ["never", "ever"], usage: "With a verb it needs ne: je ne bois jamais de café."}
+fr.v.tous-les-jours: {gloss: ["every day"]}
+fr.v.le-week-end: {gloss: ["the weekend", "weekend", "at the weekend"]}
+fr.v.une-fois-par-semaine: {gloss: ["once a week"]}
+fr.v.d-habitude: {gloss: ["usually", "normally"]}
+fr.v.le-sport: {gloss: ["sport", "sports", "the sport"]}
+fr.v.faire-du-sport: {gloss: ["to do sport", "to exercise", "to play sports"]}
+fr.v.jouer: {gloss: ["to play", "play"]}
+fr.v.le-foot: {gloss: ["football", "soccer"], usage: "Short for le football. Everyday word."}
+fr.v.la-natation: {gloss: ["swimming"]}
+fr.v.lire: {gloss: ["to read", "read"]}
+fr.v.le-livre: {gloss: ["the book", "book"]}
+fr.v.regarder: {gloss: ["to watch", "to look at", "watch"]}
+fr.v.la-tele: {gloss: ["TV", "the TV", "television"], usage: "Short for la télévision."}
+fr.v.ecouter: {gloss: ["to listen to", "to listen", "listen"], note: "No word for \"to\": j'écoute la radio = I listen to the radio."}
+fr.v.la-musique: {gloss: ["music", "the music"]}
+fr.v.le-cinema: {gloss: ["the cinema", "cinema", "the movies"]}
+fr.v.quel-temps-fait-il: {gloss: ["what's the weather like", "what is the weather like"]}
+fr.v.il-fait-beau: {gloss: ["it's nice weather", "it's sunny", "the weather is nice"]}
+fr.v.il-pleut: {gloss: ["it's raining", "it rains"]}
+fr.v.il-fait-froid: {gloss: ["it's cold"]}
+fr.v.il-fait-chaud: {gloss: ["it's hot", "it's warm"]}
+fr.v.il-neige: {gloss: ["it's snowing", "it snows"]}
+fr.v.l-ete: {gloss: ["summer", "the summer"], note: "In summer = en été."}
+fr.v.l-hiver: {gloss: ["winter", "the winter"], note: "In winter = en hiver."}
+fr.v.ce-week-end: {gloss: ["this weekend"]}
+fr.v.la-semaine-prochaine: {gloss: ["next week"]}
+fr.v.on-va: {gloss: ["we're going", "we are going", "let's go"], note: "On often means we in everyday speech."}
+fr.v.visiter: {gloss: ["to visit", "visit"], usage: "For places. To visit a person is rendre visite à."}
+
+fr.s.je-me-reveille-a-sept-heures: {tr: "I wake up at seven o'clock.", alt: ["I wake up at seven.", "I wake up at 7 o'clock.", "I wake up at 7."]}
+fr.s.je-me-leve-tot: {tr: "I get up early in the morning.", alt: ["I get up early.", "In the morning I get up early."]}
+fr.s.je-me-douche-et-je-m-habille: {tr: "I have a shower and get dressed.", alt: ["I shower and get dressed.", "I take a shower and get dressed.", "I shower and I get dressed."]}
+fr.s.je-prends-le-petit-dejeuner: {tr: "I have breakfast at eight o'clock.", alt: ["I have breakfast at eight.", "I eat breakfast at eight o'clock.", "I have breakfast at 8."]}
+fr.s.je-commence-a-neuf-heures: {tr: "I start work at nine o'clock.", alt: ["I start work at nine.", "I begin work at nine o'clock.", "I start work at 9."]}
+fr.s.je-finis-a-six-heures: {tr: "I finish at six o'clock.", alt: ["I finish at six.", "I finish at 6."]}
+fr.s.je-rentre-tard: {tr: "In the evening, I get home late.", alt: ["In the evening I get home late.", "I get home late in the evening.", "In the evening, I go home late."]}
+fr.s.je-me-couche-a-onze-heures: {tr: "I go to bed at eleven o'clock.", alt: ["I go to bed at eleven.", "I go to bed at 11."]}
+fr.s.tu-travailles-aujourd-hui: {tr: "Are you working today?", alt: ["Do you work today?"]}
+fr.s.je-bois-toujours-du-cafe: {tr: "I always drink coffee in the morning.", alt: ["In the morning I always drink coffee."]}
+fr.s.je-vais-souvent-au-marche: {tr: "I often go to the market."}
+fr.s.parfois-je-prends-le-bus: {tr: "Sometimes I take the bus.", alt: ["I sometimes take the bus.", "Sometimes, I take the bus."]}
+fr.s.je-ne-mange-jamais-de-viande: {tr: "I never eat meat."}
+fr.s.je-travaille-tous-les-jours: {tr: "I work every day."}
+fr.s.le-week-end-je-me-leve-tard: {tr: "At the weekend, I get up late.", alt: ["At weekends I get up late.", "On the weekend, I get up late.", "On weekends I get up late."]}
+fr.s.je-fais-les-courses-une-fois-par-semaine: {tr: "I do the shopping once a week.", alt: ["I go shopping once a week.", "I do my shopping once a week."]}
+fr.s.d-habitude-je-rentre-a-pied: {tr: "Usually, I walk home.", alt: ["Usually I walk home.", "I usually walk home.", "Usually, I go home on foot."]}
+fr.s.vous-travaillez-le-week-end: {tr: "Do you work at the weekend?", alt: ["Do you work at weekends?", "Do you work on the weekend?", "Do you work on weekends?"]}
+fr.s.je-fais-du-sport-le-samedi: {tr: "I do sport on Saturdays.", alt: ["I exercise on Saturdays.", "I play sports on Saturdays.", "I do sport on Saturday."]}
+fr.s.je-joue-au-foot-avec-mes-amis: {tr: "I play football with my friends.", alt: ["I play soccer with my friends."]}
+fr.s.elle-fait-de-la-natation: {tr: "She goes swimming.", alt: ["She swims.", "She does swimming."]}
+fr.s.tu-aimes-le-sport: {tr: "Do you like sport?", alt: ["Do you like sports?"]}
+fr.s.j-aime-lire-le-soir: {tr: "I like reading in the evening.", alt: ["I like to read in the evening.", "I love reading in the evening."]}
+fr.s.je-lis-un-livre: {tr: "I'm reading a book.", alt: ["I am reading a book.", "I read a book."]}
+fr.s.je-regarde-la-tele-avec-ma-famille: {tr: "I watch TV with my family.", alt: ["I'm watching TV with my family.", "I watch television with my family."]}
+fr.s.j-ecoute-de-la-musique-dans-le-bus: {tr: "I listen to music on the bus."}
+fr.s.on-va-au-cinema-ce-soir: {tr: "Shall we go to the cinema tonight?", alt: ["Are we going to the cinema tonight?", "Shall we go to the cinema this evening?", "Shall we go to the movies tonight?"]}
+fr.s.quel-temps-fait-il-aujourd-hui: {tr: "What's the weather like today?", alt: ["What is the weather like today?"]}
+fr.s.il-fait-beau-aujourd-hui: {tr: "The weather is nice today.", alt: ["It's nice today.", "It's sunny today.", "It's a nice day today."]}
+fr.s.il-pleut-je-reste-a-la-maison: {tr: "It's raining, I'm staying at home.", alt: ["It's raining, so I'm staying at home.", "It's raining, I'm staying home."]}
+fr.s.en-hiver-il-fait-froid: {tr: "In winter, it's cold.", alt: ["In winter it's cold.", "It's cold in winter."]}
+fr.s.en-ete-il-fait-chaud: {tr: "In summer, it's hot.", alt: ["In summer it's hot.", "It's hot in summer."]}
+fr.s.il-neige-ce-matin: {tr: "It's snowing this morning."}
+fr.s.ce-week-end-je-vais-visiter-paris: {tr: "This weekend, I'm going to visit Paris.", alt: ["This weekend I'm going to visit Paris.", "I'm going to visit Paris this weekend."]}
+fr.s.demain-il-va-pleuvoir: {tr: "Tomorrow, it's going to rain.", alt: ["Tomorrow it's going to rain.", "It's going to rain tomorrow."]}
+fr.s.on-va-jouer-au-foot: {tr: "Shall we play football on Saturday?", alt: ["Are we going to play football on Saturday?", "Shall we play soccer on Saturday?"]}
+fr.s.la-semaine-prochaine-je-vais-travailler: {tr: "Next week, I'm going to work in Lyon.", alt: ["Next week I'm going to work in Lyon.", "I'm going to work in Lyon next week."]}
+fr.s.qu-est-ce-que-tu-vas-faire: {tr: "What are you going to do this weekend?", alt: ["What are you doing this weekend?"]}
+
+fr.g.reflexive-verbs:
+  title: "Daily routine: je me lève"
+  summary: je me lève, je me couche, je m'habille.
+  body: |
+    Many routine verbs have a small extra word, **me**, that means *myself*:
+
+    | | |
+    |---|---|
+    | je **me** lève | I get up |
+    | tu **te** lèves | you get up |
+    | il / elle **se** lève | he / she gets up |
+    | vous **vous** levez | you get up (formal or plural) |
+
+    Before a vowel or a silent h, **me** becomes **m'**: je **m'**habille.
+fr.g.present-er:
+  title: "Verbs ending in -er"
+  summary: je travaille, tu travailles, vous travaillez.
+  body: |
+    Most French verbs end in **-er** in the dictionary and change their ending like this:
+
+    | travailler (to work) | |
+    |---|---|
+    | je travaill**e** | I work |
+    | tu travaill**es** | you work |
+    | il / elle / on travaill**e** | he / she works, we work |
+    | vous travaill**ez** | you work (formal or plural) |
+
+    **je travaille**, **tu travailles** and **il travaille** all sound the same: the endings are silent.
+fr.g.frequency:
+  title: "How often"
+  summary: toujours, souvent, parfois, jamais.
+  body: |
+    These words usually come **right after the verb**:
+
+    - Je bois **toujours** du café. (I always drink coffee.)
+    - Je vais **souvent** au marché. (I often go to the market.)
+
+    **Parfois** and **d'habitude** often start the sentence: **Parfois**, je prends le bus.
+
+    **Jamais** works like *pas*: **ne** goes before the verb.
+
+    - Je **ne** mange **jamais** de viande. (I never eat meat.)
+fr.g.faire-jouer:
+  title: "Sport and hobbies: faire, jouer"
+  summary: faire du sport, jouer au foot.
+  body: |
+    For games and team sports, use **jouer à**:
+
+    - Je joue **au** foot. (à + le = au)
+
+    For activities, use **faire de**:
+
+    - Je fais **du** sport. (de + le = du)
+    - Elle fait **de la** natation.
+
+    | faire (to do) | |
+    |---|---|
+    | je **fais** | I do |
+    | tu **fais** | you do |
+    | il / elle **fait** | he / she does |
+fr.g.weather:
+  title: "The weather"
+  summary: il fait beau, il pleut, il neige.
+  body: |
+    Most weather phrases start with **il fait**:
+
+    - **Il fait** beau. (The weather is nice.)
+    - **Il fait** froid / chaud. (It's cold / hot.)
+
+    Rain and snow have their own verbs:
+
+    - **Il pleut.** (It's raining.)
+    - **Il neige.** (It's snowing.)
+
+    Seasons: **en** été, **en** hiver.
+fr.g.futur-proche:
+  title: "Going to: aller + verb"
+  summary: je vais visiter, il va pleuvoir.
+  body: |
+    To say what is going to happen, use **aller** + a verb in the dictionary form:
+
+    - Je **vais visiter** Paris. (I'm going to visit Paris.)
+    - Il **va pleuvoir**. (It's going to rain.)
+    - Qu'est-ce que tu **vas faire** ? (What are you going to do?)
+
+    | aller | |
+    |---|---|
+    | je **vais** | I'm going |
+    | tu **vas** | you're going |
+    | il / elle / on **va** | he / she is going, we're going |
+    | vous **allez** | you're going |
+
+# Added for the conversation "Paying the bill". Drafted by AI: not yet reviewed.
+fr.v.alors: {gloss: ["so", "then", "well"], note: "Often starts a sentence: Alors, ça fait combien ?"}
+fr.v.bien-sur: {gloss: ["of course", "sure"]}
+fr.v.voila: {gloss: ["here is", "here you are", "there you go", "here's"]}
+fr.s.on-va-au-restaurant-ce-soir: {tr: "Shall we go to a restaurant tonight?", alt: ["Shall we go to the restaurant tonight?", "Are we going to a restaurant tonight?", "Shall we go to a restaurant this evening?"]}
+fr.s.bien-sur: {tr: "Of course!", alt: ["Sure!", "Of course."]}
+fr.s.l-addition-s-il-vous-plait: {tr: "The bill, please.", alt: ["Can I have the bill, please?", "The check, please."]}
+fr.s.voila-l-addition: {tr: "Here's the bill.", alt: ["Here is the bill.", "Here you are, the bill.", "Here's the check."]}
+fr.s.alors-ca-fait-combien: {tr: "So, how much is it?", alt: ["So how much is it?", "So, how much does it come to?", "How much is it?"]}

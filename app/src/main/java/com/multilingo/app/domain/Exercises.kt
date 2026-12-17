@@ -51,6 +51,16 @@ sealed interface Exercise {
         override val instruction get() = Instruction.SPEAK
     }
 
+    /**
+     * Fill in a small crossword from the meanings of words already met. Each word is graded on its own, like the pairs of
+     * [MatchPairs]: the answer is [UserAnswer.MatchResult] with the words that are wrong. Never repeats.
+     */
+    data class Crossword(val entries: List<CrossEntry>) : Exercise {
+        override val items get() = entries.map { it.ref }
+        override val requeueOnMistake get() = false
+        override val instruction get() = Instruction.CROSSWORD
+    }
+
     /** Tap target/native pairs. Wrong pairings are recorded but the exercise never repeats. */
     data class MatchPairs(
         val pairs: List<Pair<String, String>>,
@@ -109,10 +119,25 @@ sealed interface Exercise {
         override val items get() = listOf(item)
         override val instruction get() = Instruction.FILL_BLANK
     }
+
+    /**
+     * Kami Newsroom: is this statement about the story true? [tr] is shown with the answer. It tests understanding, not one
+     * word, so it has no item and nothing is scheduled; a wrong answer is not asked again (it would be a free guess).
+     */
+    data class TrueFalse(val statement: String, val tr: String?, val truth: Boolean) : Exercise {
+        override val items get() = emptyList<ItemRef>()
+        override val requeueOnMistake get() = false
+        override val instruction get() = Instruction.TRUE_FALSE
+        /** The two choices in order: true, then false. */
+        val correctIndex get() = if (truth) 0 else 1
+    }
 }
 
 /** Exercise instructions as codes (no interface text in the domain layer). */
-enum class Instruction { PICTURE_SELECT, MEANING, SAY_IN_TARGET, SPEAK, MATCH_PAIRS, TRANSLATE, WRITE_TRANSLATION, LISTEN_TAP, FILL_BLANK }
+enum class Instruction { PICTURE_SELECT, MEANING, SAY_IN_TARGET, SPEAK, MATCH_PAIRS, TRANSLATE, WRITE_TRANSLATION, LISTEN_TAP, FILL_BLANK, CROSSWORD, TRUE_FALSE }
+
+/** Exercises graded word by word, whose answer lists the words that were wrong. */
+val Exercise.perItem: Boolean get() = this is Exercise.MatchPairs || this is Exercise.Crossword
 
 /** What the learner submitted. */
 sealed interface UserAnswer {
@@ -130,6 +155,8 @@ object Grader {
         is Exercise.PictureSelect -> choice(answer, exercise.correctIndex, exercise.options[exercise.correctIndex].target)
         is Exercise.SelectTranslation -> choice(answer, exercise.correctIndex, exercise.options[exercise.correctIndex])
         is Exercise.FillBlank -> choice(answer, exercise.correctIndex, exercise.fullSentence)
+        // No answer text: "Correct answer: <the statement>" would read as if it were true. The marked choice says it.
+        is Exercise.TrueFalse -> choice(answer, exercise.correctIndex, "")
         is Exercise.TypeAnswer -> AnswerChecker.check((answer as? UserAnswer.Text)?.value.orEmpty(), exercise.accepted)
         is Exercise.WordBank -> tokens(answer, exercise.accepted)
         is Exercise.ListenTap -> tokens(answer, exercise.accepted)
@@ -137,6 +164,11 @@ object Grader {
         is Exercise.MatchPairs -> {
             val bad = (answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty()
             Grade(bad.isEmpty(), "", if (bad.isEmpty()) null else GradeNote.PAIRS)
+        }
+        // The words that were wrong, as taught, so the feedback can show and say them.
+        is Exercise.Crossword -> {
+            val bad = (answer as? UserAnswer.MatchResult)?.mismatchedRefs.orEmpty()
+            Grade(bad.isEmpty(), exercise.entries.filter { it.ref in bad }.joinToString(", ") { it.taught })
         }
     }
 
@@ -147,7 +179,8 @@ object Grader {
         val h = AnswerChecker.stripDiacritics(AnswerChecker.normalize(heard))
         val best = accepted.maxByOrNull { similarity(h, AnswerChecker.stripDiacritics(AnswerChecker.normalize(it))) }!!
         val sim = similarity(h, AnswerChecker.stripDiacritics(AnswerChecker.normalize(best)))
-        return if (sim >= 0.8) Grade(true, best, note = GradeNote.ALMOST) else Grade(false, best)
+        // Wrong: show the sentence the learner was asked to say, never an accepted variant they did not see.
+        return if (sim >= 0.8) Grade(true, best, note = GradeNote.ALMOST) else Grade(false, accepted.first())
     }
 
     private fun similarity(a: String, b: String): Double {

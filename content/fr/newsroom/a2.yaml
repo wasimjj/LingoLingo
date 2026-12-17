@@ -1,0 +1,222 @@
+# Kami Newsroom episodes, Levels 9-14 (A2). See tools/content/newsroom.py. Drafted by AI: not yet reviewed.
+- id: fr.nw.l09
+  level: 9
+  review: draft_ai
+  emoji: "🛗"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: man, voice: m, guest: true}]
+  vocab: [fr.v.l-ascenseur, fr.v.la-cle, fr.v.la-reception, fr.v.l-etage, fr.v.troisieme, fr.v.l-escalier, fr.v.la-chambre-simple, fr.v.une-nuit, fr.v.l-heure]
+  new: [fr.v.le-bouton, fr.v.appuyer-sur]
+  headline: "Une heure dans l'ascenseur !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Ici Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Ce soir, c'est vraiment drôle.", face: encouraging, gesture: talk}
+    - {id: l3, by: anchor, say: "Un monsieur arrive à l'hôtel. Il prend une chambre simple pour une nuit.", face: neutral, gesture: explain, show: "🏨"}
+    - {id: l4, by: reporter, say: "Il prend la clé à la réception : chambre 312, troisième étage.", face: neutral, gesture: talk, show: "🔑"}
+    - {id: l5, by: anchor, say: "Il prend l'ascenseur…", face: thinking, gesture: explain, show: "🛗"}
+    - {id: l6, by: reporter, say: "…et il reste dans l'ascenseur. Une heure !", face: surprised, gesture: talk, show: "⏱️"}
+    - {id: l7, by: anchor, say: "Une heure ? Vraiment ?", face: confused, gesture: think}
+    - {id: l8, by: reporter, say: "Il n'appuie pas sur le bouton !", face: surprised, gesture: explain, show: "🔘", gag: true, beat: 1.2}
+    - {id: l9, by: anchor, say: "Enfin, une femme appuie sur le bouton.", face: happy, gesture: talk, show: "👆"}
+    - {id: l10, by: reporter, say: "Et le monsieur ?", face: confused, gesture: explain, show: "🤷"}
+    - {id: l10q, by: man, say: "Cet ascenseur, ça ne marche pas !", face: neutral, gesture: talk}
+    - {id: l11, by: anchor, say: "Bonne nuit, monsieur !", face: happy, gesture: wave}
+    - {id: l12, by: reporter, say: "Moi, ce soir, je prends l'escalier !", face: happy, gesture: celebrate, show: "🪜"}
+  outro:
+    high: {by: anchor, say: "Super ! Vous êtes vraiment très bon !"}
+    mid: {by: anchor, say: "Pas mal ! Encore une heure dans l'ascenseur ?"}
+    low: {by: reporter, say: "Moi aussi, ce soir, je prends l'escalier !"}
+  challenge:
+    - {type: meaning, word: fr.v.l-ascenseur}
+    - {type: write, word: fr.v.la-cle}
+    - {type: blank, line: l8, answer: appuie, options: [prend, reste], word: fr.v.appuyer-sur}
+    - {type: truefalse, id: q4, say: "Le monsieur reste deux heures dans l'ascenseur.", answer: false}
+    - {type: listen, line: l8, word: fr.v.le-bouton}
+    - {type: order, line: l12, word: fr.v.l-escalier, accept: ["Moi, ce soir, je prends l'escalier !", "Ce soir, je prends l'escalier !"]}
+    - {type: truefalse, id: q7, say: "La chambre est au troisième étage.", answer: true}
+    - {type: build, word: fr.v.appuyer-sur, tiles: [J'appuie, sur, le, bouton, prends, l'ascenseur], accept: ["J'appuie sur le bouton."]}
+
+- id: fr.nw.l10
+  level: 10
+  review: draft_ai
+  emoji: "🍽️"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: owner, voice: m, guest: true}, {id: customer, voice: f, guest: true}, {id: boy, voice: m, guest: true}]
+  vocab: [fr.v.le-restaurant, fr.v.depuis, fr.v.j-ai-commande, fr.v.le-poisson, fr.v.desole, fr.v.le-supermarche, fr.v.le-cinema, fr.v.seulement, fr.v.le-garcon]
+  new: [fr.v.le-cuisinier, fr.v.le-dessert, fr.v.attendre, fr.v.le-menu, fr.v.le-patron, fr.v.delicieux, fr.v.parler]
+  headline: "Un restaurant… sans cuisinier !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! C'est Kami Info.", face: neutral, gesture: wave}
+    - {id: l2, by: anchor, say: "Ce soir : un restaurant… sans cuisinier !", face: surprised, gesture: talk, show: "🍽️"}
+    - {id: l3, by: anchor, say: "David est au restaurant. David ?", face: neutral, gesture: explain}
+    - {id: l4, by: reporter, say: "Bonsoir, Tina ! Ici, il y a beaucoup de gens.", face: happy, gesture: wave}
+    - {id: l5, by: reporter, say: "Voici le patron. Bonsoir, monsieur !", face: happy, gesture: explain}
+    - {id: l6, by: owner, say: "Bonsoir ! Tout va très bien !", face: happy, gesture: celebrate}
+    - {id: l7, by: reporter, say: "Je voudrais le menu, s'il vous plaît.", face: neutral, gesture: talk, show: "📋"}
+    - {id: l8, by: owner, say: "Bien sûr ! Aujourd'hui, il y a… de l'eau.", face: happy, gesture: explain, show: "💧"}
+    - {id: l9, by: reporter, say: "De l'eau ? Et après ?", face: confused, gesture: think}
+    - {id: l10, by: owner, say: "Après… encore de l'eau !", face: happy, gesture: talk, gag: true, beat: 1.0}
+    - {id: l11, by: anchor, say: "Et le cuisinier, il est où ?", face: thinking, gesture: think}
+    - {id: l12, by: owner, say: "Il est parti faire les courses. Il arrive !", face: neutral, gesture: explain, show: "🛒"}
+    - {id: l13, by: reporter, say: "Il est parti à quelle heure ?", face: thinking, gesture: talk}
+    - {id: l14, by: owner, say: "Ce matin.", face: neutral, gesture: talk, gag: true, beat: 1.2}
+    - {id: l15, by: reporter, say: "Madame, bonsoir ! Vous attendez depuis combien de temps ?", face: neutral, gesture: explain}
+    - {id: l16, by: customer, say: "Depuis deux heures ! J'ai commandé du poisson. Et je n'ai rien !", face: sad, gesture: explain, show: "🐟"}
+    - {id: l17, by: owner, say: "Madame… attendre, c'est le menu du jour !", face: happy, gesture: talk}
+    - {id: l18, by: customer, say: "Je voudrais parler au patron !", face: sad, gesture: talk}
+    - {id: l19, by: owner, say: "C'est moi. Et je suis d'accord avec vous.", face: sad, gesture: think}
+    - {id: l20, by: reporter, say: "Mais ce petit garçon aime le restaurant. Bonsoir !", face: happy, gesture: explain}
+    - {id: l21, by: boy, say: "Bonsoir ! Moi, j'ai mangé trois desserts !", face: happy, gesture: celebrate, show: "🍰"}
+    - {id: l22, by: anchor, say: "Trois desserts ? Il y a des desserts ?", face: surprised, gesture: think}
+    - {id: l23, by: boy, say: "Oui ! Le cuisinier fait seulement des desserts !", face: happy, gesture: talk}
+    - {id: l24, by: owner, say: "Attendez… le cuisinier téléphone !", face: surprised, gesture: explain, show: "📱"}
+    - {id: l25, by: owner, say: "« Le supermarché est fermé. Je suis au cinéma. »", face: surprised, gesture: talk, show: "🎬"}
+    - {id: l26, by: customer, say: "Bon… Alors, je prends un dessert.", face: neutral, gesture: talk}
+    - {id: l27, by: owner, say: "Désolé, madame. Le petit garçon a mangé le dernier !", face: sad, gesture: explain}
+    - {id: l28, by: boy, say: "C'était délicieux !", face: happy, gesture: celebrate, gag: true, beat: 1.2}
+    - {id: l29, by: anchor, say: "Un restaurant sans cuisinier… mais avec des desserts délicieux !", face: happy, gesture: celebrate}
+  outro:
+    high: {by: anchor, say: "Très bien ! C'était délicieux !"}
+    mid: {by: anchor, say: "Pas mal ! Un dessert ?"}
+    low: {by: reporter, say: "Moi, j'attends le cuisinier… depuis deux heures !"}
+  challenge:
+    - {type: meaning, word: fr.v.le-cuisinier}
+    - {type: write, word: fr.v.le-dessert}
+    - {type: blank, line: l15, answer: attendez, options: [faites, avez], word: fr.v.attendre}
+    - {type: truefalse, id: q4, say: "Le cuisinier est au supermarché.", answer: false}
+    - {type: listen, line: l16, word: fr.v.j-ai-commande}
+    - {type: order, line: l18, word: fr.v.parler, accept: ["Je voudrais parler au patron !"]}
+    - {type: truefalse, id: q7, say: "Le petit garçon a mangé trois desserts.", answer: true}
+    - {type: build, word: fr.v.delicieux, tiles: [Le, dessert, était, délicieux, poisson, patron], accept: ["Le dessert était délicieux.", "Le poisson était délicieux."]}
+
+- id: fr.nw.l11
+  level: 11
+  review: draft_ai
+  emoji: "👨‍🍳"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: hugo, voice: m, guest: true}]
+  vocab: [fr.v.le-bureau, fr.v.le-collegue, fr.v.nouveau, fr.v.bienvenue, fr.v.tout-le-monde, fr.v.l-equipe, fr.v.le-chef, fr.v.la-cantine, fr.v.la-pause, fr.v.dejeuner]
+  new: []
+  headline: "Le nouveau chef !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, au bureau, il y a un nouveau collègue.", face: neutral, gesture: explain, show: "🏢"}
+    - {id: l3, by: anchor, say: "Bienvenue ! Il s'appelle comment ?", face: happy, gesture: talk}
+    - {id: l4, by: reporter, say: "Il s'appelle Hugo.", face: encouraging, gesture: talk, show: "👔"}
+    - {id: l4q, by: hugo, say: "Bonjour tout le monde ! Je suis le nouveau chef !", face: neutral, gesture: talk}
+    - {id: l5, by: anchor, say: "Le nouveau chef ! Et l'équipe ?", face: surprised, gesture: talk}
+    - {id: l6, by: reporter, say: "Tout le monde travaille très, très bien. Pas de pause !", face: neutral, gesture: explain, show: "💼"}
+    - {id: l7, by: anchor, say: "Et à midi ?", face: thinking, gesture: think}
+    - {id: l8, by: reporter, say: "À midi, l'équipe va à la cantine… et voilà Hugo !", face: neutral, gesture: talk, show: "🍽️"}
+    - {id: l9, by: reporter, say: "Hugo, c'est le nouveau chef… de la cantine !", face: surprised, gesture: explain, show: "👨‍🍳", gag: true, beat: 1.2}
+    - {id: l10, by: anchor, say: "Super ! Bon déjeuner, tout le monde !", face: happy, gesture: wave}
+  outro:
+    high: {by: anchor, say: "Très bien ! Bienvenue dans l'équipe !"}
+    mid: {by: anchor, say: "Pas mal ! Une pause ?"}
+    low: {by: reporter, say: "Moi, je suis le nouveau… à la cantine !"}
+  challenge:
+    - {type: meaning, word: fr.v.le-collegue}
+    - {type: write, word: fr.v.le-bureau}
+    - {type: blank, line: l9, answer: cantine, options: [banque, gare], word: fr.v.la-cantine}
+    - {type: truefalse, id: q4, say: "Hugo est le nouveau chef de l'entreprise.", answer: false}
+    - {type: listen, line: l2, word: fr.v.nouveau}
+    - {type: order, line: l10, word: fr.v.tout-le-monde, accept: ["Super ! Bon déjeuner, tout le monde !"]}
+    - {type: truefalse, id: q7, say: "À midi, l'équipe va à la cantine.", answer: true}
+    - {type: build, word: fr.v.bienvenue, tiles: [Bienvenue, dans, "l'équipe", au, bureau, pause], accept: ["Bienvenue dans l'équipe !", "Bienvenue au bureau !"]}
+
+- id: fr.nw.l12
+  level: 12
+  review: draft_ai
+  emoji: "🚆"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}]
+  vocab: [fr.v.annule, fr.v.a-cause-de, fr.v.la-greve, fr.v.technique, fr.v.malheureusement, fr.v.rater, fr.v.le-quai, fr.v.prochain, fr.v.le-train, fr.v.la-gare]
+  new: []
+  headline: "Le train est annulé !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, à la gare, le train de huit heures est annulé.", face: neutral, gesture: explain, show: "🚆"}
+    - {id: l3, by: anchor, say: "Annulé ? À cause de la grève ?", face: thinking, gesture: think}
+    - {id: l4, by: reporter, say: "Non. À cause d'un problème technique.", face: neutral, gesture: talk}
+    - {id: l5, by: anchor, say: "Un problème technique ? Quel problème ?", face: confused, gesture: talk}
+    - {id: l6, by: reporter, say: "Malheureusement… le chef de train a raté le train !", face: surprised, gesture: explain, show: "🏃", gag: true, beat: 1.2}
+    - {id: l7, by: anchor, say: "Il a raté le train ?", face: surprised, gesture: talk}
+    - {id: l8, by: reporter, say: "Oui. Il est arrivé sur le quai à huit heures et une minute.", face: neutral, gesture: talk, show: "⏱️"}
+    - {id: l9, by: anchor, say: "Et le prochain train ?", face: thinking, gesture: think}
+    - {id: l10, by: reporter, say: "Le prochain train, c'est à neuf heures… avec le chef de train !", face: happy, gesture: celebrate, show: "🚆"}
+  outro:
+    high: {by: anchor, say: "Très bien ! Vous n'avez pas raté le train !"}
+    mid: {by: anchor, say: "Pas mal ! Le prochain train, c'est pour vous !"}
+    low: {by: reporter, say: "Malheureusement… j'ai raté le train !"}
+  challenge:
+    - {type: meaning, word: fr.v.annule}
+    - {type: write, word: fr.v.le-quai}
+    - {type: blank, line: l4, answer: technique, options: [prochain, valable], word: fr.v.technique}
+    - {type: truefalse, id: q4, say: "Le train est annulé à cause de la grève.", answer: false}
+    - {type: listen, line: l6, word: fr.v.rater}
+    - {type: order, line: l9, word: fr.v.prochain, accept: ["Et le prochain train ?"]}
+    - {type: truefalse, id: q7, say: "Le prochain train est à neuf heures.", answer: true}
+    - {type: build, word: fr.v.malheureusement, tiles: [Malheureusement, le, train, est, annulé, prochain, quai], accept: ["Malheureusement, le train est annulé."]}
+
+- id: fr.nw.l13
+  level: 13
+  review: draft_ai
+  emoji: "📅"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: lea, voice: f, guest: true}, {id: paul, voice: m, guest: true}]
+  vocab: [fr.v.je-propose, fr.v.ca-vous-va, fr.v.pris, fr.v.plutot, fr.v.possible, fr.v.libre, fr.v.la-reunion, fr.v.une-invitation, fr.v.l-ordre-du-jour, fr.v.envoyer, fr.v.a-plus-tard, fr.v.quatorze, fr.v.seize]
+  new: []
+  headline: "Une réunion sur les réunions"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, au bureau, Léa propose une réunion.", face: neutral, gesture: explain, show: "📅"}
+    - {id: l3, by: lea, say: "Lundi à quatorze heures, ça vous va ?", face: encouraging, gesture: talk}
+    - {id: l4, by: anchor, say: "Et l'équipe ?", face: thinking, gesture: think}
+    - {id: l5, by: paul, say: "Non, lundi, je suis pris. Plutôt mardi ?", face: neutral, gesture: talk, show: "📆"}
+    - {id: l6, by: lea, say: "Mardi, ce n'est pas possible. Jeudi à seize heures ?", face: neutral, gesture: explain}
+    - {id: l7, by: anchor, say: "Et jeudi ? Tout le monde est libre ?", face: confused, gesture: talk}
+    - {id: l8, by: reporter, say: "Oui ! Léa envoie l'invitation. Et l'ordre du jour…", face: happy, gesture: talk, show: "📧"}
+    - {id: l9, by: reporter, say: "…« Il y a trop de réunions ! »", face: surprised, gesture: explain, show: "🙃", gag: true, beat: 1.2}
+    - {id: l10, by: anchor, say: "Une réunion sur les réunions ! À plus tard !", face: happy, gesture: wave}
+  outro:
+    high: {by: anchor, say: "Très bien ! Je m'en occupe !"}
+    mid: {by: anchor, say: "Pas mal ! On fait le point jeudi ?"}
+    low: {by: reporter, say: "Désolée, je ne suis pas libre !"}
+  challenge:
+    - {type: meaning, word: fr.v.libre}
+    - {type: write, word: fr.v.la-reunion}
+    - {type: blank, line: l5, answer: pris, options: [quatorze, seize], word: fr.v.pris}
+    - {type: truefalse, id: q4, say: "Tout le monde est libre lundi.", answer: false}
+    - {type: listen, line: l3, word: fr.v.ca-vous-va}
+    - {type: order, line: l10, word: fr.v.a-plus-tard, accept: ["Une réunion sur les réunions ! À plus tard !"]}
+    - {type: truefalse, id: q7, say: "Léa envoie l'invitation.", answer: true}
+    - {type: build, word: fr.v.je-propose, tiles: [Je, propose, une, réunion, jeudi, lundi, pris], accept: ["Je propose une réunion jeudi.", "Je propose une réunion lundi."]}
+
+- id: fr.nw.l14
+  level: 14
+  review: draft_ai
+  emoji: "📄"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: bank, voice: f, guest: true}, {id: karim, voice: m, guest: true}]
+  vocab: [fr.v.un-compte, fr.v.un-justificatif-de-domicile, fr.v.une-facture, fr.v.le-formulaire, fr.v.remplir, fr.v.plus-tard, fr.v.le-distributeur, fr.v.gratuit, fr.v.une-copie, fr.v.l-argent]
+  new: []
+  headline: "Un compte, une facture… et encore un compte !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir ! Aujourd'hui, Karim a besoin d'un compte à la banque.", face: neutral, gesture: explain, show: "🏦"}
+    - {id: l3, by: anchor, say: "Un compte ? Très bien !", face: happy, gesture: talk}
+    - {id: l4, by: bank, say: "Il faut un justificatif de domicile.", face: neutral, gesture: talk, show: "📄"}
+    - {id: l5, by: anchor, say: "Et Karim ?", face: thinking, gesture: think}
+    - {id: l6, by: karim, say: "Une facture, c'est possible ?", face: encouraging, gesture: talk}
+    - {id: l7, by: reporter, say: "Oui. Mais pour la facture, il faut un compte à la banque…", face: neutral, gesture: explain, show: "🧾"}
+    - {id: l8, by: anchor, say: "Et pour le compte ?", face: confused, gesture: talk}
+    - {id: l9, by: reporter, say: "…il faut un justificatif de domicile !", face: surprised, gesture: explain, show: "🔁", gag: true, beat: 1.2}
+    - {id: l10, by: anchor, say: "Karim, il faut remplir le formulaire… plus tard !", face: happy, gesture: talk}
+    - {id: l11, by: reporter, say: "Plus tard ? Moi, je vais au distributeur !", face: happy, gesture: celebrate, show: "🏧"}
+  outro:
+    high: {by: anchor, say: "Très bien ! Et c'est gratuit !"}
+    mid: {by: anchor, say: "Pas mal ! Une copie, s'il vous plaît ?"}
+    low: {by: reporter, say: "Il faut… un justificatif de domicile !"}
+  challenge:
+    - {type: meaning, word: fr.v.un-compte}
+    - {type: write, word: fr.v.une-facture}
+    - {type: blank, line: l4, answer: justificatif, options: [distributeur, virement], word: fr.v.un-justificatif-de-domicile}
+    - {type: truefalse, id: q4, say: "Pour le compte, il faut une copie du bail.", answer: false}
+    - {type: listen, line: l6, word: fr.v.une-facture}
+    - {type: order, line: l11, word: fr.v.le-distributeur, accept: ["Plus tard ? Moi, je vais au distributeur !"]}
+    - {type: truefalse, id: q7, say: "Karim a besoin d'un compte à la banque.", answer: true}
+    - {type: build, word: fr.v.remplir, tiles: [Il, faut, remplir, le, formulaire, compte, gratuit], accept: ["Il faut remplir le formulaire."]}

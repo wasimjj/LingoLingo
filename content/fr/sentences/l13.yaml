@@ -1,0 +1,40 @@
+# Level 13 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.tu-es-libre-mardi-matin, text: "Tu es libre mardi matin ?", alt: ["Est-ce que tu es libre mardi matin ?"]}
+- {id: fr.s.desole-mardi-matin-je-suis-pris, text: "Désolé, mardi matin je suis pris.", alt: ["Désolée, mardi matin je suis prise.", "Désolé, mardi matin, je suis pris."]}
+- {id: fr.s.jeudi-apres-midi-ca-te-va, text: "Jeudi après-midi, ça te va ?"}
+- {id: fr.s.non-ce-n-est-pas-possible, text: "Non, ce n'est pas possible.", alt: ["Ce n'est pas possible."]}
+- {id: fr.s.plutot-a-quinze-heures-si-possible, text: "Plutôt à quinze heures, si possible.", alt: ["Plutôt à 15 heures, si possible."]}
+- {id: fr.s.je-regarde-mon-agenda, text: "Je regarde mon agenda."}
+- {id: fr.s.je-propose-jeudi-apres-midi, text: "Je propose jeudi après-midi."}
+- {id: fr.s.a-quatorze-heures, text: "À quatorze heures ?", alt: ["À 14 heures ?", "A quatorze heures ?"]}
+- {id: fr.s.quinze-heures-c-est-mieux-pour-moi, text: "Quinze heures, c'est mieux pour moi.", alt: ["15 heures, c'est mieux pour moi."]}
+- {id: fr.s.seize-heures-ca-vous-va, text: "Seize heures, ça vous va ?", alt: ["16 heures, ça vous va ?"]}
+- {id: fr.s.je-finis-a-dix-sept-heures, text: "Je finis à dix-sept heures.", alt: ["Je finis à 17 heures."]}
+- {id: fr.s.j-ai-une-reunion-a-midi, text: "J'ai une réunion à midi."}
+- {id: fr.s.il-faut-faire-le-point-sur-le-projet, text: "Il faut faire le point sur le projet."}
+- {id: fr.s.la-reunion-est-annulee, text: "La réunion est annulée."}
+- {id: fr.s.voici-l-ordre-du-jour, text: "Voici l'ordre du jour."}
+- {id: fr.s.je-vais-faire-une-presentation, text: "Je vais faire une présentation."}
+- {id: fr.s.tu-peux-envoyer-une-invitation-a-l-equipe, text: "Tu peux envoyer une invitation à l'équipe ?", alt: ["Est-ce que tu peux envoyer une invitation à l'équipe ?"]}
+- {id: fr.s.oui-je-vais-l-envoyer-tout-de-suite, text: "Oui, je vais l'envoyer tout de suite.", alt: ["Je vais l'envoyer tout de suite."]}
+- {id: fr.s.je-m-en-occupe, text: "Je m'en occupe.", alt: ["Bien sûr, je m'en occupe."]}
+- {id: fr.s.a-plus-tard, text: "À plus tard !", alt: ["A plus tard !", "À plus tard."]}
+- {id: fr.s.je-t-envoie-un-mail, text: "Je t'envoie un mail."}
+- {id: fr.s.le-document-est-en-piece-jointe, text: "Le document est en pièce jointe."}
+- {id: fr.s.je-ne-peux-pas-ouvrir-le-document, text: "Je ne peux pas ouvrir le document."}
+- {id: fr.s.tu-peux-imprimer-ce-document, text: "Tu peux imprimer ce document ?", alt: ["Est-ce que tu peux imprimer ce document ?"]}
+- {id: fr.s.je-viens-d-envoyer-le-mail, text: "Je viens d'envoyer le mail."}
+- {id: fr.s.elle-vient-de-partir, text: "Elle vient de partir."}
+- {id: fr.s.j-attends-ta-reponse, text: "J'attends ta réponse.", alt: ["J'attends votre réponse."]}
+- {id: fr.s.je-reponds-tout-de-suite, text: "Je réponds tout de suite."}
+- {id: fr.s.vous-pouvez-signer-ici, text: "Vous pouvez signer ici ?", alt: ["Vous pouvez signer ici, s'il vous plaît ?"]}
+- {id: fr.s.c-est-urgent, text: "C'est urgent ?", alt: ["Est-ce que c'est urgent ?"]}
+- {id: fr.s.c-est-pour-quand, text: "C'est pour quand ?"}
+- {id: fr.s.c-est-pour-vendredi, text: "C'est pour vendredi."}
+- {id: fr.s.la-date-limite-c-est-lundi, text: "La date limite, c'est lundi."}
+- {id: fr.s.on-va-terminer-a-temps, text: "On va terminer à temps ?", alt: ["On va finir à temps ?"]}
+- {id: fr.s.je-suis-en-avance, text: "Je suis en avance."}
+- {id: fr.s.j-ai-presque-fini, text: "J'ai presque fini."}
+- {id: fr.s.j-ai-deja-envoye-le-document, text: "J'ai déjà envoyé le document."}
+- {id: fr.s.le-client-arrive-demain, text: "Le client arrive demain."}
+- {id: fr.s.on-regarde-le-planning-ensemble, text: "On regarde le planning ensemble ?"}

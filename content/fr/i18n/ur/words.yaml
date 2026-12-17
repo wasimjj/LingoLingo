@@ -1,0 +1,48 @@
+# Urdu meanings for the small-words glossary: the words that level 1 sentences use. Drafted by AI, not yet reviewed.
+fr.w.c-elided: {gloss: ["یہ", "وہ"], note: "حرفِ علت سے پہلے \"ce\" کی مختصر شکل: c'est = یہ ہے۔"}
+fr.w.d-elided: {gloss: ["کا", "سے", "کچھ"], note: "حرفِ علت سے پہلے \"de\" کی مختصر شکل۔"}
+fr.w.j-elided: {gloss: ["میں"], note: "حرفِ علت سے پہلے \"je\" کی مختصر شکل۔"}
+fr.w.l-elided: {gloss: ["اسے", "(اسم سے پہلے آنے والا لفظ)"], note: "حرفِ علت سے پہلے \"le\" یا \"la\" کی مختصر شکل۔"}
+fr.w.m-elided: {gloss: ["مجھے", "خود کو"], note: "حرفِ علت سے پہلے \"me\" کی مختصر شکل۔"}
+fr.w.n-elided: {gloss: ["نہیں (pas کے ساتھ)"], note: "حرفِ علت سے پہلے \"ne\" کی مختصر شکل: n'… pas = نہیں۔"}
+fr.w.s-elided: {gloss: ["خود کو", "اگر"], note: "حرفِ علت سے پہلے \"se\" کی (یا il سے پہلے \"si\" کی) مختصر شکل۔"}
+fr.w.t-elided: {gloss: ["تمہیں", "خود کو"], note: "حرفِ علت سے پہلے \"te\" کی مختصر شکل۔ بے تکلف۔"}
+fr.w.c-est: {gloss: ["یہ ہے", "وہ ہے"]}
+fr.w.bonne: {gloss: ["اچھی"], note: "مؤنث۔"}
+fr.w.comment: {gloss: ["کیسے", "کیا"]}
+fr.w.de: {gloss: ["کا", "سے", "کچھ"]}
+fr.w.enchantee: {gloss: ["آپ سے مل کر خوشی ہوئی"], note: "عورت کہتی ہے۔"}
+fr.w.je: {gloss: ["میں"]}
+fr.w.moi: {gloss: ["میں", "مجھے"]}
+fr.w.pas: {gloss: ["نہیں (ne کے ساتھ)"]}
+fr.w.plus: {gloss: ["زیادہ", "اور"], note: "ne… plus = اب نہیں۔"}
+fr.w.tu: {gloss: ["تم"], note: "بے تکلف۔"}
+fr.w.votre: {gloss: ["آپ کا"], note: "رسمی یا جمع۔"}
+fr.w.vous: {gloss: ["آپ"], note: "رسمی یا جمع۔"}
+fr.w.au: {gloss: ["کو", "میں", "پر"]}
+fr.w.beaucoup: {gloss: ["بہت"]}
+fr.w.comprends: {gloss: ["سمجھتا ہوں", "سمجھتی ہوں"]}
+fr.w.ne: {gloss: ["نہیں (pas کے ساتھ)"]}
+fr.w.parlez: {gloss: ["بولتے ہیں (vous کے ساتھ)"]}
+fr.w.te: {gloss: ["تمہیں", "خود کو"], note: "بے تکلف۔"}
+fr.w.toi: {gloss: ["تم", "تمہیں"], note: "بے تکلف۔"}
+fr.w.tres: {gloss: ["بہت"]}
+fr.w.va: {gloss: ["جاتا ہے", "چلتا ہے"], note: "ça va = سب ٹھیک چل رہا ہے۔"}
+fr.w.a-2: {gloss: ["کو", "میں", "پر"]}
+fr.w.ca: {gloss: ["یہ", "وہ"]}
+fr.w.aide-moi: {gloss: ["میری مدد کرو"]}
+fr.w.allez-vous: {gloss: ["آپ (کیسے) ہیں"], note: "Comment allez-vous ? = آپ کیسے ہیں؟"}
+fr.w.appelez-vous: {gloss: ["آپ کا نام (ہے)"], note: "Comment vous appelez-vous ? = آپ کا نام کیا ہے؟"}
+fr.w.m-appelle: {gloss: ["میرا نام (ہے)"]}
+fr.w.t-appelles: {gloss: ["تمہارا نام (ہے)"]}
+fr.w.s-il: {gloss: ["اگر یہ"], note: "s'il vous plaît = مہربانی سے۔"}
+fr.w.plait: {gloss: ["پسند آئے"], note: "s'il vous plaît = مہربانی سے۔"}
+fr.w.bientot: {gloss: ["جلد"]}
+fr.w.es: {gloss: ["ہو"], note: "tu es = تم ہو۔"}
+fr.w.etes: {gloss: ["ہیں"], note: "vous êtes = آپ ہیں۔"}
+fr.w.suis: {gloss: ["ہوں"], note: "je suis = میں ہوں۔"}
+fr.w.journee: {gloss: ["دن"]}
+fr.w.parle: {gloss: ["بولتا ہوں", "بولتی ہوں"]}
+fr.w.peu: {gloss: ["تھوڑا"]}
+fr.w.revoir: {gloss: ["پھر دیکھنا"], note: "au revoir = خدا حافظ۔"}
+fr.w.rien: {gloss: ["کچھ نہیں"], note: "de rien = کوئی بات نہیں۔"}

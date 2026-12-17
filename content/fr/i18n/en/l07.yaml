@@ -1,0 +1,206 @@
+# English overlay for level 7. Drafted by AI: not yet reviewed.
+fr.l07:
+  title: What I did
+  description: Talk about yesterday, last weekend and your holidays, and say what it was like.
+  goals:
+    - {id: g1, review: reviewed, approved: "f4c3af3aae6c", text: "Say what you did yesterday and last weekend"}
+    - {id: g2, review: reviewed, approved: "7ef591c15936", text: "Say where you went and when you came back"}
+    - {id: g3, review: reviewed, approved: "e5dff05d9a42", text: "Tell a short story in order and say what it was like"}
+fr.l07.u1:
+  title: Yesterday
+  description: What you ate, watched and did.
+  tip: 'For the past, French uses avoir + a past form: j''ai mangé = I ate, literally "I have eaten".'
+  goals:
+    - {id: g1, review: reviewed, approved: "330852983b5e", text: "Say what you did yesterday"}
+    - {id: g2, review: reviewed, approved: "596f4f098b30", text: "Ask someone whether they ate or liked something"}
+fr.l07.u1.k1: {title: "Yesterday"}
+fr.l07.u1.k2: {title: "This morning"}
+fr.l07.u1.k3: {title: "Listen: my day yesterday"}
+fr.l07.u1.k4: {title: "Checkpoint"}
+fr.l07.u2:
+  title: What I did
+  description: Did, took, drank, saw, read; last week.
+  tip: 'Some verbs have short past forms to learn by heart: fait, pris, bu, vu, lu.'
+  goals:
+    - {id: g1, review: reviewed, approved: "dec971e4a7bf", text: "Use common irregular past forms"}
+    - {id: g2, review: reviewed, approved: "ae13b503c80c", text: "Say what you did not do, and when something happened"}
+fr.l07.u2.k1: {title: "Did, took, saw"}
+fr.l07.u2.k2: {title: "Last week"}
+fr.l07.u2.k3: {title: "Talk about yesterday"}
+fr.l07.u2.k4: {title: "Checkpoint"}
+fr.l07.u3:
+  title: Where did you go?
+  description: Went, left, arrived, stayed, came back.
+  tip: 'Verbs of going and coming use être, not avoir: je suis allé = I went. A woman writes allée, with an extra e.'
+  goals:
+    - {id: g1, review: reviewed, approved: "4da72e0c2e55", text: "Say where you went and when you left or arrived"}
+    - {id: g2, review: reviewed, approved: "21e0ba25379f", text: "Ask someone where they went"}
+fr.l07.u3.k1: {title: "I went"}
+fr.l07.u3.k2: {title: "Holidays"}
+fr.l07.u3.k3: {title: "Review"}
+fr.l07.u3.k4: {title: "Checkpoint"}
+fr.l07.u4:
+  title: My weekend
+  description: First, then, finally; it was great.
+  tip: 'C''était means "it was": c''était super, c''était ennuyeux.'
+  goals:
+    - {id: g1, review: reviewed, approved: "b63444aaabee", text: "Tell what you did in order"}
+    - {id: g2, review: reviewed, approved: "976253120b54", text: "Ask about someone's weekend and say what it was like"}
+fr.l07.u4.k1: {title: "First, then, finally"}
+fr.l07.u4.k2: {title: "Was it good?"}
+fr.l07.u4.k3: {title: "Tell your weekend"}
+fr.l07.u4.k4: {title: "Checkpoint"}
+
+fr.v.hier-soir: {gloss: ["last night", "yesterday evening"]}
+fr.v.j-ai-mange: {gloss: ["I ate", "I have eaten", "I've eaten"]}
+fr.v.j-ai-regarde: {gloss: ["I watched", "I have watched", "I've watched"]}
+fr.v.j-ai-travaille: {gloss: ["I worked", "I have worked", "I've worked"]}
+fr.v.toute-la-journee: {gloss: ["all day", "the whole day"]}
+fr.v.le-film: {gloss: ["the film", "film", "the movie", "movie"]}
+fr.v.j-ai-ecoute: {gloss: ["I listened to", "I listened", "I have listened"]}
+fr.v.j-ai-fini: {gloss: ["I finished", "I have finished", "I've finished"]}
+fr.v.ce-matin: {gloss: ["this morning"]}
+fr.v.le-restaurant: {gloss: ["the restaurant", "restaurant"]}
+fr.v.j-ai-fait: {gloss: ["I did", "I made", "I have done"], note: "From faire. J'ai fait les courses = I did the shopping."}
+fr.v.j-ai-pris: {gloss: ["I took", "I had", "I have taken"], note: "From prendre. J'ai pris un café = I had a coffee."}
+fr.v.j-ai-bu: {gloss: ["I drank", "I have drunk", "I had (a drink)"], note: "From boire (to drink)."}
+fr.v.j-ai-vu: {gloss: ["I saw", "I have seen", "I've seen"], note: "From voir (to see)."}
+fr.v.j-ai-lu: {gloss: ["I read", "I have read", "I've read"], note: "From lire (to read)."}
+fr.v.je-n-ai-pas: {gloss: ["I didn't", "I haven't", "I don't have"], usage: "Ne and pas go around ai: je n'ai pas mangé = I didn't eat."}
+fr.v.la-semaine-derniere: {gloss: ["last week"]}
+fr.v.le-week-end-dernier: {gloss: ["last weekend"]}
+fr.v.il-y-a-deux-jours: {gloss: ["two days ago"], note: "Il y a + a time means ago: il y a une semaine = a week ago."}
+fr.v.je-suis-alle: {gloss: ["I went", "I have been", "I've been"], note: "A woman writes je suis allée. It sounds the same."}
+fr.v.je-suis-parti: {gloss: ["I left", "I have left"], note: "A woman writes je suis partie."}
+fr.v.je-suis-arrive: {gloss: ["I arrived", "I got there", "I have arrived"], note: "A woman writes je suis arrivée."}
+fr.v.je-suis-reste: {gloss: ["I stayed", "I have stayed"], note: "A woman writes je suis restée."}
+fr.v.je-suis-rentre: {gloss: ["I got home", "I went home", "I came back"], note: "A woman writes je suis rentrée."}
+fr.v.elle-est-allee: {gloss: ["she went", "she has been"], note: "The extra e shows that elle is a woman."}
+fr.v.la-plage: {gloss: ["the beach", "beach"]}
+fr.v.en-vacances: {gloss: ["on holiday", "on vacation"]}
+fr.v.nous-sommes-alles: {gloss: ["we went", "we have been"], note: "If you are all women: nous sommes allées."}
+fr.v.d-abord: {gloss: ["first", "first of all"]}
+fr.v.ensuite: {gloss: ["then", "next", "after that"]}
+fr.v.apres: {gloss: ["after", "afterwards", "then"]}
+fr.v.enfin: {gloss: ["finally", "at last", "in the end"]}
+fr.v.tu-as-passe: {gloss: ["did you have", "you spent", "you had"], note: "Tu as passé un bon week-end ? = Did you have a good weekend?"}
+fr.v.c-etait: {gloss: ["it was", "that was"], note: "The past of c'est."}
+fr.v.genial: {gloss: ["great", "brilliant", "awesome"]}
+fr.v.ennuyeux: {gloss: ["boring"]}
+
+fr.s.hier-j-ai-travaille-toute-la-journee: {tr: "Yesterday, I worked all day.", alt: ["Yesterday I worked all day.", "I worked all day yesterday.", "Yesterday, I worked the whole day."]}
+fr.s.hier-soir-j-ai-regarde-un-film: {tr: "Last night, I watched a film.", alt: ["Last night I watched a film.", "I watched a film last night.", "Last night, I watched a movie.", "Yesterday evening, I watched a film."]}
+fr.s.hier-j-ai-mange-une-salade: {tr: "Yesterday, I ate a salad.", alt: ["Yesterday I ate a salad.", "I ate a salad yesterday.", "Yesterday, I had a salad."]}
+fr.s.ce-matin-j-ai-ecoute-de-la-musique: {tr: "This morning, I listened to music.", alt: ["This morning I listened to music.", "I listened to music this morning.", "This morning, I listened to some music."]}
+fr.s.j-ai-fini-le-travail-a-cinq-heures: {tr: "I finished work at five o'clock.", alt: ["I finished work at five.", "I finished work at 5.", "I finished work at 5 o'clock."]}
+fr.s.samedi-on-a-mange-au-restaurant: {tr: "On Saturday, we ate at a restaurant.", alt: ["On Saturday we ate at a restaurant.", "We ate at a restaurant on Saturday.", "On Saturday, we ate at the restaurant.", "On Saturday, we went out to eat."]}
+fr.s.tu-as-mange: {tr: "Have you eaten?", alt: ["Did you eat?", "Have you had something to eat?"]}
+fr.s.vous-avez-aime-le-film: {tr: "Did you like the film?", alt: ["Did you like the movie?", "Did you enjoy the film?"]}
+fr.s.samedi-j-ai-fait-les-courses: {tr: "On Saturday, I did the shopping.", alt: ["On Saturday I did the shopping.", "I did the shopping on Saturday.", "On Saturday, I went shopping."]}
+fr.s.j-ai-pris-le-train-pour-lyon: {tr: "I took the train to Lyon.", alt: ["I took the train for Lyon."]}
+fr.s.ce-matin-j-ai-bu-un-the: {tr: "This morning, I drank a tea.", alt: ["This morning I had a tea.", "I had a tea this morning.", "This morning, I had a cup of tea.", "This morning, I drank tea."]}
+fr.s.j-ai-vu-un-bon-film-au-cinema: {tr: "I saw a good film at the cinema.", alt: ["I saw a good movie at the cinema.", "I saw a good movie at the movies."]}
+fr.s.ce-week-end-j-ai-lu-un-livre: {tr: "This weekend, I read a book.", alt: ["This weekend I read a book.", "I read a book this weekend."]}
+fr.s.je-n-ai-pas-mange-ce-matin: {tr: "I didn't eat this morning.", alt: ["I did not eat this morning.", "I haven't eaten this morning.", "I have not eaten this morning."]}
+fr.s.je-n-ai-pas-vu-le-film: {tr: "I haven't seen the film.", alt: ["I have not seen the film.", "I didn't see the film.", "I haven't seen the movie.", "I didn't see the movie."]}
+fr.s.la-semaine-derniere-j-ai-travaille-a-lyon: {tr: "Last week, I worked in Lyon.", alt: ["Last week I worked in Lyon.", "I worked in Lyon last week."]}
+fr.s.le-week-end-dernier-j-ai-fait-du-sport: {tr: "Last weekend, I did some sport.", alt: ["Last weekend I did sport.", "I did some sport last weekend.", "Last weekend, I exercised.", "Last weekend, I did sport."]}
+fr.s.il-y-a-deux-jours-j-ai-pris-le-bus: {tr: "Two days ago, I took the bus.", alt: ["Two days ago I took the bus.", "I took the bus two days ago."]}
+fr.s.qu-est-ce-que-tu-as-fait-hier: {tr: "What did you do yesterday?"}
+fr.s.samedi-je-suis-alle-au-cinema: {tr: "On Saturday, I went to the cinema.", alt: ["On Saturday I went to the cinema.", "I went to the cinema on Saturday.", "On Saturday, I went to the movies."]}
+fr.s.je-suis-parti-a-huit-heures: {tr: "I left at eight o'clock.", alt: ["I left at eight.", "I left at 8.", "I left at 8 o'clock."]}
+fr.s.je-suis-arrive-en-retard: {tr: "I arrived late.", alt: ["I got there late.", "I was late."]}
+fr.s.dimanche-je-suis-reste-a-la-maison: {tr: "On Sunday, I stayed at home.", alt: ["On Sunday I stayed at home.", "I stayed at home on Sunday.", "On Sunday, I stayed home."]}
+fr.s.hier-soir-je-suis-rentre-tard: {tr: "Last night, I got home late.", alt: ["Last night I got home late.", "I got home late last night.", "Last night, I came home late.", "Last night, I went home late."]}
+fr.s.elle-est-allee-a-la-plage: {tr: "She went to the beach.", alt: ["She has been to the beach."]}
+fr.s.il-est-parti-en-vacances: {tr: "He went on holiday.", alt: ["He has gone on holiday.", "He went on vacation.", "He left on holiday."]}
+fr.s.tu-es-alle-ou-ce-week-end: {tr: "Where did you go this weekend?", alt: ["Where did you go at the weekend?", "Where did you go on the weekend?"]}
+fr.s.nous-sommes-alles-a-paris-en-train: {tr: "We went to Paris by train.", alt: ["We went to Paris on the train.", "We took the train to Paris."]}
+fr.s.d-abord-j-ai-pris-le-petit-dejeuner: {tr: "First, I had breakfast.", alt: ["First I had breakfast.", "First of all, I had breakfast.", "First, I ate breakfast."]}
+fr.s.ensuite-je-suis-alle-au-marche: {tr: "Then, I went to the market.", alt: ["Then I went to the market.", "Next, I went to the market.", "After that, I went to the market."]}
+fr.s.apres-on-a-joue-au-foot: {tr: "Afterwards, we played football.", alt: ["Afterwards we played football.", "After that, we played football.", "Then, we played football.", "Afterwards, we played soccer."]}
+fr.s.enfin-je-suis-rentre-a-la-maison: {tr: "Finally, I went home.", alt: ["Finally I went home.", "Finally, I came home.", "Finally, I got home.", "In the end, I went home."]}
+fr.s.tu-as-passe-un-bon-week-end: {tr: "Did you have a good weekend?", alt: ["Did you have a nice weekend?", "Have you had a good weekend?"]}
+fr.s.oui-c-etait-super: {tr: "Yes, it was great!", alt: ["Yes, it was super!", "Yes, it was brilliant!"]}
+fr.s.le-film-c-etait-genial: {tr: "The film? It was great!", alt: ["The movie? It was great!", "The film? It was brilliant!", "The film? It was awesome!"]}
+fr.s.non-c-etait-un-peu-ennuyeux: {tr: "No, it was a bit boring.", alt: ["No, it was a little boring."]}
+fr.s.c-etait-comment-tes-vacances: {tr: "How was your holiday?", alt: ["How were your holidays?", "How was your vacation?"]}
+
+fr.g.passe-compose-avoir:
+  title: "The past with avoir: j'ai mangé"
+  summary: j'ai mangé, tu as regardé, vous avez aimé.
+  body: |
+    To say what you did, use **avoir** + a past form of the verb.
+    For **-er** verbs, the past form ends in **-é**, which sounds like the dictionary form:
+
+    | | |
+    |---|---|
+    | j'**ai** mang**é** | I ate |
+    | tu **as** regard**é** | you watched |
+    | il / elle / on **a** travaill**é** | he / she / we worked |
+    | vous **avez** aim**é** | you liked (formal or plural) |
+
+    **finir** gives **fini**: j'ai fini (I finished).
+fr.g.passe-compose-irregular:
+  title: "Short past forms: fait, pris, vu"
+  summary: j'ai fait, j'ai pris, je n'ai pas vu.
+  body: |
+    Some common verbs have their own past form:
+
+    | verb | past |
+    |---|---|
+    | faire (to do) | j'ai **fait** |
+    | prendre (to take) | j'ai **pris** |
+    | boire (to drink) | j'ai **bu** |
+    | voir (to see) | j'ai **vu** |
+    | lire (to read) | j'ai **lu** |
+
+    To say you did **not** do something, put **ne … pas** around **ai**:
+
+    - Je **n'**ai **pas** vu le film. (I haven't seen the film.)
+fr.g.passe-compose-etre:
+  title: "The past with être: je suis allé"
+  summary: je suis allé, elle est allée, nous sommes allés.
+  body: |
+    Verbs of going and coming use **être** instead of avoir:
+
+    | | |
+    |---|---|
+    | je **suis** allé | I went |
+    | tu **es** allé | you went |
+    | il **est** parti / elle **est** partie | he / she left |
+    | nous **sommes** allés | we went |
+
+    The past form agrees like an adjective: add **-e** for a woman and **-s** for more than one person.
+    You hear no difference: allé, allée and allés sound the same.
+
+    Other verbs like this: **partir**, **arriver**, **rester**, **rentrer**.
+fr.g.sequence-words:
+  title: "Telling a story in order"
+  summary: d'abord, ensuite, après, enfin.
+  body: |
+    These words usually start the sentence, followed by a comma:
+
+    - **D'abord**, j'ai pris le petit-déjeuner. (First, …)
+    - **Ensuite**, je suis allé au marché. (Then, …)
+    - **Après**, on a joué au foot. (Afterwards, …)
+    - **Enfin**, je suis rentré. (Finally, …)
+fr.g.c-etait:
+  title: "It was: c'était"
+  summary: c'était super, c'était un peu ennuyeux.
+  body: |
+    **C'était** is the past of **c'est**. Use it to say what something was like:
+
+    - **C'était** super ! (It was great!)
+    - **C'était** un peu ennuyeux. (It was a bit boring.)
+    - **C'était** comment ? (What was it like?)
+
+# Added for the conversations "The wrong order" and "Lost at night". Drafted by AI: not yet reviewed.
+fr.v.j-ai-commande: {gloss: ["I ordered", "I have ordered", "I've ordered"]}
+fr.v.vraiment: {gloss: ["really", "truly"]}
+fr.v.je-suis-perdu: {gloss: ["I'm lost", "I am lost"], note: "A woman says je suis perdue. It sounds the same."}
+fr.v.devant: {gloss: ["in front of", "outside"]}
+fr.s.j-ai-commande-un-the-pas-un-cafe: {tr: "I ordered a tea, not a coffee.", alt: ["I ordered tea, not coffee.", "I've ordered a tea, not a coffee."]}
+fr.s.je-suis-vraiment-desole: {tr: "I'm really sorry.", alt: ["I am really sorry.", "I'm very sorry.", "I'm truly sorry."]}
+fr.s.excusez-moi-je-suis-perdu: {tr: "Excuse me, I'm lost.", alt: ["Excuse me, I am lost.", "Sorry, I'm lost."]}
+fr.s.le-taxi-est-devant-la-gare: {tr: "The taxi is in front of the station.", alt: ["The taxi is outside the station.", "The cab is in front of the station."]}

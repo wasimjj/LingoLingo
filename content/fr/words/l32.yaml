@@ -1,0 +1,27 @@
+# Level 32: What if…. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.depeche-toi", text: "dépêche-toi", ipa: "de.pɛʃ.twa", of: "se dépêcher", review: "draft_ai"}
+- {id: "fr.w.imagine", text: "imagine", ipa: "i.ma.ʒin", of: "imaginer", review: "draft_ai"}
+- {id: "fr.w.j-accepte", text: "j'accepte", ipa: "ʒak.sɛpt", of: "accepter", review: "draft_ai"}
+- {id: "fr.w.accepte", text: "accepte", ipa: "ak.sɛpt", of: "accepter", review: "draft_ai"}
+- {id: "fr.w.j-accepterais", text: "j'accepterais", ipa: "ʒak.sɛp.tə.ʁɛ", of: "accepter", review: "draft_ai"}
+- {id: "fr.w.accepterais", text: "accepterais", ipa: "ak.sɛp.tə.ʁɛ", of: "accepter", review: "draft_ai"}
+- {id: "fr.w.cas", text: "cas", ipa: "ka", review: "draft_ai"}
+- {id: "fr.w.changerais", text: "changerais", ipa: "ʃɑ̃ʒ.ʁɛ", of: "changer", review: "draft_ai"}
+- {id: "fr.w.condition", text: "condition", ipa: "kɔ̃.di.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.dirait", text: "dirait", ipa: "di.ʁɛ", of: "dire", review: "draft_ai"}
+- {id: "fr.w.gagnais", text: "gagnais", ipa: "ɡa.ɲɛ", of: "gagner", review: "draft_ai"}
+- {id: "fr.w.habitait", text: "habitait", ipa: "a.bi.tɛ", of: "habiter", review: "draft_ai"}
+- {id: "fr.w.importe", text: "importe", ipa: "ɛ̃.pɔʁt", of: "importer", review: "draft_ai"}
+- {id: "fr.w.n-importe", text: "n'importe", ipa: "nɛ̃.pɔʁt", review: "draft_ai"}
+- {id: "fr.w.irais-tu", text: "irais-tu", ipa: "i.ʁɛ.ty", of: "aller", review: "draft_ai"}
+- {id: "fr.w.irais", text: "irais", ipa: "i.ʁɛ", of: "aller", review: "draft_ai"}
+- {id: "fr.w.j-osais", text: "j'osais", ipa: "ʒo.zɛ", of: "oser", review: "draft_ai"}
+- {id: "fr.w.osais", text: "osais", ipa: "o.zɛ", of: "oser", review: "draft_ai"}
+- {id: "fr.w.ose", text: "osé", ipa: "o.ze", of: "oser", review: "draft_ai"}
+- {id: "fr.w.nagerait", text: "nagerait", ipa: "naʒ.ʁɛ", of: "nager", review: "draft_ai"}
+- {id: "fr.w.partirais", text: "partirais", ipa: "paʁ.ti.ʁɛ", of: "partir", review: "draft_ai"}
+- {id: "fr.w.pleuvrait", text: "pleuvrait", ipa: "plø.vʁɛ", of: "pleuvoir", review: "draft_ai"}
+- {id: "fr.w.pouvais", text: "pouvais", ipa: "pu.vɛ", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.previens-moi", text: "préviens-moi", ipa: "pʁe.vjɛ̃.mwa", of: "prévenir", review: "draft_ai"}
+- {id: "fr.w.tente", text: "tente", ipa: "tɑ̃t", of: "tenter", review: "draft_ai"}
+- {id: "fr.w.vivre", text: "vivre", ipa: "vivʁ", review: "draft_ai"}

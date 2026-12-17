@@ -24,10 +24,6 @@
     </plurals>
     <string name="a11y_character">%1$s</string>
     <string name="a11y_working">Working</string>
-    <plurals name="a11y_streak_days">
-        <item quantity="one">%1$d day streak</item>
-        <item quantity="other">%1$d day streak</item>
-    </plurals>
     <string name="a11y_quit_lesson">Quit lesson</string>
     <string name="a11y_your_answer">Your answer: %1$s</string>
     <string name="a11y_blank_sentence">%1$s blank %2$s</string>
@@ -67,6 +63,7 @@
     <string name="loading_finishing">Finishing up…</string>
     <string name="tag_level" tools:ignore="PluralsCandidate">Level %1$d</string>
     <string name="list_separator">,\u0020</string>
+    <string name="dot_separator">\u0020·\u0020</string>
 
     <!-- Daily goal -->
 
@@ -91,7 +88,6 @@
     <!-- Home dashboard -->
     <string name="home_greeting_named">Hi, %1$s!</string>
     <string name="home_greeting">Welcome back!</string>
-    <string name="home_course_picker">%1$s %2$s  ▾</string>
     <string name="home_goal_today">Today\'s goal</string>
     <string name="goal_xp_today">%1$d XP today</string>
     <string name="goal_title">Daily goal</string>
@@ -134,7 +130,6 @@
     <string name="course_test_left">Only the level test is left</string>
     <string name="course_course">Course</string>
     <string name="course_levels_done">%1$d of %2$d levels complete</string>
-    <string name="course_where">Unit %1$d · lesson %2$d of %3$d</string>
     <string name="goal_continue">Continue: %1$s</string>
     <string name="goal_continue_optional">Keep going: %1$s</string>
     <string name="goal_take_test">Take the level test</string>
@@ -146,15 +141,11 @@
     <string name="conversation_now">Now: %1$s</string>
     <string name="home_start_lesson_xp">Start lesson · +%1$d XP</string>
     <string name="home_level_test" tools:ignore="PluralsCandidate">Level %1$d test</string>
-    <string name="home_level_test_body">Pass it to unlock the next level. You can retry as often as you like.</string>
     <string name="home_take_test">Take the test</string>
     <string name="home_take_test_xp">Take the test · +%1$d XP</string>
     <string name="home_course_done">🏆 You\'ve finished every level available so far.</string>
     <string name="home_course_done_body">Keep your memory fresh with daily reviews and scenarios.</string>
     <string name="home_daily_review">Daily review</string>
-    <string name="home_review_short">Review · %1$d</string>
-    <string name="home_mistakes_short">Mistakes · %1$d</string>
-    <string name="home_nothing_due">Nothing to review right now. Items you learn come back here just before you\'d forget them.</string>
 
     <!-- Learning path and level -->
     <string name="path_title">Your path</string>
@@ -253,7 +244,6 @@
         <item quantity="one">%1$d part</item>
         <item quantity="other">%1$d parts</item>
     </plurals>
-    <string name="part_number">Part %1$d</string>
     <string name="part_of">Part %1$d of %2$d</string>
     <string name="part_of_done" tools:ignore="PluralsCandidate">%1$d of %2$d parts done</string>
     <string name="part_complete">Part %1$d of %2$d complete</string>
@@ -292,6 +282,8 @@
     <string name="feedback_excellent">Excellent!</string>
     <string name="feedback_not_quite">Not quite</string>
     <string name="feedback_correct_answer">Correct answer:</string>
+    <string name="feedback_said_on_try">You said it on try %1$d</string>
+    <string name="feedback_said_on_try_body">Only your first try counts toward your score, so this sentence will come back in your reviews.</string>
 
     <!-- Exercise instructions (domain codes → text) -->
     <string name="ex_picture_select">Which one is “%1$s”?</string>
@@ -303,6 +295,25 @@
     <string name="ex_write_translation">Write the translation</string>
     <string name="ex_listen_tap">Tap what you hear</string>
     <string name="ex_fill_blank">Fill in the blank</string>
+    <string name="ex_crossword">Fill in the crossword</string>
+    <string name="ex_true_false">Is it true?</string>
+    <string name="ex_true">True</string>
+    <string name="ex_false">False</string>
+    <string name="newsroom_name">Kami News</string>
+    <string name="newsroom_live">● LIVE</string>
+    <string name="newsroom_ticker" translatable="false">%1$s   •   %1$s   •   %1$s</string>
+    <string name="newsroom_card">A funny news story with this level\'s words</string>
+    <string name="newsroom_opens">Opens after Unit %1$d</string>
+    <string name="newsroom_next">Next line</string>
+    <string name="newsroom_previous">Previous line</string>
+    <string name="newsroom_line">Line %1$d of %2$d</string>
+    <string name="newsroom_challenge">Start the challenge</string>
+    <string name="newsroom_again">Watch again</string>
+    <string name="newsroom_new_words">New words in this story</string>
+    <string name="crossword_hint">Show a letter of word %1$d</string>
+    <string name="crossword_tap_to_hear">Tap a word to hear it.</string>
+    <string name="crossword_across">%1$d across, %2$s: %3$s</string>
+    <string name="crossword_down">%1$d down, %2$s: %3$s</string>
     <string name="ex_type_hint">Type the translation</string>
     <string name="ex_no_audio">Audio isn\'t available on this device for this language. Tap “Can\'t listen now” to skip.</string>
     <string name="ex_tap_speak">🎤  Tap and speak</string>
@@ -339,10 +350,14 @@
     <string name="speak_self_failed">Nothing was recorded. Speak a little closer to the phone and try again.</string>
     <string name="speak_words_all">The phone heard every word.</string>
     <string name="speak_words_title">Words to practise</string>
-    <string name="speak_words_body">The underlined words were heard differently. Tap a word to hear it slowly, then say it the same way.</string>
+    <string name="speak_words_body">Underlined words were heard as something else; outlined words were not heard. Tap a word to hear it slowly, then say it the same way.</string>
+    <string name="a11y_word_missing">%1$s, not heard. Tap to hear it.</string>
+    <string name="speak_try_missing">Say the empty words again · try %1$d of %2$d</string>
+    <string name="speak_revealed">Here are the missing words. Listen, then say them after the voice. Tap one to hear it again.</string>
     <string name="a11y_word_heard">%1$s, heard. Tap to hear it.</string>
     <string name="a11y_word_practise">%1$s, to practise. Tap to hear it.</string>
     <string name="speak_listening">Listening… speak now</string>
+    <string name="speak_keep_going">Still listening: say the rest</string>
     <string name="speak_stop">Done</string>
     <string name="speak_thinking">Working out what you said…</string>
     <string name="speak_problem_title">Let\'s try that again</string>
@@ -372,28 +387,25 @@
     <string name="reward_unit_complete">“%1$s” complete</string>
     <string name="reward_next">Next: %1$s</string>
     <string name="reward_next_test">Next: the level test</string>
-    <string name="reward_milestones">New milestones</string>
     <string name="result_accuracy">Accuracy</string>
-    <string name="result_time">Time</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">Total: %1$d XP</string>
     <string name="result_xp_already">You already earned the XP for this lesson.</string>
     <string name="result_percent_value">%1$d%%</string>
-    <plurals name="result_streak">
-        <item quantity="one">%1$d day streak!</item>
-        <item quantity="other">%1$d day streak!</item>
-    </plurals>
     <plurals name="result_freezes_used">
         <item quantity="one">%1$d streak freeze saved your streak.</item>
         <item quantity="other">%1$d streak freezes saved your streak.</item>
     </plurals>
     <string name="result_freeze_earned">You earned a streak freeze! ❄️</string>
+    <string name="fire_title">Streak kept alive!</string>
+    <string name="fire_title_first">Your streak has started!</string>
+    <string name="fire_skip">Tap to continue</string>
+    <string name="streak_title">Today\'s streak is done</string>
+    <string name="streak_days_word">day streak</string>
+    <string name="streak_a11y">%1$d day streak. Today is done.</string>
+    <string name="boost_title_short">XP boost</string>
     <string name="result_come_back">Come back tomorrow to keep it going.</string>
     <string name="result_pass_mark">You need %1$d%% to pass. Review the level and try again — there\'s no limit.</string>
-    <plurals name="result_new_achievements">
-        <item quantity="one">🏅 New achievement!</item>
-        <item quantity="other">🏅 New achievements!</item>
-    </plurals>
     <plurals name="result_show_mistakes">
         <item quantity="one">See %1$d mistake</item>
         <item quantity="other">See %1$d mistakes</item>
@@ -401,10 +413,6 @@
     <string name="result_hide_mistakes">Hide mistakes</string>
     <string name="result_mistakes">Answered wrong the first time</string>
     <string name="result_you_answered">You answered: %1$s</string>
-    <plurals name="result_practise">
-        <item quantity="one">Practise %1$d mistake</item>
-        <item quantity="other">Practise %1$d mistakes</item>
-    </plurals>
     <plurals name="result_practised">
         <item quantity="one">Mistake practice: %2$d of %1$d right. Your accuracy stays %3$d%%, from your first answers.</item>
         <item quantity="other">Mistake practice: %2$d of %1$d right. Your accuracy stays %3$d%%, from your first answers.</item>
@@ -414,6 +422,11 @@
     <string name="vocab_word">Word</string>
     <string name="vocab_missing">This word isn\'t in the course.</string>
     <string name="vocab_draft">draft content</string>
+    <string name="sounds_title">Sounds to know</string>
+    <string name="sounds_card_body">Nasal vowels, u and ou, silent letters: hear them before you say them.</string>
+    <string name="sounds_intro">Listen before you speak. Tap a word to hear it slowly; the speaker button plays it at normal speed.</string>
+    <string name="sounds_play_all">Play all</string>
+    <string name="sounds_normal_speed">Hear %1$s at normal speed</string>
     <string name="tip_hold_title">Not sure what a word means?</string>
     <string name="tip_hold_body">Tap a tile to use it. Press and hold a tile to see what it means and hear it.</string>
     <string name="a11y_word_meaning">show meaning</string>
@@ -429,6 +442,7 @@
     <string name="goal_custom_use">Use</string>
     <string name="goal_reward_rule">Reach it: 3× XP for 2 hours and %1$d Sparks. You can change it any time; a change starts the next day.</string>
     <string name="goal_from_tomorrow">From tomorrow: %1$d min</string>
+    <string name="speak_slots_a11y">%1$d of %2$d words written down so far</string>
     <string name="sparks_amount">✦ %1$d</string>
     <string name="list_bullet">• %1$s</string>
     <string name="sparks_a11y">%1$d Sparks</string>
@@ -464,21 +478,29 @@
     <string name="boost_counts">Boosted: first completions of lessons and checkpoints, a level test passed for the first time, new or better conversation results and bonus runs. Not boosted: repeated lessons, reviews, mistake practice and Sparks.</string>
     <string name="boost_waiting">Saved for later</string>
     <string name="boost_waiting_line">%1$d× for %2$d min · keep until %4$s %3$s</string>
-    <string name="boost_rules">Never more than %1$d×, and one boost at a time. A stronger boost runs at once and saves the time left of the current one; others wait (up to %2$d, for 7 days). A new boost never adds time to a running one.</string>
+    <string name="boost_extend">Add %1$d minutes</string>
+    <string name="boost_extend_body">The boost then ends at %1$s. Up to %2$d more minutes can be added to this boost.</string>
+    <string name="boost_rules">Never more than %1$d×, and one boost at a time. A stronger boost runs at once and saves the time left of the current one; others wait their turn (for up to 7 days). Another boost never adds time to a running one; Sparks can add up to 40 minutes.</string>
     <string name="bonus_title">Bonus run</string>
     <string name="bonus_optional">Optional</string>
-    <string name="bonus_body">%1$d seconds of quick questions from units you have finished · up to +%2$d XP and +%3$d Sparks · +30 s costs %4$d Sparks.</string>
+    <string name="bonus_body">%1$d seconds of quick questions from units you have finished · free to start · up to +%2$d XP and +%3$d Sparks · more time: +30 s for %4$d or +60 s for %5$d Sparks.</string>
     <string name="bonus_locked">Finish a unit to unlock bonus runs.</string>
     <string name="bonus_no_rewards">You have had today\'s 3 rewarded runs. More runs are practice only.</string>
-    <string name="bonus_start_free">Start today\'s free run</string>
-    <string name="bonus_start_paid">Start a run · ✦ %1$d</string>
+    <string name="bonus_start_free">Start a free run</string>
     <string name="bonus_start_short">Start</string>
     <string name="bonus_timer_note">Answer as many as you can.</string>
-    <string name="bonus_more_time">10 seconds left. Add 30 seconds for %1$d Sparks?</string>
+    <string name="bonus_more_time">10 seconds left. Add more time?</string>
     <string name="bonus_no_thanks">No, thanks</string>
-    <string name="bonus_buy_time">+30 s · ✦ %1$d</string>
+    <string name="bonus_buy_time">+%1$d s · ✦ %2$d</string>
     <string name="result_boosted">%1$d× boost · %2$d XP before the boost</string>
     <string name="result_sparks">+%1$d Sparks</string>
+    <string name="reward_skip">Skip</string>
+    <string name="reward_xp_title">XP earned</string>
+    <string name="reward_sparks_title">Sparks earned</string>
+    <string name="reward_sparks_balance">You have %1$d Sparks</string>
+    <string name="reward_course_title">Your course</string>
+    <string name="reward_course_percent">%1$d%% of the course done</string>
+    <string name="reward_test_score">Level test score: %1$d%%</string>
     <string name="result_perfect_count">%1$d of 3 perfect lessons in a row</string>
     <string name="result_perfect_done">3 perfect lessons in a row: 3× XP for 1 hour and 10 Sparks</string>
     <string name="result_perfect_reset">Not perfect this time. Your run of perfect lessons starts again.</string>
@@ -657,7 +679,7 @@
     <string name="settings_sound">Sound and speech</string>
     <string name="settings_sfx">Sound effects</string>
     <string name="settings_haptics">Haptic feedback</string>
-    <string name="settings_haptics_sub">Vibrate on right and wrong answers</string>
+    <string name="settings_haptics_sub">A light tap for rewards and finished lessons</string>
     <string name="settings_listening">Listening exercises</string>
     <string name="settings_listening_sub">Tap-what-you-hear exercises</string>
     <string name="settings_autoplay">Play audio automatically</string>
@@ -740,7 +762,7 @@
     <string name="vocab_ipa_label">IPA</string>
     <string name="vocab_syllables_label">Syllables</string>
     <string name="vocab_stress_label">Stress</string>
-    <string name="vocab_normal_speed">Normal speed</string>
+    <string name="vocab_slower">Slower</string>
     <string name="vocab_feminine_form">feminine</string>
     <string name="vocab_plural_form">plural</string>
     <string name="vocab_in_sentence">In a sentence</string>
@@ -774,4 +796,29 @@
     <string name="profile_current_tag">Current</string>
     <string name="a11y_achieved">Achieved</string>
     <string name="a11y_not_yet">Not yet achieved</string>
+    <!-- Unlocks and the weekly leaderboard -->
+    <string name="unlock_achievement">Achievement unlocked!</string>
+    <string name="unlock_item">New item unlocked</string>
+    <string name="unlock_boost">XP boost unlocked</string>
+    <string name="unlock_running">Running now</string>
+    <string name="ach_new">New</string>
+    <string name="board_title">Weekly leaderboard</string>
+    <string name="board_body">This week\'s XP among learners who joined</string>
+    <string name="board_join_body">Compare this week\'s XP with other learners. If you join, they see your name (%1$s) and your XP for the week, nothing else. You can leave at any time.</string>
+    <string name="board_join">Join</string>
+    <string name="board_leave">Leave the leaderboard</string>
+    <string name="board_sign_in">Sign in to see the leaderboard. Lessons work without an account.</string>
+    <string name="board_you">You</string>
+    <string name="board_xp" tools:ignore="PluralsCandidate">%1$d XP</string>
+    <string name="board_next" tools:ignore="PluralsCandidate">%1$d XP to place %2$d</string>
+    <string name="board_first">You\'re in first place</string>
+    <string name="board_row" tools:ignore="PluralsCandidate">Place %1$d, %2$s, %3$d XP</string>
+    <plurals name="rank_up">
+        <item quantity="one">Moved up %1$d place</item>
+        <item quantity="other">Moved up %1$d places</item>
+    </plurals>
+    <plurals name="rank_down">
+        <item quantity="one">%1$d place down</item>
+        <item quantity="other">%1$d places down</item>
+    </plurals>
 </resources>

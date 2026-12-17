@@ -1,0 +1,116 @@
+# Arabic meanings and notes for level 1 vocabulary (plus a few later words that level 1 sentences use).
+# The first gloss is the main translation. Drafted by AI, not yet reviewed by a native speaker.
+fr.v.bonjour:
+  gloss: [مرحبًا, صباح الخير, السلام عليكم]
+  usage: تُقال طوال اليوم حتى أول المساء، مع أي شخص.
+fr.v.salut:
+  gloss: [أهلًا, مرحبًا, إلى اللقاء]
+  usage: غير رسمية. مناسبة مع الأصدقاء والعائلة ومن هم في سنك؛ لا مع البائع أو المدير.
+fr.v.bonsoir:
+  gloss: [مساء الخير]
+  usage: من نحو السادسة مساءً بدلًا من bonjour.
+fr.v.au-revoir:
+  gloss: [مع السلامة, إلى اللقاء]
+fr.v.a-bientot:
+  gloss: [أراك قريبًا, إلى اللقاء قريبًا]
+fr.v.bonne-journee:
+  gloss: [نهارك سعيد, يومًا سعيدًا]
+  usage: تُقال عند مغادرة متجر أو إنهاء مكالمة خلال النهار.
+fr.v.merci:
+  gloss: [شكرًا]
+fr.v.merci-beaucoup:
+  gloss: [شكرًا جزيلًا, شكرًا كثيرًا]
+fr.v.s-il-vous-plait:
+  gloss: [من فضلك, لو سمحت]
+  usage: '"من فضلك" المهذبة أو للجمع، مع من تخاطبه بـ"vous".'
+fr.v.s-il-te-plait:
+  gloss: [من فضلك, لو سمحت]
+  usage: '"من فضلك" غير الرسمية، مع من تخاطبه بـ"tu".'
+fr.v.de-rien:
+  gloss: [عفوًا, لا شكر على واجب, لا مشكلة]
+fr.v.pardon:
+  gloss: [آسف, عفوًا, المعذرة]
+  usage: للاعتذار، أو للمرور بجانب شخص، أو لطلب الإعادة.
+fr.v.excusez-moi:
+  gloss: [عفوًا, المعذرة, لو سمحت]
+  usage: طريقة مهذبة للفت انتباه شخص غريب قبل أن تسأله.
+fr.v.oui:
+  gloss: [نعم]
+fr.v.non:
+  gloss: [لا]
+fr.v.madame:
+  gloss: [سيدتي, السيدة]
+  usage: 'أضفها بعد bonjour أو merci للتأدب: "Bonjour, madame."'
+fr.v.monsieur:
+  gloss: [سيدي, السيد]
+  note: '"mon" لا تُنطق "مون" هنا: الكلمة كلها تُسمع مثل "مُسْيُو".'
+fr.v.je-m-appelle:
+  gloss: [اسمي]
+fr.v.enchante:
+  gloss: [تشرفت بمعرفتك, سعيد بلقائك]
+  note: المرأة تكتب "enchantée"؛ النطق واحد.
+fr.v.je-suis:
+  gloss: [أنا]
+fr.v.tu-es:
+  gloss: [أنتَ, أنتِ]
+  note: '"أنت" غير الرسمية.'
+fr.v.vous-etes:
+  gloss: [حضرتك, أنتم]
+  note: '"أنت" الرسمية أو للجمع. حرف s في vous يتصل بـ êtes ويُنطق مثل z.'
+fr.v.et:
+  gloss: [و]
+  note: حرف t لا يُنطق.
+fr.v.aussi:
+  gloss: [أيضًا]
+fr.v.un-ami:
+  gloss: [صديق]
+fr.v.une-amie:
+  gloss: [صديقة]
+fr.v.le-prenom:
+  gloss: [الاسم الأول]
+fr.v.le-nom:
+  gloss: [الاسم, اسم العائلة]
+  note: في الاستمارات تعني "nom" عادةً اسم العائلة.
+fr.v.ca-va:
+  gloss: [كيف الحال, أنا بخير, تمام]
+  usage: سؤال بصوت صاعد ("Ça va ?") وجواب بصوت هابط ("Ça va.").
+fr.v.bien:
+  gloss: [جيد, بخير, جيدًا]
+fr.v.tres-bien:
+  gloss: [جيد جدًا, ممتاز]
+fr.v.pas-mal:
+  gloss: [لا بأس, ليس سيئًا]
+fr.v.mal:
+  gloss: [سيئ, بشكل سيئ, لست بخير]
+fr.v.fatigue:
+  gloss: [متعب, متعبة]
+  note: المرأة تكتب "fatiguée"؛ النطق واحد.
+fr.v.je-ne-comprends-pas:
+  gloss: [لا أفهم]
+  note: في الكلام تصبح ne قصيرة جدًا أو تختفي.
+fr.v.repetez:
+  gloss: [أعِد, كرّر]
+  usage: '"Répétez, s''il vous plaît" هي الطريقة المهذبة لطلب الإعادة.'
+fr.v.lentement:
+  gloss: [ببطء]
+fr.v.un-peu:
+  gloss: [قليلًا]
+fr.v.d-accord:
+  gloss: [حسنًا, موافق, طيب]
+fr.v.je-parle:
+  gloss: [أتكلم, أتحدث]
+fr.v.anglais:
+  gloss: [الإنجليزية]
+  note: تُكتب أسماء اللغات في الفرنسية بحرف صغير.
+fr.v.francais:
+  gloss: [الفرنسية]
+  note: حرف ç يُنطق مثل س.
+# Later-level words that level 1 sentences already use, so a tap shows Arabic.
+fr.v.un:
+  gloss: [واحد]
+fr.v.aujourd-hui:
+  gloss: [اليوم]
+fr.v.mon:
+  gloss: [ـي (لي)]
+fr.v.le-cafe:
+  gloss: [القهوة, المقهى]

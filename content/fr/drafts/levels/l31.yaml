@@ -1,0 +1,162 @@
+# Level 31 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 31
+cefr: B2.1
+stage: 4
+title: Society
+description: Express doubt, concede a point, weigh up arguments and talk about getting involved in your community.
+goals:
+  - Express doubt with the subjunctive (je ne pense pas que, je doute que)
+  - Concede a point with bien que and même si
+  - Weigh up the pros and cons of an idea
+units:
+  - title: I'm not sure that…
+    description: Subjunctive after doubt and negative opinions.
+    tip: 'Je pense que + indicative (you are sure). Je ne pense pas que + subjunctive (you doubt it).'
+    goals: [Say you doubt something, Say who is right]
+    grammar:
+      id: fr.g.subjunctive-doubt
+      title: "Doubt + subjunctive"
+      summary: Je ne pense pas que ce soit une bonne idée.
+      body: |
+        | Sure: indicative | Not sure: subjunctive |
+        |---|---|
+        | *Je pense que c'**est** vrai.* | *Je **ne pense pas que** ce **soit** vrai.* |
+        | *Je suis sûr qu'il **a** raison.* | *Je **doute qu'**il **ait** raison.* |
+        | *Il est certain qu'il **comprend**.* | *Je **ne suis pas certain qu'**il **comprenne**.* |
+
+        The doubt is in the first verb; the subjunctive in the second.
+    lessons:
+      - title: I doubt it
+        vocab:
+          - [douter, verb, du.te, dou-ter, "🤨", [to doubt], doo-TAY]
+          - [la société, noun, la.sɔ.sje.te, la-so-cié-té, "🏙️", [society, the company], la so-syay-TAY, {g: f}]
+          - [le changement, noun, lə.ʃɑ̃ʒ.mɑ̃, le-change-ment, "🔄", [the change], luh shahnzh-MAHN, {g: m, pl: les changements}]
+        sentences:
+          - ["Je ne pense pas que ce soit une bonne idée.", "I don't think it's a good idea.", []]
+          - ["Je doute qu'il ait raison.", "I doubt he's right.", []]
+          - ["La société a besoin de changement.", "Society needs change.", []]
+      - title: Who is right?
+        vocab:
+          - [la raison, noun, la.ʁɛ.zɔ̃, la-rai-son, "✅", [the reason], la reh-ZOHN, {g: f, note: "avoir raison = to be right"}]
+          - [certain, adjective, sɛʁ.tɛ̃, cer-tain, "💯", [certain, sure], sair-TAN, {fem: certaine, fem_ipa: sɛʁ.tɛn}]
+          - [le résultat, noun, lə.ʁe.zyl.ta, le-ré-sul-tat, "📊", [the result], luh ray-zewl-TA, {g: m, pl: les résultats}]
+        sentences:
+          - ["Je ne suis pas certain qu'il comprenne.", "I'm not sure he understands.", [], ["Je ne suis pas certaine qu'il comprenne."]]
+          - ["Tu as raison, c'est vrai.", "You're right, it's true.", []]
+          - ["Il n'est pas sûr que le résultat soit bon.", "It's not certain the result will be good.", []]
+    third: "Listen: do they agree?"
+  - title: Although…
+    description: bien que + subjunctive, même si + indicative.
+    tip: 'bien que is followed by the subjunctive (bien qu''il soit jeune). même si takes the normal tense (même si c''est difficile).'
+    goals: [Admit a point but keep your opinion, Talk about fairness and equality]
+    grammar:
+      id: fr.g.bien-que
+      title: "Although, even if: bien que, même si"
+      summary: Bien qu'il soit jeune, il a de l'expérience. Même si c'est difficile, il faut essayer.
+      body: |
+        - **bien que** + subjunctive: ***Bien qu'**il **soit** jeune, il a beaucoup d'expérience.*
+        - **même si** + indicative: ***Même si** c'**est** difficile, il faut essayer.*
+
+        Both concede a point, then say the opposite. *même si* is more common when speaking.
+    lessons:
+      - title: Even if it's hard
+        vocab:
+          - [bien que, conjunction, bjɛ̃.kə, bien-que, "↔️", [although, even though], byan KUH]
+          - [même si, conjunction, mɛm.si, même-si, "💪", [even if], mem SEE]
+          - [le chômage, noun, lə.ʃo.maʒ, le-chô-mage, "📉", [unemployment], luh shoh-MAZH, {g: m}]
+        sentences:
+          - ["Bien qu'il soit jeune, il a beaucoup d'expérience.", "Although he's young, he has a lot of experience.", []]
+          - ["Même si c'est difficile, il faut essayer.", "Even if it's hard, you have to try.", []]
+          - ["Le chômage a baissé cette année.", "Unemployment went down this year.", []]
+      - title: Equality
+        vocab:
+          - [l'égalité, noun, le.ɡa.li.te, l'é-ga-li-té, "⚖️", [equality], lay-ga-lee-TAY, {g: f}]
+          - [injuste, adjective, ɛ̃.ʒyst, in-juste, "😠", [unfair, unjust], an-ZHEWST]
+          - [lutter, verb, ly.te, lu-tter, "✊", [to fight, to struggle], lew-TAY]
+        sentences:
+          - ["Il faut lutter pour l'égalité.", "We have to fight for equality.", []]
+          - ["C'est injuste que les femmes gagnent moins.", "It's unfair that women earn less.", []]
+          - ["Bien que ce soit difficile, on continue à lutter.", "Although it's hard, we keep fighting.", []]
+    third: Although…
+  - title: On the one hand…
+    description: Weighing up arguments.
+    tip: 'd''un côté…, de l''autre… = on the one hand…, on the other… Par contre = however, on the other hand.'
+    goals: [Give the pros and cons, Take part in a debate]
+    grammar:
+      id: fr.g.weighing-arguments
+      title: "Pros and cons"
+      summary: D'un côté, c'est pratique, de l'autre, c'est cher.
+      body: |
+        | | |
+        |---|---|
+        | **D'un côté** …, **de l'autre** … | on the one hand…, on the other… |
+        | **Par contre** … | however, on the other hand |
+        | **Il est vrai que** …, **mais** … | it's true that…, but… |
+        | **l'avantage / l'inconvénient**, c'est … | the advantage / drawback is… |
+    lessons:
+      - title: The advantages
+        vocab:
+          - [d'un côté, expression, dœ̃.ko.te, d'un-cô-té, "⬅️", [on the one hand, on one side], duhn ko-TAY, {note: "d'un côté…, de l'autre… = on the one hand…, on the other…"}]
+          - [par contre, expression, paʁ.kɔ̃tʁ, par-contre, "↩️", [on the other hand, however], par KOHNTR]
+          - [l'avantage, noun, la.vɑ̃.taʒ, l'a-van-tage, "➕", [the advantage], la-vahn-TAZH, {g: m, pl: les avantages}]
+        sentences:
+          - ["D'un côté, c'est pratique, de l'autre, c'est cher.", "On the one hand it's practical, on the other it's expensive.", []]
+          - ["Le principal avantage, c'est le prix.", "The main advantage is the price.", []]
+      - title: The drawbacks
+        vocab:
+          - [l'inconvénient, noun, lɛ̃.kɔ̃.ve.njɑ̃, l'in-con-vé-nient, "➖", [the drawback, the disadvantage], lan-kohn-vay-NYAHN, {g: m, pl: les inconvénients}]
+          - [il est vrai que, expression, i.lɛ.vʁɛ.kə, i-lest-vrai-que, "☑️", ["it's true that"], ee-leh vreh KUH, {stress: 2}]
+          - [le débat, noun, lə.de.ba, le-dé-bat, "🗣️", [the debate, the discussion], luh day-BA, {g: m}]
+        sentences:
+          - ["Par contre, il y a un gros inconvénient.", "However, there's one big drawback.", []]
+          - ["Il est vrai que c'est rapide, mais c'est cher.", "It's true that it's fast, but it's expensive.", []]
+          - ["Le débat était très intéressant.", "The debate was very interesting.", []]
+    third: Review
+  - title: Getting involved
+    description: Volunteering and helping your community.
+    tip: 'ça vaut la peine de + infinitive = it''s worth (doing). s''engager pour = to get involved for a cause.'
+    goals: [Talk about volunteering, Say why something is worth doing]
+    grammar:
+      id: fr.g.getting-involved
+      title: "Getting involved"
+      summary: Je suis bénévole dans une association. Ça vaut la peine d'aider.
+      body: |
+        - **être bénévole** dans une association — to volunteer for a charity
+        - **s'engager pour** une cause — to get involved in a cause
+        - **Ça vaut la peine de** + infinitive — it's worth (doing)
+
+        *solidaire* = caring, ready to help each other: *Les gens du quartier sont très solidaires.*
+    lessons:
+      - title: Volunteering
+        vocab:
+          - [l'association, noun, la.sɔ.sja.sjɔ̃, l'a-sso-cia-tion, "🤝", [the association, the charity, the club], la-so-sya-SYOHN, {g: f, pl: les associations}]
+          - [bénévole, noun, be.ne.vɔl, bé-né-vole, "🙋", [volunteer], bay-nay-VOL, {g: mf, pl: bénévoles}]
+          - [s'engager, verb, sɑ̃.ɡa.ʒe, s'en-ga-ger, "✊", [to get involved, to commit yourself], sahn-ga-ZHAY]
+        sentences:
+          - ["Je suis bénévole dans une association.", "I volunteer for a charity.", []]
+          - ["Elle s'engage pour l'environnement.", "She's committed to the environment.", ["She gets involved in environmental causes."]]
+      - title: It's worth it
+        vocab:
+          - [ça vaut la peine, expression, sa.vo.la.pɛn, ça-vaut-la-peine, "💎", ["it's worth it"], sa voh la PEN]
+          - [les sans-abri, noun, le.sɑ̃.za.bʁi, les-san-za-bri, "🏚️", [homeless people, the homeless], lay sahn-za-BREE, {g: m}]
+          - [solidaire, adjective, sɔ.li.dɛʁ, so-li-daire, "🫶", [caring, supportive, in solidarity], so-lee-DAIR, {pl: solidaires}]
+        sentences:
+          - ["Ça vaut la peine d'aider les autres.", "It's worth helping others.", []]
+          - ["On distribue des repas aux sans-abri.", "We hand out meals to homeless people.", []]
+          - ["Les gens du quartier sont très solidaires.", "People in the neighbourhood really help each other.", []]
+    third: Why get involved?
+glossary:
+  - [même, mɛm, "", [same, even], "même si = even if"]
+  - [autres, otʁ, autre, [others, other]]
+  - [aux, o, à + les, [to the, at the]]
+  - [baissé, be.se, baisser, [gone down, fallen]]
+  - [comprenne, kɔ̃.pʁɛn, comprendre, [understand], "qu'il comprenne (subjunctive)"]
+  - [contre, kɔ̃tʁ, "", [against], "par contre = on the other hand"]
+  - ["d'aider", de.de, de + aider, [to help]]
+  - [distribue, dis.tʁi.by, distribuer, [hand out, give out]]
+  - [doute, dut, douter, [doubt]]
+  - ["s'engage", sɑ̃.ɡaʒ, s'engager, [gets involved, commits]]
+  - [engage, ɑ̃.ɡaʒ, s'engager, [gets involved]]
+  - [gagnent, ɡaɲ, gagner, [earn, win]]
+  - [gros, ɡʁo, "", [big, fat]]
+  - [principal, pʁɛ̃.si.pal, "", [main, principal]]

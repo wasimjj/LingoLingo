@@ -14,6 +14,7 @@ import com.multilingo.app.domain.GeneratorOptions
 import com.multilingo.app.domain.InOrder
 import com.multilingo.app.domain.LessonSession
 import com.multilingo.app.domain.LessonParts
+import com.multilingo.app.domain.perItem
 import com.multilingo.app.domain.PartScore
 import com.multilingo.app.domain.NextStep
 import com.multilingo.app.domain.Progression
@@ -33,7 +34,7 @@ import kotlin.random.Random
 
 /** M4.3 fixes: lesson length, progress that only moves forward, mistake practice that changes nothing. */
 class SublevelTest {
-    private val packs = listOf("fr", "es", "de").map { PackParser.parse(File("../content-packs/build/$it-en-s01.json").readText()) }
+    private val packs = listOf("fr-en-s01", "es-en-s01", "de-en-s01", "fr-en-s02").map { PackParser.parse(File("../content-packs/build/$it.json").readText()) }
     private val day = LocalDate.of(2026, 11, 29)
     private fun wrong(e: Exercise): UserAnswer = when (e) {
         is Exercise.PictureSelect -> UserAnswer.Choice((e.correctIndex + 1) % e.options.size)
@@ -78,9 +79,11 @@ class SublevelTest {
                     ex.forEach { ExerciseChecks.assertAcceptsOwnAnswer(k.id, it) }
                 }
                 val all = split.flatten()
-                assertEquals(k.id, whole.map { it::class }.toSet(), all.map { it::class }.toSet())
-                assertTrue("${k.id}: matching", l.words.size < 3 || l.kind == LessonKind.SPEAKING || all.any { it is Exercise.MatchPairs })
-                fun perItem(e: List<Exercise>) = e.filter { it !is Exercise.MatchPairs && !(it is Exercise.SelectTranslation && !it.fromTarget) }
+                // Only one part may hold the crossword; the others ask their pairs instead.
+                assertTrue(k.id, all.map { it::class }.toSet().containsAll(whole.map { it::class }.toSet()))
+                assertTrue(k.id, (all.map { it::class }.toSet() - whole.map { it::class }.toSet()).all { it == Exercise.MatchPairs::class })
+                assertTrue("${k.id}: matching", l.words.size < 3 || l.kind == LessonKind.SPEAKING || all.any { it.perItem })
+                fun perItem(e: List<Exercise>) = e.filter { !it.perItem && !(it is Exercise.SelectTranslation && !it.fromTarget) }
                     .map { it.items.single() to it::class }.groupingBy { it }.eachCount()
                 assertEquals("${k.id}: a question was lost", perItem(whole), perItem(all))
                 assertTrue(all.size >= whole.size)

@@ -1,0 +1,43 @@
+id: fr.l26
+ordinal: 26
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l26.u1
+    grammar: [fr.g.subjunctive-il-faut-que]
+    lessons:
+      - {id: fr.l26.u1.k1, kind: learn, vocab: [fr.v.l-environnement, fr.v.recycler, fr.v.le-plastique],
+         sentences: [fr.s.il-faut-que-tu-recycles-le-plastique, fr.s.il-faut-proteger-l-environnement, fr.s.il-faut-que-je-parte-maintenant]}
+      - {id: fr.l26.u1.k2, kind: learn, vocab: [fr.v.trier, fr.v.le-dechet, fr.v.eteindre, fr.v.la-lumiere],
+         sentences: [fr.s.il-faut-qu-on-trie-les-dechets, fr.s.il-faut-que-tu-eteignes-la-lumiere, fr.s.il-faut-que-vous-mangiez-moins-de-viande]}
+      - {id: fr.l26.u1.k3, kind: listening}
+      - {id: fr.l26.u1.k4, kind: checkpoint}
+  - id: fr.l26.u2
+    grammar: [fr.g.subjunctive-irregular]
+    lessons:
+      - {id: fr.l26.u2.k1, kind: learn, vocab: [fr.v.la-planete, fr.v.la-pollution, fr.v.propre],
+         sentences: [fr.s.il-faut-que-la-ville-soit-plus-propre, fr.s.il-faut-qu-on-fasse-attention-a-la-planete, fr.s.la-pollution-est-un-vrai-probleme]}
+      - {id: fr.l26.u2.k2, kind: learn, vocab: [fr.v.le-climat, fr.v.le-rechauffement, fr.v.en-commun],
+         sentences: [fr.s.il-faut-que-nous-ayons-moins-de-voitures, fr.s.il-faut-qu-il-aille-au-travail-en-transports-en-commun, fr.s.le-rechauffement-du-climat-nous-concerne-tous]}
+      - {id: fr.l26.u2.k3, kind: speaking, sentences: [fr.s.il-faut-qu-il-aille-au-travail-en-transports-en-commun, fr.s.le-rechauffement-du-climat-nous-concerne-tous, fr.s.il-faut-qu-on-fasse-attention-a-la-planete, fr.s.il-faut-que-vous-mangiez-moins-de-viande]}
+      - {id: fr.l26.u2.k4, kind: checkpoint}
+  - id: fr.l26.u3
+    grammar: [fr.g.subjunctive-expressions]
+    lessons:
+      - {id: fr.l26.u3.k1, kind: learn, vocab: [fr.v.important, fr.v.necessaire, fr.v.proteger],
+         sentences: [fr.s.il-est-important-de-proteger-la-nature, fr.s.il-est-necessaire-que-chacun-fasse-un-effort]}
+      - {id: fr.l26.u3.k2, kind: learn, vocab: [fr.v.pour-que, fr.v.la-nature, fr.v.l-energie],
+         sentences: [fr.s.je-t-explique-pour-que-tu-comprennes, fr.s.on-eteint-tout-pour-economiser-de-l-energie, fr.s.la-nature-doit-etre-protegee]}
+      - {id: fr.l26.u3.k3, kind: review}
+      - {id: fr.l26.u3.k4, kind: checkpoint}
+  - id: fr.l26.u4
+    grammar: [fr.g.ce-serait-bien-que]
+    lessons:
+      - {id: fr.l26.u4.k1, kind: learn, vocab: [fr.v.gaspiller, fr.v.economiser, fr.v.reduire],
+         sentences: [fr.s.arrete-de-gaspiller-l-eau, fr.s.on-peut-economiser-de-l-energie-facilement, fr.s.il-faut-reduire-nos-dechets]}
+      - {id: fr.l26.u4.k2, kind: learn, vocab: [fr.v.ce-serait-bien, fr.v.le-jardin, fr.v.planter],
+         sentences: [fr.s.ce-serait-bien-qu-on-plante-des-arbres-dans-le-quartier, fr.s.on-a-un-petit-jardin-derriere-la-maison, fr.s.ce-serait-bien-que-tu-viennes-avec-nous]}
+      - {id: fr.l26.u4.k3, kind: speaking, sentences: [fr.s.ce-serait-bien-qu-on-plante-des-arbres-dans-le-quartier, fr.s.il-est-necessaire-que-chacun-fasse-un-effort, fr.s.on-eteint-tout-pour-economiser-de-l-energie, fr.s.on-peut-economiser-de-l-energie-facilement]}
+      - {id: fr.l26.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

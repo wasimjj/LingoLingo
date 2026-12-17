@@ -12,6 +12,12 @@ the hand-written label.
 | 1 | Pre-A1 | — | Unavailable (no grammar topics; no CEFR line) |
 | 2 | A1.1 | — | Unavailable (no grammar topics; no CEFR line) |
 
+## Course `en`
+
+| Level | Written band | Grammar topics | Shown in the app |
+|---|---|---|---|
+| 1 | Pre-A1 | 4 × Pre-A1 | Covers parts of Pre-A1 |
+
 ## Course `es`
 
 | Level | Written band | Grammar topics | Shown in the app |
@@ -29,3 +35,18 @@ the hand-written label.
 | 3 | A1.1 | 5 × A1.1 | Covers parts of A1 |
 | 4 | A1.2 | 5 × A1.2 | Covers parts of A1 |
 | 5 | A2.1 | 4 × A1.2, 2 × A2.1 | Covers parts of A1 and A2 |
+| 6 | A2.1 | 2 × A1.2, 4 × A2.1 | Covers parts of A1 and A2 |
+| 7 | A2.1 | 5 × A2.1 | Covers parts of A2 |
+| 8 | A2.1 | 1 × A1.2, 3 × A2.1 | Covers parts of A1 and A2 |
+| 9 | A2.2 | 2 × A2.1, 2 × A2.2 | Covers parts of A2 |
+| 10 | A2.2 | 2 × A2.1, 2 × A2.2 | Covers parts of A2 |
+| 11 | A2.2 | 3 × A2.1, 1 × A2.2 | Covers parts of A2 |
+| 12 | A2.2 | 1 × A2.1, 3 × A2.2 | Covers parts of A2 |
+| 13 | A2.2 | 4 × A2.2 | Covers parts of A2 |
+| 14 | A2.2 | 1 × A2.1, 3 × A2.2 | Covers parts of A2 |
+| 15 | B1.1 | 4 × B1.1 | Covers parts of B1 |
+| 16 | B1.1 | 5 × B1.1 | Covers parts of B1 |
+| 17 | B1.1 | 4 × B1.1 | Covers parts of B1 |
+| 18 | B1.1 | 4 × B1.1 | Covers parts of B1 |
+| 19 | B1.1 | 4 × B1.1 | Covers parts of B1 |
+| 20 | B1.1 | 4 × B1.1 | Covers parts of B1 |

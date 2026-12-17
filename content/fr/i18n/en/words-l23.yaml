@@ -1,0 +1,16 @@
+# English meanings for Level 23's small words. Drafted by AI: not yet reviewed.
+fr.w.explique-lui: {gloss: ["explain to him", "explain to her"]}
+fr.w.montre-moi: {gloss: ["show me"]}
+fr.w.pose-le: {gloss: ["put it", "put it down"]}
+fr.w.dis-lui: {gloss: ["tell him", "tell her"]}
+fr.w.donne-2: {gloss: ["given", "gave"]}
+fr.w.emprunte: {gloss: ["borrowed"]}
+fr.w.jette: {gloss: ["throw", "throw away"]}
+fr.w.mets: {gloss: ["put"], note: "je mets = I put"}
+fr.w.ranges: {gloss: ["tidy", "put away"]}
+fr.w.touche: {gloss: ["touch"]}
+fr.w.trouvees: {gloss: ["found"]}
+fr.w.d-inviter: {gloss: ["to invite"]}
+fr.w.laver: {gloss: ["to wash"], note: "la machine à laver = the washing machine"}
+fr.w.machine: {gloss: ["machine"]}
+fr.w.t-ecoute: {gloss: ["I'm listening to you"], note: "je t'écoute = I'm listening (to you)"}

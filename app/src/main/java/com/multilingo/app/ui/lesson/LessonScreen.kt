@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.lesson
 
+import com.multilingo.app.ui.components.MainAndActions
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +13,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -30,6 +33,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.unit.Dp
+import com.multilingo.app.ui.soft.UnitSegments
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,8 +46,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.multilingo.app.R
 import com.multilingo.app.domain.GradeNote
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -86,9 +90,12 @@ import com.multilingo.app.ui.learn.Marker
 import com.multilingo.app.ui.learn.word
 import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.components.Centered
+import com.multilingo.app.ui.components.ExerciseSwap
+import com.multilingo.app.ui.components.PanelReveal
+import com.multilingo.app.ui.components.popIn
+import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.components.LoadingState
 import com.multilingo.app.ui.theme.LocalAppColors
-import com.multilingo.app.ui.theme.LocalHapticsEnabled
 
 /** [session] may already have ended in the view model: it stays on screen, as it was, until the next page has taken its place. */
 @Composable
@@ -108,74 +115,81 @@ fun LessonScreen(vm: AppViewModel, session: LessonSession, onQuit: () -> Unit) {
 
 @Composable
 private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQuit: () -> Unit) {
-    val (exercise, turn, grade, isRetry) = now
+    val turn = now.turn
     val practice = session.kind == SessionKind.MISTAKES && vm.lastResult != null
     var pending by remember(turn) { mutableStateOf<UserAnswer?>(null) }
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
-    val haptics = LocalHapticFeedback.current
-    val hapticsOn = LocalHapticsEnabled.current
     BackHandler { confirmQuit = true }
 
-    LaunchedEffect(turn, grade) {
-        if (grade != null && hapticsOn) {
-            haptics.performHapticFeedback(if (grade.correct) HapticFeedbackType.TextHandleMove else HapticFeedbackType.LongPress)
-        }
-    }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
         Centered {
             Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = Spacing.l, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { confirmQuit = true }) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_quit_lesson)) }
-                SoftProgress(session.progress, Modifier.weight(1f))
+                val act = vm.activity as? Activity.Lesson
+                if (act != null && act.parts > 1) {
+                    PartSegments(act.parts, vm.progress.openParts[act.lessonId to act.parts].orEmpty() - act.part.index, act.part.index, session.progress,
+                        stringResource(R.string.part_of, act.part.index + 1, act.parts), Modifier.weight(1f))
+                } else SoftProgress(session.progress, Modifier.weight(1f))
             }
         }
         // Below the bar, not next to it: the combo used to take width from the bar, so the filled part jumped back and forth.
         Centered {
             Row(Modifier.fillMaxWidth().heightIn(min = 26.dp.withText()).padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 val act = vm.activity as? Activity.Lesson
-                val part = if (act != null && act.parts > 1) stringResource(R.string.part_of, act.part.index + 1, act.parts) + " · " else ""
+                val part = if (act != null && act.parts > 1) stringResource(R.string.part_of, act.part.index + 1, act.parts) + stringResource(R.string.dot_separator) else ""
                 Text(part + plural(R.plurals.lesson_steps_left, session.stepsLeft, session.stepsLeft), Modifier.weight(1f), color = LocalSoft.current.muted, style = SoftType.label)
                 if (session.combo >= 3) Text(stringResource(R.string.lesson_combo, session.combo), color = LocalSoft.current.warm, style = SoftType.label,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                    modifier = Modifier.popIn(session.combo).semantics { liveRegion = LiveRegionMode.Polite })
             }
         }
         // A bonus run is timed; the run ends with the answers given when the time is up.
         if (vm.activity is Activity.Bonus) Centered { Box(Modifier.padding(horizontal = Spacing.l)) { com.multilingo.app.ui.home.BonusTimer(vm) { vm.endBonus() } } }
         val scroll = rememberScrollState()
-        Centered(Modifier.weight(1f)) {
-            LaunchedEffect(turn) { scroll.scrollTo(0) } // every question starts at its top
-            Column(
-                Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                if (practice) Text(stringResource(R.string.practice_session), color = LocalSoft.current.accent, style = SoftType.label)
-                SoftHeading(instructionText(exercise))
-                ExerciseContent(
-                    vm = vm,
-                    exercise = exercise,
-                    turn = turn,
-                    grade = grade,
-                    onAnswerChange = { pending = it },
-                    onSubmitNow = { vm.submit(it) },
-                )
-                if (isRetry) GuideNote(stringResource(R.string.lesson_retry_hint)) { Buddy(Modifier.size(44.dp), BuddyMood.ENCOURAGING) }
+        val question = @Composable { m: Modifier ->
+            Centered(m) {
+                LaunchedEffect(turn) { scroll.scrollTo(0) } // every question starts at its top
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    if (practice) Text(stringResource(R.string.practice_session), color = LocalSoft.current.accent, style = SoftType.label)
+                    ExerciseSwap(now, key = { it.turn }) { s, live ->
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            SoftHeading(instructionText(s.exercise))
+                            ExerciseContent(
+                                vm = vm,
+                                exercise = s.exercise,
+                                turn = s.turn,
+                                grade = s.grade,
+                                onAnswerChange = { if (live) pending = it },
+                                onSubmitNow = { if (live) vm.submit(it) },
+                            )
+                            if (s.isRetry) GuideNote(stringResource(R.string.lesson_retry_hint)) { Buddy(Modifier.size(44.dp), BuddyMood.ENCOURAGING) }
+                        }
+                    }
+                }
             }
         }
-        MoreBelow(scroll)
-        Centered {
-            if (grade == null) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (exercise is Exercise.ListenTap || exercise is Exercise.Speak) {
-                        QuietButton(stringResource(if (exercise is Exercise.Speak) R.string.lesson_cant_speak else R.string.lesson_cant_listen), { vm.submit(UserAnswer.Skip) }, Modifier.fillMaxWidth())
+        val actions = @Composable {
+          PanelReveal(now, key = { it.turn to (it.grade != null) }, rising = { it.grade != null }) { s, live ->
+            val ex = s.exercise
+            if (s.grade == null) {
+                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (ex is Exercise.ListenTap || ex is Exercise.Speak) {
+                        QuietButton(stringResource(if (ex is Exercise.Speak) R.string.lesson_cant_speak else R.string.lesson_cant_listen), { if (live) vm.submit(if (ex is Exercise.Speak) pending ?: UserAnswer.Skip else UserAnswer.Skip) }, Modifier.fillMaxWidth())
                     }
-                    if (exercise !is Exercise.MatchPairs && exercise !is Exercise.Speak) {
-                        SoftButton(stringResource(R.string.lesson_check), { pending?.let { vm.submit(it) } }, Modifier.fillMaxWidth(), enabled = pending != null)
+                    if (ex !is Exercise.MatchPairs && ex !is Exercise.Speak) {
+                        SoftButton(stringResource(R.string.lesson_check), { if (live) pending?.let { vm.submit(it) } }, Modifier.fillMaxWidth(), enabled = live && pending != null)
                     }
                 }
             } else {
-                FeedbackPanel(vm, grade, exercise, onContinue = { vm.continueSession() })
+                FeedbackPanel(vm, s.grade, ex, onContinue = { if (live) vm.continueSession() }, cheer = session.combo in CHEER_AT && s.grade.correct)
             }
+          }
         }
+        // A phone on its side: question on the left, buttons and feedback on the right, so neither is squeezed.
+        MainAndActions(scroll, question) { Centered { actions() } }
     }
 
     if (confirmQuit) {
@@ -207,7 +221,7 @@ private fun IntroPage(vm: AppViewModel, session: LessonSession, course: Course, 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.padding(start = 4.dp, top = 8.dp)) { IconButton(onClick = onQuit) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_quit_lesson)) } }
         val scroll = rememberScrollState()
-        Centered(Modifier.weight(1f)) {
+        MainAndActions(scroll, { m -> Centered(m) {
             Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
                 Column {
                     vm.active?.levels?.flatMap { it.units }?.firstOrNull { u -> u.lessons.any { it.id == lesson.id } }?.let { u ->
@@ -227,14 +241,12 @@ private fun IntroPage(vm: AppViewModel, session: LessonSession, course: Course, 
                         words.size.takeIf { it > 0 }?.let { plural(R.plurals.lesson_words, it, it) },
                         sentences.size.takeIf { it > 0 }?.let { plural(R.plurals.lesson_sentences, it, it) },
                         plural(R.plurals.lesson_steps, session.size, session.size),
-                    ).joinToString(" · "))
+                    ).joinToString(stringResource(R.string.dot_separator)))
                     words.forEach { ref -> (course.resolve(ref) as? Word)?.let { HearRow(vm, it.emoji, it.target, it.native) } }
                     sentences.forEach { ref -> (course.resolve(ref) as? Sentence)?.let { HearRow(vm, null, it.target, it.native) } }
                 }
             }
-        }
-        MoreBelow(scroll)
-        Centered { SoftButton(stringResource(R.string.lesson_begin), onStart, Modifier.fillMaxWidth().padding(Spacing.l)) }
+        } }) { Centered { SoftButton(stringResource(R.string.lesson_begin), onStart, Modifier.fillMaxWidth().padding(Spacing.l)) } }
     }
 }
 
@@ -253,30 +265,42 @@ private fun HearRow(vm: AppViewModel, emoji: String?, target: String, native: St
     }
 }
 
-/** The parts of a lesson in order: done, now and later, each with its word. */
+/**
+ * The parts of a lesson as one bar: finished parts full, the current one marked, the rest empty, and a line saying where the
+ * learner is. [arriving]: a part just finished, which fills in on screen (instantly with reduced motion).
+ */
 @Composable
-internal fun PartSteps(parts: Int, done: Set<Int>, now: Int?) {
-    val c = LocalSoft.current
+internal fun PartSteps(parts: Int, done: Set<Int>, now: Int?, arriving: Int? = null) {
+    var shown by remember { mutableStateOf(arriving == null) }
+    if (!shown) LaunchedEffect(Unit) { delay(250); shown = true }
+    val label = listOfNotNull(now?.let { stringResource(R.string.part_of, it + 1, parts) }, stringResource(R.string.part_of_done, done.size, parts)).joinToString(stringResource(R.string.dot_separator))
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        repeat(parts) { i ->
-            val st = when { i in done -> StepStatus.DONE; i == now -> StepStatus.CURRENT; else -> StepStatus.NEXT }
-            SoftRow(Modifier.semantics(mergeDescendants = true) {}, Spacing.s) {
-                (if (st == StepStatus.NEXT) StepStatus.LOCKED else st).Marker(i + 1, 0f, 28.dp)
-                Text(stringResource(R.string.part_number, i + 1), Modifier.weight(1f), style = SoftType.strong, color = if (st == StepStatus.NEXT) c.muted else c.text)
-                Text(st.word(), style = SoftType.label, color = when (st) { StepStatus.DONE -> c.done; StepStatus.CURRENT -> c.accent; else -> c.muted })
-            }
-        }
+        PartSegments(parts, if (shown) done else done - arriving!!, now, label = label)
+        Text(label, style = SoftType.label, color = LocalSoft.current.muted)
     }
 }
+
+/** One segment per part; [nowProgress] fills the current one as its questions are answered. The current one always shows a sliver. */
+@Composable
+internal fun PartSegments(parts: Int, done: Set<Int>, now: Int?, nowProgress: Float = 0f, label: String, modifier: Modifier = Modifier, height: Dp = 12.dp) =
+    UnitSegments(List(parts) { i -> when { i in done -> 1f; i == now -> nowProgress.coerceIn(.12f, .99f); else -> 0f } }, List(parts) { 1 }, label, modifier, height)
+
+/** Right answers in a row that bring Kami in. */
+private val CHEER_AT = setOf(5, 10)
 
 private val PRAISE = listOf(R.string.feedback_nice, R.string.feedback_great, R.string.feedback_correct, R.string.feedback_excellent)
 
 @Composable
-private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, onContinue: () -> Unit) {
+private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, onContinue: () -> Unit, cheer: Boolean = false) {
     val c = LocalSoft.current
     val skipped = grade.note == GradeNote.SKIPPED
+    // Said in full on a later try: the first try is still the one scored, but this is not a failure.
+    val later = vm.speakSaidOnTry.takeIf { exercise is Exercise.Speak && !grade.correct && it > 1 }
+    // Every pair was matched in the end, with a slip on the way: done, so no failure colours; the note says what to practise.
+    val pairsDone = exercise is Exercise.MatchPairs && !grade.correct
     val (bg, fg) = when {
         skipped -> c.inset to c.muted
+        later != null || pairsDone -> c.warmSoft to c.onWarmSoft
         grade.correct -> c.doneSoft to c.onDoneSoft
         else -> LocalAppColors.current.dangerContainer to c.danger
     }
@@ -287,16 +311,20 @@ private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, on
         ) {
             val title = when {
                 skipped -> stringResource(R.string.feedback_skipped)
+                later != null -> stringResource(R.string.feedback_said_on_try, later)
                 exercise is Exercise.MatchPairs && grade.correct -> stringResource(R.string.feedback_pairs_perfect)
                 exercise is Exercise.MatchPairs -> stringResource(R.string.feedback_pairs_done)
                 grade.correct -> stringResource(PRAISE[grade.correctAnswer.length % PRAISE.size])
                 else -> stringResource(R.string.feedback_not_quite)
             }
             SoftRow(gap = Spacing.s) {
-                if (!skipped) if (grade.correct) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp), tint = fg) else Icon(Icons.Filled.Close, null, Modifier.size(22.dp), tint = fg)
+                // A run of right answers: Kami joins in, small and only at 5 and 10, never on every answer.
+                if (cheer) Buddy(Modifier.size(40.dp).popIn(), BuddyMood.HAPPY, BuddyAnim.CHEER, !LocalReduceMotion.current)
+                if (!skipped) if (grade.correct || later != null || pairsDone) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp), tint = fg) else Icon(Icons.Filled.Close, null, Modifier.size(22.dp), tint = fg)
                 Text(title, Modifier.weight(1f), style = SoftType.heading, color = fg)
             }
-            if (!grade.correct && grade.correctAnswer.isNotBlank()) {
+            if (later != null) Text(stringResource(R.string.feedback_said_on_try_body), style = SoftType.body, color = fg)
+            else if (!grade.correct && grade.correctAnswer.isNotBlank()) {
                 Text(stringResource(R.string.feedback_correct_answer), style = SoftType.label, color = fg)
                 SoftRow {
                     WholeWords(grade.correctAnswer, SoftType.body, Modifier.weight(1f))

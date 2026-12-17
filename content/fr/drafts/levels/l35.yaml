@@ -1,0 +1,167 @@
+# Level 35 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 35
+cefr: B2.1
+stage: 4
+title: How it's made
+description: Use the passive to say what is made, built or decided, get things done for you, and explain how something works.
+goals:
+  - Say what is made or was built with the passive
+  - Understand passive news and notices (a été arrêté, est réservé)
+  - Say what you had done for you, and explain a process step by step
+units:
+  - title: Made in France
+    description: The passive with être + past participle.
+    tip: 'Passive = être + past participle, which agrees: ces voitures sont fabriquées. par = by.'
+    goals: [Say where something is made, Say who built something]
+    grammar:
+      id: fr.g.passive
+      title: "The passive: est fabriqué, a été construit"
+      summary: Ces voitures sont fabriquées en France. Le pont a été construit il y a cent ans.
+      body: |
+        **être** (in any tense) + **past participle**, which agrees with the subject:
+
+        - present: *Ces voitures **sont fabriquées** en France.*
+        - passé composé: *Le pont **a été construit** il y a cent ans.*
+        - with **par** for who did it: *Cette maison a été construite **par** mon grand-père.*
+    lessons:
+      - title: The old bridge
+        vocab:
+          - [fabriquer, verb, fa.bʁi.ke, fa-bri-quer, "🏭", [to make, to manufacture], fa-bree-KAY]
+          - [construire, verb, kɔ̃s.tʁɥiʁ, cons-truire, "🏗️", [to build], kohns-TRWEER, {ex: construit}]
+          - [le pont, noun, lə.pɔ̃, le-pont, "🌉", [the bridge], luh POHN, {g: m}]
+        sentences:
+          - ["Ces voitures sont fabriquées en France.", "These cars are made in France.", []]
+          - ["Le pont a été construit il y a cent ans.", "The bridge was built a hundred years ago.", []]
+          - ["Cette maison a été construite par mon grand-père.", "This house was built by my grandfather.", []]
+      - title: The factory
+        vocab:
+          - [l'usine, noun, ly.zin, l'u-sine, "🏭", [the factory], lew-ZEEN, {g: f}]
+          - [le produit, noun, lə.pʁɔ.dɥi, le-pro-duit, "📦", [the product], luh pro-DWEE, {g: m, pl: les produits}]
+          - [inventer, verb, ɛ̃.vɑ̃.te, in-ven-ter, "💡", [to invent], an-vahn-TAY]
+        sentences:
+          - ["Ce produit est fabriqué dans une petite usine.", "This product is made in a small factory.", []]
+          - ["Internet a été inventé il y a plus de trente ans.", "The internet was invented more than thirty years ago.", []]
+          - ["Tous nos produits sont testés.", "All our products are tested.", []]
+    third: "Listen: how is it made?"
+  - title: The suspect was arrested
+    description: The passive in news and notices.
+    tip: 'Future passive: sera + past participle (sera inauguré). You see the passive a lot on signs: l''accès est réservé…'
+    goals: [Understand news in the passive, Understand signs and notices]
+    grammar:
+      id: fr.g.passive-tenses
+      title: "The passive in news and notices"
+      summary: Le suspect a été arrêté. Le musée sera inauguré en mai.
+      body: |
+        | | |
+        |---|---|
+        | past | *Le suspect **a été arrêté** hier soir.* |
+        | future | *Le nouveau musée **sera inauguré** en mai.* |
+        | future, plural | *Les résultats **seront publiés** demain.* |
+        | present, on a sign | *L'accès **est réservé** au personnel.* |
+    lessons:
+      - title: In the news
+        vocab:
+          - [arrêter, verb, a.ʁɛ.te, a-rrê-ter, "🛑", [to stop, to arrest], a-reh-TAY, {ex: arrêté}]
+          - [le suspect, noun, lə.sys.pɛ, le-sus-pect, "🕵️", [the suspect], luh sews-PEH, {g: m}]
+          - [inaugurer, verb, i.no.ɡy.ʁe, i-nau-gu-rer, "✂️", [to open officially, to inaugurate], ee-noh-gew-RAY]
+        sentences:
+          - ["Le suspect a été arrêté hier soir.", "The suspect was arrested last night.", []]
+          - ["Le nouveau musée sera inauguré en mai.", "The new museum will be opened in May.", []]
+          - ["La route sera fermée pendant deux jours.", "The road will be closed for two days.", []]
+      - title: Staff only
+        vocab:
+          - [l'accès, noun, lak.sɛ, l'ac-cès, "🚪", [access, entry], lak-SEH, {g: m}]
+          - [réservé, adjective, ʁe.zɛʁ.ve, ré-ser-vé, "🔒", [reserved, booked], ray-zair-VAY, {fem: réservée, fem_ipa: ʁe.zɛʁ.ve}]
+          - [le personnel, noun, lə.pɛʁ.sɔ.nɛl, le-per-so-nnel, "👷", [the staff], luh pair-so-NEL, {g: m}]
+        sentences:
+          - ["L'accès est réservé au personnel.", "Staff only.", ["Access is reserved for staff."]]
+          - ["Les résultats seront publiés demain.", "The results will be published tomorrow.", []]
+          - ["Le parking est réservé aux clients.", "The car park is for customers only.", []]
+    third: Read the signs
+  - title: I had my hair cut
+    description: se faire + infinitive, faire + infinitive.
+    tip: 'se faire + infinitive = to have something done to you. faire réparer = to have something repaired.'
+    goals: [Say what you had done for you, Say what happened to you]
+    grammar:
+      id: fr.g.se-faire
+      title: "Getting things done: se faire couper, faire réparer"
+      summary: Je me suis fait couper les cheveux. Je dois faire réparer ma voiture.
+      body: |
+        - **se faire** + infinitive: something is done to you. *Je **me suis fait couper** les cheveux.* *Il **s'est fait voler** son portefeuille.*
+        - **faire** + infinitive: you get someone to do it. *Je dois **faire réparer** ma voiture.* *On a **fait installer** une cuisine.*
+
+        *fait* does not agree here: *elle s'est **fait** couper les cheveux*.
+    lessons:
+      - title: At the hairdresser's
+        vocab:
+          - [se faire, verb, sə.fɛʁ, se-faire, "💇", [to have (something) done, to get (done)], suh FAIR, {ex: fait couper}]
+          - [couper, verb, ku.pe, cou-per, "✂️", [to cut], koo-PAY]
+          - [le coiffeur, noun, lə.kwa.fœʁ, le-coi-ffeur, "💈", [the hairdresser], luh kwa-FUHR, {g: m}]
+        sentences:
+          - ["Je me suis fait couper les cheveux.", "I had my hair cut.", []]
+          - ["Elle se fait aider par sa sœur.", "She gets help from her sister.", []]
+          - ["Je vais chez le coiffeur demain.", "I'm going to the hairdresser's tomorrow.", []]
+      - title: Getting it repaired
+        vocab:
+          - [le garagiste, noun, lə.ɡa.ʁa.ʒist, le-ga-ra-giste, "🔧", [the mechanic, the garage owner], luh ga-ra-ZHEEST, {g: m}]
+          - [installer, verb, ɛ̃s.ta.le, ins-ta-ller, "🛠️", [to install, to fit], ans-ta-LAY]
+          - [faire réparer, expression, fɛʁ.ʁe.pa.ʁe, faire-ré-pa-rer, "🔧", [to have repaired, to get fixed], fair ray-pa-RAY]
+        sentences:
+          - ["Il s'est fait voler son portefeuille.", "He had his wallet stolen.", []]
+          - ["Je dois faire réparer ma voiture chez le garagiste.", "I need to get my car repaired at the garage.", []]
+          - ["On a fait installer une nouvelle cuisine.", "We had a new kitchen fitted.", []]
+    third: Review
+  - title: All you have to do is…
+    description: Explaining how something works.
+    tip: 'Il suffit de + infinitive = all you have to do is… Une fois que = once.'
+    goals: [Explain how to use a machine, Follow a recipe]
+    grammar:
+      id: fr.g.processes
+      title: "Explaining a process"
+      summary: Il suffit de brancher l'appareil. Une fois que c'est mélangé…
+      body: |
+        - **Il suffit de** + infinitive: *Il suffit d'appuyer sur ce bouton.* — All you have to do is…
+        - **Une fois que** …: *Une fois que c'est mélangé, on met au four.* — Once…
+        - Instructions in a recipe or manual often use the imperative or the infinitive: *Mélange la farine…* / *Mélanger la farine…*
+    lessons:
+      - title: The instructions
+        vocab:
+          - [il suffit de, expression, il.sy.fi.də, il-su-ffit-de, "👌", ["all you have to do is", "you just have to"], eel sew-fee DUH, {stress: 2, ex: il suffit d'appuyer}]
+          - [le mode d'emploi, noun, lə.mɔd.dɑ̃.plwa, le-mode-d'em-ploi, "📖", [the instructions, the user manual], luh mod dahn-PLWA, {g: m}]
+          - [brancher, verb, bʁɑ̃.ʃe, bran-cher, "🔌", [to plug in, to connect], brahn-SHAY]
+        sentences:
+          - ["Il suffit de brancher l'appareil.", "You just have to plug the device in.", []]
+          - ["Lis le mode d'emploi avant de commencer.", "Read the instructions before you start.", []]
+          - ["Il suffit d'appuyer sur ce bouton.", "All you have to do is press this button.", []]
+      - title: The recipe
+        vocab:
+          - [une fois que, conjunction, yn.fwa.kə, une-fois-que, "1️⃣", [once], ewn fwa KUH, {stress: 1}]
+          - [la recette, noun, la.ʁə.sɛt, la-re-cette, "📜", [the recipe], la ruh-SET, {g: f}]
+          - [mélanger, verb, me.lɑ̃.ʒe, mé-lan-ger, "🥣", [to mix], may-lahn-ZHAY]
+        sentences:
+          - ["Une fois que c'est mélangé, on met au four.", "Once it's mixed, you put it in the oven.", []]
+          - ["Tu as la recette du gâteau ?", "Do you have the cake recipe?", []]
+          - ["Mélange la farine et le sucre.", "Mix the flour and the sugar.", []]
+    third: Explain how it works
+glossary:
+  - [mélange, me.lɑ̃ʒ, mélanger, ["mix!"]]
+  - [mélangé, me.lɑ̃.ʒe, mélanger, [mixed]]
+  - [appuyer, a.pɥi.je, "", [to press, to push], "appuyer sur = to press"]
+  - ["d'appuyer", da.pɥi.je, de + appuyer, [to press]]
+  - [construit, kɔ̃s.tʁɥi, construire, [built]]
+  - [construite, kɔ̃s.tʁɥit, construire, [built]]
+  - ["d'emploi", dɑ̃.plwa, "", [of use], "le mode d'emploi = the instructions"]
+  - [mode, mɔd, "", [way, mode, fashion], "le mode d'emploi = the instructions"]
+  - [fabriqué, fa.bʁi.ke, fabriquer, [made, manufactured]]
+  - [fabriquées, fa.bʁi.ke, fabriquer, [made, manufactured]]
+  - [farine, fa.ʁin, la farine, [flour]]
+  - [fermée, fɛʁ.me, fermer, [closed]]
+  - [four, fuʁ, le four, [oven]]
+  - [inauguré, i.no.ɡy.ʁe, inaugurer, [opened, inaugurated]]
+  - [inventé, ɛ̃.vɑ̃.te, inventer, [invented]]
+  - [met, mɛ, mettre, [put, puts]]
+  - [parking, paʁ.kiŋ, le parking, [car park, parking]]
+  - [publiés, py.bli.je, publier, [published]]
+  - [seront, sə.ʁɔ̃, être, [will be]]
+  - [suffit, sy.fi, suffire, [is enough], "il suffit de = all you have to do is"]
+  - [testés, tɛs.te, tester, [tested]]

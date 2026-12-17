@@ -1,0 +1,40 @@
+id: en.l01
+ordinal: 1
+stage: 1
+cefr: Pre-A1
+units:
+  - id: en.l01.u1
+    grammar: [en.g.one-you]
+    lessons:
+      - {id: en.l01.u1.k1, kind: learn, vocab: [en.v.hello, en.v.hi, en.v.good-morning, en.v.good-evening, en.v.goodbye, en.v.see-you-soon],
+         sentences: [en.s.hello-mrs-smith, en.s.hi-how-are-you, en.s.good-morning-mr-brown, en.s.goodbye-see-you-soon]}
+      - {id: en.l01.u1.k2, kind: learn, vocab: [en.v.thank-you, en.v.thanks, en.v.thank-you-very-much, en.v.you-re-welcome, en.v.please],
+         sentences: [en.s.thank-you-very-much, en.s.a-coffee-please, en.s.you-re-welcome, en.s.thanks-tom]}
+      - {id: en.l01.u1.k3, kind: learn, vocab: [en.v.sorry, en.v.excuse-me, en.v.yes, en.v.no, en.v.mr, en.v.mrs, en.v.have-a-nice-day],
+         sentences: [en.s.sorry, en.s.excuse-me-mr-brown, en.s.yes-please, en.s.no-thank-you, en.s.good-evening-mrs-smith, en.s.have-a-nice-day]}
+      - {id: en.l01.u1.k4, kind: listening}
+      - {id: en.l01.u1.k5, kind: checkpoint}
+  - id: en.l01.u2
+    grammar: [en.g.be-singular, en.g.questions]
+    lessons:
+      - {id: en.l01.u2.k1, kind: learn, vocab: [en.v.my-name-is, en.v.nice-to-meet-you, en.v.first-name, en.v.last-name],
+         sentences: [en.s.my-name-is-emma, en.s.nice-to-meet-you-tom, en.s.what-s-your-name, en.s.my-first-name-is-sam, en.s.your-last-name-please, en.s.nice-to-meet-you-too]}
+      - {id: en.l01.u2.k2, kind: learn, vocab: [en.v.i-am, en.v.you-are, en.v.and, en.v.too],
+         sentences: [en.s.i-m-sam, en.s.you-are-my-friend, en.s.are-you-mrs-diallo, en.s.i-m-emma-and-you, en.s.me-too]}
+      - {id: en.l01.u2.k3, kind: practice, vocab: [en.v.a-friend, en.v.i-am, en.v.my-name-is],
+         sentences: [en.s.this-is-my-friend, en.s.i-m-karim, en.s.you-are-paul, en.s.my-name-is-emma]}
+      - {id: en.l01.u2.k4, kind: speaking, sentences: [en.s.my-name-is-emma, en.s.nice-to-meet-you-tom, en.s.what-s-your-name, en.s.i-m-emma-and-you]}
+      - {id: en.l01.u2.k5, kind: checkpoint}
+  - id: en.l01.u3
+    grammar: [en.g.dont]
+    lessons:
+      - {id: en.l01.u3.k1, kind: learn, vocab: [en.v.how-are-you, en.v.fine, en.v.very-well, en.v.not-bad, en.v.bad, en.v.tired],
+         sentences: [en.s.i-m-fine-thank-you, en.s.very-well-and-you, en.s.not-bad-and-you, en.s.how-are-you-today, en.s.today-is-a-bad-day, en.s.i-m-tired]}
+      - {id: en.l01.u3.k2, kind: learn, vocab: [en.v.i-don-t-understand, en.v.repeat, en.v.slowly, en.v.ok],
+         sentences: [en.s.i-don-t-understand, en.s.can-you-repeat-please, en.s.more-slowly-please, en.s.ok-thank-you]}
+      - {id: en.l01.u3.k3, kind: learn, vocab: [en.v.i-speak, en.v.a-little, en.v.english, en.v.french, en.v.german],
+         sentences: [en.s.i-speak-a-little-english, en.s.do-you-speak-french, en.s.i-speak-german]}
+      - {id: en.l01.u3.k4, kind: speaking, sentences: [en.s.i-don-t-understand, en.s.can-you-repeat-please, en.s.more-slowly-please, en.s.i-speak-a-little-english]}
+      - {id: en.l01.u3.k5, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

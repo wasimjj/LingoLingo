@@ -1,0 +1,48 @@
+# Arabic meanings for the small-words glossary: the words that level 1 sentences use. Drafted by AI, not yet reviewed.
+fr.w.c-elided: {gloss: ["هذا", "ذلك"], note: "اختصار \"ce\" قبل حرف متحرك: c'est = هذا هو."}
+fr.w.d-elided: {gloss: ["من", "بعض"], note: "اختصار \"de\" قبل حرف متحرك."}
+fr.w.j-elided: {gloss: ["أنا"], note: "اختصار \"je\" قبل حرف متحرك."}
+fr.w.l-elided: {gloss: ["الـ", "ـه", "ـها"], note: "اختصار \"le\" أو \"la\" قبل حرف متحرك."}
+fr.w.m-elided: {gloss: ["ـني", "نفسي"], note: "اختصار \"me\" قبل حرف متحرك."}
+fr.w.n-elided: {gloss: ["لا (مع pas)"], note: "اختصار \"ne\" قبل حرف متحرك: n'… pas = لا."}
+fr.w.s-elided: {gloss: ["نفسه", "نفسها", "إذا"], note: "اختصار \"se\" قبل حرف متحرك (أو \"si\" قبل il)."}
+fr.w.t-elided: {gloss: ["ـك", "نفسك"], note: "اختصار \"te\" قبل حرف متحرك. غير رسمي."}
+fr.w.c-est: {gloss: ["هذا", "إنه", "إنها"]}
+fr.w.bonne: {gloss: ["جيدة", "سعيدة"], note: "مؤنث."}
+fr.w.comment: {gloss: ["كيف", "ما"]}
+fr.w.de: {gloss: ["من", "بعض"]}
+fr.w.enchantee: {gloss: ["تشرفت بمعرفتك"], note: "تقولها المرأة."}
+fr.w.je: {gloss: ["أنا"]}
+fr.w.moi: {gloss: ["أنا", "ـني"]}
+fr.w.pas: {gloss: ["لا (مع ne)"]}
+fr.w.plus: {gloss: ["أكثر"], note: "ne… plus = لم يعد."}
+fr.w.tu: {gloss: ["أنت"], note: "غير رسمي."}
+fr.w.votre: {gloss: ["ـك (حضرتك)", "ـكم"], note: "رسمي أو للجمع."}
+fr.w.vous: {gloss: ["حضرتك", "أنتم"], note: "رسمي أو للجمع."}
+fr.w.au: {gloss: ["إلى الـ", "في الـ"]}
+fr.w.beaucoup: {gloss: ["كثيرًا", "جدًا"]}
+fr.w.comprends: {gloss: ["أفهم"]}
+fr.w.ne: {gloss: ["لا (مع pas)"]}
+fr.w.parlez: {gloss: ["تتكلمون (مع vous)"]}
+fr.w.te: {gloss: ["ـك", "نفسك"], note: "غير رسمي."}
+fr.w.toi: {gloss: ["أنت"], note: "غير رسمي."}
+fr.w.tres: {gloss: ["جدًا"]}
+fr.w.va: {gloss: ["يذهب", "يسير"], note: "ça va = الأمور بخير."}
+fr.w.a-2: {gloss: ["إلى", "في"]}
+fr.w.ca: {gloss: ["هذا", "ذلك"]}
+fr.w.aide-moi: {gloss: ["ساعدني"]}
+fr.w.allez-vous: {gloss: ["حالك (حضرتك)"], note: "Comment allez-vous ? = كيف حال حضرتك؟"}
+fr.w.appelez-vous: {gloss: ["اسمك (حضرتك)"], note: "Comment vous appelez-vous ? = ما اسم حضرتك؟"}
+fr.w.m-appelle: {gloss: ["اسمي"]}
+fr.w.t-appelles: {gloss: ["اسمك"]}
+fr.w.s-il: {gloss: ["إذا كان"], note: "s'il vous plaît = من فضلك."}
+fr.w.plait: {gloss: ["يُرضي"], note: "s'il vous plaît = من فضلك."}
+fr.w.bientot: {gloss: ["قريبًا"]}
+fr.w.es: {gloss: ["(أنت) تكون"], note: "tu es = أنت."}
+fr.w.etes: {gloss: ["(أنتم) تكونون"], note: "vous êtes = حضرتك / أنتم."}
+fr.w.suis: {gloss: ["(أنا) أكون"], note: "je suis = أنا."}
+fr.w.journee: {gloss: ["النهار", "اليوم"]}
+fr.w.parle: {gloss: ["أتكلم"]}
+fr.w.peu: {gloss: ["قليل"]}
+fr.w.revoir: {gloss: ["رؤية مجددًا"], note: "au revoir = مع السلامة."}
+fr.w.rien: {gloss: ["لا شيء"], note: "de rien = عفوًا."}

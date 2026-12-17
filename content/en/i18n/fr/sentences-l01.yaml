@@ -1,0 +1,42 @@
+# Traductions françaises des phrases du niveau 1. `alt` liste d'autres réponses françaises acceptées. Rédigé par IA : pas encore relu.
+en.s.hello-mrs-smith: {tr: "Bonjour, madame Smith."}
+en.s.hi-how-are-you: {tr: "Salut ! Ça va ?", alt: ["Salut ! Comment ça va ?", "Salut ! Comment vas-tu ?"]}
+en.s.good-morning-mr-brown: {tr: "Bonjour, monsieur Brown."}
+en.s.goodbye-see-you-soon: {tr: "Au revoir, à bientôt !", alt: ["Au revoir, à plus tard !"]}
+en.s.good-evening-mrs-smith: {tr: "Bonsoir, madame Smith."}
+en.s.have-a-nice-day: {tr: "Bonne journée !"}
+en.s.thank-you-very-much: {tr: "Merci beaucoup, madame Smith."}
+en.s.a-coffee-please: {tr: "Un café, s'il vous plaît.", alt: ["Un café, s'il te plaît."]}
+en.s.you-re-welcome: {tr: "De rien, monsieur Brown.", alt: ["Je vous en prie, monsieur Brown."]}
+en.s.thanks-tom: {tr: "Merci, Tom !"}
+en.s.sorry: {tr: "Pardon, madame Smith.", alt: ["Désolé, madame Smith.", "Désolée, madame Smith."]}
+en.s.excuse-me-mr-brown: {tr: "Excusez-moi, monsieur Brown."}
+en.s.yes-please: {tr: "Oui, s'il vous plaît.", alt: ["Oui, s'il te plaît.", "Oui, merci."]}
+en.s.no-thank-you: {tr: "Non, merci."}
+en.s.my-name-is-emma: {tr: "Je m'appelle Emma."}
+en.s.nice-to-meet-you-tom: {tr: "Enchanté, Tom.", alt: ["Enchantée, Tom.", "Ravi de te rencontrer, Tom.", "Ravie de te rencontrer, Tom."]}
+en.s.what-s-your-name: {tr: "Comment tu t'appelles ?", alt: ["Comment vous appelez-vous ?", "Tu t'appelles comment ?", "Quel est ton nom ?", "Quel est votre nom ?"]}
+en.s.my-first-name-is-sam: {tr: "Mon prénom, c'est Sam.", alt: ["Mon prénom est Sam."]}
+en.s.your-last-name-please: {tr: "Votre nom de famille, s'il vous plaît ?", alt: ["Ton nom de famille, s'il te plaît ?", "Votre nom, s'il vous plaît ?"]}
+en.s.nice-to-meet-you-too: {tr: "Enchanté aussi.", alt: ["Enchantée aussi.", "Moi aussi, enchanté.", "Moi aussi, enchantée."]}
+en.s.i-m-sam: {tr: "Je suis Sam.", alt: ["C'est Sam."]}
+en.s.you-are-my-friend: {tr: "Tu es mon ami.", alt: ["Tu es mon amie.", "Vous êtes mon ami.", "Vous êtes mon amie."]}
+en.s.are-you-mrs-diallo: {tr: "Vous êtes madame Diallo ?", alt: ["Êtes-vous madame Diallo ?"]}
+en.s.i-m-emma-and-you: {tr: "Je suis Emma, et toi ?", alt: ["Je suis Emma, et vous ?", "Je m'appelle Emma, et toi ?", "Je m'appelle Emma, et vous ?"]}
+en.s.me-too: {tr: "Moi aussi."}
+en.s.this-is-my-friend: {tr: "C'est mon amie Inès.", alt: ["Voici mon amie Inès."]}
+en.s.i-m-karim: {tr: "Je suis Karim.", alt: ["Moi, c'est Karim."]}
+en.s.you-are-paul: {tr: "Tu es Paul.", alt: ["Vous êtes Paul."]}
+en.s.i-m-fine-thank-you: {tr: "Je vais bien, merci.", alt: ["Ça va bien, merci.", "Ça va, merci."]}
+en.s.very-well-and-you: {tr: "Très bien, merci. Et toi ?", alt: ["Très bien, merci. Et vous ?"]}
+en.s.not-bad-and-you: {tr: "Pas mal, et toi ?", alt: ["Pas mal, et vous ?"]}
+en.s.how-are-you-today: {tr: "Comment ça va aujourd'hui ?", alt: ["Comment allez-vous aujourd'hui ?", "Comment vas-tu aujourd'hui ?", "Ça va aujourd'hui ?"]}
+en.s.today-is-a-bad-day: {tr: "Aujourd'hui, c'est une mauvaise journée.", alt: ["Aujourd'hui est une mauvaise journée.", "C'est une mauvaise journée aujourd'hui."]}
+en.s.i-m-tired: {tr: "Je suis fatigué.", alt: ["Je suis fatiguée."]}
+en.s.i-don-t-understand: {tr: "Je ne comprends pas.", alt: ["Je comprends pas."]}
+en.s.can-you-repeat-please: {tr: "Vous pouvez répéter, s'il vous plaît ?", alt: ["Tu peux répéter, s'il te plaît ?", "Pouvez-vous répéter, s'il vous plaît ?"]}
+en.s.more-slowly-please: {tr: "Plus lentement, s'il vous plaît.", alt: ["Plus lentement, s'il te plaît."]}
+en.s.ok-thank-you: {tr: "D'accord, merci.", alt: ["OK, merci."]}
+en.s.i-speak-a-little-english: {tr: "Je parle un peu anglais.", alt: ["Je parle un peu l'anglais."]}
+en.s.do-you-speak-french: {tr: "Vous parlez français ?", alt: ["Tu parles français ?", "Parlez-vous français ?", "Est-ce que vous parlez français ?", "Est-ce que tu parles français ?"]}
+en.s.i-speak-german: {tr: "Je parle allemand.", alt: ["Je parle l'allemand."]}

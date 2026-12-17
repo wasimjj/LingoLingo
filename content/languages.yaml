@@ -12,6 +12,7 @@
 - {code: pt, name: Portuguese, native_name: Português, script: Latn, direction: ltr, tts: pt-PT, pronunciation: ipa}
 - {code: ur, name: Urdu, native_name: اردو, script: Arab, direction: rtl, tts: ur-PK, pronunciation: ipa}
 - {code: ar, name: Arabic, native_name: العربية, script: Arab, direction: rtl, tts: ar-SA, pronunciation: ipa}
+- {code: fa, name: Persian, native_name: فارسی, script: Arab, direction: rtl, tts: fa-IR, pronunciation: ipa}
 - {code: hi, name: Hindi, native_name: हिन्दी, script: Deva, direction: ltr, tts: hi-IN, pronunciation: ipa}
 - {code: ja, name: Japanese, native_name: 日本語, script: Jpan, direction: ltr, tts: ja-JP, pronunciation: romaji}
 - {code: zh-Hans, name: Chinese (Simplified), native_name: 简体中文, script: Hans, direction: ltr, tts: zh-CN, pronunciation: pinyin}

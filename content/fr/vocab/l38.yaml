@@ -1,0 +1,25 @@
+# Level 38: Arts and culture. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.l-artiste", text: "l'artiste", pos: "noun", gender: "mf", plural: "les artistes", ipa: "laʁ.tist", syllables: ["l'ar", "tiste"], stress: 1, emoji: "🎨", examples: ["fr.s.c-est-l-artiste-avec-lequel-j-ai-travaille"]}
+- {id: "fr.v.le-tableau", text: "le tableau", pos: "noun", gender: "m", plural: "les tableaux", ipa: "lə.ta.blo", syllables: ["le", "ta", "bleau"], stress: 2, emoji: "🖼️", examples: ["fr.s.voici-le-tableau-pour-lequel-il-est-celebre"]}
+- {id: "fr.v.l-exposition", text: "l'exposition", pos: "noun", gender: "f", ipa: "lɛks.po.zi.sjɔ̃", syllables: ["l'ex", "po", "si", "tion"], stress: 3, emoji: "🏛️", examples: ["fr.s.l-exposition-dans-laquelle-on-est-alles-etait-superbe"]}
+- {id: "fr.v.la-raison-pour-laquelle", text: "la raison pour laquelle", pos: "expression", ipa: "la.ʁɛ.zɔ̃.puʁ.la.kɛl", syllables: ["la", "rai", "son", "pour", "la", "quelle"], stress: 5, emoji: "💡", examples: ["fr.s.c-est-la-raison-pour-laquelle-je-suis-venu"]}
+- {id: "fr.v.le-peintre", text: "le peintre", pos: "noun", gender: "m", ipa: "lə.pɛ̃tʁ", syllables: ["le", "peintre"], stress: 1, emoji: "👨‍🎨", examples: ["fr.s.ce-peintre-a-peint-ce-tableau-a-paris"]}
+- {id: "fr.v.peindre", text: "peindre", pos: "verb", ipa: "pɛ̃dʁ", syllables: ["peindre"], stress: 0, emoji: "🖌️", examples: ["fr.s.ce-peintre-a-peint-ce-tableau-a-paris"]}
+- {id: "fr.v.auquel", text: "auquel", pos: "pronoun", ipa: "o.kɛl", syllables: ["au", "quel"], stress: 1, emoji: "🔗", examples: ["fr.s.c-est-le-concours-auquel-j-ai-participe"]}
+- {id: "fr.v.le-concours", text: "le concours", pos: "noun", gender: "m", ipa: "lə.kɔ̃.kuʁ", syllables: ["le", "con", "cours"], stress: 2, emoji: "🏆", examples: ["fr.s.c-est-le-concours-auquel-j-ai-participe"]}
+- {id: "fr.v.participer", text: "participer", pos: "verb", ipa: "paʁ.ti.si.pe", syllables: ["par", "ti", "ci", "per"], stress: 3, emoji: "🙋", examples: ["fr.s.c-est-le-concours-auquel-j-ai-participe"]}
+- {id: "fr.v.duquel", text: "duquel", pos: "pronoun", ipa: "dy.kɛl", syllables: ["du", "quel"], stress: 1, emoji: "🔗", examples: ["fr.s.le-parc-pres-duquel-j-habite-est-immense"]}
+- {id: "fr.v.le-parc", text: "le parc", pos: "noun", gender: "m", ipa: "lə.paʁk", syllables: ["le", "parc"], stress: 1, emoji: "🌳", examples: ["fr.s.le-parc-pres-duquel-j-habite-est-immense"]}
+- {id: "fr.v.la-statue", text: "la statue", pos: "noun", gender: "f", ipa: "la.sta.ty", syllables: ["la", "sta", "tue"], stress: 2, emoji: "🗽", examples: ["fr.s.il-y-a-une-statue-au-milieu-du-parc"]}
+- {id: "fr.v.ce-a-quoi", text: "ce à quoi", pos: "pronoun", ipa: "sə.a.kwa", syllables: ["ce", "à", "quoi"], stress: 2, emoji: "❔", examples: ["fr.s.ce-n-est-pas-ce-a-quoi-je-m-attendais"]}
+- {id: "fr.v.s-attendre-a", text: "s'attendre à", pos: "verb", ipa: "sa.tɑ̃dʁ.a", syllables: ["s'a", "tten", "drà"], stress: 2, emoji: "🤔", examples: ["fr.s.ce-n-est-pas-ce-a-quoi-je-m-attendais"]}
+- {id: "fr.v.la-piece-de-theatre", text: "la pièce de théâtre", pos: "noun", gender: "f", ipa: "la.pjɛs.də.te.ɑtʁ", syllables: ["la", "pièce", "de", "thé", "âtre"], stress: 4, emoji: "🎭", examples: ["fr.s.la-piece-de-theatre-etait-un-peu-longue"]}
+- {id: "fr.v.le-spectacle", text: "le spectacle", pos: "noun", gender: "m", ipa: "lə.spɛk.takl", syllables: ["le", "spec", "ta", "cle"], stress: 2, emoji: "🎪", examples: ["fr.s.l-ambiance-du-spectacle-etait-incroyable"]}
+- {id: "fr.v.l-ambiance", text: "l'ambiance", pos: "noun", gender: "f", ipa: "lɑ̃.bjɑ̃s", syllables: ["l'am", "biance"], stress: 1, emoji: "✨", examples: ["fr.s.l-ambiance-du-spectacle-etait-incroyable"]}
+- {id: "fr.v.applaudir", text: "applaudir", pos: "verb", ipa: "a.plo.diʁ", syllables: ["a", "pplau", "dir"], stress: 2, emoji: "👏", examples: ["fr.s.tout-le-public-a-applaudi"]}
+- {id: "fr.v.l-oeuvre", text: "l'œuvre", pos: "noun", gender: "f", plural: "les œuvres", ipa: "lœvʁ", syllables: ["l'œuvre"], stress: 0, emoji: "🖼️", examples: ["fr.s.c-est-une-oeuvre-tres-originale"]}
+- {id: "fr.v.le-chef-d-oeuvre", text: "le chef-d'œuvre", pos: "noun", gender: "m", ipa: "lə.ʃɛ.dœvʁ", syllables: ["le", "chef", "d'œuvre"], stress: 2, emoji: "🏆", examples: ["fr.s.ce-film-est-un-vrai-chef-d-oeuvre"]}
+- {id: "fr.v.decevant", text: "décevant", pos: "adjective", ipa: "de.sə.vɑ̃", syllables: ["dé", "ce", "vant"], stress: 2, emoji: "😕", feminine: "décevante", feminine_ipa: "de.sə.vɑ̃t", examples: ["fr.s.la-fin-etait-plutot-decevante"]}
+- {id: "fr.v.original", text: "original", pos: "adjective", ipa: "ɔ.ʁi.ʒi.nal", syllables: ["o", "ri", "gi", "nal"], stress: 3, emoji: "🦄", feminine: "originale", feminine_ipa: "ɔ.ʁi.ʒi.nal", examples: ["fr.s.c-est-une-oeuvre-tres-originale"]}
+- {id: "fr.v.pas-du-tout", text: "pas du tout", pos: "adverb", ipa: "pa.dy.tu", syllables: ["pas", "du", "tout"], stress: 2, emoji: "🙅", examples: ["fr.s.je-n-ai-pas-du-tout-aime"]}
+- {id: "fr.v.la-critique", text: "la critique", pos: "noun", gender: "f", plural: "les critiques", ipa: "la.kʁi.tik", syllables: ["la", "cri", "tique"], stress: 2, emoji: "📰", examples: ["fr.s.les-critiques-sont-excellentes"]}

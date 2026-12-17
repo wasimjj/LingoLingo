@@ -1,0 +1,165 @@
+# Level 37 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 37
+cefr: B2.2
+stage: 4
+title: Business
+description: Contrast facts, negotiate a deal and present results at work.
+goals:
+  - Contrast two facts with malgré, pourtant, alors que and quand même
+  - Negotiate a price or a compromise
+  - Present figures and results in a meeting
+units:
+  - title: Despite the crisis
+    description: malgré and pourtant.
+    tip: 'malgré + noun = despite. pourtant + sentence = yet, and still. Malgré tout = in spite of everything.'
+    goals: [Say what happened despite a problem, Talk about a company's results]
+    grammar:
+      id: fr.g.concession
+      title: "Despite, yet: malgré, pourtant"
+      summary: Malgré la crise, on a embauché. Il a beaucoup travaillé, pourtant il a échoué.
+      body: |
+        - **malgré** + noun: ***Malgré** la crise, l'entreprise a embauché.*
+        - **pourtant** + sentence: *Il a beaucoup travaillé, **pourtant** il a échoué.*
+        - **malgré tout** = in spite of everything
+
+        You already know *bien que* + subjunctive (Level 31): *bien que* + verb, *malgré* + noun.
+    lessons:
+      - title: Staying positive
+        vocab:
+          - [malgré, preposition, mal.ɡʁe, mal-gré, "🛡️", [despite, in spite of], mal-GRAY]
+          - [pourtant, adverb, puʁ.tɑ̃, pour-tant, "🤨", [yet, however, and yet], poor-TAHN]
+          - [embaucher, verb, ɑ̃.bo.ʃe, em-bau-cher, "🤝", [to hire, to take on], ahn-boh-SHAY]
+        sentences:
+          - ["Malgré tout, on reste optimistes.", "In spite of everything, we're staying positive.", []]
+          - ["Malgré la crise, l'entreprise a embauché.", "Despite the crisis, the company took on staff.", []]
+          - ["Il a beaucoup travaillé, pourtant il a échoué.", "He worked hard, yet he failed.", []]
+      - title: The crisis
+        vocab:
+          - [la crise, noun, la.kʁiz, la-crise, "📉", [the crisis], la KREEZ, {g: f}]
+          - [échouer, verb, e.ʃwe, é-chouer, "💥", [to fail], ay-SHWAY]
+          - [le chiffre d'affaires, noun, lə.ʃi.fʁə.da.fɛʁ, le-chi-ffre-d'a-ffaires, "💹", [turnover, revenue, sales], luh shee-fruh da-FAIR, {g: m}]
+        sentences:
+          - ["Le chiffre d'affaires a augmenté malgré la crise.", "Turnover went up despite the crisis.", []]
+          - ["On a embauché trois personnes.", "We took on three people.", []]
+          - ["Pourtant, les ventes ont baissé.", "Yet sales went down.", []]
+    third: "Listen: good or bad news?"
+  - title: Whereas…
+    description: alors que, tandis que, quand même.
+    tip: 'alors que / tandis que = whereas, while (contrast). quand même = all the same, anyway.'
+    goals: [Contrast two people or facts, Talk about competitors]
+    grammar:
+      id: fr.g.contrast
+      title: "Whereas, anyway: alors que, quand même"
+      summary: Je travaille le soir, tandis que lui travaille le matin.
+      body: |
+        - **alors que** / **tandis que** + sentence, for a contrast: *Je travaille le soir, **tandis que** lui travaille le matin.*
+        - **alors que** can also mean "even though": *Il est parti **alors que** la réunion n'était pas finie.*
+        - **quand même** = all the same: *C'est cher, mais je l'achète **quand même**.*
+    lessons:
+      - title: All the same
+        vocab:
+          - [alors que, conjunction, a.lɔʁ.kə, a-lors-que, "↔️", [whereas, while, even though], a-lor KUH]
+          - [tandis que, conjunction, tɑ̃.di.kə, tan-dis-que, "⚖️", [whereas, while], tahn-dee KUH]
+          - [quand même, adverb, kɑ̃.mɛm, quand-même, "🤷", [all the same, anyway, still], kahn MEM]
+        sentences:
+          - ["Il est parti alors que la réunion n'était pas finie.", "He left even though the meeting wasn't over.", []]
+          - ["Moi, je travaille le soir, tandis que lui travaille le matin.", "I work in the evening, whereas he works in the morning.", []]
+          - ["C'est cher, mais je l'achète quand même.", "It's expensive, but I'm buying it anyway.", []]
+      - title: The competition
+        vocab:
+          - [le concurrent, noun, lə.kɔ̃.ky.ʁɑ̃, le-con-cu-rrent, "🥊", [the competitor], luh kohn-kew-RAHN, {g: m, pl: les concurrents}]
+          - [baisser, verb, be.se, bai-sser, "⬇️", [to lower, to go down], beh-SAY]
+          - [la part de marché, noun, la.paʁ.də.maʁ.ʃe, la-part-de-mar-ché, "🥧", [the market share], la par duh mar-SHAY, {g: f, pl: les parts de marché}]
+        sentences:
+          - ["Nos concurrents ont baissé leurs prix.", "Our competitors have lowered their prices.", []]
+          - ["On a perdu des parts de marché.", "We've lost market share.", []]
+    third: Compare
+  - title: Let's find a compromise
+    description: Negotiating.
+    tip: 'Use the conditionnel to stay polite: On pourrait… Vous pourriez… Qu''en pensez-vous ? = What do you think about it?'
+    goals: [Ask for a discount, Make and answer an offer]
+    grammar:
+      id: fr.g.negotiating
+      title: "Negotiating"
+      summary: On pourrait trouver un compromis. Qu'en pensez-vous ?
+      body: |
+        | | |
+        |---|---|
+        | **On pourrait trouver un compromis.** | We could find a compromise. |
+        | **Vous pouvez nous faire une remise ?** | Can you give us a discount? |
+        | **Voici notre offre. Qu'en pensez-vous ?** | Here is our offer. What do you think? |
+        | **C'est notre dernière offre.** | It's our final offer. |
+    lessons:
+      - title: A discount
+        vocab:
+          - [le compromis, noun, lə.kɔ̃.pʁɔ.mi, le-com-pro-mis, "🤝", [the compromise], luh kohn-pro-MEE, {g: m}]
+          - [la remise, noun, la.ʁə.miz, la-re-mise, "🏷️", [the discount], la ruh-MEEZ, {g: f}]
+          - [négocier, verb, ne.ɡɔ.sje, né-go-cier, "💬", [to negotiate], nay-go-SYAY]
+        sentences:
+          - ["On pourrait trouver un compromis.", "We could find a compromise.", []]
+          - ["Vous pouvez nous faire une remise ?", "Can you give us a discount?", []]
+          - ["Il faut négocier le prix.", "We need to negotiate the price.", []]
+      - title: Our offer
+        vocab:
+          - [qu'en pensez-vous, expression, kɑ̃.pɑ̃.se.vu, qu'en-pen-sez-vous, "🤔", ["what do you think (about it)?"], kahn pahn-say VOO]
+          - [l'offre, noun, lɔfʁ, l'offre, "📄", [the offer], LOFR, {g: f}]
+          - [le devis, noun, lə.də.vi, le-de-vis, "🧾", [the quote, the estimate], luh duh-VEE, {g: m}]
+        sentences:
+          - ["Voici notre offre. Qu'en pensez-vous ?", "Here is our offer. What do you think?", []]
+          - ["Je vous envoie le devis demain.", "I'll send you the quote tomorrow.", []]
+          - ["C'est notre dernière offre.", "It's our final offer.", []]
+    third: Review
+  - title: The results
+    description: Presenting figures.
+    tip: 'en hausse = up, en baisse = down. par rapport à = compared with.'
+    goals: [Say if figures are up or down, Say if a goal was reached]
+    grammar:
+      id: fr.g.figures
+      title: "Presenting figures"
+      summary: Les ventes sont en hausse. On a atteint notre objectif.
+      body: |
+        - **en hausse / en baisse** (de dix pour cent) — up / down (by ten percent)
+        - **par rapport à** l'année dernière — compared with last year
+        - **atteindre un objectif** — to reach a target: *On **a atteint** notre objectif.*
+        - **le bilan** est positif / négatif — the overall result
+    lessons:
+      - title: Up and down
+        vocab:
+          - [le bilan, noun, lə.bi.lɑ̃, le-bi-lan, "📊", [the results, the assessment, the balance sheet], luh bee-LAHN, {g: m}]
+          - [en hausse, expression, ɑ̃.os, en-hausse, "📈", [up, rising], ahn OHSS]
+          - [en baisse, expression, ɑ̃.bɛs, en-baisse, "📉", [down, falling], ahn BESS]
+        sentences:
+          - ["Le bilan de l'année est positif.", "The year's results are positive.", []]
+          - ["Les ventes sont en hausse de dix pour cent.", "Sales are up ten percent.", []]
+          - ["Les dépenses sont en baisse.", "Spending is down.", []]
+      - title: Our target
+        vocab:
+          - [par rapport à, expression, paʁ.ʁa.pɔʁ.a, par-ra-ppor-tà, "🔍", [compared with, compared to], par ra-por TA]
+          - [l'objectif, noun, lɔb.ʒɛk.tif, l'ob-jec-tif, "🎯", [the target, the goal], lob-zhek-TEEF, {g: m}]
+          - [atteindre, verb, a.tɛ̃dʁ, a-tteindre, "🏁", [to reach], a-TANDR, {ex: atteint}]
+        sentences:
+          - ["C'est mieux par rapport à l'année dernière.", "It's better than last year.", ["It's better compared with last year."]]
+          - ["On a atteint notre objectif.", "We reached our target.", []]
+          - ["Quel est l'objectif pour l'année prochaine ?", "What's the target for next year?", []]
+    third: Present the results
+glossary:
+  - ["qu'en", kɑ̃, que + en, [what about it], "qu'en pensez-vous ? = what do you think about it?"]
+  - [pensez-vous, pɑ̃.se.vu, penser, [do you think]]
+  - [achète, a.ʃɛt, acheter, [buy, buys]]
+  - ["l'achète", la.ʃɛt, le + achète, [buy it]]
+  - [augmenté, oɡ.mɑ̃.te, augmenter, [gone up, increased]]
+  - [baisse, bɛs, "", [fall, drop], "en baisse = down, falling"]
+  - [hausse, os, "", [rise], "en hausse = up, rising"]
+  - [chiffre, ʃifʁ, le chiffre, [figure, number], "le chiffre d'affaires = turnover"]
+  - ["d'affaires", da.fɛʁ, "", [of business], "le chiffre d'affaires = turnover"]
+  - [dépenses, de.pɑ̃s, la dépense, [spending, expenses]]
+  - [embauché, ɑ̃.bo.ʃe, embaucher, [hired, took on]]
+  - [finie, fi.ni, finir, [finished, over]]
+  - [leurs, lœʁ, leur, [their]]
+  - ["n'était", ne.tɛ, ne + était, [was not]]
+  - [optimistes, ɔp.ti.mist, optimiste, [optimistic, positive]]
+  - [parts, paʁ, la part, [shares, parts]]
+  - [positif, pɔ.zi.tif, "", [positive]]
+  - [tandis, tɑ̃.di, "", [while], "tandis que = whereas"]
+  - [échoué, e.ʃwe, échouer, [failed]]
+  - [atteint, a.tɛ̃, atteindre, [reached]]

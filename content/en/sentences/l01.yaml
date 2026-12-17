@@ -1,0 +1,42 @@
+# Level 1 sentences (American English only). `alt` lists other correct English versions. Drafted by AI: not yet reviewed.
+- {id: en.s.hello-mrs-smith, text: "Hello, Mrs. Smith."}
+- {id: en.s.hi-how-are-you, text: "Hi! How are you?"}
+- {id: en.s.good-morning-mr-brown, text: "Good morning, Mr. Brown."}
+- {id: en.s.goodbye-see-you-soon, text: "Goodbye, see you soon!", alt: ["Bye, see you soon!"]}
+- {id: en.s.good-evening-mrs-smith, text: "Good evening, Mrs. Smith."}
+- {id: en.s.have-a-nice-day, text: "Have a nice day!", alt: ["Have a good day!"]}
+- {id: en.s.thank-you-very-much, text: "Thank you very much, Mrs. Smith."}
+- {id: en.s.a-coffee-please, text: "A coffee, please.", alt: ["One coffee, please."]}
+- {id: en.s.you-re-welcome, text: "You're welcome, Mr. Brown.", alt: ["You are welcome, Mr. Brown."]}
+- {id: en.s.thanks-tom, text: "Thanks, Tom!"}
+- {id: en.s.sorry, text: "Sorry, Mrs. Smith."}
+- {id: en.s.excuse-me-mr-brown, text: "Excuse me, Mr. Brown."}
+- {id: en.s.yes-please, text: "Yes, please."}
+- {id: en.s.no-thank-you, text: "No, thank you.", alt: ["No, thanks."]}
+- {id: en.s.my-name-is-emma, text: "My name is Emma.", alt: ["My name's Emma.", "I'm Emma."]}
+- {id: en.s.nice-to-meet-you-tom, text: "Nice to meet you, Tom.", alt: ["Pleased to meet you, Tom."]}
+- {id: en.s.what-s-your-name, text: "What's your name?", alt: ["What is your name?"]}
+- {id: en.s.my-first-name-is-sam, text: "My first name is Sam."}
+- {id: en.s.your-last-name-please, text: "Your last name, please?"}
+- {id: en.s.nice-to-meet-you-too, text: "Nice to meet you too."}
+- {id: en.s.i-m-sam, text: "I'm Sam.", alt: ["I am Sam."]}
+- {id: en.s.you-are-my-friend, text: "You are my friend.", alt: ["You're my friend."]}
+- {id: en.s.are-you-mrs-diallo, text: "Are you Mrs. Diallo?"}
+- {id: en.s.i-m-emma-and-you, text: "I'm Emma, and you?", alt: ["I am Emma, and you?", "My name is Emma, and you?"]}
+- {id: en.s.me-too, text: "Me too."}
+- {id: en.s.this-is-my-friend, text: "This is my friend Ines."}
+- {id: en.s.i-m-karim, text: "I'm Karim.", alt: ["I am Karim."]}
+- {id: en.s.you-are-paul, text: "You are Paul.", alt: ["You're Paul."]}
+- {id: en.s.i-m-fine-thank-you, text: "I'm fine, thank you.", alt: ["I am fine, thank you.", "I'm fine, thanks."]}
+- {id: en.s.very-well-and-you, text: "Very well, thanks. And you?", alt: ["Very well, thank you. And you?"]}
+- {id: en.s.not-bad-and-you, text: "Not bad, and you?"}
+- {id: en.s.how-are-you-today, text: "How are you today?"}
+- {id: en.s.today-is-a-bad-day, text: "Today is a bad day."}
+- {id: en.s.i-m-tired, text: "I'm tired.", alt: ["I am tired."]}
+- {id: en.s.i-don-t-understand, text: "I don't understand.", alt: ["I do not understand."]}
+- {id: en.s.can-you-repeat-please, text: "Can you repeat, please?", alt: ["Can you repeat that, please?", "Could you repeat, please?"]}
+- {id: en.s.more-slowly-please, text: "More slowly, please."}
+- {id: en.s.ok-thank-you, text: "OK, thank you.", alt: ["Okay, thank you.", "OK, thanks."]}
+- {id: en.s.i-speak-a-little-english, text: "I speak a little English."}
+- {id: en.s.do-you-speak-french, text: "Do you speak French?"}
+- {id: en.s.i-speak-german, text: "I speak German."}

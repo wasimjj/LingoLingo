@@ -1,0 +1,28 @@
+# Level 20: opinions, qui and que, films, books and series, talking about a film. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.qui, text: qui, pos: pronoun, ipa: ki, syllables: [qui], stress: 0, emoji: "👤", examples: [fr.s.c-est-l-histoire-d-une-femme-qui-change-de-vie], note: "Who / that / which, before a verb: une femme qui change de vie."}
+- {id: fr.v.changer-de-vie, text: changer de vie, pos: expression, ipa: ʃɑ̃.ʒe.də.vi, syllables: [chan, ger, de, vie], stress: 3, emoji: "🔄", examples: [fr.s.c-est-l-histoire-d-une-femme-qui-change-de-vie]}
+- {id: fr.v.la-vie, text: la vie, pos: noun, gender: f, ipa: la.vi, syllables: [la, vie], stress: 1, emoji: "🌱", examples: [fr.s.c-est-l-histoire-d-une-femme-qui-change-de-vie]}
+- {id: fr.v.l-acteur, text: l'acteur, pos: noun, gender: m, plural: les acteurs, ipa: lak.tœʁ, syllables: [l'ac, teur], stress: 1, emoji: "🎭", examples: [fr.s.c-est-un-acteur-qui-joue-tres-bien], related: [fr.v.l-actrice]}
+- {id: fr.v.l-actrice, text: l'actrice, pos: noun, gender: f, plural: les actrices, ipa: lak.tʁis, syllables: [l'ac, trice], stress: 1, emoji: "🎭", examples: [fr.s.l-actrice-qui-joue-la-mere-est-tres-connue], related: [fr.v.l-acteur]}
+- {id: fr.v.connu, text: connu, pos: adjective, ipa: kɔ.ny, syllables: [co, nnu], stress: 1, emoji: "🌟", feminine: connue, feminine_ipa: kɔ.ny, examples: [fr.s.l-actrice-qui-joue-la-mere-est-tres-connue]}
+- {id: fr.v.que, text: que, pos: pronoun, ipa: kə, syllables: [que], stress: 0, emoji: "🔗", examples: [fr.s.tu-as-aime-le-film-que-tu-as-vu-hier], note: "Who / that / which, before a subject: le film que tu as vu."}
+- {id: fr.v.la-serie, text: la série, pos: noun, gender: f, plural: les séries, ipa: la.se.ʁi, syllables: [la, sé, rie], stress: 2, emoji: "📺", examples: [fr.s.c-est-la-serie-que-je-regarde-en-ce-moment]}
+- {id: fr.v.en-ce-moment, text: en ce moment, pos: expression, ipa: ɑ̃.sə.mɔ.mɑ̃, syllables: [en, ce, mo, ment], stress: 3, emoji: "⏱️", examples: [fr.s.c-est-la-serie-que-je-regarde-en-ce-moment]}
+- {id: fr.v.la-chanson, text: la chanson, pos: noun, gender: f, plural: les chansons, ipa: la.ʃɑ̃.sɔ̃, syllables: [la, chan, son], stress: 2, emoji: "🎵", examples: [fr.s.c-est-une-chanson-que-j-adore]}
+- {id: fr.v.le-roman, text: le roman, pos: noun, gender: m, plural: les romans, ipa: lə.ʁɔ.mɑ̃, syllables: [le, ro, man], stress: 2, emoji: "📖", examples: [fr.s.le-roman-que-tu-m-as-conseille-est-genial]}
+- {id: fr.v.conseiller, text: conseiller, pos: verb, ipa: kɔ̃.se.je, syllables: [con, sei, ller], stress: 2, emoji: "👍", examples: [fr.s.le-roman-que-tu-m-as-conseille-est-genial]}
+- {id: fr.v.je-pense-que, text: je pense que, pos: expression, ipa: ʒə.pɑ̃s.kə, syllables: [je, pense, que], stress: 1, emoji: "💭", examples: [fr.s.je-pense-que-les-acteurs-etaient-excellents-mais-la-fin-etait-triste]}
+- {id: fr.v.je-trouve-que, text: je trouve que, pos: expression, ipa: ʒə.tʁuv.kə, syllables: [je, trouve, que], stress: 1, emoji: "💭", examples: [fr.s.je-trouve-que-c-est-un-peu-ennuyeux]}
+- {id: fr.v.a-mon-avis, text: à mon avis, pos: expression, ipa: a.mɔ̃.na.vi, syllables: [à, mon, na, vis], stress: 3, emoji: "🗯️", examples: [fr.s.a-mon-avis-c-est-trop-long]}
+- {id: fr.v.excellent, text: excellent, pos: adjective, ipa: ɛk.sɛ.lɑ̃, syllables: [ex, cel, lent], stress: 2, emoji: "🌟", feminine: excellente, feminine_ipa: ɛk.sɛ.lɑ̃t, examples: [fr.s.je-pense-que-les-acteurs-etaient-excellents-mais-la-fin-etait-triste]}
+- {id: fr.v.la-fin, text: la fin, pos: noun, gender: f, ipa: la.fɛ̃, syllables: [la, fin], stress: 1, emoji: "🔚", examples: [fr.s.je-pense-que-les-acteurs-etaient-excellents-mais-la-fin-etait-triste]}
+- {id: fr.v.triste, text: triste, pos: adjective, ipa: tʁist, syllables: [triste], stress: 0, emoji: "😢", examples: [fr.s.je-pense-que-les-acteurs-etaient-excellents-mais-la-fin-etait-triste]}
+- {id: fr.v.je-ne-suis-pas-d-accord, text: je ne suis pas d'accord, pos: expression, ipa: ʒə.nə.sɥi.pa.da.kɔʁ, syllables: [je, ne, suis, pas, d'a, ccord], stress: 5, emoji: "🙅", examples: [fr.s.je-ne-suis-pas-d-accord-moi-j-ai-trouve-la-fin-tres-belle]}
+- {id: fr.v.je-suis-d-accord, text: je suis d'accord, pos: expression, ipa: ʒə.sɥi.da.kɔʁ, syllables: [je, suis, d'a, ccord], stress: 3, emoji: "🤝", examples: [fr.s.je-suis-d-accord-avec-toi]}
+- {id: fr.v.j-ai-trouve, text: j'ai trouvé, pos: expression, ipa: ʒe.tʁu.ve, syllables: [j'ai, trou, vé], stress: 2, examples: [fr.s.je-ne-suis-pas-d-accord-moi-j-ai-trouve-la-fin-tres-belle], note: "Here: I found (it), I thought (it was)."}
+- {id: fr.v.c-est-vrai, text: c'est vrai, pos: expression, ipa: sɛ.vʁɛ, syllables: [c'est, vrai], stress: 1, emoji: "✅", examples: [fr.s.c-est-vrai-c-est-une-fin-qui-fait-reflechir]}
+- {id: fr.v.faire-reflechir, text: faire réfléchir, pos: expression, ipa: fɛʁ.ʁe.fle.ʃiʁ, syllables: [faire, ré, flé, chir], stress: 3, emoji: "🧠", examples: [fr.s.c-est-vrai-c-est-une-fin-qui-fait-reflechir]}
+- {id: fr.v.tu-en-as-pense, text: tu en as pensé, pos: expression, ipa: ty.ɑ̃.na.pɑ̃.se, syllables: [tu, en, as, pen, sé], stress: 4, examples: [fr.s.ah-oui-et-qu-est-ce-que-tu-en-as-pense]}
+- {id: fr.v.ca-m-a-plu, text: ça m'a plu, pos: expression, ipa: sa.ma.ply, syllables: [ça, m'a, plu], stress: 2, emoji: "😊", examples: [fr.s.ca-m-a-beaucoup-plu]}
+- {id: fr.v.emouvant, text: émouvant, pos: adjective, ipa: e.mu.vɑ̃, syllables: [é, mou, vant], stress: 2, emoji: "🥹", feminine: émouvante, feminine_ipa: e.mu.vɑ̃t, examples: [fr.s.le-film-etait-tres-emouvant]}
+- {id: fr.v.recommander, text: recommander, pos: verb, ipa: ʁə.kɔ.mɑ̃.de, syllables: [re, co, mman, der], stress: 3, emoji: "👍", examples: [fr.s.je-te-le-recommande]}

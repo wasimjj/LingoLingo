@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.learn
 
+import com.multilingo.app.ui.components.popIn
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -31,6 +32,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -102,7 +104,7 @@ private const val WORDS = 12
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) -> Unit, onScenario: (String) -> Unit, onLevel: (Int) -> Unit,
-                startSession: (Boolean) -> Unit) {
+                startSession: (Boolean) -> Unit, onEpisode: (String) -> Unit = {}) {
     val a = vm.active ?: return
     val prog = vm.progression ?: return
     val (map, news) = courseMapArriving(vm, "level$n", prog)
@@ -122,7 +124,12 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
         item(key = "head") { Head(l) }
         news?.let { item(key = "news") { NewsNote(it) } }
         item(key = "progress") { Progress(l) }
-        items(l.units, key = { it.unit.id }) { u -> UnitCard(vm, a, u, n, { grammarOpen = it }, startSession) }
+        // The newsroom episode sits after Unit 2, once its words are taught (or after the only unit).
+        val after = minOf(1, l.units.lastIndex)
+        l.units.forEachIndexed { i, u ->
+            item(key = u.unit.id) { UnitCard(vm, a, u, n, { grammarOpen = it }, startSession) }
+            if (i == after) lv.episode?.let { a.episodes[it] }?.let { ep -> item(key = "episode") { EpisodeCard(vm, ep, after + 1, u.status == StepStatus.DONE, onEpisode) } }
+        }
         item(key = "test") { TestCard(vm, l, startSession) }
         item(key = "opens") {
             Column(Modifier.fillMaxWidth()) {
@@ -244,7 +251,7 @@ private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, level: Int,
             .semantics(mergeDescendants = true) { stateDescription = openWord }) {
             u.status.Marker(u.number, u.share)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.level_unit_number, u.number) + " · " + u.status.word(), style = SoftType.label,
+                Text(stringResource(R.string.level_unit_number, u.number) + stringResource(R.string.dot_separator) + u.status.word(), style = SoftType.label,
                     color = when (u.status) { StepStatus.DONE -> c.done; StepStatus.CURRENT, StepStatus.OPEN -> c.accent; else -> c.muted })
                 Text(u.unit.title, style = SoftType.strong, color = if (u.status == StepStatus.LOCKED || u.status == StepStatus.NEXT) c.muted else c.text)
                 Muted(stringResource(R.string.course_unit_lessons, u.done, u.total))
@@ -253,7 +260,8 @@ private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, level: Int,
         }
         if (here) SoftProgress(u.share, height = 8.dp)
         if (open) {
-            u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, level, startSession) }
+            val current = vm.position?.lesson?.id
+            u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, level, current, startSession) }
             HorizontalDivider(color = c.line)
             u.unit.description?.let { Muted(it) }
             u.unit.tip?.let { Text(stringResource(R.string.tip_line, it), style = SoftType.small, color = c.text) }
@@ -266,11 +274,12 @@ private fun UnitCard(vm: AppViewModel, a: LoadedCourse, u: UnitView, level: Int,
 }
 
 @Composable
-private fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, startSession: (Boolean) -> Unit) {
+/** [current] is the id of the lesson the learner is on, worked out once by the caller: finding it walks the whole course. */
+internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, current: String?, startSession: (Boolean) -> Unit, pulse: Boolean = false) {
     val c = LocalSoft.current
     val prog = vm.progression ?: return
     val st = prog.lessonState(k.id, vm.courseState())
-    val now = vm.position?.lesson?.id == k.id
+    val now = current == k.id
     val kind = stringResource(kindName(k.kind))
     val title = k.title ?: kind
     val best = vm.lessonBest(k.id)
@@ -281,19 +290,47 @@ private fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int, 
             .clickable(enabled = st != NodeState.LOCKED, role = Role.Button) { vm.startLesson(k.id, startSession) }
             .heightIn(min = 48.dp).padding(horizontal = Spacing.s, vertical = Spacing.xs).semantics(mergeDescendants = true) { contentDescription = a11y },
     ) {
-        status.Marker(number, 0f, 30.dp)
+        // [pulse]: just became the current lesson, so its marker bounces once.
+        Box(if (pulse) Modifier.popIn() else Modifier) { status.Marker(number, 0f, 30.dp) }
         Column(Modifier.weight(1f)) {
             Text(title, style = SoftType.strong, color = if (now) c.onAccentSoft else if (st == NodeState.LOCKED) c.muted else c.text)
             val (parts, done) = vm.lessonParts(k.id, level)
-            val steps = vm.active?.course?.lesson(k.id)?.let { l -> parts.indices.sumOf { LessonParts.count(l, parts, it) } } ?: 0
-            val size = " · " + when {
+            val steps = remember(k.id, parts) { vm.active?.course?.lesson(k.id)?.let { l -> parts.indices.sumOf { LessonParts.count(l, parts, it) } } ?: 0 }
+            val size = stringResource(R.string.dot_separator) + when {
                 parts.size < 2 -> plural(R.plurals.lesson_steps, steps, steps)
                 done.isEmpty() -> plural(R.plurals.lesson_parts, parts.size, parts.size)
                 else -> stringResource(R.string.part_of_done, done.size, parts.size)
             }
             Text((best?.let { stringResource(R.string.lesson_best, kind, it) } ?: kind) + size, style = SoftType.small, color = if (now) c.onAccentSoft else c.muted)
+            if (now && parts.size > 1) com.multilingo.app.ui.lesson.PartSegments(parts.size, done, parts.indices.firstOrNull { it !in done },
+                label = stringResource(R.string.part_of_done, done.size, parts.size), modifier = Modifier.padding(top = Spacing.xs), height = 8.dp)
         }
         if (now && !largeText()) Text(stringResource(R.string.path_now), style = SoftType.label, color = c.onAccentSoft)
+    }
+}
+
+/** Kami Newsroom: optional and replayable, open once the unit before it is done. */
+@Composable
+internal fun EpisodeCard(vm: AppViewModel, ep: com.multilingo.app.data.EpisodePack, unit: Int, unitDone: Boolean, onEpisode: (String) -> Unit) {
+    val c = LocalSoft.current
+    val best = vm.episodeBest(ep.id)
+    val open = unitDone || best != null
+    SoftCard(onClick = if (open) ({ onEpisode(ep.id) }) else null, depth = if (open) 3.dp else 0.dp) {
+        SoftRow(Modifier.semantics(mergeDescendants = true) {}) {
+            Box(Modifier.size(44.dp).clip(CircleShape).background(c.inset), contentAlignment = Alignment.Center) {
+                if (open) Text(ep.emoji ?: "📰", style = SoftType.strong) else Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(17.dp), tint = c.muted)
+            }
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.newsroom_name), style = SoftType.label, color = if (open) c.accent else c.muted)
+                Text(ep.title, style = SoftType.strong, color = if (open) c.text else c.muted)
+                Muted(when {
+                    best != null -> stringResource(R.string.scenario_best_score, best)
+                    open -> stringResource(R.string.newsroom_card)
+                    else -> stringResource(R.string.newsroom_opens, unit)
+                })
+            }
+        }
+        if (!ep.review.approved) Tag(stringResource(R.string.outcome_draft))
     }
 }
 

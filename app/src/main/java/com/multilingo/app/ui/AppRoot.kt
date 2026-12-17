@@ -1,6 +1,11 @@
 package com.multilingo.app.ui
 
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.scaleIn
+import androidx.compose.ui.unit.IntOffset
+import androidx.navigation.NavBackStackEntry
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -22,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import com.multilingo.app.i18n.resolve
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -47,6 +53,7 @@ import com.multilingo.app.ui.lesson.WordSheet
 import com.multilingo.app.ui.home.SparksScreen
 import com.multilingo.app.ui.lesson.LessonScreen
 import com.multilingo.app.ui.lesson.ResultScreen
+import com.multilingo.app.ui.me.LeaderboardScreen
 import com.multilingo.app.ui.me.MeScreen
 import com.multilingo.app.ui.me.ProfileScreen
 import com.multilingo.app.ui.me.ProgressScreen
@@ -75,9 +82,14 @@ object Routes {
     const val SETTINGS = "settings"
     const val GOAL = "goal"
     const val SPARKS = "sparks"
+    const val SOUNDS = "sounds"
+    const val NEWS = "news/{id}"
+    const val QA = "qa"
+    const val LEADERBOARD = "leaderboard"
     fun level(n: Int) = "level/$n"
     fun vocab(id: String) = "vocab/$id"
     fun scenario(id: String) = "scenario/$id"
+    fun news(id: String) = "news/$id"
 }
 
 private data class Tab(val route: String, val label: Int, val icon: Int)
@@ -109,7 +121,15 @@ private fun MainNav(vm: AppViewModel) {
     val showBar = tabs.any { it.route == current }
     LaunchedEffect(current) { current?.let { vm.screenChanged(inSession = it == Routes.SESSION) } }
     val reduce = LocalReduceMotion.current
-    val fade = if (reduce) EnterTransition.None to ExitTransition.None else fadeIn(tween(Motion.MEDIUM)) to fadeOut(tween(Motion.MEDIUM))
+    // Tabs fade into each other; a lesson fades in growing slightly; anything opened on top slides in from the end side and slides
+    // back on Back. The session keeps a plain fade on leaving: it stays composed while it fades out (see below).
+    fun AnimatedContentTransitionScope<NavBackStackEntry>.kind(): Int {
+        val from = initialState.destination.route; val to = targetState.destination.route
+        return when { reduce -> 0; from == Routes.SESSION || to == Routes.SESSION -> 1; tabs.any { it.route == from } && tabs.any { it.route == to } -> 1; else -> 2 }
+    }
+    val slide = tween<IntOffset>(Motion.EMPHASIS, easing = Motion.Enter)
+    val enterFade = fadeIn(tween(Motion.STANDARD))
+    val exitFade = fadeOut(tween(Motion.QUICK))
     val go: (String) -> Unit = { nav.navigate(it) }
     // Never pops the last screen: an empty back stack is a blank page under the tab bar.
     val back: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
@@ -118,8 +138,12 @@ private fun MainNav(vm: AppViewModel) {
     val startSession: (Boolean) -> Unit = { started -> if (started) nav.navigate(Routes.SESSION) { launchSingleTop = true } }
 
     WordSheet(vm)
+    vm.unlocks.firstOrNull()?.let { u -> key(u, vm.unlocks.size) {
+        UnlockDialog(u, vm::unlockSeen, (u as? Unlock.Theme)?.let { t -> { vm.unlockSeen(); vm.startBonus(t.level, startSession) } })
+    } }
+    val rail = showBar && com.multilingo.app.ui.components.shortScreen()
     Scaffold(bottomBar = {
-        if (showBar) NavigationBar {
+        if (showBar && !rail) NavigationBar {
             tabs.forEach { t ->
                 NavigationBarItem(
                     selected = current == t.route,
@@ -134,13 +158,32 @@ private fun MainNav(vm: AppViewModel) {
             }
         }
     }) { padding ->
-        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.padding(padding).consumeWindowInsets(padding),
-            enterTransition = { fade.first }, exitTransition = { fade.second }, popEnterTransition = { fade.first }, popExitTransition = { fade.second }) {
+      androidx.compose.foundation.layout.Row(Modifier.padding(padding).consumeWindowInsets(padding)) {
+        // On a short screen the tabs stand at the side, so the screens keep their height.
+        if (rail) androidx.compose.material3.NavigationRail(Modifier.navigationBarsPadding()) {
+            tabs.forEach { t ->
+                androidx.compose.material3.NavigationRailItem(
+                    selected = current == t.route,
+                    onClick = { nav.switchTab(t.route) },
+                    icon = { Icon(painterResource(t.icon), contentDescription = null) },
+                    label = { Text(stringResource(t.label), maxLines = 1, softWrap = false) },
+                )
+            }
+        }
+        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.weight(1f),
+            enterTransition = { when (kind()) {
+                0 -> EnterTransition.None
+                1 -> if (targetState.destination.route == Routes.SESSION) enterFade + scaleIn(tween(Motion.STANDARD, easing = Motion.Enter), initialScale = .94f) else enterFade
+                else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) { it / 3 } + enterFade
+            } },
+            exitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) { it / 6 } + exitFade } },
+            popEnterTransition = { when (kind()) { 0 -> EnterTransition.None; 1 -> enterFade; else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) { it / 6 } + enterFade } },
+            popExitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) { it / 3 } + exitFade } }) {
             composable(Routes.HOME) { HomeDashboard(vm, go, startSession) }
-            composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, startSession = startSession) }
+            composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, onSounds = { go(Routes.SOUNDS) }, startSession = startSession) }
             composable(Routes.LEVEL) { e ->
                 val n = e.arguments?.getString("n")?.toIntOrNull() ?: 1
-                LevelScreen(vm, n, onBack = back, onVocab = { go(Routes.vocab(it)) }, onScenario = { go(Routes.scenario(it)) },
+                LevelScreen(vm, n, onBack = back, onVocab = { go(Routes.vocab(it)) }, onScenario = { go(Routes.scenario(it)) }, onEpisode = { go(Routes.news(it)) },
                     onLevel = { nav.navigate(Routes.level(it)) { popUpTo(Routes.LEVEL) { inclusive = true } } }, startSession = startSession)
             }
             composable(Routes.SESSION) {
@@ -152,7 +195,7 @@ private fun MainNav(vm: AppViewModel) {
                     val held = remember { arrayOfNulls<LessonSession>(1) }
                     if (session != null) held[0] = session
                     when {
-                        session == null && result != null -> ResultScreen(vm, result, onContinue = leaveSession, onPractise = { vm.startMistakePractice() },
+                        session == null && result != null -> ResultScreen(vm, result, onContinue = leaveSession,
                             onNextPart = { result.lessonId?.let { id -> vm.startLesson(id) {} } })
                         else -> held[0]?.let { s ->
                             LessonScreen(vm, s, onQuit = {
@@ -171,10 +214,16 @@ private fun MainNav(vm: AppViewModel) {
             composable(Routes.ME) { MeScreen(vm, go) }
             composable(Routes.PROGRESS) { ProgressScreen(vm, onBack = back) }
             composable(Routes.PROFILE) { ProfileScreen(vm, onBack = back) }
+            composable(Routes.LEADERBOARD) { LeaderboardScreen(vm, onBack = back, go = go) }
             composable(Routes.GOAL) { DailyGoalScreen(vm, onBack = back, go = go, startSession = startSession) }
             composable(Routes.SETTINGS) { SettingsScreen(vm, onBack = back) }
             composable(Routes.SPARKS) { SparksScreen(vm, onBack = back, startSession = startSession) }
+            if (com.multilingo.app.BuildConfig.QA) composable(Routes.QA) { com.multilingo.app.ui.qa.QaMenu(vm, onBack = back, startSession = startSession) }
+            composable(Routes.SOUNDS) { com.multilingo.app.ui.learn.SoundsScreen(vm, onBack = back) }
+            composable(Routes.NEWS) { e -> com.multilingo.app.ui.newsroom.NewsroomScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back,
+                onVocab = { go(Routes.vocab(it)) }, startSession = startSession) }
         }
+      }
     }
 }
 

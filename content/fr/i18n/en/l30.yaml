@@ -1,0 +1,139 @@
+# English overlay for level 30. Drafted by AI: not yet reviewed.
+fr.l30:
+  title: "Celebrations"
+  description: "Talk about festivals and family traditions, and explain causes, consequences and purposes."
+  goals:
+    - {id: g1, review: draft_ai, text: "Give the cause of something (grâce à, comme, puisque)"}
+    - {id: g2, review: draft_ai, text: "Say what happened as a result (donc, c'est pourquoi)"}
+    - {id: g3, review: draft_ai, text: "Say why you do something (afin de, afin que) and use tout, tous, toute"}
+fr.l30.u1:
+  title: "Thanks to you"
+  description: "Giving the cause."
+  tip: "grâce à = thanks to (good). à cause de = because of (bad). comme comes first in the sentence: Comme il faisait beau, …"
+  goals:
+    - {id: g1, review: draft_ai, text: "Explain why something happened"}
+    - {id: g2, review: draft_ai, text: "Talk about family traditions"}
+fr.l30.u1.k1: {title: "Thanks to you"}
+fr.l30.u1.k2: {title: "Family traditions"}
+fr.l30.u1.k3: {title: "Listen: why?"}
+fr.l30.u1.k4: {title: "Checkpoint"}
+fr.l30.u2:
+  title: "So, that's why"
+  description: "Saying what happened as a result."
+  tip: "donc = so, therefore. c'est pourquoi = that's why. Both come before the result."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what happened as a result"}
+    - {id: g2, review: draft_ai, text: "Talk about a national holiday"}
+fr.l30.u2.k1: {title: "A public holiday"}
+fr.l30.u2.k2: {title: "Fireworks"}
+fr.l30.u2.k3: {title: "What happened next?"}
+fr.l30.u2.k4: {title: "Checkpoint"}
+fr.l30.u3:
+  title: "In order to…"
+  description: "afin de and afin que."
+  tip: "afin de + infinitive (same person). afin que + subjunctive (different person). They mean pour / pour que, a bit more formal."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say why you do something"}
+    - {id: g2, review: draft_ai, text: "Talk about decorations and presents"}
+fr.l30.u3.k1: {title: "Decorating the tree"}
+fr.l30.u3.k2: {title: "A present"}
+fr.l30.u3.k3: {title: "Review"}
+fr.l30.u3.k4: {title: "Checkpoint"}
+fr.l30.u4:
+  title: "Everyone was there"
+  description: "tout, tous, toute, toutes."
+  tip: "tout agrees: tout le repas, toute la famille, tous mes amis, toutes les boutiques. tous as a pronoun is said \"tooss\": merci à tous."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say that everyone or everything was there"}
+    - {id: g2, review: draft_ai, text: "Describe a big family meal"}
+fr.l30.u4.k1: {title: "All my friends"}
+fr.l30.u4.k2: {title: "Candles everywhere"}
+fr.l30.u4.k3: {title: "Tell us about a celebration"}
+fr.l30.u4.k4: {title: "Checkpoint"}
+
+fr.s.grace-a-toi-la-fete-etait-parfaite: {tr: "Thanks to you, the party was perfect."}
+fr.s.comme-il-faisait-beau-on-a-mange-dehors: {tr: "As the weather was nice, we ate outside."}
+fr.s.puisque-tu-es-la-aide-moi: {tr: "Since you're here, help me!"}
+fr.s.a-noel-on-mange-en-famille: {tr: "At Christmas, we eat with the family."}
+fr.s.c-est-une-tradition-dans-ma-famille: {tr: "It's a tradition in my family."}
+fr.s.on-fete-l-anniversaire-de-ma-grand-mere: {tr: "We're celebrating my grandmother's birthday."}
+fr.s.c-est-un-jour-ferie-donc-les-magasins-sont-fermes: {tr: "It's a public holiday, so the shops are closed."}
+fr.s.il-neigeait-c-est-pourquoi-on-est-restes-a-la-maison: {tr: "It was snowing, that's why we stayed at home."}
+fr.s.le-quatorze-juillet-c-est-la-fete-nationale: {tr: "The 14th of July is the national holiday.", alt: ["July 14th is the national day."]}
+fr.s.on-regarde-le-feu-d-artifice-le-soir: {tr: "We watch the fireworks in the evening."}
+fr.s.il-y-a-un-grand-defile-a-paris: {tr: "There's a big parade in Paris."}
+fr.s.on-decore-le-sapin-ensemble: {tr: "We decorate the Christmas tree together."}
+fr.s.on-se-reunit-afin-de-feter-la-nouvelle-annee: {tr: "We get together to celebrate the new year."}
+fr.s.j-ai-pris-des-photos-afin-que-tout-le-monde-ait-un-souvenir: {tr: "I took photos so that everyone has a memory."}
+fr.s.qu-est-ce-que-tu-vas-lui-offrir: {tr: "What are you going to give him?", alt: ["What are you going to give her?"]}
+fr.s.je-lui-ai-offert-des-fleurs: {tr: "I gave her flowers.", alt: ["I gave him flowers."]}
+fr.s.tous-mes-amis-sont-venus: {tr: "All my friends came."}
+fr.s.toute-la-famille-etait-la: {tr: "The whole family was there."}
+fr.s.toutes-les-boutiques-etaient-decorees: {tr: "All the shops were decorated."}
+fr.s.il-y-avait-des-bougies-partout: {tr: "There were candles everywhere."}
+fr.s.le-repas-a-dure-tout-l-apres-midi: {tr: "The meal lasted all afternoon."}
+fr.s.merci-a-tous-d-etre-venus: {tr: "Thank you all for coming!"}
+fr.g.cause:
+  title: "Giving the cause"
+  summary: "Grâce à toi… Comme il faisait beau… Puisque tu es là…"
+  body: |
+    | | |
+    |---|---|
+    | **parce que** | because (answer to *pourquoi ?*) |
+    | **comme** (at the start) | as, since |
+    | **puisque** | since (the reason is obvious) |
+    | **grâce à** + noun | thanks to (a good result) |
+    | **à cause de** + noun | because of (a bad result) |
+
+    ***Comme** il faisait beau, on a mangé dehors.* ***Puisque** tu es là, aide-moi !*
+fr.v.grace-a: {gloss: ["thanks to"]}
+fr.v.puisque: {gloss: ["since", "as"]}
+fr.v.la-fete: {gloss: ["the party", "the celebration", "the festival"]}
+fr.v.la-tradition: {gloss: ["the tradition"]}
+fr.v.feter: {gloss: ["to celebrate"]}
+fr.v.noel: {gloss: ["Christmas"]}
+fr.g.consequence:
+  title: "Giving the result"
+  summary: "C'est un jour férié, donc les magasins sont fermés."
+  body: |
+    - **donc**: *C'est un jour férié, **donc** les magasins sont fermés.*
+    - **alors**: *Il pleuvait, **alors** on est restés.* (spoken)
+    - **c'est pourquoi**: *Il neigeait, **c'est pourquoi** on est restés à la maison.*
+
+    Cause → **parce que, comme, grâce à**. Result → **donc, alors, c'est pourquoi**.
+fr.v.donc: {gloss: ["so", "therefore"]}
+fr.v.c-est-pourquoi: {gloss: ["that's why"]}
+fr.v.le-jour-ferie: {gloss: ["the public holiday", "the bank holiday"]}
+fr.v.le-feu-d-artifice: {gloss: ["the fireworks", "the firework display"]}
+fr.v.national: {gloss: ["national"]}
+fr.v.le-defile: {gloss: ["the parade"]}
+fr.g.purpose:
+  title: "In order to: afin de, afin que"
+  summary: "On se réunit afin de fêter la nouvelle année."
+  body: |
+    - **pour / afin de** + infinitive: *On se réunit **afin de** fêter la nouvelle année.*
+    - **pour que / afin que** + subjunctive: *J'ai pris des photos **afin que** tout le monde **ait** un souvenir.*
+
+    *afin de / afin que* are more formal than *pour / pour que*, often written.
+fr.v.afin-de: {gloss: ["in order to", "so as to"]}
+fr.v.decorer: {gloss: ["to decorate"]}
+fr.v.le-sapin: {gloss: ["the fir tree", "the Christmas tree"]}
+fr.v.afin-que: {gloss: ["so that"]}
+fr.v.le-souvenir: {gloss: ["the memory", "the souvenir"]}
+fr.v.offrir: {gloss: ["to give (as a present)", "to offer"]}
+fr.g.tout:
+  title: "All, every: tout, tous, toute, toutes"
+  summary: "Toute la famille était là. Tous mes amis sont venus."
+  body: |
+    | | masculine | feminine |
+    |---|---|---|
+    | singular | **tout** le repas | **toute** la famille |
+    | plural | **tous** mes amis | **toutes** les boutiques |
+
+    As a pronoun, *tous* is said with an s: *Merci à **tous** !* (tooss). **partout** = everywhere.
+fr.v.tous: {gloss: ["all", "every"], note: "As a pronoun (merci à tous), said tooss."}
+fr.v.toute: {gloss: ["all", "the whole"]}
+fr.v.toutes: {gloss: ["all", "every"]}
+fr.v.partout: {gloss: ["everywhere"]}
+fr.v.le-repas: {gloss: ["the meal"]}
+fr.v.la-bougie: {gloss: ["the candle"]}

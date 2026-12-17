@@ -1,0 +1,36 @@
+# Deutsche Bedeutungen für das Glossar der kleinen Wörter (content/en/words). Von KI entworfen: noch nicht geprüft.
+en.w.a: {gloss: ["ein", "eine"], note: "Vor einem Vokal: an."}
+en.w.are: {gloss: ["bist", "sind", "seid"], note: "Form von be: you are, we are, they are."}
+en.w.bye: {gloss: ["tschüss"]}
+en.w.can: {gloss: ["können", "kannst", "können Sie"], note: "Can you…? = Kannst du …? / Können Sie …?"}
+en.w.could: {gloss: ["könnten", "könntest"], note: "Höflicher als can."}
+en.w.do: {gloss: ["(in Fragen nicht übersetzt)", "tun", "machen"], note: "Hilfsverb für Fragen: Do you speak French?"}
+en.w.have: {gloss: ["haben"]}
+en.w.i: {gloss: ["ich"], note: "Immer großgeschrieben."}
+en.w.i-m: {gloss: ["ich bin"], note: "Kurzform von I am."}
+en.w.me: {gloss: ["mich", "mir", "ich"], note: "Me too. = Ich auch."}
+en.w.more: {gloss: ["mehr"], note: "More slowly = langsamer."}
+en.w.my: {gloss: ["mein", "meine"], note: "Ein Wort für mein, meine."}
+en.w.okay: {gloss: ["okay", "in Ordnung"]}
+en.w.one: {gloss: ["eins", "ein", "eine"]}
+en.w.pleased: {gloss: ["erfreut", "froh"], note: "Pleased to meet you = Freut mich."}
+en.w.this: {gloss: ["dies", "das"], note: "This is… = Das ist …"}
+en.w.today: {gloss: ["heute"]}
+en.w.what: {gloss: ["was", "wie"]}
+en.w.what-s: {gloss: ["was ist", "wie ist"], note: "Kurzform von what is."}
+en.w.you-re: {gloss: ["du bist", "Sie sind"], note: "Kurzform von you are."}
+en.w.your: {gloss: ["dein", "deine", "Ihr", "Ihre"], note: "Ein Wort für dein und Ihr."}
+en.w.coffee: {gloss: ["Kaffee"]}
+en.w.day: {gloss: ["Tag"]}
+en.w.good: {gloss: ["gut"]}
+en.w.is: {gloss: ["ist"], note: "Form von be: he is, she is, it is."}
+en.w.meet: {gloss: ["treffen", "kennenlernen"]}
+en.w.name: {gloss: ["Name"], note: "My name is … = Ich heiße …"}
+en.w.name-s: {gloss: ["Name ist"], note: "Kurzform von name is."}
+en.w.not: {gloss: ["nicht"]}
+en.w.speak: {gloss: ["sprechen"]}
+en.w.that: {gloss: ["das"]}
+en.w.to: {gloss: ["zu"]}
+en.w.understand: {gloss: ["verstehen"]}
+en.w.welcome: {gloss: ["willkommen"], note: "You're welcome = Gern geschehen."}
+en.w.you: {gloss: ["du", "Sie", "ihr", "dich", "dir"], note: "Ein Wort für du, Sie und ihr."}

@@ -27,8 +27,13 @@ class LocalizationTest {
     @Test fun englishIsTheDefaultAndUntranslatedChoicesFallBackToIt() {
         assertEquals("en", AppLocale.effective("en"))
         assertEquals("en", AppLocale.effective("en-GB"))
-        // Urdu interface strings don't exist yet: keep English (and left-to-right) rather than half-switch.
-        assertEquals("en", AppLocale.effective("ur"))
+        // Urdu interface strings are a draft offered by test builds only (unit tests run the debug variant).
+        assertEquals("ur", AppLocale.effective("ur"))
+        assertEquals("ar", AppLocale.effective("ar"))
+        assertEquals("fa", AppLocale.effective("fa"))
+        assertEquals("fr", AppLocale.effective("fr-CA"))
+        assertEquals("de", AppLocale.effective("de"))
+        assertEquals("es", AppLocale.effective("es"))
         assertEquals("en", AppLocale.effective("xx"))
     }
 

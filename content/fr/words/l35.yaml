@@ -1,0 +1,22 @@
+# Level 35: How it's made. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.melange", text: "mélange", ipa: "me.lɑ̃ʒ", of: "mélanger", review: "draft_ai"}
+- {id: "fr.w.melange-2", text: "mélangé", ipa: "me.lɑ̃.ʒe", of: "mélanger", review: "draft_ai"}
+- {id: "fr.w.appuyer", text: "appuyer", ipa: "a.pɥi.je", review: "draft_ai"}
+- {id: "fr.w.d-appuyer", text: "d'appuyer", ipa: "da.pɥi.je", of: "de + appuyer", review: "draft_ai"}
+- {id: "fr.w.construit", text: "construit", ipa: "kɔ̃s.tʁɥi", of: "construire", review: "draft_ai"}
+- {id: "fr.w.construite", text: "construite", ipa: "kɔ̃s.tʁɥit", of: "construire", review: "draft_ai"}
+- {id: "fr.w.d-emploi", text: "d'emploi", ipa: "dɑ̃.plwa", review: "draft_ai"}
+- {id: "fr.w.mode", text: "mode", ipa: "mɔd", review: "draft_ai"}
+- {id: "fr.w.fabrique", text: "fabriqué", ipa: "fa.bʁi.ke", of: "fabriquer", review: "draft_ai"}
+- {id: "fr.w.fabriquees", text: "fabriquées", ipa: "fa.bʁi.ke", of: "fabriquer", review: "draft_ai"}
+- {id: "fr.w.farine", text: "farine", ipa: "fa.ʁin", of: "la farine", review: "draft_ai"}
+- {id: "fr.w.fermee", text: "fermée", ipa: "fɛʁ.me", of: "fermer", review: "draft_ai"}
+- {id: "fr.w.four", text: "four", ipa: "fuʁ", of: "le four", review: "draft_ai"}
+- {id: "fr.w.inaugure", text: "inauguré", ipa: "i.no.ɡy.ʁe", of: "inaugurer", review: "draft_ai"}
+- {id: "fr.w.invente", text: "inventé", ipa: "ɛ̃.vɑ̃.te", of: "inventer", review: "draft_ai"}
+- {id: "fr.w.met", text: "met", ipa: "mɛ", of: "mettre", review: "draft_ai"}
+- {id: "fr.w.parking", text: "parking", ipa: "paʁ.kiŋ", of: "le parking", review: "draft_ai"}
+- {id: "fr.w.publies", text: "publiés", ipa: "py.bli.je", of: "publier", review: "draft_ai"}
+- {id: "fr.w.seront", text: "seront", ipa: "sə.ʁɔ̃", of: "être", review: "draft_ai"}
+- {id: "fr.w.suffit", text: "suffit", ipa: "sy.fi", of: "suffire", review: "draft_ai"}
+- {id: "fr.w.testes", text: "testés", ipa: "tɛs.te", of: "tester", review: "draft_ai"}

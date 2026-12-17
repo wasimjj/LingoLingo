@@ -1,0 +1,46 @@
+# Explications de grammaire en français (Markdown dans `body`). Rédigé par IA : pas encore relu.
+en.g.one-you:
+  title: Un seul « you »
+  summary: Pas de tu ni de vous en anglais.
+  body: |
+    L'anglais n'a qu'un seul mot pour **tu** et **vous** : **you**.
+
+    | français | anglais |
+    |---|---|
+    | Comment tu t'appelles ? | What's your name? |
+    | Comment vous appelez-vous ? | What's your name? |
+    | s'il te plaît / s'il vous plaît | please |
+
+    La politesse passe par d'autres mots : **please**, **thank you**, **excuse me**, et **Mr.** ou **Mrs.** devant le nom de famille.
+en.g.be-singular:
+  title: "I am, you are : le verbe be"
+  summary: Le verbe be (être) avec I et you.
+  body: |
+    **Be** veut dire *être*.
+
+    | | forme longue | forme courte (à l'oral) |
+    |---|---|---|
+    | je suis | I am | I'm |
+    | tu es / vous êtes | you are | you're |
+
+    - **I** (je) prend toujours une majuscule, même au milieu d'une phrase.
+    - À l'oral, on utilise presque toujours la forme courte : *I'm Sam.*
+en.g.questions:
+  title: Poser une question
+  summary: En anglais, l'ordre des mots change.
+  body: |
+    En français, on peut juste monter la voix : *Vous êtes madame Diallo ?* En anglais, il faut changer l'ordre des mots.
+
+    - Avec **be**, le verbe passe devant : *You are Mrs. Diallo.* → **Are you** Mrs. Diallo?
+    - Avec les autres verbes, on ajoute **do** devant : *You speak French.* → **Do you** speak French?
+    - Les questions avec un mot interrogatif commencent par ce mot : **What's** your name? (What's = What is)
+en.g.dont:
+  title: "Ne… pas : don't"
+  summary: La négation avec don't.
+  body: |
+    Pour dire « ne… pas » avec un verbe, l'anglais met **don't** devant le verbe :
+
+    - I understand. → I **don't** understand. (*Je ne comprends pas.*)
+    - I speak German. → I **don't** speak German.
+
+    **Don't** est la forme courte de *do not*. Avec **be**, on ajoute simplement **not** : I'm **not** tired.

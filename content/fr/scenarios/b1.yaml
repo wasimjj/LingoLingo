@@ -1,0 +1,262 @@
+# Conversations for Levels 15-20 (B1.1), one per level, from the owner-approved drafts of 2026-12-14. Drafted by AI: not yet reviewed.
+- id: fr.sc.old-friend
+  category: everyday
+  cefr: B1.1
+  unlock_level: 15
+  setting: street
+  characters: [{id: friend, voice: f}]
+  vocab: [fr.v.ca-alors, fr.v.j-habitais, fr.v.on-jouait, fr.v.l-ecole, fr.v.j-adorais, fr.v.le-bon-vieux-temps]
+  grammar: [fr.g.imparfait, fr.g.imparfait-habits]
+  objectives: [remember, school, now, coffee]
+  start: t1
+  turns:
+    - id: t1
+      by: friend
+      say: "Ça alors ! Tu habitais dans ma rue quand on était petits !"
+      replies:
+        - id: remember
+          objective: remember
+          next: t2
+          accept: ["Oui ! On jouait au foot tous les samedis.", "Oui, je me souviens ! On jouait dans la rue.", "C'est vrai ! On jouait ensemble tous les samedis.", "Ça alors ! Oui, on jouait au foot."]
+          keywords: [[jouait, souviens, vrai]]
+    - id: t2
+      by: friend
+      say: "C'est vrai ! Et tu allais à quelle école ?"
+      replies:
+        - id: school
+          objective: school
+          next: t3
+          accept: ["J'allais à l'école Jules Ferry. J'adorais la maîtresse.", "J'allais à l'école *.", "J'allais à l'école à côté de la boulangerie.", "J'allais à l'école Jules Ferry."]
+          keywords: [[allais, ecole]]
+    - id: t3
+      by: friend
+      say: "Et maintenant, qu'est-ce que tu fais ?"
+      replies:
+        - id: now
+          objective: now
+          next: t4
+          accept: ["Maintenant, je travaille dans un bureau, mais avant, j'étais serveur.", "Maintenant, je travaille dans un bureau, mais avant, j'étais serveuse.", "Je suis *.", "Maintenant, je travaille dans un bureau.", "Je suis étudiant.", "Je suis étudiante."]
+          keywords: [[travaille, suis, etais]]
+    - id: t4
+      by: friend
+      say: "On prend un café pour parler du bon vieux temps ?"
+      replies:
+        - id: coffee
+          objective: coffee
+          next: end
+          accept: ["Oui, avec plaisir !", "Bonne idée, on prend un café !", "Oui, super ! Raconte-moi tout.", "Désolé, je ne peux pas maintenant. Demain ?", "Désolée, je ne peux pas maintenant. Demain ?"]
+          keywords: [[plaisir, idee, super, oui, demain]]
+    - {id: end, by: friend, say: "Super ! Je connais un petit café juste ici.", end: true}
+- id: fr.sc.choose-phone
+  category: shopping
+  cefr: B1.1
+  unlock_level: 16
+  setting: shop
+  characters: [{id: assistant, voice: m}]
+  vocab: [fr.v.la-difference, fr.v.le-modele, fr.v.celui-ci, fr.v.plus, fr.v.moins, fr.v.meilleur]
+  grammar: [fr.g.comparatives, fr.g.superlative]
+  objectives: [difference, price, choose, decide]
+  start: t1
+  turns:
+    - id: t1
+      by: assistant
+      say: "Bonjour ! Vous cherchez un nouveau téléphone ?"
+      replies:
+        - id: difference
+          objective: difference
+          next: t2
+          accept: ["Oui. Quelle est la différence entre ces deux modèles ?", "Oui, quelle est la différence entre ces deux téléphones ?", "Oui. C'est quoi la différence entre les deux ?", "Quelle est la différence ?"]
+          keywords: [[difference]]
+    - id: t2
+      by: assistant
+      say: "Celui-ci est plus grand et l'appareil photo est meilleur."
+      replies:
+        - id: price
+          objective: price
+          next: t3
+          accept: ["Et il est plus cher ?", "Il est plus cher ?", "Il coûte combien ?", "Et c'est plus cher ?", "C'est combien ?"]
+          keywords: [[cher, combien, coute, prix]]
+    - id: t3
+      by: assistant
+      say: "Oui, cent euros de plus. Mais la batterie dure aussi longtemps."
+      replies:
+        - id: choose
+          objective: choose
+          next: t4
+          accept: ["Je préfère le moins cher. Il est aussi rapide ?", "Je préfère le moins cher.", "Le moins cher est aussi rapide ?", "Je prends le plus grand.", "Je préfère celui-ci."]
+          keywords: [[prefere, prends, moins, rapide, celui]]
+    - id: t4
+      by: assistant
+      say: "Presque. Pour un usage normal, c'est parfait."
+      replies:
+        - id: decide
+          objective: decide
+          next: end
+          accept: ["Parfait, je le prends.", "D'accord, je prends celui-ci.", "Bon, je prends le moins cher.", "J'hésite encore. Je reviens demain.", "Je vais réfléchir."]
+          keywords: [[prends, hesite, reflechir, reviens, accord]]
+    - {id: end, by: assistant, say: "Très bien. Vous pouvez payer à la caisse.", end: true}
+- id: fr.sc.plan-trip
+  category: everyday
+  cefr: B1.1
+  unlock_level: 17
+  setting: cafe
+  characters: [{id: friend, voice: m}]
+  vocab: [fr.v.on-ira, fr.v.il-fera, fr.v.on-prendra, fr.v.on-arrivera, fr.v.je-reserverai, fr.v.on-dormira]
+  grammar: [fr.g.futur-simple, fr.g.futur-irregular]
+  objectives: [where, how, sleep]
+  start: t1
+  turns:
+    - id: t1
+      by: friend
+      say: "Alors, on part où cet été ?"
+      replies:
+        - id: where
+          objective: where
+          next: t2
+          accept: ["On ira en Bretagne. Il fera moins chaud qu'au sud.", "On ira en Bretagne.", "On ira à la mer.", "On ira à la montagne.", "On ira *.", "On partira en Bretagne."]
+          keywords: [[ira, irons, partira, bretagne]]
+    - id: t2
+      by: friend
+      say: "Bonne idée ! On prendra le train ou la voiture ?"
+      replies:
+        - id: how
+          objective: how
+          next: t3
+          accept: ["Le train. On arrivera plus vite et on pourra dormir.", "On prendra le train.", "Le train, c'est plus rapide.", "On prendra la voiture.", "La voiture, c'est plus pratique.", "Le train."]
+          keywords: [[train, voiture, prendra]]
+    - id: t3
+      by: friend
+      say: "Et on dormira où ?"
+      replies:
+        - id: sleep
+          objective: sleep
+          next: end
+          accept: ["Je réserverai un petit hôtel près de la mer.", "Je réserverai un hôtel.", "On fera du camping.", "On dormira à l'hôtel.", "On louera un appartement.", "Je m'occuperai de l'hôtel."]
+          keywords: [[reserverai, hotel, camping, dormira, louera, occuperai]]
+    - {id: end, by: friend, say: "Parfait. Je t'appellerai demain pour les billets.", end: true}
+- id: fr.sc.rent-flat
+  category: everyday
+  cefr: B1.1
+  unlock_level: 18
+  setting: flat
+  characters: [{id: landlady, voice: f}]
+  vocab: [fr.v.le-loyer, fr.v.les-charges, fr.v.emmenager, fr.v.ce-serait, fr.v.la-piece-d-identite, fr.v.le-bulletin-de-salaire]
+  grammar: [fr.g.conditionnel-politeness, fr.g.hundreds]
+  objectives: [rent, visit, documents]
+  start: t1
+  turns:
+    - id: t1
+      by: landlady
+      say: "Bonjour, vous venez pour l'appartement ?"
+      replies:
+        - id: rent
+          objective: rent
+          next: t2
+          accept: ["Oui. Je voudrais savoir combien coûte le loyer.", "Oui, je voudrais savoir le prix du loyer.", "Oui. Le loyer est de combien ?", "Oui. C'est combien par mois ?", "Oui, j'aimerais savoir combien coûte le loyer."]
+          keywords: [[loyer, combien, prix]]
+    - id: t2
+      by: landlady
+      say: "Huit cents euros par mois, charges comprises."
+      replies:
+        - id: visit
+          objective: visit
+          next: t3
+          accept: ["Est-ce qu'il serait possible de le visiter aujourd'hui ?", "Je pourrais le visiter aujourd'hui ?", "Ce serait possible de le visiter ?", "Pourriez-vous me le montrer ?", "Je pourrais le voir ?"]
+          keywords: [[visiter, voir, montrer, possible]]
+    - id: t3
+      by: landlady
+      say: "Bien sûr. Vous pourriez emménager le premier mars."
+      replies:
+        - id: documents
+          objective: documents
+          next: end
+          accept: ["Ce serait parfait. Quels documents faudrait-il ?", "Parfait. Quels documents faudrait-il ?", "Il faudrait quels documents ?", "Ce serait parfait. Qu'est-ce qu'il faudrait comme documents ?", "Quels documents faut-il ?"]
+          keywords: [[documents, papiers, faudrait, faut]]
+    - {id: end, by: landlady, say: "Une pièce d'identité et vos trois derniers bulletins de salaire.", end: true}
+- id: fr.sc.post-office
+  category: everyday
+  cefr: B1.1
+  unlock_level: 19
+  setting: post office
+  characters: [{id: clerk, voice: f}]
+  vocab: [fr.v.le-colis, fr.v.un-envoi, fr.v.le-maroc, fr.v.tous-les-mois, fr.v.fragile, fr.v.les-vetements]
+  grammar: [fr.g.pronoun-y, fr.g.pronoun-en-quantity, fr.g.y-en-negative]
+  objectives: [send, often, inside]
+  start: t1
+  turns:
+    - id: t1
+      by: clerk
+      say: "Bonjour, c'est pour un envoi ?"
+      replies:
+        - id: send
+          objective: send
+          next: t2
+          accept: ["Oui, je voudrais envoyer ce colis au Maroc.", "Oui, je voudrais envoyer ce colis.", "Oui, c'est pour envoyer un colis au Maroc.", "Oui, je voudrais envoyer ce colis à *.", "Oui, un colis pour le Maroc."]
+          keywords: [[colis, envoyer]]
+    - id: t2
+      by: clerk
+      say: "Vous y envoyez souvent des colis ?"
+      replies:
+        - id: often
+          objective: often
+          next: t3
+          accept: ["Oui, j'en envoie un tous les mois à ma famille.", "Oui, j'en envoie un tous les mois.", "Non, c'est la première fois.", "Oui, j'y envoie un colis tous les mois.", "Pas souvent, j'en envoie deux par an."]
+          keywords: [[envoie, premiere, souvent, mois]]
+    - id: t3
+      by: clerk
+      say: "Il y a des objets fragiles dedans ?"
+      replies:
+        - id: inside
+          objective: inside
+          next: end
+          accept: ["Non, il n'y en a pas. Ce sont des vêtements.", "Non, il n'y en a pas.", "Non, ce sont des vêtements.", "Oui, il y en a. Faites attention, s'il vous plaît.", "Oui, il y a des verres."]
+          keywords: [[vetements, non, oui, fragile, fragiles]]
+    - {id: end, by: clerk, say: "Très bien. Ça arrivera dans cinq jours environ.", end: true}
+- id: fr.sc.talk-film
+  category: everyday
+  cefr: B1.1
+  unlock_level: 20
+  setting: cafe
+  characters: [{id: friend, voice: f}]
+  vocab: [fr.v.qui, fr.v.que, fr.v.je-pense-que, fr.v.la-fin, fr.v.c-est-vrai, fr.v.excellent]
+  grammar: [fr.g.relative-qui, fr.g.giving-opinions, fr.g.agreeing]
+  objectives: [story, opinion, react, next]
+  start: t1
+  turns:
+    - id: t1
+      by: friend
+      say: "Alors, tu as aimé le film que tu as vu hier ?"
+      replies:
+        - id: story
+          objective: story
+          next: t2
+          accept: ["Oui, c'est l'histoire d'une femme qui change de vie.", "Oui ! C'est l'histoire d'un homme qui *.", "Oui, c'est l'histoire d'une femme qui *.", "Oui, beaucoup. C'est un film qui fait réfléchir.", "Oui, ça m'a beaucoup plu."]
+          keywords: [[histoire, qui, plu, aime]]
+    - id: t2
+      by: friend
+      say: "Ah oui ? Et qu'est-ce que tu en as pensé ?"
+      replies:
+        - id: opinion
+          objective: opinion
+          next: t3
+          accept: ["Je pense que les acteurs étaient excellents, mais la fin était triste.", "Je pense que les acteurs étaient excellents.", "À mon avis, c'est un très bon film.", "Je trouve que c'est un peu long.", "J'ai trouvé la fin triste."]
+          keywords: [[pense, trouve, avis]]
+    - id: t3
+      by: friend
+      say: "Je ne suis pas d'accord, moi, j'ai trouvé la fin très belle !"
+      replies:
+        - id: react
+          objective: react
+          next: t4
+          accept: ["C'est vrai, c'est une fin qui fait réfléchir.", "C'est vrai.", "Tu as raison, elle était belle.", "Je ne suis pas d'accord, elle était triste.", "Oui, je suis d'accord avec toi."]
+          keywords: [[vrai, accord, raison]]
+    - id: t4
+      by: friend
+      say: "On ira voir le prochain film ensemble ?"
+      replies:
+        - id: next
+          objective: next
+          next: end
+          accept: ["Oui, avec plaisir !", "Bonne idée !", "Oui, on ira ensemble.", "D'accord, on y va samedi ?", "Oui, je t'appellerai."]
+          keywords: [[plaisir, idee, oui, accord]]
+    - {id: end, by: friend, say: "Super ! Je choisis le film, cette fois.", end: true}

@@ -21,6 +21,8 @@ fun instructionText(e: Exercise): String = when (e.instruction) {
     Instruction.WRITE_TRANSLATION -> stringResource(R.string.ex_write_translation)
     Instruction.LISTEN_TAP -> stringResource(R.string.ex_listen_tap)
     Instruction.FILL_BLANK -> stringResource(R.string.ex_fill_blank)
+    Instruction.CROSSWORD -> stringResource(R.string.ex_crossword)
+    Instruction.TRUE_FALSE -> stringResource(R.string.ex_true_false)
 }
 
 /** What the learner answered, as it stood on the screen. Null for matching pairs: the pair itself says it. */
@@ -29,6 +31,7 @@ fun answerText(e: Exercise, a: UserAnswer): String? = when (a) {
         is Exercise.PictureSelect -> e.options.getOrNull(a.index)?.target
         is Exercise.SelectTranslation -> e.options.getOrNull(a.index)
         is Exercise.FillBlank -> e.options.getOrNull(a.index)
+        is Exercise.TrueFalse -> null // the choice is marked on screen; the statement is the answer shown
         else -> null
     }
     is UserAnswer.Text -> a.value

@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.theme
 
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
@@ -64,12 +65,23 @@ object Radius {
     val pill = 999.dp
 }
 
-/** Motion durations in ms. All animation is skipped when reduce-motion is on. */
+/**
+ * Motion durations in ms and easings (docs/UI_MOTION_PROPOSAL.md). All animation is skipped when reduce-motion is on.
+ * QUICK: press, selection. STANDARD: exercise swap, panels, tabs. EMPHASIS: screen push and pop, unlocks. REWARD: count-ups, fills.
+ */
 object Motion {
+    const val QUICK = 120
+    const val STANDARD = 240
+    const val EMPHASIS = 360
+    const val REWARD = 700
     const val SHORT = 150
     const val MEDIUM = 250
     const val LONG = 400
     const val PULSE = 1200
+    /** Things arriving: fast start, long gentle stop. */
+    val Enter = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+    /** Things leaving: gentle start, quick end. */
+    val Exit = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
 }
 
 /** Minimum touch target and the "lip" depth of game buttons and nodes. */

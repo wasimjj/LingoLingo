@@ -1,0 +1,40 @@
+# Level 16: comparing things and places, the best, choosing a phone, more and less. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.plus, text: plus, pos: adverb, ipa: ply, syllables: [plus], stress: 0, emoji: "➕", examples: [fr.s.le-train-est-plus-rapide-que-le-bus], related: [fr.v.moins]}
+- {id: fr.v.moins, text: moins, pos: adverb, ipa: mwɛ̃, syllables: [moins], stress: 0, emoji: "➖", examples: [fr.s.le-bus-est-moins-cher-que-le-taxi], related: [fr.v.plus]}
+- {id: fr.v.rapide, text: rapide, pos: adjective, ipa: ʁa.pid, syllables: [ra, pide], stress: 1, emoji: "🚄", examples: [fr.s.le-train-est-plus-rapide-que-le-bus], related: [fr.v.lent]}
+- {id: fr.v.lent, text: lent, pos: adjective, ipa: lɑ̃, syllables: [lent], stress: 0, emoji: "🐢", feminine: lente, feminine_ipa: lɑ̃t, examples: [fr.s.le-velo-est-plus-lent-que-la-voiture], related: [fr.v.rapide]}
+- {id: fr.v.lourd, text: lourd, pos: adjective, ipa: luʁ, syllables: [lourd], stress: 0, emoji: "🏋️", feminine: lourde, feminine_ipa: luʁd, examples: [fr.s.ma-valise-est-plus-lourde-que-ton-sac], related: [fr.v.leger]}
+- {id: fr.v.leger, text: léger, pos: adjective, ipa: le.ʒe, syllables: [lé, ger], stress: 1, emoji: "🪶", feminine: légère, feminine_ipa: le.ʒɛʁ, examples: [fr.s.ce-telephone-est-aussi-leger-que-l-autre], related: [fr.v.lourd]}
+- {id: fr.v.facile, text: facile, pos: adjective, ipa: fa.sil, syllables: [fa, cile], stress: 1, emoji: "👍", examples: [fr.s.le-francais-est-plus-difficile-que-l-anglais], related: [fr.v.difficile]}
+- {id: fr.v.difficile, text: difficile, pos: adjective, ipa: di.fi.sil, syllables: [di, ffi, cile], stress: 2, emoji: "🧗", examples: [fr.s.le-francais-est-plus-difficile-que-l-anglais, fr.s.c-est-difficile-de-choisir], related: [fr.v.facile]}
+- {id: fr.v.interessant, text: intéressant, pos: adjective, ipa: ɛ̃.te.ʁɛ.sɑ̃, syllables: [in, té, re, ssant], stress: 3, emoji: "🤓", feminine: intéressante, feminine_ipa: ɛ̃.te.ʁɛ.sɑ̃t, examples: [fr.s.ce-film-est-moins-interessant-que-le-livre]}
+- {id: fr.v.confortable, text: confortable, pos: adjective, ipa: kɔ̃.fɔʁ.tabl, syllables: [con, for, table], stress: 2, emoji: "🛋️", examples: [fr.s.ce-canape-est-plus-confortable-que-le-lit]}
+- {id: fr.v.pratique, text: pratique, pos: adjective, ipa: pʁa.tik, syllables: [pra, tique], stress: 1, emoji: "🧰", examples: [fr.s.le-metro-est-plus-pratique-que-la-voiture]}
+- {id: fr.v.meilleur, text: meilleur, pos: adjective, ipa: mɛ.jœʁ, syllables: [mei, lleur], stress: 1, emoji: "🏆", feminine: meilleure, feminine_ipa: mɛ.jœʁ, examples: [fr.s.ce-restaurant-est-meilleur-que-l-autre, fr.s.c-est-le-meilleur-cafe-de-la-ville], related: [fr.v.mieux]}
+- {id: fr.v.le-plus, text: le plus, pos: expression, ipa: lə.ply, syllables: [le, plus], stress: 1, emoji: "🔝", examples: [fr.s.c-est-la-plus-belle-plage-de-france]}
+- {id: fr.v.le-moins, text: le moins, pos: expression, ipa: lə.mwɛ̃, syllables: [le, moins], stress: 1, emoji: "🔻", examples: [fr.s.c-est-le-moins-cher]}
+- {id: fr.v.pire, text: pire, pos: adjective, ipa: piʁ, syllables: [pire], stress: 0, emoji: "👎", examples: [fr.s.c-est-pire-qu-avant]}
+- {id: fr.v.la-montagne, text: la montagne, pos: noun, gender: f, plural: les montagnes, ipa: la.mɔ̃.taɲ, syllables: [la, mon, tagne], stress: 2, emoji: "⛰️", examples: [fr.s.j-aime-mieux-la-montagne-que-la-mer]}
+- {id: fr.v.le-sud, text: le sud, pos: noun, gender: m, ipa: lə.syd, syllables: [le, sud], stress: 1, emoji: "⬇️", examples: [fr.s.il-fait-plus-chaud-dans-le-sud], related: [fr.v.le-nord]}
+- {id: fr.v.le-nord, text: le nord, pos: noun, gender: m, ipa: lə.nɔʁ, syllables: [le, nord], stress: 1, emoji: "⬆️", examples: [fr.s.il-pleut-plus-dans-le-nord], related: [fr.v.le-sud]}
+- {id: fr.v.l-air, text: l'air, pos: noun, gender: m, ipa: lɛʁ, syllables: [l'air], stress: 0, emoji: "🌬️", examples: [fr.s.a-la-campagne-l-air-est-moins-pollue]}
+- {id: fr.v.pollue, text: pollué, pos: adjective, ipa: pɔ.lɥe, syllables: [po, llué], stress: 1, emoji: "🏭", feminine: polluée, feminine_ipa: pɔ.lɥe, examples: [fr.s.a-la-campagne-l-air-est-moins-pollue]}
+- {id: fr.v.le-modele, text: le modèle, pos: noun, gender: m, plural: les modèles, ipa: lə.mɔ.dɛl, syllables: [le, mo, dèle], stress: 2, emoji: "📱", examples: [fr.s.quelle-est-la-difference-entre-ces-deux-modeles]}
+- {id: fr.v.la-difference, text: la différence, pos: noun, gender: f, plural: les différences, ipa: la.di.fe.ʁɑ̃s, syllables: [la, di, ffé, rence], stress: 3, emoji: "⚖️", examples: [fr.s.quelle-est-la-difference-entre-ces-deux-modeles]}
+- {id: fr.v.l-appareil-photo, text: l'appareil photo, pos: noun, gender: m, plural: les appareils photo, ipa: la.pa.ʁɛj.fo.to, syllables: [l'a, ppa, reil, pho, to], stress: 4, emoji: "📷", examples: [fr.s.l-appareil-photo-est-meilleur]}
+- {id: fr.v.la-batterie, text: la batterie, pos: noun, gender: f, plural: les batteries, ipa: la.ba.tʁi, syllables: [la, ba, ttrie], stress: 2, emoji: "🔋", examples: [fr.s.la-batterie-dure-aussi-longtemps]}
+- {id: fr.v.durer, text: durer, pos: verb, ipa: dy.ʁe, syllables: [du, rer], stress: 1, emoji: "⏳", examples: [fr.s.la-batterie-dure-aussi-longtemps]}
+- {id: fr.v.celui-ci, text: celui-ci, pos: pronoun, ipa: sə.lɥi.si, syllables: [ce, lui, ci], stress: 2, emoji: "👉", examples: [fr.s.celui-ci-est-plus-grand], related: [fr.v.celle-ci]}
+- {id: fr.v.celle-ci, text: celle-ci, pos: pronoun, ipa: sɛl.si, syllables: [celle, ci], stress: 1, emoji: "👉", examples: [fr.s.je-prends-celle-ci], related: [fr.v.celui-ci]}
+- {id: fr.v.cent, text: cent, pos: number, ipa: sɑ̃, syllables: [cent], stress: 0, emoji: "💯", examples: [fr.s.oui-cent-euros-de-plus]}
+- {id: fr.v.entre, text: entre, pos: preposition, ipa: ɑ̃tʁ, syllables: [entre], stress: 0, examples: [fr.s.quelle-est-la-difference-entre-ces-deux-modeles, fr.s.j-hesite-entre-les-deux]}
+- {id: fr.v.parfait, text: parfait, pos: adjective, ipa: paʁ.fɛ, syllables: [par, fait], stress: 1, emoji: "💯", feminine: parfaite, feminine_ipa: paʁ.fɛt, examples: [fr.s.pour-un-usage-normal-c-est-parfait]}
+- {id: fr.v.de-plus, text: de plus, pos: expression, ipa: də.plys, syllables: [de, plus], stress: 1, examples: [fr.s.oui-cent-euros-de-plus]}
+- {id: fr.v.autant-de, text: autant de, pos: expression, ipa: o.tɑ̃.də, syllables: [au, tant, de], stress: 1, emoji: "⚖️", examples: [fr.s.il-y-a-autant-de-place-ici]}
+- {id: fr.v.le-temps, text: le temps, pos: noun, gender: m, ipa: lə.tɑ̃, syllables: [le, temps], stress: 1, emoji: "⌛", examples: [fr.s.j-ai-moins-de-temps-qu-avant], note: "Also the weather."}
+- {id: fr.v.la-place, text: la place, pos: noun, gender: f, plural: les places, ipa: la.plas, syllables: [la, place], stress: 1, emoji: "📐", examples: [fr.s.il-y-a-autant-de-place-ici]}
+- {id: fr.v.les-transports, text: les transports, pos: noun, gender: m, ipa: le.tʁɑ̃s.pɔʁ, syllables: [les, trans, ports], stress: 2, emoji: "🚌", examples: [fr.s.en-ville-il-y-a-plus-de-transports]}
+- {id: fr.v.choisir, text: choisir, pos: verb, ipa: ʃwa.ziʁ, syllables: [choi, sir], stress: 1, emoji: "🤔", examples: [fr.s.c-est-difficile-de-choisir], related: [fr.v.le-choix]}
+- {id: fr.v.le-choix, text: le choix, pos: noun, gender: m, ipa: lə.ʃwa, syllables: [le, choix], stress: 1, emoji: "🗳️", examples: [fr.s.il-y-a-plus-de-choix-ici], related: [fr.v.choisir]}
+- {id: fr.v.la-qualite, text: la qualité, pos: noun, gender: f, plural: les qualités, ipa: la.ka.li.te, syllables: [la, qua, li, té], stress: 3, emoji: "⭐", examples: [fr.s.la-qualite-est-meilleure]}
+- {id: fr.v.hesiter, text: hésiter, pos: verb, ipa: e.zi.te, syllables: [hé, si, ter], stress: 2, emoji: "🤷", examples: [fr.s.j-hesite-entre-les-deux]}

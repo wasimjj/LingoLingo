@@ -1,0 +1,5 @@
+# Level 35: How it's made. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.passive", cefr: "B2.1", examples: ["fr.s.ces-voitures-sont-fabriquees-en-france", "fr.s.le-pont-a-ete-construit-il-y-a-cent-ans", "fr.s.cette-maison-a-ete-construite-par-mon-grand-pere"]}
+- {id: "fr.g.passive-tenses", cefr: "B2.1", examples: ["fr.s.le-suspect-a-ete-arrete-hier-soir", "fr.s.le-nouveau-musee-sera-inaugure-en-mai", "fr.s.la-route-sera-fermee-pendant-deux-jours"]}
+- {id: "fr.g.se-faire", cefr: "B2.1", examples: ["fr.s.je-me-suis-fait-couper-les-cheveux", "fr.s.elle-se-fait-aider-par-sa-soeur", "fr.s.je-vais-chez-le-coiffeur-demain"]}
+- {id: "fr.g.processes", cefr: "B2.1", examples: ["fr.s.il-suffit-de-brancher-l-appareil", "fr.s.lis-le-mode-d-emploi-avant-de-commencer", "fr.s.il-suffit-d-appuyer-sur-ce-bouton"]}

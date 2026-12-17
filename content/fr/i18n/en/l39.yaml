@@ -1,0 +1,150 @@
+# English overlay for level 39. Drafted by AI: not yet reviewed.
+fr.l39:
+  title: "Formal and informal"
+  description: "Link ideas like a written text, turn verbs into nouns, recognise everyday slang and write formal requests."
+  goals:
+    - {id: g1, review: draft_ai, text: "Link ideas with formal connectors (cependant, en revanche, par conséquent)"}
+    - {id: g2, review: draft_ai, text: "Turn actions into nouns, as news and reports do"}
+    - {id: g3, review: draft_ai, text: "Recognise informal words and write a formal request or complaint"}
+fr.l39.u1:
+  title: "However…"
+  description: "Formal connectors."
+  tip: "Spoken: mais, alors, donc. Written: cependant, en revanche, par conséquent, néanmoins."
+  goals:
+    - {id: g1, review: draft_ai, text: "Contrast two facts in writing"}
+    - {id: g2, review: draft_ai, text: "Give a consequence in writing"}
+fr.l39.u1.k1: {title: "On the other hand"}
+fr.l39.u1.k2: {title: "Indeed"}
+fr.l39.u1.k3: {title: "Listen: the report"}
+fr.l39.u1.k4: {title: "Checkpoint"}
+fr.l39.u2:
+  title: "The rise in prices"
+  description: "Nouns from verbs, as in the news."
+  tip: "augmenter → l'augmentation, fermer → la fermeture, arriver → l'arrivée. Most -tion nouns are feminine."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand headlines with nouns"}
+    - {id: g2, review: draft_ai, text: "Say what is planned or has happened in a news style"}
+fr.l39.u2.k1: {title: "The closure"}
+fr.l39.u2.k2: {title: "The opening"}
+fr.l39.u2.k3: {title: "Read the headlines"}
+fr.l39.u2.k4: {title: "Checkpoint"}
+fr.l39.u3:
+  title: "My car's broken down again"
+  description: "Everyday informal French."
+  tip: "Informal words are fine with friends, never in a formal email: le boulot = le travail, la bagnole = la voiture, le fric = l'argent."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand informal words"}
+    - {id: g2, review: draft_ai, text: "Know which word to use with whom"}
+fr.l39.u3.k1: {title: "Work"}
+fr.l39.u3.k2: {title: "Money and cars"}
+fr.l39.u3.k3: {title: "Review"}
+fr.l39.u3.k4: {title: "Checkpoint"}
+fr.l39.u4:
+  title: "I would be grateful…"
+  description: "Formal requests and complaints."
+  tip: "Je vous serais reconnaissant de… = I would be grateful if you… Je me permets de… = I am taking the liberty of…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Make a formal request"}
+    - {id: g2, review: draft_ai, text: "Write a formal complaint"}
+fr.l39.u4.k1: {title: "Grateful"}
+fr.l39.u4.k2: {title: "A complaint"}
+fr.l39.u4.k3: {title: "Write a formal request"}
+fr.l39.u4.k4: {title: "Checkpoint"}
+
+fr.s.le-projet-est-interessant-cependant-il-coute-trop-cher: {tr: "The project is interesting. However, it costs too much."}
+fr.s.le-nord-est-pluvieux-en-revanche-le-sud-est-ensoleille: {tr: "The north is rainy. The south, on the other hand, is sunny."}
+fr.s.le-train-est-annule-par-consequent-la-reunion-est-reportee: {tr: "The train is cancelled. Consequently, the meeting is postponed."}
+fr.s.d-ailleurs-je-ne-suis-pas-le-seul-a-le-penser: {tr: "Besides, I'm not the only one who thinks so."}
+fr.s.c-est-difficile-neanmoins-c-est-possible: {tr: "It's difficult, but it's possible nevertheless."}
+fr.s.en-effet-les-chiffres-sont-bons: {tr: "Indeed, the figures are good."}
+fr.s.l-augmentation-des-prix-inquiete-les-gens: {tr: "The rise in prices worries people."}
+fr.s.on-annonce-la-fermeture-de-l-usine: {tr: "The closure of the factory has been announced."}
+fr.s.la-baisse-du-chomage-continue: {tr: "The fall in unemployment continues."}
+fr.s.l-ouverture-du-magasin-est-prevue-lundi: {tr: "The shop is due to open on Monday."}
+fr.s.apres-l-arrivee-du-ministre-la-reunion-a-commence: {tr: "After the minister arrived, the meeting began."}
+fr.s.la-construction-du-pont-a-dure-trois-ans: {tr: "Building the bridge took three years."}
+fr.s.j-ai-trop-de-boulot-cette-semaine: {tr: "I've got too much work this week."}
+fr.s.il-bosse-dans-un-restaurant: {tr: "He works in a restaurant."}
+fr.s.c-est-un-mec-super-sympa: {tr: "He's a really nice guy."}
+fr.s.ma-bagnole-est-encore-en-panne: {tr: "My car's broken down again!"}
+fr.s.je-n-ai-plus-de-fric: {tr: "I've got no money left."}
+fr.s.je-suis-creve-je-vais-me-coucher: {tr: "I'm shattered, I'm going to bed."}
+fr.s.je-vous-serais-reconnaissant-de-me-repondre-rapidement: {tr: "I would be grateful if you could reply quickly."}
+fr.s.je-me-permets-de-vous-contacter: {tr: "I am writing to you.", alt: ["I am taking the liberty of contacting you."]}
+fr.s.dans-l-attente-de-votre-reponse-cordialement: {tr: "I look forward to your reply. Kind regards."}
+fr.s.je-souhaite-faire-une-reclamation: {tr: "I would like to make a complaint."}
+fr.s.suite-a-notre-conversation-je-vous-envoie-le-dossier: {tr: "Following our conversation, I'm sending you the file."}
+fr.s.ma-demande-concerne-la-facture-de-mars: {tr: "My request is about the March invoice."}
+fr.g.formal-connectors:
+  title: "Linking words for writing"
+  summary: "Cependant… En revanche… Par conséquent…"
+  body: |
+    | Spoken | Written | |
+    |---|---|---|
+    | mais | **cependant, néanmoins** | however, nevertheless |
+    | par contre | **en revanche** | on the other hand |
+    | donc, alors | **par conséquent** | consequently |
+    | et puis | **d'ailleurs** | besides |
+    | oui, c'est vrai | **en effet** | indeed |
+fr.v.cependant: {gloss: ["however"]}
+fr.v.en-revanche: {gloss: ["on the other hand", "however"]}
+fr.v.par-consequent: {gloss: ["consequently", "as a result"]}
+fr.v.d-ailleurs: {gloss: ["besides", "moreover", "by the way"]}
+fr.v.neanmoins: {gloss: ["nevertheless", "even so"]}
+fr.v.en-effet: {gloss: ["indeed", "in fact"]}
+fr.g.nominalisation:
+  title: "Turning verbs into nouns"
+  summary: "L'augmentation des prix… La fermeture de l'usine…"
+  body: |
+    News and reports often use a **noun** instead of a verb:
+
+    | verb | noun |
+    |---|---|
+    | augmenter | **l'augmentation** (f) |
+    | baisser | **la baisse** |
+    | fermer / ouvrir | **la fermeture / l'ouverture** |
+    | arriver | **l'arrivée** |
+    | construire | **la construction** |
+
+    *Les prix augmentent.* → ***L'augmentation** des prix.*
+fr.v.l-augmentation: {gloss: ["the rise", "the increase"]}
+fr.v.la-baisse: {gloss: ["the fall", "the drop"]}
+fr.v.la-fermeture: {gloss: ["the closure", "the closing"]}
+fr.v.l-ouverture: {gloss: ["the opening"]}
+fr.v.l-arrivee: {gloss: ["the arrival"]}
+fr.v.la-construction: {gloss: ["the building", "the construction"]}
+fr.g.registers:
+  title: "Informal and formal words"
+  summary: "le boulot = le travail, bosser = travailler, crevé = très fatigué"
+  body: |
+    | Informal | Neutral |
+    |---|---|
+    | le **boulot** | le travail |
+    | **bosser** | travailler |
+    | un **mec** | un homme, un garçon |
+    | la **bagnole** | la voiture |
+    | le **fric** | l'argent |
+    | **crevé** | très fatigué |
+
+    Learn to understand them; use them only with friends.
+fr.v.le-boulot: {gloss: ["job", "work"]}
+fr.v.bosser: {gloss: ["to work"]}
+fr.v.le-mec: {gloss: ["guy", "bloke"]}
+fr.v.la-bagnole: {gloss: ["car"]}
+fr.v.le-fric: {gloss: ["money", "cash"]}
+fr.v.creve: {gloss: ["exhausted", "shattered"]}
+fr.g.formal-requests:
+  title: "Formal requests"
+  summary: "Je vous serais reconnaissant de me répondre rapidement."
+  body: |
+    - **Je me permets de** vous contacter… — I am writing to you… (polite opening)
+    - **Suite à** notre conversation, … — Following our conversation, …
+    - **Je souhaite faire une réclamation.** — I would like to make a complaint.
+    - **Je vous serais reconnaissant(e) de** + infinitive — I would be grateful if you could…
+    - **Dans l'attente de votre réponse**, … — I look forward to your reply.
+fr.v.reconnaissant: {gloss: ["grateful"]}
+fr.v.se-permettre: {gloss: ["to take the liberty of", "to allow yourself"]}
+fr.v.l-attente: {gloss: ["the wait", "waiting"], note: "dans l'attente de = looking forward to"}
+fr.v.la-reclamation: {gloss: ["the complaint", "the claim"]}
+fr.v.suite-a: {gloss: ["following"]}
+fr.v.concerner: {gloss: ["to concern", "to be about"]}

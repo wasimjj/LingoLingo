@@ -1,0 +1,43 @@
+# Traductions françaises du vocabulaire du niveau 1. La première traduction est la principale. Rédigé par IA : pas encore relu.
+en.v.hello: {gloss: [bonjour, salut], usage: "Toute la journée, avec tout le monde."}
+en.v.hi: {gloss: [salut, coucou], usage: "Familier, mais très courant : on peut le dire à un vendeur ou à un collègue."}
+en.v.good-morning: {gloss: [bonjour], usage: "Le matin seulement, jusqu'à midi environ."}
+en.v.good-evening: {gloss: [bonsoir], usage: "Pour saluer en arrivant le soir. Pour dire au revoir le soir, on dit plutôt good night."}
+en.v.goodbye: {gloss: [au revoir], usage: "Entre amis, on dit souvent bye."}
+en.v.see-you-soon: {gloss: [à bientôt, à plus tard]}
+en.v.have-a-nice-day: {gloss: [bonne journée], usage: "Très courant en quittant un magasin ou à la fin d'un appel."}
+en.v.thank-you: {gloss: [merci]}
+en.v.thanks: {gloss: [merci], usage: "Un peu plus familier que thank you."}
+en.v.thank-you-very-much: {gloss: [merci beaucoup]}
+en.v.please: {gloss: [s'il vous plaît, s'il te plaît], usage: "Un seul mot pour les deux. Il se place au début ou à la fin de la phrase."}
+en.v.you-re-welcome: {gloss: [de rien, je vous en prie], usage: "Réponse à thank you. You're est la forme courte de you are."}
+en.v.sorry: {gloss: [pardon, désolé], usage: "Pour s'excuser, ou pour demander de répéter (Sorry?)."}
+en.v.excuse-me: {gloss: [excusez-moi, pardon], usage: "Pour attirer l'attention de quelqu'un ou pour passer."}
+en.v.yes: {gloss: [oui]}
+en.v.no: {gloss: ["non"]}
+en.v.mr: {gloss: [monsieur], usage: "Toujours suivi du nom de famille : Mr. Brown. Seul, on dit sir."}
+en.v.mrs: {gloss: [madame], usage: "Toujours suivi du nom de famille : Mrs. Smith. Seul, on dit ma'am."}
+en.v.my-name-is: {gloss: [je m'appelle], note: "Mot à mot : « mon nom est »."}
+en.v.nice-to-meet-you: {gloss: [enchanté, ravi de vous rencontrer], usage: "Une seule forme, pour un homme comme pour une femme."}
+en.v.first-name: {gloss: [le prénom]}
+en.v.last-name: {gloss: [le nom de famille], usage: "On dit aussi surname, surtout au Royaume-Uni."}
+en.v.i-am: {gloss: [je suis], usage: "À l'oral, presque toujours I'm."}
+en.v.you-are: {gloss: [tu es, vous êtes], usage: "À l'oral, souvent you're."}
+en.v.and: {gloss: [et]}
+en.v.too: {gloss: [aussi], usage: "Se place en fin de phrase : Me too. = Moi aussi."}
+en.v.a-friend: {gloss: [un ami, une amie], usage: "Le même mot pour un homme et une femme."}
+en.v.how-are-you: {gloss: [comment ça va, comment allez-vous], usage: "Souvent une simple salutation : on répond Fine, thanks."}
+en.v.fine: {gloss: [bien, ça va]}
+en.v.very-well: {gloss: [très bien]}
+en.v.not-bad: {gloss: [pas mal]}
+en.v.bad: {gloss: [mauvais, mal]}
+en.v.tired: {gloss: [fatigué, fatiguée]}
+en.v.i-don-t-understand: {gloss: [je ne comprends pas]}
+en.v.repeat: {gloss: [répéter, répétez]}
+en.v.slowly: {gloss: [lentement]}
+en.v.ok: {gloss: [d'accord, OK]}
+en.v.i-speak: {gloss: [je parle]}
+en.v.a-little: {gloss: [un peu]}
+en.v.english: {gloss: [l'anglais], usage: "Les noms de langues prennent une majuscule en anglais."}
+en.v.french: {gloss: [le français], usage: "Majuscule en anglais : French."}
+en.v.german: {gloss: [l'allemand], usage: "Majuscule en anglais : German."}

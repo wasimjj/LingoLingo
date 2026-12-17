@@ -1,0 +1,37 @@
+# Level 14: the bank, documents, doing things online, the town hall. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.un-compte, text: un compte, pos: noun, gender: m, plural: des comptes, ipa: œ̃.kɔ̃t, syllables: [un, compte], stress: 1, emoji: "🏦", examples: [fr.s.je-voudrais-ouvrir-un-compte]}
+- {id: fr.v.l-argent, text: l'argent, pos: noun, gender: m, ipa: laʁ.ʒɑ̃, syllables: [l'ar, gent], stress: 1, emoji: "💶", examples: [fr.s.je-voudrais-retirer-de-l-argent, fr.s.je-n-ai-pas-assez-d-argent]}
+- {id: fr.v.retirer, text: retirer, pos: verb, ipa: ʁə.ti.ʁe, syllables: [re, ti, rer], stress: 2, emoji: "🏧", examples: [fr.s.je-voudrais-retirer-de-l-argent]}
+- {id: fr.v.le-distributeur, text: le distributeur, pos: noun, gender: m, plural: les distributeurs, ipa: lə.dis.tʁi.by.tœʁ, syllables: [le, dis, tri, bu, teur], stress: 4, emoji: "🏧", examples: [fr.s.le-distributeur-ne-marche-pas]}
+- {id: fr.v.un-virement, text: un virement, pos: noun, gender: m, plural: des virements, ipa: œ̃.viʁ.mɑ̃, syllables: [un, vire, ment], stress: 2, emoji: "💸", examples: [fr.s.je-dois-faire-un-virement]}
+- {id: fr.v.assez, text: assez, pos: adverb, ipa: a.se, syllables: [a, ssez], stress: 1, examples: [fr.s.je-n-ai-pas-assez-d-argent]}
+- {id: fr.v.gratuit, text: gratuit, pos: adjective, ipa: ɡʁa.tɥi, syllables: [gra, tuit], stress: 1, emoji: "🆓", feminine: gratuite, feminine_ipa: ɡʁa.tɥit, examples: [fr.s.c-est-gratuit], related: [fr.v.payant]}
+- {id: fr.v.payant, text: payant, pos: adjective, ipa: pɛ.jɑ̃, syllables: [pa, yant], stress: 1, emoji: "💳", feminine: payante, feminine_ipa: pɛ.jɑ̃t, examples: [fr.s.c-est-payant], related: [fr.v.gratuit]}
+- {id: fr.v.les-frais, text: les frais, pos: noun, gender: m, ipa: le.fʁɛ, syllables: [les, frais], stress: 1, emoji: "🧾", examples: [fr.s.il-y-a-des-frais]}
+- {id: fr.v.par-mois, text: par mois, pos: expression, ipa: paʁ.mwa, syllables: [par, mois], stress: 1, emoji: "📅", examples: [fr.s.la-carte-coute-deux-euros-par-mois], related: [fr.v.par-jour]}
+- {id: fr.v.une-piece-d-identite, text: une pièce d'identité, pos: noun, gender: f, plural: des pièces d'identité, ipa: yn.pjɛs.di.dɑ̃.ti.te, syllables: [une, pièce, d'i, den, ti, té], stress: 5, emoji: "🪪", examples: [fr.s.vous-avez-une-piece-d-identite]}
+- {id: fr.v.un-justificatif-de-domicile, text: un justificatif de domicile, pos: noun, gender: m, plural: des justificatifs de domicile, ipa: œ̃.ʒys.ti.fi.ka.tif.də.dɔ.mi.sil, syllables: [un, jus, ti, fi, ca, tif, de, do, mi, cile], stress: 9, emoji: "🏠", examples: [fr.s.il-faut-un-justificatif-de-domicile]}
+- {id: fr.v.une-facture, text: une facture, pos: noun, gender: f, plural: des factures, ipa: yn.fak.tyʁ, syllables: [une, fac, ture], stress: 2, emoji: "🧾", examples: [fr.s.voici-une-facture-d-electricite]}
+- {id: fr.v.le-formulaire, text: le formulaire, pos: noun, gender: m, plural: les formulaires, ipa: lə.fɔʁ.my.lɛʁ, syllables: [le, for, mu, laire], stress: 3, emoji: "📋", examples: [fr.s.vous-pouvez-remplir-ce-formulaire]}
+- {id: fr.v.remplir, text: remplir, pos: verb, ipa: ʁɑ̃.pliʁ, syllables: [rem, plir], stress: 1, emoji: "✏️", examples: [fr.s.vous-pouvez-remplir-ce-formulaire]}
+- {id: fr.v.le-contrat, text: le contrat, pos: noun, gender: m, plural: les contrats, ipa: lə.kɔ̃.tʁa, syllables: [le, con, trat], stress: 2, emoji: "📃", examples: [fr.s.vous-avez-une-copie-du-contrat]}
+- {id: fr.v.le-bail, text: le bail, pos: noun, gender: m, plural: les baux, ipa: lə.baj, syllables: [le, bail], stress: 1, emoji: "🏠", examples: [fr.s.j-ai-mon-bail-a-la-maison]}
+- {id: fr.v.une-copie, text: une copie, pos: noun, gender: f, plural: des copies, ipa: yn.kɔ.pi, syllables: [une, co, pie], stress: 2, emoji: "📑", examples: [fr.s.vous-avez-une-copie-du-contrat]}
+- {id: fr.v.plus-tard, text: plus tard, pos: expression, ipa: ply.taʁ, syllables: [plus, tard], stress: 1, emoji: "⏰", examples: [fr.s.vous-pouvez-l-envoyer-plus-tard], related: [fr.v.a-plus-tard]}
+- {id: fr.v.une-application, text: une application, pos: noun, gender: f, plural: des applications, ipa: y.na.pli.ka.sjɔ̃, syllables: [une, a, ppli, ca, tion], stress: 4, emoji: "📱", examples: [fr.s.il-y-a-une-application, fr.s.telechargez-l-application]}
+- {id: fr.v.en-ligne, text: en ligne, pos: expression, ipa: ɑ̃.liɲ, syllables: [en, ligne], stress: 1, emoji: "🌐", examples: [fr.s.on-peut-tout-faire-en-ligne]}
+- {id: fr.v.le-site, text: le site, pos: noun, gender: m, plural: les sites, ipa: lə.sit, syllables: [le, site], stress: 1, emoji: "💻", examples: [fr.s.je-me-suis-inscrit-sur-le-site]}
+- {id: fr.v.telecharger, text: télécharger, pos: verb, ipa: te.le.ʃaʁ.ʒe, syllables: [té, lé, char, ger], stress: 3, emoji: "⬇️", examples: [fr.s.telechargez-l-application]}
+- {id: fr.v.s-inscrire, text: s'inscrire, pos: verb, ipa: sɛ̃s.kʁiʁ, syllables: [s'ins, crire], stress: 1, emoji: "📝", examples: [fr.s.je-me-suis-inscrit-sur-le-site]}
+- {id: fr.v.creer, text: créer, pos: verb, ipa: kʁe.e, syllables: [cré, er], stress: 1, emoji: "➕", examples: [fr.s.j-ai-cree-un-compte]}
+- {id: fr.v.l-identifiant, text: l'identifiant, pos: noun, gender: m, plural: les identifiants, ipa: li.dɑ̃.ti.fjɑ̃, syllables: [l'i, den, ti, fiant], stress: 3, emoji: "👤", examples: [fr.s.quel-est-votre-identifiant]}
+- {id: fr.v.valider, text: valider, pos: verb, ipa: va.li.de, syllables: [va, li, der], stress: 2, emoji: "✅", examples: [fr.s.il-faut-valider-le-paiement]}
+- {id: fr.v.le-courrier, text: le courrier, pos: noun, gender: m, ipa: lə.ku.ʁje, syllables: [le, cou, rrier], stress: 2, emoji: "✉️", examples: [fr.s.la-carte-arrive-par-courrier]}
+- {id: fr.v.la-mairie, text: la mairie, pos: noun, gender: f, plural: les mairies, ipa: la.mɛ.ʁi, syllables: [la, mai, rie], stress: 2, emoji: "🏛️", examples: [fr.s.il-faut-prendre-rendez-vous-a-la-mairie]}
+- {id: fr.v.le-guichet, text: le guichet, pos: noun, gender: m, plural: les guichets, ipa: lə.ɡi.ʃɛ, syllables: [le, gui, chet], stress: 2, emoji: "🪟", examples: [fr.s.allez-au-guichet-numero-trois]}
+- {id: fr.v.faire-la-queue, text: faire la queue, pos: expression, ipa: fɛʁ.la.kø, syllables: [faire, la, queue], stress: 2, emoji: "🧍", examples: [fr.s.il-faut-faire-la-queue]}
+- {id: fr.v.le-dossier, text: le dossier, pos: noun, gender: m, plural: les dossiers, ipa: lə.dɔ.sje, syllables: [le, do, ssier], stress: 2, emoji: "🗂️", examples: [fr.s.mon-dossier-est-complet]}
+- {id: fr.v.la-date-de-naissance, text: la date de naissance, pos: noun, gender: f, ipa: la.dat.də.nɛ.sɑ̃s, syllables: [la, date, de, nai, ssance], stress: 4, emoji: "🎂", examples: [fr.s.quelle-est-votre-date-de-naissance]}
+- {id: fr.v.la-nationalite, text: la nationalité, pos: noun, gender: f, plural: les nationalités, ipa: la.na.sjɔ.na.li.te, syllables: [la, na, tio, na, li, té], stress: 5, emoji: "🌍", examples: [fr.s.quelle-est-votre-nationalite]}
+- {id: fr.v.marie, text: marié, pos: adjective, ipa: ma.ʁje, syllables: [ma, rié], stress: 1, emoji: "💍", feminine: mariée, feminine_ipa: ma.ʁje, examples: [fr.s.je-suis-marie]}
+- {id: fr.v.celibataire, text: célibataire, pos: adjective, ipa: se.li.ba.tɛʁ, syllables: [cé, li, ba, taire], stress: 3, emoji: "🙂", examples: [fr.s.je-suis-celibataire]}

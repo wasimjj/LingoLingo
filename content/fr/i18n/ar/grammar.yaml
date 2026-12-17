@@ -1,0 +1,52 @@
+# Arabic grammar explanations for level 1 (Markdown in `body`). Drafted by AI, not yet reviewed by a native speaker.
+fr.g.tu-vous:
+  title: Tu أم vous؟
+  summary: 'طريقتان لقول "أنت".'
+  body: |
+    في الفرنسية كلمتان لـ **أنت**:
+
+    - **tu**: شخص واحد تعرفه جيدًا (الأصدقاء، العائلة، الأطفال، زملاء الدراسة).
+    - **vous**: شخص واحد لا تعرفه جيدًا (البائع، الطبيب، شخص غريب أكبر سنًا)، **أو** عدة أشخاص، مثل "حضرتك" و"أنتم".
+
+    كثير من الكلمات اليومية تتغير معها:
+
+    | مع **tu** | مع **vous** |
+    |---|---|
+    | s'il **te** plaît | s'il **vous** plaît |
+    | tu es | vous êtes |
+    | Comment tu t'appelles ? | Comment vous appelez-vous ? |
+
+    إذا ترددت فاستخدم **vous**. سيخبرك الناس إن كانوا يفضلون **tu** ("On se tutoie ?").
+fr.g.etre-singular:
+  title: "أنا، أنت: être"
+  summary: الفعل être (يكون) مع je وtu وvous.
+  body: |
+    **Être** يعني *يكون*. هو فعل شاذ، فاحفظ هذه الصيغ:
+
+    | | |
+    |---|---|
+    | je **suis** | أنا |
+    | tu **es** | أنتَ / أنتِ |
+    | vous **êtes** | حضرتك / أنتم |
+
+    في **vous êtes** يُنطق حرف *s* الأخير في *vous* مثل **z** قبل الحرف المتحرك: *ڤو-زِيت*. هذا الوصل يسمى **liaison**.
+fr.g.questions-intonation:
+  title: أسئلة نعم/لا
+  summary: ارفع صوتك في آخر الجملة.
+  body: |
+    أبسط طريقة لطرح سؤال في الفرنسية المحكية أن تقول جملة عادية و**ترفع صوتك في آخرها**:
+
+    - Vous parlez anglais. → *تتكلم الإنجليزية.*
+    - Vous parlez anglais ? ↗ → *هل تتكلم الإنجليزية؟*
+
+    في الكتابة تضع الفرنسية **مسافة قبل ? و!**: *Ça va ?*
+fr.g.ne-pas:
+  title: "النفي: ne … pas"
+  summary: ضع ne وpas حول الفعل.
+  body: |
+    لجعل الجملة منفية، ضع **ne** قبل الفعل و**pas** بعده:
+
+    - Je comprends. → *أفهم.*
+    - Je **ne** comprends **pas**. → *لا أفهم.*
+
+    قبل حرف متحرك تصبح *ne* **n'**: je **n'**aime **pas** (لا أحب). في الكلام السريع يحذف الناس *ne* غالبًا: *je comprends pas*.

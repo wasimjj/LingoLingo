@@ -1,0 +1,140 @@
+# English overlay for level 28. Drafted by AI: not yet reviewed.
+fr.l28:
+  title: "Learning"
+  description: "Say how you learn, what you do before and after, talk about studies and keep yourself motivated."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how you do something with en + -ant"}
+    - {id: g2, review: draft_ai, text: "Put actions in order with avant de and après avoir"}
+    - {id: g3, review: draft_ai, text: "Talk about your studies, your level and your progress"}
+fr.l28.u1:
+  title: "By listening"
+  description: "The gérondif, en + -ant."
+  tip: "en + -ant = by doing / while doing: en écoutant, en parlant. Take the nous form, drop -ons, add -ant: nous faisons → en faisant."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how you learn"}
+    - {id: g2, review: draft_ai, text: "Say what you do at the same time"}
+fr.l28.u1.k1: {title: "Podcasts"}
+fr.l28.u1.k2: {title: "My method"}
+fr.l28.u1.k3: {title: "Listen: how do they learn?"}
+fr.l28.u1.k4: {title: "Checkpoint"}
+fr.l28.u2:
+  title: "Before and after"
+  description: "avant de + infinitive, après avoir + past participle."
+  tip: "avant de + infinitive: avant de dormir. après avoir / après être + past participle: après avoir fini, après être rentré."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you do before something"}
+    - {id: g2, review: draft_ai, text: "Say what you did after something"}
+fr.l28.u2.k1: {title: "Before the exam"}
+fr.l28.u2.k2: {title: "After my studies"}
+fr.l28.u2.k3: {title: "What do you do before?"}
+fr.l28.u2.k4: {title: "Checkpoint"}
+fr.l28.u3:
+  title: "At university"
+  description: "Studies, classes and marks, and starting or stopping something."
+  tip: "se mettre à + verb = to start doing. continuer à = to keep doing. arrêter de = to stop doing."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about your classes and marks"}
+    - {id: g2, review: draft_ai, text: "Say what you started or keep doing"}
+fr.l28.u3.k1: {title: "Classes"}
+fr.l28.u3.k2: {title: "Good marks"}
+fr.l28.u3.k3: {title: "Review"}
+fr.l28.u3.k4: {title: "Checkpoint"}
+fr.l28.u4:
+  title: "The more you practise…"
+  description: "Progress, level, mistakes and motivation."
+  tip: "Plus…, plus… = the more…, the more… Moins…, mieux… = the less…, the better…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about your level and progress"}
+    - {id: g2, review: draft_ai, text: "Encourage someone who makes mistakes"}
+fr.l28.u4.k1: {title: "Progress"}
+fr.l28.u4.k2: {title: "It's not serious"}
+fr.l28.u4.k3: {title: "Encourage a friend"}
+fr.l28.u4.k4: {title: "Checkpoint"}
+
+fr.s.j-apprends-le-francais-en-ecoutant-des-podcasts: {tr: "I learn French by listening to podcasts."}
+fr.s.on-progresse-vite-en-parlant-tous-les-jours: {tr: "You improve quickly by speaking every day."}
+fr.s.il-a-perdu-son-accent-en-vivant-a-paris: {tr: "He lost his accent by living in Paris."}
+fr.s.je-memorise-le-vocabulaire-en-faisant-des-fiches: {tr: "I memorise vocabulary by making flashcards."}
+fr.s.quelle-est-ta-methode: {tr: "What's your method?"}
+fr.s.ne-lis-pas-en-mangeant: {tr: "Don't read while you eat!"}
+fr.s.je-revise-toujours-avant-de-dormir: {tr: "I always revise before going to sleep."}
+fr.s.relis-ton-texte-avant-de-l-envoyer: {tr: "Read your text again before you send it."}
+fr.s.l-examen-est-la-semaine-prochaine: {tr: "The exam is next week."}
+fr.s.apres-avoir-fini-mes-etudes-j-ai-voyage: {tr: "After finishing my studies, I travelled."}
+fr.s.elle-a-obtenu-son-diplome-en-juin: {tr: "She got her degree in June."}
+fr.s.apres-avoir-mange-on-est-sortis: {tr: "After eating, we went out."}
+fr.s.je-me-suis-mis-a-l-espagnol-cette-annee: {tr: "I took up Spanish this year."}
+fr.s.j-ai-cours-a-huit-heures-demain: {tr: "I have class at eight tomorrow."}
+fr.s.il-est-a-la-fac-depuis-septembre: {tr: "He's been at university since September."}
+fr.s.j-ai-eu-une-bonne-note-en-maths: {tr: "I got a good mark in maths."}
+fr.s.continue-a-travailler-comme-ca: {tr: "Keep working like that!"}
+fr.s.n-abandonne-pas-maintenant: {tr: "Don't give up now!"}
+fr.s.plus-on-s-entraine-plus-on-progresse: {tr: "The more you practise, the more you improve."}
+fr.s.tu-as-fait-beaucoup-de-progres: {tr: "You've made a lot of progress!"}
+fr.s.quel-est-ton-niveau-en-francais: {tr: "What's your level in French?"}
+fr.s.ce-n-est-pas-grave-de-faire-des-erreurs: {tr: "It doesn't matter if you make mistakes."}
+fr.s.moins-on-a-peur-mieux-on-parle: {tr: "The less you're afraid, the better you speak."}
+fr.s.j-ai-une-bonne-memoire-pour-les-noms: {tr: "I have a good memory for names."}
+fr.g.gerund:
+  title: "By doing, while doing: en + -ant"
+  summary: "J'apprends en écoutant des podcasts."
+  body: |
+    **en** + **-ant** answers *how?* or *when?*:
+
+    - *J'apprends le français **en écoutant** des podcasts.* — by listening
+    - *Ne lis pas **en mangeant** !* — while eating
+
+    Form: *nous* form of the present, drop **-ons**, add **-ant**: *nous parlons → en parlant, nous faisons → en faisant, nous vivons → en vivant*.
+fr.v.progresser: {gloss: ["to improve", "to make progress"]}
+fr.v.le-podcast: {gloss: ["the podcast"]}
+fr.v.l-accent: {gloss: ["the accent"]}
+fr.v.le-vocabulaire: {gloss: ["vocabulary"]}
+fr.v.la-methode: {gloss: ["the method"]}
+fr.v.memoriser: {gloss: ["to memorise", "to learn by heart"]}
+fr.g.avant-de-apres-avoir:
+  title: "Before doing, after doing"
+  summary: "Je révise avant de dormir. Après avoir fini, j'ai voyagé."
+  body: |
+    - **avant de** + infinitive: *Je révise **avant de dormir**.* *Relis ton texte **avant de** l'envoyer.*
+    - **après avoir** + past participle: ***Après avoir fini** mes études, j'ai voyagé.*
+    - Verbs with *être* use **après être**: ***Après être rentrée**, elle a dîné.*
+
+    Both parts are about the same person.
+fr.v.avant-de: {gloss: ["before"]}
+fr.v.reviser: {gloss: ["to revise", "to study for a test"]}
+fr.v.l-examen: {gloss: ["the exam"]}
+fr.v.apres-avoir: {gloss: ["after"]}
+fr.v.le-diplome: {gloss: ["the degree", "the diploma"]}
+fr.v.obtenir: {gloss: ["to get", "to obtain"]}
+fr.g.start-continue-stop:
+  title: "Start, keep, stop doing"
+  summary: "Je me suis mis à l'espagnol. Continue à travailler !"
+  body: |
+    | | |
+    |---|---|
+    | **se mettre à** + verb / noun | to start (doing) |
+    | **continuer à** + verb | to keep (doing) |
+    | **arrêter de** + verb | to stop (doing) |
+    | **abandonner** | to give up |
+
+    *Je **me suis mis à** l'espagnol.* *Continue **à** travailler comme ça !* *N'abandonne pas maintenant !*
+fr.v.la-fac: {gloss: ["uni", "university", "college"]}
+fr.v.le-cours: {gloss: ["the class", "the lesson", "the course"]}
+fr.v.se-mettre-a: {gloss: ["to start", "to take up"]}
+fr.v.la-note: {gloss: ["the mark", "the grade"]}
+fr.v.continuer: {gloss: ["to continue", "to keep on"]}
+fr.v.abandonner: {gloss: ["to give up", "to drop"]}
+fr.g.plus-plus:
+  title: "The more…, the more…"
+  summary: "Plus on s'entraîne, plus on progresse."
+  body: |
+    - **Plus** on s'entraîne, **plus** on progresse. — The more you practise, the more you improve.
+    - **Moins** on a peur, **mieux** on parle. — The less you're afraid, the better you speak.
+
+    No article: French says *plus on…*, not *le plus*.
+fr.v.s-entrainer: {gloss: ["to practise", "to train"]}
+fr.v.le-niveau: {gloss: ["the level"]}
+fr.v.les-progres: {gloss: ["progress"], note: "faire des progrès = to make progress"}
+fr.v.la-memoire: {gloss: ["the memory"]}
+fr.v.l-erreur: {gloss: ["the mistake", "the error"]}
+fr.v.grave: {gloss: ["serious"], note: "ce n'est pas grave = it doesn't matter"}

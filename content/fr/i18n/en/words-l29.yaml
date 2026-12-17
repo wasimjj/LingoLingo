@@ -1,0 +1,13 @@
+# English meanings for Level 29's small words. Drafted by AI: not yet reviewed.
+fr.w.beaux: {gloss: ["beautiful", "handsome"]}
+fr.w.dormi: {gloss: ["slept"]}
+fr.w.decalage: {gloss: ["gap", "difference"], note: "le décalage horaire = jet lag"}
+fr.w.horaire: {gloss: ["timetable", "hourly"], note: "le décalage horaire = jet lag"}
+fr.w.l-avance: {gloss: ["advance"], note: "à l'avance = in advance"}
+fr.w.l-un: {gloss: ["one"], note: "l'un des = one of the"}
+fr.w.ne-2: {gloss: ["born"], note: "je suis né = I was born"}
+fr.w.nee: {gloss: ["born"], note: "je suis née = I was born"}
+fr.w.passer: {gloss: ["to cross", "to pass", "to spend"]}
+fr.w.perdus: {gloss: ["lost"], note: "on s'est perdus = we got lost"}
+fr.w.ses: {gloss: ["his", "her", "its"]}
+fr.w.vaut: {gloss: ["is worth"], note: "il vaut mieux = it's better to"}

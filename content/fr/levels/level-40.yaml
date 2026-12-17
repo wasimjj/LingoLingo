@@ -1,0 +1,43 @@
+id: fr.l40
+ordinal: 40
+stage: 4
+cefr: B2.2
+units:
+  - id: fr.l40.u1
+    grammar: [fr.g.certainty-mood]
+    lessons:
+      - {id: fr.l40.u1.k1, kind: learn, vocab: [fr.v.evident, fr.v.il-est-clair-que, fr.v.la-situation],
+         sentences: [fr.s.il-est-evident-que-la-situation-a-change, fr.s.il-est-clair-qu-il-faut-agir, fr.s.il-est-possible-que-la-reunion-soit-annulee]}
+      - {id: fr.l40.u1.k2, kind: learn, vocab: [fr.v.agir, fr.v.convaincu, fr.v.complique],
+         sentences: [fr.s.je-suis-convaincu-qu-on-peut-reussir, fr.s.il-faut-agir-maintenant, fr.s.la-situation-est-plus-compliquee-qu-on-le-pense]}
+      - {id: fr.l40.u1.k3, kind: listening}
+      - {id: fr.l40.u1.k4, kind: checkpoint}
+  - id: fr.l40.u2
+    grammar: [fr.g.persuading]
+    lessons:
+      - {id: fr.l40.u2.k1, kind: learn, vocab: [fr.v.assurer, fr.v.l-argument, fr.v.convaincre],
+         sentences: [fr.s.je-vous-assure-que-c-est-vrai, fr.s.ton-argument-ne-me-convainc-pas, fr.s.il-a-reussi-a-me-convaincre]}
+      - {id: fr.l40.u2.k2, kind: learn, vocab: [fr.v.reconnaitre, fr.v.l-exemple, fr.v.prouver],
+         sentences: [fr.s.il-faut-bien-reconnaitre-que-tu-as-raison, fr.s.prenons-un-exemple, fr.s.ca-prouve-que-j-avais-raison]}
+      - {id: fr.l40.u2.k3, kind: speaking, sentences: [fr.s.la-situation-est-plus-compliquee-qu-on-le-pense, fr.s.il-est-possible-que-la-reunion-soit-annulee, fr.s.il-faut-bien-reconnaitre-que-tu-as-raison, fr.s.il-est-evident-que-la-situation-a-change]}
+      - {id: fr.l40.u2.k4, kind: checkpoint}
+  - id: fr.l40.u3
+    grammar: [fr.g.structuring-argument]
+    lessons:
+      - {id: fr.l40.u3.k1, kind: learn, vocab: [fr.v.tout-d-abord, fr.v.en-outre, fr.v.en-conclusion],
+         sentences: [fr.s.tout-d-abord-je-voudrais-vous-remercier, fr.s.en-outre-le-projet-coute-moins-cher, fr.s.en-conclusion-je-suis-pour]}
+      - {id: fr.l40.u3.k2, kind: learn, vocab: [fr.v.le-point-de-vue, fr.v.en-somme, fr.v.nuancer],
+         sentences: [fr.s.je-partage-ton-point-de-vue, fr.s.en-somme-tout-le-monde-est-d-accord, fr.s.je-voudrais-nuancer-ce-que-tu-dis]}
+      - {id: fr.l40.u3.k3, kind: review}
+      - {id: fr.l40.u3.k4, kind: checkpoint}
+  - id: fr.l40.u4
+    grammar: [fr.g.my-french-story]
+    lessons:
+      - {id: fr.l40.u4.k1, kind: learn, vocab: [fr.v.se-debrouiller, fr.v.capable, fr.v.l-impression],
+         sentences: [fr.s.je-me-debrouille-bien-en-francais-maintenant, fr.s.je-me-sens-capable-de-tenir-une-conversation, fr.s.j-ai-l-impression-d-avoir-beaucoup-progresse]}
+      - {id: fr.l40.u4.k2, kind: learn, vocab: [fr.v.depuis-que, fr.v.le-defi, fr.v.la-suite],
+         sentences: [fr.s.depuis-que-j-apprends-le-francais-je-comprends-mieux-les-films, fr.s.c-etait-un-vrai-defi-et-je-suis-fier-de-moi, fr.s.et-maintenant-la-suite]}
+      - {id: fr.l40.u4.k3, kind: speaking, sentences: [fr.s.depuis-que-j-apprends-le-francais-je-comprends-mieux-les-films, fr.s.je-me-debrouille-bien-en-francais-maintenant, fr.s.je-me-sens-capable-de-tenir-une-conversation, fr.s.j-ai-l-impression-d-avoir-beaucoup-progresse]}
+      - {id: fr.l40.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

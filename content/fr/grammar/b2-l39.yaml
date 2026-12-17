@@ -1,0 +1,5 @@
+# Level 39: Formal and informal. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.formal-connectors", cefr: "B2.2", examples: ["fr.s.le-projet-est-interessant-cependant-il-coute-trop-cher", "fr.s.le-nord-est-pluvieux-en-revanche-le-sud-est-ensoleille", "fr.s.le-train-est-annule-par-consequent-la-reunion-est-reportee"]}
+- {id: "fr.g.nominalisation", cefr: "B2.2", examples: ["fr.s.l-augmentation-des-prix-inquiete-les-gens", "fr.s.on-annonce-la-fermeture-de-l-usine", "fr.s.la-baisse-du-chomage-continue"]}
+- {id: "fr.g.registers", cefr: "B2.2", examples: ["fr.s.j-ai-trop-de-boulot-cette-semaine", "fr.s.il-bosse-dans-un-restaurant", "fr.s.c-est-un-mec-super-sympa"]}
+- {id: "fr.g.formal-requests", cefr: "B2.2", examples: ["fr.s.je-vous-serais-reconnaissant-de-me-repondre-rapidement", "fr.s.je-me-permets-de-vous-contacter", "fr.s.dans-l-attente-de-votre-reponse-cordialement"]}

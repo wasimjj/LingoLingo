@@ -1,0 +1,43 @@
+id: fr.l39
+ordinal: 39
+stage: 4
+cefr: B2.2
+units:
+  - id: fr.l39.u1
+    grammar: [fr.g.formal-connectors]
+    lessons:
+      - {id: fr.l39.u1.k1, kind: learn, vocab: [fr.v.cependant, fr.v.en-revanche, fr.v.par-consequent],
+         sentences: [fr.s.le-projet-est-interessant-cependant-il-coute-trop-cher, fr.s.le-nord-est-pluvieux-en-revanche-le-sud-est-ensoleille, fr.s.le-train-est-annule-par-consequent-la-reunion-est-reportee]}
+      - {id: fr.l39.u1.k2, kind: learn, vocab: [fr.v.d-ailleurs, fr.v.neanmoins, fr.v.en-effet],
+         sentences: [fr.s.d-ailleurs-je-ne-suis-pas-le-seul-a-le-penser, fr.s.c-est-difficile-neanmoins-c-est-possible, fr.s.en-effet-les-chiffres-sont-bons]}
+      - {id: fr.l39.u1.k3, kind: listening}
+      - {id: fr.l39.u1.k4, kind: checkpoint}
+  - id: fr.l39.u2
+    grammar: [fr.g.nominalisation]
+    lessons:
+      - {id: fr.l39.u2.k1, kind: learn, vocab: [fr.v.l-augmentation, fr.v.la-baisse, fr.v.la-fermeture],
+         sentences: [fr.s.l-augmentation-des-prix-inquiete-les-gens, fr.s.on-annonce-la-fermeture-de-l-usine, fr.s.la-baisse-du-chomage-continue]}
+      - {id: fr.l39.u2.k2, kind: learn, vocab: [fr.v.l-ouverture, fr.v.l-arrivee, fr.v.la-construction],
+         sentences: [fr.s.l-ouverture-du-magasin-est-prevue-lundi, fr.s.apres-l-arrivee-du-ministre-la-reunion-a-commence, fr.s.la-construction-du-pont-a-dure-trois-ans]}
+      - {id: fr.l39.u2.k3, kind: speaking, sentences: [fr.s.le-train-est-annule-par-consequent-la-reunion-est-reportee, fr.s.le-projet-est-interessant-cependant-il-coute-trop-cher, fr.s.le-nord-est-pluvieux-en-revanche-le-sud-est-ensoleille, fr.s.apres-l-arrivee-du-ministre-la-reunion-a-commence]}
+      - {id: fr.l39.u2.k4, kind: checkpoint}
+  - id: fr.l39.u3
+    grammar: [fr.g.registers]
+    lessons:
+      - {id: fr.l39.u3.k1, kind: learn, vocab: [fr.v.le-boulot, fr.v.bosser, fr.v.le-mec],
+         sentences: [fr.s.j-ai-trop-de-boulot-cette-semaine, fr.s.il-bosse-dans-un-restaurant, fr.s.c-est-un-mec-super-sympa]}
+      - {id: fr.l39.u3.k2, kind: learn, vocab: [fr.v.la-bagnole, fr.v.le-fric, fr.v.creve],
+         sentences: [fr.s.ma-bagnole-est-encore-en-panne, fr.s.je-n-ai-plus-de-fric, fr.s.je-suis-creve-je-vais-me-coucher]}
+      - {id: fr.l39.u3.k3, kind: review}
+      - {id: fr.l39.u3.k4, kind: checkpoint}
+  - id: fr.l39.u4
+    grammar: [fr.g.formal-requests]
+    lessons:
+      - {id: fr.l39.u4.k1, kind: learn, vocab: [fr.v.reconnaissant, fr.v.se-permettre, fr.v.l-attente],
+         sentences: [fr.s.je-vous-serais-reconnaissant-de-me-repondre-rapidement, fr.s.je-me-permets-de-vous-contacter, fr.s.dans-l-attente-de-votre-reponse-cordialement]}
+      - {id: fr.l39.u4.k2, kind: learn, vocab: [fr.v.la-reclamation, fr.v.suite-a, fr.v.concerner],
+         sentences: [fr.s.je-souhaite-faire-une-reclamation, fr.s.suite-a-notre-conversation-je-vous-envoie-le-dossier, fr.s.ma-demande-concerne-la-facture-de-mars]}
+      - {id: fr.l39.u4.k3, kind: speaking, sentences: [fr.s.je-vous-serais-reconnaissant-de-me-repondre-rapidement, fr.s.suite-a-notre-conversation-je-vous-envoie-le-dossier, fr.s.dans-l-attente-de-votre-reponse-cordialement, fr.s.ma-demande-concerne-la-facture-de-mars]}
+      - {id: fr.l39.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

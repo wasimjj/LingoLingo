@@ -417,3 +417,309 @@
 - {id: "fr.w.voudrais", text: "voudrais", ipa: "vu.dʁɛ", of: "vouloir", review: "draft_ai"}
 - {id: "fr.w.age", text: "âge", ipa: "ɑʒ", review: "draft_ai"}
 - {id: "fr.w.vingt-cinq", text: "vingt-cinq", ipa: "vɛ̃t.sɛ̃k", review: "draft_ai"}
+- {id: "fr.w.acceptez", text: "acceptez", ipa: "ak.sɛp.te", of: "accepter", review: "draft_ai"}
+- {id: "fr.w.bancaire", text: "bancaire", ipa: "bɑ̃.kɛʁ", review: "draft_ai"}
+# Level 6 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.j-ecoute", text: "j'écoute", ipa: "ʒe.kut", of: "écouter", review: "draft_ai"}
+- {id: "fr.w.aimes", text: "aimes", ipa: "ɛm", of: "aimer", review: "draft_ai"}
+- {id: "fr.w.chaud", text: "chaud", ipa: "ʃo", review: "draft_ai"}
+- {id: "fr.w.couche", text: "couche", ipa: "kuʃ", of: "se coucher", review: "draft_ai"}
+- {id: "fr.w.courses", text: "courses", ipa: "kuʁs", review: "draft_ai"}
+- {id: "fr.w.douche", text: "douche", ipa: "duʃ", of: "se doucher", review: "draft_ai"}
+- {id: "fr.w.fait-il", text: "fait-il", ipa: "fɛ.til", of: "faire", review: "draft_ai"}
+- {id: "fr.w.finis", text: "finis", ipa: "fi.ni", of: "finir", review: "draft_ai"}
+- {id: "fr.w.joue", text: "joue", ipa: "ʒu", of: "jouer", review: "draft_ai"}
+- {id: "fr.w.lis", text: "lis", ipa: "li", of: "lire", review: "draft_ai"}
+- {id: "fr.w.leve", text: "lève", ipa: "lɛv", of: "se lever", review: "draft_ai"}
+- {id: "fr.w.m-habille", text: "m'habille", ipa: "ma.bij", of: "s'habiller", review: "draft_ai"}
+- {id: "fr.w.neige", text: "neige", ipa: "nɛʒ", of: "neiger", review: "draft_ai"}
+- {id: "fr.w.pleuvoir", text: "pleuvoir", ipa: "plø.vwaʁ", review: "draft_ai"}
+- {id: "fr.w.regarde", text: "regarde", ipa: "ʁə.ɡaʁd", of: "regarder", review: "draft_ai"}
+- {id: "fr.w.rentre", text: "rentre", ipa: "ʁɑ̃tʁ", of: "rentrer", review: "draft_ai"}
+- {id: "fr.w.reveille", text: "réveille", ipa: "ʁe.vɛj", of: "se réveiller", review: "draft_ai"}
+- {id: "fr.w.temps", text: "temps", ipa: "tɑ̃", review: "draft_ai"}
+- {id: "fr.w.travailler", text: "travailler", ipa: "tʁa.va.je", review: "draft_ai"}
+- {id: "fr.w.travailles", text: "travailles", ipa: "tʁa.vaj", of: "travailler", review: "draft_ai"}
+- {id: "fr.w.travaillez", text: "travaillez", ipa: "tʁa.va.je", of: "travailler", review: "draft_ai"}
+- {id: "fr.w.football", text: "football", ipa: "fut.bol", review: "draft_ai"}
+# Level 7 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.aime-2", text: "aimé", ipa: "e.me", of: "aimer", review: "draft_ai"}
+- {id: "fr.w.alle", text: "allé", ipa: "a.le", of: "aller", review: "draft_ai"}
+- {id: "fr.w.allee", text: "allée", ipa: "a.le", of: "aller", review: "draft_ai"}
+- {id: "fr.w.alles", text: "allés", ipa: "a.le", of: "aller", review: "draft_ai"}
+- {id: "fr.w.allees", text: "allées", ipa: "a.le", of: "aller", review: "draft_ai"}
+- {id: "fr.w.arrivee", text: "arrivée", ipa: "a.ʁi.ve", of: "arriver", review: "draft_ai"}
+- {id: "fr.w.bu", text: "bu", ipa: "by", of: "boire", review: "draft_ai"}
+- {id: "fr.w.dernier", text: "dernier", ipa: "dɛʁ.nje", review: "draft_ai"}
+- {id: "fr.w.derniere", text: "dernière", ipa: "dɛʁ.njɛʁ", of: "dernier", review: "draft_ai"}
+- {id: "fr.w.ecoute-2", text: "écouté", ipa: "e.ku.te", of: "écouter", review: "draft_ai"}
+- {id: "fr.w.etaient", text: "étaient", ipa: "e.tɛ", of: "être", review: "draft_ai"}
+- {id: "fr.w.fini", text: "fini", ipa: "fi.ni", of: "finir", review: "draft_ai"}
+- {id: "fr.w.joue-2", text: "joué", ipa: "ʒwe", of: "jouer", review: "draft_ai"}
+- {id: "fr.w.lu", text: "lu", ipa: "ly", of: "lire", review: "draft_ai"}
+- {id: "fr.w.mange-2", text: "mangé", ipa: "mɑ̃.ʒe", of: "manger", review: "draft_ai"}
+- {id: "fr.w.n-ai", text: "n'ai", ipa: "ne", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.parti", text: "parti", ipa: "paʁ.ti", of: "partir", review: "draft_ai"}
+- {id: "fr.w.partie", text: "partie", ipa: "paʁ.ti", of: "partir", review: "draft_ai"}
+- {id: "fr.w.pris", text: "pris", ipa: "pʁi", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.regarde-2", text: "regardé", ipa: "ʁə.ɡaʁ.de", of: "regarder", review: "draft_ai"}
+- {id: "fr.w.rentre-2", text: "rentré", ipa: "ʁɑ̃.tʁe", of: "rentrer", review: "draft_ai"}
+- {id: "fr.w.rentree", text: "rentrée", ipa: "ʁɑ̃.tʁe", of: "rentrer", review: "draft_ai"}
+- {id: "fr.w.reste-2", text: "resté", ipa: "ʁɛs.te", of: "rester", review: "draft_ai"}
+- {id: "fr.w.restee", text: "restée", ipa: "ʁɛs.te", of: "rester", review: "draft_ai"}
+- {id: "fr.w.tes", text: "tes", ipa: "te", of: "ton", review: "draft_ai"}
+- {id: "fr.w.toute", text: "toute", ipa: "tut", of: "tout", review: "draft_ai"}
+- {id: "fr.w.travaille-2", text: "travaillé", ipa: "tʁa.va.je", of: "travailler", review: "draft_ai"}
+- {id: "fr.w.vu", text: "vu", ipa: "vy", of: "voir", review: "draft_ai"}
+# Level 8 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.bains", text: "bains", ipa: "bɛ̃", of: "bain", review: "draft_ai"}
+- {id: "fr.w.salle", text: "salle", ipa: "sal", review: "draft_ai"}
+- {id: "fr.w.devez", text: "devez", ipa: "də.ve", of: "devoir", review: "draft_ai"}
+- {id: "fr.w.dois", text: "dois", ipa: "dwa", of: "devoir", review: "draft_ai"}
+- {id: "fr.w.petites", text: "petites", ipa: "pə.tit", of: "petit", review: "draft_ai"}
+- {id: "fr.w.porte", text: "porte", ipa: "pɔʁt", of: "porter", review: "draft_ai"}
+- {id: "fr.w.prendre", text: "prendre", ipa: "pʁɑ̃dʁ", review: "draft_ai"}
+- {id: "fr.w.reposer", text: "reposer", ipa: "ʁə.po.ze", of: "se reposer", review: "draft_ai"}
+- {id: "fr.w.trouve", text: "trouve", ipa: "tʁuv", of: "trouver", review: "draft_ai"}
+# Forms used by the conversation-support sentences, Levels 7–8. Drafted by AI: not yet reviewed.
+- {id: "fr.w.payez", text: "payez", ipa: "pɛ.je", of: "payer", review: "draft_ai"}
+- {id: "fr.w.perdue", text: "perdue", ipa: "pɛʁ.dy", of: "perdre", review: "draft_ai"}
+- {id: "fr.w.faites-vous", text: "faites-vous", ipa: "fɛt.vu", of: "faire", review: "draft_ai"}
+- {id: "fr.w.preferez-vous", text: "préférez-vous", ipa: "pʁe.fe.ʁe.vu", of: "préférer", review: "draft_ai"}
+- {id: "fr.w.d-essayage", text: "d'essayage", ipa: "de.se.jaʒ", of: "essayage", review: "draft_ai"}
+# Level 9 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.gardez", text: "gardez", ipa: "ɡaʁ.de", of: "garder", review: "draft_ai"}
+- {id: "fr.w.besoin", text: "besoin", ipa: "bə.zwɛ̃", review: "draft_ai"}
+- {id: "fr.w.d-un", text: "d'un", ipa: "dœ̃", of: "de + un", review: "draft_ai"}
+- {id: "fr.w.double", text: "double", ipa: "dubl", review: "draft_ai"}
+- {id: "fr.w.m-apporter", text: "m'apporter", ipa: "ma.pɔʁ.te", of: "apporter", review: "draft_ai"}
+- {id: "fr.w.marche", text: "marche", ipa: "maʁʃ", of: "marcher", review: "draft_ai"}
+- {id: "fr.w.n-y", text: "n'y", ipa: "ni", of: "ne + y", review: "draft_ai"}
+# Level 10 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.allons", text: "allons", ipa: "a.lɔ̃", of: "aller", review: "draft_ai"}
+- {id: "fr.w.attendu", text: "attendu", ipa: "a.tɑ̃.dy", of: "attendre", review: "draft_ai"}
+- {id: "fr.w.chaude", text: "chaude", ipa: "ʃod", of: "chaud", review: "draft_ai"}
+- {id: "fr.w.l-ai", text: "l'ai", ipa: "le", of: "le + avoir", review: "draft_ai"}
+- {id: "fr.w.manque", text: "manque", ipa: "mɑ̃k", of: "manquer", review: "draft_ai"}
+- {id: "fr.w.oublie", text: "oublié", ipa: "u.bli.je", of: "oublier", review: "draft_ai"}
+- {id: "fr.w.panne", text: "panne", ipa: "pan", review: "draft_ai"}
+- {id: "fr.w.plaisir", text: "plaisir", ipa: "plɛ.ziʁ", review: "draft_ai"}
+- {id: "fr.w.prefere", text: "préfère", ipa: "pʁe.fɛʁ", of: "préférer", review: "draft_ai"}
+# Level 11 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.apprends", text: "apprends", ipa: "a.pʁɑ̃", of: "apprendre", review: "draft_ai"}
+- {id: "fr.w.j-apprends", text: "j'apprends", ipa: "ʒa.pʁɑ̃", of: "apprendre", review: "draft_ai"}
+- {id: "fr.w.commencer", text: "commencer", ipa: "kɔ.mɑ̃.se", review: "draft_ai"}
+- {id: "fr.w.d-experience", text: "d'expérience", ipa: "dɛk.spe.ʁjɑ̃s", of: "expérience", review: "draft_ai"}
+- {id: "fr.w.d-ou", text: "d'où", ipa: "du", review: "draft_ai"}
+- {id: "fr.w.dejeune", text: "déjeune", ipa: "de.ʒœn", of: "déjeuner", review: "draft_ai"}
+- {id: "fr.w.mot", text: "mot", ipa: "mo", review: "draft_ai"}
+- {id: "fr.w.parler", text: "parler", ipa: "paʁ.le", review: "draft_ai"}
+- {id: "fr.w.parlez-vous", text: "parlez-vous", ipa: "paʁ.le.vu", of: "parler", review: "draft_ai"}
+- {id: "fr.w.partiel", text: "partiel", ipa: "paʁ.sjɛl", review: "draft_ai"}
+- {id: "fr.w.passe-noun", text: "passe", ipa: "pas", review: "draft_ai"}
+- {id: "fr.w.plein", text: "plein", ipa: "plɛ̃", review: "draft_ai"}
+- {id: "fr.w.veux", text: "veux", ipa: "vø", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.vie", text: "vie", ipa: "vi", review: "draft_ai"}
+- {id: "fr.w.manger", text: "manger", ipa: "mɑ̃.ʒe", review: "draft_ai"}
+- {id: "fr.w.rappelle", text: "rappelle", ipa: "ʁa.pɛl", of: "rappeler", review: "draft_ai"}
+# Level 12 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.respirez", text: "respirez", ipa: "ʁɛs.pi.ʁe", of: "respirer", review: "draft_ai"}
+- {id: "fr.w.restez", text: "restez", ipa: "ʁɛs.te", of: "rester", review: "draft_ai"}
+- {id: "fr.w.appele", text: "appelé", ipa: "a.ple", of: "appeler", review: "draft_ai"}
+- {id: "fr.w.bougez", text: "bougez", ipa: "bu.ʒe", of: "bouger", review: "draft_ai"}
+- {id: "fr.w.cuir", text: "cuir", ipa: "kɥiʁ", review: "draft_ai"}
+- {id: "fr.w.d-identite", text: "d'identité", ipa: "di.dɑ̃.ti.te", of: "identité", review: "draft_ai"}
+- {id: "fr.w.d-une", text: "d'une", ipa: "dyn", of: "de + une", review: "draft_ai"}
+- {id: "fr.w.dix-huit", text: "dix-huit", ipa: "di.zɥit", review: "draft_ai"}
+- {id: "fr.w.est-ce", text: "est-ce", ipa: "ɛs", review: "draft_ai"}
+- {id: "fr.w.m-a", text: "m'a", ipa: "ma", of: "me + avoir", review: "draft_ai"}
+- {id: "fr.w.parce", text: "parce", ipa: "paʁs", review: "draft_ai"}
+- {id: "fr.w.qu-il", text: "qu'il", ipa: "kil", of: "que + il", review: "draft_ai"}
+- {id: "fr.w.rate", text: "raté", ipa: "ʁa.te", of: "rater", review: "draft_ai"}
+- {id: "fr.w.secours", text: "secours", ipa: "sə.kuʁ", review: "draft_ai"}
+- {id: "fr.w.tombe", text: "tombé", ipa: "tɔ̃.be", of: "tomber", review: "draft_ai"}
+- {id: "fr.w.vole", text: "volé", ipa: "vɔ.le", of: "voler", review: "draft_ai"}
+# Level 13 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.j-attends", text: "j'attends", ipa: "ʒa.tɑ̃", of: "attendre", review: "draft_ai"}
+- {id: "fr.w.attends", text: "attends", ipa: "a.tɑ̃", of: "attendre", review: "draft_ai"}
+- {id: "fr.w.avance", text: "avance", ipa: "a.vɑ̃s", review: "draft_ai"}
+- {id: "fr.w.d-envoyer", text: "d'envoyer", ipa: "dɑ̃.vwa.je", of: "de + envoyer", review: "draft_ai"}
+- {id: "fr.w.date", text: "date", ipa: "dat", review: "draft_ai"}
+- {id: "fr.w.envoye", text: "envoyé", ipa: "ɑ̃.vwa.je", of: "envoyer", review: "draft_ai"}
+- {id: "fr.w.jointe", text: "jointe", ipa: "ʒwɛ̃t", of: "joint", review: "draft_ai"}
+- {id: "fr.w.l-envoyer", text: "l'envoyer", ipa: "lɑ̃.vwa.je", of: "le + envoyer", review: "draft_ai"}
+- {id: "fr.w.l-ordre", text: "l'ordre", ipa: "lɔʁdʁ", of: "ordre", review: "draft_ai"}
+- {id: "fr.w.limite", text: "limite", ipa: "li.mit", review: "draft_ai"}
+- {id: "fr.w.m-en", text: "m'en", ipa: "mɑ̃", of: "me + en", review: "draft_ai"}
+- {id: "fr.w.occupe-verb", text: "occupe", ipa: "ɔ.kyp", of: "s'occuper", review: "draft_ai"}
+- {id: "fr.w.propose", text: "propose", ipa: "pʁɔ.poz", of: "proposer", review: "draft_ai"}
+- {id: "fr.w.reponds", text: "réponds", ipa: "ʁe.pɔ̃", of: "répondre", review: "draft_ai"}
+- {id: "fr.w.t-envoie", text: "t'envoie", ipa: "tɑ̃.vwa", of: "te + envoyer", review: "draft_ai"}
+- {id: "fr.w.envoie", text: "envoie", ipa: "ɑ̃.vwa", of: "envoyer", review: "draft_ai"}
+- {id: "fr.w.ta", text: "ta", ipa: "ta", of: "ton", review: "draft_ai"}
+- {id: "fr.w.vient", text: "vient", ipa: "vjɛ̃", of: "venir", review: "draft_ai"}
+- {id: "fr.w.finir", text: "finir", ipa: "fi.niʁ", review: "draft_ai"}
+# Level 14 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.quels", text: "quels", ipa: "kɛl", of: "quel", review: "draft_ai"}
+- {id: "fr.w.telechargez", text: "téléchargez", ipa: "te.le.ʃaʁ.ʒe", of: "télécharger", review: "draft_ai"}
+- {id: "fr.w.cree", text: "créé", ipa: "kʁe.e", of: "créer", review: "draft_ai"}
+- {id: "fr.w.d-argent", text: "d'argent", ipa: "daʁ.ʒɑ̃", of: "de + argent", review: "draft_ai"}
+- {id: "fr.w.d-electricite", text: "d'électricité", ipa: "de.lɛk.tʁi.si.te", of: "de + électricité", review: "draft_ai"}
+- {id: "fr.w.electricite", text: "électricité", ipa: "e.lɛk.tʁi.si.te", review: "draft_ai"}
+- {id: "fr.w.faut-il", text: "faut-il", ipa: "fo.til", of: "falloir", review: "draft_ai"}
+- {id: "fr.w.inscrit", text: "inscrit", ipa: "ɛ̃s.kʁi", of: "s'inscrire", review: "draft_ai"}
+- {id: "fr.w.inscrite", text: "inscrite", ipa: "ɛ̃s.kʁit", of: "s'inscrire", review: "draft_ai"}
+- {id: "fr.w.l-application", text: "l'application", ipa: "la.pli.ka.sjɔ̃", of: "application", review: "draft_ai"}
+- {id: "fr.w.naissance", text: "naissance", ipa: "nɛ.sɑ̃s", review: "draft_ai"}
+- {id: "fr.w.paiement", text: "paiement", ipa: "pɛ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.peut", text: "peut", ipa: "pø", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.queue", text: "queue", ipa: "kø", review: "draft_ai"}
+# Level 15 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.j-allais", text: "j'allais", ipa: "ʒa.lɛ", of: "aller", review: "draft_ai"}
+- {id: "fr.w.notre", text: "notre", ipa: "nɔtʁ", review: "draft_ai"}
+- {id: "fr.w.raconte-moi", text: "raconte-moi", ipa: "ʁa.kɔ̃t.mwa", of: "raconter", review: "draft_ai"}
+- {id: "fr.w.raconte", text: "raconte", ipa: "ʁa.kɔ̃t", of: "raconter", review: "draft_ai"}
+- {id: "fr.w.allais", text: "allais", ipa: "a.lɛ", of: "aller", review: "draft_ai"}
+- {id: "fr.w.allait", text: "allait", ipa: "a.lɛ", of: "aller", review: "draft_ai"}
+- {id: "fr.w.avait", text: "avait", ipa: "a.vɛ", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.d-amis", text: "d'amis", ipa: "da.mi", of: "ami", review: "draft_ai"}
+- {id: "fr.w.d-internet", text: "d'internet", ipa: "dɛ̃.tɛʁ.nɛt", of: "internet", review: "draft_ai"}
+- {id: "fr.w.dormais", text: "dormais", ipa: "dɔʁ.mɛ", of: "dormir", review: "draft_ai"}
+- {id: "fr.w.detestais", text: "détestais", ipa: "de.tɛs.tɛ", of: "détester", review: "draft_ai"}
+- {id: "fr.w.entendu", text: "entendu", ipa: "ɑ̃.tɑ̃.dy", of: "entendre", review: "draft_ai"}
+- {id: "fr.w.faisait", text: "faisait", ipa: "fə.zɛ", of: "faire", review: "draft_ai"}
+- {id: "fr.w.grandes", text: "grandes", ipa: "ɡʁɑ̃d", of: "grand", review: "draft_ai"}
+- {id: "fr.w.habitais", text: "habitais", ipa: "a.bi.tɛ", of: "habiter", review: "draft_ai"}
+- {id: "fr.w.jouait", text: "jouait", ipa: "ʒu.ɛ", of: "jouer", review: "draft_ai"}
+- {id: "fr.w.longtemps", text: "longtemps", ipa: "lɔ̃.tɑ̃", review: "draft_ai"}
+- {id: "fr.w.matiere", text: "matière", ipa: "ma.tjɛʁ", review: "draft_ai"}
+- {id: "fr.w.meilleure", text: "meilleure", ipa: "mɛ.jœʁ", of: "meilleur", review: "draft_ai"}
+- {id: "fr.w.passait", text: "passait", ipa: "pa.sɛ", of: "passer", review: "draft_ai"}
+- {id: "fr.w.pleuvait", text: "pleuvait", ipa: "plø.vɛ", of: "pleuvoir", review: "draft_ai"}
+- {id: "fr.w.prend", text: "prend", ipa: "pʁɑ̃", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.preferee", text: "préférée", ipa: "pʁe.fe.ʁe", of: "préféré", review: "draft_ai"}
+- {id: "fr.w.rencontres", text: "rencontrés", ipa: "ʁɑ̃.kɔ̃.tʁe", of: "rencontrer", review: "draft_ai"}
+- {id: "fr.w.s-est", text: "s'est", ipa: "sɛ", of: "se + être", review: "draft_ai"}
+- {id: "fr.w.samedis", text: "samedis", ipa: "sam.di", of: "samedi", review: "draft_ai"}
+- {id: "fr.w.sonne", text: "sonné", ipa: "sɔ.ne", of: "sonner", review: "draft_ai"}
+- {id: "fr.w.souviens", text: "souviens", ipa: "su.vjɛ̃", of: "se souvenir", review: "draft_ai"}
+- {id: "fr.w.travaillait", text: "travaillait", ipa: "tʁa.va.jɛ", of: "travailler", review: "draft_ai"}
+- {id: "fr.w.connais", text: "connais", ipa: "kɔ.nɛ", of: "connaître", review: "draft_ai"}
+- {id: "fr.w.juste", text: "juste", ipa: "ʒyst", review: "draft_ai"}
+- {id: "fr.w.petits", text: "petits", ipa: "pə.ti", of: "petit", review: "draft_ai"}
+- {id: "fr.w.vrai", text: "vrai", ipa: "vʁɛ", review: "draft_ai"}
+# Level 16 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.l-autre-form", text: "l'autre", ipa: "lotʁ", review: "draft_ai"}
+- {id: "fr.w.qu-avant", text: "qu'avant", ipa: "ka.vɑ̃", review: "draft_ai"}
+- {id: "fr.w.l-anglais", text: "l'anglais", ipa: "lɑ̃.ɡlɛ", review: "draft_ai"}
+- {id: "fr.w.l-appareil", text: "l'appareil", ipa: "la.pa.ʁɛj", review: "draft_ai"}
+- {id: "fr.w.photo", text: "photo", ipa: "fo.to", review: "draft_ai"}
+- {id: "fr.w.j-hesite", text: "j'hésite", ipa: "ʒe.zit", of: "hésiter", review: "draft_ai"}
+- {id: "fr.w.hesite", text: "hésite", ipa: "e.zit", of: "hésiter", review: "draft_ai"}
+- {id: "fr.w.dure", text: "dure", ipa: "dyʁ", of: "durer", review: "draft_ai"}
+- {id: "fr.w.usage", text: "usage", ipa: "y.zaʒ", review: "draft_ai"}
+- {id: "fr.w.autant", text: "autant", ipa: "o.tɑ̃", review: "draft_ai"}
+# Level 17 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.l-annee", text: "l'année", ipa: "la.ne", review: "draft_ai"}
+- {id: "fr.w.arrivera", text: "arrivera", ipa: "a.ʁiv.ʁa", of: "arriver", review: "draft_ai"}
+- {id: "fr.w.aura", text: "aura", ipa: "o.ʁa", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.crepes", text: "crêpes", ipa: "kʁɛp", review: "draft_ai"}
+- {id: "fr.w.dormira", text: "dormira", ipa: "dɔʁ.mi.ʁa", of: "dormir", review: "draft_ai"}
+- {id: "fr.w.faudra", text: "faudra", ipa: "fo.dʁa", of: "il faut", review: "draft_ai"}
+- {id: "fr.w.fera", text: "fera", ipa: "fə.ʁa", of: "faire", review: "draft_ai"}
+- {id: "fr.w.idee", text: "idée", ipa: "i.de", review: "draft_ai"}
+- {id: "fr.w.ira", text: "ira", ipa: "i.ʁa", of: "aller", review: "draft_ai"}
+- {id: "fr.w.j-acheterai", text: "j'achèterai", ipa: "ʒa.ʃɛt.ʁe", of: "acheter", review: "draft_ai"}
+- {id: "fr.w.acheterai", text: "achèterai", ipa: "a.ʃɛt.ʁe", of: "acheter", review: "draft_ai"}
+- {id: "fr.w.louera", text: "louera", ipa: "lu.ʁa", of: "louer", review: "draft_ai"}
+- {id: "fr.w.m-occuperai", text: "m'occuperai", ipa: "mɔ.ky.pʁe", of: "s'occuper de", review: "draft_ai"}
+- {id: "fr.w.occuperai", text: "occuperai", ipa: "ɔ.ky.pʁe", of: "s'occuper de", review: "draft_ai"}
+- {id: "fr.w.mangera", text: "mangera", ipa: "mɑ̃ʒ.ʁa", of: "manger", review: "draft_ai"}
+- {id: "fr.w.n-oublierai", text: "n'oublierai", ipa: "nu.bli.ʁe", of: "oublier", review: "draft_ai"}
+- {id: "fr.w.oublierai", text: "oublierai", ipa: "u.bli.ʁe", of: "oublier", review: "draft_ai"}
+- {id: "fr.w.parlerai", text: "parlerai", ipa: "paʁ.lə.ʁe", of: "parler", review: "draft_ai"}
+- {id: "fr.w.partira", text: "partira", ipa: "paʁ.ti.ʁa", of: "partir", review: "draft_ai"}
+- {id: "fr.w.partiras", text: "partiras", ipa: "paʁ.ti.ʁa", of: "partir", review: "draft_ai"}
+- {id: "fr.w.partiront", text: "partiront", ipa: "paʁ.ti.ʁɔ̃", of: "partir", review: "draft_ai"}
+- {id: "fr.w.photos", text: "photos", ipa: "fo.to", review: "draft_ai"}
+- {id: "fr.w.pourra", text: "pourra", ipa: "pu.ʁa", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.prendra", text: "prendra", ipa: "pʁɑ̃.dʁa", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.promets", text: "promets", ipa: "pʁɔ.mɛ", of: "promettre", review: "draft_ai"}
+- {id: "fr.w.qu-au", text: "qu'au", ipa: "ko", review: "draft_ai"}
+- {id: "fr.w.restera", text: "restera", ipa: "ʁɛs.tə.ʁa", of: "rester", review: "draft_ai"}
+- {id: "fr.w.reserverai", text: "réserverai", ipa: "ʁe.zɛʁ.və.ʁe", of: "réserver", review: "draft_ai"}
+- {id: "fr.w.sera", text: "sera", ipa: "sə.ʁa", of: "être", review: "draft_ai"}
+- {id: "fr.w.serai", text: "serai", ipa: "sə.ʁe", of: "être", review: "draft_ai"}
+- {id: "fr.w.t-appellerai", text: "t'appellerai", ipa: "ta.pɛl.ʁe", of: "appeler", review: "draft_ai"}
+- {id: "fr.w.t-enverrai", text: "t'enverrai", ipa: "tɑ̃.vɛ.ʁe", of: "envoyer", review: "draft_ai"}
+- {id: "fr.w.tour", text: "tour", ipa: "tuʁ", review: "draft_ai"}
+- {id: "fr.w.verra", text: "verra", ipa: "vɛ.ʁa", of: "voir", review: "draft_ai"}
+- {id: "fr.w.viendrai", text: "viendrai", ipa: "vjɛ̃.dʁe", of: "venir", review: "draft_ai"}
+- {id: "fr.w.visitera", text: "visitera", ipa: "vi.zi.tə.ʁa", of: "visiter", review: "draft_ai"}
+- {id: "fr.w.voyagerai", text: "voyagerai", ipa: "vwa.ja.ʒə.ʁe", of: "voyager", review: "draft_ai"}
+# Level 18 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.bulletins", text: "bulletins", ipa: "byl.tɛ̃", review: "draft_ai"}
+- {id: "fr.w.cents", text: "cents", ipa: "sɑ̃", review: "draft_ai"}
+- {id: "fr.w.comprises", text: "comprises", ipa: "kɔ̃.pʁiz", of: "compris", review: "draft_ai"}
+- {id: "fr.w.d-habiter", text: "d'habiter", ipa: "da.bi.te", of: "habiter", review: "draft_ai"}
+- {id: "fr.w.habiter", text: "habiter", ipa: "a.bi.te", review: "draft_ai"}
+- {id: "fr.w.derniers", text: "derniers", ipa: "dɛʁ.nje", of: "dernier", review: "draft_ai"}
+- {id: "fr.w.devrais", text: "devrais", ipa: "də.vʁɛ", of: "devoir", review: "draft_ai"}
+- {id: "fr.w.derangerait", text: "dérangerait", ipa: "de.ʁɑ̃ʒ.ʁɛ", of: "déranger", review: "draft_ai"}
+- {id: "fr.w.faudrait", text: "faudrait", ipa: "fo.dʁɛ", of: "il faut", review: "draft_ai"}
+- {id: "fr.w.faudrait-il", text: "faudrait-il", ipa: "fo.dʁɛ.til", of: "il faut", review: "draft_ai"}
+- {id: "fr.w.ferais", text: "ferais", ipa: "fə.ʁɛ", of: "faire", review: "draft_ai"}
+- {id: "fr.w.ferme-verb", text: "ferme", ipa: "fɛʁm", of: "fermer", review: "draft_ai"}
+- {id: "fr.w.j-acheterais", text: "j'achèterais", ipa: "ʒa.ʃɛt.ʁɛ", of: "acheter", review: "draft_ai"}
+- {id: "fr.w.acheterais", text: "achèterais", ipa: "a.ʃɛt.ʁɛ", of: "acheter", review: "draft_ai"}
+- {id: "fr.w.pourrait", text: "pourrait", ipa: "pu.ʁɛ", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.pourriez", text: "pourriez", ipa: "pu.ʁje", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.prendrais", text: "prendrais", ipa: "pʁɑ̃.dʁɛ", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.salaire", text: "salaire", ipa: "sa.lɛʁ", review: "draft_ai"}
+- {id: "fr.w.serait", text: "serait", ipa: "sə.ʁɛ", of: "être", review: "draft_ai"}
+- {id: "fr.w.voyagerais", text: "voyagerais", ipa: "vwa.jaʒ.ʁɛ", of: "voyager", review: "draft_ai"}
+- {id: "fr.w.vos", text: "vos", ipa: "vo", review: "draft_ai"}
+# Level 19 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.j-en", text: "j'en", ipa: "ʒɑ̃", review: "draft_ai"}
+- {id: "fr.w.j-y", text: "j'y", ipa: "ʒi", review: "draft_ai"}
+- {id: "fr.w.n-en", text: "n'en", ipa: "nɑ̃", review: "draft_ai"}
+- {id: "fr.w.achete", text: "acheté", ipa: "aʃ.te", of: "acheter", review: "draft_ai"}
+- {id: "fr.w.envoyez", text: "envoyez", ipa: "ɑ̃.vwa.je", of: "envoyer", review: "draft_ai"}
+- {id: "fr.w.fragiles", text: "fragiles", ipa: "fʁa.ʒil", of: "fragile", review: "draft_ai"}
+- {id: "fr.w.habitez", text: "habitez", ipa: "a.bi.te", of: "habiter", review: "draft_ai"}
+- {id: "fr.w.pense", text: "pense", ipa: "pɑ̃s", of: "penser", review: "draft_ai"}
+- {id: "fr.w.penses", text: "penses", ipa: "pɑ̃s", of: "penser", review: "draft_ai"}
+- {id: "fr.w.t-inquiete", text: "t'inquiète", ipa: "tɛ̃.kjɛt", of: "s'inquiéter", review: "draft_ai"}
+- {id: "fr.w.inquiete", text: "inquiète", ipa: "ɛ̃.kjɛt", of: "s'inquiéter", review: "draft_ai"}
+- {id: "fr.w.voulez-vous", text: "voulez-vous", ipa: "vu.le.vu", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.sure", text: "sûre", ipa: "syʁ", of: "sûr", review: "draft_ai"}
+# Level 20 forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.avis", text: "avis", ipa: "a.vi", review: "draft_ai"}
+- {id: "fr.w.change", text: "change", ipa: "ʃɑ̃ʒ", of: "changer", review: "draft_ai"}
+- {id: "fr.w.conseille", text: "conseillé", ipa: "kɔ̃.se.je", of: "conseiller", review: "draft_ai"}
+- {id: "fr.w.excellents", text: "excellents", ipa: "ɛk.sɛ.lɑ̃", of: "excellent", review: "draft_ai"}
+- {id: "fr.w.habite", text: "habite", ipa: "a.bit", of: "habiter", review: "draft_ai"}
+- {id: "fr.w.j-adore", text: "j'adore", ipa: "ʒa.dɔʁ", of: "adorer", review: "draft_ai"}
+- {id: "fr.w.adore", text: "adore", ipa: "a.dɔʁ", of: "adorer", review: "draft_ai"}
+- {id: "fr.w.m-as", text: "m'as", ipa: "ma", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.moment", text: "moment", ipa: "mɔ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.pense-pp", text: "pensé", ipa: "pɑ̃.se", of: "penser", review: "draft_ai"}
+- {id: "fr.w.plu", text: "plu", ipa: "ply", of: "plaire", review: "draft_ai"}
+- {id: "fr.w.recommande", text: "recommande", ipa: "ʁə.kɔ.mɑ̃d", of: "recommander", review: "draft_ai"}
+- {id: "fr.w.trouve-pp", text: "trouvé", ipa: "tʁu.ve", of: "trouver", review: "draft_ai"}
+- {id: "fr.w.choisis", text: "choisis", ipa: "ʃwa.zi", of: "choisir", review: "draft_ai"}
+# Kami Newsroom forms. Drafted by AI: not yet reviewed.
+- {id: "fr.w.appuie", text: "appuie", ipa: "a.pɥi", of: "appuyer sur", review: "draft_ai"}
+- {id: "fr.w.descend", text: "descend", ipa: "de.sɑ̃", of: "descendre", review: "draft_ai"}
+- {id: "fr.w.donne", text: "donne", ipa: "dɔn", of: "donner", review: "draft_ai"}
+- {id: "fr.w.dis", text: "dis", ipa: "di", of: "dire", review: "draft_ai"}
+- {id: "fr.w.repond", text: "répond", ipa: "ʁe.pɔ̃", of: "répondre", review: "draft_ai"}
+- {id: "fr.w.ecoutez", text: "écoutez", ipa: "e.ku.te", of: "écouter", review: "draft_ai"}
+- {id: "fr.w.ouvre", text: "ouvre", ipa: "uvʁ", of: "ouvrir", review: "draft_ai"}
+- {id: "fr.w.connait", text: "connaît", ipa: "kɔ.nɛ", of: "connaître", review: "draft_ai"}
+- {id: "fr.w.apporte-pp", text: "apporté", ipa: "a.pɔʁ.te", of: "apporter", review: "draft_ai"}
+- {id: "fr.w.courez", text: "courez", ipa: "ku.ʁe", of: "courir", review: "draft_ai"}
+- {id: "fr.w.cours-v", text: "cours", ipa: "kuʁ", of: "courir", review: "draft_ai"}
+- {id: "fr.w.nagez", text: "nagez", ipa: "na.ʒe", of: "nager", review: "draft_ai"}
+- {id: "fr.w.attendez", text: "attendez", ipa: "a.tɑ̃.de", of: "attendre", review: "draft_ai"}
+- {id: "fr.w.desserts", text: "desserts", ipa: "de.sɛʁ", of: "le dessert", review: "draft_ai"}

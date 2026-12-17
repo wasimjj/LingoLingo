@@ -1,0 +1,25 @@
+# Level 33: Regrets. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.j-aurais-du-partir-plus-tot", text: "J'aurais dû partir plus tôt."}
+- {id: "fr.s.je-me-suis-trompe-de-route", text: "Je me suis trompé de route.", alt: ["Je me suis trompée de route."]}
+- {id: "fr.s.je-n-avais-pas-prevu-ca", text: "Je n'avais pas prévu ça."}
+- {id: "fr.s.j-aurais-pu-accepter-ce-poste", text: "J'aurais pu accepter ce poste."}
+- {id: "fr.s.tu-as-manque-une-belle-occasion", text: "Tu as manqué une belle occasion."}
+- {id: "fr.s.tu-aurais-du-me-prevenir", text: "Tu aurais dû me prévenir !"}
+- {id: "fr.s.si-j-avais-su-je-serais-venu", text: "Si j'avais su, je serais venu.", alt: ["Si j'avais su, je serais venue."]}
+- {id: "fr.s.si-le-reveil-avait-sonne-je-serais-arrive-a-l-heure", text: "Si le réveil avait sonné, je serais arrivé à l'heure."}
+- {id: "fr.s.si-tu-m-avais-demande-je-t-aurais-aide", text: "Si tu m'avais demandé, je t'aurais aidé."}
+- {id: "fr.s.si-on-ne-s-etait-pas-rencontres-ma-vie-aurait-ete-differente", text: "Si on ne s'était pas rencontrés, ma vie aurait été différente."}
+- {id: "fr.s.on-s-est-rencontres-par-hasard", text: "On s'est rencontrés par hasard."}
+- {id: "fr.s.si-j-avais-pris-le-train-je-ne-t-aurais-jamais-rencontre", text: "Si j'avais pris le train, je ne t'aurais jamais rencontré.", alt: ["Si j'avais pris le train, je ne t'aurais jamais rencontrée."]}
+- {id: "fr.s.ce-n-est-pas-ma-faute", text: "Ce n'est pas ma faute !"}
+- {id: "fr.s.je-ne-l-ai-pas-fait-expres", text: "Je ne l'ai pas fait exprès."}
+- {id: "fr.s.il-s-est-excuse-tout-de-suite", text: "Il s'est excusé tout de suite."}
+- {id: "fr.s.tu-m-en-veux-encore", text: "Tu m'en veux encore ?"}
+- {id: "fr.s.pardonne-moi-je-ne-recommencerai-pas", text: "Pardonne-moi, je ne recommencerai pas."}
+- {id: "fr.s.promis-je-ferai-attention", text: "Promis, je ferai attention."}
+- {id: "fr.s.avec-le-recul-c-etait-une-erreur", text: "Avec le recul, c'était une erreur."}
+- {id: "fr.s.si-c-etait-a-refaire-je-le-referais", text: "Si c'était à refaire, je le referais."}
+- {id: "fr.s.j-en-ai-tire-une-lecon", text: "J'en ai tiré une leçon."}
+- {id: "fr.s.c-etait-la-bonne-decision", text: "C'était la bonne décision."}
+- {id: "fr.s.j-assume-mes-choix", text: "J'assume mes choix."}
+- {id: "fr.s.j-avais-tort-je-le-reconnais", text: "J'avais tort, je le reconnais."}

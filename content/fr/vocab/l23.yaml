@@ -1,0 +1,25 @@
+# Level 23: Life at home. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.ranger", text: "ranger", pos: "verb", ipa: "ʁɑ̃.ʒe", syllables: ["ran", "ger"], stress: 1, emoji: "🧹", examples: ["fr.s.ta-chambre-tu-la-ranges-quand"]}
+- {id: "fr.v.le-linge", text: "le linge", pos: "noun", gender: "m", ipa: "lə.lɛ̃ʒ", syllables: ["le", "linge"], stress: 1, emoji: "👕", examples: ["fr.s.le-linge-je-le-mets-dans-la-machine-a-laver"]}
+- {id: "fr.v.la-machine-a-laver", text: "la machine à laver", pos: "noun", gender: "f", ipa: "la.ma.ʃi.na.la.ve", syllables: ["la", "ma", "chi", "na", "la", "ver"], stress: 5, emoji: "🧺", examples: ["fr.s.le-linge-je-le-mets-dans-la-machine-a-laver"]}
+- {id: "fr.v.l-aspirateur", text: "l'aspirateur", pos: "noun", gender: "m", ipa: "las.pi.ʁa.tœʁ", syllables: ["l'as", "pi", "ra", "teur"], stress: 3, emoji: "🧹", examples: ["fr.s.l-aspirateur-je-l-ai-passe-ce-matin"]}
+- {id: "fr.v.la-poubelle", text: "la poubelle", pos: "noun", gender: "f", plural: "les poubelles", ipa: "la.pu.bɛl", syllables: ["la", "pou", "belle"], stress: 2, emoji: "🗑️", examples: ["fr.s.la-poubelle-je-vais-la-sortir"]}
+- {id: "fr.v.le-menage", text: "le ménage", pos: "noun", gender: "m", ipa: "lə.me.naʒ", syllables: ["le", "mé", "nage"], stress: 2, emoji: "🧽", examples: ["fr.s.je-fais-le-menage-le-samedi"]}
+- {id: "fr.v.lui", text: "lui", pos: "pronoun", ipa: "lɥi", syllables: ["lui"], stress: 0, emoji: "👤", examples: ["fr.s.je-lui-telephone-ce-soir"]}
+- {id: "fr.v.leur", text: "leur", pos: "pronoun", ipa: "lœʁ", syllables: ["leur"], stress: 0, emoji: "👥", examples: ["fr.s.je-leur-ai-donne-un-cadeau"]}
+- {id: "fr.v.telephoner", text: "téléphoner", pos: "verb", ipa: "te.le.fɔ.ne", syllables: ["té", "lé", "pho", "ner"], stress: 3, emoji: "📞", examples: ["fr.s.je-lui-telephone-ce-soir"]}
+- {id: "fr.v.preter", text: "prêter", pos: "verb", ipa: "pʁɛ.te", syllables: ["prê", "ter"], stress: 1, emoji: "🤲", examples: ["fr.s.tu-peux-me-preter-ton-velo"]}
+- {id: "fr.v.emprunter", text: "emprunter", pos: "verb", ipa: "ɑ̃.pʁœ̃.te", syllables: ["em", "prun", "ter"], stress: 2, emoji: "🔄", examples: ["fr.s.j-ai-emprunte-la-voiture-de-mon-frere"]}
+- {id: "fr.v.la-verite", text: "la vérité", pos: "noun", gender: "f", ipa: "la.ve.ʁi.te", syllables: ["la", "vé", "ri", "té"], stress: 3, emoji: "✅", examples: ["fr.s.tu-leur-as-dit-la-verite"]}
+- {id: "fr.v.toucher", text: "toucher", pos: "verb", ipa: "tu.ʃe", syllables: ["tou", "cher"], stress: 1, emoji: "✋", examples: ["fr.s.ne-le-touche-pas-c-est-fragile"]}
+- {id: "fr.v.poser", text: "poser", pos: "verb", ipa: "po.ze", syllables: ["po", "ser"], stress: 1, emoji: "📥", examples: ["fr.s.pose-le-sur-la-table"]}
+- {id: "fr.v.jeter", text: "jeter", pos: "verb", ipa: "ʒə.te", syllables: ["je", "ter"], stress: 1, emoji: "🗑️", examples: ["fr.s.ne-jette-pas-ca"]}
+- {id: "fr.v.montrer", text: "montrer", pos: "verb", ipa: "mɔ̃.tʁe", syllables: ["mon", "trer"], stress: 1, emoji: "👉", examples: ["fr.s.montre-moi-ta-nouvelle-chambre"]}
+- {id: "fr.v.expliquer", text: "expliquer", pos: "verb", ipa: "ɛks.pli.ke", syllables: ["ex", "pli", "quer"], stress: 2, emoji: "🧑‍🏫", examples: ["fr.s.explique-lui-le-probleme"]}
+- {id: "fr.v.vas-y", text: "vas-y", pos: "interjection", ipa: "va.zi", syllables: ["va", "zy"], stress: 1, emoji: "👍", examples: ["fr.s.vas-y-je-t-ecoute"]}
+- {id: "fr.v.le-colocataire", text: "le colocataire", pos: "noun", gender: "m", plural: "les colocataires", ipa: "lə.kɔ.lɔ.ka.tɛʁ", syllables: ["le", "co", "lo", "ca", "taire"], stress: 4, emoji: "🏠", examples: ["fr.s.mon-colocataire-ne-fait-jamais-la-vaisselle"]}
+- {id: "fr.v.le-droit", text: "le droit", pos: "noun", gender: "m", ipa: "lə.dʁwa", syllables: ["le", "droit"], stress: 1, emoji: "⚖️", examples: ["fr.s.on-a-le-droit-d-inviter-des-amis"]}
+- {id: "fr.v.inviter", text: "inviter", pos: "verb", ipa: "ɛ̃.vi.te", syllables: ["in", "vi", "ter"], stress: 2, emoji: "💌", examples: ["fr.s.on-a-le-droit-d-inviter-des-amis"]}
+- {id: "fr.v.interdit", text: "interdit", pos: "adjective", ipa: "ɛ̃.tɛʁ.di", syllables: ["in", "ter", "dit"], stress: 2, emoji: "🚫", feminine: "interdite", feminine_ipa: "ɛ̃.tɛʁ.dit", examples: ["fr.s.il-est-interdit-de-fumer-dans-l-appartement"]}
+- {id: "fr.v.chacun", text: "chacun", pos: "pronoun", ipa: "ʃa.kœ̃", syllables: ["cha", "cun"], stress: 1, emoji: "👥", examples: ["fr.s.chacun-fait-le-menage-une-fois-par-semaine"]}
+- {id: "fr.v.c-est-a-toi", text: "c'est à toi", pos: "expression", ipa: "sɛ.ta.twa", syllables: ["c'est", "à", "toi"], stress: 2, emoji: "👉", examples: ["fr.s.c-est-a-toi-de-sortir-la-poubelle"]}

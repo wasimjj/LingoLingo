@@ -1,0 +1,43 @@
+id: fr.l21
+ordinal: 21
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l21.u1
+    grammar: [fr.g.pc-vs-imparfait]
+    lessons:
+      - {id: fr.l21.u1.k1, kind: learn, vocab: [fr.v.tout-a-coup, fr.v.sortir, fr.v.crier, fr.v.traverser],
+         sentences: [fr.s.il-pleuvait-quand-j-ai-voulu-sortir, fr.s.je-traversais-la-rue-quand-mon-telephone-a-sonne, fr.s.tout-a-coup-quelqu-un-a-crie]}
+      - {id: fr.l21.u1.k2, kind: learn, vocab: [fr.v.pendant-que, fr.v.au-moment-ou, fr.v.qu-est-ce-qui-s-est-passe],
+         sentences: [fr.s.qu-est-ce-qui-s-est-passe, fr.s.pendant-que-je-dormais-il-a-neige, fr.s.au-moment-ou-je-suis-arrive-le-train-partait]}
+      - {id: fr.l21.u1.k3, kind: listening}
+      - {id: fr.l21.u1.k4, kind: checkpoint}
+  - id: fr.l21.u2
+    grammar: [fr.g.en-train-de-venir-de]
+    lessons:
+      - {id: fr.l21.u2.k1, kind: learn, vocab: [fr.v.en-train-de, fr.v.faire-la-cuisine, fr.v.la-vaisselle],
+         sentences: [fr.s.j-etais-en-train-de-faire-la-cuisine-quand-tu-as-appele, fr.s.il-est-en-train-de-faire-la-vaisselle, fr.s.nous-etions-en-train-de-manger]}
+      - {id: fr.l21.u2.k2, kind: learn, vocab: [fr.v.je-venais-de, fr.v.a-peine, fr.v.juste],
+         sentences: [fr.s.je-venais-de-rentrer-quand-il-a-commence-a-pleuvoir, fr.s.elle-venait-juste-de-partir, fr.s.j-avais-a-peine-fini-mon-cafe]}
+      - {id: fr.l21.u2.k3, kind: speaking, sentences: [fr.s.j-etais-en-train-de-faire-la-cuisine-quand-tu-as-appele, fr.s.je-venais-de-rentrer-quand-il-a-commence-a-pleuvoir, fr.s.je-traversais-la-rue-quand-mon-telephone-a-sonne, fr.s.au-moment-ou-je-suis-arrive-le-train-partait]}
+      - {id: fr.l21.u2.k4, kind: checkpoint}
+  - id: fr.l21.u3
+    grammar: [fr.g.story-order]
+    lessons:
+      - {id: fr.l21.u3.k1, kind: learn, vocab: [fr.v.au-debut, fr.v.puis, fr.v.finalement],
+         sentences: [fr.s.au-debut-tout-allait-bien, fr.s.puis-le-ciel-est-devenu-noir, fr.s.finalement-on-est-rentres-a-pied]}
+      - {id: fr.l21.u3.k2, kind: learn, vocab: [fr.v.le-ciel, fr.v.l-orage, fr.v.la-peur],
+         sentences: [fr.s.il-y-avait-un-orage-et-j-avais-peur, fr.s.le-ciel-etait-tout-noir, fr.s.a-la-fin-l-orage-s-est-arrete]}
+      - {id: fr.l21.u3.k3, kind: review}
+      - {id: fr.l21.u3.k4, kind: checkpoint}
+  - id: fr.l21.u4
+    grammar: [fr.g.reacting]
+    lessons:
+      - {id: fr.l21.u4.k1, kind: learn, vocab: [fr.v.ah-bon, fr.v.et-alors, fr.v.quelle-histoire],
+         sentences: [fr.s.ah-bon-et-alors-qu-est-ce-que-tu-as-fait, fr.s.quelle-histoire-tu-as-eu-de-la-chance]}
+      - {id: fr.l21.u4.k2, kind: learn, vocab: [fr.v.la-chance, fr.v.tu-plaisantes, fr.v.heureusement],
+         sentences: [fr.s.tu-plaisantes-tu-n-as-pas-eu-peur, fr.s.heureusement-personne-n-a-ete-blesse, fr.s.malheureusement-j-ai-rate-le-dernier-train]}
+      - {id: fr.l21.u4.k3, kind: speaking, sentences: [fr.s.ah-bon-et-alors-qu-est-ce-que-tu-as-fait, fr.s.malheureusement-j-ai-rate-le-dernier-train, fr.s.quelle-histoire-tu-as-eu-de-la-chance, fr.s.heureusement-personne-n-a-ete-blesse]}
+      - {id: fr.l21.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

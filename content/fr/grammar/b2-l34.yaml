@@ -1,0 +1,5 @@
+# Level 34: He said that…. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.reported-present", cefr: "B2.1", examples: ["fr.s.il-dit-qu-il-est-malade", "fr.s.elle-repete-toujours-qu-elle-est-fatiguee", "fr.s.le-directeur-annonce-qu-il-part-a-la-retraite"]}
+- {id: "fr.g.reported-past", cefr: "B2.1", examples: ["fr.s.il-m-a-dit-qu-il-viendrait-demain", "fr.s.elle-a-explique-qu-elle-etait-malade", "fr.s.il-a-avoue-qu-il-avait-menti"]}
+- {id: "fr.g.reported-questions", cefr: "B2.1", examples: ["fr.s.il-m-a-demande-si-j-etais-libre", "fr.s.elle-voulait-savoir-ou-se-trouvait-la-gare", "fr.s.je-me-suis-renseigne-sur-les-horaires"]}
+- {id: "fr.g.passing-messages", cefr: "B2.1", examples: ["fr.s.dis-lui-bonjour-de-ma-part", "fr.s.je-lui-transmettrai-le-message", "fr.s.tu-lui-diras-que-je-l-appellerai"]}

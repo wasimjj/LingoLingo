@@ -52,10 +52,12 @@ data class Course(
     val locale: String,
     val flag: String,
     val units: List<CourseUnit>,
+    /** Newsroom episodes as lessons that are not on the path (see PackAdapter). */
+    val episodes: List<Lesson> = emptyList(),
 ) {
     val lessons: List<Lesson> by lazy { units.flatMap { it.lessons } }
 
-    fun lesson(id: String): Lesson? = lessons.firstOrNull { it.id == id }
+    fun lesson(id: String): Lesson? = lessons.firstOrNull { it.id == id } ?: episodes.firstOrNull { it.id == id }
     fun lessonIndex(id: String): Int = lessons.indexOfFirst { it.id == id }
     fun unitIndexOf(lessonId: String): Int = units.indexOfFirst { u -> u.lessons.any { it.id == lessonId } }
 

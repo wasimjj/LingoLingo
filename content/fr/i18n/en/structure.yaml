@@ -8,21 +8,27 @@ fr.s01:
 fr.s02:
   title: Beginner Foundations
   description: Talk about the past and future, get around, solve simple problems.
+fr.s03:
+  title: Intermediate
+  description: Tell stories, explain problems, give reasons and say what must happen.
+fr.s04:
+  title: Upper Intermediate
+  description: Debate, imagine, regret, report what others said and follow formal French.
 
 fr.l01:
   title: Bonjour!
   description: Greet people, introduce yourself and survive your first conversation.
   goals:
-    - {id: g1, review: draft_ai, text: "Greet people and say goodbye at any time of day", suggest: "Greet people and say goodbye, formally or casually", why: "The level teaches formal and casual greetings, but no bonne nuit or bonne soirée, so \"any time of day\" claims too much."}
-    - {id: g2, review: draft_ai, text: "Say your name and ask for someone else's"}
-    - {id: g3, review: draft_ai, text: "Say how you are and ask someone to repeat or slow down"}
+    - {id: g1, review: reviewed, approved: "fc5cc3bb48df", text: "Greet people and say goodbye at any time of day"}
+    - {id: g2, review: reviewed, approved: "73ad76bc3713", text: "Say your name and ask for someone else's"}
+    - {id: g3, review: reviewed, approved: "a087d59f8d14", text: "Say how you are and ask someone to repeat or slow down"}
 fr.l01.u1:
   title: Hello and goodbye
   description: Greetings, thanks and polite words.
   tip: French has two words for "you". Use "vous" with strangers and adults you don't know, "tu" with friends and children.
   goals:
-    - {id: g1, review: draft_ai, text: "Greet people and say goodbye, formally or casually"}
-    - {id: g2, review: draft_ai, text: "Say please, thank you and excuse me"}
+    - {id: g1, review: reviewed, approved: "883beb2346ea", text: "Greet people and say goodbye, formally or casually"}
+    - {id: g2, review: reviewed, approved: "e9215db88487", text: "Say please, thank you and excuse me"}
 fr.l01.u1.k1: {title: "Saying hello"}
 fr.l01.u1.k2: {title: "Please and thank you"}
 fr.l01.u1.k3: {title: "Excuse me"}
@@ -33,8 +39,8 @@ fr.l01.u2:
   description: Names, introductions and "to be".
   tip: In questions, French often just raises the voice at the end, like "Vous parlez anglais ?"
   goals:
-    - {id: g1, review: draft_ai, text: "Say your name and ask for someone else's"}
-    - {id: g2, review: draft_ai, text: "Say who you are with je suis, and introduce a friend"}
+    - {id: g1, review: reviewed, approved: "73ad76bc3713", text: "Say your name and ask for someone else's"}
+    - {id: g2, review: reviewed, approved: "00923bdef1a6", text: "Say who you are with je suis, and introduce a friend"}
 fr.l01.u2.k1: {title: "My name is…"}
 fr.l01.u2.k2: {title: "I am, you are"}
 fr.l01.u2.k3: {title: "Friends"}
@@ -45,8 +51,8 @@ fr.l01.u3:
   description: Feelings and phrases that rescue a conversation.
   tip: '"Ne … pas" wraps around the verb to make it negative: je ne comprends pas.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say how you are and ask how someone is"}
-    - {id: g2, review: draft_ai, text: "Say you don't understand, and ask someone to repeat or slow down"}
+    - {id: g1, review: reviewed, approved: "59d876cd90ba", text: "Say how you are and ask how someone is"}
+    - {id: g2, review: reviewed, approved: "8572412a9bd6", text: "Say you don't understand, and ask someone to repeat or slow down"}
 fr.l01.u3.k1: {title: "How are you?"}
 fr.l01.u3.k2: {title: "Help! Say it again"}
 fr.l01.u3.k3: {title: "Languages"}

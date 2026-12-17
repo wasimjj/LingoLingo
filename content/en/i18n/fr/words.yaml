@@ -1,0 +1,36 @@
+# Sens en français du glossaire des petits mots (content/en/words). Rédigé par IA : pas encore relu.
+en.w.a: {gloss: ["un", "une"], note: "Devant une voyelle : an."}
+en.w.are: {gloss: ["es", "êtes", "sont"], note: "Forme de be : you are, we are, they are."}
+en.w.bye: {gloss: ["salut", "au revoir"], note: "Familier, comme « salut » pour partir."}
+en.w.can: {gloss: ["pouvoir", "peux", "pouvez"], note: "Can you…? = Tu peux… ? / Vous pouvez… ?"}
+en.w.could: {gloss: ["pourriez", "pourrais"], note: "Plus poli que can."}
+en.w.do: {gloss: ["(sans traduction dans une question)", "faire"], note: "Sert à poser une question : Do you speak French?"}
+en.w.have: {gloss: ["avoir", "passer (une journée)"]}
+en.w.i: {gloss: ["je", "moi"], note: "Toujours avec une majuscule."}
+en.w.i-m: {gloss: ["je suis"], note: "Forme courte de I am."}
+en.w.me: {gloss: ["moi", "me"]}
+en.w.more: {gloss: ["plus"], note: "More slowly = plus lentement."}
+en.w.my: {gloss: ["mon", "ma", "mes"], note: "Un seul mot pour mon, ma et mes."}
+en.w.okay: {gloss: ["d'accord", "OK"]}
+en.w.one: {gloss: ["un", "une"]}
+en.w.pleased: {gloss: ["ravi", "content"], note: "Pleased to meet you = Ravi de vous rencontrer."}
+en.w.this: {gloss: ["ce", "cette", "voici"], note: "This is… = Voici… / C'est…"}
+en.w.today: {gloss: ["aujourd'hui"]}
+en.w.what: {gloss: ["que", "quoi", "quel"]}
+en.w.what-s: {gloss: ["quel est", "qu'est-ce que c'est"], note: "Forme courte de what is."}
+en.w.you-re: {gloss: ["tu es", "vous êtes"], note: "Forme courte de you are."}
+en.w.your: {gloss: ["ton", "ta", "votre", "vos"], note: "Un seul mot pour ton, ta, votre et vos."}
+en.w.coffee: {gloss: ["café"]}
+en.w.day: {gloss: ["jour", "journée"]}
+en.w.good: {gloss: ["bon", "bonne", "bien"]}
+en.w.is: {gloss: ["est"], note: "Forme de be : he is, she is, it is."}
+en.w.meet: {gloss: ["rencontrer"]}
+en.w.name: {gloss: ["nom", "prénom"], note: "My name is… = Je m'appelle…"}
+en.w.name-s: {gloss: ["nom est"], note: "Forme courte de name is."}
+en.w.not: {gloss: ["pas", "ne… pas"], note: "I'm not tired. = Je ne suis pas fatigué."}
+en.w.speak: {gloss: ["parler"]}
+en.w.that: {gloss: ["ça", "cela"]}
+en.w.to: {gloss: ["(sans traduction devant un verbe)", "à"], note: "Nice to meet you: to introduit le verbe."}
+en.w.understand: {gloss: ["comprendre"]}
+en.w.welcome: {gloss: ["bienvenu"], note: "You're welcome = De rien."}
+en.w.you: {gloss: ["tu", "vous", "toi"], note: "Un seul mot pour tu et vous."}

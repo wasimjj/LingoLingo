@@ -41,6 +41,9 @@ REPO = Path(__file__).resolve().parents[2]
 FORMAT = 3  # source and pack format. New pack fields are additive, so installed apps keep reading the packs.
 CEFR = ["Pre-A1", "A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "C1.1", "C1.2", "C2"]
 REVIEW = ["draft_ai", "draft_human", "reviewed", "published"]
+# Whether a native speaker has listened to a word's recording. Separate from `review`: a word may be reviewed (meaning, IPA,
+# example, gender) long before its audio is checked, and its audio status never changes with it.
+AUDIO_REVIEW = ["pending", "native_checked"]
 STATE_NAMES = {"draft_ai": "Draft (AI)", "draft_human": "Draft", "reviewed": "Reviewed", "published": "Published"}
 APPROVED = ("reviewed", "published")  # learning outcomes in these states may appear in release builds
 LESSON_KINDS = ["learn", "practice", "listening", "speaking", "review", "checkpoint"]
@@ -62,6 +65,7 @@ I18N_FIELDS = {
     "grammar": ({"title", "body", "summary"}, {"title", "body"}),
     "scenario": ({"title", "description", "context", "objectives", "hints", "turns", "characters", "review_note"},  # see scenarios.py
                  {"title", "description"}),
+    "episode": ({"title", "headline", "lines", "outro", "statements", "challenge", "roles"}, {"title", "headline"}),  # see newsroom.py
 }
 
 
@@ -167,6 +171,7 @@ class Course:
         self.sentences: dict[str, dict] = {}
         self.grammar: dict[str, dict] = {}
         self.scenarios: dict[str, dict] = {}
+        self.episodes: dict[str, dict] = {}  # Kami Newsroom (newsroom.py)
         self.words: dict[str, dict] = {}
         self.levels: list[dict] = []
         self.kinds: dict[str, str] = {}  # id -> entity type (for overlay validation)
@@ -215,8 +220,10 @@ class Course:
         _load_list_dir(self.dir / "grammar", "grammar", rep, self.grammar, self.dir)
         _load_list_dir(self.dir / "scenarios", "scenario", rep, self.scenarios, self.dir)
         _load_list_dir(self.dir / "words", "word", rep, self.words, self.dir)
+        if (self.dir / "newsroom").is_dir():
+            _load_list_dir(self.dir / "newsroom", "episode", rep, self.episodes, self.dir)
         for kind, table in (("vocab", self.vocab), ("sentence", self.sentences), ("grammar", self.grammar),
-                            ("scenario", self.scenarios), ("word", self.words)):
+                            ("scenario", self.scenarios), ("word", self.words), ("episode", self.episodes)):
             for iid in table:
                 if iid in self.kinds:
                     rep.err(self.where(kind), f"id '{iid}' is used by another entity")
@@ -247,7 +254,14 @@ class Course:
                 rep.err(self.where(f"pron/{f.name}"), "language is not in languages.yaml")
                 continue
             data = _load(f) or {}
-            self.pron[lang] = {"general": data.get("general") or {}, "entries": data.get("entries") or {}}
+            self.pron[lang] = {"general": data.get("general") or {}, "entries": data.get("entries") or {}, "sounds": data.get("sounds") or []}
+            for snd in self.pron[lang]["sounds"]:
+                if snd.get("review", "draft_ai") not in REVIEW:
+                    rep.err(self.where(f"pron/{f.name}"), f"sound '{snd.get('id')}': unknown review state")
+                for g in snd.get("groups") or []:
+                    for vid in g.get("words") or []:
+                        if vid not in self.vocab:
+                            rep.err(self.where(f"pron/{f.name}"), f"sound '{snd.get('id')}': unknown vocab '{vid}'")
 
     # --- validation ------------------------------------------------------------------------------
     def validate(self) -> None:
@@ -277,13 +291,49 @@ class Course:
                 rep.err(f"word '{wid}'", f"review must be one of {REVIEW}")
         self._validate_levels()
         self._validate_scenarios()
+        from newsroom import validate_episode
+        for eid, ep in self.episodes.items():
+            validate_episode(self, eid, ep)
         self._validate_overlays()
+
+    def _units_by(self, level: int, units: int | None):
+        """Units of levels 1..[level]; of [level] itself only the first [units], if given."""
+        for lv in self.levels:
+            n = lv.get("ordinal", 0)
+            if n < level or (n == level and units is None):
+                yield from lv.get("units", [])
+            elif n == level:
+                yield from lv.get("units", [])[:units]
+
+    def tokens_by(self, level: int, units: int | None = None) -> set[str]:
+        """Words (newsroom.tokens) of the vocab and sentences that the lessons of levels 1..[level] teach (see _units_by)."""
+        from newsroom import tokens
+        out: set[str] = set()
+        for u in self._units_by(level, units):
+            for k in u.get("lessons", []):
+                for v in k.get("vocab", []):
+                    if v in self.vocab:
+                        out |= tokens(self.vocab[v]["text"]) | tokens(self.vocab[v].get("feminine") or "") | tokens(self.vocab[v].get("plural") or "")
+                for x in k.get("sentences", []):
+                    if x in self.sentences:
+                        out |= {t for s in [self.sentences[x]["text"]] + self.sentences[x].get("alt", []) for t in tokens(s)}
+        return out
+
+    def shipped_episodes(self) -> dict:
+        """Release packs carry reviewed newsroom episodes only: nothing unreviewed is published."""
+        return {eid: ep for eid, ep in self.episodes.items() if not self.release or ep.get("review", "draft_ai") in APPROVED}
+
+    def taught_by(self, level: int, units: int | None = None) -> set[str]:
+        """Vocab ids that the lessons of levels 1..[level] teach (see _units_by)."""
+        return {v for u in self._units_by(level, units) for k in u.get("lessons", []) for v in k.get("vocab", [])}
 
     def _validate_vocab(self, vid: str, v: dict) -> None:
         rep, where = self.rep, f"vocab '{vid}'"
         review = v.get("review", "draft_ai")
         if review not in REVIEW:
             rep.err(where, f"review must be one of {REVIEW}")
+        if v.get("audio_review", "pending") not in AUDIO_REVIEW:
+            rep.err(where, f"audio_review must be one of {AUDIO_REVIEW}")
         if not v.get("text"):
             rep.err(where, "missing 'text'")
         if v.get("pos") not in POS:
@@ -401,8 +451,12 @@ class Course:
                     rep.err(self.where(f"i18n/{lang}"), f"'{iid}': gloss must be a non-empty list of strings")
         for lang in sorted(shipping | set(self.overlays)):
             missing = self.missing_for(lang)
-            for iid, f in missing:
-                (rep.err if lang in shipping else rep.warn)(f"{self.id}/{lang}", f"'{iid}' has no '{f}'")
+            if lang in shipping:
+                for iid, f in missing:
+                    rep.err(f"{self.id}/{lang}", f"'{iid}' has no '{f}'")
+            elif missing:  # a language still being translated: one line, not one per text
+                rep.warn(f"{self.id}/{lang}", f"{len(missing)} texts not translated yet, shown in {self.meta['explain_langs'][0]} "
+                                              f"(coverage {self.coverage(lang) * 100:.1f}%)")
             entries = self.pron.get(lang, {}).get("entries", {})
             for vid in entries:
                 if vid not in self.vocab:
@@ -462,6 +516,13 @@ class Course:
     def build_packs(self, lang: str) -> list[tuple[str, dict]]:
         ov = self.overlays.get(lang, {})
         pron = self.pron.get(lang, {"general": {}, "entries": {}})
+        base = self.meta["explain_langs"][0]
+        if lang not in self.meta["explain_langs"]:
+            # A language still being translated: untranslated items show the shipping language's text (the pack stays
+            # incomplete, so only test builds offer it). An item with any translation uses only its own fields.
+            ov = {**self.overlays.get(base, {}), **ov}
+            bp = self.pron.get(base, {})
+            pron = {k: pron.get(k) or bp.get(k) for k in ("general", "sounds")} | {"entries": {**bp.get("entries", {}), **pron.get("entries", {})}}
         t = lambda iid, f, default=None: ov.get(iid, {}).get(f, default)  # noqa: E731
         reg = self.registry[self.meta["target"]]
         complete = not self.missing_for(lang)
@@ -511,6 +572,7 @@ class Course:
                     "goals": [g["text"] for g in self.outcomes(lv["id"], ov) if g["review"] in APPROVED],
                     "outcomes": self.outcomes(lv["id"], ov), "coverage": self.level_coverage(lv),
                     "units": units, "scenarios": level_scen,
+                    "episode": next((eid for eid, ep in self.shipped_episodes().items() if ep.get("level") == lv["ordinal"]), None),
                     "test": {"pass_mark": int(test.get("pass_mark", 80)),
                              "vocab": list(dict.fromkeys(level_vocab)), "sentences": list(dict.fromkeys(level_sent))},
                 })
@@ -522,6 +584,10 @@ class Course:
                 sent_ids.update(self.grammar[gid].get("examples", []))
             for sc in scen_ids:
                 vocab_ids.update(self.scenarios[sc].get("vocab", []))
+            ordinals = {lv["ordinal"] for lv in levels}
+            ep_ids = sorted(eid for eid, ep in self.shipped_episodes().items() if ep.get("level") in ordinals)
+            for eid in ep_ids:
+                vocab_ids.update(self.episodes[eid].get("vocab", []) + self.episodes[eid].get("new", []))
             pack = {
                 "format": FORMAT,
                 "pack": {"course": self.id, "explain": lang, "stage": stage["ordinal"], "version": self.meta["version"],
@@ -539,9 +605,15 @@ class Course:
                                   "body": t(gid, "body"), "examples": self.grammar[gid].get("examples", [])}
                             for gid in sorted(gram_ids)},
                 "scenarios": {sid: self._scenario_out(sid, t) for sid in sorted(scen_ids)},
+                "episodes": {eid: __import__("newsroom").episode_out(self, eid, self.episodes[eid], t) for eid in ep_ids},
                 "words": {wid: {k: w[k] for k in ("text", "ipa", "of", "review") if k in w} | {"gloss": t(wid, "gloss", []), "note": t(wid, "note")}
                           for wid, w in sorted(self.words.items())},
-                "pronunciation": {"general": pron["general"]},
+                "pronunciation": {"general": pron["general"], "sounds": [
+                    {"id": snd["id"], "review": snd.get("review", "draft_ai"), "title": snd["title"], "body": snd["body"],
+                     # Only the examples this stage teaches: they are the ones with a meaning, IPA and voice in this pack.
+                     "groups": [{"label": g["label"], "words": [w for w in g["words"] if w in vocab_ids]} for g in snd.get("groups") or []]}
+                    # Release packs carry only checked sounds guidance, as with learning outcomes.
+                    for snd in pron.get("sounds", []) if not self.release or snd.get("review", "draft_ai") in APPROVED]},
             }
             packs.append((f"{self.id}-{lang}-s{stage['ordinal']:02d}", pack))
         return packs

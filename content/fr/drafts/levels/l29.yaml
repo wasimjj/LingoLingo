@@ -1,0 +1,162 @@
+# Level 29 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 29
+cefr: B1.2
+stage: 3
+title: Places I love
+description: Describe places with où and dont, say what is the most beautiful, and give travel advice.
+goals:
+  - Describe places and moments with où
+  - Join ideas with dont
+  - Say what is the best or most beautiful, and give travel advice
+units:
+  - title: The town where I was born
+    description: The relative pronoun où, for places and times.
+    tip: 'où is used for a place (la ville où je suis né) and also for a time (le jour où on s''est rencontrés).'
+    goals: [Say where you were born or used to go, Describe a quiet place you know]
+    grammar:
+      id: fr.g.relative-ou
+      title: "Where, when: où"
+      summary: C'est la ville où je suis né.
+      body: |
+        **où** joins a place, or a moment, to what happened there:
+
+        - *C'est la ville **où** je suis né.* — the town where
+        - *L'hôtel **où** nous avons dormi était parfait.*
+        - *Je me souviens du jour **où** on s'est rencontrés.* — the day when
+
+        In English "when" after a time word; in French **où**.
+    lessons:
+      - title: Where I was born
+        vocab:
+          - [naître, verb, nɛtʁ, naître, "👶", [to be born], NETR, {ex: né}]
+          - [la région, noun, la.ʁe.ʒjɔ̃, la-ré-gion, "🗺️", [the region, the area], la ray-ZHYOHN, {g: f}]
+          - [le jour, noun, lə.ʒuʁ, le-jour, "☀️", [the day], luh ZHOOR, {g: m, pl: les jours}]
+        sentences:
+          - ["C'est la ville où je suis né.", "It's the town where I was born.", [], ["C'est la ville où je suis née."]]
+          - ["La région où il habite est très belle.", "The region where he lives is very beautiful.", []]
+          - ["Je me souviens du jour où on s'est rencontrés.", "I remember the day we met.", []]
+      - title: A quiet spot
+        vocab:
+          - [l'endroit, noun, lɑ̃.dʁwa, l'en-droit, "📍", [the place, the spot], lahn-DRWA, {g: m, pl: les endroits}]
+          - [tranquille, adjective, tʁɑ̃.kil, tran-quille, "🌿", [quiet, calm, peaceful], trahn-KEEL]
+          - [le coin, noun, lə.kwɛ̃, le-coin, "📌", [the corner, the area, the spot], luh KWAN, {g: m}]
+        sentences:
+          - ["C'est l'endroit où on venait en vacances.", "It's the place where we used to go on holiday.", []]
+          - ["Je connais un petit coin tranquille.", "I know a quiet little spot.", []]
+          - ["L'hôtel où nous avons dormi était parfait.", "The hotel where we slept was perfect.", []]
+    third: "Listen: where is it?"
+  - title: The trip I dream of
+    description: The relative pronoun dont.
+    tip: 'dont replaces de + something: j''ai besoin de ce guide → le guide dont j''ai besoin.'
+    goals: [Say what you need or dream of, Talk about famous places]
+    grammar:
+      id: fr.g.relative-dont
+      title: "Of which, whose: dont"
+      summary: Voilà le guide dont j'ai besoin.
+      body: |
+        **dont** replaces **de** + something, with verbs like *avoir besoin de, rêver de, parler de*:
+
+        - *J'ai besoin **de ce guide**.* → *le guide **dont** j'ai besoin*
+        - *Je rêve **de ce voyage**.* → *le voyage **dont** je rêve*
+        - *un ami **dont** le frère habite à Lyon* — whose
+
+        **ce dont** = what (of which): ***Ce dont** j'ai besoin, c'est de vacances.*
+    lessons:
+      - title: What I need
+        vocab:
+          - [dont, pronoun, dɔ̃, dont, "🔗", [of which, whose, that], DOHN]
+          - [le guide, noun, lə.ɡid, le-guide, "📘", [the guide, the guidebook], luh GEED, {g: m}]
+          - [rêver, verb, ʁɛ.ve, rê-ver, "💭", [to dream], reh-VAY, {note: "rêver de = to dream of"}]
+        sentences:
+          - ["Voilà le guide dont j'ai besoin.", "Here's the guidebook I need.", []]
+          - ["C'est le voyage dont je rêve.", "It's the trip I dream of.", []]
+          - ["C'est un ami dont le frère habite à Lyon.", "He's a friend whose brother lives in Lyon.", []]
+      - title: Famous places
+        vocab:
+          - [ce dont, pronoun, sə.dɔ̃, ce-dont, "❔", [what], suh DOHN]
+          - [célèbre, adjective, se.lɛbʁ, cé-lèbre, "⭐", [famous], say-LEBR]
+          - [le monument, noun, lə.mɔ.ny.mɑ̃, le-mo-nu-ment, "🗼", [the monument, the sight], luh mo-new-MAHN, {g: m, pl: les monuments}]
+        sentences:
+          - ["Ce dont j'ai besoin, c'est de vacances.", "What I need is a holiday.", []]
+          - ["C'est le monument dont tout le monde parle.", "It's the monument everyone talks about.", []]
+          - ["Paris est célèbre pour ses monuments.", "Paris is famous for its monuments.", []]
+    third: The trip I dream of
+  - title: The most beautiful beach
+    description: Superlatives to describe places.
+    tip: 'le / la / les plus + adjective + de: la plus belle plage de la région. l''un des plus… = one of the most…'
+    goals: [Say what is the most beautiful or the oldest, Describe a view or a landscape]
+    grammar:
+      id: fr.g.superlative-places
+      title: "The most…, one of the most…"
+      summary: C'est la plus belle plage de la région.
+      body: |
+        - **le / la / les plus** + adjective + **de**: *la plus belle plage **de** la région*
+        - After the noun, repeat the article: *le château **le plus ancien** de la ville*
+        - **l'un des / l'une des plus** + plural: *l'un des plus beaux paysages de France*
+        - *bon → **le meilleur***: *le meilleur restaurant du quartier*
+    lessons:
+      - title: Beautiful landscapes
+        vocab:
+          - [l'un des, pronoun, lœ̃.de, l'un-des, "☝️", [one of the], luhn DAY]
+          - [le paysage, noun, lə.pe.i.zaʒ, le-pay-sage, "🏞️", [the landscape, the scenery], luh pay-ee-ZAZH, {g: m, pl: les paysages}]
+          - [magnifique, adjective, ma.ɲi.fik, ma-gni-fique, "🤩", [magnificent, beautiful], ma-nyee-FEEK]
+        sentences:
+          - ["C'est l'un des plus beaux paysages de France.", "It's one of the most beautiful landscapes in France.", []]
+          - ["C'est la plus belle plage de la région.", "It's the most beautiful beach in the region.", []]
+          - ["Le paysage est magnifique.", "The scenery is magnificent.", []]
+      - title: The old castle
+        vocab:
+          - [la vue, noun, la.vy, la-vue, "🌅", [the view], la VEW, {g: f}]
+          - [le château, noun, lə.ʃa.to, le-châ-teau, "🏰", [the castle], luh sha-TOH, {g: m, pl: les châteaux}]
+          - [ancien, adjective, ɑ̃.sjɛ̃, an-cien, "🏛️", [old, ancient, former], ahn-SYAN, {fem: ancienne, fem_ipa: ɑ̃.sjɛn}]
+        sentences:
+          - ["C'est le château le plus ancien de la ville.", "It's the oldest castle in the town.", []]
+          - ["On a une belle vue sur la mer.", "We have a lovely view of the sea.", []]
+          - ["C'est le meilleur restaurant du quartier.", "It's the best restaurant in the area.", []]
+    third: Review
+  - title: Travel tips
+    description: Advice, borders, jet lag and getting lost.
+    tip: 'il vaut mieux + infinitive = it''s better to. It is softer than il faut.'
+    goals: [Give travel advice, Tell how your stay went]
+    grammar:
+      id: fr.g.il-vaut-mieux
+      title: "It's better to: il vaut mieux"
+      summary: Il vaut mieux réserver à l'avance.
+      body: |
+        - **Il vaut mieux** + infinitive: *Il vaut mieux réserver à l'avance.* — It's better to book ahead.
+        - **Il faut** + infinitive is stronger: you must.
+        - **J'ai du mal avec** + noun = I struggle with: *J'ai du mal avec le décalage horaire.*
+        - Reflexive verbs in the past take *être*: *On **s'est perdus**.* *Mon séjour **s'est** bien **passé**.*
+    lessons:
+      - title: Better to book
+        vocab:
+          - [il vaut mieux, expression, il.vo.mjø, il-vaut-mieux, "👌", ["it's better to", "you'd better"], eel voh MYUH]
+          - [la frontière, noun, la.fʁɔ̃.tjɛʁ, la-fron-tière, "🛂", [the border], la frohn-TYAIR, {g: f}]
+          - [le visa, noun, lə.vi.za, le-vi-sa, "🛂", [the visa], luh vee-ZA, {g: m}]
+        sentences:
+          - ["Il vaut mieux réserver à l'avance.", "It's better to book in advance.", []]
+          - ["Il faut un visa pour passer la frontière ?", "Do you need a visa to cross the border?", []]
+          - ["Il vaut mieux prendre le train.", "It's better to take the train.", []]
+      - title: Lost in the old town
+        vocab:
+          - [le décalage horaire, noun, lə.de.ka.la.ʒɔ.ʁɛʁ, le-dé-ca-la-geo-raire, "🕐", [jet lag, the time difference], luh day-ka-lazh o-RAIR, {g: m}]
+          - [se perdre, verb, sə.pɛʁdʁ, se-perdre, "🧭", [to get lost], suh PAIRDR, {ex: perdus}]
+          - [le séjour, noun, lə.se.ʒuʁ, le-sé-jour, "🧳", [the stay], luh say-ZHOOR, {g: m}]
+        sentences:
+          - ["J'ai du mal avec le décalage horaire.", "I'm struggling with the jet lag.", []]
+          - ["On s'est perdus dans la vieille ville.", "We got lost in the old town.", []]
+          - ["Mon séjour s'est très bien passé.", "My stay went very well.", []]
+    third: Give travel advice
+glossary:
+  - [beaux, bo, beau, [beautiful, handsome]]
+  - [dormi, dɔʁ.mi, dormir, [slept]]
+  - [décalage, de.ka.laʒ, "", [gap, difference], "le décalage horaire = jet lag"]
+  - [horaire, ɔ.ʁɛʁ, "", [timetable, hourly], "le décalage horaire = jet lag"]
+  - ["l'avance", la.vɑ̃s, "", [advance], "à l'avance = in advance"]
+  - ["l'un", lœ̃, "", [one], "l'un des = one of the"]
+  - [né, ne, naître, [born], "je suis né = I was born"]
+  - [née, ne, naître, [born], "je suis née = I was born"]
+  - [passer, pa.se, "", [to cross, to pass, to spend]]
+  - [perdus, pɛʁ.dy, se perdre, [lost], "on s'est perdus = we got lost"]
+  - [ses, se, son, [his, her, its]]
+  - [vaut, vo, valoir, [is worth], "il vaut mieux = it's better to"]

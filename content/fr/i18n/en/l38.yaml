@@ -1,0 +1,142 @@
+# English overlay for level 38. Drafted by AI: not yet reviewed.
+fr.l38:
+  title: "Arts and culture"
+  description: "Talk about art, shows and exhibitions with lequel, auquel and duquel, and give a nuanced review."
+  goals:
+    - {id: g1, review: draft_ai, text: "Join ideas with a preposition + lequel (avec lequel, pour laquelle)"}
+    - {id: g2, review: draft_ai, text: "Use auquel, duquel and ce à quoi"}
+    - {id: g3, review: draft_ai, text: "Give a nuanced opinion of a show or a work of art"}
+fr.l38.u1:
+  title: "The artist I worked with"
+  description: "Preposition + lequel, laquelle."
+  tip: "After a preposition (avec, pour, dans), use lequel / laquelle / lesquels for things: le stylo avec lequel j'écris."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about artists and exhibitions"}
+    - {id: g2, review: draft_ai, text: "Say the reason why"}
+fr.l38.u1.k1: {title: "The exhibition"}
+fr.l38.u1.k2: {title: "The painter"}
+fr.l38.u1.k3: {title: "Listen: at the museum"}
+fr.l38.u1.k4: {title: "Checkpoint"}
+fr.l38.u2:
+  title: "The competition I entered"
+  description: "auquel, à laquelle, duquel."
+  tip: "à + lequel = auquel, de + lequel = duquel. à + laquelle stays à laquelle."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about events you took part in"}
+    - {id: g2, review: draft_ai, text: "Describe where something is"}
+fr.l38.u2.k1: {title: "A competition"}
+fr.l38.u2.k2: {title: "The park"}
+fr.l38.u2.k3: {title: "Where is it?"}
+fr.l38.u2.k4: {title: "Checkpoint"}
+fr.l38.u3:
+  title: "Not what I expected"
+  description: "ce à quoi; shows and theatre."
+  tip: "ce à quoi = what, with verbs that take à: s'attendre à, penser à. Ce n'est pas ce à quoi je m'attendais."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say a show was or wasn't what you expected"}
+    - {id: g2, review: draft_ai, text: "Describe the atmosphere of a show"}
+fr.l38.u3.k1: {title: "The play"}
+fr.l38.u3.k2: {title: "The atmosphere"}
+fr.l38.u3.k3: {title: "Review"}
+fr.l38.u3.k4: {title: "Checkpoint"}
+fr.l38.u4:
+  title: "A masterpiece?"
+  description: "Giving a nuanced review."
+  tip: "Shade your opinion: pas du tout < un peu < assez < plutôt < très / vraiment."
+  goals:
+    - {id: g1, review: draft_ai, text: "Give a nuanced opinion"}
+    - {id: g2, review: draft_ai, text: "Talk about reviews"}
+fr.l38.u4.k1: {title: "A masterpiece"}
+fr.l38.u4.k2: {title: "The reviews"}
+fr.l38.u4.k3: {title: "Review a show"}
+fr.l38.u4.k4: {title: "Checkpoint"}
+
+fr.s.c-est-l-artiste-avec-lequel-j-ai-travaille: {tr: "He's the artist I worked with."}
+fr.s.voici-le-tableau-pour-lequel-il-est-celebre: {tr: "Here is the painting he's famous for."}
+fr.s.l-exposition-dans-laquelle-on-est-alles-etait-superbe: {tr: "The exhibition we went to was superb."}
+fr.s.c-est-la-raison-pour-laquelle-je-suis-venu: {tr: "That's why I came."}
+fr.s.ce-peintre-a-peint-ce-tableau-a-paris: {tr: "This painter painted this picture in Paris."}
+fr.s.la-salle-dans-laquelle-il-peignait-est-ouverte-au-public: {tr: "The room he painted in is open to the public."}
+fr.s.c-est-le-concours-auquel-j-ai-participe: {tr: "It's the competition I took part in."}
+fr.s.la-conference-a-laquelle-j-assiste-est-passionnante: {tr: "The talk I'm attending is fascinating."}
+fr.s.c-est-un-projet-auquel-je-pense-depuis-longtemps: {tr: "It's a project I've been thinking about for a long time."}
+fr.s.le-parc-pres-duquel-j-habite-est-immense: {tr: "The park I live near is huge."}
+fr.s.il-y-a-une-statue-au-milieu-du-parc: {tr: "There's a statue in the middle of the park."}
+fr.s.ce-n-est-pas-ce-a-quoi-je-m-attendais: {tr: "It's not what I expected."}
+fr.s.la-piece-de-theatre-etait-un-peu-longue: {tr: "The play was a bit long."}
+fr.s.c-est-exactement-ce-a-quoi-je-pensais: {tr: "It's exactly what I was thinking of."}
+fr.s.l-ambiance-du-spectacle-etait-incroyable: {tr: "The atmosphere at the show was incredible."}
+fr.s.tout-le-public-a-applaudi: {tr: "The whole audience applauded."}
+fr.s.ce-film-est-un-vrai-chef-d-oeuvre: {tr: "This film is a real masterpiece."}
+fr.s.la-fin-etait-plutot-decevante: {tr: "The ending was rather disappointing."}
+fr.s.c-est-une-oeuvre-tres-originale: {tr: "It's a very original work."}
+fr.s.je-n-ai-pas-du-tout-aime: {tr: "I didn't like it at all."}
+fr.s.les-critiques-sont-excellentes: {tr: "The reviews are excellent."}
+fr.s.c-est-assez-original-mais-un-peu-long: {tr: "It's quite original, but a bit long."}
+fr.g.relative-lequel:
+  title: "With which, for which: avec lequel, pour laquelle"
+  summary: "C'est l'artiste avec lequel j'ai travaillé."
+  body: |
+    After a **preposition**, use **lequel / laquelle / lesquels / lesquelles**, agreeing with the noun:
+
+    - *le tableau **pour lequel** il est célèbre*
+    - *l'exposition **dans laquelle** on est allés*
+    - *C'est **la raison pour laquelle** je suis venu.* — That's why I came.
+
+    For people, *qui* is also possible: *l'artiste **avec qui** j'ai travaillé*.
+fr.v.l-artiste: {gloss: ["the artist"]}
+fr.v.le-tableau: {gloss: ["the painting", "the picture"]}
+fr.v.l-exposition: {gloss: ["the exhibition"]}
+fr.v.la-raison-pour-laquelle: {gloss: ["the reason why"]}
+fr.v.le-peintre: {gloss: ["the painter"]}
+fr.v.peindre: {gloss: ["to paint"]}
+fr.g.auquel-duquel:
+  title: "auquel, duquel"
+  summary: "C'est le concours auquel j'ai participé."
+  body: |
+    **à** and **de** join with *lequel*:
+
+    | | masculine | feminine | plural |
+    |---|---|---|---|
+    | à + | **auquel** | **à laquelle** | **auxquels / auxquelles** |
+    | de + | **duquel** | **de laquelle** | **desquels / desquelles** |
+
+    *participer **à** un concours* → *le concours **auquel** j'ai participé*.
+    *près **du** parc* → *le parc près **duquel** j'habite*.
+fr.v.auquel: {gloss: ["to which", "which"]}
+fr.v.le-concours: {gloss: ["the competition", "the contest"]}
+fr.v.participer: {gloss: ["to take part", "to participate"]}
+fr.v.duquel: {gloss: ["of which", "which"]}
+fr.v.le-parc: {gloss: ["the park"]}
+fr.v.la-statue: {gloss: ["the statue"]}
+fr.g.ce-a-quoi:
+  title: "What: ce à quoi"
+  summary: "Ce n'est pas ce à quoi je m'attendais."
+  body: |
+    Verbs with **à** (*s'attendre à, penser à*) use **ce à quoi** for "what":
+
+    - *Ce n'est pas **ce à quoi** je m'attendais.* — It's not what I expected.
+    - *C'est exactement **ce à quoi** je pensais.* — It's exactly what I was thinking of.
+
+    Compare *ce que* (Level 24): *C'est **ce que** je voulais.*
+fr.v.ce-a-quoi: {gloss: ["what"]}
+fr.v.s-attendre-a: {gloss: ["to expect"]}
+fr.v.la-piece-de-theatre: {gloss: ["the play"]}
+fr.v.le-spectacle: {gloss: ["the show", "the performance"]}
+fr.v.l-ambiance: {gloss: ["the atmosphere", "the mood"]}
+fr.v.applaudir: {gloss: ["to applaud", "to clap"]}
+fr.g.nuance:
+  title: "Shades of opinion"
+  summary: "C'est assez original, mais un peu long."
+  body: |
+    From weak to strong: **pas du tout** · **un peu** · **assez** · **plutôt** · **très / vraiment**
+
+    - *La fin était **plutôt** décevante.*
+    - *C'est **assez** original, mais **un peu** long.*
+    - *Je n'ai **pas du tout** aimé.*
+fr.v.l-oeuvre: {gloss: ["the work (of art)"]}
+fr.v.le-chef-d-oeuvre: {gloss: ["the masterpiece"]}
+fr.v.decevant: {gloss: ["disappointing"]}
+fr.v.original: {gloss: ["original"]}
+fr.v.pas-du-tout: {gloss: ["not at all"]}
+fr.v.la-critique: {gloss: ["the review", "the criticism", "the critic"]}

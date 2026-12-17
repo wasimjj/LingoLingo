@@ -1,0 +1,43 @@
+id: fr.l28
+ordinal: 28
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l28.u1
+    grammar: [fr.g.gerund]
+    lessons:
+      - {id: fr.l28.u1.k1, kind: learn, vocab: [fr.v.progresser, fr.v.le-podcast, fr.v.l-accent],
+         sentences: [fr.s.j-apprends-le-francais-en-ecoutant-des-podcasts, fr.s.on-progresse-vite-en-parlant-tous-les-jours, fr.s.il-a-perdu-son-accent-en-vivant-a-paris]}
+      - {id: fr.l28.u1.k2, kind: learn, vocab: [fr.v.le-vocabulaire, fr.v.la-methode, fr.v.memoriser],
+         sentences: [fr.s.je-memorise-le-vocabulaire-en-faisant-des-fiches, fr.s.quelle-est-ta-methode, fr.s.ne-lis-pas-en-mangeant]}
+      - {id: fr.l28.u1.k3, kind: listening}
+      - {id: fr.l28.u1.k4, kind: checkpoint}
+  - id: fr.l28.u2
+    grammar: [fr.g.avant-de-apres-avoir]
+    lessons:
+      - {id: fr.l28.u2.k1, kind: learn, vocab: [fr.v.avant-de, fr.v.reviser, fr.v.l-examen],
+         sentences: [fr.s.je-revise-toujours-avant-de-dormir, fr.s.relis-ton-texte-avant-de-l-envoyer, fr.s.l-examen-est-la-semaine-prochaine]}
+      - {id: fr.l28.u2.k2, kind: learn, vocab: [fr.v.apres-avoir, fr.v.le-diplome, fr.v.obtenir],
+         sentences: [fr.s.apres-avoir-fini-mes-etudes-j-ai-voyage, fr.s.elle-a-obtenu-son-diplome-en-juin, fr.s.apres-avoir-mange-on-est-sortis]}
+      - {id: fr.l28.u2.k3, kind: speaking, sentences: [fr.s.je-memorise-le-vocabulaire-en-faisant-des-fiches, fr.s.j-apprends-le-francais-en-ecoutant-des-podcasts, fr.s.on-progresse-vite-en-parlant-tous-les-jours, fr.s.apres-avoir-fini-mes-etudes-j-ai-voyage]}
+      - {id: fr.l28.u2.k4, kind: checkpoint}
+  - id: fr.l28.u3
+    grammar: [fr.g.start-continue-stop]
+    lessons:
+      - {id: fr.l28.u3.k1, kind: learn, vocab: [fr.v.la-fac, fr.v.le-cours, fr.v.se-mettre-a],
+         sentences: [fr.s.je-me-suis-mis-a-l-espagnol-cette-annee, fr.s.j-ai-cours-a-huit-heures-demain, fr.s.il-est-a-la-fac-depuis-septembre]}
+      - {id: fr.l28.u3.k2, kind: learn, vocab: [fr.v.la-note, fr.v.continuer, fr.v.abandonner],
+         sentences: [fr.s.j-ai-eu-une-bonne-note-en-maths, fr.s.continue-a-travailler-comme-ca, fr.s.n-abandonne-pas-maintenant]}
+      - {id: fr.l28.u3.k3, kind: review}
+      - {id: fr.l28.u3.k4, kind: checkpoint}
+  - id: fr.l28.u4
+    grammar: [fr.g.plus-plus]
+    lessons:
+      - {id: fr.l28.u4.k1, kind: learn, vocab: [fr.v.s-entrainer, fr.v.le-niveau, fr.v.les-progres],
+         sentences: [fr.s.plus-on-s-entraine-plus-on-progresse, fr.s.tu-as-fait-beaucoup-de-progres, fr.s.quel-est-ton-niveau-en-francais]}
+      - {id: fr.l28.u4.k2, kind: learn, vocab: [fr.v.la-memoire, fr.v.l-erreur, fr.v.grave],
+         sentences: [fr.s.ce-n-est-pas-grave-de-faire-des-erreurs, fr.s.moins-on-a-peur-mieux-on-parle, fr.s.j-ai-une-bonne-memoire-pour-les-noms]}
+      - {id: fr.l28.u4.k3, kind: speaking, sentences: [fr.s.je-me-suis-mis-a-l-espagnol-cette-annee, fr.s.ce-n-est-pas-grave-de-faire-des-erreurs, fr.s.plus-on-s-entraine-plus-on-progresse, fr.s.j-ai-une-bonne-memoire-pour-les-noms]}
+      - {id: fr.l28.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

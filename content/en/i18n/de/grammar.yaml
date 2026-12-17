@@ -1,0 +1,46 @@
+# Deutsche Grammatikerklärungen (Markdown in `body`). Von KI entworfen: noch nicht geprüft.
+en.g.one-you:
+  title: Nur ein „you“
+  summary: Kein Unterschied zwischen du und Sie.
+  body: |
+    Englisch hat nur ein Wort für **du**, **Sie** und **ihr**: **you**.
+
+    | Deutsch | Englisch |
+    |---|---|
+    | Wie heißt du? | What's your name? |
+    | Wie heißen Sie? | What's your name? |
+    | bitte | please |
+
+    Höflichkeit zeigst du mit anderen Wörtern: **please**, **thank you**, **excuse me**, und **Mr.** oder **Mrs.** vor dem Nachnamen.
+en.g.be-singular:
+  title: "I am, you are: das Verb be"
+  summary: Das Verb be (sein) mit I und you.
+  body: |
+    **Be** heißt *sein*.
+
+    | | Langform | Kurzform (gesprochen) |
+    |---|---|---|
+    | ich bin | I am | I'm |
+    | du bist / Sie sind | you are | you're |
+
+    - **I** (ich) wird immer großgeschrieben, auch mitten im Satz.
+    - Gesprochen benutzt man fast immer die Kurzform: *I'm Sam.*
+en.g.questions:
+  title: Fragen stellen
+  summary: Wie im Deutschen ändert sich die Wortstellung.
+  body: |
+    Wie im Deutschen steht in einer Ja/Nein-Frage das Verb vorne:
+
+    - Mit **be** kommt das Verb nach vorne: *You are Mrs. Diallo.* → **Are you** Mrs. Diallo? (*Sind Sie …?*)
+    - Bei anderen Verben setzt Englisch **do** davor: *You speak French.* → **Do you** speak French? (nicht ~~Speak you French?~~)
+    - Fragen mit einem Fragewort beginnen mit diesem Wort: **What's** your name? (What's = What is)
+en.g.dont:
+  title: "Nicht: don't"
+  summary: Verneinung mit don't.
+  body: |
+    Für „nicht“ bei einem Verb setzt Englisch **don't** vor das Verb:
+
+    - I understand. → I **don't** understand. (*Ich verstehe nicht.*)
+    - I speak German. → I **don't** speak German. (nicht ~~I speak not German.~~)
+
+    **Don't** ist die Kurzform von *do not*. Bei **be** kommt einfach **not** dazu: I'm **not** tired.

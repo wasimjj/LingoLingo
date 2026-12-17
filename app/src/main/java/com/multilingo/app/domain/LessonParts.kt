@@ -49,6 +49,9 @@ object LessonParts {
         return w + (if (matchWords(parts, i).isEmpty()) 0 else 1) + (if (teaches(lesson.kind)) 2 else 1) * s + minOf(2, w)
     }
 
+    /** The only part of a lesson that may ask a crossword: the first with a matching exercise. One crossword per lesson at most. */
+    fun crosswordPart(parts: List<LessonPart>): Int = parts.indices.firstOrNull { matchWords(parts, it).isNotEmpty() } ?: -1
+
     /** Words of the matching exercise: those of this part, filled up with the latest earlier ones. Empty if there are not three yet. */
     fun matchWords(parts: List<LessonPart>, i: Int): List<Int> {
         if (parts[i].words.isEmpty() && i < parts.lastIndex) return emptyList()

@@ -1,0 +1,16 @@
+format: 3
+id: en
+target: en                 # the language being learned (code from content/languages.yaml)
+version: 1
+flag: 🇺🇸
+# American English (text-to-speech en-US, General American IPA). Drafted by AI: not yet reviewed.
+# Explanation languages that ship: they must be fully translated (errors otherwise).
+explain_langs: [fr, de]
+stages:
+  - ordinal: 1
+    cefr: [Pre-A1, A1.1, A1.2, A2.1]
+# What scenario characters say when they don't understand the learner (used unless a scenario sets its own).
+scenario_retry:
+  - "Sorry?"
+  - "Sorry, I didn't catch that."
+  - "Can you say that again, please?"

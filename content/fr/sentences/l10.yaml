@@ -1,0 +1,40 @@
+# Level 10 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.je-voudrais-rendre-ce-pantalon, text: "Je voudrais rendre ce pantalon.", alt: ["Bonjour, je voudrais rendre ce pantalon."]}
+- {id: fr.s.je-voudrais-echanger-cet-article, text: "Je voudrais échanger cet article."}
+- {id: fr.s.vous-avez-le-ticket-de-caisse, text: "Vous avez le ticket de caisse ?", alt: ["Est-ce que vous avez le ticket de caisse ?"]}
+- {id: fr.s.je-voudrais-un-remboursement-s-il-vous-plait, text: "Je voudrais un remboursement, s'il vous plaît.", alt: ["Un remboursement, s'il vous plaît."]}
+- {id: fr.s.sans-ticket-je-peux-seulement-faire-un-echange, text: "Sans ticket, je peux seulement faire un échange."}
+- {id: fr.s.il-y-a-un-trou, text: "Il y a un trou."}
+- {id: fr.s.le-pull-est-abime, text: "Le pull est abîmé."}
+- {id: fr.s.ce-n-est-pas-la-bonne-taille, text: "Ce n'est pas la bonne taille."}
+- {id: fr.s.oui-ca-me-va, text: "Oui, ça me va.", alt: ["Ça me va."]}
+- {id: fr.s.non-je-l-ai-perdu, text: "Non, je l'ai perdu.", alt: ["Non, je l'ai perdu, désolé.", "Non, je l'ai perdu, désolée."]}
+- {id: fr.s.il-y-a-un-souci, text: "Il y a un souci ?", alt: ["Est-ce qu'il y a un souci ?"]}
+- {id: fr.s.il-y-a-un-probleme-dans-ma-chambre, text: "Il y a un problème dans ma chambre.", alt: ["Il y a un problème avec ma chambre."]}
+- {id: fr.s.le-chauffage-est-en-panne, text: "Le chauffage est en panne.", alt: ["Le chauffage ne marche pas."]}
+- {id: fr.s.il-n-y-a-plus-d-eau-chaude, text: "Il n'y a plus d'eau chaude."}
+- {id: fr.s.qu-est-ce-qui-ne-va-pas, text: "Qu'est-ce qui ne va pas ?"}
+- {id: fr.s.il-y-a-beaucoup-de-bruit, text: "Il y a beaucoup de bruit."}
+- {id: fr.s.la-chambre-est-tres-bruyante, text: "La chambre est très bruyante."}
+- {id: fr.s.je-ne-peux-pas-dormir, text: "Je ne peux pas dormir."}
+- {id: fr.s.la-tele-est-cassee, text: "La télé est cassée."}
+- {id: fr.s.vous-pouvez-la-reparer-aujourd-hui, text: "Vous pouvez la réparer aujourd'hui ?", alt: ["Est-ce que vous pouvez la réparer aujourd'hui ?"]}
+- {id: fr.s.excusez-moi-mon-plat-est-froid, text: "Excusez-moi, mon plat est froid."}
+- {id: fr.s.ce-verre-est-sale, text: "Ce verre est sale."}
+- {id: fr.s.il-manque-une-fourchette, text: "Il manque une fourchette."}
+- {id: fr.s.je-n-ai-pas-commande-ca, text: "Je n'ai pas commandé ça."}
+- {id: fr.s.nous-avons-attendu-trente-minutes, text: "Nous avons attendu trente minutes.", alt: ["Nous avons attendu 30 minutes.", "On a attendu trente minutes."]}
+- {id: fr.s.vous-avez-oublie-mon-cafe, text: "Vous avez oublié mon café."}
+- {id: fr.s.vous-pouvez-changer-ce-verre, text: "Vous pouvez changer ce verre ?", alt: ["Est-ce que vous pouvez changer ce verre ?"]}
+- {id: fr.s.ce-n-est-pas-normal, text: "Ce n'est pas normal."}
+- {id: fr.s.je-peux-vous-proposer-une-autre-chambre, text: "Je peux vous proposer une autre chambre."}
+- {id: fr.s.je-voudrais-changer-de-chambre, text: "Je voudrais changer de chambre, s'il vous plaît.", alt: ["Je voudrais changer de chambre."]}
+- {id: fr.s.je-prefere-un-remboursement, text: "Je préfère un remboursement."}
+- {id: fr.s.je-prefere-rester-ici, text: "Je préfère rester ici."}
+- {id: fr.s.le-petit-dejeuner-est-offert-demain, text: "Le petit-déjeuner est offert demain.", alt: ["Demain, le petit-déjeuner est offert."]}
+- {id: fr.s.voila-c-est-fait, text: "Voilà, c'est fait."}
+- {id: fr.s.oui-avec-plaisir, text: "Oui, avec plaisir.", alt: ["Avec plaisir."]}
+- {id: fr.s.desolee-pour-le-derangement, text: "Désolée pour le dérangement.", alt: ["Désolé pour le dérangement."]}
+- {id: fr.s.pas-de-souci, text: "Pas de souci !", alt: ["Pas de souci."]}
+- {id: fr.s.nous-allons-vous-rembourser, text: "Nous allons vous rembourser."}
+- {id: fr.s.il-y-a-une-solution, text: "Il y a une solution ?", alt: ["Est-ce qu'il y a une solution ?"]}

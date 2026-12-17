@@ -1,0 +1,35 @@
+# Level 18: polite requests, wishes and advice, if I were…, renting a flat. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.j-aimerais, text: j'aimerais, pos: expression, ipa: ʒɛm.ʁɛ, syllables: [j'ai, merais], stress: 1, emoji: "🙏", examples: [fr.s.j-aimerais-un-renseignement-s-il-vous-plait]}
+- {id: fr.v.un-renseignement, text: un renseignement, pos: noun, gender: m, plural: des renseignements, ipa: œ̃.ʁɑ̃.sɛɲ.mɑ̃, syllables: [un, ren, seigne, ment], stress: 3, emoji: "ℹ️", examples: [fr.s.j-aimerais-un-renseignement-s-il-vous-plait]}
+- {id: fr.v.pourriez-vous, text: pourriez-vous, pos: expression, ipa: pu.ʁje.vu, syllables: [pou, rriez, vous], stress: 2, emoji: "🙋", examples: [fr.s.pourriez-vous-m-aider, fr.s.pourriez-vous-parler-plus-lentement]}
+- {id: fr.v.auriez-vous, text: auriez-vous, pos: expression, ipa: o.ʁje.vu, syllables: [au, riez, vous], stress: 2, examples: [fr.s.auriez-vous-un-stylo]}
+- {id: fr.v.un-stylo, text: un stylo, pos: noun, gender: m, plural: des stylos, ipa: œ̃.sti.lo, syllables: [un, sty, lo], stress: 2, emoji: "🖊️", examples: [fr.s.auriez-vous-un-stylo]}
+- {id: fr.v.savoir, text: savoir, pos: verb, ipa: sa.vwaʁ, syllables: [sa, voir], stress: 1, emoji: "🧠", examples: [fr.s.je-voudrais-savoir-a-quelle-heure-ca-ferme]}
+- {id: fr.v.fermer, text: fermer, pos: verb, ipa: fɛʁ.me, syllables: [fer, mer], stress: 1, emoji: "🚪", examples: [fr.s.je-voudrais-savoir-a-quelle-heure-ca-ferme, fr.s.ca-vous-derangerait-de-fermer-la-fenetre]}
+- {id: fr.v.ce-serait, text: ce serait, pos: expression, ipa: sə.sə.ʁɛ, syllables: [ce, se, rait], stress: 2, examples: [fr.s.ce-serait-gentil, fr.s.ce-serait-possible-demain]}
+- {id: fr.v.ca-vous-derangerait, text: ça vous dérangerait, pos: expression, ipa: sa.vu.de.ʁɑ̃ʒ.ʁɛ, syllables: [ça, vous, dé, ran, gerait], stress: 4, examples: [fr.s.ca-vous-derangerait-de-fermer-la-fenetre]}
+- {id: fr.v.la-fenetre, text: la fenêtre, pos: noun, gender: f, plural: les fenêtres, ipa: la.fə.nɛtʁ, syllables: [la, fe, nêtre], stress: 2, emoji: "🪟", examples: [fr.s.ca-vous-derangerait-de-fermer-la-fenetre]}
+- {id: fr.v.on-pourrait, text: on pourrait, pos: expression, ipa: ɔ̃.pu.ʁɛ, syllables: [on, pou, rrait], stress: 2, emoji: "💡", examples: [fr.s.on-pourrait-aller-au-cinema]}
+- {id: fr.v.j-irais, text: j'irais, pos: expression, ipa: ʒi.ʁɛ, syllables: [j'i, rais], stress: 1, examples: [fr.s.si-j-avais-une-voiture-j-irais-a-la-campagne]}
+- {id: fr.v.je-ferais, text: je ferais, pos: expression, ipa: ʒə.fə.ʁɛ, syllables: [je, fe, rais], stress: 2, examples: [fr.s.qu-est-ce-que-tu-ferais-a-ma-place]}
+- {id: fr.v.le-reve, text: le rêve, pos: noun, gender: m, plural: les rêves, ipa: lə.ʁɛv, syllables: [le, rêve], stress: 1, emoji: "💭", examples: [fr.s.mon-reve-ce-serait-d-habiter-a-paris]}
+- {id: fr.v.tu-devrais, text: tu devrais, pos: expression, ipa: ty.də.vʁɛ, syllables: [tu, de, vrais], stress: 2, emoji: "☝️", examples: [fr.s.tu-devrais-te-reposer]}
+- {id: fr.v.a-ta-place, text: à ta place, pos: expression, ipa: a.ta.plas, syllables: [à, ta, place], stress: 2, examples: [fr.s.a-ta-place-je-prendrais-le-train]}
+- {id: fr.v.il-faudrait, text: il faudrait, pos: expression, ipa: il.fo.dʁɛ, syllables: [il, fau, drait], stress: 2, examples: [fr.s.il-faudrait-partir-tot]}
+- {id: fr.v.le-conseil, text: le conseil, pos: noun, gender: m, plural: les conseils, ipa: lə.kɔ̃.sɛj, syllables: [le, con, seil], stress: 2, emoji: "💬", examples: [fr.s.tu-as-un-conseil]}
+- {id: fr.v.si-j-avais, text: si j'avais, pos: expression, ipa: si.ʒa.vɛ, syllables: [si, j'a, vais], stress: 2, examples: [fr.s.si-j-avais-le-temps-je-voyagerais-plus]}
+- {id: fr.v.si-j-etais, text: si j'étais, pos: expression, ipa: si.ʒe.tɛ, syllables: [si, j'é, tais], stress: 2, examples: [fr.s.si-j-etais-riche-j-acheterais-une-grande-maison]}
+- {id: fr.v.je-voyagerais, text: je voyagerais, pos: expression, ipa: ʒə.vwa.jaʒ.ʁɛ, syllables: [je, vo, ya, gerais], stress: 3, examples: [fr.s.si-j-avais-le-temps-je-voyagerais-plus]}
+- {id: fr.v.riche, text: riche, pos: adjective, ipa: ʁiʃ, syllables: [riche], stress: 0, emoji: "💰", examples: [fr.s.si-j-etais-riche-j-acheterais-une-grande-maison]}
+- {id: fr.v.lumineux, text: lumineux, pos: adjective, ipa: ly.mi.nø, syllables: [lu, mi, neux], stress: 2, emoji: "🌞", feminine: lumineuse, feminine_ipa: ly.mi.nøz, examples: [fr.s.l-appartement-est-tres-lumineux]}
+- {id: fr.v.meuble, text: meublé, pos: adjective, ipa: mœ.ble, syllables: [meu, blé], stress: 1, emoji: "🛋️", feminine: meublée, feminine_ipa: mœ.ble, examples: [fr.s.il-est-meuble]}
+- {id: fr.v.le-balcon, text: le balcon, pos: noun, gender: m, plural: les balcons, ipa: lə.bal.kɔ̃, syllables: [le, bal, con], stress: 2, emoji: "🪴", examples: [fr.s.il-y-a-un-balcon]}
+- {id: fr.v.la-piece, text: la pièce, pos: noun, gender: f, plural: les pièces, ipa: la.pjɛs, syllables: [la, pièce], stress: 1, emoji: "🚪", examples: [fr.s.il-y-a-combien-de-pieces], note: "A room in a home."}
+- {id: fr.v.le-loyer, text: le loyer, pos: noun, gender: m, ipa: lə.lwa.je, syllables: [le, lo, yer], stress: 2, emoji: "🏠", examples: [fr.s.je-voudrais-savoir-combien-coute-le-loyer]}
+- {id: fr.v.les-charges, text: les charges, pos: noun, gender: f, ipa: le.ʃaʁʒ, syllables: [les, charges], stress: 1, emoji: "🧾", examples: [fr.s.huit-cents-euros-par-mois-charges-comprises], note: "Bills such as water and heating, paid with the rent."}
+- {id: fr.v.huit-cents, text: huit cents, pos: number, ipa: ɥi.sɑ̃, syllables: [huit, cents], stress: 1, examples: [fr.s.huit-cents-euros-par-mois-charges-comprises]}
+- {id: fr.v.emmenager, text: emménager, pos: verb, ipa: ɑ̃.me.na.ʒe, syllables: [em, mé, na, ger], stress: 3, emoji: "📦", examples: [fr.s.vous-pourriez-emmenager-le-premier-mars]}
+- {id: fr.v.le-premier, text: le premier, pos: expression, ipa: lə.pʁə.mje, syllables: [le, pre, mier], stress: 2, emoji: "1️⃣", examples: [fr.s.vous-pourriez-emmenager-le-premier-mars], note: "The first of the month: le premier mars."}
+- {id: fr.v.la-piece-d-identite, text: la pièce d'identité, pos: noun, gender: f, ipa: la.pjɛs.di.dɑ̃.ti.te, syllables: [la, pièce, d'i, den, ti, té], stress: 5, emoji: "🪪", examples: [fr.s.une-piece-d-identite-et-vos-trois-derniers-bulletins-de-salaire]}
+- {id: fr.v.le-bulletin-de-salaire, text: le bulletin de salaire, pos: noun, gender: m, plural: les bulletins de salaire, ipa: lə.byl.tɛ̃.də.sa.lɛʁ, syllables: [le, bul, tin, de, sa, laire], stress: 5, emoji: "🧾", examples: [fr.s.une-piece-d-identite-et-vos-trois-derniers-bulletins-de-salaire]}
+- {id: fr.v.dernier, text: dernier, pos: adjective, ipa: dɛʁ.nje, syllables: [der, nier], stress: 1, emoji: "🔚", feminine: dernière, feminine_ipa: dɛʁ.njɛʁ, examples: [fr.s.une-piece-d-identite-et-vos-trois-derniers-bulletins-de-salaire]}

@@ -20,7 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -79,9 +82,9 @@ fun Confetti(amount: Int, key: Any, modifier: Modifier = Modifier) {
     }
 }
 
-/** The streak flame: it starts small and grows into place, then flickers gently. Still with reduced motion. */
+/** The streak flame: it starts small and grows into place, then flickers gently. Still with reduced motion. [fill] paints the flame itself. */
 @Composable
-fun GrowingFlame(tint: Color, modifier: Modifier = Modifier) {
+fun GrowingFlame(tint: Color, modifier: Modifier = Modifier, fill: Brush? = null) {
     val reduce = LocalReduceMotion.current
     val grow = remember { Animatable(if (reduce) 1f else .35f) }
     LaunchedEffect(Unit) { if (!reduce) { delay(300); grow.animateTo(1f, spring(dampingRatio = .45f, stiffness = 180f)) } }
@@ -95,6 +98,7 @@ fun GrowingFlame(tint: Color, modifier: Modifier = Modifier) {
             scaleX = grow.value * (1.02f - .04f * flicker)
             scaleY = grow.value * (.97f + .06f * flicker)
             rotationZ = (flicker - .5f) * 4f
-        }, tint = tint)
+            if (fill != null) compositingStrategy = CompositingStrategy.Offscreen
+        }.then(if (fill != null) Modifier.drawWithContent { drawContent(); drawRect(fill, blendMode = BlendMode.SrcAtop) } else Modifier), tint = tint)
     }
 }

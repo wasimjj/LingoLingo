@@ -1,0 +1,25 @@
+# Level 35: How it's made. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.fabriquer", text: "fabriquer", pos: "verb", ipa: "fa.bʁi.ke", syllables: ["fa", "bri", "quer"], stress: 2, emoji: "🏭", examples: ["fr.s.ces-voitures-sont-fabriquees-en-france"]}
+- {id: "fr.v.construire", text: "construire", pos: "verb", ipa: "kɔ̃s.tʁɥiʁ", syllables: ["cons", "truire"], stress: 1, emoji: "🏗️", examples: ["fr.s.le-pont-a-ete-construit-il-y-a-cent-ans"]}
+- {id: "fr.v.le-pont", text: "le pont", pos: "noun", gender: "m", ipa: "lə.pɔ̃", syllables: ["le", "pont"], stress: 1, emoji: "🌉", examples: ["fr.s.le-pont-a-ete-construit-il-y-a-cent-ans"]}
+- {id: "fr.v.l-usine", text: "l'usine", pos: "noun", gender: "f", ipa: "ly.zin", syllables: ["l'u", "sine"], stress: 1, emoji: "🏭", examples: ["fr.s.ce-produit-est-fabrique-dans-une-petite-usine"]}
+- {id: "fr.v.le-produit", text: "le produit", pos: "noun", gender: "m", plural: "les produits", ipa: "lə.pʁɔ.dɥi", syllables: ["le", "pro", "duit"], stress: 2, emoji: "📦", examples: ["fr.s.ce-produit-est-fabrique-dans-une-petite-usine"]}
+- {id: "fr.v.inventer", text: "inventer", pos: "verb", ipa: "ɛ̃.vɑ̃.te", syllables: ["in", "ven", "ter"], stress: 2, emoji: "💡", examples: ["fr.s.internet-a-ete-invente-il-y-a-plus-de-trente-ans"]}
+- {id: "fr.v.arreter", text: "arrêter", pos: "verb", ipa: "a.ʁɛ.te", syllables: ["a", "rrê", "ter"], stress: 2, emoji: "🛑", examples: ["fr.s.le-suspect-a-ete-arrete-hier-soir"]}
+- {id: "fr.v.le-suspect", text: "le suspect", pos: "noun", gender: "m", ipa: "lə.sys.pɛ", syllables: ["le", "sus", "pect"], stress: 2, emoji: "🕵️", examples: ["fr.s.le-suspect-a-ete-arrete-hier-soir"]}
+- {id: "fr.v.inaugurer", text: "inaugurer", pos: "verb", ipa: "i.no.ɡy.ʁe", syllables: ["i", "nau", "gu", "rer"], stress: 3, emoji: "✂️", examples: ["fr.s.le-nouveau-musee-sera-inaugure-en-mai"]}
+- {id: "fr.v.l-acces", text: "l'accès", pos: "noun", gender: "m", ipa: "lak.sɛ", syllables: ["l'ac", "cès"], stress: 1, emoji: "🚪", examples: ["fr.s.l-acces-est-reserve-au-personnel"]}
+- {id: "fr.v.reserve", text: "réservé", pos: "adjective", ipa: "ʁe.zɛʁ.ve", syllables: ["ré", "ser", "vé"], stress: 2, emoji: "🔒", feminine: "réservée", feminine_ipa: "ʁe.zɛʁ.ve", examples: ["fr.s.l-acces-est-reserve-au-personnel"]}
+- {id: "fr.v.le-personnel", text: "le personnel", pos: "noun", gender: "m", ipa: "lə.pɛʁ.sɔ.nɛl", syllables: ["le", "per", "so", "nnel"], stress: 3, emoji: "👷", examples: ["fr.s.l-acces-est-reserve-au-personnel"]}
+- {id: "fr.v.se-faire", text: "se faire", pos: "verb", ipa: "sə.fɛʁ", syllables: ["se", "faire"], stress: 1, emoji: "💇", examples: ["fr.s.je-me-suis-fait-couper-les-cheveux"]}
+- {id: "fr.v.couper", text: "couper", pos: "verb", ipa: "ku.pe", syllables: ["cou", "per"], stress: 1, emoji: "✂️", examples: ["fr.s.je-me-suis-fait-couper-les-cheveux"]}
+- {id: "fr.v.le-coiffeur", text: "le coiffeur", pos: "noun", gender: "m", ipa: "lə.kwa.fœʁ", syllables: ["le", "coi", "ffeur"], stress: 2, emoji: "💈", examples: ["fr.s.je-vais-chez-le-coiffeur-demain"]}
+- {id: "fr.v.le-garagiste", text: "le garagiste", pos: "noun", gender: "m", ipa: "lə.ɡa.ʁa.ʒist", syllables: ["le", "ga", "ra", "giste"], stress: 3, emoji: "🔧", examples: ["fr.s.je-dois-faire-reparer-ma-voiture-chez-le-garagiste"]}
+- {id: "fr.v.installer", text: "installer", pos: "verb", ipa: "ɛ̃s.ta.le", syllables: ["ins", "ta", "ller"], stress: 2, emoji: "🛠️", examples: ["fr.s.on-a-fait-installer-une-nouvelle-cuisine"]}
+- {id: "fr.v.faire-reparer", text: "faire réparer", pos: "expression", ipa: "fɛʁ.ʁe.pa.ʁe", syllables: ["faire", "ré", "pa", "rer"], stress: 3, emoji: "🔧", examples: ["fr.s.je-dois-faire-reparer-ma-voiture-chez-le-garagiste"]}
+- {id: "fr.v.il-suffit-de", text: "il suffit de", pos: "expression", ipa: "il.sy.fi.də", syllables: ["il", "su", "ffit", "de"], stress: 2, emoji: "👌", examples: ["fr.s.il-suffit-de-brancher-l-appareil"]}
+- {id: "fr.v.le-mode-d-emploi", text: "le mode d'emploi", pos: "noun", gender: "m", ipa: "lə.mɔd.dɑ̃.plwa", syllables: ["le", "mode", "d'em", "ploi"], stress: 3, emoji: "📖", examples: ["fr.s.lis-le-mode-d-emploi-avant-de-commencer"]}
+- {id: "fr.v.brancher", text: "brancher", pos: "verb", ipa: "bʁɑ̃.ʃe", syllables: ["bran", "cher"], stress: 1, emoji: "🔌", examples: ["fr.s.il-suffit-de-brancher-l-appareil"]}
+- {id: "fr.v.une-fois-que", text: "une fois que", pos: "conjunction", ipa: "yn.fwa.kə", syllables: ["une", "fois", "que"], stress: 1, emoji: "1️⃣", examples: ["fr.s.une-fois-que-c-est-melange-on-met-au-four"]}
+- {id: "fr.v.la-recette", text: "la recette", pos: "noun", gender: "f", ipa: "la.ʁə.sɛt", syllables: ["la", "re", "cette"], stress: 2, emoji: "📜", examples: ["fr.s.tu-as-la-recette-du-gateau"]}
+- {id: "fr.v.melanger", text: "mélanger", pos: "verb", ipa: "me.lɑ̃.ʒe", syllables: ["mé", "lan", "ger"], stress: 2, emoji: "🥣", examples: ["fr.s.une-fois-que-c-est-melange-on-met-au-four"]}

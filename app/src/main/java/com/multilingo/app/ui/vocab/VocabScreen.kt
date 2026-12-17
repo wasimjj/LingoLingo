@@ -142,7 +142,7 @@ private fun WordCard(vm: AppViewModel, v: VocabEntry) {
         (a.pronunciationNotes["stress"] as? String)?.let { Muted(it) }
         if (vm.canSay(v.text)) SoftRow {
             SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.action_play_item, v.text), { vm.speak(v.text) }, size = 56.dp, filled = true)
-            QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(v.text, normal = true) }, Modifier.weight(1f))
+            QuietButton(stringResource(R.string.vocab_slower), { vm.speak(v.text, slow = true) }, Modifier.weight(1f))
             Narrator(vm, v.text, 40.dp)
         } else Text(stringResource(R.string.ex_no_audio), style = SoftType.small, color = c.danger)
         Muted(vm.voices.narrator(v.text)?.let { Cast.byId(it)?.name }?.let { stringResource(R.string.vocab_narrator, it) } ?: stringResource(R.string.vocab_tts_note))

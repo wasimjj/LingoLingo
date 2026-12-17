@@ -1,0 +1,181 @@
+# English for the Kami Newsroom episodes, Levels 9-14 (A2). Drafted by AI: not yet reviewed.
+fr.nw.l09:
+  title: One hour in the lift
+  headline: "One hour in the lift!"
+  roles: {man: "The man"}
+  lines:
+    l1: "Good evening! This is Kami News!"
+    l2: "Good evening! Tonight, it's really funny."
+    l3: "A man arrives at the hotel. He takes a single room for one night."
+    l4: "He takes the key at reception: room 312, third floor."
+    l5: "He takes the lift…"
+    l6: "…and he stays in the lift. One hour!"
+    l7: "One hour? Really?"
+    l8: "He doesn't press the button!"
+    l9: "Finally, a woman presses the button."
+    l10: "And the man?"
+    l10q: "This lift doesn't work!"
+    l11: "Good night, sir!"
+    l12: "Me, tonight, I'm taking the stairs!"
+  outro:
+    high: "Great! You're really very good!"
+    mid: "Not bad! Another hour in the lift?"
+    low: "Me too, tonight, I'm taking the stairs!"
+  statements:
+    q4: "The man stays two hours in the lift."
+    q7: "The room is on the third floor."
+  challenge:
+    build: "Say that you press the button."
+fr.v.le-bouton: {gloss: ["the button", "button"]}
+fr.v.appuyer-sur: {gloss: ["to press", "to push"], note: "Appuyer sur le bouton = to press the button."}
+
+fr.nw.l10:
+  title: "A restaurant… without a cook!"
+  headline: "A restaurant… without a cook!"
+  roles: {owner: "The owner", customer: "A customer", boy: "A boy"}
+  lines:
+    l1: "Good evening! This is Kami News."
+    l2: "Tonight: a restaurant… without a cook!"
+    l3: "David is at the restaurant. David?"
+    l4: "Good evening, Tina! There are lots of people here."
+    l5: "Here is the owner. Good evening, sir!"
+    l6: "Good evening! Everything is going very well!"
+    l7: "I'd like the menu, please."
+    l8: "Of course! Today, there's… water."
+    l9: "Water? And after that?"
+    l10: "After that… more water!"
+    l11: "And the cook, where is he?"
+    l12: "He went shopping. He's on his way!"
+    l13: "What time did he leave?"
+    l14: "This morning."
+    l15: "Good evening, madam! How long have you been waiting?"
+    l16: "For two hours! I ordered fish. And I've got nothing!"
+    l17: "Madam… waiting is today's menu!"
+    l18: "I'd like to speak to the owner!"
+    l19: "That's me. And I agree with you."
+    l20: "But this little boy likes the restaurant. Good evening!"
+    l21: "Good evening! Me, I've eaten three desserts!"
+    l22: "Three desserts? There are desserts?"
+    l23: "Yes! The cook only makes desserts!"
+    l24: "Wait… the cook is phoning!"
+    l25: "\"The supermarket is closed. I'm at the cinema.\""
+    l26: "Well… Then I'll have a dessert."
+    l27: "Sorry, madam. The little boy ate the last one!"
+    l28: "It was delicious!"
+    l29: "A restaurant without a cook… but with delicious desserts!"
+  outro:
+    high: "Very good! It was delicious!"
+    mid: "Not bad! A dessert?"
+    low: "Me, I've been waiting for the cook… for two hours!"
+  statements:
+    q4: "The cook is at the supermarket."
+    q7: "The little boy ate three desserts."
+  challenge:
+    build: "Say that the dessert was delicious."
+
+fr.v.le-cuisinier: {gloss: ["the cook", "cook"]}
+fr.v.le-dessert: {gloss: ["the dessert", "dessert"]}
+fr.v.le-menu: {gloss: ["the menu", "menu"]}
+fr.v.le-patron: {gloss: ["the owner", "the boss"]}
+fr.v.delicieux: {gloss: ["delicious"]}
+fr.v.parler: {gloss: ["to speak", "to talk"]}
+fr.nw.l11:
+  title: "The new chef!"
+  headline: "The new chef!"
+  roles: {hugo: "Hugo, the chef"}
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! Today, at the office, there's a new colleague."
+    l3: "Welcome! What's his name?"
+    l4: "His name is Hugo."
+    l4q: "Hello everyone! I'm the new boss!"
+    l5: "The new boss! And the team?"
+    l6: "Everyone works very, very hard. No break!"
+    l7: "And at noon?"
+    l8: "At noon, the team goes to the canteen… and there's Hugo!"
+    l9: "Hugo is the new chef… of the canteen!"
+    l10: "Great! Enjoy your lunch, everyone!"
+  outro:
+    high: "Very good! Welcome to the team!"
+    mid: "Not bad! A break?"
+    low: "Me, I'm the new one… at the canteen!"
+  statements:
+    q4: "Hugo is the company's new boss."
+    q7: "At noon, the team goes to the canteen."
+  challenge:
+    build: "Welcome someone to the team or to the office."
+
+fr.nw.l12:
+  title: "The train is cancelled!"
+  headline: "The train is cancelled!"
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! Today, at the station, the eight o'clock train is cancelled."
+    l3: "Cancelled? Because of the strike?"
+    l4: "No. Because of a technical problem."
+    l5: "A technical problem? What problem?"
+    l6: "Unfortunately… the train guard missed the train!"
+    l7: "He missed the train?"
+    l8: "Yes. He arrived on the platform at one minute past eight."
+    l9: "And the next train?"
+    l10: "The next train is at nine o'clock… with the train guard!"
+  outro:
+    high: "Very good! You didn't miss the train!"
+    mid: "Not bad! The next train is for you!"
+    low: "Unfortunately… I missed the train!"
+  statements:
+    q4: "The train is cancelled because of the strike."
+    q7: "The next train is at nine o'clock."
+  challenge:
+    build: "Say that, unfortunately, the train is cancelled."
+
+fr.nw.l13:
+  title: "A meeting about meetings"
+  headline: "A meeting about meetings"
+  roles: {lea: "Léa", paul: "Paul"}
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! Today, at the office, Léa suggests a meeting."
+    l3: "Monday at two o'clock, does that suit you?"
+    l4: "And the team?"
+    l5: "No, on Monday I'm busy. Tuesday instead?"
+    l6: "Tuesday isn't possible. Thursday at four?"
+    l7: "And Thursday? Is everyone free?"
+    l8: "Yes! Léa sends the invitation. And the agenda…"
+    l9: "…\"There are too many meetings!\""
+    l10: "A meeting about meetings! See you later!"
+  outro:
+    high: "Very good! I'll take care of it!"
+    mid: "Not bad! Shall we catch up on Thursday?"
+    low: "Sorry, I'm not free!"
+  statements:
+    q4: "Everyone is free on Monday."
+    q7: "Léa sends the invitation."
+  challenge:
+    build: "Suggest a meeting on Thursday or Monday."
+
+fr.nw.l14:
+  title: "An account, a bill… and an account again!"
+  headline: "An account, a bill… and an account again!"
+  roles: {bank: "The bank", karim: "Karim"}
+  lines:
+    l1: "Good evening! Kami News!"
+    l2: "Good evening! Today, Karim needs an account at the bank."
+    l3: "An account? Very good!"
+    l4: "You need proof of address."
+    l5: "And Karim?"
+    l6: "Is a bill all right?"
+    l7: "Yes. But for the bill, you need a bank account…"
+    l8: "And for the account?"
+    l9: "…you need proof of address!"
+    l10: "Karim, you have to fill in the form… later!"
+    l11: "Later? Me, I'm going to the cash machine!"
+  outro:
+    high: "Very good! And it's free!"
+    mid: "Not bad! A copy, please?"
+    low: "You need… proof of address!"
+  statements:
+    q4: "For the account, you need a copy of the lease."
+    q7: "Karim needs an account at the bank."
+  challenge:
+    build: "Say that you have to fill in the form."

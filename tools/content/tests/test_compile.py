@@ -93,6 +93,8 @@ def test_same_engine_serves_any_language_pair(content, tmp_path):
     assert fr_en["vocab"]["fr.v.a"]["text"] == fr_ur["vocab"]["fr.v.a"]["text"] == "alpha"
     assert fr_en["vocab"]["fr.v.a"]["gloss"] == ["en-a"] and fr_ur["vocab"]["fr.v.a"]["gloss"] == ["الف"]
     assert fr_en["vocab"]["fr.v.a"]["respelling"] == "AL-fah" and fr_ur["vocab"]["fr.v.a"]["respelling"] == "الفا"
+    # Untranslated Urdu texts fall back to English, item by item.
+    assert fr_ur["vocab"]["fr.v.b"]["gloss"] == ["en-b"] and fr_ur["sentences"]["fr.s.1"]["tr"] == "en sentence"
     assert en_fr["course"]["target"] == "en" and en_fr["pack"]["explain"] == "fr"
     assert en_fr["vocab"]["en.v.b"]["gloss"] == ["fr-b"]
     # Review lessons resolve to the items of earlier lessons; the level test covers the whole level.
@@ -140,6 +142,18 @@ def test_ipa_is_required_only_once_reviewed(content):
     assert "vocab 'fr.v.a': no 'ipa'" in text
     assert "without slashes" in text and "stress must index" in text
     assert any("vocab 'fr.v.b': no 'ipa' yet" in w for w in rep.warnings)
+
+
+def test_audio_review_is_its_own_status(content):
+    vocab = [{"id": "fr.v.a", "text": "a", "pos": "noun", "ipa": "a", "syllables": ["a"], "review": "reviewed"},
+             {"id": "fr.v.b", "text": "b", "pos": "noun", "audio_review": "native_checked"},
+             {"id": "fr.v.c", "text": "c", "pos": "noun", "audio_review": "yes"}]
+    make_course(content, "fr", "fr", ["en"], {"en": full_overlay("fr", "en")}, vocab=vocab,
+                sentences=[{"id": "fr.s.1", "text": "a b"}])
+    text = "\n".join(run(content)[0].errors)
+    # Reviewed without an audio check is fine, and so is the other way round; only unknown values fail.
+    assert "fr.v.a" not in text and "fr.v.b': audio" not in text
+    assert "vocab 'fr.v.c': audio_review must be one of" in text
 
 
 def test_structure_rules(content):
@@ -322,7 +336,8 @@ def test_real_course_unit_facts_and_cefr_coverage():
     assert rep.errors == []
     fr = next(c for c in loaded if c.id == "fr")
     assert {lv["ordinal"]: fr.level_coverage(lv) for lv in fr.levels} == {
-        1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"]}
+        1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"], 6: ["A1", "A2"], 7: ["A2"], 8: ["A1", "A2"], 9: ["A2"], 10: ["A2"], 11: ["A2"], 12: ["A2"], 13: ["A2"], 14: ["A2"], 15: ["B1"], 16: ["B1"], 17: ["B1"], 18: ["B1"], 19: ["B1"], 20: ["B1"],
+        **{n: ["B1"] for n in range(21, 31)}, **{n: ["B2"] for n in range(31, 41)}}
     assert not [w for w in rep.warnings if "does not match the grammar" in w]  # after the level 2 fix (Q3)
     lvl2 = next(lv for lv in fr.levels if lv["ordinal"] == 2)
     assert lvl2["id"] == "fr.l02" and lvl2["cefr"] == "A1.1" and len(lvl2["units"]) == 4

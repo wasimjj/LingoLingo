@@ -1,5 +1,6 @@
 package com.multilingo.app.data.records
 
+import com.multilingo.app.domain.Achievements
 import com.multilingo.app.domain.Boost
 import com.multilingo.app.domain.CourseState
 import com.multilingo.app.domain.GoalPlan
@@ -104,6 +105,17 @@ class ProgressRepo(
         write("level_test", key, JSONObject().put("passed", true).put("best", best))
     }
 
+    /**
+     * Test data for the QA menu: lessons and level tests done without XP. What is already done keeps its record. Achievements this
+     * reaches are unlocked at once, so the next real lesson does not show and pay them all.
+     */
+    fun markDone(courseId: String, lessons: List<String>, tests: List<Int>) {
+        val state = courseState(courseId)
+        lessons.filter { it !in state.completedLessons }.forEach { completeLesson(courseId, it, 90) }
+        tests.filter { it !in state.passedLevelTests }.forEach { passLevelTest(courseId, it, 90) }
+        Achievements.newlyUnlocked(stats(), achievements()).forEach { unlockAchievement(it.id) }
+    }
+
     /** XP is an append-only event log; each award has a unique key. */
     /** [key] makes an award happen once only: a second one under the same key changes nothing, on any device. */
     fun addXp(courseId: String, xp: Int, source: String, day: LocalDate = today(), key: String = UUID.randomUUID().toString(),
@@ -143,7 +155,14 @@ class ProgressRepo(
         write("boost", key, JSONObject().put("mult", mult).put("min", minutes).put("at", at).put("source", source))
         return true
     }
-    fun boosts(): List<Boost> = store.all("boost").map { Boost(it.key, it.data.optInt("mult", 1), it.data.optInt("min"), it.data.optLong("at"), it.data.optString("source")) }
+    fun boosts(): List<Boost> {
+        val bought = store.all("boost_ext").groupBy({ it.data.optString("boost") }, { it.data.optInt("min") }).mapValues { it.value.sum() }
+        return store.all("boost").map { Boost(it.key, it.data.optInt("mult", 1), it.data.optInt("min"), it.data.optLong("at"), it.data.optString("source"), bought[it.key] ?: 0) }
+    }
+    /** Minutes bought for boost [id]; the caller has checked the limits and taken the Sparks. */
+    fun extendBoost(id: String, minutes: Int) {
+        write("boost_ext", UUID.randomUUID().toString(), JSONObject().put("boost", id).put("min", minutes).put("day", today().toString()))
+    }
 
     fun themes(courseId: String): Set<Int> = store.all("spark").mapNotNull { it.data.optString("reason").removePrefix("theme|$courseId|").toIntOrNull() }.toSet()
 
@@ -238,14 +257,23 @@ class ProgressRepo(
     fun lessonsOn(day: LocalDate): Int = store.all("lesson").count { it.data.optString("last") == day.toString() }
     fun itemsOn(day: LocalDate): Int = store.all("srs").count { it.data.optString("last") == day.toString() }
 
-    /** Streak replayed from the days with activity (freezes are re-derived the same way on every device). */
-    fun streak(xpByDay: Map<LocalDate, Int> = xpByDay()): StreakState {
+    /**
+     * Days that count for the streak: a day with a whole lesson finished (a part, a review or a single exercise is not enough). Each
+     * day is the learner's local date, saved when the lesson ended, so a later timezone change never moves or doubles a day.
+     */
+    fun streakDays(): Set<LocalDate> = store.all("xp").filter { r ->
+        val day = runCatching { LocalDate.parse(r.data.optString("day")) }.getOrNull() ?: return@filter false
+        r.data.optString("source") == "Lesson" || day < STREAK_LESSONS_FROM
+    }.mapTo(HashSet()) { LocalDate.parse(it.data.optString("day")) }
+
+    /** Streak replayed from [streakDays] (freezes are re-derived the same way on every device). */
+    fun streak(): StreakState {
         // Freezes bought with Sparks join the ones earned by the streak, still at most two held.
         val bought = store.all("spark").filter { it.data.optString("reason") == "freeze" }.mapNotNull { runCatching { LocalDate.parse(it.data.optString("day")) }.getOrNull() }.sorted()
         var i = 0
         fun add(s: StreakState) = s.copy(freezes = minOf(StreakCalculator.MAX_FREEZES, s.freezes + 1))
         var s = StreakState()
-        for (d in xpByDay.keys.sorted()) {
+        for (d in streakDays().sorted()) {
             while (i < bought.size && bought[i] < d) { s = add(s); i++ }
             s = StreakCalculator.onActivity(s, d).state
         }
@@ -285,7 +313,7 @@ class ProgressRepo(
             longestStreak = streak.longest,
             wordsLearned = store.all("srs").count { it.data.optBoolean("learned") || it.data.optInt("reps") >= LEARNED_REPS },
             totalXp = xp,
-            scenariosCompleted = store.all("scenario").size,
+            scenariosCompleted = store.all("scenario").count { ".nw." !in it.key }, // newsroom bests share the store; they are not conversations
             tutorConversations = pref("tutor")?.optInt("conversations") ?: 0,
             speakingExercises = pref("speaking")?.optInt("count") ?: 0,
         )
@@ -301,3 +329,9 @@ class ProgressRepo(
 
     fun clearAll() = store.clear()
 }
+
+/**
+ * Before this day any finished activity counted for the streak; from it, only a whole lesson. Days already earned stay earned.
+ * shortcut: a fixed date, not the day each install got this rule; fine while only the owner's test data exists, store it per profile before release.
+ */
+val STREAK_LESSONS_FROM: LocalDate = LocalDate.of(2026, 12, 9)

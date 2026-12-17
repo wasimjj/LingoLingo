@@ -1,0 +1,142 @@
+# English overlay for level 40. Drafted by AI: not yet reviewed.
+fr.l40:
+  title: "Making your case"
+  description: "Say how sure you are, persuade, build an argument from start to finish, and look back on your French."
+  goals:
+    - {id: g1, review: draft_ai, text: "Choose the indicative or the subjunctive by how sure you are"}
+    - {id: g2, review: draft_ai, text: "Persuade someone with arguments and examples"}
+    - {id: g3, review: draft_ai, text: "Build an argument from introduction to conclusion"}
+fr.l40.u1:
+  title: "It's clear that…"
+  description: "Certainty takes the indicative, possibility the subjunctive."
+  tip: "Il est évident / clair que + indicative (sure). Il est possible que + subjunctive (not sure)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how sure you are"}
+    - {id: g2, review: draft_ai, text: "Say that we must act"}
+fr.l40.u1.k1: {title: "It's obvious"}
+fr.l40.u1.k2: {title: "We must act"}
+fr.l40.u1.k3: {title: "Listen: how sure are they?"}
+fr.l40.u1.k4: {title: "Checkpoint"}
+fr.l40.u2:
+  title: "I assure you"
+  description: "Persuading with arguments and examples."
+  tip: "Je vous assure que… = I assure you that… Il faut bien reconnaître que… = You have to admit that…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Defend your point of view"}
+    - {id: g2, review: draft_ai, text: "Give an example as proof"}
+fr.l40.u2.k1: {title: "Convince me"}
+fr.l40.u2.k2: {title: "For example"}
+fr.l40.u2.k3: {title: "Persuade me"}
+fr.l40.u2.k4: {title: "Checkpoint"}
+fr.l40.u3:
+  title: "First of all…"
+  description: "Building an argument from start to finish."
+  tip: "Tout d'abord → de plus / en outre → en conclusion / en somme."
+  goals:
+    - {id: g1, review: draft_ai, text: "Organise an argument"}
+    - {id: g2, review: draft_ai, text: "Agree in part and add nuance"}
+fr.l40.u3.k1: {title: "In conclusion"}
+fr.l40.u3.k2: {title: "My point of view"}
+fr.l40.u3.k3: {title: "Review"}
+fr.l40.u3.k4: {title: "Checkpoint"}
+fr.l40.u4:
+  title: "My French story"
+  description: "Looking back on your learning."
+  tip: "Depuis que + present = since (and still now): Depuis que j'apprends le français, je comprends mieux."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how well you manage in French now"}
+    - {id: g2, review: draft_ai, text: "Say what comes next for you"}
+fr.l40.u4.k1: {title: "I get by"}
+fr.l40.u4.k2: {title: "What comes next"}
+fr.l40.u4.k3: {title: "Your French story"}
+fr.l40.u4.k4: {title: "Checkpoint"}
+
+fr.s.il-est-evident-que-la-situation-a-change: {tr: "It's obvious the situation has changed."}
+fr.s.il-est-clair-qu-il-faut-agir: {tr: "It's clear we have to act."}
+fr.s.il-est-possible-que-la-reunion-soit-annulee: {tr: "The meeting may be cancelled."}
+fr.s.je-suis-convaincu-qu-on-peut-reussir: {tr: "I'm convinced we can succeed."}
+fr.s.il-faut-agir-maintenant: {tr: "We have to act now."}
+fr.s.la-situation-est-plus-compliquee-qu-on-le-pense: {tr: "The situation is more complicated than people think."}
+fr.s.je-vous-assure-que-c-est-vrai: {tr: "I assure you it's true."}
+fr.s.ton-argument-ne-me-convainc-pas: {tr: "Your argument doesn't convince me."}
+fr.s.il-a-reussi-a-me-convaincre: {tr: "He managed to convince me."}
+fr.s.il-faut-bien-reconnaitre-que-tu-as-raison: {tr: "You have to admit you're right."}
+fr.s.prenons-un-exemple: {tr: "Let's take an example."}
+fr.s.ca-prouve-que-j-avais-raison: {tr: "That proves I was right."}
+fr.s.tout-d-abord-je-voudrais-vous-remercier: {tr: "First of all, I would like to thank you."}
+fr.s.en-outre-le-projet-coute-moins-cher: {tr: "Furthermore, the project costs less."}
+fr.s.en-conclusion-je-suis-pour: {tr: "In conclusion, I'm in favour."}
+fr.s.je-partage-ton-point-de-vue: {tr: "I share your point of view."}
+fr.s.en-somme-tout-le-monde-est-d-accord: {tr: "In short, everyone agrees."}
+fr.s.je-voudrais-nuancer-ce-que-tu-dis: {tr: "I'd like to add some nuance to what you're saying."}
+fr.s.je-me-debrouille-bien-en-francais-maintenant: {tr: "I get by well in French now."}
+fr.s.je-me-sens-capable-de-tenir-une-conversation: {tr: "I feel able to hold a conversation."}
+fr.s.j-ai-l-impression-d-avoir-beaucoup-progresse: {tr: "I feel I've made a lot of progress."}
+fr.s.depuis-que-j-apprends-le-francais-je-comprends-mieux-les-films: {tr: "Since I started learning French, I understand films better."}
+fr.s.c-etait-un-vrai-defi-et-je-suis-fier-de-moi: {tr: "It was a real challenge, and I'm proud of myself."}
+fr.s.et-maintenant-la-suite: {tr: "And now, what comes next!", alt: ["And now, on to the next part!"]}
+fr.g.certainty-mood:
+  title: "Sure or not: indicative or subjunctive"
+  summary: "Il est évident que la situation a changé. Il est possible que la réunion soit annulée."
+  body: |
+    | Sure → indicative | Not sure → subjunctive |
+    |---|---|
+    | **il est évident que** … | **il est possible que** … |
+    | **il est clair que** … | **il se peut que** … |
+    | **je suis convaincu que** … | **je doute que** … |
+
+    *Il est clair qu'il **faut** agir.* / *Il est possible que la réunion **soit** annulée.*
+fr.v.evident: {gloss: ["obvious", "clear"]}
+fr.v.il-est-clair-que: {gloss: ["it's clear that"]}
+fr.v.la-situation: {gloss: ["the situation"]}
+fr.v.agir: {gloss: ["to act", "to take action"]}
+fr.v.convaincu: {gloss: ["convinced"]}
+fr.v.complique: {gloss: ["complicated"]}
+fr.g.persuading:
+  title: "Persuading"
+  summary: "Je vous assure que c'est vrai. Il faut bien reconnaître que tu as raison."
+  body: |
+    - **Je vous assure que** … — I assure you that…
+    - **Il faut bien reconnaître que** … — You have to admit that…
+    - **Prenons un exemple.** — Let's take an example.
+    - **Ça prouve que** … — That proves that…
+    - *Ton argument **ne me convainc pas**.* — Your argument doesn't convince me.
+fr.v.assurer: {gloss: ["to assure", "to insure"]}
+fr.v.l-argument: {gloss: ["the argument", "the point"]}
+fr.v.convaincre: {gloss: ["to convince", "to persuade"]}
+fr.v.reconnaitre: {gloss: ["to admit", "to recognise"]}
+fr.v.l-exemple: {gloss: ["the example"]}
+fr.v.prouver: {gloss: ["to prove"]}
+fr.g.structuring-argument:
+  title: "Building an argument"
+  summary: "Tout d'abord… En outre… En conclusion…"
+  body: |
+    | | |
+    |---|---|
+    | **Tout d'abord**, … | First of all |
+    | **De plus / En outre**, … | Moreover, furthermore |
+    | **En somme / En conclusion**, … | In short / In conclusion |
+    | **Je partage ton point de vue.** | I share your view. |
+    | **Je voudrais nuancer** … | I'd like to qualify… |
+fr.v.tout-d-abord: {gloss: ["first of all"]}
+fr.v.en-outre: {gloss: ["furthermore", "moreover"]}
+fr.v.en-conclusion: {gloss: ["in conclusion"]}
+fr.v.le-point-de-vue: {gloss: ["the point of view", "the view"]}
+fr.v.en-somme: {gloss: ["in short", "all in all"]}
+fr.v.nuancer: {gloss: ["to qualify", "to add nuance to"]}
+fr.g.my-french-story:
+  title: "Looking back on your French"
+  summary: "Je me débrouille bien. Depuis que j'apprends le français…"
+  body: |
+    - **Je me débrouille** (bien) en français. — I get by (well) in French.
+    - **Je me sens capable de** + infinitive. — I feel able to…
+    - **J'ai l'impression de / que** … — I feel that…
+    - **Depuis que** + present: *Depuis que j'apprends le français, je comprends mieux les films.*
+
+    Félicitations: you have reached B2!
+fr.v.se-debrouiller: {gloss: ["to manage", "to get by"]}
+fr.v.capable: {gloss: ["able", "capable"]}
+fr.v.l-impression: {gloss: ["the feeling", "the impression"]}
+fr.v.depuis-que: {gloss: ["since", "ever since"]}
+fr.v.le-defi: {gloss: ["the challenge"]}
+fr.v.la-suite: {gloss: ["what comes next", "the rest", "the sequel"]}

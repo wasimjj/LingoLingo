@@ -1,0 +1,204 @@
+# English overlay for level 8. Drafted by AI: not yet reviewed.
+fr.l08:
+  title: Home and health
+  description: Talk about your home and your clothes, say what hurts and give simple advice.
+  goals:
+    - {id: g1, review: reviewed, approved: "424551d27598", text: "Describe your home and say where things are"}
+    - {id: g2, review: draft_ai, text: "Talk about clothes and try something on in a shop"}
+    - {id: g3, review: reviewed, approved: "9508c6d4ed58", text: "Say what hurts and understand simple advice"}
+fr.l08.u1:
+  title: My home
+  description: Rooms, furniture, in, on, under.
+  tip: 'Dans = in, sur = on, sous = under: les clés sont dans la cuisine.'
+  goals:
+    - {id: g1, review: reviewed, approved: "f3ce6fbf5536", text: "Name the rooms of your home"}
+    - {id: g2, review: reviewed, approved: "549626b56ef3", text: "Say where things are"}
+fr.l08.u1.k1: {title: "Rooms"}
+fr.l08.u1.k2: {title: "Where are my keys?"}
+fr.l08.u1.k3: {title: "Listen: my flat"}
+fr.l08.u1.k4: {title: "Checkpoint"}
+fr.l08.u2:
+  title: Clothes
+  description: Shirts, coats, shoes; this and these.
+  tip: 'This: ce for le-words, cette for la-words, ces for plurals: ce pull, cette robe, ces chaussures.'
+  goals:
+    - {id: g1, review: reviewed, approved: "c2b7fe693a1f", text: "Say what you are wearing"}
+    - {id: g2, review: reviewed, approved: "bbcd821afc6d", text: "Ask to try something on and say it doesn't fit"}
+fr.l08.u2.k1: {title: "What I'm wearing"}
+fr.l08.u2.k2: {title: "In the shop"}
+fr.l08.u2.k3: {title: "Try it on"}
+fr.l08.u2.k4: {title: "Checkpoint"}
+fr.l08.u3:
+  title: I don't feel well
+  description: Head, stomach, back, throat; a cold, a fever.
+  tip: 'To say what hurts, use avoir mal à: j''ai mal à la tête = I have a headache.'
+  goals:
+    - {id: g1, review: reviewed, approved: "537d1bf18dbf", text: "Say what hurts"}
+    - {id: g2, review: reviewed, approved: "094f573d84bc", text: "Say you are ill and are going to the doctor"}
+fr.l08.u3.k1: {title: "It hurts"}
+fr.l08.u3.k2: {title: "A cold and a fever"}
+fr.l08.u3.k3: {title: "Review"}
+fr.l08.u3.k4: {title: "Checkpoint"}
+fr.l08.u4:
+  title: Get well soon
+  description: You must, you need to; feeling better.
+  tip: 'Il faut + a verb gives general advice: il faut dormir = you need to sleep.'
+  goals:
+    - {id: g1, review: reviewed, approved: "f7c7618d1448", text: "Give and understand simple advice"}
+    - {id: g2, review: reviewed, approved: "9f03bef30a77", text: "Ask whether someone feels better and wish them well"}
+fr.l08.u4.k1: {title: "You must rest"}
+fr.l08.u4.k2: {title: "Feeling better"}
+fr.l08.u4.k3: {title: "Look after yourself"}
+fr.l08.u4.k4: {title: "Checkpoint"}
+
+fr.v.la-maison: {gloss: ["the house", "house", "home"], note: "À la maison = at home."}
+fr.v.l-appartement: {gloss: ["the flat", "the apartment", "flat", "apartment"]}
+fr.v.la-cuisine: {gloss: ["the kitchen", "kitchen", "cooking"]}
+fr.v.la-chambre: {gloss: ["the bedroom", "bedroom", "room"]}
+fr.v.le-salon: {gloss: ["the living room", "living room", "the lounge"]}
+fr.v.la-salle-de-bains: {gloss: ["the bathroom", "bathroom"]}
+fr.v.le-lit: {gloss: ["the bed", "bed"]}
+fr.v.le-canape: {gloss: ["the sofa", "sofa", "the couch"]}
+fr.v.dans: {gloss: ["in", "inside"]}
+fr.v.sur: {gloss: ["on", "on top of"]}
+fr.v.sous: {gloss: ["under", "underneath"]}
+fr.v.les-cles: {gloss: ["the keys", "keys"], note: "One key = une clé."}
+fr.v.la-chemise: {gloss: ["the shirt", "shirt"]}
+fr.v.le-pantalon: {gloss: ["the trousers", "trousers", "the pants", "pants"], note: "One word in French: un pantalon = a pair of trousers."}
+fr.v.la-robe: {gloss: ["the dress", "dress"]}
+fr.v.les-chaussures: {gloss: ["the shoes", "shoes"]}
+fr.v.le-manteau: {gloss: ["the coat", "coat"]}
+fr.v.le-pull: {gloss: ["the jumper", "jumper", "the sweater", "sweater"], usage: "Short for le pull-over."}
+fr.v.cette: {gloss: ["this", "that"], usage: "For la-words: cette robe. For le-words use ce: ce pull."}
+fr.v.ces: {gloss: ["these", "those"]}
+fr.v.essayer: {gloss: ["to try on", "to try", "try"]}
+fr.v.trop: {gloss: ["too", "too much"], note: "Trop grand = too big."}
+fr.v.j-ai-mal: {gloss: ["it hurts", "I'm in pain", "I have a pain"], note: "J'ai mal à la tête = I have a headache."}
+fr.v.la-tete: {gloss: ["the head", "head"]}
+fr.v.le-ventre: {gloss: ["the stomach", "stomach", "the tummy", "belly"]}
+fr.v.le-dos: {gloss: ["the back", "back"]}
+fr.v.la-gorge: {gloss: ["the throat", "throat"]}
+fr.v.malade: {gloss: ["ill", "sick"]}
+fr.v.la-fievre: {gloss: ["a fever", "fever", "a temperature", "the fever"], note: "J'ai de la fièvre = I have a temperature."}
+fr.v.un-rhume: {gloss: ["a cold", "cold"]}
+fr.v.le-medecin: {gloss: ["the doctor", "doctor"], note: "Chez le médecin = at the doctor's."}
+fr.v.il-faut: {gloss: ["you have to", "you need to", "you must", "one must"], usage: "Followed by a verb: il faut dormir. Never changes: no je faut."}
+fr.v.je-dois: {gloss: ["I must", "I have to", "I need to"], note: "From devoir."}
+fr.v.tu-dois: {gloss: ["you must", "you have to", "you need to"], note: "From devoir. Vous devez for vous."}
+fr.v.se-reposer: {gloss: ["to rest", "to have a rest"], note: "Tu dois te reposer: se becomes te with tu."}
+fr.v.dormir: {gloss: ["to sleep", "sleep"]}
+fr.v.le-medicament: {gloss: ["the medicine", "medicine", "the medication"]}
+fr.v.rester: {gloss: ["to stay", "to remain", "stay"]}
+fr.v.mieux: {gloss: ["better"], note: "Je vais mieux = I feel better."}
+fr.v.bon-retablissement: {gloss: ["get well soon"]}
+
+fr.s.j-habite-dans-un-appartement: {tr: "I live in a flat.", alt: ["I live in an apartment."]}
+fr.s.dans-mon-appartement-il-y-a-deux-chambres: {tr: "In my flat, there are two bedrooms.", alt: ["There are two bedrooms in my flat.", "My flat has two bedrooms.", "In my apartment, there are two bedrooms.", "There are two bedrooms in my apartment."]}
+fr.s.la-cuisine-est-petite: {tr: "The kitchen is small."}
+fr.s.le-salon-est-tres-grand: {tr: "The living room is very big.", alt: ["The living room is very large.", "The lounge is very big."]}
+fr.s.ou-est-la-salle-de-bains: {tr: "Where is the bathroom?", alt: ["Where's the bathroom?"]}
+fr.s.le-livre-est-sur-la-table: {tr: "The book is on the table."}
+fr.s.le-telephone-est-sous-le-canape: {tr: "The phone is under the sofa.", alt: ["The telephone is under the sofa.", "The phone is under the couch."]}
+fr.s.les-cles-sont-dans-la-cuisine: {tr: "The keys are in the kitchen."}
+fr.s.ou-sont-mes-cles: {tr: "Where are my keys?"}
+fr.s.aujourd-hui-je-porte-une-chemise-bleue: {tr: "Today, I'm wearing a blue shirt.", alt: ["Today I'm wearing a blue shirt.", "I'm wearing a blue shirt today.", "Today, I am wearing a blue shirt."]}
+fr.s.elle-porte-une-robe-noire: {tr: "She's wearing a black dress.", alt: ["She is wearing a black dress.", "She wears a black dress."]}
+fr.s.il-fait-froid-prends-ton-manteau: {tr: "It's cold, take your coat!", alt: ["It's cold, take your coat.", "It's cold, bring your coat!"]}
+fr.s.j-aime-ce-pull: {tr: "I like this jumper.", alt: ["I like this sweater.", "I like that jumper.", "I like that sweater."]}
+fr.s.je-peux-essayer-cette-robe: {tr: "Can I try on this dress?", alt: ["Can I try this dress on?", "May I try on this dress?", "Can I try this dress?"]}
+fr.s.ces-chaussures-sont-trop-petites: {tr: "These shoes are too small.", alt: ["Those shoes are too small."]}
+fr.s.ce-pantalon-est-trop-grand: {tr: "These trousers are too big.", alt: ["These pants are too big.", "Those trousers are too big."]}
+fr.s.je-prends-cette-chemise: {tr: "I'll take this shirt.", alt: ["I'm taking this shirt.", "I take this shirt.", "I'll take that shirt."]}
+fr.s.j-ai-mal-a-la-tete: {tr: "I have a headache.", alt: ["I've got a headache.", "My head hurts."]}
+fr.s.j-ai-mal-au-ventre: {tr: "I have a stomach ache.", alt: ["I've got a stomach ache.", "My stomach hurts.", "I have a stomachache."]}
+fr.s.il-a-mal-au-dos: {tr: "He has backache.", alt: ["He has back pain.", "His back hurts.", "He has a backache.", "He's got backache."]}
+fr.s.je-suis-malade-aujourd-hui: {tr: "I'm ill today.", alt: ["I am ill today.", "I'm sick today.", "I am sick today."]}
+fr.s.tu-as-mal-ou: {tr: "Where does it hurt?", alt: ["Where does it hurt you?", "Where do you have pain?"]}
+fr.s.j-ai-de-la-fievre: {tr: "I have a temperature.", alt: ["I have a fever.", "I've got a temperature.", "I've got a fever."]}
+fr.s.j-ai-un-rhume: {tr: "I have a cold.", alt: ["I've got a cold."]}
+fr.s.j-ai-mal-a-la-gorge: {tr: "I have a sore throat.", alt: ["I've got a sore throat.", "My throat hurts."]}
+fr.s.je-vais-chez-le-medecin: {tr: "I'm going to the doctor's.", alt: ["I'm going to the doctor.", "I am going to the doctor's.", "I go to the doctor."]}
+fr.s.il-faut-boire-de-l-eau: {tr: "You need to drink water.", alt: ["You have to drink water.", "You must drink water.", "You need to drink some water."]}
+fr.s.tu-dois-te-reposer: {tr: "You must rest.", alt: ["You need to rest.", "You have to rest.", "You should rest."]}
+fr.s.je-dois-aller-a-la-pharmacie: {tr: "I have to go to the chemist's.", alt: ["I must go to the pharmacy.", "I need to go to the pharmacy.", "I have to go to the pharmacy.", "I need to go to the chemist's."]}
+fr.s.il-faut-dormir-huit-heures: {tr: "You need to sleep eight hours.", alt: ["You have to sleep eight hours.", "You need to sleep for eight hours.", "You need to sleep 8 hours."]}
+fr.s.vous-devez-prendre-ce-medicament: {tr: "You must take this medicine.", alt: ["You have to take this medicine.", "You need to take this medicine.", "You must take this medication."]}
+fr.s.tu-dois-rester-au-lit: {tr: "You must stay in bed.", alt: ["You have to stay in bed.", "You need to stay in bed.", "You should stay in bed."]}
+fr.s.ca-va-mieux-aujourd-hui: {tr: "Are you feeling better today?", alt: ["Do you feel better today?", "Is it better today?", "Feeling better today?"]}
+fr.s.oui-je-vais-mieux-merci: {tr: "Yes, I'm feeling better, thank you.", alt: ["Yes, I feel better, thanks.", "Yes, I'm better, thank you.", "Yes, I'm feeling better, thanks."]}
+fr.s.bon-retablissement: {tr: "Get well soon!"}
+
+fr.g.dans-sur-sous:
+  title: "Where is it? dans, sur, sous"
+  summary: dans la cuisine, sur la table, sous le canapé.
+  body: |
+    | | |
+    |---|---|
+    | **dans** | in |
+    | **sur** | on |
+    | **sous** | under |
+
+    - Le livre est **sur** la table. (The book is on the table.)
+    - Les clés sont **dans** la cuisine. (The keys are in the kitchen.)
+
+    To ask: **Où est** … ? (one thing), **Où sont** … ? (more than one).
+fr.g.demonstratives:
+  title: "This and these: ce, cette, ces"
+  summary: ce pull, cette robe, ces chaussures.
+  body: |
+    | | |
+    |---|---|
+    | **ce** pull | le-words |
+    | **cet** appartement | le-words before a vowel |
+    | **cette** robe | la-words |
+    | **ces** chaussures | plurals |
+
+    They mean both *this* and *that*.
+fr.g.avoir-mal-a:
+  title: "What hurts: j'ai mal à"
+  summary: j'ai mal à la tête, j'ai mal au ventre.
+  body: |
+    French says *I have pain at* + the body part:
+
+    - J'ai mal **à la** tête. (I have a headache.)
+    - J'ai mal **au** ventre. (I have a stomach ache.) à + le = **au**
+    - Il a mal **au** dos. (He has backache.)
+
+    | avoir | |
+    |---|---|
+    | j'**ai** mal | I hurt |
+    | tu **as** mal | you hurt |
+    | il / elle **a** mal | he / she hurts |
+fr.g.devoir-il-faut:
+  title: "Must: il faut, je dois"
+  summary: il faut dormir, tu dois te reposer.
+  body: |
+    **Il faut** + a verb is general advice. It never changes:
+
+    - **Il faut** boire de l'eau. (You need to drink water.)
+
+    **Devoir** + a verb is for a person:
+
+    | devoir | |
+    |---|---|
+    | je **dois** | I must |
+    | tu **dois** | you must |
+    | il / elle **doit** | he / she must |
+    | vous **devez** | you must (formal or plural) |
+
+# Added for the conversations at the pharmacy, the doctor's and the clothes shop. Drafted by AI: not yet reviewed.
+fr.v.la-taille: {gloss: ["the size", "size"]}
+fr.v.la-couleur: {gloss: ["the colour", "colour", "the color", "color"]}
+fr.v.la-cabine-d-essayage: {gloss: ["the fitting room", "fitting room", "the changing room"]}
+fr.v.la-caisse: {gloss: ["the till", "the checkout", "the cash desk", "checkout"]}
+fr.v.depuis: {gloss: ["for", "since"], usage: "With the present: j'ai mal depuis deux jours = it has hurt for two days."}
+fr.v.un-rendez-vous: {gloss: ["an appointment", "appointment", "a meeting"]}
+fr.v.un-comprime: {gloss: ["a tablet", "a pill", "tablet"]}
+fr.v.par-jour: {gloss: ["a day", "per day"], note: "Trois fois par jour = three times a day."}
+fr.s.quelle-taille-faites-vous: {tr: "What size are you?", alt: ["What size do you take?", "What's your size?", "What is your size?"]}
+fr.s.quelle-couleur-preferez-vous: {tr: "Which colour do you prefer?", alt: ["What colour do you prefer?", "Which color do you prefer?", "What color do you prefer?"]}
+fr.s.les-cabines-d-essayage-sont-au-fond: {tr: "The fitting rooms are at the back.", alt: ["The changing rooms are at the back.", "The fitting rooms are at the back of the shop."]}
+fr.s.vous-payez-a-la-caisse: {tr: "You pay at the till.", alt: ["You pay at the checkout.", "You pay at the cash desk."]}
+fr.s.j-ai-mal-a-la-gorge-depuis-deux-jours: {tr: "I've had a sore throat for two days.", alt: ["I have had a sore throat for two days.", "My throat has hurt for two days.", "I've had a sore throat for 2 days."]}
+fr.s.je-voudrais-un-rendez-vous: {tr: "I'd like an appointment with the doctor.", alt: ["I would like an appointment with the doctor.", "I'd like to make an appointment with the doctor."]}
+fr.s.prenez-un-comprime-trois-fois-par-jour: {tr: "Take one tablet three times a day.", alt: ["Take a tablet three times a day.", "Take one pill three times a day.", "Take one tablet 3 times a day."]}

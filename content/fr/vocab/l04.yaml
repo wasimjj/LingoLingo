@@ -42,5 +42,5 @@
 - {id: fr.v.le-magasin, text: le magasin, pos: noun, gender: m, plural: les magasins, ipa: lə.ma.ɡa.zɛ̃, syllables: [le, ma, ga, sin], stress: 3, emoji: "🏬", examples: [fr.s.le-magasin-est-ferme]}
 - {id: fr.v.j-achete, text: j'achète, pos: expression, ipa: ʒa.ʃɛt, syllables: [j'a, chète], stress: 1, emoji: "🛒", examples: [fr.s.j-achete-au-marche]}
 - {id: fr.v.payer, text: payer, pos: verb, ipa: pe.je, syllables: [pa, yer], stress: 1, emoji: "💳", examples: [fr.s.je-peux-payer-par-carte]}
-- {id: fr.v.la-carte-bancaire, text: la carte bancaire, pos: noun, gender: f, plural: les cartes bancaires, ipa: la.kaʁt.bɑ̃.kɛʁ, syllables: [la, carte, ban, caire], stress: 3, emoji: "💳", examples: [fr.s.je-peux-payer-par-carte], related: [fr.v.payer]}
+- {id: fr.v.la-carte-bancaire, text: la carte bancaire, pos: noun, gender: f, plural: les cartes bancaires, ipa: la.kaʁt.bɑ̃.kɛʁ, syllables: [la, carte, ban, caire], stress: 3, emoji: "💳", examples: [fr.s.vous-acceptez-la-carte-bancaire, fr.s.je-peux-payer-par-carte], related: [fr.v.payer]}
 - {id: fr.v.un-kilo, text: un kilo, pos: noun, gender: m, plural: des kilos, ipa: œ̃.ki.lo, syllables: [un, ki, lo], stress: 2, emoji: "⚖️", examples: [fr.s.un-kilo-de-pommes]}

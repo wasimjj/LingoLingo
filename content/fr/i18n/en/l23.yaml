@@ -1,0 +1,146 @@
+# English overlay for level 23. Drafted by AI: not yet reviewed.
+fr.l23:
+  title: "Life at home"
+  description: "Talk about housework and sharing a flat, and replace words with le, la, lui, leur."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about housework without repeating the same words"}
+    - {id: g2, review: draft_ai, text: "Ask someone to lend, show or explain something"}
+    - {id: g3, review: draft_ai, text: "Agree on house rules with a flatmate"}
+fr.l23.u1:
+  title: "I put it away"
+  description: "le, la, les instead of a thing or a person."
+  tip: "le / la / les go before the verb: je la range, je les ai trouvées. Before a vowel: l'."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about housework"}
+    - {id: g2, review: draft_ai, text: "Replace a thing with le / la / les"}
+fr.l23.u1.k1: {title: "Tidying up"}
+fr.l23.u1.k2: {title: "Housework"}
+fr.l23.u1.k3: {title: "Listen: who does what?"}
+fr.l23.u1.k4: {title: "Checkpoint"}
+fr.l23.u2:
+  title: "I'll call her"
+  description: "lui and leur for \"to him, to her, to them\"."
+  tip: "Verbs with à + person take lui / leur: je téléphone à Marie → je lui téléphone."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say who you call"}
+    - {id: g2, review: draft_ai, text: "give or tell something to"}
+    - {id: g3, review: draft_ai, text: "Ask to borrow something"}
+fr.l23.u2.k1: {title: "I'll call her tonight"}
+fr.l23.u2.k2: {title: "Can you lend me…?"}
+fr.l23.u2.k3: {title: "Asking for things"}
+fr.l23.u2.k4: {title: "Checkpoint"}
+fr.l23.u3:
+  title: "Show me!"
+  description: "Pronouns with the imperative."
+  tip: "In a positive command the pronoun comes after, with a hyphen: pose-le, montre-moi. In a negative one it stays before: ne le touche pas."
+  goals:
+    - {id: g1, review: draft_ai, text: "Tell someone to do something with it"}
+    - {id: g2, review: draft_ai, text: "Tell someone not to touch or throw something"}
+fr.l23.u3.k1: {title: "Don't touch it!"}
+fr.l23.u3.k2: {title: "Show me!"}
+fr.l23.u3.k3: {title: "Review"}
+fr.l23.u3.k4: {title: "Checkpoint"}
+fr.l23.u4:
+  title: "House rules"
+  description: "Sharing a flat."
+  tip: "avoir le droit de + verb = to be allowed to. Il est interdit de + verb = it is forbidden to."
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask what is allowed"}
+    - {id: g2, review: draft_ai, text: "Agree on whose turn it is"}
+fr.l23.u4.k1: {title: "My flatmate"}
+fr.l23.u4.k2: {title: "Your turn!"}
+fr.l23.u4.k3: {title: "Agree on the rules"}
+fr.l23.u4.k4: {title: "Checkpoint"}
+
+fr.s.le-linge-je-le-mets-dans-la-machine-a-laver: {tr: "The laundry? I'm putting it in the washing machine.", alt: ["The washing? I put it in the washing machine."]}
+fr.s.ta-chambre-tu-la-ranges-quand: {tr: "When are you tidying your room?", alt: ["Your room, when are you going to tidy it?"]}
+fr.s.les-cles-je-les-ai-trouvees-sous-le-canape: {tr: "The keys? I found them under the sofa."}
+fr.s.l-aspirateur-je-l-ai-passe-ce-matin: {tr: "The vacuuming? I did it this morning.", alt: ["The hoovering? I did it this morning."]}
+fr.s.la-poubelle-je-vais-la-sortir: {tr: "The bin? I'll take it out.", alt: ["The rubbish? I'm going to take it out."]}
+fr.s.je-fais-le-menage-le-samedi: {tr: "I do the cleaning on Saturdays.", alt: ["I clean the house on Saturdays."]}
+fr.s.je-lui-telephone-ce-soir: {tr: "I'm calling him tonight.", alt: ["I'll phone her this evening."]}
+fr.s.je-leur-ai-donne-un-cadeau: {tr: "I gave them a present.", alt: ["I gave them a gift."]}
+fr.s.tu-peux-me-preter-ton-velo: {tr: "Can you lend me your bike?"}
+fr.s.j-ai-emprunte-la-voiture-de-mon-frere: {tr: "I borrowed my brother's car."}
+fr.s.tu-leur-as-dit-la-verite: {tr: "Did you tell them the truth?"}
+fr.s.dis-lui-la-verite: {tr: "Tell him the truth.", alt: ["Tell her the truth."]}
+fr.s.ne-le-touche-pas-c-est-fragile: {tr: "Don't touch it, it's fragile!"}
+fr.s.pose-le-sur-la-table: {tr: "Put it on the table.", alt: ["Put it down on the table."]}
+fr.s.ne-jette-pas-ca: {tr: "Don't throw that away!"}
+fr.s.montre-moi-ta-nouvelle-chambre: {tr: "Show me your new room!"}
+fr.s.explique-lui-le-probleme: {tr: "Explain the problem to him.", alt: ["Explain the problem to her."]}
+fr.s.vas-y-je-t-ecoute: {tr: "Go on, I'm listening.", alt: ["Go ahead, I'm listening."]}
+fr.s.mon-colocataire-ne-fait-jamais-la-vaisselle: {tr: "My flatmate never does the dishes."}
+fr.s.on-a-le-droit-d-inviter-des-amis: {tr: "Are we allowed to invite friends?", alt: ["Can we invite friends?"]}
+fr.s.je-peux-inviter-ma-copine-ce-soir: {tr: "Can I invite my girlfriend tonight?", alt: ["Can I invite my friend this evening?"]}
+fr.s.il-est-interdit-de-fumer-dans-l-appartement: {tr: "Smoking is not allowed in the flat.", alt: ["It is forbidden to smoke in the apartment."]}
+fr.s.c-est-a-toi-de-sortir-la-poubelle: {tr: "It's your turn to take out the bin!", alt: ["It's your turn to take the rubbish out!"]}
+fr.s.chacun-fait-le-menage-une-fois-par-semaine: {tr: "Everyone cleans once a week.", alt: ["Each person does the cleaning once a week."]}
+fr.g.direct-pronouns:
+  title: "Him, her, it, them: le, la, les"
+  summary: "Ta chambre ? Je la range."
+  body: |
+    **le, la, les** replace a thing or person that the verb acts on directly. They go **before** the verb:
+
+    - *Le linge ? Je **le** mets dans la machine.*
+    - *Ta chambre, tu **la** ranges quand ?*
+    - *Les clés ? Je **les** ai trouvées.*
+
+    Before a vowel, *le* and *la* become **l'**: *je **l'**ai passé*. With *aller* + verb, the pronoun goes before the second verb: *je vais **la** sortir*.
+fr.v.ranger: {gloss: ["to tidy", "to put away"]}
+fr.v.le-linge: {gloss: ["the laundry", "the washing"]}
+fr.v.la-machine-a-laver: {gloss: ["the washing machine"]}
+fr.v.l-aspirateur: {gloss: ["the vacuum cleaner", "the hoover"], note: "passer l'aspirateur = to vacuum"}
+fr.v.la-poubelle: {gloss: ["the bin", "the rubbish"]}
+fr.v.le-menage: {gloss: ["the housework", "the cleaning"], note: "faire le ménage = to clean the house"}
+fr.g.indirect-pronouns:
+  title: "To him, to her, to them: lui, leur"
+  summary: "Je lui téléphone. Je leur ai donné un cadeau."
+  body: |
+    **lui** (to him / to her) and **leur** (to them) replace **à + person**:
+
+    - *Je téléphone **à ma mère**.* → *Je **lui** téléphone.*
+    - *J'ai donné un cadeau **à mes parents**.* → *Je **leur** ai donné un cadeau.*
+
+    Common verbs: *téléphoner à, dire à, donner à, prêter à, parler à, répondre à*.
+    **me / te** work the same way: *Tu peux **me** prêter ton vélo ?*
+fr.v.lui: {gloss: ["to him", "to her", "him", "her"]}
+fr.v.leur: {gloss: ["to them", "them"], note: "Also: their (leur maison)."}
+fr.v.telephoner: {gloss: ["to phone", "to call"]}
+fr.v.preter: {gloss: ["to lend"]}
+fr.v.emprunter: {gloss: ["to borrow"]}
+fr.v.la-verite: {gloss: ["the truth"]}
+fr.g.imperative-pronouns:
+  title: "Commands with pronouns: pose-le, ne le touche pas"
+  summary: "Montre-moi ! Ne le touche pas !"
+  body: |
+    | Do it | Don't do it |
+    |---|---|
+    | **Pose-le** sur la table. | **Ne le pose pas** ici. |
+    | **Montre-moi** ta chambre. | **Ne me montre pas** ça. |
+    | **Explique-lui** le problème. | **Ne lui explique pas.** |
+
+    After the verb, *me* becomes **moi**: *montre-**moi***, *aide-**moi***.
+    **Vas-y !** = Go on! Go ahead!
+fr.v.toucher: {gloss: ["to touch"]}
+fr.v.poser: {gloss: ["to put down", "to put"]}
+fr.v.jeter: {gloss: ["to throw away", "to throw"]}
+fr.v.montrer: {gloss: ["to show"]}
+fr.v.expliquer: {gloss: ["to explain"]}
+fr.v.vas-y: {gloss: ["go on!", "go ahead!"]}
+fr.g.house-rules:
+  title: "Allowed, forbidden, your turn"
+  summary: "On a le droit de… Il est interdit de… C'est à toi de…"
+  body: |
+    - **On a le droit de** + verb? — Are we allowed to…?
+    - **Il est interdit de** + verb. — It is forbidden to…
+    - **C'est à toi de** + verb. — It's your turn to… / It's up to you to…
+    - **Chacun** + verb (il form). — Everyone… / each person…
+
+    *de* becomes **d'** before a vowel: *le droit **d'**inviter*.
+fr.v.le-colocataire: {gloss: ["the flatmate", "the roommate"]}
+fr.v.le-droit: {gloss: ["the right"], note: "avoir le droit de = to be allowed to"}
+fr.v.inviter: {gloss: ["to invite"]}
+fr.v.interdit: {gloss: ["forbidden", "not allowed"]}
+fr.v.chacun: {gloss: ["each one", "everyone"]}
+fr.v.c-est-a-toi: {gloss: ["it's your turn", "it's up to you"]}

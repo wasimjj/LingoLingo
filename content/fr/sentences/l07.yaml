@@ -1,0 +1,43 @@
+# Level 7 sentences. Drafted by AI: not yet reviewed.
+- {id: fr.s.hier-j-ai-travaille-toute-la-journee, text: "Hier, j'ai travaillé toute la journée.", alt: ["J'ai travaillé toute la journée hier."]}
+- {id: fr.s.hier-soir-j-ai-regarde-un-film, text: "Hier soir, j'ai regardé un film.", alt: ["J'ai regardé un film hier soir."]}
+- {id: fr.s.hier-j-ai-mange-une-salade, text: "Hier, j'ai mangé une salade.", alt: ["J'ai mangé une salade hier."]}
+- {id: fr.s.ce-matin-j-ai-ecoute-de-la-musique, text: "Ce matin, j'ai écouté de la musique.", alt: ["J'ai écouté de la musique ce matin."]}
+- {id: fr.s.j-ai-fini-le-travail-a-cinq-heures, text: "J'ai fini le travail à cinq heures.", alt: ["J'ai fini le travail à 5 heures.", "J'ai fini le travail à 5 h."]}
+- {id: fr.s.samedi-on-a-mange-au-restaurant, text: "Samedi, on a mangé au restaurant.", alt: ["On a mangé au restaurant samedi.", "Samedi, nous avons mangé au restaurant."]}
+- {id: fr.s.tu-as-mange, text: "Tu as mangé ?", alt: ["Est-ce que tu as mangé ?", "As-tu mangé ?"]}
+- {id: fr.s.vous-avez-aime-le-film, text: "Vous avez aimé le film ?", alt: ["Est-ce que vous avez aimé le film ?", "Avez-vous aimé le film ?"]}
+- {id: fr.s.samedi-j-ai-fait-les-courses, text: "Samedi, j'ai fait les courses.", alt: ["J'ai fait les courses samedi."]}
+- {id: fr.s.j-ai-pris-le-train-pour-lyon, text: "J'ai pris le train pour Lyon."}
+- {id: fr.s.ce-matin-j-ai-bu-un-the, text: "Ce matin, j'ai bu un thé.", alt: ["J'ai bu un thé ce matin."]}
+- {id: fr.s.j-ai-vu-un-bon-film-au-cinema, text: "J'ai vu un bon film au cinéma."}
+- {id: fr.s.ce-week-end-j-ai-lu-un-livre, text: "Ce week-end, j'ai lu un livre.", alt: ["J'ai lu un livre ce week-end."]}
+- {id: fr.s.je-n-ai-pas-mange-ce-matin, text: "Je n'ai pas mangé ce matin.", alt: ["Ce matin, je n'ai pas mangé."]}
+- {id: fr.s.je-n-ai-pas-vu-le-film, text: "Je n'ai pas vu le film."}
+- {id: fr.s.la-semaine-derniere-j-ai-travaille-a-lyon, text: "La semaine dernière, j'ai travaillé à Lyon.", alt: ["J'ai travaillé à Lyon la semaine dernière."]}
+- {id: fr.s.le-week-end-dernier-j-ai-fait-du-sport, text: "Le week-end dernier, j'ai fait du sport.", alt: ["J'ai fait du sport le week-end dernier."]}
+- {id: fr.s.il-y-a-deux-jours-j-ai-pris-le-bus, text: "Il y a deux jours, j'ai pris le bus.", alt: ["J'ai pris le bus il y a deux jours.", "Il y a 2 jours, j'ai pris le bus."]}
+- {id: fr.s.qu-est-ce-que-tu-as-fait-hier, text: "Qu'est-ce que tu as fait hier ?", alt: ["Tu as fait quoi hier ?"]}
+- {id: fr.s.samedi-je-suis-alle-au-cinema, text: "Samedi, je suis allé au cinéma.", alt: ["Samedi, je suis allée au cinéma.", "Je suis allé au cinéma samedi.", "Je suis allée au cinéma samedi."]}
+- {id: fr.s.je-suis-parti-a-huit-heures, text: "Je suis parti à huit heures.", alt: ["Je suis partie à huit heures.", "Je suis parti à 8 heures.", "Je suis partie à 8 heures.", "Je suis parti à 8 h.", "Je suis partie à 8 h."]}
+- {id: fr.s.je-suis-arrive-en-retard, text: "Je suis arrivé en retard.", alt: ["Je suis arrivée en retard."]}
+- {id: fr.s.dimanche-je-suis-reste-a-la-maison, text: "Dimanche, je suis resté à la maison.", alt: ["Dimanche, je suis restée à la maison.", "Je suis resté à la maison dimanche.", "Je suis restée à la maison dimanche."]}
+- {id: fr.s.hier-soir-je-suis-rentre-tard, text: "Hier soir, je suis rentré tard.", alt: ["Hier soir, je suis rentrée tard.", "Je suis rentré tard hier soir.", "Je suis rentrée tard hier soir."]}
+- {id: fr.s.elle-est-allee-a-la-plage, text: "Elle est allée à la plage."}
+- {id: fr.s.il-est-parti-en-vacances, text: "Il est parti en vacances."}
+- {id: fr.s.tu-es-alle-ou-ce-week-end, text: "Tu es allé où ce week-end ?", alt: ["Tu es allée où ce week-end ?", "Où est-ce que tu es allé ce week-end ?", "Où est-ce que tu es allée ce week-end ?", "Où es-tu allé ce week-end ?"]}
+- {id: fr.s.nous-sommes-alles-a-paris-en-train, text: "Nous sommes allés à Paris en train.", alt: ["Nous sommes allées à Paris en train.", "On est allés à Paris en train."]}
+- {id: fr.s.d-abord-j-ai-pris-le-petit-dejeuner, text: "D'abord, j'ai pris le petit-déjeuner."}
+- {id: fr.s.ensuite-je-suis-alle-au-marche, text: "Ensuite, je suis allé au marché.", alt: ["Ensuite, je suis allée au marché."]}
+- {id: fr.s.apres-on-a-joue-au-foot, text: "Après, on a joué au foot.", alt: ["Après, nous avons joué au foot.", "Après, on a joué au football."]}
+- {id: fr.s.enfin-je-suis-rentre-a-la-maison, text: "Enfin, je suis rentré à la maison.", alt: ["Enfin, je suis rentrée à la maison."]}
+- {id: fr.s.tu-as-passe-un-bon-week-end, text: "Tu as passé un bon week-end ?", alt: ["Est-ce que tu as passé un bon week-end ?", "As-tu passé un bon week-end ?"]}
+- {id: fr.s.oui-c-etait-super, text: "Oui, c'était super !"}
+- {id: fr.s.le-film-c-etait-genial, text: "Le film ? C'était génial !"}
+- {id: fr.s.non-c-etait-un-peu-ennuyeux, text: "Non, c'était un peu ennuyeux."}
+- {id: fr.s.c-etait-comment-tes-vacances, text: "C'était comment, tes vacances ?", alt: ["Comment étaient tes vacances ?"]}
+# Added for the conversations "The wrong order" and "Lost at night". Drafted by AI: not yet reviewed.
+- {id: fr.s.j-ai-commande-un-the-pas-un-cafe, text: "J'ai commandé un thé, pas un café."}
+- {id: fr.s.je-suis-vraiment-desole, text: "Je suis vraiment désolé.", alt: ["Je suis vraiment désolée."]}
+- {id: fr.s.excusez-moi-je-suis-perdu, text: "Excusez-moi, je suis perdu.", alt: ["Excusez-moi, je suis perdue."]}
+- {id: fr.s.le-taxi-est-devant-la-gare, text: "Le taxi est devant la gare."}

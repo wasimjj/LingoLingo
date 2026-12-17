@@ -1,0 +1,43 @@
+# Deutsche Übersetzungen des Wortschatzes von Level 1. Die erste Übersetzung ist die wichtigste. Von KI entworfen: noch nicht geprüft.
+en.v.hello: {gloss: [hallo, guten Tag], usage: "Den ganzen Tag, mit allen."}
+en.v.hi: {gloss: [hi, hallo], usage: "Locker, aber sehr verbreitet: auch im Laden oder bei Kollegen in Ordnung."}
+en.v.good-morning: {gloss: [guten Morgen], usage: "Nur morgens, etwa bis zum Mittag."}
+en.v.good-evening: {gloss: [guten Abend], usage: "Zur Begrüßung am Abend. Zum Abschied am Abend sagt man eher good night."}
+en.v.goodbye: {gloss: [auf Wiedersehen, tschüss], usage: "Unter Freunden oft einfach bye."}
+en.v.see-you-soon: {gloss: [bis bald, bis später]}
+en.v.have-a-nice-day: {gloss: [schönen Tag noch], usage: "Sehr üblich beim Verlassen eines Geschäfts oder am Ende eines Telefonats."}
+en.v.thank-you: {gloss: [danke, danke schön]}
+en.v.thanks: {gloss: [danke], usage: "Etwas lockerer als thank you."}
+en.v.thank-you-very-much: {gloss: [vielen Dank, danke sehr]}
+en.v.please: {gloss: [bitte], usage: "Steht am Anfang oder am Ende des Satzes. Als Antwort auf „danke“ sagt man nicht please, sondern you're welcome."}
+en.v.you-re-welcome: {gloss: [gern geschehen, bitte], usage: "Antwort auf thank you. You're ist die Kurzform von you are."}
+en.v.sorry: {gloss: [Entschuldigung, tut mir leid], usage: "Zum Entschuldigen, oder um nachzufragen (Sorry?)."}
+en.v.excuse-me: {gloss: [Entschuldigung, entschuldigen Sie], usage: "Um jemanden anzusprechen oder um vorbeizugehen."}
+en.v.yes: {gloss: [ja]}
+en.v.no: {gloss: [nein]}
+en.v.mr: {gloss: [Herr], usage: "Immer mit dem Nachnamen: Mr. Brown. Allein sagt man sir."}
+en.v.mrs: {gloss: [Frau], usage: "Immer mit dem Nachnamen: Mrs. Smith. Allein sagt man ma'am."}
+en.v.my-name-is: {gloss: [ich heiße, mein Name ist]}
+en.v.nice-to-meet-you: {gloss: [freut mich, schön, dich kennenzulernen]}
+en.v.first-name: {gloss: [der Vorname]}
+en.v.last-name: {gloss: [der Nachname], usage: "Man sagt auch surname, vor allem in Großbritannien."}
+en.v.i-am: {gloss: [ich bin], usage: "Gesprochen fast immer I'm."}
+en.v.you-are: {gloss: [du bist, Sie sind, ihr seid], usage: "Gesprochen oft you're."}
+en.v.and: {gloss: [und]}
+en.v.too: {gloss: [auch], usage: "Steht am Satzende: Me too. = Ich auch."}
+en.v.a-friend: {gloss: [ein Freund, eine Freundin], usage: "Dasselbe Wort für Männer und Frauen."}
+en.v.how-are-you: {gloss: [wie geht's, wie geht es Ihnen], usage: "Oft nur eine Begrüßung: Man antwortet kurz Fine, thanks."}
+en.v.fine: {gloss: [gut]}
+en.v.very-well: {gloss: [sehr gut]}
+en.v.not-bad: {gloss: [nicht schlecht]}
+en.v.bad: {gloss: [schlecht]}
+en.v.tired: {gloss: [müde]}
+en.v.i-don-t-understand: {gloss: [ich verstehe nicht, ich verstehe das nicht]}
+en.v.repeat: {gloss: [wiederholen]}
+en.v.slowly: {gloss: [langsam]}
+en.v.ok: {gloss: [okay, in Ordnung]}
+en.v.i-speak: {gloss: [ich spreche]}
+en.v.a-little: {gloss: [ein bisschen, ein wenig]}
+en.v.english: {gloss: [Englisch]}
+en.v.french: {gloss: [Französisch]}
+en.v.german: {gloss: [Deutsch], usage: "Achtung: German heißt Deutsch, nicht „Germanisch“."}

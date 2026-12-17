@@ -1,0 +1,179 @@
+# Level 21 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 21
+cefr: B1.2
+stage: 3
+title: Telling a story
+description: Tell what happened and what was going on, put events in order and react to a friend's story.
+goals:
+  - Tell a short story in the past, with the scene and the events
+  - Say what you were doing or had just done when something happened
+  - React to someone's story with surprise or sympathy
+units:
+  - title: It was raining when…
+    description: The imparfait for the scene, the passé composé for what happened.
+    tip: 'Imparfait = the background (il pleuvait, je dormais). Passé composé = the event that cuts in (le téléphone a sonné).'
+    goals: [Describe the scene of a story, Say what suddenly happened]
+    grammar:
+      id: fr.g.pc-vs-imparfait
+      title: "Scene or event: imparfait or passé composé"
+      summary: Il pleuvait quand le téléphone a sonné.
+      body: |
+        In a story, French uses two past tenses together:
+
+        | Imparfait: the scene | Passé composé: the event |
+        |---|---|
+        | *Il **pleuvait**…* | *…quand mon téléphone **a sonné**.* |
+        | *Je **traversais** la rue…* | *…et tout à coup quelqu'un **a crié**.* |
+
+        Ask: was it going on (imparfait), or did it happen once and move the story on (passé composé)?
+        **pendant que** and **au moment où** often join the two.
+    lessons:
+      - title: Suddenly…
+        vocab:
+          - [tout à coup, expression, tu.ta.ku, tou-ta-coup, "⚡", [suddenly, all of a sudden], too-ta-KOO]
+          - [sortir, verb, sɔʁ.tiʁ, sor-tir, "🚪", [to go out, to leave], sor-TEER]
+          - [crier, verb, kʁi.je, cri-er, "📣", [to shout, to scream], kree-YAY]
+          - [traverser, verb, tʁa.vɛʁ.se, tra-ver-ser, "🚸", [to cross], tra-vair-SAY]
+        sentences:
+          - ["Il pleuvait quand j'ai voulu sortir.", "It was raining when I wanted to go out.", ["It was raining when I tried to go out."]]
+          - ["Je traversais la rue quand mon téléphone a sonné.", "I was crossing the street when my phone rang.", ["I was crossing the road when my phone rang."]]
+          - ["Tout à coup, quelqu'un a crié.", "Suddenly, someone shouted.", ["All of a sudden, someone screamed."]]
+      - title: While I was sleeping
+        vocab:
+          - [pendant que, conjunction, pɑ̃.dɑ̃.kə, pen-dant-que, "⏳", [while], pahn-dahn KUH]
+          - [au moment où, expression, o.mɔ.mɑ̃.u, au-mo-ment-où, "⏱️", [just as, at the moment when], oh mo-mahn OO]
+          - [qu'est-ce qui s'est passé, expression, kɛs.ki.sɛ.pa.se, qu'est-ce-qui-s'est-pa-ssé, "❓", ["what happened?"], kes kee seh pa-SAY]
+        sentences:
+          - ["Qu'est-ce qui s'est passé ?", "What happened?", []]
+          - ["Pendant que je dormais, il a neigé.", "While I was sleeping, it snowed.", []]
+          - ["Au moment où je suis arrivé, le train partait.", "Just as I arrived, the train was leaving.", ["At the moment I arrived, the train was leaving."], ["Au moment où je suis arrivée, le train partait."]]
+    third: "Listen: what happened?"
+  - title: I was in the middle of…
+    description: être en train de and venir de in a story.
+    tip: 'J''étais en train de… = I was busy doing… Je venais de… = I had just…'
+    goals: [Say what you were busy doing, Say what you had just done]
+    grammar:
+      id: fr.g.en-train-de-venir-de
+      title: "In the middle of, had just: en train de, je venais de"
+      summary: J'étais en train de manger. Je venais de rentrer.
+      body: |
+        - **être en train de** + verb = to be busy doing something right then:
+          *J'**étais en train de** faire la cuisine quand tu as appelé.*
+        - **venir de** + verb = to have just done something. In a story, use the imparfait:
+          *Je **venais de** rentrer quand il a commencé à pleuvoir.*
+
+        The second verb stays in the infinitive: *en train de **faire***, *venais de **rentrer***.
+    lessons:
+      - title: Busy cooking
+        vocab:
+          - [en train de, expression, ɑ̃.tʁɛ̃.də, en-train-de, "🔄", [in the middle of, busy doing], ahn tran DUH, {stress: 1, note: "être en train de + verb = to be busy doing it right now."}]
+          - [faire la cuisine, expression, fɛʁ.la.kɥi.zin, faire-la-cui-sine, "🍳", [to cook, to do the cooking], fair la kwee-ZEEN]
+          - [la vaisselle, noun, la.vɛ.sɛl, la-vai-sselle, "🍽️", [the dishes, the washing-up], la veh-SEL, {g: f, note: "faire la vaisselle = to do the dishes"}]
+        sentences:
+          - ["J'étais en train de faire la cuisine quand tu as appelé.", "I was cooking when you called.", ["I was in the middle of cooking when you called."]]
+          - ["Il est en train de faire la vaisselle.", "He's doing the dishes.", ["He is doing the washing-up."]]
+          - ["Nous étions en train de manger.", "We were eating.", ["We were in the middle of eating."]]
+      - title: I had just got home
+        vocab:
+          - [je venais de, expression, ʒə.və.nɛ.də, je-ve-nais-de, "⏮️", [I had just], zhuh vuh-neh DUH, {stress: 2}]
+          - [à peine, adverb, a.pɛn, à-peine, "🤏", [hardly, only just], a PEN]
+          - [juste, adverb, ʒyst, juste, "☝️", [just, only], ZHEWST]
+        sentences:
+          - ["Je venais de rentrer quand il a commencé à pleuvoir.", "I had just got home when it started to rain.", ["I'd just come home when it began to rain."]]
+          - ["Elle venait juste de partir.", "She had just left.", ["She'd only just left."]]
+          - ["J'avais à peine fini mon café.", "I had hardly finished my coffee.", ["I had only just finished my coffee."]]
+    third: What were you doing?
+  - title: First, then, in the end
+    description: Putting a story in order.
+    tip: 'au début → puis → finalement / à la fin. The scene words (ciel, orage) take the imparfait: le ciel était noir.'
+    goals: [Tell a story in order, Describe the weather and how you felt]
+    grammar:
+      id: fr.g.story-order
+      title: "Putting a story in order"
+      summary: au début, puis, finalement, à la fin
+      body: |
+        | | |
+        |---|---|
+        | **Au début**, tout allait bien. | at first |
+        | **Puis** le ciel est devenu noir. | then |
+        | **À la fin**, l'orage s'est arrêté. | at the end |
+        | **Finalement**, on est rentrés à pied. | in the end |
+
+        You already know *d'abord, ensuite, après, enfin*: they work the same way.
+    lessons:
+      - title: At first, everything was fine
+        vocab:
+          - [au début, expression, o.de.by, au-dé-but, "🏁", [at first, at the beginning], oh day-BEW]
+          - [puis, adverb, pɥi, puis, "➡️", [then, next], PWEE]
+          - [finalement, adverb, fi.nal.mɑ̃, fi-nale-ment, "🏁", [in the end, finally], fee-nal-MAHN]
+        sentences:
+          - ["Au début, tout allait bien.", "At first, everything was going well.", ["At the beginning, everything was fine."]]
+          - ["Puis le ciel est devenu noir.", "Then the sky went black.", ["Then the sky turned dark."]]
+          - ["Finalement, on est rentrés à pied.", "In the end, we walked home.", ["Finally, we went home on foot."]]
+      - title: A storm
+        vocab:
+          - [le ciel, noun, lə.sjɛl, le-ciel, "🌌", [the sky], luh SYEL, {g: m}]
+          - [l'orage, noun, lɔ.ʁaʒ, l'o-rage, "⛈️", [the storm, the thunderstorm], lo-RAZH, {g: m, pl: les orages}]
+          - [la peur, noun, la.pœʁ, la-peur, "😨", [fear], la PUR, {g: f, note: "avoir peur = to be scared"}]
+        sentences:
+          - ["Il y avait un orage et j'avais peur.", "There was a storm and I was scared.", ["There was a thunderstorm and I was afraid."]]
+          - ["Le ciel était tout noir.", "The sky was completely black.", ["The sky was all black."]]
+          - ["À la fin, l'orage s'est arrêté.", "At the end, the storm stopped.", ["In the end, the storm stopped."]]
+    third: Review
+  - title: No way!
+    description: Reacting to a friend's story.
+    tip: 'Ah bon ? shows surprise and asks for more. Quelle histoire ! = What a story!'
+    goals: [Show surprise and ask what happened next, Say someone was lucky]
+    grammar:
+      id: fr.g.reacting
+      title: "Reacting to a story"
+      summary: Ah bon ? Et alors ? Quelle histoire ! Tu plaisantes !
+      body: |
+        - **Ah bon ?** — Really? (surprise, tell me more)
+        - **Et alors ?** — And then? What happened next?
+        - **Quelle histoire !** — What a story!
+        - **Tu plaisantes !** — You're joking!
+        - **Tu as eu de la chance.** — You were lucky.
+
+        **Heureusement** (luckily) and **malheureusement** (unfortunately) turn the story good or bad.
+    lessons:
+      - title: Really? And then?
+        vocab:
+          - [ah bon, interjection, a.bɔ̃, ah-bon, "😮", ["really?", "oh really?"], ah BOHN]
+          - [et alors, expression, e.a.lɔʁ, et-a-lors, "👂", ["and then?", "so?"], ay a-LOR]
+          - [quelle histoire, expression, kɛ.lis.twaʁ, que-llis-toire, "😲", ["what a story!"], kel ees-TWAR]
+        sentences:
+          - ["Ah bon ? Et alors, qu'est-ce que tu as fait ?", "Really? And then what did you do?", ["Oh really? So what did you do?"]]
+          - ["Quelle histoire ! Tu as eu de la chance.", "What a story! You were lucky.", ["What a story! You were lucky there."]]
+      - title: Luckily…
+        vocab:
+          - [la chance, noun, la.ʃɑ̃s, la-chance, "🍀", [luck], la SHAHNSS, {g: f, note: "avoir de la chance = to be lucky"}]
+          - [tu plaisantes, expression, ty.plɛ.zɑ̃t, tu-plai-santes, "😄", ["you're joking!", "you're kidding!"], tew pleh-ZAHNT]
+          - [heureusement, adverb, œ.ʁøz.mɑ̃, heu-reuse-ment, "😌", [luckily, fortunately], uh-ruhz-MAHN]
+        sentences:
+          - ["Tu plaisantes ! Tu n'as pas eu peur ?", "You're joking! Weren't you scared?", ["You're kidding! Weren't you afraid?"]]
+          - ["Heureusement, personne n'a été blessé.", "Luckily, nobody was hurt.", ["Fortunately, no one was injured."]]
+          - ["Malheureusement, j'ai raté le dernier train.", "Unfortunately, I missed the last train.", []]
+    third: Tell your story
+glossary:
+  - [arrêté, a.ʁɛ.te, s'arrêter, [stopped], "s'est arrêté = stopped"]
+  - [commencé, kɔ.mɑ̃.se, commencer, [started, begun]]
+  - [crié, kʁi.je, crier, [shouted, screamed]]
+  - [devenu, də.və.ny, devenir, [become, became], "est devenu = became"]
+  - [eu, y, avoir, [had], "tu as eu = you had"]
+  - [neigé, nɛ.ʒe, neiger, [snowed]]
+  - [partait, paʁ.tɛ, partir, [was leaving]]
+  - [personne, pɛʁ.sɔn, "", [nobody, no one, person], "personne ne… / ne… personne = nobody"]
+  - [rentrer, ʁɑ̃.tʁe, "", [to go home, to come home]]
+  - [rentrés, ʁɑ̃.tʁe, rentrer, [went home, came home]]
+  - [traversais, tʁa.vɛʁ.sɛ, traverser, [was crossing]]
+  - [venait, və.nɛ, venir, [was coming], "elle venait de partir = she had just left"]
+  - [venais, və.nɛ, venir, [was coming], "je venais de = I had just"]
+  - [voulu, vu.ly, vouloir, [wanted]]
+  - [étions, e.tjɔ̃, être, [were], "nous étions = we were"]
+  - [coup, ku, "", [blow, knock], "tout à coup = suddenly"]
+  - [début, de.by, "", [beginning, start], "au début = at first"]
+  - [peine, pɛn, "", [trouble, sorrow], "à peine = hardly"]
+  - [plaisantes, plɛ.zɑ̃t, plaisanter, [are joking]]
+  - ["n'a", na, "ne + a", [has not], "personne n'a été = nobody was"]
+  - ["n'as", na, "ne + as", [have not], "tu n'as pas eu peur ? = weren't you scared?"]

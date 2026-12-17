@@ -16,6 +16,7 @@ data class LoadedCourse(val packs: List<CoursePack>, val course: Course) {
     val sentences: Map<String, SentenceEntry> by lazy { packs.flatMap { it.sentences.entries }.associate { it.key to it.value } }
     val grammar: Map<String, GrammarEntry> by lazy { packs.flatMap { it.grammar.entries }.associate { it.key to it.value } }
     val scenarios: Map<String, ScenarioPack> by lazy { packs.flatMap { it.scenarios.entries }.associate { it.key to it.value } }
+    val episodes: Map<String, EpisodePack> by lazy { packs.flatMap { it.episodes.entries }.associate { it.key to it.value } }
     val explain: String get() = packs.first().explain
     val target: String get() = packs.first().target
     val pronunciationNotes: Map<String, Any?> get() = packs.first().pronunciationNotes
@@ -44,7 +45,8 @@ class PackRepository(private val context: Context) {
             val c = arr.getJSONObject(i)
             val ex = c.optJSONArray("explain") ?: JSONArray()
             CourseInfo(c.getString("id"), c.getString("target"),
-                (0 until ex.length()).map { ex.getJSONObject(it) }.filter { it.optBoolean("complete") }.map { it.getString("lang") },
+                // Test builds also offer languages still being translated (untranslated texts show in English).
+                (0 until ex.length()).map { ex.getJSONObject(it) }.filter { it.optBoolean("complete") || BuildConfig.DEBUG }.map { it.getString("lang") },
                 c.optJSONArray("levels")?.let { l -> (0 until l.length()).map { l.getInt(it) } } ?: emptyList())
         }
     }

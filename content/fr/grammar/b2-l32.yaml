@@ -1,0 +1,5 @@
+# Level 32: What if…. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.si-imparfait", cefr: "B2.1", examples: ["fr.s.si-je-gagnais-au-loto-j-acheterais-une-maison", "fr.s.si-on-habitait-au-bord-de-la-mer-on-nagerait-tous-les-jours", "fr.s.si-tu-pouvais-vivre-n-importe-ou-ou-irais-tu"]}
+- {id: "fr.g.conditions", cefr: "B2.1", examples: ["fr.s.prends-un-parapluie-au-cas-ou-il-pleuvrait", "fr.s.depeche-toi-sinon-on-va-rater-le-train", "fr.s.note-mon-numero-au-cas-ou"]}
+- {id: "fr.g.et-si-on", cefr: "B2.1", examples: ["fr.s.et-si-on-allait-au-cinema-ce-soir", "fr.s.ca-te-dirait-de-faire-un-pique-nique", "fr.s.si-j-etais-toi-j-accepterais"]}
+- {id: "fr.g.si-seulement", cefr: "B2.1", examples: ["fr.s.si-seulement-j-avais-plus-de-temps", "fr.s.j-aimerais-tellement-realiser-mon-reve", "fr.s.si-seulement-il-faisait-moins-froid"]}

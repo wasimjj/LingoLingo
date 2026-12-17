@@ -1,0 +1,6 @@
+# Level 16 grammar topics. Drafted by AI: not yet reviewed.
+- {id: fr.g.comparatives, cefr: B1.1, examples: [fr.s.le-train-est-plus-rapide-que-le-bus, fr.s.le-bus-est-moins-cher-que-le-taxi, fr.s.ce-telephone-est-aussi-leger-que-l-autre]}
+- {id: fr.g.meilleur-mieux, cefr: B1.1, examples: [fr.s.ce-restaurant-est-meilleur-que-l-autre, fr.s.j-aime-mieux-la-montagne-que-la-mer, fr.s.c-est-pire-qu-avant]}
+- {id: fr.g.superlative, cefr: B1.1, examples: [fr.s.c-est-le-meilleur-cafe-de-la-ville, fr.s.c-est-la-plus-belle-plage-de-france, fr.s.c-est-le-moins-cher]}
+- {id: fr.g.plus-de-moins-de, cefr: B1.1, examples: [fr.s.il-y-a-plus-de-choix-ici, fr.s.j-ai-moins-de-temps-qu-avant, fr.s.il-y-a-autant-de-place-ici]}
+- {id: fr.g.celui-ci, cefr: B1.1, examples: [fr.s.celui-ci-est-plus-grand, fr.s.je-prends-celle-ci]}

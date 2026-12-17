@@ -1,0 +1,176 @@
+# English overlay for level 10. Drafted by AI: not yet reviewed.
+fr.l10:
+  title: Problems and complaints
+  description: Return things, report problems and find a solution, politely.
+  goals:
+    - {id: g1, review: draft_ai, text: "Return or exchange something you bought"}
+    - {id: g2, review: draft_ai, text: "Report a problem in a hotel room or a restaurant"}
+    - {id: g3, review: draft_ai, text: "Choose between the solutions you are offered"}
+fr.l10.u1:
+  title: Returning something
+  description: Refunds, exchanges, receipts; what's wrong with it.
+  tip: 'Le, la and l'' can replace a thing, before the verb: je l''ai perdu = I lost it.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask to return or exchange an item"}
+    - {id: g2, review: draft_ai, text: "Say what is wrong with it and whether you have the receipt"}
+fr.l10.u1.k1: {title: "Can I return this?"}
+fr.l10.u1.k2: {title: "What's wrong with it"}
+fr.l10.u1.k3: {title: "Listen: at the till"}
+fr.l10.u1.k4: {title: "Checkpoint"}
+fr.l10.u2:
+  title: A problem with the room
+  description: Heating, hot water, noise; asking for a repair.
+  tip: 'Ne … plus = not any more: il n''y a plus d''eau chaude = there is no hot water any more.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what doesn't work in your room"}
+    - {id: g2, review: draft_ai, text: "Complain about noise and ask for a repair"}
+fr.l10.u2.k1: {title: "Something's wrong"}
+fr.l10.u2.k2: {title: "Too noisy"}
+fr.l10.u2.k3: {title: "Call the manager"}
+fr.l10.u2.k4: {title: "Checkpoint"}
+fr.l10.u3:
+  title: At the restaurant
+  description: A cold dish, a dirty glass, a long wait.
+  tip: 'In the past, ne … pas goes around avoir: je n''ai pas commandé ça = I didn''t order that.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Point out a problem with your meal politely"}
+    - {id: g2, review: draft_ai, text: "Say what has gone wrong, using the past"}
+fr.l10.u3.k1: {title: "My dish is cold"}
+fr.l10.u3.k2: {title: "We waited"}
+fr.l10.u3.k3: {title: "Review"}
+fr.l10.u3.k4: {title: "Checkpoint"}
+fr.l10.u4:
+  title: Finding a solution
+  description: Another room, a refund, an apology.
+  tip: 'Je préfère + a thing or a verb: je préfère un remboursement, je préfère rester.'
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand what you are offered and say what you prefer"}
+    - {id: g2, review: draft_ai, text: "Accept an apology and thank someone"}
+fr.l10.u4.k1: {title: "Another room"}
+fr.l10.u4.k2: {title: "Sorry for the trouble"}
+fr.l10.u4.k3: {title: "Sort it out"}
+fr.l10.u4.k4: {title: "Checkpoint"}
+
+fr.v.rendre: {gloss: ["to return", "to give back", "return", "give back"]}
+fr.v.echanger: {gloss: ["to exchange", "to swap", "exchange"]}
+fr.v.un-echange: {gloss: ["an exchange", "exchange"]}
+fr.v.un-remboursement: {gloss: ["a refund", "refund"]}
+fr.v.le-ticket-de-caisse: {gloss: ["the receipt", "receipt", "the till receipt"]}
+fr.v.l-article: {gloss: ["the item", "the article", "item"]}
+fr.v.seulement: {gloss: ["only", "just"]}
+fr.v.un-trou: {gloss: ["a hole", "hole"]}
+fr.v.abime: {gloss: ["damaged"], note: "Abîmée for a la-word."}
+fr.v.la-bonne-taille: {gloss: ["the right size"]}
+fr.v.ca-me-va: {gloss: ["that suits me", "that's fine with me", "it fits me"]}
+fr.v.un-souci: {gloss: ["a problem", "a worry", "an issue"]}
+fr.v.un-probleme: {gloss: ["a problem", "problem"]}
+fr.v.le-chauffage: {gloss: ["the heating", "heating"]}
+fr.v.en-panne: {gloss: ["broken down", "out of order", "not working"]}
+fr.v.l-eau-chaude: {gloss: ["the hot water", "hot water"]}
+fr.v.le-bruit: {gloss: ["the noise", "noise"]}
+fr.v.bruyant: {gloss: ["noisy", "loud"], note: "Bruyante for a la-word."}
+fr.v.casse: {gloss: ["broken"], note: "Cassée for a la-word."}
+fr.v.reparer: {gloss: ["to repair", "to fix", "repair", "fix"]}
+fr.v.je-ne-peux-pas: {gloss: ["I can't", "I cannot"]}
+fr.v.le-plat: {gloss: ["the dish", "dish", "the meal"]}
+fr.v.froid: {gloss: ["cold"], note: "Froide for a la-word. Il fait froid = it's cold (weather)."}
+fr.v.sale: {gloss: ["dirty"]}
+fr.v.le-verre: {gloss: ["the glass", "glass"]}
+fr.v.la-fourchette: {gloss: ["the fork", "fork"]}
+fr.v.il-manque: {gloss: ["there's … missing", "is missing"], note: "Il manque une fourchette = a fork is missing."}
+fr.v.attendre: {gloss: ["to wait", "wait", "to wait for"]}
+fr.v.oublier: {gloss: ["to forget", "forget"]}
+fr.v.changer: {gloss: ["to change", "change"], note: "Changer de chambre = to change rooms."}
+fr.v.normal: {gloss: ["normal", "right", "OK"]}
+fr.v.proposer: {gloss: ["to offer", "to suggest", "offer", "suggest"]}
+fr.v.je-prefere: {gloss: ["I prefer", "I'd rather"]}
+fr.v.autre: {gloss: ["other", "another"], note: "Une autre chambre = another room."}
+fr.v.offert: {gloss: ["free", "on the house", "offered"], note: "Offerte for a la-word."}
+fr.v.c-est-fait: {gloss: ["it's done", "done"]}
+fr.v.avec-plaisir: {gloss: ["with pleasure", "gladly"]}
+fr.v.pas-de-souci: {gloss: ["no problem", "no worries"]}
+fr.v.le-derangement: {gloss: ["the trouble", "the inconvenience", "disturbance"]}
+fr.v.rembourser: {gloss: ["to refund", "to pay back", "refund"]}
+fr.v.une-solution: {gloss: ["a solution", "solution"]}
+
+fr.s.je-voudrais-rendre-ce-pantalon: {tr: "I'd like to return these trousers.", alt: ["I would like to return these trousers.", "I'd like to return these pants.", "I'd like to bring back these trousers."]}
+fr.s.je-voudrais-echanger-cet-article: {tr: "I'd like to exchange this item.", alt: ["I would like to exchange this item.", "I'd like to exchange this article."]}
+fr.s.vous-avez-le-ticket-de-caisse: {tr: "Do you have the receipt?", alt: ["Have you got the receipt?"]}
+fr.s.je-voudrais-un-remboursement-s-il-vous-plait: {tr: "I'd like a refund, please.", alt: ["I would like a refund, please.", "A refund, please."]}
+fr.s.sans-ticket-je-peux-seulement-faire-un-echange: {tr: "Without a receipt, I can only do an exchange.", alt: ["Without a receipt I can only do an exchange.", "Without the receipt, I can only exchange it."]}
+fr.s.il-y-a-un-trou: {tr: "There's a hole.", alt: ["There is a hole.", "It has a hole."]}
+fr.s.le-pull-est-abime: {tr: "The jumper is damaged.", alt: ["The sweater is damaged."]}
+fr.s.ce-n-est-pas-la-bonne-taille: {tr: "It's not the right size.", alt: ["It isn't the right size.", "This is not the right size."]}
+fr.s.oui-ca-me-va: {tr: "Yes, that's fine with me.", alt: ["Yes, that suits me.", "Yes, that's fine.", "Yes, that works for me."]}
+fr.s.non-je-l-ai-perdu: {tr: "No, I've lost it.", alt: ["No, I lost it."]}
+fr.s.il-y-a-un-souci: {tr: "Is there a problem?", alt: ["Is there an issue?", "Is something wrong?"]}
+fr.s.il-y-a-un-probleme-dans-ma-chambre: {tr: "There's a problem in my room.", alt: ["There is a problem in my room.", "There's a problem with my room."]}
+fr.s.le-chauffage-est-en-panne: {tr: "The heating isn't working.", alt: ["The heating is broken.", "The heating has broken down.", "The heating doesn't work."]}
+fr.s.il-n-y-a-plus-d-eau-chaude: {tr: "There's no more hot water.", alt: ["There is no hot water any more.", "There's no hot water left.", "There's no hot water anymore."]}
+fr.s.qu-est-ce-qui-ne-va-pas: {tr: "What's wrong?", alt: ["What is wrong?", "What's the matter?"]}
+fr.s.il-y-a-beaucoup-de-bruit: {tr: "There's a lot of noise.", alt: ["There is a lot of noise.", "It's very noisy."]}
+fr.s.la-chambre-est-tres-bruyante: {tr: "The room is very noisy.", alt: ["The room's very noisy."]}
+fr.s.je-ne-peux-pas-dormir: {tr: "I can't sleep.", alt: ["I cannot sleep."]}
+fr.s.la-tele-est-cassee: {tr: "The TV is broken.", alt: ["The television is broken.", "The TV's broken."]}
+fr.s.vous-pouvez-la-reparer-aujourd-hui: {tr: "Can you repair it today?", alt: ["Can you fix it today?", "Could you repair it today?", "Could you fix it today?"]}
+fr.s.excusez-moi-mon-plat-est-froid: {tr: "Excuse me, my dish is cold.", alt: ["Excuse me, my food is cold.", "Excuse me, my meal is cold."]}
+fr.s.ce-verre-est-sale: {tr: "This glass is dirty.", alt: ["That glass is dirty."]}
+fr.s.il-manque-une-fourchette: {tr: "There's a fork missing.", alt: ["A fork is missing.", "We're missing a fork.", "There is a fork missing."]}
+fr.s.je-n-ai-pas-commande-ca: {tr: "I didn't order that.", alt: ["I did not order that.", "I didn't order this.", "I haven't ordered that."]}
+fr.s.nous-avons-attendu-trente-minutes: {tr: "We waited thirty minutes.", alt: ["We've waited thirty minutes.", "We waited for thirty minutes.", "We've been waiting thirty minutes.", "We waited 30 minutes."]}
+fr.s.vous-avez-oublie-mon-cafe: {tr: "You forgot my coffee.", alt: ["You've forgotten my coffee."]}
+fr.s.vous-pouvez-changer-ce-verre: {tr: "Can you change this glass?", alt: ["Could you change this glass?", "Can you replace this glass?"]}
+fr.s.ce-n-est-pas-normal: {tr: "That's not right.", alt: ["This isn't normal.", "That isn't normal.", "It's not normal."]}
+fr.s.je-peux-vous-proposer-une-autre-chambre: {tr: "I can offer you another room.", alt: ["I can give you another room.", "I can suggest another room."]}
+fr.s.je-voudrais-changer-de-chambre: {tr: "I'd like to change rooms, please.", alt: ["I would like to change rooms, please.", "I'd like to change rooms.", "I'd like another room, please."]}
+fr.s.je-prefere-un-remboursement: {tr: "I'd prefer a refund.", alt: ["I prefer a refund.", "I'd rather have a refund."]}
+fr.s.je-prefere-rester-ici: {tr: "I'd rather stay here.", alt: ["I prefer to stay here.", "I'd prefer to stay here."]}
+fr.s.le-petit-dejeuner-est-offert-demain: {tr: "Breakfast is free tomorrow.", alt: ["Breakfast is on the house tomorrow.", "Tomorrow, breakfast is free."]}
+fr.s.voila-c-est-fait: {tr: "There, it's done.", alt: ["There you go, it's done.", "There, done."]}
+fr.s.oui-avec-plaisir: {tr: "Yes, with pleasure.", alt: ["Yes, gladly.", "Yes, I'd love to."]}
+fr.s.desolee-pour-le-derangement: {tr: "Sorry for the trouble.", alt: ["Sorry for the inconvenience.", "I'm sorry for the trouble."]}
+fr.s.pas-de-souci: {tr: "No problem!", alt: ["No worries!", "No problem."]}
+fr.s.nous-allons-vous-rembourser: {tr: "We're going to refund you.", alt: ["We will refund you.", "We'll refund you."]}
+fr.s.il-y-a-une-solution: {tr: "Is there a solution?", alt: ["Is there a way to fix it?"]}
+
+fr.g.object-pronouns-le-la:
+  title: "It: le, la, l'"
+  summary: je l'ai perdu, vous pouvez la réparer ?
+  body: |
+    To avoid repeating a thing, French uses **le** (a le-word), **la** (a la-word) or **l'** (before a vowel). It goes **before** the verb:
+
+    - Le ticket ? Je **l'**ai perdu. (The receipt? I've lost it.)
+    - La télé ? Vous pouvez **la** réparer ? (The TV? Can you fix it?)
+
+    With *pouvoir* + a verb, it goes before the second verb: vous pouvez **la** réparer.
+fr.g.ne-plus:
+  title: "Not any more: ne … plus"
+  summary: il n'y a plus d'eau chaude.
+  body: |
+    **Ne … plus** wraps around the verb like *ne … pas*, and means *not any more*:
+
+    - Il n'y a **pas** d'eau chaude. (There's no hot water.)
+    - Il n'y a **plus** d'eau chaude. (There's no more hot water.)
+
+    After a negative, *de* replaces *du, de la, des*: **d'**eau chaude.
+fr.g.negative-passe-compose:
+  title: "Didn't: je n'ai pas commandé"
+  summary: je n'ai pas commandé ça.
+  body: |
+    In the past, **ne … pas** goes around **avoir** (or **être**), not around the past participle:
+
+    - J'**ai** commandé. → Je **n'ai pas** commandé ça. (I didn't order that.)
+    - Vous **avez** oublié mon café. (You forgot my coffee.)
+fr.g.preferer:
+  title: "I prefer: je préfère"
+  summary: je préfère un remboursement, je préfère rester.
+  body: |
+    **Je préfère** + a thing or + a verb:
+
+    - Je préfère **un remboursement**. (I'd prefer a refund.)
+    - Je préfère **rester** ici. (I'd rather stay here.)
+
+    | préférer | |
+    |---|---|
+    | je **préfère** | I prefer |
+    | vous **préférez** | you prefer |

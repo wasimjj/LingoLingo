@@ -1,0 +1,25 @@
+# Level 29: Places I love. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.naitre", text: "naître", pos: "verb", ipa: "nɛtʁ", syllables: ["naître"], stress: 0, emoji: "👶", examples: ["fr.s.c-est-la-ville-ou-je-suis-ne"]}
+- {id: "fr.v.la-region", text: "la région", pos: "noun", gender: "f", ipa: "la.ʁe.ʒjɔ̃", syllables: ["la", "ré", "gion"], stress: 2, emoji: "🗺️", examples: ["fr.s.la-region-ou-il-habite-est-tres-belle"]}
+- {id: "fr.v.le-jour", text: "le jour", pos: "noun", gender: "m", plural: "les jours", ipa: "lə.ʒuʁ", syllables: ["le", "jour"], stress: 1, emoji: "☀️", examples: ["fr.s.je-me-souviens-du-jour-ou-on-s-est-rencontres"]}
+- {id: "fr.v.l-endroit", text: "l'endroit", pos: "noun", gender: "m", plural: "les endroits", ipa: "lɑ̃.dʁwa", syllables: ["l'en", "droit"], stress: 1, emoji: "📍", examples: ["fr.s.c-est-l-endroit-ou-on-venait-en-vacances"]}
+- {id: "fr.v.tranquille", text: "tranquille", pos: "adjective", ipa: "tʁɑ̃.kil", syllables: ["tran", "quille"], stress: 1, emoji: "🌿", examples: ["fr.s.je-connais-un-petit-coin-tranquille"]}
+- {id: "fr.v.le-coin", text: "le coin", pos: "noun", gender: "m", ipa: "lə.kwɛ̃", syllables: ["le", "coin"], stress: 1, emoji: "📌", examples: ["fr.s.je-connais-un-petit-coin-tranquille"]}
+- {id: "fr.v.dont", text: "dont", pos: "pronoun", ipa: "dɔ̃", syllables: ["dont"], stress: 0, emoji: "🔗", examples: ["fr.s.voila-le-guide-dont-j-ai-besoin"]}
+- {id: "fr.v.le-guide", text: "le guide", pos: "noun", gender: "m", ipa: "lə.ɡid", syllables: ["le", "guide"], stress: 1, emoji: "📘", examples: ["fr.s.voila-le-guide-dont-j-ai-besoin"]}
+- {id: "fr.v.rever", text: "rêver", pos: "verb", ipa: "ʁɛ.ve", syllables: ["rê", "ver"], stress: 1, emoji: "💭", examples: ["fr.s.c-est-le-voyage-dont-je-reve"]}
+- {id: "fr.v.ce-dont", text: "ce dont", pos: "pronoun", ipa: "sə.dɔ̃", syllables: ["ce", "dont"], stress: 1, emoji: "❔", examples: ["fr.s.ce-dont-j-ai-besoin-c-est-de-vacances"]}
+- {id: "fr.v.celebre", text: "célèbre", pos: "adjective", ipa: "se.lɛbʁ", syllables: ["cé", "lèbre"], stress: 1, emoji: "⭐", examples: ["fr.s.paris-est-celebre-pour-ses-monuments"]}
+- {id: "fr.v.le-monument", text: "le monument", pos: "noun", gender: "m", plural: "les monuments", ipa: "lə.mɔ.ny.mɑ̃", syllables: ["le", "mo", "nu", "ment"], stress: 3, emoji: "🗼", examples: ["fr.s.c-est-le-monument-dont-tout-le-monde-parle"]}
+- {id: "fr.v.l-un-des", text: "l'un des", pos: "pronoun", ipa: "lœ̃.de", syllables: ["l'un", "des"], stress: 1, emoji: "☝️", examples: ["fr.s.c-est-l-un-des-plus-beaux-paysages-de-france"]}
+- {id: "fr.v.le-paysage", text: "le paysage", pos: "noun", gender: "m", plural: "les paysages", ipa: "lə.pe.i.zaʒ", syllables: ["le", "pay", "sage"], stress: 2, emoji: "🏞️", examples: ["fr.s.c-est-l-un-des-plus-beaux-paysages-de-france"]}
+- {id: "fr.v.magnifique", text: "magnifique", pos: "adjective", ipa: "ma.ɲi.fik", syllables: ["ma", "gni", "fique"], stress: 2, emoji: "🤩", examples: ["fr.s.le-paysage-est-magnifique"]}
+- {id: "fr.v.la-vue", text: "la vue", pos: "noun", gender: "f", ipa: "la.vy", syllables: ["la", "vue"], stress: 1, emoji: "🌅", examples: ["fr.s.on-a-une-belle-vue-sur-la-mer"]}
+- {id: "fr.v.le-chateau", text: "le château", pos: "noun", gender: "m", plural: "les châteaux", ipa: "lə.ʃa.to", syllables: ["le", "châ", "teau"], stress: 2, emoji: "🏰", examples: ["fr.s.c-est-le-chateau-le-plus-ancien-de-la-ville"]}
+- {id: "fr.v.ancien", text: "ancien", pos: "adjective", ipa: "ɑ̃.sjɛ̃", syllables: ["an", "cien"], stress: 1, emoji: "🏛️", feminine: "ancienne", feminine_ipa: "ɑ̃.sjɛn", examples: ["fr.s.c-est-le-chateau-le-plus-ancien-de-la-ville"]}
+- {id: "fr.v.il-vaut-mieux", text: "il vaut mieux", pos: "expression", ipa: "il.vo.mjø", syllables: ["il", "vaut", "mieux"], stress: 2, emoji: "👌", examples: ["fr.s.il-vaut-mieux-reserver-a-l-avance"]}
+- {id: "fr.v.la-frontiere", text: "la frontière", pos: "noun", gender: "f", ipa: "la.fʁɔ̃.tjɛʁ", syllables: ["la", "fron", "tière"], stress: 2, emoji: "🛂", examples: ["fr.s.il-faut-un-visa-pour-passer-la-frontiere"]}
+- {id: "fr.v.le-visa", text: "le visa", pos: "noun", gender: "m", ipa: "lə.vi.za", syllables: ["le", "vi", "sa"], stress: 2, emoji: "🛂", examples: ["fr.s.il-faut-un-visa-pour-passer-la-frontiere"]}
+- {id: "fr.v.le-decalage-horaire", text: "le décalage horaire", pos: "noun", gender: "m", ipa: "lə.de.ka.la.ʒɔ.ʁɛʁ", syllables: ["le", "dé", "ca", "la", "geo", "raire"], stress: 5, emoji: "🕐", examples: ["fr.s.j-ai-du-mal-avec-le-decalage-horaire"]}
+- {id: "fr.v.se-perdre", text: "se perdre", pos: "verb", ipa: "sə.pɛʁdʁ", syllables: ["se", "perdre"], stress: 1, emoji: "🧭", examples: ["fr.s.on-s-est-perdus-dans-la-vieille-ville"]}
+- {id: "fr.v.le-sejour", text: "le séjour", pos: "noun", gender: "m", ipa: "lə.se.ʒuʁ", syllables: ["le", "sé", "jour"], stress: 2, emoji: "🧳", examples: ["fr.s.mon-sejour-s-est-tres-bien-passe"]}

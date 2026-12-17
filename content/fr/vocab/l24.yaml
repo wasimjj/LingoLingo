@@ -1,0 +1,25 @@
+# Level 24: Choosing and buying. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.ce-que", text: "ce que", pos: "pronoun", ipa: "sə.kə", syllables: ["ce", "que"], stress: 1, emoji: "❔", examples: ["fr.s.dis-moi-ce-que-tu-veux"]}
+- {id: "fr.v.ce-qui", text: "ce qui", pos: "pronoun", ipa: "sə.ki", syllables: ["ce", "qui"], stress: 1, emoji: "❕", examples: ["fr.s.ce-qui-me-plait-c-est-la-couleur"]}
+- {id: "fr.v.plaire", text: "plaire", pos: "verb", ipa: "plɛʁ", syllables: ["plaire"], stress: 0, emoji: "😍", examples: ["fr.s.ce-qui-me-plait-c-est-la-couleur"]}
+- {id: "fr.v.exactement", text: "exactement", pos: "adverb", ipa: "ɛg.zak.tə.mɑ̃", syllables: ["e", "xac", "te", "ment"], stress: 3, emoji: "🎯", examples: ["fr.s.c-est-exactement-ce-que-je-cherchais"]}
+- {id: "fr.v.interesser", text: "intéresser", pos: "verb", ipa: "ɛ̃.te.ʁe.se", syllables: ["in", "té", "re", "sser"], stress: 3, emoji: "🧐", examples: ["fr.s.ce-qui-m-interesse-c-est-le-prix"]}
+- {id: "fr.v.l-idee", text: "l'idée", pos: "noun", gender: "f", plural: "les idées", ipa: "li.de", syllables: ["l'i", "dée"], stress: 1, emoji: "💡", examples: ["fr.s.tu-as-une-idee-de-cadeau"]}
+- {id: "fr.v.lequel", text: "lequel", pos: "pronoun", ipa: "lə.kɛl", syllables: ["le", "quel"], stress: 1, emoji: "🤔", feminine: "laquelle", feminine_ipa: "la.kɛl", examples: ["fr.s.lequel-tu-preferes"]}
+- {id: "fr.v.celui-la", text: "celui-là", pos: "pronoun", ipa: "sə.lɥi.la", syllables: ["ce", "lui", "là"], stress: 2, emoji: "👉", feminine: "celle-là", feminine_ipa: "sɛl.la", examples: ["fr.s.je-prefere-celle-la-la-bleue"]}
+- {id: "fr.v.le-rayon", text: "le rayon", pos: "noun", gender: "m", plural: "les rayons", ipa: "lə.ʁɛ.jɔ̃", syllables: ["le", "ra", "yon"], stress: 2, emoji: "🏬", examples: ["fr.s.le-rayon-des-chaussures-est-a-quel-etage"]}
+- {id: "fr.v.la-vitrine", text: "la vitrine", pos: "noun", gender: "f", ipa: "la.vi.tʁin", syllables: ["la", "vi", "trine"], stress: 2, emoji: "🪟", examples: ["fr.s.je-voudrais-celle-qui-est-dans-la-vitrine"]}
+- {id: "fr.v.en-solde", text: "en solde", pos: "expression", ipa: "ɑ̃.sɔld", syllables: ["en", "solde"], stress: 1, emoji: "🏷️", examples: ["fr.s.ces-chaussures-sont-en-solde"]}
+- {id: "fr.v.la-marque", text: "la marque", pos: "noun", gender: "f", plural: "les marques", ipa: "la.maʁk", syllables: ["la", "marque"], stress: 1, emoji: "™️", examples: ["fr.s.celui-ci-est-d-une-bonne-marque"]}
+- {id: "fr.v.le-mien", text: "le mien", pos: "pronoun", ipa: "lə.mjɛ̃", syllables: ["le", "mien"], stress: 1, emoji: "🙋", examples: ["fr.s.ton-telephone-est-plus-recent-que-le-mien"]}
+- {id: "fr.v.le-tien", text: "le tien", pos: "pronoun", ipa: "lə.tjɛ̃", syllables: ["le", "tien"], stress: 1, emoji: "🫵", examples: ["fr.s.ce-n-est-pas-mon-sac-c-est-le-tien"]}
+- {id: "fr.v.le-sien", text: "le sien", pos: "pronoun", ipa: "lə.sjɛ̃", syllables: ["le", "sien"], stress: 1, emoji: "👤", examples: ["fr.s.ce-manteau-c-est-le-sien"]}
+- {id: "fr.v.la-mienne", text: "la mienne", pos: "pronoun", ipa: "la.mjɛn", syllables: ["la", "mienne"], stress: 1, emoji: "🙋", examples: ["fr.s.ta-valise-est-plus-lourde-que-la-mienne"]}
+- {id: "fr.v.le-parapluie", text: "le parapluie", pos: "noun", gender: "m", plural: "les parapluies", ipa: "lə.pa.ʁa.plɥi", syllables: ["le", "pa", "ra", "pluie"], stress: 3, emoji: "☂️", examples: ["fr.s.c-est-a-qui-ce-parapluie"]}
+- {id: "fr.v.a-qui", text: "à qui", pos: "expression", ipa: "a.ki", syllables: ["à", "qui"], stress: 1, emoji: "❓", examples: ["fr.s.c-est-a-qui-ce-parapluie"]}
+- {id: "fr.v.la-livraison", text: "la livraison", pos: "noun", gender: "f", ipa: "la.li.vʁɛ.zɔ̃", syllables: ["la", "li", "vrai", "son"], stress: 3, emoji: "🚚", examples: ["fr.s.la-livraison-est-gratuite"]}
+- {id: "fr.v.livrer", text: "livrer", pos: "verb", ipa: "li.vʁe", syllables: ["li", "vrer"], stress: 1, emoji: "📦", examples: ["fr.s.la-livraison-est-gratuite"]}
+- {id: "fr.v.le-delai", text: "le délai", pos: "noun", gender: "m", plural: "les délais", ipa: "lə.de.lɛ", syllables: ["le", "dé", "lai"], stress: 2, emoji: "⏳", examples: ["fr.s.quel-est-le-delai-de-livraison"]}
+- {id: "fr.v.suivre", text: "suivre", pos: "verb", ipa: "sɥivʁ", syllables: ["suivre"], stress: 0, emoji: "📍", examples: ["fr.s.je-peux-suivre-ma-commande-en-ligne"]}
+- {id: "fr.v.la-commande", text: "la commande", pos: "noun", gender: "f", plural: "les commandes", ipa: "la.kɔ.mɑ̃d", syllables: ["la", "co", "mmande"], stress: 2, emoji: "🧾", examples: ["fr.s.je-peux-suivre-ma-commande-en-ligne"]}
+- {id: "fr.v.toujours-pas", text: "toujours pas", pos: "adverb", ipa: "tu.ʒuʁ.pa", syllables: ["tou", "jours", "pas"], stress: 2, emoji: "⌛", examples: ["fr.s.je-n-ai-toujours-pas-recu-ma-commande"]}

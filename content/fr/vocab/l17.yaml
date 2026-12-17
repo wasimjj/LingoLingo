@@ -1,0 +1,39 @@
+# Level 17: the future: plans, holidays, the weather, promises, planning a trip. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.l-annee-prochaine, text: l'année prochaine, pos: expression, ipa: la.ne.pʁɔ.ʃɛn, syllables: [l'an, née, pro, chaine], stress: 3, emoji: "📅", examples: [fr.s.l-annee-prochaine-je-voyagerai-a-l-etranger]}
+- {id: fr.v.cet-ete, text: cet été, pos: expression, ipa: sɛ.te.te, syllables: [ce, té, té], stress: 2, emoji: "☀️", examples: [fr.s.cet-ete-on-partira-en-vacances]}
+- {id: fr.v.voyager, text: voyager, pos: verb, ipa: vwa.ja.ʒe, syllables: [vo, ya, ger], stress: 2, emoji: "🧳", examples: [fr.s.l-annee-prochaine-je-voyagerai-a-l-etranger], related: [fr.v.le-voyage]}
+- {id: fr.v.l-etranger, text: l'étranger, pos: noun, gender: m, ipa: le.tʁɑ̃.ʒe, syllables: [l'é, tran, ger], stress: 2, emoji: "🌍", examples: [fr.s.l-annee-prochaine-je-voyagerai-a-l-etranger], note: "À l'étranger = abroad."}
+- {id: fr.v.on-partira, text: on partira, pos: expression, ipa: ɔ̃.paʁ.ti.ʁa, syllables: [on, par, ti, ra], stress: 3, examples: [fr.s.cet-ete-on-partira-en-vacances]}
+- {id: fr.v.je-reserverai, text: je réserverai, pos: expression, ipa: ʒə.ʁe.zɛʁ.və.ʁe, syllables: [je, ré, ser, ve, rai], stress: 4, examples: [fr.s.je-reserverai-un-petit-hotel-pres-de-la-mer]}
+- {id: fr.v.un-jour, text: un jour, pos: expression, ipa: œ̃.ʒuʁ, syllables: [un, jour], stress: 1, emoji: "🌅", examples: [fr.s.un-jour-je-parlerai-francais-couramment]}
+- {id: fr.v.je-parlerai, text: je parlerai, pos: expression, ipa: ʒə.paʁ.lə.ʁe, syllables: [je, par, le, rai], stress: 3, examples: [fr.s.un-jour-je-parlerai-francais-couramment]}
+- {id: fr.v.couramment, text: couramment, pos: adverb, ipa: ku.ʁa.mɑ̃, syllables: [cou, ra, mment], stress: 2, emoji: "🗣️", examples: [fr.s.un-jour-je-parlerai-francais-couramment]}
+- {id: fr.v.acheter, text: acheter, pos: verb, ipa: aʃ.te, syllables: [ach, ter], stress: 1, emoji: "🛒", examples: [fr.s.un-jour-j-acheterai-une-maison-a-la-campagne]}
+- {id: fr.v.le-tour-du-monde, text: le tour du monde, pos: expression, ipa: lə.tuʁ.dy.mɔ̃d, syllables: [le, tour, du, monde], stress: 3, emoji: "🌏", examples: [fr.s.ils-partiront-faire-le-tour-du-monde]}
+- {id: fr.v.on-ira, text: on ira, pos: expression, ipa: ɔ̃.ni.ʁa, syllables: [on, i, ra], stress: 2, examples: [fr.s.on-ira-en-bretagne]}
+- {id: fr.v.la-bretagne, text: la Bretagne, pos: noun, gender: f, ipa: la.bʁə.taɲ, syllables: [la, bre, tagne], stress: 2, emoji: "🌊", examples: [fr.s.on-ira-en-bretagne], note: "A region in the north-west of France."}
+- {id: fr.v.il-fera, text: il fera, pos: expression, ipa: il.fə.ʁa, syllables: [il, fe, ra], stress: 2, examples: [fr.s.il-fera-moins-chaud-qu-au-sud]}
+- {id: fr.v.on-pourra, text: on pourra, pos: expression, ipa: ɔ̃.pu.ʁa, syllables: [on, pou, rra], stress: 2, examples: [fr.s.on-pourra-dormir-dans-le-train]}
+- {id: fr.v.je-serai, text: je serai, pos: expression, ipa: ʒə.sə.ʁe, syllables: [je, se, rai], stress: 2, examples: [fr.s.je-serai-la-a-huit-heures]}
+- {id: fr.v.j-aurai, text: j'aurai, pos: expression, ipa: ʒo.ʁe, syllables: [j'au, rai], stress: 1, examples: [fr.s.j-aurai-plus-de-temps-l-annee-prochaine]}
+- {id: fr.v.on-verra, text: on verra, pos: expression, ipa: ɔ̃.vɛ.ʁa, syllables: [on, ve, rra], stress: 2, emoji: "🤷", examples: [fr.s.on-verra]}
+- {id: fr.v.je-viendrai, text: je viendrai, pos: expression, ipa: ʒə.vjɛ̃.dʁe, syllables: [je, vien, drai], stress: 2, examples: [fr.s.je-viendrai-avec-toi]}
+- {id: fr.v.il-faudra, text: il faudra, pos: expression, ipa: il.fo.dʁa, syllables: [il, fau, dra], stress: 2, examples: [fr.s.il-faudra-reserver-les-billets]}
+- {id: fr.v.la-meteo, text: la météo, pos: noun, gender: f, ipa: la.me.te.o, syllables: [la, mé, té, o], stress: 3, emoji: "🌦️", examples: [fr.s.la-meteo-dit-qu-il-fera-beau]}
+- {id: fr.v.il-y-aura, text: il y aura, pos: expression, ipa: il.jo.ʁa, syllables: [il, y au, ra], stress: 2, examples: [fr.s.demain-il-y-aura-du-soleil]}
+- {id: fr.v.le-soleil, text: le soleil, pos: noun, gender: m, ipa: lə.sɔ.lɛj, syllables: [le, so, leil], stress: 2, emoji: "☀️", examples: [fr.s.demain-il-y-aura-du-soleil]}
+- {id: fr.v.s-il-pleut, text: s'il pleut, pos: expression, ipa: sil.plø, syllables: [s'il, pleut], stress: 1, emoji: "🌧️", examples: [fr.s.s-il-pleut-on-restera-a-la-maison]}
+- {id: fr.v.le-camping, text: le camping, pos: noun, gender: m, ipa: lə.kɑ̃.piŋ, syllables: [le, cam, ping], stress: 2, emoji: "🏕️", examples: [fr.s.si-c-est-trop-cher-on-fera-du-camping]}
+- {id: fr.v.louer, text: louer, pos: verb, ipa: lwe, syllables: [louer], stress: 0, emoji: "🔑", examples: [fr.s.on-louera-une-voiture]}
+- {id: fr.v.promettre, text: promettre, pos: verb, ipa: pʁɔ.mɛtʁ, syllables: [pro, mettre], stress: 1, emoji: "🤞", examples: [fr.s.je-te-promets-je-n-oublierai-pas], related: [fr.v.je-te-promets]}
+- {id: fr.v.je-te-promets, text: je te promets, pos: expression, ipa: ʒə.tə.pʁɔ.mɛ, syllables: [je, te, pro, mets], stress: 3, emoji: "🤞", examples: [fr.s.je-te-promets-je-n-oublierai-pas]}
+- {id: fr.v.je-t-appellerai, text: je t'appellerai, pos: expression, ipa: ʒə.ta.pɛl.ʁe, syllables: [je, t'a, ppel, lerai], stress: 3, emoji: "📞", examples: [fr.s.je-t-appellerai-demain-pour-les-billets]}
+- {id: fr.v.je-t-enverrai, text: je t'enverrai, pos: expression, ipa: ʒə.tɑ̃.vɛ.ʁe, syllables: [je, t'en, ve, rrai], stress: 3, emoji: "📨", examples: [fr.s.je-t-enverrai-les-photos]}
+- {id: fr.v.bonne-idee, text: bonne idée, pos: expression, ipa: bɔ.ni.de, syllables: [bo, nni, dée], stress: 2, emoji: "💡", examples: [fr.s.bonne-idee]}
+- {id: fr.v.on-prendra, text: on prendra, pos: expression, ipa: ɔ̃.pʁɑ̃.dʁa, syllables: [on, pren, dra], stress: 2, examples: [fr.s.on-prendra-le-train-ou-la-voiture]}
+- {id: fr.v.on-arrivera, text: on arrivera, pos: expression, ipa: ɔ̃.na.ʁi.və.ʁa, syllables: [on, na, ri, ve, ra], stress: 4, examples: [fr.s.le-train-on-arrivera-plus-vite-et-on-pourra-dormir]}
+- {id: fr.v.plus-vite, text: plus vite, pos: expression, ipa: ply.vit, syllables: [plus, vite], stress: 1, emoji: "⏩", examples: [fr.s.le-train-on-arrivera-plus-vite-et-on-pourra-dormir]}
+- {id: fr.v.on-dormira, text: on dormira, pos: expression, ipa: ɔ̃.dɔʁ.mi.ʁa, syllables: [on, dor, mi, ra], stress: 3, emoji: "🛏️", examples: [fr.s.et-on-dormira-ou]}
+- {id: fr.v.le-voyage, text: le voyage, pos: noun, gender: m, plural: les voyages, ipa: lə.vwa.jaʒ, syllables: [le, vo, yage], stress: 2, emoji: "✈️", examples: [fr.s.ce-sera-un-super-voyage], related: [fr.v.voyager]}
+- {id: fr.v.s-occuper-de, text: s'occuper de, pos: verb, ipa: sɔ.ky.pe.də, syllables: [s'o, ccu, per, de], stress: 2, emoji: "🙋", examples: [fr.s.je-m-occuperai-de-l-hotel]}
+- {id: fr.v.quand-on-sera, text: quand on sera, pos: expression, ipa: kɑ̃.tɔ̃.sə.ʁa, syllables: [quand, on, se, ra], stress: 3, examples: [fr.s.quand-on-sera-en-bretagne-on-mangera-des-crepes]}

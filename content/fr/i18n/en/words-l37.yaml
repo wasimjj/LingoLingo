@@ -1,0 +1,21 @@
+# English meanings for Level 37's small words. Drafted by AI: not yet reviewed.
+fr.w.qu-en: {gloss: ["what about it"], note: "qu'en pensez-vous ? = what do you think about it?"}
+fr.w.pensez-vous: {gloss: ["do you think"]}
+fr.w.achete-2: {gloss: ["buy", "buys"]}
+fr.w.l-achete: {gloss: ["buy it"]}
+fr.w.augmente: {gloss: ["gone up", "increased"]}
+fr.w.baisse-2: {gloss: ["fall", "drop"], note: "en baisse = down, falling"}
+fr.w.hausse: {gloss: ["rise"], note: "en hausse = up, rising"}
+fr.w.chiffre: {gloss: ["figure", "number"], note: "le chiffre d'affaires = turnover"}
+fr.w.d-affaires: {gloss: ["of business"], note: "le chiffre d'affaires = turnover"}
+fr.w.depenses: {gloss: ["spending", "expenses"]}
+fr.w.embauche: {gloss: ["hired", "took on"]}
+fr.w.finie: {gloss: ["finished", "over"]}
+fr.w.leurs: {gloss: ["their"]}
+fr.w.n-etait: {gloss: ["was not"]}
+fr.w.optimistes: {gloss: ["optimistic", "positive"]}
+fr.w.parts: {gloss: ["shares", "parts"]}
+fr.w.positif: {gloss: ["positive"]}
+fr.w.tandis: {gloss: ["while"], note: "tandis que = whereas"}
+fr.w.echoue: {gloss: ["failed"]}
+fr.w.atteint: {gloss: ["reached"]}

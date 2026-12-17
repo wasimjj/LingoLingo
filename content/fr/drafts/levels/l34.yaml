@@ -1,0 +1,179 @@
+# Level 34 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 34
+cefr: B2.1
+stage: 4
+title: He said that…
+description: Report what people say and ask, in the present and the past, and pass on messages.
+goals:
+  - Report what someone says or tells you to do
+  - Report what someone said, with the tense changes
+  - Report questions and pass on a message
+units:
+  - title: He says that…
+    description: Reporting in the present.
+    tip: 'dire que + sentence. dire / demander à quelqu''un de + infinitive: Elle me demande de l''appeler.'
+    goals: [Report what someone says, Report what someone tells you to do]
+    grammar:
+      id: fr.g.reported-present
+      title: "He says that…, she asks me to…"
+      summary: Il dit qu'il est malade. Elle me demande de l'appeler.
+      body: |
+        - **dire que / annoncer que / affirmer que** + sentence: *Il **dit qu'**il est malade.*
+        - **dire de / demander de** + infinitive for an order or request: *Elle me **demande de** l'appeler.*
+        *Mon médecin me **dit de** faire du sport.*
+
+        Change the person: *« Je suis malade »* → *Il dit qu'**il** est malade.*
+    lessons:
+      - title: The announcement
+        vocab:
+          - [répéter, verb, ʁe.pe.te, ré-pé-ter, "🔁", [to repeat, to keep saying], ray-pay-TAY, {ex: répète}]
+          - [annoncer, verb, a.nɔ̃.se, a-nnon-cer, "📢", [to announce], a-nohn-SAY]
+          - [la retraite, noun, la.ʁə.tʁɛt, la-re-traite, "👴", [retirement], la ruh-TRET, {g: f, note: "partir à la retraite = to retire"}]
+        sentences:
+          - ["Il dit qu'il est malade.", "He says he's ill.", []]
+          - ["Elle répète toujours qu'elle est fatiguée.", "She keeps saying she's tired.", []]
+          - ["Le directeur annonce qu'il part à la retraite.", "The director announces he's retiring.", []]
+      - title: She asks me to call
+        vocab:
+          - [affirmer, verb, a.fiʁ.me, a-ffir-mer, "🗣️", [to state, to claim], a-feer-MAY]
+          - [le directeur, noun, lə.di.ʁɛk.tœʁ, le-di-rec-teur, "👔", [the director, the manager, the head], luh dee-rek-TUHR, {g: m, fem: la directrice, fem_ipa: la.di.ʁɛk.tʁis}]
+          - [le ministre, noun, lə.mi.nistʁ, le-mi-nistre, "🏛️", [the minister], luh mee-NEESTR, {g: m}]
+        sentences:
+          - ["Elle me demande de l'appeler.", "She's asking me to call her.", []]
+          - ["Le ministre affirme que tout va bien.", "The minister says everything is fine.", []]
+          - ["Mon médecin me dit de faire du sport.", "My doctor tells me to exercise.", []]
+    third: "Listen: what did they say?"
+  - title: He said he would come
+    description: Reporting in the past, with the tense changes.
+    tip: 'After a past verb (il a dit que): présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel.'
+    goals: [Report what someone said yesterday, Say who lied or told the truth]
+    grammar:
+      id: fr.g.reported-past
+      title: "He said he would…"
+      summary: Il m'a dit qu'il viendrait demain.
+      body: |
+        When the reporting verb is in the past, the tenses move back:
+
+        | They said | You report |
+        |---|---|
+        | « Je **suis** malade. » | Elle a dit qu'elle **était** malade. |
+        | « J'**ai menti**. » | Il a avoué qu'il **avait menti**. |
+        | « Je **viendrai** demain. » | Il a dit qu'il **viendrait** demain. |
+    lessons:
+      - title: He admitted it
+        vocab:
+          - [prétendre, verb, pʁe.tɑ̃dʁ, pré-tendre, "🤥", [to claim], pray-TAHNDR]
+          - [avouer, verb, a.vwe, a-vouer, "🙊", [to admit, to confess], a-VWAY]
+          - [mentir, verb, mɑ̃.tiʁ, men-tir, "🤥", [to lie], mahn-TEER]
+        sentences:
+          - ["Il m'a dit qu'il viendrait demain.", "He told me he would come tomorrow.", []]
+          - ["Elle a expliqué qu'elle était malade.", "She explained that she was ill.", []]
+          - ["Il a avoué qu'il avait menti.", "He admitted he had lied.", []]
+      - title: I thought you'd left
+        vocab:
+          - [jurer, verb, ʒy.ʁe, ju-rer, "✋", [to swear], zhew-RAY]
+          - [croire, verb, kʁwaʁ, croire, "🤔", [to believe, to think], KRWAR, {ex: croyais}]
+          - [tout compris, expression, tu.kɔ̃.pʁi, tout-com-pris, "✅", [understood everything, all included], too kohn-PREE]
+        sentences:
+          - ["Il a juré qu'il ne mentait pas.", "He swore he wasn't lying.", []]
+          - ["Elle a prétendu qu'elle avait tout compris.", "She claimed she had understood everything.", []]
+          - ["Je croyais que tu étais parti.", "I thought you had left.", [], ["Je croyais que tu étais partie."]]
+    third: Who said what?
+  - title: She asked me if…
+    description: Reporting questions.
+    tip: 'Il m''a demandé si… / où… / ce que… The question becomes a normal sentence, with the same tense changes.'
+    goals: [Report a question someone asked you, Say what you found out]
+    grammar:
+      id: fr.g.reported-questions
+      title: "She asked me if…"
+      summary: Il m'a demandé si j'étais libre.
+      body: |
+        | Question | Reported |
+        |---|---|
+        | « Tu es libre ? » | Il m'a demandé **si** j'étais libre. |
+        | « Où se trouve la gare ? » | Elle voulait savoir **où** se trouvait la gare. |
+        | « Qu'est-ce que tu veux ? » | Ils m'ont demandé **ce que** je voulais. |
+    lessons:
+      - title: Asking for information
+        vocab:
+          - [se renseigner, verb, sə.ʁɑ̃.sɛ.ɲe, se-ren-sei-gner, "ℹ️", [to find out, to ask for information], suh rahn-seh-NYAY]
+          - [l'horaire, noun, lɔ.ʁɛʁ, l'ho-raire, "🕒", [the timetable, the schedule, the times], lo-RAIR, {g: m, pl: les horaires}]
+          - [se trouver, verb, sə.tʁu.ve, se-trou-ver, "📍", [to be (located), to be found], suh troo-VAY]
+        sentences:
+          - ["Il m'a demandé si j'étais libre.", "He asked me if I was free.", []]
+          - ["Elle voulait savoir où se trouvait la gare.", "She wanted to know where the station was.", []]
+          - ["Je me suis renseigné sur les horaires.", "I found out about the times.", [], ["Je me suis renseignée sur les horaires."]]
+      - title: An explanation
+        vocab:
+          - [ignorer, verb, i.ɲɔ.ʁe, i-gno-rer, "🤷", [not to know, to be unaware of], ee-nyo-RAY]
+          - [le retard, noun, lə.ʁə.taʁ, le-re-tard, "⌛", [the delay], luh ruh-TAR, {g: m}]
+          - [l'explication, noun, lɛks.pli.ka.sjɔ̃, l'ex-pli-ca-tion, "💬", [the explanation], leks-plee-ka-SYOHN, {g: f}]
+        sentences:
+          - ["Ils m'ont demandé ce que je voulais.", "They asked me what I wanted.", []]
+          - ["J'ignorais qu'il y avait un retard.", "I didn't know there was a delay.", []]
+          - ["On nous a donné une explication.", "We were given an explanation.", []]
+    third: Review
+  - title: Tell him I called
+    description: Passing on messages.
+    tip: 'de ma part = from me. Tu lui diras que… = Tell him that… (futur, friendly).'
+    goals: [Pass on a message, Say you can't reach someone]
+    grammar:
+      id: fr.g.passing-messages
+      title: "Passing on a message"
+      summary: Dis-lui bonjour de ma part. Je lui transmettrai le message.
+      body: |
+        - **Dis-lui bonjour de ma part.** — Say hello to him from me.
+        - **Je lui transmettrai le message.** — I'll pass on the message.
+        - **Tu lui diras que…** — Tell him that…
+        - **Je n'arrive pas à le joindre.** — I can't reach him.
+        - **Il a dit qu'il rappellerait.** — He said he would call back.
+    lessons:
+      - title: From me
+        vocab:
+          - [transmettre, verb, tʁɑ̃s.mɛtʁ, trans-mettre, "📨", [to pass on, to forward], trahns-METR, {ex: transmettrai}]
+          - [de ma part, expression, də.ma.paʁ, de-ma-part, "💌", [from me, on my behalf], duh ma PAR]
+          - [le message, noun, lə.me.saʒ, le-me-ssage, "💬", [the message], luh may-SAZH, {g: m}]
+        sentences:
+          - ["Dis-lui bonjour de ma part.", "Say hello to him from me.", ["Say hi to her from me."]]
+          - ["Je lui transmettrai le message.", "I'll pass on the message to him.", []]
+          - ["Tu lui diras que je l'appellerai.", "Tell her I'll call her.", []]
+      - title: Voicemail
+        vocab:
+          - [le répondeur, noun, lə.ʁe.pɔ̃.dœʁ, le-ré-pon-deur, "📟", [voicemail, the answering machine], luh ray-pohn-DUHR, {g: m}]
+          - [joindre, verb, ʒwɛ̃dʁ, joindre, "📞", [to reach, to contact, to get hold of], ZHWANDR]
+          - [arriver à, expression, a.ʁi.ve.a, a-rri-ver-à, "💪", [to manage to], a-ree-vay A, {ex: pas à le}]
+        sentences:
+          - ["J'ai laissé un message sur son répondeur.", "I left a message on his voicemail.", []]
+          - ["Je n'arrive pas à le joindre.", "I can't get hold of him.", []]
+          - ["Il a dit qu'il rappellerait plus tard.", "He said he would call back later.", []]
+    third: Pass on a message
+glossary:
+  - ["j'ignorais", ʒi.ɲɔ.ʁɛ, ignorer, ["I didn't know"]]
+  - [ignorais, i.ɲɔ.ʁɛ, ignorer, [didn't know]]
+  - [affirme, a.fiʁm, affirmer, [states, claims]]
+  - [appellerai, a.pɛl.ʁe, appeler, [will call]]
+  - ["l'appellerai", la.pɛl.ʁe, le + appellerai, [will call him, will call her]]
+  - ["l'appeler", la.ple, le + appeler, [to call him, to call her]]
+  - [avoué, a.vwe, avouer, [admitted]]
+  - [croyais, kʁwa.jɛ, croire, [thought, believed]]
+  - [diras, di.ʁa, dire, [will tell, will say], "tu lui diras = tell him"]
+  - [expliqué, ɛks.pli.ke, expliquer, [explained]]
+  - [juré, ʒy.ʁe, jurer, [swore]]
+  - [laissé, le.se, laisser, [left]]
+  - ["m'ont", mɔ̃, me + ont, [have me, have to me], "ils m'ont demandé = they asked me"]
+  - [ont, ɔ̃, avoir, [have]]
+  - [mentait, mɑ̃.tɛ, mentir, [was lying]]
+  - [menti, mɑ̃.ti, mentir, [lied]]
+  - ["n'arrive", na.ʁiv, ne + arriver, [can't manage], "je n'arrive pas à = I can't manage to"]
+  - [prétendu, pʁe.tɑ̃.dy, prétendre, [claimed]]
+  - ["qu'elle", kɛl, que + elle, [that she]]
+  - [rappellerait, ʁa.pɛl.ʁɛ, rappeler, [would call back]]
+  - [renseigné, ʁɑ̃.sɛ.ɲe, se renseigner, [found out, informed]]
+  - [renseignée, ʁɑ̃.sɛ.ɲe, se renseigner, [found out, informed]]
+  - [répète, ʁe.pɛt, répéter, [repeats, keeps saying]]
+  - [transmettrai, tʁɑ̃s.mɛ.tʁe, transmettre, [will pass on]]
+  - [trouvait, tʁu.vɛ, trouver, [was, was found], "où se trouvait la gare = where the station was"]
+  - [viendrait, vjɛ̃.dʁɛ, venir, [would come]]
+  - [voulais, vu.lɛ, vouloir, [wanted]]
+  - [voulait, vu.lɛ, vouloir, [wanted]]
+  - [étais, e.tɛ, être, [were, was]]

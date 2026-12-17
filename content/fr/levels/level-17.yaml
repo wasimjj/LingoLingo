@@ -1,0 +1,43 @@
+id: fr.l17
+ordinal: 17
+stage: 2
+cefr: B1.1
+units:
+  - id: fr.l17.u1
+    grammar: [fr.g.futur-simple]
+    lessons:
+      - {id: fr.l17.u1.k1, kind: learn, vocab: [fr.v.l-annee-prochaine, fr.v.cet-ete, fr.v.voyager, fr.v.l-etranger, fr.v.on-partira, fr.v.je-reserverai],
+         sentences: [fr.s.l-annee-prochaine-je-voyagerai-a-l-etranger, fr.s.cet-ete-on-partira-en-vacances, fr.s.je-reserverai-un-petit-hotel-pres-de-la-mer, fr.s.tu-partiras-quand, fr.s.on-visitera-la-ville-a-pied]}
+      - {id: fr.l17.u1.k2, kind: learn, vocab: [fr.v.un-jour, fr.v.je-parlerai, fr.v.couramment, fr.v.acheter, fr.v.le-tour-du-monde],
+         sentences: [fr.s.un-jour-je-parlerai-francais-couramment, fr.s.un-jour-j-acheterai-une-maison-a-la-campagne, fr.s.ils-partiront-faire-le-tour-du-monde]}
+      - {id: fr.l17.u1.k3, kind: listening}
+      - {id: fr.l17.u1.k4, kind: checkpoint}
+  - id: fr.l17.u2
+    grammar: [fr.g.futur-irregular]
+    lessons:
+      - {id: fr.l17.u2.k1, kind: learn, vocab: [fr.v.on-ira, fr.v.la-bretagne, fr.v.il-fera, fr.v.on-pourra, fr.v.je-serai, fr.v.j-aurai],
+         sentences: [fr.s.on-ira-en-bretagne, fr.s.il-fera-moins-chaud-qu-au-sud, fr.s.on-pourra-dormir-dans-le-train, fr.s.je-serai-la-a-huit-heures, fr.s.j-aurai-plus-de-temps-l-annee-prochaine]}
+      - {id: fr.l17.u2.k2, kind: learn, vocab: [fr.v.on-verra, fr.v.je-viendrai, fr.v.il-faudra, fr.v.la-meteo, fr.v.il-y-aura, fr.v.le-soleil],
+         sentences: [fr.s.on-verra, fr.s.je-viendrai-avec-toi, fr.s.il-faudra-reserver-les-billets, fr.s.la-meteo-dit-qu-il-fera-beau, fr.s.demain-il-y-aura-du-soleil]}
+      - {id: fr.l17.u2.k3, kind: speaking, sentences: [fr.s.on-ira-en-bretagne, fr.s.il-fera-moins-chaud-qu-au-sud, fr.s.l-annee-prochaine-je-voyagerai-a-l-etranger, fr.s.un-jour-je-parlerai-francais-couramment]}
+      - {id: fr.l17.u2.k4, kind: checkpoint}
+  - id: fr.l17.u3
+    grammar: [fr.g.si-futur]
+    lessons:
+      - {id: fr.l17.u3.k1, kind: learn, vocab: [fr.v.s-il-pleut, fr.v.le-camping, fr.v.louer],
+         sentences: [fr.s.s-il-fait-beau-on-ira-a-la-plage, fr.s.s-il-pleut-on-restera-a-la-maison, fr.s.si-c-est-trop-cher-on-fera-du-camping, fr.s.on-louera-une-voiture]}
+      - {id: fr.l17.u3.k2, kind: learn, vocab: [fr.v.promettre, fr.v.je-te-promets, fr.v.je-t-appellerai, fr.v.je-t-enverrai, fr.v.bonne-idee],
+         sentences: [fr.s.je-t-appellerai-demain-pour-les-billets, fr.s.je-te-promets-je-n-oublierai-pas, fr.s.je-t-enverrai-les-photos, fr.s.bonne-idee]}
+      - {id: fr.l17.u3.k3, kind: review}
+      - {id: fr.l17.u3.k4, kind: checkpoint}
+  - id: fr.l17.u4
+    grammar: [fr.g.quand-futur]
+    lessons:
+      - {id: fr.l17.u4.k1, kind: learn, vocab: [fr.v.on-prendra, fr.v.on-arrivera, fr.v.plus-vite, fr.v.on-dormira],
+         sentences: [fr.s.alors-on-part-ou-cet-ete, fr.s.on-prendra-le-train-ou-la-voiture, fr.s.le-train-on-arrivera-plus-vite-et-on-pourra-dormir, fr.s.et-on-dormira-ou]}
+      - {id: fr.l17.u4.k2, kind: learn, vocab: [fr.v.le-voyage, fr.v.s-occuper-de, fr.v.quand-on-sera],
+         sentences: [fr.s.quand-on-sera-en-bretagne-on-mangera-des-crepes, fr.s.je-m-occuperai-de-l-hotel, fr.s.ce-sera-un-super-voyage]}
+      - {id: fr.l17.u4.k3, kind: speaking, sentences: [fr.s.on-prendra-le-train-ou-la-voiture, fr.s.le-train-on-arrivera-plus-vite-et-on-pourra-dormir, fr.s.je-reserverai-un-petit-hotel-pres-de-la-mer, fr.s.s-il-fait-beau-on-ira-a-la-plage]}
+      - {id: fr.l17.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

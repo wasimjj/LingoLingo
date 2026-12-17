@@ -97,5 +97,12 @@ class CourseMapTest {
     }
 
     @Test fun repeatingALessonIsNoNews() = CourseState(ids(1).toSet()).let { assertNull(CourseMap.news(levels, it, it.copy())) }
+    @Test fun aConversationAlreadyPlayedStaysOpenWhenItsLevelMovesLater() {
+        val newLearner = CourseState()
+        assertTrue(!prog.scenarioOpen(3, played = false, newLearner))
+        assertTrue(prog.scenarioOpen(3, played = true, newLearner))
+        assertTrue(prog.scenarioOpen(1, played = false, newLearner))
+    }
+
     @Test fun everyStatusHasItsOwnMeaning() = assertEquals(5, StepStatus.entries.size)
 }

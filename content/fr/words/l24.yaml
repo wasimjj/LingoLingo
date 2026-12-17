@@ -1,0 +1,16 @@
+# Level 24: Choosing and buying. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.celle", text: "celle", ipa: "sɛl", of: "celui", review: "draft_ai"}
+- {id: "fr.w.cherchais", text: "cherchais", ipa: "ʃɛʁ.ʃɛ", of: "chercher", review: "draft_ai"}
+- {id: "fr.w.m-interesse", text: "m'intéresse", ipa: "mɛ̃.te.ʁɛs", of: "me + intéresser", review: "draft_ai"}
+- {id: "fr.w.livre", text: "livré", ipa: "li.vʁe", of: "livrer", review: "draft_ai"}
+- {id: "fr.w.preferes", text: "préfères", ipa: "pʁe.fɛʁ", of: "préférer", review: "draft_ai"}
+- {id: "fr.w.rembourse", text: "remboursé", ipa: "ʁɑ̃.buʁ.se", of: "rembourser", review: "draft_ai"}
+- {id: "fr.w.recent", text: "récent", ipa: "ʁe.sɑ̃", review: "draft_ai"}
+- {id: "fr.w.sienne", text: "sienne", ipa: "sjɛn", of: "le sien", review: "draft_ai"}
+- {id: "fr.w.dis-moi", text: "Dis-moi", ipa: "di.mwa", of: "dire", review: "draft_ai"}
+- {id: "fr.w.d-etre", text: "d'être", ipa: "dɛtʁ", of: "de + être", review: "draft_ai"}
+- {id: "fr.w.mien", text: "mien", ipa: "mjɛ̃", of: "le mien", review: "draft_ai"}
+- {id: "fr.w.mienne", text: "mienne", ipa: "mjɛn", of: "le mien", review: "draft_ai"}
+- {id: "fr.w.sien", text: "sien", ipa: "sjɛ̃", of: "le sien", review: "draft_ai"}
+- {id: "fr.w.tien", text: "tien", ipa: "tjɛ̃", of: "le tien", review: "draft_ai"}
+- {id: "fr.w.solde", text: "solde", ipa: "sɔld", review: "draft_ai"}

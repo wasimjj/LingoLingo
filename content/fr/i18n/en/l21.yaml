@@ -1,0 +1,147 @@
+# English overlay for level 21. Drafted by AI: not yet reviewed.
+fr.l21:
+  title: "Telling a story"
+  description: "Tell what happened and what was going on, put events in order and react to a friend's story."
+  goals:
+    - {id: g1, review: draft_ai, text: "Tell a short story in the past, with the scene and the events"}
+    - {id: g2, review: draft_ai, text: "Say what you were doing or had just done when something happened"}
+    - {id: g3, review: draft_ai, text: "React to someone's story with surprise or sympathy"}
+fr.l21.u1:
+  title: "It was raining when…"
+  description: "The imparfait for the scene, the passé composé for what happened."
+  tip: "Imparfait = the background (il pleuvait, je dormais). Passé composé = the event that cuts in (le téléphone a sonné)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe the scene of a story"}
+    - {id: g2, review: draft_ai, text: "Say what suddenly happened"}
+fr.l21.u1.k1: {title: "Suddenly…"}
+fr.l21.u1.k2: {title: "While I was sleeping"}
+fr.l21.u1.k3: {title: "Listen: what happened?"}
+fr.l21.u1.k4: {title: "Checkpoint"}
+fr.l21.u2:
+  title: "I was in the middle of…"
+  description: "être en train de and venir de in a story."
+  tip: "J'étais en train de… = I was busy doing… Je venais de… = I had just…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you were busy doing"}
+    - {id: g2, review: draft_ai, text: "Say what you had just done"}
+fr.l21.u2.k1: {title: "Busy cooking"}
+fr.l21.u2.k2: {title: "I had just got home"}
+fr.l21.u2.k3: {title: "What were you doing?"}
+fr.l21.u2.k4: {title: "Checkpoint"}
+fr.l21.u3:
+  title: "First, then, in the end"
+  description: "Putting a story in order."
+  tip: "au début → puis → finalement / à la fin. The scene words (ciel, orage) take the imparfait: le ciel était noir."
+  goals:
+    - {id: g1, review: draft_ai, text: "Tell a story in order"}
+    - {id: g2, review: draft_ai, text: "Describe the weather and how you felt"}
+fr.l21.u3.k1: {title: "At first, everything was fine"}
+fr.l21.u3.k2: {title: "A storm"}
+fr.l21.u3.k3: {title: "Review"}
+fr.l21.u3.k4: {title: "Checkpoint"}
+fr.l21.u4:
+  title: "No way!"
+  description: "Reacting to a friend's story."
+  tip: "Ah bon ? shows surprise and asks for more. Quelle histoire ! = What a story!"
+  goals:
+    - {id: g1, review: draft_ai, text: "Show surprise and ask what happened next"}
+    - {id: g2, review: draft_ai, text: "Say someone was lucky"}
+fr.l21.u4.k1: {title: "Really? And then?"}
+fr.l21.u4.k2: {title: "Luckily…"}
+fr.l21.u4.k3: {title: "Tell your story"}
+fr.l21.u4.k4: {title: "Checkpoint"}
+
+fr.s.il-pleuvait-quand-j-ai-voulu-sortir: {tr: "It was raining when I wanted to go out.", alt: ["It was raining when I tried to go out."]}
+fr.s.je-traversais-la-rue-quand-mon-telephone-a-sonne: {tr: "I was crossing the street when my phone rang.", alt: ["I was crossing the road when my phone rang."]}
+fr.s.tout-a-coup-quelqu-un-a-crie: {tr: "Suddenly, someone shouted.", alt: ["All of a sudden, someone screamed."]}
+fr.s.qu-est-ce-qui-s-est-passe: {tr: "What happened?"}
+fr.s.pendant-que-je-dormais-il-a-neige: {tr: "While I was sleeping, it snowed."}
+fr.s.au-moment-ou-je-suis-arrive-le-train-partait: {tr: "Just as I arrived, the train was leaving.", alt: ["At the moment I arrived, the train was leaving."]}
+fr.s.j-etais-en-train-de-faire-la-cuisine-quand-tu-as-appele: {tr: "I was cooking when you called.", alt: ["I was in the middle of cooking when you called."]}
+fr.s.il-est-en-train-de-faire-la-vaisselle: {tr: "He's doing the dishes.", alt: ["He is doing the washing-up."]}
+fr.s.nous-etions-en-train-de-manger: {tr: "We were eating.", alt: ["We were in the middle of eating."]}
+fr.s.je-venais-de-rentrer-quand-il-a-commence-a-pleuvoir: {tr: "I had just got home when it started to rain.", alt: ["I'd just come home when it began to rain."]}
+fr.s.elle-venait-juste-de-partir: {tr: "She had just left.", alt: ["She'd only just left."]}
+fr.s.j-avais-a-peine-fini-mon-cafe: {tr: "I had hardly finished my coffee.", alt: ["I had only just finished my coffee."]}
+fr.s.au-debut-tout-allait-bien: {tr: "At first, everything was going well.", alt: ["At the beginning, everything was fine."]}
+fr.s.puis-le-ciel-est-devenu-noir: {tr: "Then the sky went black.", alt: ["Then the sky turned dark."]}
+fr.s.finalement-on-est-rentres-a-pied: {tr: "In the end, we walked home.", alt: ["Finally, we went home on foot."]}
+fr.s.il-y-avait-un-orage-et-j-avais-peur: {tr: "There was a storm and I was scared.", alt: ["There was a thunderstorm and I was afraid."]}
+fr.s.le-ciel-etait-tout-noir: {tr: "The sky was completely black.", alt: ["The sky was all black."]}
+fr.s.a-la-fin-l-orage-s-est-arrete: {tr: "At the end, the storm stopped.", alt: ["In the end, the storm stopped."]}
+fr.s.ah-bon-et-alors-qu-est-ce-que-tu-as-fait: {tr: "Really? And then what did you do?", alt: ["Oh really? So what did you do?"]}
+fr.s.quelle-histoire-tu-as-eu-de-la-chance: {tr: "What a story! You were lucky.", alt: ["What a story! You were lucky there."]}
+fr.s.tu-plaisantes-tu-n-as-pas-eu-peur: {tr: "You're joking! Weren't you scared?", alt: ["You're kidding! Weren't you afraid?"]}
+fr.s.heureusement-personne-n-a-ete-blesse: {tr: "Luckily, nobody was hurt.", alt: ["Fortunately, no one was injured."]}
+fr.s.malheureusement-j-ai-rate-le-dernier-train: {tr: "Unfortunately, I missed the last train."}
+fr.g.pc-vs-imparfait:
+  title: "Scene or event: imparfait or passé composé"
+  summary: "Il pleuvait quand le téléphone a sonné."
+  body: |
+    In a story, French uses two past tenses together:
+
+    | Imparfait: the scene | Passé composé: the event |
+    |---|---|
+    | *Il **pleuvait**…* | *…quand mon téléphone **a sonné**.* |
+    | *Je **traversais** la rue…* | *…et tout à coup quelqu'un **a crié**.* |
+
+    Ask: was it going on (imparfait), or did it happen once and move the story on (passé composé)?
+    **pendant que** and **au moment où** often join the two.
+fr.v.tout-a-coup: {gloss: ["suddenly", "all of a sudden"]}
+fr.v.sortir: {gloss: ["to go out", "to leave"]}
+fr.v.crier: {gloss: ["to shout", "to scream"]}
+fr.v.traverser: {gloss: ["to cross"]}
+fr.v.pendant-que: {gloss: ["while"]}
+fr.v.au-moment-ou: {gloss: ["just as", "at the moment when"]}
+fr.v.qu-est-ce-qui-s-est-passe: {gloss: ["what happened?"]}
+fr.g.en-train-de-venir-de:
+  title: "In the middle of, had just: en train de, je venais de"
+  summary: "J'étais en train de manger. Je venais de rentrer."
+  body: |
+    - **être en train de** + verb = to be busy doing something right then:
+      *J'**étais en train de** faire la cuisine quand tu as appelé.*
+    - **venir de** + verb = to have just done something. In a story, use the imparfait:
+      *Je **venais de** rentrer quand il a commencé à pleuvoir.*
+
+    The second verb stays in the infinitive: *en train de **faire***, *venais de **rentrer***.
+fr.v.en-train-de: {gloss: ["in the middle of", "busy doing"], note: "être en train de + verb = to be busy doing it right now."}
+fr.v.faire-la-cuisine: {gloss: ["to cook", "to do the cooking"]}
+fr.v.la-vaisselle: {gloss: ["the dishes", "the washing-up"], note: "faire la vaisselle = to do the dishes"}
+fr.v.je-venais-de: {gloss: ["I had just"]}
+fr.v.a-peine: {gloss: ["hardly", "only just"]}
+fr.v.juste: {gloss: ["just", "only"]}
+fr.g.story-order:
+  title: "Putting a story in order"
+  summary: "au début, puis, finalement, à la fin"
+  body: |
+    | | |
+    |---|---|
+    | **Au début**, tout allait bien. | at first |
+    | **Puis** le ciel est devenu noir. | then |
+    | **À la fin**, l'orage s'est arrêté. | at the end |
+    | **Finalement**, on est rentrés à pied. | in the end |
+
+    You already know *d'abord, ensuite, après, enfin*: they work the same way.
+fr.v.au-debut: {gloss: ["at first", "at the beginning"]}
+fr.v.puis: {gloss: ["then", "next"]}
+fr.v.finalement: {gloss: ["in the end", "finally"]}
+fr.v.le-ciel: {gloss: ["the sky"]}
+fr.v.l-orage: {gloss: ["the storm", "the thunderstorm"]}
+fr.v.la-peur: {gloss: ["fear"], note: "avoir peur = to be scared"}
+fr.g.reacting:
+  title: "Reacting to a story"
+  summary: "Ah bon ? Et alors ? Quelle histoire ! Tu plaisantes !"
+  body: |
+    - **Ah bon ?** — Really? (surprise, tell me more)
+    - **Et alors ?** — And then? What happened next?
+    - **Quelle histoire !** — What a story!
+    - **Tu plaisantes !** — You're joking!
+    - **Tu as eu de la chance.** — You were lucky.
+
+    **Heureusement** (luckily) and **malheureusement** (unfortunately) turn the story good or bad.
+fr.v.ah-bon: {gloss: ["really?", "oh really?"]}
+fr.v.et-alors: {gloss: ["and then?", "so?"]}
+fr.v.quelle-histoire: {gloss: ["what a story!"]}
+fr.v.la-chance: {gloss: ["luck"], note: "avoir de la chance = to be lucky"}
+fr.v.tu-plaisantes: {gloss: ["you're joking!", "you're kidding!"]}
+fr.v.heureusement: {gloss: ["luckily", "fortunately"]}

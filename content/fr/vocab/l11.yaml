@@ -1,0 +1,45 @@
+# Level 11: jobs, the workplace, a first day, a job interview, the phone at work. French only. Drafted by AI: not yet reviewed.
+- {id: fr.v.le-travail, text: le travail, pos: noun, gender: m, ipa: lə.tʁa.vaj, syllables: [le, tra, vail], stress: 2, emoji: "💼", examples: [fr.s.j-aime-mon-travail]}
+- {id: fr.v.infirmier, text: infirmier, pos: noun, gender: m, ipa: ɛ̃.fiʁ.mje, syllables: [in, fir, mier], stress: 2, emoji: "🧑‍⚕️", feminine: infirmière, feminine_ipa: ɛ̃.fiʁ.mjɛʁ, examples: [fr.s.je-suis-infirmiere]}
+- {id: fr.v.vendeur, text: vendeur, pos: noun, gender: m, ipa: vɑ̃.dœʁ, syllables: [ven, deur], stress: 1, emoji: "🛍️", feminine: vendeuse, feminine_ipa: vɑ̃.døz, examples: [fr.s.il-est-vendeur-dans-un-magasin]}
+- {id: fr.v.professeur, text: professeur, pos: noun, gender: m, ipa: pʁɔ.fɛ.sœʁ, syllables: [pro, fe, sseur], stress: 2, emoji: "🧑‍🏫", feminine: professeure, feminine_ipa: pʁɔ.fɛ.sœʁ, examples: [fr.s.ma-mere-est-professeure]}
+- {id: fr.v.ingenieur, text: ingénieur, pos: noun, gender: m, ipa: ɛ̃.ʒe.njœʁ, syllables: [in, gé, nieur], stress: 2, emoji: "👷", feminine: ingénieure, feminine_ipa: ɛ̃.ʒe.njœʁ, examples: [fr.s.mon-frere-est-ingenieur]}
+- {id: fr.v.etudiant, text: étudiant, pos: noun, gender: m, ipa: e.ty.djɑ̃, syllables: [é, tu, diant], stress: 2, emoji: "🎓", feminine: étudiante, feminine_ipa: e.ty.djɑ̃t, examples: [fr.s.je-suis-etudiant]}
+- {id: fr.v.le-bureau, text: le bureau, pos: noun, gender: m, plural: les bureaux, ipa: lə.by.ʁo, syllables: [le, bu, reau], stress: 2, emoji: "🏢", examples: [fr.s.je-travaille-dans-un-bureau]}
+- {id: fr.v.l-entreprise, text: l'entreprise, pos: noun, gender: f, plural: les entreprises, ipa: lɑ̃.tʁə.pʁiz, syllables: [l'en, tre, prise], stress: 2, emoji: "🏭", examples: [fr.s.je-travaille-pour-une-grande-entreprise]}
+- {id: fr.v.le-chef, text: le chef, pos: noun, gender: m, plural: les chefs, ipa: lə.ʃɛf, syllables: [le, chef], stress: 1, emoji: "👔", examples: [fr.s.mon-chef-est-sympa]}
+- {id: fr.v.a-temps-partiel, text: à temps partiel, pos: expression, ipa: a.tɑ̃.paʁ.sjɛl, syllables: [à, temps, par, tiel], stress: 3, emoji: "🕐", examples: [fr.s.je-travaille-a-temps-partiel], related: [fr.v.a-plein-temps]}
+- {id: fr.v.a-plein-temps, text: à plein temps, pos: expression, ipa: a.plɛ̃.tɑ̃, syllables: [à, plein, temps], stress: 2, emoji: "🕘", examples: [fr.s.elle-travaille-a-plein-temps], related: [fr.v.a-temps-partiel]}
+- {id: fr.v.le-collegue, text: le collègue, pos: noun, gender: m, plural: les collègues, ipa: lə.kɔ.lɛɡ, syllables: [le, co, llègue], stress: 2, emoji: "🧑‍💼", examples: [fr.s.vous-etes-le-nouveau-collegue]}
+- {id: fr.v.l-equipe, text: l'équipe, pos: noun, gender: f, plural: les équipes, ipa: le.kip, syllables: [l'é, quipe], stress: 1, emoji: "👥", examples: [fr.s.bienvenue-dans-l-equipe]}
+- {id: fr.v.nouveau, text: nouveau, pos: adjective, ipa: nu.vo, syllables: [nou, veau], stress: 1, emoji: "🆕", feminine: nouvelle, feminine_ipa: nu.vɛl, examples: [fr.s.vous-etes-le-nouveau-collegue]}
+- {id: fr.v.bienvenue, text: bienvenue, pos: interjection, ipa: bjɛ̃v.ny, syllables: [bien, ve, nue], stress: 2, emoji: "🤗", examples: [fr.s.bienvenue-dans-l-equipe]}
+- {id: fr.v.je-viens-de, text: je viens de, pos: expression, ipa: ʒə.vjɛ̃.də, syllables: [je, viens, de], stress: 1, emoji: "🌍", examples: [fr.s.je-viens-de-lyon]}
+- {id: fr.v.on-se-tutoie, text: on se tutoie, pos: expression, ipa: ɔ̃.sə.ty.twa, syllables: [on, se, tu, toie], stress: 3, emoji: "🤝", examples: [fr.s.on-se-tutoie]}
+- {id: fr.v.dejeuner, text: déjeuner, pos: verb, ipa: de.ʒœ.ne, syllables: [dé, jeu, ner], stress: 2, emoji: "🍽️", examples: [fr.s.tu-viens-dejeuner-avec-nous], related: [fr.v.le-petit-dejeuner]}
+- {id: fr.v.la-cantine, text: la cantine, pos: noun, gender: f, plural: les cantines, ipa: la.kɑ̃.tin, syllables: [la, can, tine], stress: 2, emoji: "🥗", examples: [fr.s.on-mange-a-la-cantine]}
+- {id: fr.v.la-pause, text: la pause, pos: noun, gender: f, plural: les pauses, ipa: la.poz, syllables: [la, pause], stress: 1, emoji: "☕", examples: [fr.s.on-fait-une-pause]}
+- {id: fr.v.tout-le-monde, text: tout le monde, pos: expression, ipa: tu.lə.mɔ̃d, syllables: [tout, le, monde], stress: 2, emoji: "🌐", examples: [fr.s.ici-tout-le-monde-se-dit-tu]}
+- {id: fr.v.ensemble, text: ensemble, pos: adverb, ipa: ɑ̃.sɑ̃bl, syllables: [en, semble], stress: 1, emoji: "🤝", examples: [fr.s.on-dejeune-ensemble-demain]}
+- {id: fr.v.un-entretien, text: un entretien, pos: noun, gender: m, plural: des entretiens, ipa: œ̃.nɑ̃.tʁə.tjɛ̃, syllables: [un, en, tre, tien], stress: 3, emoji: "🗣️", examples: [fr.s.j-ai-un-entretien-demain]}
+- {id: fr.v.l-experience, text: l'expérience, pos: noun, gender: f, plural: les expériences, ipa: lɛk.spe.ʁjɑ̃s, syllables: [l'ex, pé, rience], stress: 2, emoji: "📈", examples: [fr.s.j-ai-deux-ans-d-experience-dans-la-vente]}
+- {id: fr.v.la-vente, text: la vente, pos: noun, gender: f, plural: les ventes, ipa: la.vɑ̃t, syllables: [la, vente], stress: 1, emoji: "🏷️", examples: [fr.s.j-ai-deux-ans-d-experience-dans-la-vente]}
+- {id: fr.v.comme, text: comme, pos: preposition, ipa: kɔm, syllables: [comme], stress: 0, examples: [fr.s.j-ai-travaille-comme-serveur-pendant-trois-ans]}
+- {id: fr.v.pendant, text: pendant, pos: preposition, ipa: pɑ̃.dɑ̃, syllables: [pen, dant], stress: 1, emoji: "⏳", examples: [fr.s.j-ai-travaille-comme-serveur-pendant-trois-ans], related: [fr.v.depuis]}
+- {id: fr.v.une-langue, text: une langue, pos: noun, gender: f, plural: des langues, ipa: yn.lɑ̃ɡ, syllables: [une, langue], stress: 1, emoji: "🗣️", examples: [fr.s.quelles-langues-parlez-vous, fr.s.je-parle-trois-langues]}
+- {id: fr.v.disponible, text: disponible, pos: adjective, ipa: dis.pɔ.nibl, syllables: [dis, po, nible], stress: 2, emoji: "🟢", examples: [fr.s.vous-etes-disponible-quand, fr.s.je-suis-disponible-tout-de-suite]}
+- {id: fr.v.tout-de-suite, text: tout de suite, pos: expression, ipa: tut.sɥit, syllables: [tout, de, suite], stress: 2, emoji: "⚡", examples: [fr.s.je-suis-disponible-tout-de-suite]}
+- {id: fr.v.a-partir-de, text: à partir de, pos: expression, ipa: a.paʁ.tiʁ.də, syllables: [à, par, tir, de], stress: 2, emoji: "▶️", examples: [fr.s.je-peux-commencer-a-partir-de-lundi]}
+- {id: fr.v.apprendre, text: apprendre, pos: verb, ipa: a.pʁɑ̃dʁ, syllables: [a, pprendre], stress: 1, emoji: "📚", examples: [fr.s.j-apprends-vite]}
+- {id: fr.v.le-cv, text: le CV, pos: noun, gender: m, plural: les CV, ipa: lə.se.ve, syllables: [le, C, V], stress: 2, emoji: "📄", examples: [fr.s.voici-mon-cv]}
+- {id: fr.v.appeler, text: appeler, pos: verb, ipa: a.ple, syllables: [a, ppe, ler], stress: 2, emoji: "📞", examples: [fr.s.je-vous-appelle-demain], related: [fr.v.rappeler]}
+- {id: fr.v.rappeler, text: rappeler, pos: verb, ipa: ʁa.ple, syllables: [ra, ppe, ler], stress: 2, emoji: "🔁", examples: [fr.s.vous-pouvez-me-rappeler-demain], related: [fr.v.appeler]}
+- {id: fr.v.un-message, text: un message, pos: noun, gender: m, plural: des messages, ipa: œ̃.me.saʒ, syllables: [un, me, ssage], stress: 2, emoji: "💬", examples: [fr.s.vous-voulez-laisser-un-message]}
+- {id: fr.v.occupe, text: occupé, pos: adjective, ipa: ɔ.ky.pe, syllables: [o, ccu, pé], stress: 2, emoji: "⛔", feminine: occupée, feminine_ipa: ɔ.ky.pe, examples: [fr.s.elle-est-occupee]}
+- {id: fr.v.absent, text: absent, pos: adjective, ipa: ap.sɑ̃, syllables: [ab, sent], stress: 1, emoji: "🚫", feminine: absente, feminine_ipa: ap.sɑ̃t, examples: [fr.s.il-est-absent-aujourd-hui]}
+- {id: fr.v.l-ordinateur, text: l'ordinateur, pos: noun, gender: m, plural: les ordinateurs, ipa: lɔʁ.di.na.tœʁ, syllables: [l'or, di, na, teur], stress: 3, emoji: "💻", examples: [fr.s.mon-ordinateur-ne-marche-pas]}
+- {id: fr.v.l-imprimante, text: l'imprimante, pos: noun, gender: f, plural: les imprimantes, ipa: lɛ̃.pʁi.mɑ̃t, syllables: [l'im, pri, mante], stress: 2, emoji: "🖨️", examples: [fr.s.l-imprimante-est-en-panne]}
+- {id: fr.v.le-mot-de-passe, text: le mot de passe, pos: noun, gender: m, plural: les mots de passe, ipa: lə.mod.pas, syllables: [le, mot, de, passe], stress: 3, emoji: "🔐", examples: [fr.s.j-ai-oublie-mon-mot-de-passe]}
+- {id: fr.v.aider, text: aider, pos: verb, ipa: e.de, syllables: [ai, der], stress: 1, emoji: "🆘", examples: [fr.s.tu-peux-m-aider]}
+- {id: fr.v.vous-voulez, text: vous voulez, pos: expression, ipa: vu.vu.le, syllables: [vous, vou, lez], stress: 2, emoji: "🤔", examples: [fr.s.vous-voulez-laisser-un-message], related: [fr.v.tu-veux]}
+- {id: fr.v.tu-veux, text: tu veux, pos: expression, ipa: ty.vø, syllables: [tu, veux], stress: 1, emoji: "🤔", examples: [fr.s.tu-veux-un-cafe], related: [fr.v.vous-voulez]}

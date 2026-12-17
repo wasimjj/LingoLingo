@@ -1,0 +1,43 @@
+id: fr.l30
+ordinal: 30
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l30.u1
+    grammar: [fr.g.cause]
+    lessons:
+      - {id: fr.l30.u1.k1, kind: learn, vocab: [fr.v.grace-a, fr.v.puisque, fr.v.la-fete],
+         sentences: [fr.s.grace-a-toi-la-fete-etait-parfaite, fr.s.comme-il-faisait-beau-on-a-mange-dehors, fr.s.puisque-tu-es-la-aide-moi]}
+      - {id: fr.l30.u1.k2, kind: learn, vocab: [fr.v.la-tradition, fr.v.feter, fr.v.noel],
+         sentences: [fr.s.a-noel-on-mange-en-famille, fr.s.c-est-une-tradition-dans-ma-famille, fr.s.on-fete-l-anniversaire-de-ma-grand-mere]}
+      - {id: fr.l30.u1.k3, kind: listening}
+      - {id: fr.l30.u1.k4, kind: checkpoint}
+  - id: fr.l30.u2
+    grammar: [fr.g.consequence]
+    lessons:
+      - {id: fr.l30.u2.k1, kind: learn, vocab: [fr.v.donc, fr.v.c-est-pourquoi, fr.v.le-jour-ferie],
+         sentences: [fr.s.c-est-un-jour-ferie-donc-les-magasins-sont-fermes, fr.s.il-neigeait-c-est-pourquoi-on-est-restes-a-la-maison]}
+      - {id: fr.l30.u2.k2, kind: learn, vocab: [fr.v.le-feu-d-artifice, fr.v.national, fr.v.le-defile],
+         sentences: [fr.s.le-quatorze-juillet-c-est-la-fete-nationale, fr.s.on-regarde-le-feu-d-artifice-le-soir, fr.s.il-y-a-un-grand-defile-a-paris]}
+      - {id: fr.l30.u2.k3, kind: speaking, sentences: [fr.s.il-neigeait-c-est-pourquoi-on-est-restes-a-la-maison, fr.s.c-est-un-jour-ferie-donc-les-magasins-sont-fermes, fr.s.le-quatorze-juillet-c-est-la-fete-nationale, fr.s.comme-il-faisait-beau-on-a-mange-dehors]}
+      - {id: fr.l30.u2.k4, kind: checkpoint}
+  - id: fr.l30.u3
+    grammar: [fr.g.purpose]
+    lessons:
+      - {id: fr.l30.u3.k1, kind: learn, vocab: [fr.v.afin-de, fr.v.decorer, fr.v.le-sapin],
+         sentences: [fr.s.on-decore-le-sapin-ensemble, fr.s.on-se-reunit-afin-de-feter-la-nouvelle-annee]}
+      - {id: fr.l30.u3.k2, kind: learn, vocab: [fr.v.afin-que, fr.v.le-souvenir, fr.v.offrir],
+         sentences: [fr.s.j-ai-pris-des-photos-afin-que-tout-le-monde-ait-un-souvenir, fr.s.qu-est-ce-que-tu-vas-lui-offrir, fr.s.je-lui-ai-offert-des-fleurs]}
+      - {id: fr.l30.u3.k3, kind: review}
+      - {id: fr.l30.u3.k4, kind: checkpoint}
+  - id: fr.l30.u4
+    grammar: [fr.g.tout]
+    lessons:
+      - {id: fr.l30.u4.k1, kind: learn, vocab: [fr.v.tous, fr.v.toute, fr.v.toutes],
+         sentences: [fr.s.tous-mes-amis-sont-venus, fr.s.toute-la-famille-etait-la, fr.s.toutes-les-boutiques-etaient-decorees]}
+      - {id: fr.l30.u4.k2, kind: learn, vocab: [fr.v.partout, fr.v.le-repas, fr.v.la-bougie],
+         sentences: [fr.s.il-y-avait-des-bougies-partout, fr.s.le-repas-a-dure-tout-l-apres-midi, fr.s.merci-a-tous-d-etre-venus]}
+      - {id: fr.l30.u4.k3, kind: speaking, sentences: [fr.s.j-ai-pris-des-photos-afin-que-tout-le-monde-ait-un-souvenir, fr.s.on-se-reunit-afin-de-feter-la-nouvelle-annee, fr.s.toutes-les-boutiques-etaient-decorees, fr.s.le-repas-a-dure-tout-l-apres-midi]}
+      - {id: fr.l30.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

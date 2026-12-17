@@ -1,0 +1,24 @@
+# Level 36: Tomorrow's world. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.des-2", text: "dès", ipa: "dɛ", review: "draft_ai"}
+- {id: "fr.w.artificielle", text: "artificielle", ipa: "aʁ.ti.fi.sjɛl", of: "artificiel", review: "draft_ai"}
+- {id: "fr.w.l-intelligence", text: "l'intelligence", ipa: "lɛ̃.te.li.ʒɑ̃s", review: "draft_ai"}
+- {id: "fr.w.auras", text: "auras", ipa: "ɔ.ʁa", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.certains", text: "certains", ipa: "sɛʁ.tɛ̃", of: "certain", review: "draft_ai"}
+- {id: "fr.w.deconnecte", text: "déconnecte", ipa: "de.kɔ.nɛkt", of: "se déconnecter", review: "draft_ai"}
+- {id: "fr.w.decouvert", text: "découvert", ipa: "de.ku.vɛʁ", of: "découvrir", review: "draft_ai"}
+- {id: "fr.w.decouverte", text: "découverte", ipa: "de.ku.vɛʁt", review: "draft_ai"}
+- {id: "fr.w.disparaisse", text: "disparaisse", ipa: "dis.pa.ʁɛs", of: "disparaître", review: "draft_ai"}
+- {id: "fr.w.fascine", text: "fascine", ipa: "fa.sin", of: "fasciner", review: "draft_ai"}
+- {id: "fr.w.installee", text: "installée", ipa: "ɛ̃s.ta.le", of: "installer", review: "draft_ai"}
+- {id: "fr.w.jeunes", text: "jeunes", ipa: "ʒœn", of: "jeune", review: "draft_ai"}
+- {id: "fr.w.lisent", text: "lisent", ipa: "liz", of: "lire", review: "draft_ai"}
+- {id: "fr.w.m-inquiete", text: "m'inquiète", ipa: "mɛ̃.kjɛt", of: "me + inquiéter", review: "draft_ai"}
+- {id: "fr.w.personnelles", text: "personnelles", ipa: "pɛʁ.sɔ.nɛl", of: "personnel", review: "draft_ai"}
+- {id: "fr.w.pleuve", text: "pleuve", ipa: "plœv", of: "pleuvoir", review: "draft_ai"}
+- {id: "fr.w.pourras", text: "pourras", ipa: "pu.ʁa", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.protegez", text: "protégez", ipa: "pʁɔ.te.ʒe", of: "protéger", review: "draft_ai"}
+- {id: "fr.w.qu-ils", text: "qu'ils", ipa: "kil", of: "que + ils", review: "draft_ai"}
+- {id: "fr.w.t-aide", text: "t'aide", ipa: "tɛd", of: "te + aider", review: "draft_ai"}
+- {id: "fr.w.termine", text: "terminé", ipa: "tɛʁ.mi.ne", of: "terminer", review: "draft_ai"}
+- {id: "fr.w.vaccin", text: "vaccin", ipa: "vak.sɛ̃", of: "le vaccin", review: "draft_ai"}
+- {id: "fr.w.viendra", text: "viendra", ipa: "vjɛ̃.dʁa", of: "venir", review: "draft_ai"}

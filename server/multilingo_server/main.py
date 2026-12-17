@@ -40,9 +40,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"],
                            allow_headers=["Authorization", "Content-Type"])
 
-    from .api import ai, auth, content, profiles, sync
+    from .api import ai, auth, content, leaderboard, profiles, sync
 
-    for r in (auth.router, profiles.router, sync.router, content.router, ai.router):
+    for r in (auth.router, profiles.router, sync.router, leaderboard.router, content.router, ai.router):
         app.include_router(r)
 
     @app.get("/health", tags=["health"])

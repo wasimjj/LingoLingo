@@ -1,0 +1,18 @@
+# English meanings for Level 25's small words. Drafted by AI: not yet reviewed.
+fr.w.augmenter: {gloss: ["to go up", "to increase", "to rise"]}
+fr.w.blesses: {gloss: ["injured people", "injured"]}
+fr.w.continue: {gloss: ["continues", "goes on"]}
+fr.w.demande: {gloss: ["ask", "asks"], note: "je me demande = I wonder"}
+fr.w.demande-2: {gloss: ["asked"]}
+fr.w.enfui: {gloss: ["run away", "escaped"], note: "il s'était enfui = he had run away"}
+fr.w.n-avait: {gloss: ["had not"]}
+fr.w.n-es: {gloss: ["are not"], note: "tu n'es pas venu = you didn't come"}
+fr.w.parait: {gloss: ["seems"], note: "il paraît que = apparently"}
+fr.w.partage: {gloss: ["shared"]}
+fr.w.qu-une: {gloss: ["only one", "only a"], note: "ce n'est qu'une rumeur = it's only a rumour"}
+fr.w.reseaux: {gloss: ["networks"]}
+fr.w.sociaux: {gloss: ["social"]}
+fr.w.s-etait: {gloss: ["had", "was"], note: "il s'était enfui = he had run away"}
+fr.w.sait: {gloss: ["knows"]}
+fr.w.veut: {gloss: ["wants"]}
+fr.w.vont: {gloss: ["go", "are going"], note: "ils vont augmenter = they're going to go up"}

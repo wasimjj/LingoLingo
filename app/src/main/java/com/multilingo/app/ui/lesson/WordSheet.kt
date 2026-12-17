@@ -29,6 +29,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.ui.AppViewModel
@@ -52,10 +53,13 @@ fun TapWords(vm: AppViewModel, text: String, style: TextStyle, modifier: Modifie
     val dots = LocalSoft.current.muted
     val pressed = LocalSoft.current.inset
     val spans = remember(text, vm.words) { vm.words?.spans(text).orEmpty() }
-    val shown = remember(text, spans, pressed) {
+    val lang = vm.active?.target
+    val shown = remember(text, spans, pressed, lang) {
         val links = TextLinkStyles(pressedStyle = SpanStyle(background = pressed))
         buildAnnotatedString {
             append(text)
+            // TalkBack reads the text in this language's voice, not the phone's (French read with English sounds otherwise).
+            lang?.let { addStyle(SpanStyle(localeList = LocaleList(it)), 0, text.length) }
             spans.forEach { s -> addLink(LinkAnnotation.Clickable(text.substring(s.start, s.end), links) { vm.word = s.info }, s.start, s.end) }
         }
     }
@@ -99,7 +103,7 @@ fun WordSheet(vm: AppViewModel) {
             }
             if (vm.canSay(say)) SoftRow {
                 SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.action_play_item, say), { vm.speak(say) }, size = 56.dp, filled = true)
-                QuietButton(stringResource(R.string.vocab_normal_speed), { vm.speak(say, normal = true) }, Modifier.weight(1f))
+                QuietButton(stringResource(R.string.vocab_slower), { vm.speak(say, slow = true) }, Modifier.weight(1f))
                 Narrator(vm, say, 40.dp)
             } else Text(stringResource(R.string.ex_no_audio), style = SoftType.small, color = c.danger)
             if (w.draft) Muted(stringResource(R.string.word_draft))
