@@ -46,7 +46,7 @@ Each level follows the Level 1–20 pattern: 4 units. Each unit has 2 learn less
 | Android unit tests | 266 of 266 pass (forced rerun, all 4 stages) |
 | Word meanings | 0 words and 0 answer tiles without a meaning (WordLookupTest, and the new quick script `tools/content/lookup_check.py`) |
 | Audio | 1,572 new clips for Levels 21–40 (a147d11), recorded locally for free. 4,655 clips in the app. About 49 short texts (mostly one-syllable tiles) keep failing the automatic check and use the phone's own voice. Human-checked: 0 |
-| Phone (QA app) | Not done yet for Levels 21–40 |
+| Phone (QA app) | Level 21 lesson 1 and Level 40 lesson 1 played to the end; 3 problems found and fixed (353b3a5), see below |
 | Native review | Not done (needs a native French speaker) |
 
 ## New tools
@@ -57,8 +57,23 @@ Each level follows the Level 1–20 pattern: 4 units. Each unit has 2 learn less
 ## Not done yet (my next steps unless you say otherwise)
 
 1. A quick listen check of the new clips.
-2. A phone pass on the QA app, Levels 21–40.
+2. More of Levels 21–40 on the phone (listening, speaking, checkpoints, level test).
 3. Kami News episodes and conversations for Levels 21–40. These levels have none yet.
+
+## Phone check (2026-12-17, QA app on the Doogee N55 Pro)
+
+QA data was backed up first and restored afterwards (database checksum identical). The real app was not touched.
+
+| Check | Result |
+|---|---|
+| Home after Levels 1–20 | Opens on "Level 21 · Telling a story", with unit and lesson titles |
+| Level 21, lesson 1 (B1.2) | 13 of 13 steps: word choice, tile sentences, typed translation, listening, fill in the blank, pairs. Recorded clips play (not the phone voice) |
+| Level 40, lesson 1 (B2.2) | 12 steps, two wrong on purpose. Subjunctive sentence built from tiles; retry of a missed question works |
+| Lesson end screen | As you asked: XP, streak dots, accuracy, Continue. With mistakes, only a "See 2 mistakes" link; no practice button |
+| Typed answers | **Fixed:** "It is obvious that the situation has changed" was marked wrong because the answer leaves out "that". A "that" after another word is now optional. A "that" at the start ("That proves…") is still required |
+| Grammar tables | **Fixed:** tables were wrapped monospace text and hard to read. They now show as columns with a bold header |
+| Speed (release build) | **Fixed:** with 640 lessons, Home spent about 1 s working out lesson states (debug build). Now Home ↔ Learn: median frame 10 ms, 99th percentile 29 ms, the same as with 20 levels. App start 0.3 s |
+| Long sentences | 9-word sentences fit, but the spare tiles below need a scroll ("Show more"). Usable; worth a closer look if B2 sentences feel crowded |
 
 ## Questions for you
 
