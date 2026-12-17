@@ -1,0 +1,5 @@
+# Level 25: In the news. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.plus-que-parfait", cefr: "B1.2", examples: ["fr.s.j-avais-lu-la-nouvelle-dans-le-journal", "fr.s.l-accident-avait-eu-lieu-la-veille", "fr.s.quand-je-suis-arrive-le-film-avait-deja-commence"]}
+- {id: "fr.g.indirect-questions", cefr: "B1.2", examples: ["fr.s.je-me-demande-si-c-est-vrai", "fr.s.il-veut-savoir-pourquoi-tu-n-es-pas-venu", "fr.s.je-ne-sais-pas-ou-il-habite"]}
+- {id: "fr.g.sources", cefr: "B1.2", examples: ["fr.s.selon-la-radio-la-greve-continue-demain", "fr.s.d-apres-le-journal-il-y-a-eu-trois-blesses", "fr.s.il-parait-que-le-musee-va-fermer"]}
+- {id: "fr.g.checking-facts", cefr: "B1.2", examples: ["fr.s.elle-a-partage-la-video-sur-les-reseaux-sociaux", "fr.s.tout-le-monde-a-vu-cette-video", "fr.s.il-faut-toujours-verifier-la-source"]}

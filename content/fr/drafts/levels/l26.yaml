@@ -1,0 +1,179 @@
+# Level 26 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 26
+cefr: B1.2
+stage: 3
+title: Our planet
+description: Say what must be done for the environment with il faut que and the subjunctive.
+goals:
+  - Say what someone must do with il faut que + subjunctive
+  - Say what is important or necessary for the planet
+  - Suggest small changes in everyday life
+units:
+  - title: You have to recycle
+    description: il faut que + subjunctive of regular verbs.
+    tip: 'Subjunctive of most verbs = ils form of the present without -ent, + -e, -es, -e, -ions, -iez, -ent: ils trient → que je trie.'
+    goals: [Say what someone has to do, Talk about rubbish and recycling]
+    grammar:
+      id: fr.g.subjunctive-il-faut-que
+      title: "il faut que + subjunctive"
+      summary: Il faut que tu recycles. Il faut qu'on trie les déchets.
+      body: |
+        **il faut** + verb = one must (in general). **il faut que** + person + **subjunctive** = this person must:
+
+        - *Il faut **recycler**.* — We must recycle (in general).
+        - *Il faut que tu **recycles** le plastique.* — You must recycle the plastic.
+
+        Form: take the *ils* form of the present, drop **-ent**, add **-e, -es, -e, -ions, -iez, -ent**:
+        *ils partent* → *que je **parte**, que tu **partes**, qu'on **parte**, que vous **partiez***.
+    lessons:
+      - title: Recycling
+        vocab:
+          - [l'environnement, noun, lɑ̃.vi.ʁɔn.mɑ̃, l'en-vi-ronne-ment, "🌍", [the environment], lahn-vee-ron-MAHN, {g: m}]
+          - [recycler, verb, ʁə.si.kle, re-cy-cler, "♻️", [to recycle], ruh-see-KLAY]
+          - [le plastique, noun, lə.plas.tik, le-plas-tique, "🧴", [plastic], luh plas-TEEK, {g: m}]
+        sentences:
+          - ["Il faut que tu recycles le plastique.", "You have to recycle the plastic.", []]
+          - ["Il faut protéger l'environnement.", "We must protect the environment.", []]
+          - ["Il faut que je parte maintenant.", "I have to leave now.", []]
+      - title: Sorting the rubbish
+        vocab:
+          - [trier, verb, tʁi.je, tri-er, "🗂️", [to sort], tree-YAY]
+          - [le déchet, noun, lə.de.ʃɛ, le-dé-chet, "🗑️", [waste, rubbish], luh day-SHEH, {g: m, pl: les déchets}]
+          - [éteindre, verb, e.tɛ̃dʁ, é-teindre, "🔌", [to switch off, to turn off], ay-TANDR, {ex: éteignes}]
+          - [la lumière, noun, la.ly.mjɛʁ, la-lu-mière, "💡", [the light], la lew-MYAIR, {g: f}]
+        sentences:
+          - ["Il faut qu'on trie les déchets.", "We have to sort the rubbish.", ["We need to sort our waste."]]
+          - ["Il faut que tu éteignes la lumière.", "You have to switch off the light.", []]
+          - ["Il faut que vous mangiez moins de viande.", "You have to eat less meat.", []]
+    third: "Listen: what must we do?"
+  - title: The city must be cleaner
+    description: Irregular subjunctives soit, ait, fasse, aille.
+    tip: 'Four common verbs are irregular: être → que je sois, avoir → que j''aie, faire → que je fasse, aller → que j''aille.'
+    goals: [Say how things must be, Talk about pollution and the climate]
+    grammar:
+      id: fr.g.subjunctive-irregular
+      title: "Irregular subjunctives"
+      summary: Il faut que la ville soit propre. Il faut qu'on fasse attention.
+      body: |
+        | | être | avoir | faire | aller |
+        |---|---|---|---|---|
+        | que je / j' | sois | aie | fasse | aille |
+        | qu'il / qu'on | **soit** | **ait** | **fasse** | **aille** |
+        | que nous | soyons | **ayons** | fassions | allions |
+
+        *Il faut que la ville **soit** plus propre.* *Il faut que nous **ayons** moins de voitures.*
+    lessons:
+      - title: A cleaner city
+        vocab:
+          - [la planète, noun, la.pla.nɛt, la-pla-nète, "🌍", [the planet], la pla-NET, {g: f}]
+          - [la pollution, noun, la.pɔ.ly.sjɔ̃, la-po-llu-tion, "🏭", [pollution], la po-lew-SYOHN, {g: f}]
+          - [propre, adjective, pʁɔpʁ, propre, "✨", [clean, own], PROPR]
+        sentences:
+          - ["Il faut que la ville soit plus propre.", "The city has to be cleaner.", []]
+          - ["Il faut qu'on fasse attention à la planète.", "We have to take care of the planet.", []]
+          - ["La pollution est un vrai problème.", "Pollution is a real problem.", []]
+      - title: The climate
+        vocab:
+          - [le climat, noun, lə.kli.ma, le-cli-mat, "🌡️", [the climate], luh klee-MA, {g: m}]
+          - [le réchauffement, noun, lə.ʁe.ʃof.mɑ̃, le-ré-chauffe-ment, "🔥", [warming], luh ray-shohf-MAHN, {g: m}]
+          - [en commun, expression, ɑ̃.kɔ.mœ̃, en-co-mmun, "🚌", [in common, public], ahn ko-MUHN, {note: "les transports en commun = public transport"}]
+        sentences:
+          - ["Il faut que nous ayons moins de voitures.", "We need to have fewer cars.", []]
+          - ["Il faut qu'il aille au travail en transports en commun.", "He has to go to work by public transport.", []]
+          - ["Le réchauffement du climat nous concerne tous.", "Climate warming affects all of us.", ["Global warming concerns us all."]]
+    third: What must change?
+  - title: It's important that…
+    description: Other expressions with the subjunctive, and pour que.
+    tip: 'Same person in both parts? Use de / pour + infinitive: Il est important de protéger… Different people? que + subjunctive.'
+    goals: [Say what is important or necessary, Say why you do something with pour que]
+    grammar:
+      id: fr.g.subjunctive-expressions
+      title: "It's important that… so that…"
+      summary: Il est nécessaire que chacun fasse un effort. Je t'explique pour que tu comprennes.
+      body: |
+        These are followed by **que + subjunctive**:
+
+        - **il est important que** … / **il est nécessaire que** …
+        - **pour que** … (so that): *Je t'explique **pour que** tu **comprennes**.*
+
+        When there is no particular person, use the infinitive: *Il est important **de** protéger la nature.*
+    lessons:
+      - title: It's necessary
+        vocab:
+          - [important, adjective, ɛ̃.pɔʁ.tɑ̃, im-por-tant, "❗", [important], an-por-TAHN, {fem: importante, fem_ipa: ɛ̃.pɔʁ.tɑ̃t}]
+          - [nécessaire, adjective, ne.se.sɛʁ, né-ce-ssaire, "✔️", [necessary], nay-seh-SAIR]
+          - [protéger, verb, pʁɔ.te.ʒe, pro-té-ger, "🛡️", [to protect], pro-tay-ZHAY]
+        sentences:
+          - ["Il est important de protéger la nature.", "It's important to protect nature.", []]
+          - ["Il est nécessaire que chacun fasse un effort.", "Everyone needs to make an effort.", ["It is necessary for everyone to make an effort."]]
+      - title: So that…
+        vocab:
+          - [pour que, conjunction, puʁ.kə, pour-que, "🎯", [so that], poor KUH]
+          - [la nature, noun, la.na.tyʁ, la-na-ture, "🌳", [nature], la na-TEWR, {g: f}]
+          - [l'énergie, noun, le.nɛʁ.ʒi, l'é-ner-gie, "⚡", [energy], lay-nair-ZHEE, {g: f}]
+        sentences:
+          - ["Je t'explique pour que tu comprennes.", "I'm explaining so that you understand.", []]
+          - ["On éteint tout pour économiser de l'énergie.", "We switch everything off to save energy.", []]
+          - ["La nature doit être protégée.", "Nature must be protected.", []]
+    third: Review
+  - title: Small changes
+    description: Everyday habits for the planet.
+    tip: 'Ce serait bien que + subjunctive = it would be nice if… Arrête de + verb = stop doing…'
+    goals: [Suggest a small change, Ask someone to stop wasting]
+    grammar:
+      id: fr.g.ce-serait-bien-que
+      title: "Suggesting: ce serait bien que…"
+      summary: Ce serait bien qu'on plante des arbres.
+      body: |
+        - **Ce serait bien que** + subjunctive: *Ce serait bien que tu **viennes** avec nous.*
+        - **Arrête de** + verb: *Arrête de gaspiller l'eau !*
+        - **On peut** + verb: *On peut économiser de l'énergie facilement.*
+
+        *viennes* is the subjunctive of *venir*: que je vienne, que tu viennes, que nous venions.
+    lessons:
+      - title: Don't waste it
+        vocab:
+          - [gaspiller, verb, gas.pi.je, gas-pi-ller, "🚰", [to waste], gas-pee-YAY]
+          - [économiser, verb, e.kɔ.nɔ.mi.ze, é-co-no-mi-ser, "💰", [to save], ay-ko-no-mee-ZAY]
+          - [réduire, verb, ʁe.dɥiʁ, ré-duire, "📉", [to reduce, to cut down], ray-DWEER]
+        sentences:
+          - ["Arrête de gaspiller l'eau !", "Stop wasting water!", []]
+          - ["On peut économiser de l'énergie facilement.", "We can save energy easily.", []]
+          - ["Il faut réduire nos déchets.", "We need to reduce our waste.", []]
+      - title: Let's plant trees
+        vocab:
+          - [ce serait bien, expression, sə.sə.ʁɛ.bjɛ̃, ce-se-rait-bien, "🙂", [it would be good, it would be nice], suh suh-reh BYAN]
+          - [le jardin, noun, lə.ʒaʁ.dɛ̃, le-jar-din, "🏡", [the garden], luh zhar-DAN, {g: m, pl: les jardins}]
+          - [planter, verb, plɑ̃.te, plan-ter, "🌱", [to plant], plahn-TAY]
+        sentences:
+          - ["Ce serait bien qu'on plante des arbres dans le quartier.", "It would be nice to plant trees in the neighbourhood.", []]
+          - ["On a un petit jardin derrière la maison.", "We have a small garden behind the house.", []]
+          - ["Ce serait bien que tu viennes avec nous.", "It would be nice if you came with us.", []]
+    third: Make a suggestion
+glossary:
+  - [arrête, a.ʁɛt, arrêter, ["stop!"], "Arrête de… ! = Stop…!"]
+  - [aille, aj, aller, [go], "qu'il aille = that he go (subjunctive)"]
+  - [arbres, aʁbʁ, l'arbre, [trees]]
+  - [attention, a.tɑ̃.sjɔ̃, "", [attention, care], "faire attention à = to be careful with, to look after"]
+  - [ayons, ɛ.jɔ̃, avoir, [have], "que nous ayons (subjunctive)"]
+  - [commun, kɔ.mœ̃, "", [common, shared], "en commun = in common, public"]
+  - [comprennes, kɔ̃.pʁɛn, comprendre, [understand], "que tu comprennes (subjunctive)"]
+  - [concerne, kɔ̃.sɛʁn, concerner, [concerns, affects]]
+  - [derrière, dɛ.ʁjɛʁ, "", [behind]]
+  - [doit, dwa, devoir, [must, has to]]
+  - [effort, e.fɔʁ, "", [effort]]
+  - [t'explique, tɛks.plik, te + expliquer, ["I explain to you"]]
+  - [facilement, fa.sil.mɑ̃, facile, [easily]]
+  - [fasse, fas, faire, [do, make], "qu'on fasse (subjunctive)"]
+  - [mangiez, mɑ̃.ʒje, manger, [eat], "que vous mangiez (subjunctive)"]
+  - [nos, "no", notre, [our]]
+  - [parte, paʁt, partir, [leave], "que je parte (subjunctive)"]
+  - [plante, plɑ̃t, planter, [plant]]
+  - [protégée, pʁɔ.te.ʒe, protéger, [protected]]
+  - ["qu'on", kɔ̃, que + on, [that we, that people]]
+  - [recycles, ʁə.sikl, recycler, [recycle], "que tu recycles (subjunctive)"]
+  - [soit, swa, être, [be], "qu'elle soit (subjunctive)"]
+  - [trie, tʁi, trier, [sort]]
+  - [viennes, vjɛn, venir, [come], "que tu viennes (subjunctive)"]
+  - [éteignes, e.tɛɲ, éteindre, [switch off], "que tu éteignes (subjunctive)"]
+  - [éteint, e.tɛ̃, éteindre, [switches off, switched off]]

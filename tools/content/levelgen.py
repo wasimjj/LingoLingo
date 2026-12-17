@@ -51,19 +51,20 @@ def contains(sentence: str, form: str) -> bool:
     return bool(f) and any(s[i:i + len(f)] == f for i in range(len(s) - len(f) + 1))
 
 
-def existing_ids() -> dict[str, str]:
-    """Every vocab / sentence / word id of Levels 1–20 and the newsroom, to catch clashes with earlier content."""
+def existing_ids(n: int) -> dict[str, str]:
+    """Every vocab / sentence / word / grammar id outside level [n]'s own files, to catch clashes with other content."""
     out = {}
     for d in ("vocab", "sentences", "words", "grammar"):
         for f in (FR / d).glob("*.yaml"):
-            if re.fullmatch(r"l(2[1-9]|3\d|40)|[ab][12]-l(2[1-9]|3\d|40)", f.stem):
+            if f.stem in (f"l{n}", f"b1-l{n}", f"b2-l{n}"):
                 continue
             for e in yaml.safe_load(f.read_text(encoding="utf-8")) or []:
                 out[e["id"]] = f.name
     return out
 
 
-def build(n: int, known: dict[str, str]) -> None:
+def build(n: int) -> None:
+    known = existing_ids(n)
     spec = yaml.safe_load((FR / "drafts" / "levels" / f"l{n}.yaml").read_text(encoding="utf-8"))
     lid = f"fr.l{n:02d}"
     band = spec["cefr"][:2].lower()
@@ -144,14 +145,15 @@ def build(n: int, known: dict[str, str]) -> None:
     for w in spec.get("glossary") or []:
         text, ipa, of, gloss = w[:4]
         wid = "fr.w." + slug(text)
-        wid = next(f"{wid}-{i}" for i in range(2, 9) if f"{wid}-{i}" not in known) if wid in known else wid  # commencé vs commence
+        if wid in known or wid in seen:  # commencé vs commence
+            wid = next(f"{wid}-{i}" for i in range(2, 9) if f"{wid}-{i}" not in known and f"{wid}-{i}" not in seen)
         new_id(wid, text)
         words.append(f"- {flow({'id': wid, 'text': text, 'ipa': ipa, 'of': of or None, 'review': 'draft_ai'})}")
         wov.append(f"{wid}: {flow({'gloss': gloss, 'note': w[4] if len(w) > 4 else None})}")
 
     for path in [v for u in spec["units"] for les in u["lessons"] for v in les["vocab"]] + (spec.get("glossary") or []):
         gl = path[5] if len(path) > 6 else path[3]
-        if not all(isinstance(x, str) for x in gl):
+        if not all(isinstance(x, str) for x in gl) or not isinstance(path[1 if len(path) <= 6 else 2], str):
             errs.append(f"'{path[0]}': a gloss is not text (quote yes / no / on / off): {gl}")
     if errs:
         sys.exit(f"Level {n}:\n  " + "\n  ".join(errs))
@@ -176,6 +178,5 @@ def build(n: int, known: dict[str, str]) -> None:
 
 
 if __name__ == "__main__":
-    known = existing_ids()
     for a in sys.argv[1:]:
-        build(int(a), known)
+        build(int(a))

@@ -1,0 +1,142 @@
+# English overlay for level 26. Drafted by AI: not yet reviewed.
+fr.l26:
+  title: "Our planet"
+  description: "Say what must be done for the environment with il faut que and the subjunctive."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what someone must do with il faut que + subjunctive"}
+    - {id: g2, review: draft_ai, text: "Say what is important or necessary for the planet"}
+    - {id: g3, review: draft_ai, text: "Suggest small changes in everyday life"}
+fr.l26.u1:
+  title: "You have to recycle"
+  description: "il faut que + subjunctive of regular verbs."
+  tip: "Subjunctive of most verbs = ils form of the present without -ent, + -e, -es, -e, -ions, -iez, -ent: ils trient → que je trie."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what someone has to do"}
+    - {id: g2, review: draft_ai, text: "Talk about rubbish and recycling"}
+fr.l26.u1.k1: {title: "Recycling"}
+fr.l26.u1.k2: {title: "Sorting the rubbish"}
+fr.l26.u1.k3: {title: "Listen: what must we do?"}
+fr.l26.u1.k4: {title: "Checkpoint"}
+fr.l26.u2:
+  title: "The city must be cleaner"
+  description: "Irregular subjunctives soit, ait, fasse, aille."
+  tip: "Four common verbs are irregular: être → que je sois, avoir → que j'aie, faire → que je fasse, aller → que j'aille."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how things must be"}
+    - {id: g2, review: draft_ai, text: "Talk about pollution and the climate"}
+fr.l26.u2.k1: {title: "A cleaner city"}
+fr.l26.u2.k2: {title: "The climate"}
+fr.l26.u2.k3: {title: "What must change?"}
+fr.l26.u2.k4: {title: "Checkpoint"}
+fr.l26.u3:
+  title: "It's important that…"
+  description: "Other expressions with the subjunctive, and pour que."
+  tip: "Same person in both parts? Use de / pour + infinitive: Il est important de protéger… Different people? que + subjunctive."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what is important or necessary"}
+    - {id: g2, review: draft_ai, text: "Say why you do something with pour que"}
+fr.l26.u3.k1: {title: "It's necessary"}
+fr.l26.u3.k2: {title: "So that…"}
+fr.l26.u3.k3: {title: "Review"}
+fr.l26.u3.k4: {title: "Checkpoint"}
+fr.l26.u4:
+  title: "Small changes"
+  description: "Everyday habits for the planet."
+  tip: "Ce serait bien que + subjunctive = it would be nice if… Arrête de + verb = stop doing…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Suggest a small change"}
+    - {id: g2, review: draft_ai, text: "Ask someone to stop wasting"}
+fr.l26.u4.k1: {title: "Don't waste it"}
+fr.l26.u4.k2: {title: "Let's plant trees"}
+fr.l26.u4.k3: {title: "Make a suggestion"}
+fr.l26.u4.k4: {title: "Checkpoint"}
+
+fr.s.il-faut-que-tu-recycles-le-plastique: {tr: "You have to recycle the plastic."}
+fr.s.il-faut-proteger-l-environnement: {tr: "We must protect the environment."}
+fr.s.il-faut-que-je-parte-maintenant: {tr: "I have to leave now."}
+fr.s.il-faut-qu-on-trie-les-dechets: {tr: "We have to sort the rubbish.", alt: ["We need to sort our waste."]}
+fr.s.il-faut-que-tu-eteignes-la-lumiere: {tr: "You have to switch off the light."}
+fr.s.il-faut-que-vous-mangiez-moins-de-viande: {tr: "You have to eat less meat."}
+fr.s.il-faut-que-la-ville-soit-plus-propre: {tr: "The city has to be cleaner."}
+fr.s.il-faut-qu-on-fasse-attention-a-la-planete: {tr: "We have to take care of the planet."}
+fr.s.la-pollution-est-un-vrai-probleme: {tr: "Pollution is a real problem."}
+fr.s.il-faut-que-nous-ayons-moins-de-voitures: {tr: "We need to have fewer cars."}
+fr.s.il-faut-qu-il-aille-au-travail-en-transports-en-commun: {tr: "He has to go to work by public transport."}
+fr.s.le-rechauffement-du-climat-nous-concerne-tous: {tr: "Climate warming affects all of us.", alt: ["Global warming concerns us all."]}
+fr.s.il-est-important-de-proteger-la-nature: {tr: "It's important to protect nature."}
+fr.s.il-est-necessaire-que-chacun-fasse-un-effort: {tr: "Everyone needs to make an effort.", alt: ["It is necessary for everyone to make an effort."]}
+fr.s.je-t-explique-pour-que-tu-comprennes: {tr: "I'm explaining so that you understand."}
+fr.s.on-eteint-tout-pour-economiser-de-l-energie: {tr: "We switch everything off to save energy."}
+fr.s.la-nature-doit-etre-protegee: {tr: "Nature must be protected."}
+fr.s.arrete-de-gaspiller-l-eau: {tr: "Stop wasting water!"}
+fr.s.on-peut-economiser-de-l-energie-facilement: {tr: "We can save energy easily."}
+fr.s.il-faut-reduire-nos-dechets: {tr: "We need to reduce our waste."}
+fr.s.ce-serait-bien-qu-on-plante-des-arbres-dans-le-quartier: {tr: "It would be nice to plant trees in the neighbourhood."}
+fr.s.on-a-un-petit-jardin-derriere-la-maison: {tr: "We have a small garden behind the house."}
+fr.s.ce-serait-bien-que-tu-viennes-avec-nous: {tr: "It would be nice if you came with us."}
+fr.g.subjunctive-il-faut-que:
+  title: "il faut que + subjunctive"
+  summary: "Il faut que tu recycles. Il faut qu'on trie les déchets."
+  body: |
+    **il faut** + verb = one must (in general). **il faut que** + person + **subjunctive** = this person must:
+
+    - *Il faut **recycler**.* — We must recycle (in general).
+    - *Il faut que tu **recycles** le plastique.* — You must recycle the plastic.
+
+    Form: take the *ils* form of the present, drop **-ent**, add **-e, -es, -e, -ions, -iez, -ent**:
+    *ils partent* → *que je **parte**, que tu **partes**, qu'on **parte**, que vous **partiez***.
+fr.v.l-environnement: {gloss: ["the environment"]}
+fr.v.recycler: {gloss: ["to recycle"]}
+fr.v.le-plastique: {gloss: ["plastic"]}
+fr.v.trier: {gloss: ["to sort"]}
+fr.v.le-dechet: {gloss: ["waste", "rubbish"]}
+fr.v.eteindre: {gloss: ["to switch off", "to turn off"]}
+fr.v.la-lumiere: {gloss: ["the light"]}
+fr.g.subjunctive-irregular:
+  title: "Irregular subjunctives"
+  summary: "Il faut que la ville soit propre. Il faut qu'on fasse attention."
+  body: |
+    | | être | avoir | faire | aller |
+    |---|---|---|---|---|
+    | que je / j' | sois | aie | fasse | aille |
+    | qu'il / qu'on | **soit** | **ait** | **fasse** | **aille** |
+    | que nous | soyons | **ayons** | fassions | allions |
+
+    *Il faut que la ville **soit** plus propre.* *Il faut que nous **ayons** moins de voitures.*
+fr.v.la-planete: {gloss: ["the planet"]}
+fr.v.la-pollution: {gloss: ["pollution"]}
+fr.v.propre: {gloss: ["clean", "own"]}
+fr.v.le-climat: {gloss: ["the climate"]}
+fr.v.le-rechauffement: {gloss: ["warming"]}
+fr.v.en-commun: {gloss: ["in common", "public"], note: "les transports en commun = public transport"}
+fr.g.subjunctive-expressions:
+  title: "It's important that… so that…"
+  summary: "Il est nécessaire que chacun fasse un effort. Je t'explique pour que tu comprennes."
+  body: |
+    These are followed by **que + subjunctive**:
+
+    - **il est important que** … / **il est nécessaire que** …
+    - **pour que** … (so that): *Je t'explique **pour que** tu **comprennes**.*
+
+    When there is no particular person, use the infinitive: *Il est important **de** protéger la nature.*
+fr.v.important: {gloss: ["important"]}
+fr.v.necessaire: {gloss: ["necessary"]}
+fr.v.proteger: {gloss: ["to protect"]}
+fr.v.pour-que: {gloss: ["so that"]}
+fr.v.la-nature: {gloss: ["nature"]}
+fr.v.l-energie: {gloss: ["energy"]}
+fr.g.ce-serait-bien-que:
+  title: "Suggesting: ce serait bien que…"
+  summary: "Ce serait bien qu'on plante des arbres."
+  body: |
+    - **Ce serait bien que** + subjunctive: *Ce serait bien que tu **viennes** avec nous.*
+    - **Arrête de** + verb: *Arrête de gaspiller l'eau !*
+    - **On peut** + verb: *On peut économiser de l'énergie facilement.*
+
+    *viennes* is the subjunctive of *venir*: que je vienne, que tu viennes, que nous venions.
+fr.v.gaspiller: {gloss: ["to waste"]}
+fr.v.economiser: {gloss: ["to save"]}
+fr.v.reduire: {gloss: ["to reduce", "to cut down"]}
+fr.v.ce-serait-bien: {gloss: ["it would be good", "it would be nice"]}
+fr.v.le-jardin: {gloss: ["the garden"]}
+fr.v.planter: {gloss: ["to plant"]}

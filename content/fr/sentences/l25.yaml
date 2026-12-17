@@ -1,0 +1,23 @@
+# Level 25: In the news. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.j-avais-lu-la-nouvelle-dans-le-journal", text: "J'avais lu la nouvelle dans le journal."}
+- {id: "fr.s.l-accident-avait-eu-lieu-la-veille", text: "L'accident avait eu lieu la veille."}
+- {id: "fr.s.quand-je-suis-arrive-le-film-avait-deja-commence", text: "Quand je suis arrivé, le film avait déjà commencé.", alt: ["Quand je suis arrivée, le film avait déjà commencé."]}
+- {id: "fr.s.quand-la-police-est-arrivee-le-voleur-s-etait-enfui", text: "Quand la police est arrivée, le voleur s'était enfui."}
+- {id: "fr.s.un-temoin-avait-vu-la-voiture", text: "Un témoin avait vu la voiture."}
+- {id: "fr.s.personne-n-avait-rien-entendu", text: "Personne n'avait rien entendu."}
+- {id: "fr.s.je-me-demande-si-c-est-vrai", text: "Je me demande si c'est vrai."}
+- {id: "fr.s.il-veut-savoir-pourquoi-tu-n-es-pas-venu", text: "Il veut savoir pourquoi tu n'es pas venu."}
+- {id: "fr.s.je-ne-sais-pas-ou-il-habite", text: "Je ne sais pas où il habite."}
+- {id: "fr.s.le-journaliste-a-demande-ce-qui-s-etait-passe", text: "Le journaliste a demandé ce qui s'était passé."}
+- {id: "fr.s.la-police-ne-sait-pas-encore-qui-a-fait-ca", text: "La police ne sait pas encore qui a fait ça."}
+- {id: "fr.s.l-enquete-continue", text: "L'enquête continue."}
+- {id: "fr.s.selon-la-radio-la-greve-continue-demain", text: "Selon la radio, la grève continue demain."}
+- {id: "fr.s.d-apres-le-journal-il-y-a-eu-trois-blesses", text: "D'après le journal, il y a eu trois blessés."}
+- {id: "fr.s.il-parait-que-le-musee-va-fermer", text: "Il paraît que le musée va fermer."}
+- {id: "fr.s.apparemment-ce-n-est-qu-une-rumeur", text: "Apparemment, ce n'est qu'une rumeur."}
+- {id: "fr.s.on-dit-que-les-prix-vont-augmenter", text: "On dit que les prix vont augmenter."}
+- {id: "fr.s.elle-a-partage-la-video-sur-les-reseaux-sociaux", text: "Elle a partagé la vidéo sur les réseaux sociaux."}
+- {id: "fr.s.tout-le-monde-a-vu-cette-video", text: "Tout le monde a vu cette vidéo."}
+- {id: "fr.s.il-faut-toujours-verifier-la-source", text: "Il faut toujours vérifier la source."}
+- {id: "fr.s.c-est-une-fausse-information", text: "C'est une fausse information."}
+- {id: "fr.s.ca-vient-d-ou-cette-histoire", text: "Ça vient d'où, cette histoire ?"}

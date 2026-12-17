@@ -1,0 +1,5 @@
+# Level 26: Our planet. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.subjunctive-il-faut-que", cefr: "B1.2", examples: ["fr.s.il-faut-que-tu-recycles-le-plastique", "fr.s.il-faut-proteger-l-environnement", "fr.s.il-faut-que-je-parte-maintenant"]}
+- {id: "fr.g.subjunctive-irregular", cefr: "B1.2", examples: ["fr.s.il-faut-que-la-ville-soit-plus-propre", "fr.s.il-faut-qu-on-fasse-attention-a-la-planete", "fr.s.la-pollution-est-un-vrai-probleme"]}
+- {id: "fr.g.subjunctive-expressions", cefr: "B1.2", examples: ["fr.s.il-est-important-de-proteger-la-nature", "fr.s.il-est-necessaire-que-chacun-fasse-un-effort", "fr.s.je-t-explique-pour-que-tu-comprennes"]}
+- {id: "fr.g.ce-serait-bien-que", cefr: "B1.2", examples: ["fr.s.arrete-de-gaspiller-l-eau", "fr.s.on-peut-economiser-de-l-energie-facilement", "fr.s.il-faut-reduire-nos-dechets"]}

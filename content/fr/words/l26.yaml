@@ -1,0 +1,27 @@
+# Level 26: Our planet. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.arrete", text: "arrête", ipa: "a.ʁɛt", of: "arrêter", review: "draft_ai"}
+- {id: "fr.w.aille", text: "aille", ipa: "aj", of: "aller", review: "draft_ai"}
+- {id: "fr.w.arbres", text: "arbres", ipa: "aʁbʁ", of: "l'arbre", review: "draft_ai"}
+- {id: "fr.w.attention", text: "attention", ipa: "a.tɑ̃.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.ayons", text: "ayons", ipa: "ɛ.jɔ̃", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.commun", text: "commun", ipa: "kɔ.mœ̃", review: "draft_ai"}
+- {id: "fr.w.comprennes", text: "comprennes", ipa: "kɔ̃.pʁɛn", of: "comprendre", review: "draft_ai"}
+- {id: "fr.w.concerne", text: "concerne", ipa: "kɔ̃.sɛʁn", of: "concerner", review: "draft_ai"}
+- {id: "fr.w.derriere", text: "derrière", ipa: "dɛ.ʁjɛʁ", review: "draft_ai"}
+- {id: "fr.w.doit", text: "doit", ipa: "dwa", of: "devoir", review: "draft_ai"}
+- {id: "fr.w.effort", text: "effort", ipa: "e.fɔʁ", review: "draft_ai"}
+- {id: "fr.w.t-explique", text: "t'explique", ipa: "tɛks.plik", of: "te + expliquer", review: "draft_ai"}
+- {id: "fr.w.facilement", text: "facilement", ipa: "fa.sil.mɑ̃", of: "facile", review: "draft_ai"}
+- {id: "fr.w.fasse", text: "fasse", ipa: "fas", of: "faire", review: "draft_ai"}
+- {id: "fr.w.mangiez", text: "mangiez", ipa: "mɑ̃.ʒje", of: "manger", review: "draft_ai"}
+- {id: "fr.w.nos", text: "nos", ipa: "no", of: "notre", review: "draft_ai"}
+- {id: "fr.w.parte", text: "parte", ipa: "paʁt", of: "partir", review: "draft_ai"}
+- {id: "fr.w.plante", text: "plante", ipa: "plɑ̃t", of: "planter", review: "draft_ai"}
+- {id: "fr.w.protegee", text: "protégée", ipa: "pʁɔ.te.ʒe", of: "protéger", review: "draft_ai"}
+- {id: "fr.w.qu-on", text: "qu'on", ipa: "kɔ̃", of: "que + on", review: "draft_ai"}
+- {id: "fr.w.recycles", text: "recycles", ipa: "ʁə.sikl", of: "recycler", review: "draft_ai"}
+- {id: "fr.w.soit", text: "soit", ipa: "swa", of: "être", review: "draft_ai"}
+- {id: "fr.w.trie", text: "trie", ipa: "tʁi", of: "trier", review: "draft_ai"}
+- {id: "fr.w.viennes", text: "viennes", ipa: "vjɛn", of: "venir", review: "draft_ai"}
+- {id: "fr.w.eteignes", text: "éteignes", ipa: "e.tɛɲ", of: "éteindre", review: "draft_ai"}
+- {id: "fr.w.eteint", text: "éteint", ipa: "e.tɛ̃", of: "éteindre", review: "draft_ai"}

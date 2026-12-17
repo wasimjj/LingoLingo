@@ -982,6 +982,60 @@ entries:
   fr.v.la-commande: {respelling: la ko-MAHND}
   fr.v.toujours-pas: {respelling: too-zhoor PA}
   # end l24
+  # gen l25
+  fr.v.le-journal: {respelling: luh zhoor-NAL}
+  fr.v.l-accident: {respelling: lak-see-DAHN}
+  fr.v.le-lieu: {respelling: luh LYUH}
+  fr.v.la-veille: {respelling: la VAY}
+  fr.v.le-voleur: {respelling: luh vo-LUHR}
+  fr.v.s-enfuir: {respelling: sahn-FWEER}
+  fr.v.le-temoin: {respelling: luh tay-MWAN}
+  fr.v.se-demander: {respelling: suh duh-mahn-DAY}
+  fr.v.pourquoi: {respelling: poor-KWA}
+  fr.v.venir: {respelling: vuh-NEER}
+  fr.v.demander: {respelling: duh-mahn-DAY}
+  fr.v.le-journaliste: {respelling: luh zhoor-na-LEEST}
+  fr.v.l-enquete: {respelling: lahn-KET}
+  fr.v.selon: {respelling: suh-LOHN}
+  fr.v.d-apres: {respelling: da-PREH}
+  fr.v.la-radio: {respelling: la ra-DYOH}
+  fr.v.il-parait-que: {respelling: eel pa-reh KUH}
+  fr.v.apparemment: {respelling: a-pa-ra-MAHN}
+  fr.v.la-rumeur: {respelling: la rew-MUHR}
+  fr.v.les-reseaux-sociaux: {respelling: lay ray-zoh so-SYOH}
+  fr.v.partager: {respelling: par-ta-ZHAY}
+  fr.v.la-video: {respelling: la vee-day-OH}
+  fr.v.verifier: {respelling: vay-ree-FYAY}
+  fr.v.faux: {respelling: FOH}
+  fr.v.la-source: {respelling: la SOORSS}
+  # end l25
+  # gen l26
+  fr.v.l-environnement: {respelling: lahn-vee-ron-MAHN}
+  fr.v.recycler: {respelling: ruh-see-KLAY}
+  fr.v.le-plastique: {respelling: luh plas-TEEK}
+  fr.v.trier: {respelling: tree-YAY}
+  fr.v.le-dechet: {respelling: luh day-SHEH}
+  fr.v.eteindre: {respelling: ay-TANDR}
+  fr.v.la-lumiere: {respelling: la lew-MYAIR}
+  fr.v.la-planete: {respelling: la pla-NET}
+  fr.v.la-pollution: {respelling: la po-lew-SYOHN}
+  fr.v.propre: {respelling: PROPR}
+  fr.v.le-climat: {respelling: luh klee-MA}
+  fr.v.le-rechauffement: {respelling: luh ray-shohf-MAHN}
+  fr.v.en-commun: {respelling: ahn ko-MUHN}
+  fr.v.important: {respelling: an-por-TAHN}
+  fr.v.necessaire: {respelling: nay-seh-SAIR}
+  fr.v.proteger: {respelling: pro-tay-ZHAY}
+  fr.v.pour-que: {respelling: poor KUH}
+  fr.v.la-nature: {respelling: la na-TEWR}
+  fr.v.l-energie: {respelling: lay-nair-ZHEE}
+  fr.v.gaspiller: {respelling: gas-pee-YAY}
+  fr.v.economiser: {respelling: ay-ko-no-mee-ZAY}
+  fr.v.reduire: {respelling: ray-DWEER}
+  fr.v.ce-serait-bien: {respelling: suh suh-reh BYAN}
+  fr.v.le-jardin: {respelling: luh zhar-DAN}
+  fr.v.planter: {respelling: plahn-TAY}
+  # end l26
 
 sounds:
   - id: nasal-an

@@ -1,0 +1,171 @@
+# Level 25 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 25
+cefr: B1.2
+stage: 3
+title: In the news
+description: Tell what had happened before, ask questions indirectly, say where news comes from and check it.
+goals:
+  - Tell a news story with what had happened before (plus-que-parfait)
+  - Ask and report questions inside a sentence
+  - Say where information comes from and whether it is true
+units:
+  - title: It had already happened
+    description: The plus-que-parfait.
+    tip: 'Plus-que-parfait = imparfait of avoir / être + past participle: j''avais lu, il était parti. It is one step further back in the past.'
+    goals: [Say what had happened before something else, Tell a short news story]
+    grammar:
+      id: fr.g.plus-que-parfait
+      title: "Had done: the plus-que-parfait"
+      summary: Quand la police est arrivée, le voleur s'était enfui.
+      body: |
+        Use it for something that happened **before** another past event:
+
+        - *Quand je suis arrivé, le film **avait** déjà **commencé**.*
+        - *Quand la police est arrivée, le voleur **s'était enfui**.*
+
+        Form: **avoir** or **être** in the imparfait + past participle. The same verbs take *être* as in the passé composé:
+        *j'**avais** lu, nous **avions** vu, il **était** parti, elle **s'était** levée*.
+    lessons:
+      - title: In the paper
+        vocab:
+          - [le journal, noun, lə.ʒuʁ.nal, le-jour-nal, "📰", [the newspaper, the news], luh zhoor-NAL, {g: m, pl: les journaux}]
+          - [l'accident, noun, lak.si.dɑ̃, l'ac-ci-dent, "🚗", [the accident], lak-see-DAHN, {g: m, pl: les accidents}]
+          - [le lieu, noun, lə.ljø, le-lieu, "📍", [the place], luh LYUH, {g: m, note: "avoir lieu = to take place"}]
+          - [la veille, noun, la.vɛj, la-veille, "📅", [the day before, the eve], la VAY, {g: f}]
+        sentences:
+          - ["J'avais lu la nouvelle dans le journal.", "I had read the news in the paper.", []]
+          - ["L'accident avait eu lieu la veille.", "The accident had happened the day before.", ["The accident had taken place the day before."]]
+          - ["Quand je suis arrivé, le film avait déjà commencé.", "When I arrived, the film had already started.", [], ["Quand je suis arrivée, le film avait déjà commencé."]]
+      - title: The thief had run away
+        vocab:
+          - [le voleur, noun, lə.vɔ.lœʁ, le-vo-leur, "🦹", [the thief], luh vo-LUHR, {g: m, pl: les voleurs}]
+          - [s'enfuir, verb, sɑ̃.fɥiʁ, s'en-fuir, "🏃", [to run away, to escape], sahn-FWEER, {ex: enfui}]
+          - [le témoin, noun, lə.te.mwɛ̃, le-té-moin, "👀", [the witness], luh tay-MWAN, {g: m, pl: les témoins}]
+        sentences:
+          - ["Quand la police est arrivée, le voleur s'était enfui.", "When the police arrived, the thief had run away.", ["By the time the police arrived, the thief had escaped."]]
+          - ["Un témoin avait vu la voiture.", "A witness had seen the car.", []]
+          - ["Personne n'avait rien entendu.", "Nobody had heard anything.", []]
+    third: "Listen: the news"
+  - title: I wonder if…
+    description: Questions inside a sentence.
+    tip: 'No inversion and no est-ce que inside a sentence: Où habite-t-il ? → Je ne sais pas où il habite.'
+    goals: [Say what you wonder or don't know, Report what someone asked]
+    grammar:
+      id: fr.g.indirect-questions
+      title: "Questions inside a sentence"
+      summary: Je me demande si c'est vrai. Je ne sais pas où il habite.
+      body: |
+        | Direct question | Inside a sentence |
+        |---|---|
+        | *Est-ce que c'est vrai ?* | *Je me demande **si** c'est vrai.* |
+        | *Où est-ce qu'il habite ?* | *Je ne sais pas **où** il habite.* |
+        | *Pourquoi tu n'es pas venu ?* | *Il veut savoir **pourquoi** tu n'es pas venu.* |
+        | *Qu'est-ce qui s'est passé ?* | *Il a demandé **ce qui** s'était passé.* |
+
+        *est-ce que* → **si**, *qu'est-ce que* → **ce que**, *qu'est-ce qui* → **ce qui**.
+    lessons:
+      - title: I wonder
+        vocab:
+          - [se demander, verb, sə.də.mɑ̃.de, se-de-man-der, "🤔", [to wonder], suh duh-mahn-DAY]
+          - [pourquoi, adverb, puʁ.kwa, pour-quoi, "❓", [why], poor-KWA]
+          - [venir, verb, və.niʁ, ve-nir, "🚶", [to come], vuh-NEER]
+        sentences:
+          - ["Je me demande si c'est vrai.", "I wonder if it's true.", []]
+          - ["Il veut savoir pourquoi tu n'es pas venu.", "He wants to know why you didn't come.", []]
+          - ["Je ne sais pas où il habite.", "I don't know where he lives.", []]
+      - title: The journalist asked
+        vocab:
+          - [demander, verb, də.mɑ̃.de, de-man-der, "🙋", [to ask], duh-mahn-DAY]
+          - [le journaliste, noun, lə.ʒuʁ.na.list, le-jour-na-liste, "🎤", [the journalist], luh zhoor-na-LEEST, {g: m, pl: les journalistes}]
+          - [l'enquête, noun, lɑ̃.kɛt, l'en-quête, "🔍", [the investigation, the inquiry], lahn-KET, {g: f}]
+        sentences:
+          - ["Le journaliste a demandé ce qui s'était passé.", "The journalist asked what had happened.", []]
+          - ["La police ne sait pas encore qui a fait ça.", "The police don't know yet who did it.", []]
+          - ["L'enquête continue.", "The investigation is continuing.", ["The investigation goes on."]]
+    third: Ask indirectly
+  - title: According to the radio
+    description: Saying where news comes from.
+    tip: 'selon / d''après + source. Il paraît que… = apparently, I''ve heard that…'
+    goals: [Say where you heard something, Say that something is only a rumour]
+    grammar:
+      id: fr.g.sources
+      title: "According to: selon, d'après, il paraît que"
+      summary: Selon la radio… Il paraît que…
+      body: |
+        - **Selon** la radio, … / **D'après** le journal, … — according to
+        - **Il paraît que** le musée va fermer. — Apparently / I've heard that…
+        - **Apparemment**, … — apparently
+        - **On dit que** … — People say that…
+
+        These show that you are repeating, not stating a fact yourself.
+    lessons:
+      - title: According to the radio
+        vocab:
+          - [selon, preposition, sə.lɔ̃, se-lon, "🗞️", [according to], suh-LOHN]
+          - [d'après, preposition, da.pʁɛ, d'a-près, "📻", [according to], da-PREH]
+          - [la radio, noun, la.ʁa.djo, la-ra-dio, "📻", [the radio], la ra-DYOH, {g: f}]
+        sentences:
+          - ["Selon la radio, la grève continue demain.", "According to the radio, the strike continues tomorrow.", []]
+          - ["D'après le journal, il y a eu trois blessés.", "According to the paper, three people were injured.", ["According to the newspaper, there were three injured."]]
+      - title: Apparently…
+        vocab:
+          - [il paraît que, expression, il.pa.ʁɛ.kə, il-pa-raît-que, "👂", [apparently, "I've heard that"], eel pa-reh KUH, {stress: 2}]
+          - [apparemment, adverb, a.pa.ʁa.mɑ̃, a-pa-ra-mment, "🤷", [apparently], a-pa-ra-MAHN]
+          - [la rumeur, noun, la.ʁy.mœʁ, la-ru-meur, "🗣️", [the rumour], la rew-MUHR, {g: f, pl: les rumeurs}]
+        sentences:
+          - ["Il paraît que le musée va fermer.", "Apparently the museum is going to close.", ["I've heard the museum is going to close."]]
+          - ["Apparemment, ce n'est qu'une rumeur.", "Apparently it's only a rumour.", []]
+          - ["On dit que les prix vont augmenter.", "People say prices are going to go up.", ["They say prices will rise."]]
+    third: Review
+  - title: Is it true?
+    description: Sharing and checking information online.
+    tip: 'faux / fausse = false, fake. Ça vient d''où ? = Where does it come from?'
+    goals: [Talk about what you saw online, Say that you check the source]
+    grammar:
+      id: fr.g.checking-facts
+      title: "Checking information"
+      summary: Il faut vérifier la source. C'est une fausse information.
+      body: |
+        - **Il faut vérifier** la source. — You have to check the source.
+        - **C'est une fausse information.** — It's fake news.
+        - **Ça vient d'où ?** — Where does it come from?
+        - **Elle a partagé** la vidéo. — She shared the video.
+
+        *faux* is irregular: *un faux compte, une **fausse** information, des **faux** chiffres*.
+    lessons:
+      - title: Shared online
+        vocab:
+          - [les réseaux sociaux, noun, le.ʁe.zo.sɔ.sjo, les-ré-seaux-so-ciaux, "📱", [social media, social networks], lay ray-zoh so-SYOH, {g: m}]
+          - [partager, verb, paʁ.ta.ʒe, par-ta-ger, "🔁", [to share], par-ta-ZHAY]
+          - [la vidéo, noun, la.vi.de.o, la-vi-dé-o, "🎬", [the video], la vee-day-OH, {g: f, pl: les vidéos}]
+        sentences:
+          - ["Elle a partagé la vidéo sur les réseaux sociaux.", "She shared the video on social media.", []]
+          - ["Tout le monde a vu cette vidéo.", "Everyone has seen this video.", []]
+      - title: Check the source
+        vocab:
+          - [vérifier, verb, ve.ʁi.fje, vé-ri-fier, "🔎", [to check], vay-ree-FYAY]
+          - [faux, adjective, fo, faux, "❌", ["false", fake, wrong], FOH, {fem: fausse, fem_ipa: fos}]
+          - [la source, noun, la.suʁs, la-source, "🔗", [the source], la SOORSS, {g: f}]
+        sentences:
+          - ["Il faut toujours vérifier la source.", "You should always check the source.", []]
+          - ["C'est une fausse information.", "It's fake news.", ["It's false information."]]
+          - ["Ça vient d'où, cette histoire ?", "Where does this story come from?", []]
+    third: Is it true or fake?
+glossary:
+  - [augmenter, oɡ.mɑ̃.te, "", [to go up, to increase, to rise]]
+  - [blessés, ble.se, blessé, [injured people, injured]]
+  - [continue, kɔ̃.ti.ny, continuer, [continues, goes on]]
+  - [demande, də.mɑ̃d, demander, [ask, asks], "je me demande = I wonder"]
+  - [demandé, də.mɑ̃.de, demander, [asked]]
+  - [enfui, ɑ̃.fɥi, s'enfuir, [run away, escaped], "il s'était enfui = he had run away"]
+  - ["n'avait", na.vɛ, ne + avait, [had not]]
+  - ["n'es", nɛ, ne + es, [are not], "tu n'es pas venu = you didn't come"]
+  - [paraît, pa.ʁɛ, paraître, [seems], "il paraît que = apparently"]
+  - [partagé, paʁ.ta.ʒe, partager, [shared]]
+  - ["qu'une", kyn, que + une, [only one, only a], "ce n'est qu'une rumeur = it's only a rumour"]
+  - [réseaux, ʁe.zo, le réseau, [networks]]
+  - [sociaux, sɔ.sjo, social, [social]]
+  - ["s'était", se.tɛ, se + était, [had, was], "il s'était enfui = he had run away"]
+  - [sait, sɛ, savoir, [knows]]
+  - [veut, vø, vouloir, [wants]]
+  - [vont, vɔ̃, aller, [go, are going], "ils vont augmenter = they're going to go up"]

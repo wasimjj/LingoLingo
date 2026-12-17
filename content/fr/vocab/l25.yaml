@@ -1,0 +1,26 @@
+# Level 25: In the news. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.le-journal", text: "le journal", pos: "noun", gender: "m", plural: "les journaux", ipa: "lə.ʒuʁ.nal", syllables: ["le", "jour", "nal"], stress: 2, emoji: "📰", examples: ["fr.s.j-avais-lu-la-nouvelle-dans-le-journal"]}
+- {id: "fr.v.l-accident", text: "l'accident", pos: "noun", gender: "m", plural: "les accidents", ipa: "lak.si.dɑ̃", syllables: ["l'ac", "ci", "dent"], stress: 2, emoji: "🚗", examples: ["fr.s.l-accident-avait-eu-lieu-la-veille"]}
+- {id: "fr.v.le-lieu", text: "le lieu", pos: "noun", gender: "m", ipa: "lə.ljø", syllables: ["le", "lieu"], stress: 1, emoji: "📍", examples: ["fr.s.l-accident-avait-eu-lieu-la-veille"]}
+- {id: "fr.v.la-veille", text: "la veille", pos: "noun", gender: "f", ipa: "la.vɛj", syllables: ["la", "veille"], stress: 1, emoji: "📅", examples: ["fr.s.l-accident-avait-eu-lieu-la-veille"]}
+- {id: "fr.v.le-voleur", text: "le voleur", pos: "noun", gender: "m", plural: "les voleurs", ipa: "lə.vɔ.lœʁ", syllables: ["le", "vo", "leur"], stress: 2, emoji: "🦹", examples: ["fr.s.quand-la-police-est-arrivee-le-voleur-s-etait-enfui"]}
+- {id: "fr.v.s-enfuir", text: "s'enfuir", pos: "verb", ipa: "sɑ̃.fɥiʁ", syllables: ["s'en", "fuir"], stress: 1, emoji: "🏃", examples: ["fr.s.quand-la-police-est-arrivee-le-voleur-s-etait-enfui"]}
+- {id: "fr.v.le-temoin", text: "le témoin", pos: "noun", gender: "m", plural: "les témoins", ipa: "lə.te.mwɛ̃", syllables: ["le", "té", "moin"], stress: 2, emoji: "👀", examples: ["fr.s.un-temoin-avait-vu-la-voiture"]}
+- {id: "fr.v.se-demander", text: "se demander", pos: "verb", ipa: "sə.də.mɑ̃.de", syllables: ["se", "de", "man", "der"], stress: 3, emoji: "🤔", examples: ["fr.s.je-me-demande-si-c-est-vrai"]}
+- {id: "fr.v.pourquoi", text: "pourquoi", pos: "adverb", ipa: "puʁ.kwa", syllables: ["pour", "quoi"], stress: 1, emoji: "❓", examples: ["fr.s.il-veut-savoir-pourquoi-tu-n-es-pas-venu"]}
+- {id: "fr.v.venir", text: "venir", pos: "verb", ipa: "və.niʁ", syllables: ["ve", "nir"], stress: 1, emoji: "🚶", examples: ["fr.s.il-veut-savoir-pourquoi-tu-n-es-pas-venu"]}
+- {id: "fr.v.demander", text: "demander", pos: "verb", ipa: "də.mɑ̃.de", syllables: ["de", "man", "der"], stress: 2, emoji: "🙋", examples: ["fr.s.je-me-demande-si-c-est-vrai"]}
+- {id: "fr.v.le-journaliste", text: "le journaliste", pos: "noun", gender: "m", plural: "les journalistes", ipa: "lə.ʒuʁ.na.list", syllables: ["le", "jour", "na", "liste"], stress: 3, emoji: "🎤", examples: ["fr.s.le-journaliste-a-demande-ce-qui-s-etait-passe"]}
+- {id: "fr.v.l-enquete", text: "l'enquête", pos: "noun", gender: "f", ipa: "lɑ̃.kɛt", syllables: ["l'en", "quête"], stress: 1, emoji: "🔍", examples: ["fr.s.l-enquete-continue"]}
+- {id: "fr.v.selon", text: "selon", pos: "preposition", ipa: "sə.lɔ̃", syllables: ["se", "lon"], stress: 1, emoji: "🗞️", examples: ["fr.s.selon-la-radio-la-greve-continue-demain"]}
+- {id: "fr.v.d-apres", text: "d'après", pos: "preposition", ipa: "da.pʁɛ", syllables: ["d'a", "près"], stress: 1, emoji: "📻", examples: ["fr.s.d-apres-le-journal-il-y-a-eu-trois-blesses"]}
+- {id: "fr.v.la-radio", text: "la radio", pos: "noun", gender: "f", ipa: "la.ʁa.djo", syllables: ["la", "ra", "dio"], stress: 2, emoji: "📻", examples: ["fr.s.selon-la-radio-la-greve-continue-demain"]}
+- {id: "fr.v.il-parait-que", text: "il paraît que", pos: "expression", ipa: "il.pa.ʁɛ.kə", syllables: ["il", "pa", "raît", "que"], stress: 2, emoji: "👂", examples: ["fr.s.il-parait-que-le-musee-va-fermer"]}
+- {id: "fr.v.apparemment", text: "apparemment", pos: "adverb", ipa: "a.pa.ʁa.mɑ̃", syllables: ["a", "pa", "ra", "mment"], stress: 3, emoji: "🤷", examples: ["fr.s.apparemment-ce-n-est-qu-une-rumeur"]}
+- {id: "fr.v.la-rumeur", text: "la rumeur", pos: "noun", gender: "f", plural: "les rumeurs", ipa: "la.ʁy.mœʁ", syllables: ["la", "ru", "meur"], stress: 2, emoji: "🗣️", examples: ["fr.s.apparemment-ce-n-est-qu-une-rumeur"]}
+- {id: "fr.v.les-reseaux-sociaux", text: "les réseaux sociaux", pos: "noun", gender: "m", ipa: "le.ʁe.zo.sɔ.sjo", syllables: ["les", "ré", "seaux", "so", "ciaux"], stress: 4, emoji: "📱", examples: ["fr.s.elle-a-partage-la-video-sur-les-reseaux-sociaux"]}
+- {id: "fr.v.partager", text: "partager", pos: "verb", ipa: "paʁ.ta.ʒe", syllables: ["par", "ta", "ger"], stress: 2, emoji: "🔁", examples: ["fr.s.elle-a-partage-la-video-sur-les-reseaux-sociaux"]}
+- {id: "fr.v.la-video", text: "la vidéo", pos: "noun", gender: "f", plural: "les vidéos", ipa: "la.vi.de.o", syllables: ["la", "vi", "dé", "o"], stress: 3, emoji: "🎬", examples: ["fr.s.elle-a-partage-la-video-sur-les-reseaux-sociaux"]}
+- {id: "fr.v.verifier", text: "vérifier", pos: "verb", ipa: "ve.ʁi.fje", syllables: ["vé", "ri", "fier"], stress: 2, emoji: "🔎", examples: ["fr.s.il-faut-toujours-verifier-la-source"]}
+- {id: "fr.v.faux", text: "faux", pos: "adjective", ipa: "fo", syllables: ["faux"], stress: 0, emoji: "❌", feminine: "fausse", feminine_ipa: "fos", examples: ["fr.s.c-est-une-fausse-information"]}
+- {id: "fr.v.la-source", text: "la source", pos: "noun", gender: "f", ipa: "la.suʁs", syllables: ["la", "source"], stress: 1, emoji: "🔗", examples: ["fr.s.il-faut-toujours-verifier-la-source"]}

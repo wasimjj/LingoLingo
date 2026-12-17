@@ -1,0 +1,18 @@
+# Level 25: In the news. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.augmenter", text: "augmenter", ipa: "oɡ.mɑ̃.te", review: "draft_ai"}
+- {id: "fr.w.blesses", text: "blessés", ipa: "ble.se", of: "blessé", review: "draft_ai"}
+- {id: "fr.w.continue", text: "continue", ipa: "kɔ̃.ti.ny", of: "continuer", review: "draft_ai"}
+- {id: "fr.w.demande", text: "demande", ipa: "də.mɑ̃d", of: "demander", review: "draft_ai"}
+- {id: "fr.w.demande-2", text: "demandé", ipa: "də.mɑ̃.de", of: "demander", review: "draft_ai"}
+- {id: "fr.w.enfui", text: "enfui", ipa: "ɑ̃.fɥi", of: "s'enfuir", review: "draft_ai"}
+- {id: "fr.w.n-avait", text: "n'avait", ipa: "na.vɛ", of: "ne + avait", review: "draft_ai"}
+- {id: "fr.w.n-es", text: "n'es", ipa: "nɛ", of: "ne + es", review: "draft_ai"}
+- {id: "fr.w.parait", text: "paraît", ipa: "pa.ʁɛ", of: "paraître", review: "draft_ai"}
+- {id: "fr.w.partage", text: "partagé", ipa: "paʁ.ta.ʒe", of: "partager", review: "draft_ai"}
+- {id: "fr.w.qu-une", text: "qu'une", ipa: "kyn", of: "que + une", review: "draft_ai"}
+- {id: "fr.w.reseaux", text: "réseaux", ipa: "ʁe.zo", of: "le réseau", review: "draft_ai"}
+- {id: "fr.w.sociaux", text: "sociaux", ipa: "sɔ.sjo", of: "social", review: "draft_ai"}
+- {id: "fr.w.s-etait", text: "s'était", ipa: "se.tɛ", of: "se + était", review: "draft_ai"}
+- {id: "fr.w.sait", text: "sait", ipa: "sɛ", of: "savoir", review: "draft_ai"}
+- {id: "fr.w.veut", text: "veut", ipa: "vø", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.vont", text: "vont", ipa: "vɔ̃", of: "aller", review: "draft_ai"}

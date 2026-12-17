@@ -1,0 +1,43 @@
+id: fr.l25
+ordinal: 25
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l25.u1
+    grammar: [fr.g.plus-que-parfait]
+    lessons:
+      - {id: fr.l25.u1.k1, kind: learn, vocab: [fr.v.le-journal, fr.v.l-accident, fr.v.le-lieu, fr.v.la-veille],
+         sentences: [fr.s.j-avais-lu-la-nouvelle-dans-le-journal, fr.s.l-accident-avait-eu-lieu-la-veille, fr.s.quand-je-suis-arrive-le-film-avait-deja-commence]}
+      - {id: fr.l25.u1.k2, kind: learn, vocab: [fr.v.le-voleur, fr.v.s-enfuir, fr.v.le-temoin],
+         sentences: [fr.s.quand-la-police-est-arrivee-le-voleur-s-etait-enfui, fr.s.un-temoin-avait-vu-la-voiture, fr.s.personne-n-avait-rien-entendu]}
+      - {id: fr.l25.u1.k3, kind: listening}
+      - {id: fr.l25.u1.k4, kind: checkpoint}
+  - id: fr.l25.u2
+    grammar: [fr.g.indirect-questions]
+    lessons:
+      - {id: fr.l25.u2.k1, kind: learn, vocab: [fr.v.se-demander, fr.v.pourquoi, fr.v.venir],
+         sentences: [fr.s.je-me-demande-si-c-est-vrai, fr.s.il-veut-savoir-pourquoi-tu-n-es-pas-venu, fr.s.je-ne-sais-pas-ou-il-habite]}
+      - {id: fr.l25.u2.k2, kind: learn, vocab: [fr.v.demander, fr.v.le-journaliste, fr.v.l-enquete],
+         sentences: [fr.s.le-journaliste-a-demande-ce-qui-s-etait-passe, fr.s.la-police-ne-sait-pas-encore-qui-a-fait-ca, fr.s.l-enquete-continue]}
+      - {id: fr.l25.u2.k3, kind: speaking, sentences: [fr.s.quand-la-police-est-arrivee-le-voleur-s-etait-enfui, fr.s.quand-je-suis-arrive-le-film-avait-deja-commence, fr.s.le-journaliste-a-demande-ce-qui-s-etait-passe, fr.s.la-police-ne-sait-pas-encore-qui-a-fait-ca]}
+      - {id: fr.l25.u2.k4, kind: checkpoint}
+  - id: fr.l25.u3
+    grammar: [fr.g.sources]
+    lessons:
+      - {id: fr.l25.u3.k1, kind: learn, vocab: [fr.v.selon, fr.v.d-apres, fr.v.la-radio],
+         sentences: [fr.s.selon-la-radio-la-greve-continue-demain, fr.s.d-apres-le-journal-il-y-a-eu-trois-blesses]}
+      - {id: fr.l25.u3.k2, kind: learn, vocab: [fr.v.il-parait-que, fr.v.apparemment, fr.v.la-rumeur],
+         sentences: [fr.s.il-parait-que-le-musee-va-fermer, fr.s.apparemment-ce-n-est-qu-une-rumeur, fr.s.on-dit-que-les-prix-vont-augmenter]}
+      - {id: fr.l25.u3.k3, kind: review}
+      - {id: fr.l25.u3.k4, kind: checkpoint}
+  - id: fr.l25.u4
+    grammar: [fr.g.checking-facts]
+    lessons:
+      - {id: fr.l25.u4.k1, kind: learn, vocab: [fr.v.les-reseaux-sociaux, fr.v.partager, fr.v.la-video],
+         sentences: [fr.s.elle-a-partage-la-video-sur-les-reseaux-sociaux, fr.s.tout-le-monde-a-vu-cette-video]}
+      - {id: fr.l25.u4.k2, kind: learn, vocab: [fr.v.verifier, fr.v.faux, fr.v.la-source],
+         sentences: [fr.s.il-faut-toujours-verifier-la-source, fr.s.c-est-une-fausse-information, fr.s.ca-vient-d-ou-cette-histoire]}
+      - {id: fr.l25.u4.k3, kind: speaking, sentences: [fr.s.elle-a-partage-la-video-sur-les-reseaux-sociaux, fr.s.d-apres-le-journal-il-y-a-eu-trois-blesses, fr.s.selon-la-radio-la-greve-continue-demain, fr.s.apparemment-ce-n-est-qu-une-rumeur]}
+      - {id: fr.l25.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

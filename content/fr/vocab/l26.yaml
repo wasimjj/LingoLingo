@@ -1,0 +1,26 @@
+# Level 26: Our planet. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.l-environnement", text: "l'environnement", pos: "noun", gender: "m", ipa: "lɑ̃.vi.ʁɔn.mɑ̃", syllables: ["l'en", "vi", "ronne", "ment"], stress: 3, emoji: "🌍", examples: ["fr.s.il-faut-proteger-l-environnement"]}
+- {id: "fr.v.recycler", text: "recycler", pos: "verb", ipa: "ʁə.si.kle", syllables: ["re", "cy", "cler"], stress: 2, emoji: "♻️", examples: ["fr.s.il-faut-que-tu-recycles-le-plastique"]}
+- {id: "fr.v.le-plastique", text: "le plastique", pos: "noun", gender: "m", ipa: "lə.plas.tik", syllables: ["le", "plas", "tique"], stress: 2, emoji: "🧴", examples: ["fr.s.il-faut-que-tu-recycles-le-plastique"]}
+- {id: "fr.v.trier", text: "trier", pos: "verb", ipa: "tʁi.je", syllables: ["tri", "er"], stress: 1, emoji: "🗂️", examples: ["fr.s.il-faut-qu-on-trie-les-dechets"]}
+- {id: "fr.v.le-dechet", text: "le déchet", pos: "noun", gender: "m", plural: "les déchets", ipa: "lə.de.ʃɛ", syllables: ["le", "dé", "chet"], stress: 2, emoji: "🗑️", examples: ["fr.s.il-faut-qu-on-trie-les-dechets"]}
+- {id: "fr.v.eteindre", text: "éteindre", pos: "verb", ipa: "e.tɛ̃dʁ", syllables: ["é", "teindre"], stress: 1, emoji: "🔌", examples: ["fr.s.il-faut-que-tu-eteignes-la-lumiere"]}
+- {id: "fr.v.la-lumiere", text: "la lumière", pos: "noun", gender: "f", ipa: "la.ly.mjɛʁ", syllables: ["la", "lu", "mière"], stress: 2, emoji: "💡", examples: ["fr.s.il-faut-que-tu-eteignes-la-lumiere"]}
+- {id: "fr.v.la-planete", text: "la planète", pos: "noun", gender: "f", ipa: "la.pla.nɛt", syllables: ["la", "pla", "nète"], stress: 2, emoji: "🌍", examples: ["fr.s.il-faut-qu-on-fasse-attention-a-la-planete"]}
+- {id: "fr.v.la-pollution", text: "la pollution", pos: "noun", gender: "f", ipa: "la.pɔ.ly.sjɔ̃", syllables: ["la", "po", "llu", "tion"], stress: 3, emoji: "🏭", examples: ["fr.s.la-pollution-est-un-vrai-probleme"]}
+- {id: "fr.v.propre", text: "propre", pos: "adjective", ipa: "pʁɔpʁ", syllables: ["propre"], stress: 0, emoji: "✨", examples: ["fr.s.il-faut-que-la-ville-soit-plus-propre"]}
+- {id: "fr.v.le-climat", text: "le climat", pos: "noun", gender: "m", ipa: "lə.kli.ma", syllables: ["le", "cli", "mat"], stress: 2, emoji: "🌡️", examples: ["fr.s.le-rechauffement-du-climat-nous-concerne-tous"]}
+- {id: "fr.v.le-rechauffement", text: "le réchauffement", pos: "noun", gender: "m", ipa: "lə.ʁe.ʃof.mɑ̃", syllables: ["le", "ré", "chauffe", "ment"], stress: 3, emoji: "🔥", examples: ["fr.s.le-rechauffement-du-climat-nous-concerne-tous"]}
+- {id: "fr.v.en-commun", text: "en commun", pos: "expression", ipa: "ɑ̃.kɔ.mœ̃", syllables: ["en", "co", "mmun"], stress: 2, emoji: "🚌", examples: ["fr.s.il-faut-qu-il-aille-au-travail-en-transports-en-commun"]}
+- {id: "fr.v.important", text: "important", pos: "adjective", ipa: "ɛ̃.pɔʁ.tɑ̃", syllables: ["im", "por", "tant"], stress: 2, emoji: "❗", feminine: "importante", feminine_ipa: "ɛ̃.pɔʁ.tɑ̃t", examples: ["fr.s.il-est-important-de-proteger-la-nature"]}
+- {id: "fr.v.necessaire", text: "nécessaire", pos: "adjective", ipa: "ne.se.sɛʁ", syllables: ["né", "ce", "ssaire"], stress: 2, emoji: "✔️", examples: ["fr.s.il-est-necessaire-que-chacun-fasse-un-effort"]}
+- {id: "fr.v.proteger", text: "protéger", pos: "verb", ipa: "pʁɔ.te.ʒe", syllables: ["pro", "té", "ger"], stress: 2, emoji: "🛡️", examples: ["fr.s.il-faut-proteger-l-environnement"]}
+- {id: "fr.v.pour-que", text: "pour que", pos: "conjunction", ipa: "puʁ.kə", syllables: ["pour", "que"], stress: 1, emoji: "🎯", examples: ["fr.s.je-t-explique-pour-que-tu-comprennes"]}
+- {id: "fr.v.la-nature", text: "la nature", pos: "noun", gender: "f", ipa: "la.na.tyʁ", syllables: ["la", "na", "ture"], stress: 2, emoji: "🌳", examples: ["fr.s.il-est-important-de-proteger-la-nature"]}
+- {id: "fr.v.l-energie", text: "l'énergie", pos: "noun", gender: "f", ipa: "le.nɛʁ.ʒi", syllables: ["l'é", "ner", "gie"], stress: 2, emoji: "⚡", examples: ["fr.s.on-eteint-tout-pour-economiser-de-l-energie"]}
+- {id: "fr.v.gaspiller", text: "gaspiller", pos: "verb", ipa: "gas.pi.je", syllables: ["gas", "pi", "ller"], stress: 2, emoji: "🚰", examples: ["fr.s.arrete-de-gaspiller-l-eau"]}
+- {id: "fr.v.economiser", text: "économiser", pos: "verb", ipa: "e.kɔ.nɔ.mi.ze", syllables: ["é", "co", "no", "mi", "ser"], stress: 4, emoji: "💰", examples: ["fr.s.on-eteint-tout-pour-economiser-de-l-energie"]}
+- {id: "fr.v.reduire", text: "réduire", pos: "verb", ipa: "ʁe.dɥiʁ", syllables: ["ré", "duire"], stress: 1, emoji: "📉", examples: ["fr.s.il-faut-reduire-nos-dechets"]}
+- {id: "fr.v.ce-serait-bien", text: "ce serait bien", pos: "expression", ipa: "sə.sə.ʁɛ.bjɛ̃", syllables: ["ce", "se", "rait", "bien"], stress: 3, emoji: "🙂", examples: ["fr.s.ce-serait-bien-qu-on-plante-des-arbres-dans-le-quartier"]}
+- {id: "fr.v.le-jardin", text: "le jardin", pos: "noun", gender: "m", plural: "les jardins", ipa: "lə.ʒaʁ.dɛ̃", syllables: ["le", "jar", "din"], stress: 2, emoji: "🏡", examples: ["fr.s.on-a-un-petit-jardin-derriere-la-maison"]}
+- {id: "fr.v.planter", text: "planter", pos: "verb", ipa: "plɑ̃.te", syllables: ["plan", "ter"], stress: 1, emoji: "🌱", examples: ["fr.s.ce-serait-bien-qu-on-plante-des-arbres-dans-le-quartier"]}
