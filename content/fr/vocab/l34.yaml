@@ -1,0 +1,25 @@
+# Level 34: He said that…. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.repeter", text: "répéter", pos: "verb", ipa: "ʁe.pe.te", syllables: ["ré", "pé", "ter"], stress: 2, emoji: "🔁", examples: ["fr.s.elle-repete-toujours-qu-elle-est-fatiguee"]}
+- {id: "fr.v.annoncer", text: "annoncer", pos: "verb", ipa: "a.nɔ̃.se", syllables: ["a", "nnon", "cer"], stress: 2, emoji: "📢", examples: ["fr.s.le-directeur-annonce-qu-il-part-a-la-retraite"]}
+- {id: "fr.v.la-retraite", text: "la retraite", pos: "noun", gender: "f", ipa: "la.ʁə.tʁɛt", syllables: ["la", "re", "traite"], stress: 2, emoji: "👴", examples: ["fr.s.le-directeur-annonce-qu-il-part-a-la-retraite"]}
+- {id: "fr.v.affirmer", text: "affirmer", pos: "verb", ipa: "a.fiʁ.me", syllables: ["a", "ffir", "mer"], stress: 2, emoji: "🗣️", examples: ["fr.s.le-ministre-affirme-que-tout-va-bien"]}
+- {id: "fr.v.le-directeur", text: "le directeur", pos: "noun", gender: "m", ipa: "lə.di.ʁɛk.tœʁ", syllables: ["le", "di", "rec", "teur"], stress: 3, emoji: "👔", feminine: "la directrice", feminine_ipa: "la.di.ʁɛk.tʁis", examples: ["fr.s.le-directeur-annonce-qu-il-part-a-la-retraite"]}
+- {id: "fr.v.le-ministre", text: "le ministre", pos: "noun", gender: "m", ipa: "lə.mi.nistʁ", syllables: ["le", "mi", "nistre"], stress: 2, emoji: "🏛️", examples: ["fr.s.le-ministre-affirme-que-tout-va-bien"]}
+- {id: "fr.v.pretendre", text: "prétendre", pos: "verb", ipa: "pʁe.tɑ̃dʁ", syllables: ["pré", "tendre"], stress: 1, emoji: "🤥", examples: ["fr.s.elle-a-pretendu-qu-elle-avait-tout-compris"]}
+- {id: "fr.v.avouer", text: "avouer", pos: "verb", ipa: "a.vwe", syllables: ["a", "vouer"], stress: 1, emoji: "🙊", examples: ["fr.s.il-a-avoue-qu-il-avait-menti"]}
+- {id: "fr.v.mentir", text: "mentir", pos: "verb", ipa: "mɑ̃.tiʁ", syllables: ["men", "tir"], stress: 1, emoji: "🤥", examples: ["fr.s.il-a-avoue-qu-il-avait-menti"]}
+- {id: "fr.v.jurer", text: "jurer", pos: "verb", ipa: "ʒy.ʁe", syllables: ["ju", "rer"], stress: 1, emoji: "✋", examples: ["fr.s.il-a-jure-qu-il-ne-mentait-pas"]}
+- {id: "fr.v.croire", text: "croire", pos: "verb", ipa: "kʁwaʁ", syllables: ["croire"], stress: 0, emoji: "🤔", examples: ["fr.s.je-croyais-que-tu-etais-parti"]}
+- {id: "fr.v.tout-compris", text: "tout compris", pos: "expression", ipa: "tu.kɔ̃.pʁi", syllables: ["tout", "com", "pris"], stress: 2, emoji: "✅", examples: ["fr.s.elle-a-pretendu-qu-elle-avait-tout-compris"]}
+- {id: "fr.v.se-renseigner", text: "se renseigner", pos: "verb", ipa: "sə.ʁɑ̃.sɛ.ɲe", syllables: ["se", "ren", "sei", "gner"], stress: 3, emoji: "ℹ️", examples: ["fr.s.je-me-suis-renseigne-sur-les-horaires"]}
+- {id: "fr.v.l-horaire", text: "l'horaire", pos: "noun", gender: "m", plural: "les horaires", ipa: "lɔ.ʁɛʁ", syllables: ["l'ho", "raire"], stress: 1, emoji: "🕒", examples: ["fr.s.je-me-suis-renseigne-sur-les-horaires"]}
+- {id: "fr.v.se-trouver", text: "se trouver", pos: "verb", ipa: "sə.tʁu.ve", syllables: ["se", "trou", "ver"], stress: 2, emoji: "📍", examples: ["fr.s.elle-voulait-savoir-ou-se-trouvait-la-gare"]}
+- {id: "fr.v.ignorer", text: "ignorer", pos: "verb", ipa: "i.ɲɔ.ʁe", syllables: ["i", "gno", "rer"], stress: 2, emoji: "🤷", examples: ["fr.s.j-ignorais-qu-il-y-avait-un-retard"]}
+- {id: "fr.v.le-retard", text: "le retard", pos: "noun", gender: "m", ipa: "lə.ʁə.taʁ", syllables: ["le", "re", "tard"], stress: 2, emoji: "⌛", examples: ["fr.s.j-ignorais-qu-il-y-avait-un-retard"]}
+- {id: "fr.v.l-explication", text: "l'explication", pos: "noun", gender: "f", ipa: "lɛks.pli.ka.sjɔ̃", syllables: ["l'ex", "pli", "ca", "tion"], stress: 3, emoji: "💬", examples: ["fr.s.on-nous-a-donne-une-explication"]}
+- {id: "fr.v.transmettre", text: "transmettre", pos: "verb", ipa: "tʁɑ̃s.mɛtʁ", syllables: ["trans", "mettre"], stress: 1, emoji: "📨", examples: ["fr.s.je-lui-transmettrai-le-message"]}
+- {id: "fr.v.de-ma-part", text: "de ma part", pos: "expression", ipa: "də.ma.paʁ", syllables: ["de", "ma", "part"], stress: 2, emoji: "💌", examples: ["fr.s.dis-lui-bonjour-de-ma-part"]}
+- {id: "fr.v.le-message", text: "le message", pos: "noun", gender: "m", ipa: "lə.me.saʒ", syllables: ["le", "me", "ssage"], stress: 2, emoji: "💬", examples: ["fr.s.je-lui-transmettrai-le-message"]}
+- {id: "fr.v.le-repondeur", text: "le répondeur", pos: "noun", gender: "m", ipa: "lə.ʁe.pɔ̃.dœʁ", syllables: ["le", "ré", "pon", "deur"], stress: 3, emoji: "📟", examples: ["fr.s.j-ai-laisse-un-message-sur-son-repondeur"]}
+- {id: "fr.v.joindre", text: "joindre", pos: "verb", ipa: "ʒwɛ̃dʁ", syllables: ["joindre"], stress: 0, emoji: "📞", examples: ["fr.s.je-n-arrive-pas-a-le-joindre"]}
+- {id: "fr.v.arriver-a", text: "arriver à", pos: "expression", ipa: "a.ʁi.ve.a", syllables: ["a", "rri", "ver", "à"], stress: 3, emoji: "💪", examples: ["fr.s.je-n-arrive-pas-a-le-joindre"]}

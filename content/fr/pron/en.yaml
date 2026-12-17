@@ -1140,6 +1140,110 @@ entries:
   fr.v.le-repas: {respelling: luh ruh-PA}
   fr.v.la-bougie: {respelling: la boo-ZHEE}
   # end l30
+  # gen l31
+  fr.v.douter: {respelling: doo-TAY}
+  fr.v.la-societe: {respelling: la so-syay-TAY}
+  fr.v.le-changement: {respelling: luh shahnzh-MAHN}
+  fr.v.la-raison: {respelling: la reh-ZOHN}
+  fr.v.certain: {respelling: sair-TAN}
+  fr.v.le-resultat: {respelling: luh ray-zewl-TA}
+  fr.v.bien-que: {respelling: byan KUH}
+  fr.v.meme-si: {respelling: mem SEE}
+  fr.v.le-chomage: {respelling: luh shoh-MAZH}
+  fr.v.l-egalite: {respelling: lay-ga-lee-TAY}
+  fr.v.injuste: {respelling: an-ZHEWST}
+  fr.v.lutter: {respelling: lew-TAY}
+  fr.v.d-un-cote: {respelling: duhn ko-TAY}
+  fr.v.par-contre: {respelling: par KOHNTR}
+  fr.v.l-avantage: {respelling: la-vahn-TAZH}
+  fr.v.l-inconvenient: {respelling: lan-kohn-vay-NYAHN}
+  fr.v.il-est-vrai-que: {respelling: ee-leh vreh KUH}
+  fr.v.le-debat: {respelling: luh day-BA}
+  fr.v.l-association: {respelling: la-so-sya-SYOHN}
+  fr.v.benevole: {respelling: bay-nay-VOL}
+  fr.v.s-engager: {respelling: sahn-ga-ZHAY}
+  fr.v.ca-vaut-la-peine: {respelling: sa voh la PEN}
+  fr.v.les-sans-abri: {respelling: lay sahn-za-BREE}
+  fr.v.solidaire: {respelling: so-lee-DAIR}
+  # end l31
+  # gen l32
+  fr.v.gagner: {respelling: ga-NYAY}
+  fr.v.le-loto: {respelling: luh lo-TOH}
+  fr.v.le-bord: {respelling: luh BOR}
+  fr.v.imaginer: {respelling: ee-ma-zhee-NAY}
+  fr.v.le-pouvoir: {respelling: luh poo-VWAR}
+  fr.v.le-monde: {respelling: luh MOHND}
+  fr.v.au-cas-ou: {respelling: oh ka OO}
+  fr.v.sinon: {respelling: see-NOHN}
+  fr.v.se-depecher: {respelling: suh day-peh-SHAY}
+  fr.v.a-condition-de: {respelling: a kohn-dee-syohn DUH}
+  fr.v.accepter: {respelling: ak-sep-TAY}
+  fr.v.prevenir: {respelling: pray-vuh-NEER}
+  fr.v.et-si: {respelling: ay SEE}
+  fr.v.ca-te-dirait: {respelling: sa tuh dee-REH}
+  fr.v.le-pique-nique: {respelling: luh peek-NEEK}
+  fr.v.tenter: {respelling: tahn-TAY}
+  fr.v.volontiers: {respelling: vo-lohn-TYAY}
+  fr.v.la-balade: {respelling: la ba-LAD}
+  fr.v.si-seulement: {respelling: see suhl-MAHN}
+  fr.v.realiser: {respelling: ray-a-lee-ZAY}
+  fr.v.tellement: {respelling: tel-MAHN}
+  fr.v.oser: {respelling: oh-ZAY}
+  fr.v.l-aventure: {respelling: la-vahn-TEWR}
+  fr.v.courageux: {respelling: koo-ra-ZHUH}
+  # end l32
+  # gen l33
+  fr.v.j-aurais-du: {respelling: zho-reh DEW}
+  fr.v.se-tromper: {respelling: suh trohm-PAY}
+  fr.v.prevoir: {respelling: pray-VWAR}
+  fr.v.j-aurais-pu: {respelling: zho-reh PEW}
+  fr.v.manquer: {respelling: mahn-KAY}
+  fr.v.l-occasion: {respelling: lo-ka-ZYOHN}
+  fr.v.si-j-avais-su: {respelling: see zha-veh SEW}
+  fr.v.le-reveil: {respelling: luh ray-VAY}
+  fr.v.a-l-heure: {respelling: a LUHR}
+  fr.v.rencontrer: {respelling: rahn-kohn-TRAY}
+  fr.v.le-hasard: {respelling: luh a-ZAR}
+  fr.v.different: {respelling: dee-fay-RAHN}
+  fr.v.la-faute: {respelling: la FOHT}
+  fr.v.expres: {respelling: eks-PREH}
+  fr.v.s-excuser: {respelling: seks-kew-ZAY}
+  fr.v.tu-m-en-veux: {respelling: tew mahn VUH}
+  fr.v.pardonner: {respelling: par-do-NAY}
+  fr.v.promis: {respelling: pro-MEE}
+  fr.v.le-recul: {respelling: luh ruh-KEWL}
+  fr.v.refaire: {respelling: ruh-FAIR}
+  fr.v.la-lecon: {respelling: la luh-SOHN}
+  fr.v.la-decision: {respelling: la day-see-ZYOHN}
+  fr.v.assumer: {respelling: a-sew-MAY}
+  fr.v.le-tort: {respelling: luh TOR}
+  # end l33
+  # gen l34
+  fr.v.repeter: {respelling: ray-pay-TAY}
+  fr.v.annoncer: {respelling: a-nohn-SAY}
+  fr.v.la-retraite: {respelling: la ruh-TRET}
+  fr.v.affirmer: {respelling: a-feer-MAY}
+  fr.v.le-directeur: {respelling: luh dee-rek-TUHR}
+  fr.v.le-ministre: {respelling: luh mee-NEESTR}
+  fr.v.pretendre: {respelling: pray-TAHNDR}
+  fr.v.avouer: {respelling: a-VWAY}
+  fr.v.mentir: {respelling: mahn-TEER}
+  fr.v.jurer: {respelling: zhew-RAY}
+  fr.v.croire: {respelling: KRWAR}
+  fr.v.tout-compris: {respelling: too kohn-PREE}
+  fr.v.se-renseigner: {respelling: suh rahn-seh-NYAY}
+  fr.v.l-horaire: {respelling: lo-RAIR}
+  fr.v.se-trouver: {respelling: suh troo-VAY}
+  fr.v.ignorer: {respelling: ee-nyo-RAY}
+  fr.v.le-retard: {respelling: luh ruh-TAR}
+  fr.v.l-explication: {respelling: leks-plee-ka-SYOHN}
+  fr.v.transmettre: {respelling: trahns-METR}
+  fr.v.de-ma-part: {respelling: duh ma PAR}
+  fr.v.le-message: {respelling: luh may-SAZH}
+  fr.v.le-repondeur: {respelling: luh ray-pohn-DUHR}
+  fr.v.joindre: {respelling: ZHWANDR}
+  fr.v.arriver-a: {respelling: a-ree-vay A}
+  # end l34
 
 sounds:
   - id: nasal-an

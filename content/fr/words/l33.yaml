@@ -1,0 +1,30 @@
+# Level 33: Regrets. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.j-assume", text: "j'assume", ipa: "ʒa.sym", of: "assumer", review: "draft_ai"}
+- {id: "fr.w.assume", text: "assume", ipa: "a.sym", of: "assumer", review: "draft_ai"}
+- {id: "fr.w.j-aurais", text: "j'aurais", ipa: "ʒɔ.ʁɛ", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.aurais", text: "aurais", ipa: "ɔ.ʁɛ", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.aurait", text: "aurait", ipa: "ɔ.ʁɛ", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.aide-2", text: "aidé", ipa: "e.de", of: "aider", review: "draft_ai"}
+- {id: "fr.w.avais", text: "avais", ipa: "a.vɛ", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.du-2", text: "dû", ipa: "dy", of: "devoir", review: "draft_ai"}
+- {id: "fr.w.excuse", text: "excusé", ipa: "ɛks.ky.ze", of: "s'excuser", review: "draft_ai"}
+- {id: "fr.w.ferai", text: "ferai", ipa: "fə.ʁe", of: "faire", review: "draft_ai"}
+- {id: "fr.w.m-avais", text: "m'avais", ipa: "ma.vɛ", of: "me + avais", review: "draft_ai"}
+- {id: "fr.w.manque-2", text: "manqué", ipa: "mɑ̃.ke", of: "manquer", review: "draft_ai"}
+- {id: "fr.w.n-avais", text: "n'avais", ipa: "na.vɛ", of: "ne + avais", review: "draft_ai"}
+- {id: "fr.w.pardonne-moi", text: "pardonne-moi", ipa: "paʁ.dɔn.mwa", of: "pardonner", review: "draft_ai"}
+- {id: "fr.w.prevu", text: "prévu", ipa: "pʁe.vy", of: "prévoir", review: "draft_ai"}
+- {id: "fr.w.pu", text: "pu", ipa: "py", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.recommencerai", text: "recommencerai", ipa: "ʁə.kɔ.mɑ̃s.ʁe", of: "recommencer", review: "draft_ai"}
+- {id: "fr.w.reconnais", text: "reconnais", ipa: "ʁə.kɔ.nɛ", of: "reconnaître", review: "draft_ai"}
+- {id: "fr.w.referais", text: "referais", ipa: "ʁə.fə.ʁɛ", of: "refaire", review: "draft_ai"}
+- {id: "fr.w.rencontre", text: "rencontré", ipa: "ʁɑ̃.kɔ̃.tʁe", of: "rencontrer", review: "draft_ai"}
+- {id: "fr.w.rencontree", text: "rencontrée", ipa: "ʁɑ̃.kɔ̃.tʁe", of: "rencontrer", review: "draft_ai"}
+- {id: "fr.w.route", text: "route", ipa: "ʁut", of: "la route", review: "draft_ai"}
+- {id: "fr.w.serais", text: "serais", ipa: "sə.ʁɛ", of: "être", review: "draft_ai"}
+- {id: "fr.w.su", text: "su", ipa: "sy", of: "savoir", review: "draft_ai"}
+- {id: "fr.w.t-aurais", text: "t'aurais", ipa: "tɔ.ʁɛ", of: "te + aurais", review: "draft_ai"}
+- {id: "fr.w.tire", text: "tiré", ipa: "ti.ʁe", of: "tirer", review: "draft_ai"}
+- {id: "fr.w.trompe", text: "trompé", ipa: "tʁɔ̃.pe", of: "se tromper", review: "draft_ai"}
+- {id: "fr.w.trompee", text: "trompée", ipa: "tʁɔ̃.pe", of: "se tromper", review: "draft_ai"}
+- {id: "fr.w.venue", text: "venue", ipa: "və.ny", of: "venir", review: "draft_ai"}

@@ -1,0 +1,25 @@
+# Level 34: He said that…. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.il-dit-qu-il-est-malade", text: "Il dit qu'il est malade."}
+- {id: "fr.s.elle-repete-toujours-qu-elle-est-fatiguee", text: "Elle répète toujours qu'elle est fatiguée."}
+- {id: "fr.s.le-directeur-annonce-qu-il-part-a-la-retraite", text: "Le directeur annonce qu'il part à la retraite."}
+- {id: "fr.s.elle-me-demande-de-l-appeler", text: "Elle me demande de l'appeler."}
+- {id: "fr.s.le-ministre-affirme-que-tout-va-bien", text: "Le ministre affirme que tout va bien."}
+- {id: "fr.s.mon-medecin-me-dit-de-faire-du-sport", text: "Mon médecin me dit de faire du sport."}
+- {id: "fr.s.il-m-a-dit-qu-il-viendrait-demain", text: "Il m'a dit qu'il viendrait demain."}
+- {id: "fr.s.elle-a-explique-qu-elle-etait-malade", text: "Elle a expliqué qu'elle était malade."}
+- {id: "fr.s.il-a-avoue-qu-il-avait-menti", text: "Il a avoué qu'il avait menti."}
+- {id: "fr.s.il-a-jure-qu-il-ne-mentait-pas", text: "Il a juré qu'il ne mentait pas."}
+- {id: "fr.s.elle-a-pretendu-qu-elle-avait-tout-compris", text: "Elle a prétendu qu'elle avait tout compris."}
+- {id: "fr.s.je-croyais-que-tu-etais-parti", text: "Je croyais que tu étais parti.", alt: ["Je croyais que tu étais partie."]}
+- {id: "fr.s.il-m-a-demande-si-j-etais-libre", text: "Il m'a demandé si j'étais libre."}
+- {id: "fr.s.elle-voulait-savoir-ou-se-trouvait-la-gare", text: "Elle voulait savoir où se trouvait la gare."}
+- {id: "fr.s.je-me-suis-renseigne-sur-les-horaires", text: "Je me suis renseigné sur les horaires.", alt: ["Je me suis renseignée sur les horaires."]}
+- {id: "fr.s.ils-m-ont-demande-ce-que-je-voulais", text: "Ils m'ont demandé ce que je voulais."}
+- {id: "fr.s.j-ignorais-qu-il-y-avait-un-retard", text: "J'ignorais qu'il y avait un retard."}
+- {id: "fr.s.on-nous-a-donne-une-explication", text: "On nous a donné une explication."}
+- {id: "fr.s.dis-lui-bonjour-de-ma-part", text: "Dis-lui bonjour de ma part."}
+- {id: "fr.s.je-lui-transmettrai-le-message", text: "Je lui transmettrai le message."}
+- {id: "fr.s.tu-lui-diras-que-je-l-appellerai", text: "Tu lui diras que je l'appellerai."}
+- {id: "fr.s.j-ai-laisse-un-message-sur-son-repondeur", text: "J'ai laissé un message sur son répondeur."}
+- {id: "fr.s.je-n-arrive-pas-a-le-joindre", text: "Je n'arrive pas à le joindre."}
+- {id: "fr.s.il-a-dit-qu-il-rappellerait-plus-tard", text: "Il a dit qu'il rappellerait plus tard."}

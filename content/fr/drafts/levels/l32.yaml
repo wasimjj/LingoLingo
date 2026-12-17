@@ -1,0 +1,173 @@
+# Level 32 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 32
+cefr: B2.1
+stage: 4
+title: What if…
+description: Imagine other situations, set conditions, make suggestions and talk about your dreams.
+goals:
+  - Imagine a situation with si + imparfait and the conditionnel
+  - Set a condition (au cas où, à condition de, sinon)
+  - Suggest plans and talk about dreams (et si…, si seulement…)
+units:
+  - title: If I won the lottery
+    description: si + imparfait, then the conditionnel.
+    tip: 'si + imparfait, conditionnel: Si je gagnais, j''achèterais… Never the conditionnel right after si.'
+    goals: [Imagine what you would do, Ask someone what they would do]
+    grammar:
+      id: fr.g.si-imparfait
+      title: "If I had…, I would…"
+      summary: Si je gagnais au loto, j'achèterais une maison.
+      body: |
+        **si** + **imparfait**, then **conditionnel**:
+
+        - *Si je **gagnais** au loto, j'**achèterais** une maison.*
+        - *Si on **habitait** au bord de la mer, on **nagerait** tous les jours.*
+        - *Si j'**avais** le pouvoir, je **changerais** le monde.*
+
+        The order can change: *J'achèterais une maison si je gagnais.* The conditionnel never comes right after *si*.
+    lessons:
+      - title: The lottery
+        vocab:
+          - [gagner, verb, ɡa.ɲe, ga-gner, "🏆", [to win, to earn], ga-NYAY]
+          - [le loto, noun, lə.lo.to, le-lo-to, "🎰", [the lottery], luh lo-TOH, {g: m}]
+          - [le bord, noun, lə.bɔʁ, le-bord, "🏖️", [the edge, the side], luh BOR, {g: m, note: "au bord de la mer = by the sea"}]
+        sentences:
+          - ["Si je gagnais au loto, j'achèterais une maison.", "If I won the lottery, I'd buy a house.", []]
+          - ["Si on habitait au bord de la mer, on nagerait tous les jours.", "If we lived by the sea, we'd swim every day.", []]
+          - ["Si tu pouvais vivre n'importe où, où irais-tu ?", "If you could live anywhere, where would you go?", []]
+      - title: Changing the world
+        vocab:
+          - [imaginer, verb, i.ma.ʒi.ne, i-ma-gi-ner, "💭", [to imagine], ee-ma-zhee-NAY]
+          - [le pouvoir, noun, lə.pu.vwaʁ, le-pou-voir, "⚡", [power], luh poo-VWAR, {g: m}]
+          - [le monde, noun, lə.mɔ̃d, le-monde, "🌍", [the world], luh MOHND, {g: m}]
+        sentences:
+          - ["Imagine : tu as le pouvoir de changer une chose.", "Imagine you have the power to change one thing.", []]
+          - ["Si j'avais le pouvoir, je changerais le monde.", "If I had the power, I'd change the world.", []]
+          - ["Qu'est-ce que tu changerais en premier ?", "What would you change first?", []]
+    third: "Listen: what would they do?"
+  - title: Just in case
+    description: Setting conditions.
+    tip: 'au cas où + conditionnel (in case). à condition de + infinitive (as long as). sinon = otherwise.'
+    goals: [Plan for something that might happen, Accept with a condition]
+    grammar:
+      id: fr.g.conditions
+      title: "In case, as long as, otherwise"
+      summary: Prends un parapluie au cas où il pleuvrait.
+      body: |
+        - **au cas où** + conditionnel: *Prends un parapluie **au cas où** il **pleuvrait**.* Alone: *Note mon numéro, **au cas où**.*
+        - **à condition de** + infinitive: *J'accepte, **à condition de** partir tôt.*
+        - **sinon** = otherwise: *Dépêche-toi, **sinon** on va rater le train.*
+    lessons:
+      - title: In case it rains
+        vocab:
+          - [au cas où, expression, o.ka.u, au-cas-où, "☂️", [in case, just in case], oh ka OO]
+          - [sinon, conjunction, si.nɔ̃, si-non, "⚠️", [otherwise, or else], see-NOHN]
+          - [se dépêcher, verb, sə.de.pe.ʃe, se-dé-pê-cher, "🏃", [to hurry], suh day-peh-SHAY, {ex: dépêche-toi}]
+        sentences:
+          - ["Prends un parapluie au cas où il pleuvrait.", "Take an umbrella in case it rains.", []]
+          - ["Dépêche-toi, sinon on va rater le train.", "Hurry up, or we'll miss the train.", []]
+          - ["Note mon numéro, au cas où.", "Write down my number, just in case.", []]
+      - title: As long as…
+        vocab:
+          - [à condition de, expression, a.kɔ̃.di.sjɔ̃.də, à-con-di-tion-de, "📜", [as long as, provided that], a kohn-dee-syohn DUH, {stress: 3}]
+          - [accepter, verb, ak.sɛp.te, ac-cep-ter, "👍", [to accept, to agree], ak-sep-TAY]
+          - [prévenir, verb, pʁe.və.niʁ, pré-ve-nir, "📣", [to warn, to let know], pray-vuh-NEER, {ex: préviens-moi}]
+        sentences:
+          - ["J'accepte, à condition de partir tôt.", "I'll accept, as long as we leave early.", []]
+          - ["Préviens-moi si tu as un problème.", "Let me know if you have a problem.", []]
+          - ["Tu peux venir, à condition de prévenir avant.", "You can come, as long as you tell us first.", []]
+    third: Set your conditions
+  - title: How about…?
+    description: Making suggestions and giving advice.
+    tip: 'Et si on + imparfait ? = How about…? Ça te dirait de + infinitive ? = Would you like to…?'
+    goals: [Suggest a plan, Accept or refuse a suggestion]
+    grammar:
+      id: fr.g.et-si-on
+      title: "Suggesting: et si on…, ça te dirait…"
+      summary: Et si on allait au cinéma ? Ça te dirait de faire un pique-nique ?
+      body: |
+        - **Et si on** + imparfait ? *Et si on **allait** au cinéma ce soir ?*
+        - **Ça te dirait de** + infinitive ? *Ça te dirait de faire un pique-nique ?*
+        - **Ça te tente ?** — Does that tempt you?
+        - **Si j'étais toi**, + conditionnel: *Si j'étais toi, j'accepterais.*
+
+        Answers: **Volontiers !** **Avec plaisir !** **Plutôt…**
+    lessons:
+      - title: How about a picnic?
+        vocab:
+          - [et si, expression, e.si, et-si, "💡", [how about, what if], ay SEE]
+          - [ça te dirait, expression, sa.tə.di.ʁɛ, ça-te-di-rait, "🙂", [would you like to, how about], sa tuh dee-REH]
+          - [le pique-nique, noun, lə.pik.nik, le-pique-nique, "🧺", [the picnic], luh peek-NEEK, {g: m}]
+        sentences:
+          - ["Et si on allait au cinéma ce soir ?", "How about going to the cinema tonight?", []]
+          - ["Ça te dirait de faire un pique-nique ?", "Would you like to have a picnic?", []]
+          - ["Si j'étais toi, j'accepterais.", "If I were you, I'd accept.", []]
+      - title: I'd love to
+        vocab:
+          - [tenter, verb, tɑ̃.te, ten-ter, "😋", [to tempt, to try], tahn-TAY, {note: "ça te tente ? = do you fancy it?"}]
+          - [volontiers, adverb, vɔ.lɔ̃.tje, vo-lon-tiers, "😊", [gladly, "I'd love to"], vo-lohn-TYAY]
+          - [la balade, noun, la.ba.lad, la-ba-lade, "🚶", [the walk, the stroll, the ride], la ba-LAD, {g: f}]
+        sentences:
+          - ["Ça te tente, une balade ?", "Do you fancy a walk?", []]
+          - ["Volontiers, avec plaisir !", "I'd love to, with pleasure!", []]
+          - ["On pourrait plutôt rester ici.", "We could stay here instead.", []]
+    third: Review
+  - title: If only…
+    description: Dreams, wishes and courage.
+    tip: 'Si seulement + imparfait = If only… J''aimerais tellement + infinitive = I would so love to…'
+    goals: [Say what you wish were different, Talk about your dreams]
+    grammar:
+      id: fr.g.si-seulement
+      title: "If only…"
+      summary: Si seulement j'avais plus de temps !
+      body: |
+        - **Si seulement** + imparfait: *Si seulement j'**avais** plus de temps !*
+        - **J'aimerais tellement** + infinitive: *J'aimerais tellement réaliser mon rêve.*
+        - **Si j'osais**, + conditionnel: *Si j'osais, je partirais à l'aventure.*
+    lessons:
+      - title: My dream
+        vocab:
+          - [si seulement, expression, si.sœl.mɑ̃, si-seule-ment, "🌠", [if only], see suhl-MAHN]
+          - [réaliser, verb, ʁe.a.li.ze, ré-a-li-ser, "✨", [to make come true, to achieve, to make], ray-a-lee-ZAY]
+          - [tellement, adverb, tɛl.mɑ̃, telle-ment, "💗", [so, so much], tel-MAHN]
+        sentences:
+          - ["Si seulement j'avais plus de temps !", "If only I had more time!", []]
+          - ["J'aimerais tellement réaliser mon rêve.", "I'd so love to make my dream come true.", []]
+          - ["Si seulement il faisait moins froid !", "If only it were less cold!", []]
+      - title: Adventure
+        vocab:
+          - [oser, verb, o.ze, o-ser, "🦁", [to dare], oh-ZAY, {ex: osé}]
+          - [l'aventure, noun, la.vɑ̃.tyʁ, l'a-ven-ture, "🗺️", [adventure], la-vahn-TEWR, {g: f}]
+          - [courageux, adjective, ku.ʁa.ʒø, cou-ra-geux, "🦸", [brave, courageous], koo-ra-ZHUH, {fem: courageuse, fem_ipa: ku.ʁa.ʒøz}]
+        sentences:
+          - ["Si j'osais, je partirais à l'aventure.", "If I dared, I'd set off on an adventure.", []]
+          - ["Il faut être courageux pour tout quitter.", "You have to be brave to leave everything.", []]
+          - ["Elle a osé changer de vie.", "She dared to change her life.", []]
+    third: Tell us your dream
+glossary:
+  - [dépêche-toi, de.pɛʃ.twa, se dépêcher, ["hurry up!"]]
+  - [imagine, i.ma.ʒin, imaginer, ["imagine!"]]
+  - ["j'accepte", ʒak.sɛpt, accepter, ["I accept", "I agree"]]
+  - [accepte, ak.sɛpt, accepter, [accept]]
+  - ["j'accepterais", ʒak.sɛp.tə.ʁɛ, accepter, ["I would accept"]]
+  - [accepterais, ak.sɛp.tə.ʁɛ, accepter, [would accept]]
+  - [cas, ka, "", [case], "au cas où = in case"]
+  - [changerais, ʃɑ̃ʒ.ʁɛ, changer, [would change]]
+  - [condition, kɔ̃.di.sjɔ̃, "", [condition], "à condition de = as long as"]
+  - [dirait, di.ʁɛ, dire, [would say], "ça te dirait ? = would you like to?"]
+  - [gagnais, ɡa.ɲɛ, gagner, [won, were winning], "si je gagnais = if I won"]
+  - [habitait, a.bi.tɛ, habiter, [lived], "si on habitait = if we lived"]
+  - [importe, ɛ̃.pɔʁt, importer, [matters], "n'importe où = anywhere"]
+  - ["n'importe", nɛ̃.pɔʁt, "", [any], "n'importe où = anywhere"]
+  - [irais-tu, i.ʁɛ.ty, aller, [would you go]]
+  - [irais, i.ʁɛ, aller, [would go]]
+  - ["j'osais", ʒo.zɛ, oser, ["I dared"], "si j'osais = if I dared"]
+  - [osais, o.zɛ, oser, [dared]]
+  - [osé, o.ze, oser, [dared]]
+  - [nagerait, naʒ.ʁɛ, nager, [would swim]]
+  - [partirais, paʁ.ti.ʁɛ, partir, [would leave, would go]]
+  - [pleuvrait, plø.vʁɛ, pleuvoir, [would rain], "au cas où il pleuvrait = in case it rains"]
+  - [pouvais, pu.vɛ, pouvoir, [could], "si tu pouvais = if you could"]
+  - [préviens-moi, pʁe.vjɛ̃.mwa, prévenir, [let me know, warn me]]
+  - [tente, tɑ̃t, tenter, [tempts], "ça te tente ? = do you fancy it?"]
+  - [vivre, vivʁ, "", [to live]]

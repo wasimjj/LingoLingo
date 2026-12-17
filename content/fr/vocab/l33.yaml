@@ -1,0 +1,25 @@
+# Level 33: Regrets. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.j-aurais-du", text: "j'aurais dû", pos: "expression", ipa: "ʒɔ.ʁɛ.dy", syllables: ["j'au", "rais", "dû"], stress: 2, emoji: "😩", examples: ["fr.s.j-aurais-du-partir-plus-tot"]}
+- {id: "fr.v.se-tromper", text: "se tromper", pos: "verb", ipa: "sə.tʁɔ̃.pe", syllables: ["se", "trom", "per"], stress: 2, emoji: "🙃", examples: ["fr.s.je-me-suis-trompe-de-route"]}
+- {id: "fr.v.prevoir", text: "prévoir", pos: "verb", ipa: "pʁe.vwaʁ", syllables: ["pré", "voir"], stress: 1, emoji: "🗓️", examples: ["fr.s.je-n-avais-pas-prevu-ca"]}
+- {id: "fr.v.j-aurais-pu", text: "j'aurais pu", pos: "expression", ipa: "ʒɔ.ʁɛ.py", syllables: ["j'au", "rais", "pu"], stress: 2, emoji: "🤷", examples: ["fr.s.j-aurais-pu-accepter-ce-poste"]}
+- {id: "fr.v.manquer", text: "manquer", pos: "verb", ipa: "mɑ̃.ke", syllables: ["man", "quer"], stress: 1, emoji: "😞", examples: ["fr.s.tu-as-manque-une-belle-occasion"]}
+- {id: "fr.v.l-occasion", text: "l'occasion", pos: "noun", gender: "f", ipa: "lɔ.ka.zjɔ̃", syllables: ["l'o", "cca", "sion"], stress: 2, emoji: "🎟️", examples: ["fr.s.tu-as-manque-une-belle-occasion"]}
+- {id: "fr.v.si-j-avais-su", text: "si j'avais su", pos: "expression", ipa: "si.ʒa.vɛ.sy", syllables: ["si", "j'a", "vais", "su"], stress: 3, emoji: "🤦", examples: ["fr.s.si-j-avais-su-je-serais-venu"]}
+- {id: "fr.v.le-reveil", text: "le réveil", pos: "noun", gender: "m", ipa: "lə.ʁe.vɛj", syllables: ["le", "ré", "veil"], stress: 2, emoji: "⏰", examples: ["fr.s.si-le-reveil-avait-sonne-je-serais-arrive-a-l-heure"]}
+- {id: "fr.v.a-l-heure", text: "à l'heure", pos: "expression", ipa: "a.lœʁ", syllables: ["à", "l'heure"], stress: 1, emoji: "🕘", examples: ["fr.s.si-le-reveil-avait-sonne-je-serais-arrive-a-l-heure"]}
+- {id: "fr.v.rencontrer", text: "rencontrer", pos: "verb", ipa: "ʁɑ̃.kɔ̃.tʁe", syllables: ["ren", "con", "trer"], stress: 2, emoji: "🤝", examples: ["fr.s.si-on-ne-s-etait-pas-rencontres-ma-vie-aurait-ete-differente"]}
+- {id: "fr.v.le-hasard", text: "le hasard", pos: "noun", gender: "m", ipa: "lə.a.zaʁ", syllables: ["le", "ha", "sard"], stress: 2, emoji: "🎲", examples: ["fr.s.on-s-est-rencontres-par-hasard"]}
+- {id: "fr.v.different", text: "différent", pos: "adjective", ipa: "di.fe.ʁɑ̃", syllables: ["di", "ffé", "rent"], stress: 2, emoji: "🔀", feminine: "différente", feminine_ipa: "di.fe.ʁɑ̃t", examples: ["fr.s.si-on-ne-s-etait-pas-rencontres-ma-vie-aurait-ete-differente"]}
+- {id: "fr.v.la-faute", text: "la faute", pos: "noun", gender: "f", ipa: "la.fot", syllables: ["la", "faute"], stress: 1, emoji: "☝️", examples: ["fr.s.ce-n-est-pas-ma-faute"]}
+- {id: "fr.v.expres", text: "exprès", pos: "adverb", ipa: "ɛks.pʁɛ", syllables: ["ex", "près"], stress: 1, emoji: "🎯", examples: ["fr.s.je-ne-l-ai-pas-fait-expres"]}
+- {id: "fr.v.s-excuser", text: "s'excuser", pos: "verb", ipa: "sɛks.ky.ze", syllables: ["s'ex", "cu", "ser"], stress: 2, emoji: "🙇", examples: ["fr.s.il-s-est-excuse-tout-de-suite"]}
+- {id: "fr.v.tu-m-en-veux", text: "tu m'en veux", pos: "expression", ipa: "ty.mɑ̃.vø", syllables: ["tu", "m'en", "veux"], stress: 2, emoji: "😟", examples: ["fr.s.tu-m-en-veux-encore"]}
+- {id: "fr.v.pardonner", text: "pardonner", pos: "verb", ipa: "paʁ.dɔ.ne", syllables: ["par", "do", "nner"], stress: 2, emoji: "🕊️", examples: ["fr.s.pardonne-moi-je-ne-recommencerai-pas"]}
+- {id: "fr.v.promis", text: "promis", pos: "interjection", ipa: "pʁɔ.mi", syllables: ["pro", "mis"], stress: 1, emoji: "🤞", examples: ["fr.s.promis-je-ferai-attention"]}
+- {id: "fr.v.le-recul", text: "le recul", pos: "noun", gender: "m", ipa: "lə.ʁə.kyl", syllables: ["le", "re", "cul"], stress: 2, emoji: "🔙", examples: ["fr.s.avec-le-recul-c-etait-une-erreur"]}
+- {id: "fr.v.refaire", text: "refaire", pos: "verb", ipa: "ʁə.fɛʁ", syllables: ["re", "faire"], stress: 1, emoji: "🔁", examples: ["fr.s.si-c-etait-a-refaire-je-le-referais"]}
+- {id: "fr.v.la-lecon", text: "la leçon", pos: "noun", gender: "f", ipa: "la.lə.sɔ̃", syllables: ["la", "le", "çon"], stress: 2, emoji: "📝", examples: ["fr.s.j-en-ai-tire-une-lecon"]}
+- {id: "fr.v.la-decision", text: "la décision", pos: "noun", gender: "f", plural: "les décisions", ipa: "la.de.si.zjɔ̃", syllables: ["la", "dé", "ci", "sion"], stress: 3, emoji: "⚖️", examples: ["fr.s.c-etait-la-bonne-decision"]}
+- {id: "fr.v.assumer", text: "assumer", pos: "verb", ipa: "a.sy.me", syllables: ["a", "ssu", "mer"], stress: 2, emoji: "🧍", examples: ["fr.s.j-assume-mes-choix"]}
+- {id: "fr.v.le-tort", text: "le tort", pos: "noun", gender: "m", ipa: "lə.tɔʁ", syllables: ["le", "tort"], stress: 1, emoji: "❌", examples: ["fr.s.j-avais-tort-je-le-reconnais"]}

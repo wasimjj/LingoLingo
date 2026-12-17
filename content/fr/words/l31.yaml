@@ -1,0 +1,15 @@
+# Level 31: Society. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.meme", text: "même", ipa: "mɛm", review: "draft_ai"}
+- {id: "fr.w.autres", text: "autres", ipa: "otʁ", of: "autre", review: "draft_ai"}
+- {id: "fr.w.aux", text: "aux", ipa: "o", of: "à + les", review: "draft_ai"}
+- {id: "fr.w.baisse", text: "baissé", ipa: "be.se", of: "baisser", review: "draft_ai"}
+- {id: "fr.w.comprenne", text: "comprenne", ipa: "kɔ̃.pʁɛn", of: "comprendre", review: "draft_ai"}
+- {id: "fr.w.contre", text: "contre", ipa: "kɔ̃tʁ", review: "draft_ai"}
+- {id: "fr.w.d-aider", text: "d'aider", ipa: "de.de", of: "de + aider", review: "draft_ai"}
+- {id: "fr.w.distribue", text: "distribue", ipa: "dis.tʁi.by", of: "distribuer", review: "draft_ai"}
+- {id: "fr.w.doute", text: "doute", ipa: "dut", of: "douter", review: "draft_ai"}
+- {id: "fr.w.s-engage", text: "s'engage", ipa: "sɑ̃.ɡaʒ", of: "s'engager", review: "draft_ai"}
+- {id: "fr.w.engage", text: "engage", ipa: "ɑ̃.ɡaʒ", of: "s'engager", review: "draft_ai"}
+- {id: "fr.w.gagnent", text: "gagnent", ipa: "ɡaɲ", of: "gagner", review: "draft_ai"}
+- {id: "fr.w.gros", text: "gros", ipa: "ɡʁo", review: "draft_ai"}
+- {id: "fr.w.principal", text: "principal", ipa: "pʁɛ̃.si.pal", review: "draft_ai"}

@@ -1,0 +1,136 @@
+# English overlay for level 32. Drafted by AI: not yet reviewed.
+fr.l32:
+  title: "What if…"
+  description: "Imagine other situations, set conditions, make suggestions and talk about your dreams."
+  goals:
+    - {id: g1, review: draft_ai, text: "Imagine a situation with si + imparfait and the conditionnel"}
+    - {id: g2, review: draft_ai, text: "Set a condition (au cas où, à condition de, sinon)"}
+    - {id: g3, review: draft_ai, text: "Suggest plans and talk about dreams (et si…, si seulement…)"}
+fr.l32.u1:
+  title: "If I won the lottery"
+  description: "si + imparfait, then the conditionnel."
+  tip: "si + imparfait, conditionnel: Si je gagnais, j'achèterais… Never the conditionnel right after si."
+  goals:
+    - {id: g1, review: draft_ai, text: "Imagine what you would do"}
+    - {id: g2, review: draft_ai, text: "Ask someone what they would do"}
+fr.l32.u1.k1: {title: "The lottery"}
+fr.l32.u1.k2: {title: "Changing the world"}
+fr.l32.u1.k3: {title: "Listen: what would they do?"}
+fr.l32.u1.k4: {title: "Checkpoint"}
+fr.l32.u2:
+  title: "Just in case"
+  description: "Setting conditions."
+  tip: "au cas où + conditionnel (in case). à condition de + infinitive (as long as). sinon = otherwise."
+  goals:
+    - {id: g1, review: draft_ai, text: "Plan for something that might happen"}
+    - {id: g2, review: draft_ai, text: "Accept with a condition"}
+fr.l32.u2.k1: {title: "In case it rains"}
+fr.l32.u2.k2: {title: "As long as…"}
+fr.l32.u2.k3: {title: "Set your conditions"}
+fr.l32.u2.k4: {title: "Checkpoint"}
+fr.l32.u3:
+  title: "How about…?"
+  description: "Making suggestions and giving advice."
+  tip: "Et si on + imparfait ? = How about…? Ça te dirait de + infinitive ? = Would you like to…?"
+  goals:
+    - {id: g1, review: draft_ai, text: "Suggest a plan"}
+    - {id: g2, review: draft_ai, text: "Accept or refuse a suggestion"}
+fr.l32.u3.k1: {title: "How about a picnic?"}
+fr.l32.u3.k2: {title: "I'd love to"}
+fr.l32.u3.k3: {title: "Review"}
+fr.l32.u3.k4: {title: "Checkpoint"}
+fr.l32.u4:
+  title: "If only…"
+  description: "Dreams, wishes and courage."
+  tip: "Si seulement + imparfait = If only… J'aimerais tellement + infinitive = I would so love to…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you wish were different"}
+    - {id: g2, review: draft_ai, text: "Talk about your dreams"}
+fr.l32.u4.k1: {title: "My dream"}
+fr.l32.u4.k2: {title: "Adventure"}
+fr.l32.u4.k3: {title: "Tell us your dream"}
+fr.l32.u4.k4: {title: "Checkpoint"}
+
+fr.s.si-je-gagnais-au-loto-j-acheterais-une-maison: {tr: "If I won the lottery, I'd buy a house."}
+fr.s.si-on-habitait-au-bord-de-la-mer-on-nagerait-tous-les-jours: {tr: "If we lived by the sea, we'd swim every day."}
+fr.s.si-tu-pouvais-vivre-n-importe-ou-ou-irais-tu: {tr: "If you could live anywhere, where would you go?"}
+fr.s.imagine-tu-as-le-pouvoir-de-changer-une-chose: {tr: "Imagine you have the power to change one thing."}
+fr.s.si-j-avais-le-pouvoir-je-changerais-le-monde: {tr: "If I had the power, I'd change the world."}
+fr.s.qu-est-ce-que-tu-changerais-en-premier: {tr: "What would you change first?"}
+fr.s.prends-un-parapluie-au-cas-ou-il-pleuvrait: {tr: "Take an umbrella in case it rains."}
+fr.s.depeche-toi-sinon-on-va-rater-le-train: {tr: "Hurry up, or we'll miss the train."}
+fr.s.note-mon-numero-au-cas-ou: {tr: "Write down my number, just in case."}
+fr.s.j-accepte-a-condition-de-partir-tot: {tr: "I'll accept, as long as we leave early."}
+fr.s.previens-moi-si-tu-as-un-probleme: {tr: "Let me know if you have a problem."}
+fr.s.tu-peux-venir-a-condition-de-prevenir-avant: {tr: "You can come, as long as you tell us first."}
+fr.s.et-si-on-allait-au-cinema-ce-soir: {tr: "How about going to the cinema tonight?"}
+fr.s.ca-te-dirait-de-faire-un-pique-nique: {tr: "Would you like to have a picnic?"}
+fr.s.si-j-etais-toi-j-accepterais: {tr: "If I were you, I'd accept."}
+fr.s.ca-te-tente-une-balade: {tr: "Do you fancy a walk?"}
+fr.s.volontiers-avec-plaisir: {tr: "I'd love to, with pleasure!"}
+fr.s.on-pourrait-plutot-rester-ici: {tr: "We could stay here instead."}
+fr.s.si-seulement-j-avais-plus-de-temps: {tr: "If only I had more time!"}
+fr.s.j-aimerais-tellement-realiser-mon-reve: {tr: "I'd so love to make my dream come true."}
+fr.s.si-seulement-il-faisait-moins-froid: {tr: "If only it were less cold!"}
+fr.s.si-j-osais-je-partirais-a-l-aventure: {tr: "If I dared, I'd set off on an adventure."}
+fr.s.il-faut-etre-courageux-pour-tout-quitter: {tr: "You have to be brave to leave everything."}
+fr.s.elle-a-ose-changer-de-vie: {tr: "She dared to change her life."}
+fr.g.si-imparfait:
+  title: "If I had…, I would…"
+  summary: "Si je gagnais au loto, j'achèterais une maison."
+  body: |
+    **si** + **imparfait**, then **conditionnel**:
+
+    - *Si je **gagnais** au loto, j'**achèterais** une maison.*
+    - *Si on **habitait** au bord de la mer, on **nagerait** tous les jours.*
+    - *Si j'**avais** le pouvoir, je **changerais** le monde.*
+
+    The order can change: *J'achèterais une maison si je gagnais.* The conditionnel never comes right after *si*.
+fr.v.gagner: {gloss: ["to win", "to earn"]}
+fr.v.le-loto: {gloss: ["the lottery"]}
+fr.v.le-bord: {gloss: ["the edge", "the side"], note: "au bord de la mer = by the sea"}
+fr.v.imaginer: {gloss: ["to imagine"]}
+fr.v.le-pouvoir: {gloss: ["power"]}
+fr.v.le-monde: {gloss: ["the world"]}
+fr.g.conditions:
+  title: "In case, as long as, otherwise"
+  summary: "Prends un parapluie au cas où il pleuvrait."
+  body: |
+    - **au cas où** + conditionnel: *Prends un parapluie **au cas où** il **pleuvrait**.* Alone: *Note mon numéro, **au cas où**.*
+    - **à condition de** + infinitive: *J'accepte, **à condition de** partir tôt.*
+    - **sinon** = otherwise: *Dépêche-toi, **sinon** on va rater le train.*
+fr.v.au-cas-ou: {gloss: ["in case", "just in case"]}
+fr.v.sinon: {gloss: ["otherwise", "or else"]}
+fr.v.se-depecher: {gloss: ["to hurry"]}
+fr.v.a-condition-de: {gloss: ["as long as", "provided that"]}
+fr.v.accepter: {gloss: ["to accept", "to agree"]}
+fr.v.prevenir: {gloss: ["to warn", "to let know"]}
+fr.g.et-si-on:
+  title: "Suggesting: et si on…, ça te dirait…"
+  summary: "Et si on allait au cinéma ? Ça te dirait de faire un pique-nique ?"
+  body: |
+    - **Et si on** + imparfait ? *Et si on **allait** au cinéma ce soir ?*
+    - **Ça te dirait de** + infinitive ? *Ça te dirait de faire un pique-nique ?*
+    - **Ça te tente ?** — Does that tempt you?
+    - **Si j'étais toi**, + conditionnel: *Si j'étais toi, j'accepterais.*
+
+    Answers: **Volontiers !** **Avec plaisir !** **Plutôt…**
+fr.v.et-si: {gloss: ["how about", "what if"]}
+fr.v.ca-te-dirait: {gloss: ["would you like to", "how about"]}
+fr.v.le-pique-nique: {gloss: ["the picnic"]}
+fr.v.tenter: {gloss: ["to tempt", "to try"], note: "ça te tente ? = do you fancy it?"}
+fr.v.volontiers: {gloss: ["gladly", "I'd love to"]}
+fr.v.la-balade: {gloss: ["the walk", "the stroll", "the ride"]}
+fr.g.si-seulement:
+  title: "If only…"
+  summary: "Si seulement j'avais plus de temps !"
+  body: |
+    - **Si seulement** + imparfait: *Si seulement j'**avais** plus de temps !*
+    - **J'aimerais tellement** + infinitive: *J'aimerais tellement réaliser mon rêve.*
+    - **Si j'osais**, + conditionnel: *Si j'osais, je partirais à l'aventure.*
+fr.v.si-seulement: {gloss: ["if only"]}
+fr.v.realiser: {gloss: ["to make come true", "to achieve", "to make"]}
+fr.v.tellement: {gloss: ["so", "so much"]}
+fr.v.oser: {gloss: ["to dare"]}
+fr.v.l-aventure: {gloss: ["adventure"]}
+fr.v.courageux: {gloss: ["brave", "courageous"]}

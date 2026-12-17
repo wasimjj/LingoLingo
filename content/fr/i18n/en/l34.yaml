@@ -1,0 +1,139 @@
+# English overlay for level 34. Drafted by AI: not yet reviewed.
+fr.l34:
+  title: "He said that…"
+  description: "Report what people say and ask, in the present and the past, and pass on messages."
+  goals:
+    - {id: g1, review: draft_ai, text: "Report what someone says or tells you to do"}
+    - {id: g2, review: draft_ai, text: "Report what someone said, with the tense changes"}
+    - {id: g3, review: draft_ai, text: "Report questions and pass on a message"}
+fr.l34.u1:
+  title: "He says that…"
+  description: "Reporting in the present."
+  tip: "dire que + sentence. dire / demander à quelqu'un de + infinitive: Elle me demande de l'appeler."
+  goals:
+    - {id: g1, review: draft_ai, text: "Report what someone says"}
+    - {id: g2, review: draft_ai, text: "Report what someone tells you to do"}
+fr.l34.u1.k1: {title: "The announcement"}
+fr.l34.u1.k2: {title: "She asks me to call"}
+fr.l34.u1.k3: {title: "Listen: what did they say?"}
+fr.l34.u1.k4: {title: "Checkpoint"}
+fr.l34.u2:
+  title: "He said he would come"
+  description: "Reporting in the past, with the tense changes."
+  tip: "After a past verb (il a dit que): présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel."
+  goals:
+    - {id: g1, review: draft_ai, text: "Report what someone said yesterday"}
+    - {id: g2, review: draft_ai, text: "Say who lied or told the truth"}
+fr.l34.u2.k1: {title: "He admitted it"}
+fr.l34.u2.k2: {title: "I thought you'd left"}
+fr.l34.u2.k3: {title: "Who said what?"}
+fr.l34.u2.k4: {title: "Checkpoint"}
+fr.l34.u3:
+  title: "She asked me if…"
+  description: "Reporting questions."
+  tip: "Il m'a demandé si… / où… / ce que… The question becomes a normal sentence, with the same tense changes."
+  goals:
+    - {id: g1, review: draft_ai, text: "Report a question someone asked you"}
+    - {id: g2, review: draft_ai, text: "Say what you found out"}
+fr.l34.u3.k1: {title: "Asking for information"}
+fr.l34.u3.k2: {title: "An explanation"}
+fr.l34.u3.k3: {title: "Review"}
+fr.l34.u3.k4: {title: "Checkpoint"}
+fr.l34.u4:
+  title: "Tell him I called"
+  description: "Passing on messages."
+  tip: "de ma part = from me. Tu lui diras que… = Tell him that… (futur, friendly)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Pass on a message"}
+    - {id: g2, review: draft_ai, text: "Say you can't reach someone"}
+fr.l34.u4.k1: {title: "From me"}
+fr.l34.u4.k2: {title: "Voicemail"}
+fr.l34.u4.k3: {title: "Pass on a message"}
+fr.l34.u4.k4: {title: "Checkpoint"}
+
+fr.s.il-dit-qu-il-est-malade: {tr: "He says he's ill."}
+fr.s.elle-repete-toujours-qu-elle-est-fatiguee: {tr: "She keeps saying she's tired."}
+fr.s.le-directeur-annonce-qu-il-part-a-la-retraite: {tr: "The director announces he's retiring."}
+fr.s.elle-me-demande-de-l-appeler: {tr: "She's asking me to call her."}
+fr.s.le-ministre-affirme-que-tout-va-bien: {tr: "The minister says everything is fine."}
+fr.s.mon-medecin-me-dit-de-faire-du-sport: {tr: "My doctor tells me to exercise."}
+fr.s.il-m-a-dit-qu-il-viendrait-demain: {tr: "He told me he would come tomorrow."}
+fr.s.elle-a-explique-qu-elle-etait-malade: {tr: "She explained that she was ill."}
+fr.s.il-a-avoue-qu-il-avait-menti: {tr: "He admitted he had lied."}
+fr.s.il-a-jure-qu-il-ne-mentait-pas: {tr: "He swore he wasn't lying."}
+fr.s.elle-a-pretendu-qu-elle-avait-tout-compris: {tr: "She claimed she had understood everything."}
+fr.s.je-croyais-que-tu-etais-parti: {tr: "I thought you had left."}
+fr.s.il-m-a-demande-si-j-etais-libre: {tr: "He asked me if I was free."}
+fr.s.elle-voulait-savoir-ou-se-trouvait-la-gare: {tr: "She wanted to know where the station was."}
+fr.s.je-me-suis-renseigne-sur-les-horaires: {tr: "I found out about the times."}
+fr.s.ils-m-ont-demande-ce-que-je-voulais: {tr: "They asked me what I wanted."}
+fr.s.j-ignorais-qu-il-y-avait-un-retard: {tr: "I didn't know there was a delay."}
+fr.s.on-nous-a-donne-une-explication: {tr: "We were given an explanation."}
+fr.s.dis-lui-bonjour-de-ma-part: {tr: "Say hello to him from me.", alt: ["Say hi to her from me."]}
+fr.s.je-lui-transmettrai-le-message: {tr: "I'll pass on the message to him."}
+fr.s.tu-lui-diras-que-je-l-appellerai: {tr: "Tell her I'll call her."}
+fr.s.j-ai-laisse-un-message-sur-son-repondeur: {tr: "I left a message on his voicemail."}
+fr.s.je-n-arrive-pas-a-le-joindre: {tr: "I can't get hold of him."}
+fr.s.il-a-dit-qu-il-rappellerait-plus-tard: {tr: "He said he would call back later."}
+fr.g.reported-present:
+  title: "He says that…, she asks me to…"
+  summary: "Il dit qu'il est malade. Elle me demande de l'appeler."
+  body: |
+    - **dire que / annoncer que / affirmer que** + sentence: *Il **dit qu'**il est malade.*
+    - **dire de / demander de** + infinitive for an order or request: *Elle me **demande de** l'appeler.*
+    *Mon médecin me **dit de** faire du sport.*
+
+    Change the person: *« Je suis malade »* → *Il dit qu'**il** est malade.*
+fr.v.repeter: {gloss: ["to repeat", "to keep saying"]}
+fr.v.annoncer: {gloss: ["to announce"]}
+fr.v.la-retraite: {gloss: ["retirement"], note: "partir à la retraite = to retire"}
+fr.v.affirmer: {gloss: ["to state", "to claim"]}
+fr.v.le-directeur: {gloss: ["the director", "the manager", "the head"]}
+fr.v.le-ministre: {gloss: ["the minister"]}
+fr.g.reported-past:
+  title: "He said he would…"
+  summary: "Il m'a dit qu'il viendrait demain."
+  body: |
+    When the reporting verb is in the past, the tenses move back:
+
+    | They said | You report |
+    |---|---|
+    | « Je **suis** malade. » | Elle a dit qu'elle **était** malade. |
+    | « J'**ai menti**. » | Il a avoué qu'il **avait menti**. |
+    | « Je **viendrai** demain. » | Il a dit qu'il **viendrait** demain. |
+fr.v.pretendre: {gloss: ["to claim"]}
+fr.v.avouer: {gloss: ["to admit", "to confess"]}
+fr.v.mentir: {gloss: ["to lie"]}
+fr.v.jurer: {gloss: ["to swear"]}
+fr.v.croire: {gloss: ["to believe", "to think"]}
+fr.v.tout-compris: {gloss: ["understood everything", "all included"]}
+fr.g.reported-questions:
+  title: "She asked me if…"
+  summary: "Il m'a demandé si j'étais libre."
+  body: |
+    | Question | Reported |
+    |---|---|
+    | « Tu es libre ? » | Il m'a demandé **si** j'étais libre. |
+    | « Où se trouve la gare ? » | Elle voulait savoir **où** se trouvait la gare. |
+    | « Qu'est-ce que tu veux ? » | Ils m'ont demandé **ce que** je voulais. |
+fr.v.se-renseigner: {gloss: ["to find out", "to ask for information"]}
+fr.v.l-horaire: {gloss: ["the timetable", "the schedule", "the times"]}
+fr.v.se-trouver: {gloss: ["to be (located)", "to be found"]}
+fr.v.ignorer: {gloss: ["not to know", "to be unaware of"]}
+fr.v.le-retard: {gloss: ["the delay"]}
+fr.v.l-explication: {gloss: ["the explanation"]}
+fr.g.passing-messages:
+  title: "Passing on a message"
+  summary: "Dis-lui bonjour de ma part. Je lui transmettrai le message."
+  body: |
+    - **Dis-lui bonjour de ma part.** — Say hello to him from me.
+    - **Je lui transmettrai le message.** — I'll pass on the message.
+    - **Tu lui diras que…** — Tell him that…
+    - **Je n'arrive pas à le joindre.** — I can't reach him.
+    - **Il a dit qu'il rappellerait.** — He said he would call back.
+fr.v.transmettre: {gloss: ["to pass on", "to forward"]}
+fr.v.de-ma-part: {gloss: ["from me", "on my behalf"]}
+fr.v.le-message: {gloss: ["the message"]}
+fr.v.le-repondeur: {gloss: ["voicemail", "the answering machine"]}
+fr.v.joindre: {gloss: ["to reach", "to contact", "to get hold of"]}
+fr.v.arriver-a: {gloss: ["to manage to"]}

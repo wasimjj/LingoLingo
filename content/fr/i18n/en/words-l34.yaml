@@ -1,0 +1,30 @@
+# English meanings for Level 34's small words. Drafted by AI: not yet reviewed.
+fr.w.j-ignorais: {gloss: ["I didn't know"]}
+fr.w.ignorais: {gloss: ["didn't know"]}
+fr.w.affirme: {gloss: ["states", "claims"]}
+fr.w.appellerai: {gloss: ["will call"]}
+fr.w.l-appellerai: {gloss: ["will call him", "will call her"]}
+fr.w.l-appeler: {gloss: ["to call him", "to call her"]}
+fr.w.avoue: {gloss: ["admitted"]}
+fr.w.croyais: {gloss: ["thought", "believed"]}
+fr.w.diras: {gloss: ["will tell", "will say"], note: "tu lui diras = tell him"}
+fr.w.explique: {gloss: ["explained"]}
+fr.w.jure: {gloss: ["swore"]}
+fr.w.laisse: {gloss: ["left"]}
+fr.w.m-ont: {gloss: ["have me", "have to me"], note: "ils m'ont demandé = they asked me"}
+fr.w.ont: {gloss: ["have"]}
+fr.w.mentait: {gloss: ["was lying"]}
+fr.w.menti: {gloss: ["lied"]}
+fr.w.n-arrive: {gloss: ["can't manage"], note: "je n'arrive pas à = I can't manage to"}
+fr.w.pretendu: {gloss: ["claimed"]}
+fr.w.qu-elle: {gloss: ["that she"]}
+fr.w.rappellerait: {gloss: ["would call back"]}
+fr.w.renseigne: {gloss: ["found out", "informed"]}
+fr.w.renseignee: {gloss: ["found out", "informed"]}
+fr.w.repete: {gloss: ["repeats", "keeps saying"]}
+fr.w.transmettrai: {gloss: ["will pass on"]}
+fr.w.trouvait: {gloss: ["was", "was found"], note: "où se trouvait la gare = where the station was"}
+fr.w.viendrait: {gloss: ["would come"]}
+fr.w.voulais: {gloss: ["wanted"]}
+fr.w.voulait: {gloss: ["wanted"]}
+fr.w.etais: {gloss: ["were", "was"]}

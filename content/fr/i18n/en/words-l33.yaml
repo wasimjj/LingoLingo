@@ -1,0 +1,30 @@
+# English meanings for Level 33's small words. Drafted by AI: not yet reviewed.
+fr.w.j-assume: {gloss: ["I stand by", "I take responsibility for"]}
+fr.w.assume: {gloss: ["stand by", "take responsibility for"]}
+fr.w.j-aurais: {gloss: ["I would have"]}
+fr.w.aurais: {gloss: ["would have"], note: "tu aurais dû = you should have"}
+fr.w.aurait: {gloss: ["would have"]}
+fr.w.aide-2: {gloss: ["helped"]}
+fr.w.avais: {gloss: ["had"]}
+fr.w.du-2: {gloss: ["had to"], note: "j'aurais dû = I should have"}
+fr.w.excuse: {gloss: ["apologised"]}
+fr.w.ferai: {gloss: ["will do", "will make"]}
+fr.w.m-avais: {gloss: ["had me", "had to me"]}
+fr.w.manque-2: {gloss: ["missed"]}
+fr.w.n-avais: {gloss: ["had not"]}
+fr.w.pardonne-moi: {gloss: ["forgive me"]}
+fr.w.prevu: {gloss: ["planned", "expected"]}
+fr.w.pu: {gloss: ["been able to"], note: "j'aurais pu = I could have"}
+fr.w.recommencerai: {gloss: ["will do again", "will start again"]}
+fr.w.reconnais: {gloss: ["admit", "recognise"]}
+fr.w.referais: {gloss: ["would do again"]}
+fr.w.rencontre: {gloss: ["met"]}
+fr.w.rencontree: {gloss: ["met"]}
+fr.w.route: {gloss: ["road", "way"]}
+fr.w.serais: {gloss: ["would be"], note: "je serais venu = I would have come"}
+fr.w.su: {gloss: ["known"], note: "si j'avais su = if I had known"}
+fr.w.t-aurais: {gloss: ["would have you", "would have to you"]}
+fr.w.tire: {gloss: ["drawn", "pulled"], note: "tirer une leçon = to learn a lesson"}
+fr.w.trompe: {gloss: ["wrong", "mistaken"], note: "je me suis trompé de route = I took the wrong road"}
+fr.w.trompee: {gloss: ["wrong", "mistaken"]}
+fr.w.venue: {gloss: ["come", "came"]}

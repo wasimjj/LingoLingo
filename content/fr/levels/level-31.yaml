@@ -1,0 +1,43 @@
+id: fr.l31
+ordinal: 31
+stage: 4
+cefr: B2.1
+units:
+  - id: fr.l31.u1
+    grammar: [fr.g.subjunctive-doubt]
+    lessons:
+      - {id: fr.l31.u1.k1, kind: learn, vocab: [fr.v.douter, fr.v.la-societe, fr.v.le-changement],
+         sentences: [fr.s.je-ne-pense-pas-que-ce-soit-une-bonne-idee, fr.s.je-doute-qu-il-ait-raison, fr.s.la-societe-a-besoin-de-changement]}
+      - {id: fr.l31.u1.k2, kind: learn, vocab: [fr.v.la-raison, fr.v.certain, fr.v.le-resultat],
+         sentences: [fr.s.je-ne-suis-pas-certain-qu-il-comprenne, fr.s.tu-as-raison-c-est-vrai, fr.s.il-n-est-pas-sur-que-le-resultat-soit-bon]}
+      - {id: fr.l31.u1.k3, kind: listening}
+      - {id: fr.l31.u1.k4, kind: checkpoint}
+  - id: fr.l31.u2
+    grammar: [fr.g.bien-que]
+    lessons:
+      - {id: fr.l31.u2.k1, kind: learn, vocab: [fr.v.bien-que, fr.v.meme-si, fr.v.le-chomage],
+         sentences: [fr.s.bien-qu-il-soit-jeune-il-a-beaucoup-d-experience, fr.s.meme-si-c-est-difficile-il-faut-essayer, fr.s.le-chomage-a-baisse-cette-annee]}
+      - {id: fr.l31.u2.k2, kind: learn, vocab: [fr.v.l-egalite, fr.v.injuste, fr.v.lutter],
+         sentences: [fr.s.il-faut-lutter-pour-l-egalite, fr.s.c-est-injuste-que-les-femmes-gagnent-moins, fr.s.bien-que-ce-soit-difficile-on-continue-a-lutter]}
+      - {id: fr.l31.u2.k3, kind: speaking, sentences: [fr.s.bien-qu-il-soit-jeune-il-a-beaucoup-d-experience, fr.s.bien-que-ce-soit-difficile-on-continue-a-lutter, fr.s.je-ne-pense-pas-que-ce-soit-une-bonne-idee, fr.s.c-est-injuste-que-les-femmes-gagnent-moins]}
+      - {id: fr.l31.u2.k4, kind: checkpoint}
+  - id: fr.l31.u3
+    grammar: [fr.g.weighing-arguments]
+    lessons:
+      - {id: fr.l31.u3.k1, kind: learn, vocab: [fr.v.d-un-cote, fr.v.par-contre, fr.v.l-avantage],
+         sentences: [fr.s.d-un-cote-c-est-pratique-de-l-autre-c-est-cher, fr.s.le-principal-avantage-c-est-le-prix]}
+      - {id: fr.l31.u3.k2, kind: learn, vocab: [fr.v.l-inconvenient, fr.v.il-est-vrai-que, fr.v.le-debat],
+         sentences: [fr.s.par-contre-il-y-a-un-gros-inconvenient, fr.s.il-est-vrai-que-c-est-rapide-mais-c-est-cher, fr.s.le-debat-etait-tres-interessant]}
+      - {id: fr.l31.u3.k3, kind: review}
+      - {id: fr.l31.u3.k4, kind: checkpoint}
+  - id: fr.l31.u4
+    grammar: [fr.g.getting-involved]
+    lessons:
+      - {id: fr.l31.u4.k1, kind: learn, vocab: [fr.v.l-association, fr.v.benevole, fr.v.s-engager],
+         sentences: [fr.s.je-suis-benevole-dans-une-association, fr.s.elle-s-engage-pour-l-environnement]}
+      - {id: fr.l31.u4.k2, kind: learn, vocab: [fr.v.ca-vaut-la-peine, fr.v.les-sans-abri, fr.v.solidaire],
+         sentences: [fr.s.ca-vaut-la-peine-d-aider-les-autres, fr.s.on-distribue-des-repas-aux-sans-abri, fr.s.les-gens-du-quartier-sont-tres-solidaires]}
+      - {id: fr.l31.u4.k3, kind: speaking, sentences: [fr.s.d-un-cote-c-est-pratique-de-l-autre-c-est-cher, fr.s.il-est-vrai-que-c-est-rapide-mais-c-est-cher, fr.s.les-gens-du-quartier-sont-tres-solidaires, fr.s.par-contre-il-y-a-un-gros-inconvenient]}
+      - {id: fr.l31.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

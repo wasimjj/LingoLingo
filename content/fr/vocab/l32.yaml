@@ -1,0 +1,25 @@
+# Level 32: What if…. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.gagner", text: "gagner", pos: "verb", ipa: "ɡa.ɲe", syllables: ["ga", "gner"], stress: 1, emoji: "🏆", examples: ["fr.s.si-je-gagnais-au-loto-j-acheterais-une-maison"]}
+- {id: "fr.v.le-loto", text: "le loto", pos: "noun", gender: "m", ipa: "lə.lo.to", syllables: ["le", "lo", "to"], stress: 2, emoji: "🎰", examples: ["fr.s.si-je-gagnais-au-loto-j-acheterais-une-maison"]}
+- {id: "fr.v.le-bord", text: "le bord", pos: "noun", gender: "m", ipa: "lə.bɔʁ", syllables: ["le", "bord"], stress: 1, emoji: "🏖️", examples: ["fr.s.si-on-habitait-au-bord-de-la-mer-on-nagerait-tous-les-jours"]}
+- {id: "fr.v.imaginer", text: "imaginer", pos: "verb", ipa: "i.ma.ʒi.ne", syllables: ["i", "ma", "gi", "ner"], stress: 3, emoji: "💭", examples: ["fr.s.imagine-tu-as-le-pouvoir-de-changer-une-chose"]}
+- {id: "fr.v.le-pouvoir", text: "le pouvoir", pos: "noun", gender: "m", ipa: "lə.pu.vwaʁ", syllables: ["le", "pou", "voir"], stress: 2, emoji: "⚡", examples: ["fr.s.imagine-tu-as-le-pouvoir-de-changer-une-chose"]}
+- {id: "fr.v.le-monde", text: "le monde", pos: "noun", gender: "m", ipa: "lə.mɔ̃d", syllables: ["le", "monde"], stress: 1, emoji: "🌍", examples: ["fr.s.si-j-avais-le-pouvoir-je-changerais-le-monde"]}
+- {id: "fr.v.au-cas-ou", text: "au cas où", pos: "expression", ipa: "o.ka.u", syllables: ["au", "cas", "où"], stress: 2, emoji: "☂️", examples: ["fr.s.prends-un-parapluie-au-cas-ou-il-pleuvrait"]}
+- {id: "fr.v.sinon", text: "sinon", pos: "conjunction", ipa: "si.nɔ̃", syllables: ["si", "non"], stress: 1, emoji: "⚠️", examples: ["fr.s.depeche-toi-sinon-on-va-rater-le-train"]}
+- {id: "fr.v.se-depecher", text: "se dépêcher", pos: "verb", ipa: "sə.de.pe.ʃe", syllables: ["se", "dé", "pê", "cher"], stress: 3, emoji: "🏃", examples: ["fr.s.depeche-toi-sinon-on-va-rater-le-train"]}
+- {id: "fr.v.a-condition-de", text: "à condition de", pos: "expression", ipa: "a.kɔ̃.di.sjɔ̃.də", syllables: ["à", "con", "di", "tion", "de"], stress: 3, emoji: "📜", examples: ["fr.s.j-accepte-a-condition-de-partir-tot"]}
+- {id: "fr.v.accepter", text: "accepter", pos: "verb", ipa: "ak.sɛp.te", syllables: ["ac", "cep", "ter"], stress: 2, emoji: "👍", examples: ["fr.s.j-accepte-a-condition-de-partir-tot"]}
+- {id: "fr.v.prevenir", text: "prévenir", pos: "verb", ipa: "pʁe.və.niʁ", syllables: ["pré", "ve", "nir"], stress: 2, emoji: "📣", examples: ["fr.s.previens-moi-si-tu-as-un-probleme"]}
+- {id: "fr.v.et-si", text: "et si", pos: "expression", ipa: "e.si", syllables: ["et", "si"], stress: 1, emoji: "💡", examples: ["fr.s.et-si-on-allait-au-cinema-ce-soir"]}
+- {id: "fr.v.ca-te-dirait", text: "ça te dirait", pos: "expression", ipa: "sa.tə.di.ʁɛ", syllables: ["ça", "te", "di", "rait"], stress: 3, emoji: "🙂", examples: ["fr.s.ca-te-dirait-de-faire-un-pique-nique"]}
+- {id: "fr.v.le-pique-nique", text: "le pique-nique", pos: "noun", gender: "m", ipa: "lə.pik.nik", syllables: ["le", "pique", "nique"], stress: 2, emoji: "🧺", examples: ["fr.s.ca-te-dirait-de-faire-un-pique-nique"]}
+- {id: "fr.v.tenter", text: "tenter", pos: "verb", ipa: "tɑ̃.te", syllables: ["ten", "ter"], stress: 1, emoji: "😋", examples: ["fr.s.ca-te-tente-une-balade"]}
+- {id: "fr.v.volontiers", text: "volontiers", pos: "adverb", ipa: "vɔ.lɔ̃.tje", syllables: ["vo", "lon", "tiers"], stress: 2, emoji: "😊", examples: ["fr.s.volontiers-avec-plaisir"]}
+- {id: "fr.v.la-balade", text: "la balade", pos: "noun", gender: "f", ipa: "la.ba.lad", syllables: ["la", "ba", "lade"], stress: 2, emoji: "🚶", examples: ["fr.s.ca-te-tente-une-balade"]}
+- {id: "fr.v.si-seulement", text: "si seulement", pos: "expression", ipa: "si.sœl.mɑ̃", syllables: ["si", "seule", "ment"], stress: 2, emoji: "🌠", examples: ["fr.s.si-seulement-j-avais-plus-de-temps"]}
+- {id: "fr.v.realiser", text: "réaliser", pos: "verb", ipa: "ʁe.a.li.ze", syllables: ["ré", "a", "li", "ser"], stress: 3, emoji: "✨", examples: ["fr.s.j-aimerais-tellement-realiser-mon-reve"]}
+- {id: "fr.v.tellement", text: "tellement", pos: "adverb", ipa: "tɛl.mɑ̃", syllables: ["telle", "ment"], stress: 1, emoji: "💗", examples: ["fr.s.j-aimerais-tellement-realiser-mon-reve"]}
+- {id: "fr.v.oser", text: "oser", pos: "verb", ipa: "o.ze", syllables: ["o", "ser"], stress: 1, emoji: "🦁", examples: ["fr.s.elle-a-ose-changer-de-vie"]}
+- {id: "fr.v.l-aventure", text: "l'aventure", pos: "noun", gender: "f", ipa: "la.vɑ̃.tyʁ", syllables: ["l'a", "ven", "ture"], stress: 2, emoji: "🗺️", examples: ["fr.s.si-j-osais-je-partirais-a-l-aventure"]}
+- {id: "fr.v.courageux", text: "courageux", pos: "adjective", ipa: "ku.ʁa.ʒø", syllables: ["cou", "ra", "geux"], stress: 2, emoji: "🦸", feminine: "courageuse", feminine_ipa: "ku.ʁa.ʒøz", examples: ["fr.s.il-faut-etre-courageux-pour-tout-quitter"]}

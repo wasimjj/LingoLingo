@@ -1,0 +1,30 @@
+# Level 34: He said that…. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.j-ignorais", text: "j'ignorais", ipa: "ʒi.ɲɔ.ʁɛ", of: "ignorer", review: "draft_ai"}
+- {id: "fr.w.ignorais", text: "ignorais", ipa: "i.ɲɔ.ʁɛ", of: "ignorer", review: "draft_ai"}
+- {id: "fr.w.affirme", text: "affirme", ipa: "a.fiʁm", of: "affirmer", review: "draft_ai"}
+- {id: "fr.w.appellerai", text: "appellerai", ipa: "a.pɛl.ʁe", of: "appeler", review: "draft_ai"}
+- {id: "fr.w.l-appellerai", text: "l'appellerai", ipa: "la.pɛl.ʁe", of: "le + appellerai", review: "draft_ai"}
+- {id: "fr.w.l-appeler", text: "l'appeler", ipa: "la.ple", of: "le + appeler", review: "draft_ai"}
+- {id: "fr.w.avoue", text: "avoué", ipa: "a.vwe", of: "avouer", review: "draft_ai"}
+- {id: "fr.w.croyais", text: "croyais", ipa: "kʁwa.jɛ", of: "croire", review: "draft_ai"}
+- {id: "fr.w.diras", text: "diras", ipa: "di.ʁa", of: "dire", review: "draft_ai"}
+- {id: "fr.w.explique", text: "expliqué", ipa: "ɛks.pli.ke", of: "expliquer", review: "draft_ai"}
+- {id: "fr.w.jure", text: "juré", ipa: "ʒy.ʁe", of: "jurer", review: "draft_ai"}
+- {id: "fr.w.laisse", text: "laissé", ipa: "le.se", of: "laisser", review: "draft_ai"}
+- {id: "fr.w.m-ont", text: "m'ont", ipa: "mɔ̃", of: "me + ont", review: "draft_ai"}
+- {id: "fr.w.ont", text: "ont", ipa: "ɔ̃", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.mentait", text: "mentait", ipa: "mɑ̃.tɛ", of: "mentir", review: "draft_ai"}
+- {id: "fr.w.menti", text: "menti", ipa: "mɑ̃.ti", of: "mentir", review: "draft_ai"}
+- {id: "fr.w.n-arrive", text: "n'arrive", ipa: "na.ʁiv", of: "ne + arriver", review: "draft_ai"}
+- {id: "fr.w.pretendu", text: "prétendu", ipa: "pʁe.tɑ̃.dy", of: "prétendre", review: "draft_ai"}
+- {id: "fr.w.qu-elle", text: "qu'elle", ipa: "kɛl", of: "que + elle", review: "draft_ai"}
+- {id: "fr.w.rappellerait", text: "rappellerait", ipa: "ʁa.pɛl.ʁɛ", of: "rappeler", review: "draft_ai"}
+- {id: "fr.w.renseigne", text: "renseigné", ipa: "ʁɑ̃.sɛ.ɲe", of: "se renseigner", review: "draft_ai"}
+- {id: "fr.w.renseignee", text: "renseignée", ipa: "ʁɑ̃.sɛ.ɲe", of: "se renseigner", review: "draft_ai"}
+- {id: "fr.w.repete", text: "répète", ipa: "ʁe.pɛt", of: "répéter", review: "draft_ai"}
+- {id: "fr.w.transmettrai", text: "transmettrai", ipa: "tʁɑ̃s.mɛ.tʁe", of: "transmettre", review: "draft_ai"}
+- {id: "fr.w.trouvait", text: "trouvait", ipa: "tʁu.vɛ", of: "trouver", review: "draft_ai"}
+- {id: "fr.w.viendrait", text: "viendrait", ipa: "vjɛ̃.dʁɛ", of: "venir", review: "draft_ai"}
+- {id: "fr.w.voulais", text: "voulais", ipa: "vu.lɛ", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.voulait", text: "voulait", ipa: "vu.lɛ", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.etais", text: "étais", ipa: "e.tɛ", of: "être", review: "draft_ai"}

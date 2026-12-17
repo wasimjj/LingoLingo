@@ -1,0 +1,23 @@
+# Level 31: Society. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.je-ne-pense-pas-que-ce-soit-une-bonne-idee", text: "Je ne pense pas que ce soit une bonne idée."}
+- {id: "fr.s.je-doute-qu-il-ait-raison", text: "Je doute qu'il ait raison."}
+- {id: "fr.s.la-societe-a-besoin-de-changement", text: "La société a besoin de changement."}
+- {id: "fr.s.je-ne-suis-pas-certain-qu-il-comprenne", text: "Je ne suis pas certain qu'il comprenne.", alt: ["Je ne suis pas certaine qu'il comprenne."]}
+- {id: "fr.s.tu-as-raison-c-est-vrai", text: "Tu as raison, c'est vrai."}
+- {id: "fr.s.il-n-est-pas-sur-que-le-resultat-soit-bon", text: "Il n'est pas sûr que le résultat soit bon."}
+- {id: "fr.s.bien-qu-il-soit-jeune-il-a-beaucoup-d-experience", text: "Bien qu'il soit jeune, il a beaucoup d'expérience."}
+- {id: "fr.s.meme-si-c-est-difficile-il-faut-essayer", text: "Même si c'est difficile, il faut essayer."}
+- {id: "fr.s.le-chomage-a-baisse-cette-annee", text: "Le chômage a baissé cette année."}
+- {id: "fr.s.il-faut-lutter-pour-l-egalite", text: "Il faut lutter pour l'égalité."}
+- {id: "fr.s.c-est-injuste-que-les-femmes-gagnent-moins", text: "C'est injuste que les femmes gagnent moins."}
+- {id: "fr.s.bien-que-ce-soit-difficile-on-continue-a-lutter", text: "Bien que ce soit difficile, on continue à lutter."}
+- {id: "fr.s.d-un-cote-c-est-pratique-de-l-autre-c-est-cher", text: "D'un côté, c'est pratique, de l'autre, c'est cher."}
+- {id: "fr.s.le-principal-avantage-c-est-le-prix", text: "Le principal avantage, c'est le prix."}
+- {id: "fr.s.par-contre-il-y-a-un-gros-inconvenient", text: "Par contre, il y a un gros inconvénient."}
+- {id: "fr.s.il-est-vrai-que-c-est-rapide-mais-c-est-cher", text: "Il est vrai que c'est rapide, mais c'est cher."}
+- {id: "fr.s.le-debat-etait-tres-interessant", text: "Le débat était très intéressant."}
+- {id: "fr.s.je-suis-benevole-dans-une-association", text: "Je suis bénévole dans une association."}
+- {id: "fr.s.elle-s-engage-pour-l-environnement", text: "Elle s'engage pour l'environnement."}
+- {id: "fr.s.ca-vaut-la-peine-d-aider-les-autres", text: "Ça vaut la peine d'aider les autres."}
+- {id: "fr.s.on-distribue-des-repas-aux-sans-abri", text: "On distribue des repas aux sans-abri."}
+- {id: "fr.s.les-gens-du-quartier-sont-tres-solidaires", text: "Les gens du quartier sont très solidaires."}

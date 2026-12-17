@@ -1,0 +1,43 @@
+id: fr.l34
+ordinal: 34
+stage: 4
+cefr: B2.1
+units:
+  - id: fr.l34.u1
+    grammar: [fr.g.reported-present]
+    lessons:
+      - {id: fr.l34.u1.k1, kind: learn, vocab: [fr.v.repeter, fr.v.annoncer, fr.v.la-retraite],
+         sentences: [fr.s.il-dit-qu-il-est-malade, fr.s.elle-repete-toujours-qu-elle-est-fatiguee, fr.s.le-directeur-annonce-qu-il-part-a-la-retraite]}
+      - {id: fr.l34.u1.k2, kind: learn, vocab: [fr.v.affirmer, fr.v.le-directeur, fr.v.le-ministre],
+         sentences: [fr.s.elle-me-demande-de-l-appeler, fr.s.le-ministre-affirme-que-tout-va-bien, fr.s.mon-medecin-me-dit-de-faire-du-sport]}
+      - {id: fr.l34.u1.k3, kind: listening}
+      - {id: fr.l34.u1.k4, kind: checkpoint}
+  - id: fr.l34.u2
+    grammar: [fr.g.reported-past]
+    lessons:
+      - {id: fr.l34.u2.k1, kind: learn, vocab: [fr.v.pretendre, fr.v.avouer, fr.v.mentir],
+         sentences: [fr.s.il-m-a-dit-qu-il-viendrait-demain, fr.s.elle-a-explique-qu-elle-etait-malade, fr.s.il-a-avoue-qu-il-avait-menti]}
+      - {id: fr.l34.u2.k2, kind: learn, vocab: [fr.v.jurer, fr.v.croire, fr.v.tout-compris],
+         sentences: [fr.s.il-a-jure-qu-il-ne-mentait-pas, fr.s.elle-a-pretendu-qu-elle-avait-tout-compris, fr.s.je-croyais-que-tu-etais-parti]}
+      - {id: fr.l34.u2.k3, kind: speaking, sentences: [fr.s.le-directeur-annonce-qu-il-part-a-la-retraite, fr.s.elle-a-pretendu-qu-elle-avait-tout-compris, fr.s.elle-repete-toujours-qu-elle-est-fatiguee, fr.s.le-ministre-affirme-que-tout-va-bien]}
+      - {id: fr.l34.u2.k4, kind: checkpoint}
+  - id: fr.l34.u3
+    grammar: [fr.g.reported-questions]
+    lessons:
+      - {id: fr.l34.u3.k1, kind: learn, vocab: [fr.v.se-renseigner, fr.v.l-horaire, fr.v.se-trouver],
+         sentences: [fr.s.il-m-a-demande-si-j-etais-libre, fr.s.elle-voulait-savoir-ou-se-trouvait-la-gare, fr.s.je-me-suis-renseigne-sur-les-horaires]}
+      - {id: fr.l34.u3.k2, kind: learn, vocab: [fr.v.ignorer, fr.v.le-retard, fr.v.l-explication],
+         sentences: [fr.s.ils-m-ont-demande-ce-que-je-voulais, fr.s.j-ignorais-qu-il-y-avait-un-retard, fr.s.on-nous-a-donne-une-explication]}
+      - {id: fr.l34.u3.k3, kind: review}
+      - {id: fr.l34.u3.k4, kind: checkpoint}
+  - id: fr.l34.u4
+    grammar: [fr.g.passing-messages]
+    lessons:
+      - {id: fr.l34.u4.k1, kind: learn, vocab: [fr.v.transmettre, fr.v.de-ma-part, fr.v.le-message],
+         sentences: [fr.s.dis-lui-bonjour-de-ma-part, fr.s.je-lui-transmettrai-le-message, fr.s.tu-lui-diras-que-je-l-appellerai]}
+      - {id: fr.l34.u4.k2, kind: learn, vocab: [fr.v.le-repondeur, fr.v.joindre, fr.v.arriver-a],
+         sentences: [fr.s.j-ai-laisse-un-message-sur-son-repondeur, fr.s.je-n-arrive-pas-a-le-joindre, fr.s.il-a-dit-qu-il-rappellerait-plus-tard]}
+      - {id: fr.l34.u4.k3, kind: speaking, sentences: [fr.s.elle-voulait-savoir-ou-se-trouvait-la-gare, fr.s.j-ai-laisse-un-message-sur-son-repondeur, fr.s.je-me-suis-renseigne-sur-les-horaires, fr.s.il-a-dit-qu-il-rappellerait-plus-tard]}
+      - {id: fr.l34.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}
