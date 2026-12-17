@@ -53,7 +53,10 @@ object AnswerChecker {
     private val fullForm = contractions.toMap()
 
     /** [normalize], with English contractions written out, for comparing answers. */
-    fun canonical(s: String): String = normalize(s).replace(contractionRegex) { fullForm.getValue(it.value) }
+    fun canonical(s: String): String = normalize(s).replace(contractionRegex) { fullForm.getValue(it.value) }.replace(optionalThat, " ")
+
+    /** English "that" after another word is usually an optional conjunction: "I'm sure (that) it's true". At the start it is a subject and stays. */
+    private val optionalThat = Regex("(?<=\\S) that (?=\\S)")
 
     // Numbers: a learner may write "4" for "four" or "quatre". Taught range, 0–69, in English and French.
     private val units = mapOf("zero" to 0, "one" to 1, "two" to 2, "three" to 3, "four" to 4, "five" to 5, "six" to 6, "seven" to 7, "eight" to 8,

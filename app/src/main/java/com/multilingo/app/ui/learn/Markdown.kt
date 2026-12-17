@@ -2,13 +2,14 @@ package com.multilingo.app.ui.learn
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import com.multilingo.app.ui.components.Space
@@ -19,13 +20,19 @@ private val TABLE_RULE = Regex("^\\|[-| :]+\\|$")
 @Composable
 fun MarkdownText(md: String) {
     Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
-        md.trim().lines().forEach { raw ->
-            val line = raw.trimEnd()
+        val lines = md.trim().lines().map { it.trimEnd() }
+        lines.forEachIndexed { i, line ->
             when {
                 line.isBlank() -> {}
                 TABLE_RULE.matches(line) -> {} // table separator
-                line.startsWith("|") -> Text(inline(line.trim('|').split("|").joinToString("   ") { it.trim() }),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
+                line.startsWith("|") -> {
+                    val cells = line.trim('|').split("|").map { it.trim() }
+                    val header = lines.getOrNull(i + 1)?.let(TABLE_RULE::matches) == true
+                    // Columns of equal width that wrap inside themselves; an empty header row is left out.
+                    if (cells.any { it.isNotEmpty() }) Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+                        cells.forEach { c -> Text(inline(if (header) "**$c**" else c), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium) }
+                    }
+                }
                 line.startsWith("- ") -> Text(inline("• " + line.removePrefix("- ")))
                 else -> Text(inline(line))
             }

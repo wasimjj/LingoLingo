@@ -61,6 +61,12 @@ class AnswerCheckerTest {
 
     @Test fun emptyIsWrong() = assertFalse(AnswerChecker.check("   ", accepted).correct)
 
+    @Test fun conjunctionThatIsOptional() {
+        assertTrue(AnswerChecker.check("It is obvious that the situation has changed", listOf("It's obvious the situation has changed.")).correct)
+        assertTrue(AnswerChecker.check("I'm convinced we can succeed", listOf("I'm convinced that we can succeed.")).correct)
+        assertFalse(AnswerChecker.check("proves I was right", listOf("That proves I was right.")).correct)
+    }
+
     @Test fun curlyApostrophesMatch() = assertTrue(AnswerChecker.check("I’m a man", listOf("I'm a man")).correct)
 
     @Test fun tokenizeStripsPunctuationKeepsApostrophes() {

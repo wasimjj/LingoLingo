@@ -31,6 +31,10 @@ sealed interface NextStep {
  */
 class Progression(private val levels: List<LevelPack>) {
     private val ordered = levels.sortedBy { it.ordinal }
+    /** Lesson id → its level and the lessons of that level, built once: Home asks for every lesson of a 40-level course. */
+    private val place: Map<String, Pair<LevelPack, List<String>>> = buildMap {
+        for (lv in ordered) { val ids = lv.units.flatMap { u -> u.lessons.map { it.id } }; ids.forEach { putIfAbsent(it, lv to ids) } }
+    }
 
     fun levelUnlocked(level: Int, s: CourseState): Boolean =
         level <= s.startLevel || (level - 1) in s.passedLevelTests || ordered.none { it.ordinal == level - 1 }
@@ -40,12 +44,11 @@ class Progression(private val levels: List<LevelPack>) {
 
     fun lessonState(lessonId: String, s: CourseState): NodeState {
         if (lessonId in s.completedLessons) return NodeState.COMPLETED
-        val level = ordered.firstOrNull { lv -> lv.units.any { u -> u.lessons.any { it.id == lessonId } } } ?: return NodeState.LOCKED
+        val (level, lessons) = place[lessonId] ?: return NodeState.LOCKED
         if (!levelUnlocked(level.ordinal, s)) return NodeState.LOCKED
         if (level.ordinal < s.startLevel) return NodeState.AVAILABLE
-        val lessons = level.units.flatMap { it.lessons }
-        val i = lessons.indexOfFirst { it.id == lessonId }
-        return if (i == 0 || lessons[i - 1].id in s.completedLessons) NodeState.AVAILABLE else NodeState.LOCKED
+        val i = lessons.indexOf(lessonId)
+        return if (i == 0 || lessons[i - 1] in s.completedLessons) NodeState.AVAILABLE else NodeState.LOCKED
     }
 
     fun levelTestState(level: Int, s: CourseState): NodeState {
