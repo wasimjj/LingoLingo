@@ -1,0 +1,134 @@
+# English overlay for level 37. Drafted by AI: not yet reviewed.
+fr.l37:
+  title: "Business"
+  description: "Contrast facts, negotiate a deal and present results at work."
+  goals:
+    - {id: g1, review: draft_ai, text: "Contrast two facts with malgré, pourtant, alors que and quand même"}
+    - {id: g2, review: draft_ai, text: "Negotiate a price or a compromise"}
+    - {id: g3, review: draft_ai, text: "Present figures and results in a meeting"}
+fr.l37.u1:
+  title: "Despite the crisis"
+  description: "malgré and pourtant."
+  tip: "malgré + noun = despite. pourtant + sentence = yet, and still. Malgré tout = in spite of everything."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what happened despite a problem"}
+    - {id: g2, review: draft_ai, text: "Talk about a company's results"}
+fr.l37.u1.k1: {title: "Staying positive"}
+fr.l37.u1.k2: {title: "The crisis"}
+fr.l37.u1.k3: {title: "Listen: good or bad news?"}
+fr.l37.u1.k4: {title: "Checkpoint"}
+fr.l37.u2:
+  title: "Whereas…"
+  description: "alors que, tandis que, quand même."
+  tip: "alors que / tandis que = whereas, while (contrast). quand même = all the same, anyway."
+  goals:
+    - {id: g1, review: draft_ai, text: "Contrast two people or facts"}
+    - {id: g2, review: draft_ai, text: "Talk about competitors"}
+fr.l37.u2.k1: {title: "All the same"}
+fr.l37.u2.k2: {title: "The competition"}
+fr.l37.u2.k3: {title: "Compare"}
+fr.l37.u2.k4: {title: "Checkpoint"}
+fr.l37.u3:
+  title: "Let's find a compromise"
+  description: "Negotiating."
+  tip: "Use the conditionnel to stay polite: On pourrait… Vous pourriez… Qu'en pensez-vous ? = What do you think about it?"
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask for a discount"}
+    - {id: g2, review: draft_ai, text: "Make and answer an offer"}
+fr.l37.u3.k1: {title: "A discount"}
+fr.l37.u3.k2: {title: "Our offer"}
+fr.l37.u3.k3: {title: "Review"}
+fr.l37.u3.k4: {title: "Checkpoint"}
+fr.l37.u4:
+  title: "The results"
+  description: "Presenting figures."
+  tip: "en hausse = up, en baisse = down. par rapport à = compared with."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say if figures are up or down"}
+    - {id: g2, review: draft_ai, text: "Say if a goal was reached"}
+fr.l37.u4.k1: {title: "Up and down"}
+fr.l37.u4.k2: {title: "Our target"}
+fr.l37.u4.k3: {title: "Present the results"}
+fr.l37.u4.k4: {title: "Checkpoint"}
+
+fr.s.malgre-tout-on-reste-optimistes: {tr: "In spite of everything, we're staying positive."}
+fr.s.malgre-la-crise-l-entreprise-a-embauche: {tr: "Despite the crisis, the company took on staff."}
+fr.s.il-a-beaucoup-travaille-pourtant-il-a-echoue: {tr: "He worked hard, yet he failed."}
+fr.s.le-chiffre-d-affaires-a-augmente-malgre-la-crise: {tr: "Turnover went up despite the crisis."}
+fr.s.on-a-embauche-trois-personnes: {tr: "We took on three people."}
+fr.s.pourtant-les-ventes-ont-baisse: {tr: "Yet sales went down."}
+fr.s.il-est-parti-alors-que-la-reunion-n-etait-pas-finie: {tr: "He left even though the meeting wasn't over."}
+fr.s.moi-je-travaille-le-soir-tandis-que-lui-travaille-le-matin: {tr: "I work in the evening, whereas he works in the morning."}
+fr.s.c-est-cher-mais-je-l-achete-quand-meme: {tr: "It's expensive, but I'm buying it anyway."}
+fr.s.nos-concurrents-ont-baisse-leurs-prix: {tr: "Our competitors have lowered their prices."}
+fr.s.on-a-perdu-des-parts-de-marche: {tr: "We've lost market share."}
+fr.s.on-pourrait-trouver-un-compromis: {tr: "We could find a compromise."}
+fr.s.vous-pouvez-nous-faire-une-remise: {tr: "Can you give us a discount?"}
+fr.s.il-faut-negocier-le-prix: {tr: "We need to negotiate the price."}
+fr.s.voici-notre-offre-qu-en-pensez-vous: {tr: "Here is our offer. What do you think?"}
+fr.s.je-vous-envoie-le-devis-demain: {tr: "I'll send you the quote tomorrow."}
+fr.s.c-est-notre-derniere-offre: {tr: "It's our final offer."}
+fr.s.le-bilan-de-l-annee-est-positif: {tr: "The year's results are positive."}
+fr.s.les-ventes-sont-en-hausse-de-dix-pour-cent: {tr: "Sales are up ten percent."}
+fr.s.les-depenses-sont-en-baisse: {tr: "Spending is down."}
+fr.s.c-est-mieux-par-rapport-a-l-annee-derniere: {tr: "It's better than last year.", alt: ["It's better compared with last year."]}
+fr.s.on-a-atteint-notre-objectif: {tr: "We reached our target."}
+fr.s.quel-est-l-objectif-pour-l-annee-prochaine: {tr: "What's the target for next year?"}
+fr.g.concession:
+  title: "Despite, yet: malgré, pourtant"
+  summary: "Malgré la crise, on a embauché. Il a beaucoup travaillé, pourtant il a échoué."
+  body: |
+    - **malgré** + noun: ***Malgré** la crise, l'entreprise a embauché.*
+    - **pourtant** + sentence: *Il a beaucoup travaillé, **pourtant** il a échoué.*
+    - **malgré tout** = in spite of everything
+
+    You already know *bien que* + subjunctive (Level 31): *bien que* + verb, *malgré* + noun.
+fr.v.malgre: {gloss: ["despite", "in spite of"]}
+fr.v.pourtant: {gloss: ["yet", "however", "and yet"]}
+fr.v.embaucher: {gloss: ["to hire", "to take on"]}
+fr.v.la-crise: {gloss: ["the crisis"]}
+fr.v.echouer: {gloss: ["to fail"]}
+fr.v.le-chiffre-d-affaires: {gloss: ["turnover", "revenue", "sales"]}
+fr.g.contrast:
+  title: "Whereas, anyway: alors que, quand même"
+  summary: "Je travaille le soir, tandis que lui travaille le matin."
+  body: |
+    - **alors que** / **tandis que** + sentence, for a contrast: *Je travaille le soir, **tandis que** lui travaille le matin.*
+    - **alors que** can also mean "even though": *Il est parti **alors que** la réunion n'était pas finie.*
+    - **quand même** = all the same: *C'est cher, mais je l'achète **quand même**.*
+fr.v.alors-que: {gloss: ["whereas", "while", "even though"]}
+fr.v.tandis-que: {gloss: ["whereas", "while"]}
+fr.v.quand-meme: {gloss: ["all the same", "anyway", "still"]}
+fr.v.le-concurrent: {gloss: ["the competitor"]}
+fr.v.baisser: {gloss: ["to lower", "to go down"]}
+fr.v.la-part-de-marche: {gloss: ["the market share"]}
+fr.g.negotiating:
+  title: "Negotiating"
+  summary: "On pourrait trouver un compromis. Qu'en pensez-vous ?"
+  body: |
+    | | |
+    |---|---|
+    | **On pourrait trouver un compromis.** | We could find a compromise. |
+    | **Vous pouvez nous faire une remise ?** | Can you give us a discount? |
+    | **Voici notre offre. Qu'en pensez-vous ?** | Here is our offer. What do you think? |
+    | **C'est notre dernière offre.** | It's our final offer. |
+fr.v.le-compromis: {gloss: ["the compromise"]}
+fr.v.la-remise: {gloss: ["the discount"]}
+fr.v.negocier: {gloss: ["to negotiate"]}
+fr.v.qu-en-pensez-vous: {gloss: ["what do you think (about it)?"]}
+fr.v.l-offre: {gloss: ["the offer"]}
+fr.v.le-devis: {gloss: ["the quote", "the estimate"]}
+fr.g.figures:
+  title: "Presenting figures"
+  summary: "Les ventes sont en hausse. On a atteint notre objectif."
+  body: |
+    - **en hausse / en baisse** (de dix pour cent) — up / down (by ten percent)
+    - **par rapport à** l'année dernière — compared with last year
+    - **atteindre un objectif** — to reach a target: *On **a atteint** notre objectif.*
+    - **le bilan** est positif / négatif — the overall result
+fr.v.le-bilan: {gloss: ["the results", "the assessment", "the balance sheet"]}
+fr.v.en-hausse: {gloss: ["up", "rising"]}
+fr.v.en-baisse: {gloss: ["down", "falling"]}
+fr.v.par-rapport-a: {gloss: ["compared with", "compared to"]}
+fr.v.l-objectif: {gloss: ["the target", "the goal"]}
+fr.v.atteindre: {gloss: ["to reach"]}

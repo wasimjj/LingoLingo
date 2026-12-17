@@ -1295,6 +1295,58 @@ entries:
   fr.v.dependant: {respelling: day-pahn-DAHN}
   fr.v.les-donnees: {respelling: lay do-NAY}
   # end l36
+  # gen l37
+  fr.v.malgre: {respelling: mal-GRAY}
+  fr.v.pourtant: {respelling: poor-TAHN}
+  fr.v.embaucher: {respelling: ahn-boh-SHAY}
+  fr.v.la-crise: {respelling: la KREEZ}
+  fr.v.echouer: {respelling: ay-SHWAY}
+  fr.v.le-chiffre-d-affaires: {respelling: luh shee-fruh da-FAIR}
+  fr.v.alors-que: {respelling: a-lor KUH}
+  fr.v.tandis-que: {respelling: tahn-dee KUH}
+  fr.v.quand-meme: {respelling: kahn MEM}
+  fr.v.le-concurrent: {respelling: luh kohn-kew-RAHN}
+  fr.v.baisser: {respelling: beh-SAY}
+  fr.v.la-part-de-marche: {respelling: la par duh mar-SHAY}
+  fr.v.le-compromis: {respelling: luh kohn-pro-MEE}
+  fr.v.la-remise: {respelling: la ruh-MEEZ}
+  fr.v.negocier: {respelling: nay-go-SYAY}
+  fr.v.qu-en-pensez-vous: {respelling: kahn pahn-say VOO}
+  fr.v.l-offre: {respelling: LOFR}
+  fr.v.le-devis: {respelling: luh duh-VEE}
+  fr.v.le-bilan: {respelling: luh bee-LAHN}
+  fr.v.en-hausse: {respelling: ahn OHSS}
+  fr.v.en-baisse: {respelling: ahn BESS}
+  fr.v.par-rapport-a: {respelling: par ra-por TA}
+  fr.v.l-objectif: {respelling: lob-zhek-TEEF}
+  fr.v.atteindre: {respelling: a-TANDR}
+  # end l37
+  # gen l38
+  fr.v.l-artiste: {respelling: lar-TEEST}
+  fr.v.le-tableau: {respelling: luh ta-BLOH}
+  fr.v.l-exposition: {respelling: leks-po-zee-SYOHN}
+  fr.v.la-raison-pour-laquelle: {respelling: la reh-zohn poor la-KEL}
+  fr.v.le-peintre: {respelling: luh PANTR}
+  fr.v.peindre: {respelling: PANDR}
+  fr.v.auquel: {respelling: oh-KEL}
+  fr.v.le-concours: {respelling: luh kohn-KOOR}
+  fr.v.participer: {respelling: par-tee-see-PAY}
+  fr.v.duquel: {respelling: dew-KEL}
+  fr.v.le-parc: {respelling: luh PARK}
+  fr.v.la-statue: {respelling: la sta-TEW}
+  fr.v.ce-a-quoi: {respelling: suh a KWA}
+  fr.v.s-attendre-a: {respelling: sa-tahn-DRA}
+  fr.v.la-piece-de-theatre: {respelling: la pyess duh tay-ATR}
+  fr.v.le-spectacle: {respelling: luh spek-TAKL}
+  fr.v.l-ambiance: {respelling: lahn-BYAHNSS}
+  fr.v.applaudir: {respelling: a-ploh-DEER}
+  fr.v.l-oeuvre: {respelling: LUHVR}
+  fr.v.le-chef-d-oeuvre: {respelling: luh sheh-DUHVR}
+  fr.v.decevant: {respelling: day-suh-VAHN}
+  fr.v.original: {respelling: o-ree-zhee-NAL}
+  fr.v.pas-du-tout: {respelling: pa dew TOO}
+  fr.v.la-critique: {respelling: la kree-TEEK}
+  # end l38
 
 sounds:
   - id: nasal-an

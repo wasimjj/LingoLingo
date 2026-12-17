@@ -1,0 +1,25 @@
+# Level 37: Business. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.malgre", text: "malgré", pos: "preposition", ipa: "mal.ɡʁe", syllables: ["mal", "gré"], stress: 1, emoji: "🛡️", examples: ["fr.s.malgre-tout-on-reste-optimistes"]}
+- {id: "fr.v.pourtant", text: "pourtant", pos: "adverb", ipa: "puʁ.tɑ̃", syllables: ["pour", "tant"], stress: 1, emoji: "🤨", examples: ["fr.s.il-a-beaucoup-travaille-pourtant-il-a-echoue"]}
+- {id: "fr.v.embaucher", text: "embaucher", pos: "verb", ipa: "ɑ̃.bo.ʃe", syllables: ["em", "bau", "cher"], stress: 2, emoji: "🤝", examples: ["fr.s.malgre-la-crise-l-entreprise-a-embauche"]}
+- {id: "fr.v.la-crise", text: "la crise", pos: "noun", gender: "f", ipa: "la.kʁiz", syllables: ["la", "crise"], stress: 1, emoji: "📉", examples: ["fr.s.malgre-la-crise-l-entreprise-a-embauche"]}
+- {id: "fr.v.echouer", text: "échouer", pos: "verb", ipa: "e.ʃwe", syllables: ["é", "chouer"], stress: 1, emoji: "💥", examples: ["fr.s.il-a-beaucoup-travaille-pourtant-il-a-echoue"]}
+- {id: "fr.v.le-chiffre-d-affaires", text: "le chiffre d'affaires", pos: "noun", gender: "m", ipa: "lə.ʃi.fʁə.da.fɛʁ", syllables: ["le", "chi", "ffre", "d'a", "ffaires"], stress: 4, emoji: "💹", examples: ["fr.s.le-chiffre-d-affaires-a-augmente-malgre-la-crise"]}
+- {id: "fr.v.alors-que", text: "alors que", pos: "conjunction", ipa: "a.lɔʁ.kə", syllables: ["a", "lors", "que"], stress: 2, emoji: "↔️", examples: ["fr.s.il-est-parti-alors-que-la-reunion-n-etait-pas-finie"]}
+- {id: "fr.v.tandis-que", text: "tandis que", pos: "conjunction", ipa: "tɑ̃.di.kə", syllables: ["tan", "dis", "que"], stress: 2, emoji: "⚖️", examples: ["fr.s.moi-je-travaille-le-soir-tandis-que-lui-travaille-le-matin"]}
+- {id: "fr.v.quand-meme", text: "quand même", pos: "adverb", ipa: "kɑ̃.mɛm", syllables: ["quand", "même"], stress: 1, emoji: "🤷", examples: ["fr.s.c-est-cher-mais-je-l-achete-quand-meme"]}
+- {id: "fr.v.le-concurrent", text: "le concurrent", pos: "noun", gender: "m", plural: "les concurrents", ipa: "lə.kɔ̃.ky.ʁɑ̃", syllables: ["le", "con", "cu", "rrent"], stress: 3, emoji: "🥊", examples: ["fr.s.nos-concurrents-ont-baisse-leurs-prix"]}
+- {id: "fr.v.baisser", text: "baisser", pos: "verb", ipa: "be.se", syllables: ["bai", "sser"], stress: 1, emoji: "⬇️", examples: ["fr.s.pourtant-les-ventes-ont-baisse"]}
+- {id: "fr.v.la-part-de-marche", text: "la part de marché", pos: "noun", gender: "f", plural: "les parts de marché", ipa: "la.paʁ.də.maʁ.ʃe", syllables: ["la", "part", "de", "mar", "ché"], stress: 4, emoji: "🥧", examples: ["fr.s.on-a-perdu-des-parts-de-marche"]}
+- {id: "fr.v.le-compromis", text: "le compromis", pos: "noun", gender: "m", ipa: "lə.kɔ̃.pʁɔ.mi", syllables: ["le", "com", "pro", "mis"], stress: 3, emoji: "🤝", examples: ["fr.s.on-pourrait-trouver-un-compromis"]}
+- {id: "fr.v.la-remise", text: "la remise", pos: "noun", gender: "f", ipa: "la.ʁə.miz", syllables: ["la", "re", "mise"], stress: 2, emoji: "🏷️", examples: ["fr.s.vous-pouvez-nous-faire-une-remise"]}
+- {id: "fr.v.negocier", text: "négocier", pos: "verb", ipa: "ne.ɡɔ.sje", syllables: ["né", "go", "cier"], stress: 2, emoji: "💬", examples: ["fr.s.il-faut-negocier-le-prix"]}
+- {id: "fr.v.qu-en-pensez-vous", text: "qu'en pensez-vous", pos: "expression", ipa: "kɑ̃.pɑ̃.se.vu", syllables: ["qu'en", "pen", "sez", "vous"], stress: 3, emoji: "🤔", examples: ["fr.s.voici-notre-offre-qu-en-pensez-vous"]}
+- {id: "fr.v.l-offre", text: "l'offre", pos: "noun", gender: "f", ipa: "lɔfʁ", syllables: ["l'offre"], stress: 0, emoji: "📄", examples: ["fr.s.voici-notre-offre-qu-en-pensez-vous"]}
+- {id: "fr.v.le-devis", text: "le devis", pos: "noun", gender: "m", ipa: "lə.də.vi", syllables: ["le", "de", "vis"], stress: 2, emoji: "🧾", examples: ["fr.s.je-vous-envoie-le-devis-demain"]}
+- {id: "fr.v.le-bilan", text: "le bilan", pos: "noun", gender: "m", ipa: "lə.bi.lɑ̃", syllables: ["le", "bi", "lan"], stress: 2, emoji: "📊", examples: ["fr.s.le-bilan-de-l-annee-est-positif"]}
+- {id: "fr.v.en-hausse", text: "en hausse", pos: "expression", ipa: "ɑ̃.os", syllables: ["en", "hausse"], stress: 1, emoji: "📈", examples: ["fr.s.les-ventes-sont-en-hausse-de-dix-pour-cent"]}
+- {id: "fr.v.en-baisse", text: "en baisse", pos: "expression", ipa: "ɑ̃.bɛs", syllables: ["en", "baisse"], stress: 1, emoji: "📉", examples: ["fr.s.les-depenses-sont-en-baisse"]}
+- {id: "fr.v.par-rapport-a", text: "par rapport à", pos: "expression", ipa: "paʁ.ʁa.pɔʁ.a", syllables: ["par", "ra", "ppor", "tà"], stress: 3, emoji: "🔍", examples: ["fr.s.c-est-mieux-par-rapport-a-l-annee-derniere"]}
+- {id: "fr.v.l-objectif", text: "l'objectif", pos: "noun", gender: "m", ipa: "lɔb.ʒɛk.tif", syllables: ["l'ob", "jec", "tif"], stress: 2, emoji: "🎯", examples: ["fr.s.on-a-atteint-notre-objectif"]}
+- {id: "fr.v.atteindre", text: "atteindre", pos: "verb", ipa: "a.tɛ̃dʁ", syllables: ["a", "tteindre"], stress: 1, emoji: "🏁", examples: ["fr.s.on-a-atteint-notre-objectif"]}

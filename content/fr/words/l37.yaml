@@ -1,0 +1,21 @@
+# Level 37: Business. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.qu-en", text: "qu'en", ipa: "kɑ̃", of: "que + en", review: "draft_ai"}
+- {id: "fr.w.pensez-vous", text: "pensez-vous", ipa: "pɑ̃.se.vu", of: "penser", review: "draft_ai"}
+- {id: "fr.w.achete-2", text: "achète", ipa: "a.ʃɛt", of: "acheter", review: "draft_ai"}
+- {id: "fr.w.l-achete", text: "l'achète", ipa: "la.ʃɛt", of: "le + achète", review: "draft_ai"}
+- {id: "fr.w.augmente", text: "augmenté", ipa: "oɡ.mɑ̃.te", of: "augmenter", review: "draft_ai"}
+- {id: "fr.w.baisse-2", text: "baisse", ipa: "bɛs", review: "draft_ai"}
+- {id: "fr.w.hausse", text: "hausse", ipa: "os", review: "draft_ai"}
+- {id: "fr.w.chiffre", text: "chiffre", ipa: "ʃifʁ", of: "le chiffre", review: "draft_ai"}
+- {id: "fr.w.d-affaires", text: "d'affaires", ipa: "da.fɛʁ", review: "draft_ai"}
+- {id: "fr.w.depenses", text: "dépenses", ipa: "de.pɑ̃s", of: "la dépense", review: "draft_ai"}
+- {id: "fr.w.embauche", text: "embauché", ipa: "ɑ̃.bo.ʃe", of: "embaucher", review: "draft_ai"}
+- {id: "fr.w.finie", text: "finie", ipa: "fi.ni", of: "finir", review: "draft_ai"}
+- {id: "fr.w.leurs", text: "leurs", ipa: "lœʁ", of: "leur", review: "draft_ai"}
+- {id: "fr.w.n-etait", text: "n'était", ipa: "ne.tɛ", of: "ne + était", review: "draft_ai"}
+- {id: "fr.w.optimistes", text: "optimistes", ipa: "ɔp.ti.mist", of: "optimiste", review: "draft_ai"}
+- {id: "fr.w.parts", text: "parts", ipa: "paʁ", of: "la part", review: "draft_ai"}
+- {id: "fr.w.positif", text: "positif", ipa: "pɔ.zi.tif", review: "draft_ai"}
+- {id: "fr.w.tandis", text: "tandis", ipa: "tɑ̃.di", review: "draft_ai"}
+- {id: "fr.w.echoue", text: "échoué", ipa: "e.ʃwe", of: "échouer", review: "draft_ai"}
+- {id: "fr.w.atteint", text: "atteint", ipa: "a.tɛ̃", of: "atteindre", review: "draft_ai"}

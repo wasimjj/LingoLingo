@@ -1,0 +1,172 @@
+# Level 38 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 38
+cefr: B2.2
+stage: 4
+title: Arts and culture
+description: Talk about art, shows and exhibitions with lequel, auquel and duquel, and give a nuanced review.
+goals:
+  - Join ideas with a preposition + lequel (avec lequel, pour laquelle)
+  - Use auquel, duquel and ce à quoi
+  - Give a nuanced opinion of a show or a work of art
+units:
+  - title: The artist I worked with
+    description: Preposition + lequel, laquelle.
+    tip: 'After a preposition (avec, pour, dans), use lequel / laquelle / lesquels for things: le stylo avec lequel j''écris.'
+    goals: [Talk about artists and exhibitions, Say the reason why]
+    grammar:
+      id: fr.g.relative-lequel
+      title: "With which, for which: avec lequel, pour laquelle"
+      summary: C'est l'artiste avec lequel j'ai travaillé.
+      body: |
+        After a **preposition**, use **lequel / laquelle / lesquels / lesquelles**, agreeing with the noun:
+
+        - *le tableau **pour lequel** il est célèbre*
+        - *l'exposition **dans laquelle** on est allés*
+        - *C'est **la raison pour laquelle** je suis venu.* — That's why I came.
+
+        For people, *qui* is also possible: *l'artiste **avec qui** j'ai travaillé*.
+    lessons:
+      - title: The exhibition
+        vocab:
+          - [l'artiste, noun, laʁ.tist, l'ar-tiste, "🎨", [the artist], lar-TEEST, {g: mf, pl: les artistes}]
+          - [le tableau, noun, lə.ta.blo, le-ta-bleau, "🖼️", [the painting, the picture], luh ta-BLOH, {g: m, pl: les tableaux}]
+          - [l'exposition, noun, lɛks.po.zi.sjɔ̃, l'ex-po-si-tion, "🏛️", [the exhibition], leks-po-zee-SYOHN, {g: f}]
+        sentences:
+          - ["C'est l'artiste avec lequel j'ai travaillé.", "He's the artist I worked with.", []]
+          - ["Voici le tableau pour lequel il est célèbre.", "Here is the painting he's famous for.", []]
+          - ["L'exposition dans laquelle on est allés était superbe.", "The exhibition we went to was superb.", []]
+      - title: The painter
+        vocab:
+          - [la raison pour laquelle, expression, la.ʁɛ.zɔ̃.puʁ.la.kɛl, la-rai-son-pour-la-quelle, "💡", [the reason why], la reh-zohn poor la-KEL]
+          - [le peintre, noun, lə.pɛ̃tʁ, le-peintre, "👨‍🎨", [the painter], luh PANTR, {g: m}]
+          - [peindre, verb, pɛ̃dʁ, peindre, "🖌️", [to paint], PANDR, {ex: peint}]
+        sentences:
+          - ["C'est la raison pour laquelle je suis venu.", "That's why I came.", [], ["C'est la raison pour laquelle je suis venue."]]
+          - ["Ce peintre a peint ce tableau à Paris.", "This painter painted this picture in Paris.", []]
+          - ["La salle dans laquelle il peignait est ouverte au public.", "The room he painted in is open to the public.", []]
+    third: "Listen: at the museum"
+  - title: The competition I entered
+    description: auquel, à laquelle, duquel.
+    tip: 'à + lequel = auquel, de + lequel = duquel. à + laquelle stays à laquelle.'
+    goals: [Talk about events you took part in, Describe where something is]
+    grammar:
+      id: fr.g.auquel-duquel
+      title: "auquel, duquel"
+      summary: C'est le concours auquel j'ai participé.
+      body: |
+        **à** and **de** join with *lequel*:
+
+        | | masculine | feminine | plural |
+        |---|---|---|---|
+        | à + | **auquel** | **à laquelle** | **auxquels / auxquelles** |
+        | de + | **duquel** | **de laquelle** | **desquels / desquelles** |
+
+        *participer **à** un concours* → *le concours **auquel** j'ai participé*.
+        *près **du** parc* → *le parc près **duquel** j'habite*.
+    lessons:
+      - title: A competition
+        vocab:
+          - [auquel, pronoun, o.kɛl, au-quel, "🔗", [to which, which], oh-KEL]
+          - [le concours, noun, lə.kɔ̃.kuʁ, le-con-cours, "🏆", [the competition, the contest], luh kohn-KOOR, {g: m}]
+          - [participer, verb, paʁ.ti.si.pe, par-ti-ci-per, "🙋", [to take part, to participate], par-tee-see-PAY]
+        sentences:
+          - ["C'est le concours auquel j'ai participé.", "It's the competition I took part in.", []]
+          - ["La conférence à laquelle j'assiste est passionnante.", "The talk I'm attending is fascinating.", []]
+          - ["C'est un projet auquel je pense depuis longtemps.", "It's a project I've been thinking about for a long time.", []]
+      - title: The park
+        vocab:
+          - [duquel, pronoun, dy.kɛl, du-quel, "🔗", [of which, which], dew-KEL]
+          - [le parc, noun, lə.paʁk, le-parc, "🌳", [the park], luh PARK, {g: m}]
+          - [la statue, noun, la.sta.ty, la-sta-tue, "🗽", [the statue], la sta-TEW, {g: f}]
+        sentences:
+          - ["Le parc près duquel j'habite est immense.", "The park I live near is huge.", []]
+          - ["Il y a une statue au milieu du parc.", "There's a statue in the middle of the park.", []]
+    third: Where is it?
+  - title: Not what I expected
+    description: ce à quoi; shows and theatre.
+    tip: 'ce à quoi = what, with verbs that take à: s''attendre à, penser à. Ce n''est pas ce à quoi je m''attendais.'
+    goals: [Say a show was or wasn't what you expected, Describe the atmosphere of a show]
+    grammar:
+      id: fr.g.ce-a-quoi
+      title: "What: ce à quoi"
+      summary: Ce n'est pas ce à quoi je m'attendais.
+      body: |
+        Verbs with **à** (*s'attendre à, penser à*) use **ce à quoi** for "what":
+
+        - *Ce n'est pas **ce à quoi** je m'attendais.* — It's not what I expected.
+        - *C'est exactement **ce à quoi** je pensais.* — It's exactly what I was thinking of.
+
+        Compare *ce que* (Level 24): *C'est **ce que** je voulais.*
+    lessons:
+      - title: The play
+        vocab:
+          - [ce à quoi, pronoun, sə.a.kwa, ce-à-quoi, "❔", [what], suh a KWA]
+          - [s'attendre à, verb, sa.tɑ̃dʁ.a, s'a-tten-drà, "🤔", [to expect], sa-tahn-DRA, {ex: m'attendais}]
+          - [la pièce de théâtre, noun, la.pjɛs.də.te.ɑtʁ, la-pièce-de-thé-âtre, "🎭", [the play], la pyess duh tay-ATR, {g: f}]
+        sentences:
+          - ["Ce n'est pas ce à quoi je m'attendais.", "It's not what I expected.", []]
+          - ["La pièce de théâtre était un peu longue.", "The play was a bit long.", []]
+          - ["C'est exactement ce à quoi je pensais.", "It's exactly what I was thinking of.", []]
+      - title: The atmosphere
+        vocab:
+          - [le spectacle, noun, lə.spɛk.takl, le-spec-ta-cle, "🎪", [the show, the performance], luh spek-TAKL, {g: m, stress: 2}]
+          - [l'ambiance, noun, lɑ̃.bjɑ̃s, l'am-biance, "✨", [the atmosphere, the mood], lahn-BYAHNSS, {g: f}]
+          - [applaudir, verb, a.plo.diʁ, a-pplau-dir, "👏", [to applaud, to clap], a-ploh-DEER]
+        sentences:
+          - ["L'ambiance du spectacle était incroyable.", "The atmosphere at the show was incredible.", []]
+          - ["Tout le public a applaudi.", "The whole audience applauded.", []]
+    third: Review
+  - title: A masterpiece?
+    description: Giving a nuanced review.
+    tip: 'Shade your opinion: pas du tout < un peu < assez < plutôt < très / vraiment.'
+    goals: [Give a nuanced opinion, Talk about reviews]
+    grammar:
+      id: fr.g.nuance
+      title: "Shades of opinion"
+      summary: C'est assez original, mais un peu long.
+      body: |
+        From weak to strong: **pas du tout** · **un peu** · **assez** · **plutôt** · **très / vraiment**
+
+        - *La fin était **plutôt** décevante.*
+        - *C'est **assez** original, mais **un peu** long.*
+        - *Je n'ai **pas du tout** aimé.*
+    lessons:
+      - title: A masterpiece
+        vocab:
+          - [l'œuvre, noun, lœvʁ, l'œuvre, "🖼️", [the work (of art)], LUHVR, {g: f, pl: les œuvres}]
+          - [le chef-d'œuvre, noun, lə.ʃɛ.dœvʁ, le-chef-d'œuvre, "🏆", [the masterpiece], luh sheh-DUHVR, {g: m}]
+          - [décevant, adjective, de.sə.vɑ̃, dé-ce-vant, "😕", [disappointing], day-suh-VAHN, {fem: décevante, fem_ipa: de.sə.vɑ̃t}]
+        sentences:
+          - ["Ce film est un vrai chef-d'œuvre.", "This film is a real masterpiece.", []]
+          - ["La fin était plutôt décevante.", "The ending was rather disappointing.", []]
+          - ["C'est une œuvre très originale.", "It's a very original work.", []]
+      - title: The reviews
+        vocab:
+          - [original, adjective, ɔ.ʁi.ʒi.nal, o-ri-gi-nal, "🦄", [original], o-ree-zhee-NAL, {fem: originale, fem_ipa: ɔ.ʁi.ʒi.nal}]
+          - [pas du tout, adverb, pa.dy.tu, pas-du-tout, "🙅", [not at all], pa dew TOO]
+          - [la critique, noun, la.kʁi.tik, la-cri-tique, "📰", [the review, the criticism, the critic], la kree-TEEK, {g: f, pl: les critiques}]
+        sentences:
+          - ["Je n'ai pas du tout aimé.", "I didn't like it at all.", []]
+          - ["Les critiques sont excellentes.", "The reviews are excellent.", []]
+          - ["C'est assez original, mais un peu long.", "It's quite original, but a bit long.", []]
+    third: Review a show
+glossary:
+  - [applaudi, a.plo.di, applaudir, [applauded, clapped]]
+  - [assiste, a.sist, assister, [attend], "assister à = to attend"]
+  - ["j'assiste", ʒa.sist, assister, ["I attend", "I'm attending"]]
+  - [attendais, a.tɑ̃.dɛ, s'attendre à, [expected, was expecting]]
+  - ["m'attendais", ma.tɑ̃.dɛ, s'attendre à, [expected], "je m'attendais à = I expected"]
+  - [conférence, kɔ̃.fe.ʁɑ̃s, la conférence, [talk, lecture, conference]]
+  - [excellentes, ɛk.sɛ.lɑ̃t, excellent, [excellent]]
+  - [immense, i.mɑ̃s, "", [huge, immense]]
+  - [incroyable, ɛ̃.kʁwa.jabl, "", [incredible, amazing]]
+  - [milieu, mi.ljø, le milieu, [middle], "au milieu de = in the middle of"]
+  - [ouverte, u.vɛʁt, ouvert, [open]]
+  - [participé, paʁ.ti.si.pe, participer, [took part]]
+  - [passionnante, pa.sjɔ.nɑ̃t, passionnant, [fascinating, exciting]]
+  - [peignait, pɛ.ɲɛ, peindre, [was painting, used to paint]]
+  - [peint, pɛ̃, peindre, [painted]]
+  - [pensais, pɑ̃.sɛ, penser, [was thinking, thought]]
+  - [public, py.blik, le public, [audience, public]]
+  - [superbe, sy.pɛʁb, "", [superb, gorgeous]]
+  - [théâtre, te.ɑtʁ, le théâtre, [theatre], "la pièce de théâtre = the play"]

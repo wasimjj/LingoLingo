@@ -1,0 +1,20 @@
+# Level 38: Arts and culture. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.applaudi", text: "applaudi", ipa: "a.plo.di", of: "applaudir", review: "draft_ai"}
+- {id: "fr.w.assiste", text: "assiste", ipa: "a.sist", of: "assister", review: "draft_ai"}
+- {id: "fr.w.j-assiste", text: "j'assiste", ipa: "ʒa.sist", of: "assister", review: "draft_ai"}
+- {id: "fr.w.attendais", text: "attendais", ipa: "a.tɑ̃.dɛ", of: "s'attendre à", review: "draft_ai"}
+- {id: "fr.w.m-attendais", text: "m'attendais", ipa: "ma.tɑ̃.dɛ", of: "s'attendre à", review: "draft_ai"}
+- {id: "fr.w.conference", text: "conférence", ipa: "kɔ̃.fe.ʁɑ̃s", of: "la conférence", review: "draft_ai"}
+- {id: "fr.w.excellentes", text: "excellentes", ipa: "ɛk.sɛ.lɑ̃t", of: "excellent", review: "draft_ai"}
+- {id: "fr.w.immense", text: "immense", ipa: "i.mɑ̃s", review: "draft_ai"}
+- {id: "fr.w.incroyable", text: "incroyable", ipa: "ɛ̃.kʁwa.jabl", review: "draft_ai"}
+- {id: "fr.w.milieu", text: "milieu", ipa: "mi.ljø", of: "le milieu", review: "draft_ai"}
+- {id: "fr.w.ouverte", text: "ouverte", ipa: "u.vɛʁt", of: "ouvert", review: "draft_ai"}
+- {id: "fr.w.participe", text: "participé", ipa: "paʁ.ti.si.pe", of: "participer", review: "draft_ai"}
+- {id: "fr.w.passionnante", text: "passionnante", ipa: "pa.sjɔ.nɑ̃t", of: "passionnant", review: "draft_ai"}
+- {id: "fr.w.peignait", text: "peignait", ipa: "pɛ.ɲɛ", of: "peindre", review: "draft_ai"}
+- {id: "fr.w.peint", text: "peint", ipa: "pɛ̃", of: "peindre", review: "draft_ai"}
+- {id: "fr.w.pensais", text: "pensais", ipa: "pɑ̃.sɛ", of: "penser", review: "draft_ai"}
+- {id: "fr.w.public", text: "public", ipa: "py.blik", of: "le public", review: "draft_ai"}
+- {id: "fr.w.superbe", text: "superbe", ipa: "sy.pɛʁb", review: "draft_ai"}
+- {id: "fr.w.theatre", text: "théâtre", ipa: "te.ɑtʁ", of: "le théâtre", review: "draft_ai"}
