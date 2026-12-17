@@ -1,0 +1,22 @@
+# English meanings for Level 21's small words. Drafted by AI: not yet reviewed.
+fr.w.arrete: {gloss: ["stopped"], note: "s'est arrêté = stopped"}
+fr.w.commence-2: {gloss: ["started", "begun"]}
+fr.w.crie: {gloss: ["shouted", "screamed"]}
+fr.w.devenu: {gloss: ["become", "became"], note: "est devenu = became"}
+fr.w.eu: {gloss: ["had"], note: "tu as eu = you had"}
+fr.w.neige-2: {gloss: ["snowed"]}
+fr.w.partait: {gloss: ["was leaving"]}
+fr.w.personne: {gloss: ["nobody", "no one", "person"], note: "personne ne… / ne… personne = nobody"}
+fr.w.rentrer: {gloss: ["to go home", "to come home"]}
+fr.w.rentres: {gloss: ["went home", "came home"]}
+fr.w.traversais: {gloss: ["was crossing"]}
+fr.w.venait: {gloss: ["was coming"], note: "elle venait de partir = she had just left"}
+fr.w.venais: {gloss: ["was coming"], note: "je venais de = I had just"}
+fr.w.voulu: {gloss: ["wanted"]}
+fr.w.etions: {gloss: ["were"], note: "nous étions = we were"}
+fr.w.coup: {gloss: ["blow", "knock"], note: "tout à coup = suddenly"}
+fr.w.debut: {gloss: ["beginning", "start"], note: "au début = at first"}
+fr.w.peine: {gloss: ["trouble", "sorrow"], note: "à peine = hardly"}
+fr.w.plaisantes: {gloss: ["are joking"]}
+fr.w.n-a: {gloss: ["has not"], note: "personne n'a été = nobody was"}
+fr.w.n-as: {gloss: ["have not"], note: "tu n'as pas eu peur ? = weren't you scared?"}

@@ -8,6 +8,12 @@ fr.s01:
 fr.s02:
   title: Beginner Foundations
   description: Talk about the past and future, get around, solve simple problems.
+fr.s03:
+  title: Intermediate
+  description: Tell stories, explain problems, give reasons and say what must happen.
+fr.s04:
+  title: Upper Intermediate
+  description: Debate, imagine, regret, report what others said and follow formal French.
 
 fr.l01:
   title: Bonjour!

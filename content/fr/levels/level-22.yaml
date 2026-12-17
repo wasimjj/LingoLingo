@@ -1,0 +1,43 @@
+id: fr.l22
+ordinal: 22
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l22.u1
+    grammar: [fr.g.pronominal-past]
+    lessons:
+      - {id: fr.l22.u1.k1, kind: learn, vocab: [fr.v.se-disputer, fr.v.se-reconcilier, fr.v.le-couple],
+         sentences: [fr.s.ils-se-sont-disputes-hier-soir, fr.s.c-est-un-couple-qui-se-dispute-souvent]}
+      - {id: fr.l22.u1.k2, kind: learn, vocab: [fr.v.s-entendre, fr.v.le-lendemain, fr.v.se-marier],
+         sentences: [fr.s.on-s-entend-tres-bien-ma-soeur-et-moi, fr.s.le-lendemain-ils-se-sont-reconcilies, fr.s.ils-se-sont-maries-il-y-a-deux-ans]}
+      - {id: fr.l22.u1.k3, kind: listening}
+      - {id: fr.l22.u1.k4, kind: checkpoint}
+  - id: fr.l22.u2
+    grammar: [fr.g.feelings]
+    lessons:
+      - {id: fr.l22.u2.k1, kind: learn, vocab: [fr.v.se-sentir, fr.v.seul, fr.v.heureux],
+         sentences: [fr.s.je-me-sens-un-peu-seul-ici, fr.s.elle-se-sent-mieux-aujourd-hui, fr.s.je-suis-tres-heureux-pour-toi]}
+      - {id: fr.l22.u2.k2, kind: learn, vocab: [fr.v.fier, fr.v.jaloux, fr.v.decu],
+         sentences: [fr.s.je-suis-fier-de-toi, fr.s.il-est-un-peu-jaloux-de-son-frere, fr.s.j-etais-tres-decu-par-le-film]}
+      - {id: fr.l22.u2.k3, kind: speaking, sentences: [fr.s.c-est-un-couple-qui-se-dispute-souvent, fr.s.on-s-entend-tres-bien-ma-soeur-et-moi, fr.s.le-lendemain-ils-se-sont-reconcilies, fr.s.ils-se-sont-maries-il-y-a-deux-ans]}
+      - {id: fr.l22.u2.k4, kind: checkpoint}
+  - id: fr.l22.u3
+    grammar: [fr.g.negations]
+    lessons:
+      - {id: fr.l22.u3.k1, kind: learn, vocab: [fr.v.rien, fr.v.personne, fr.v.nulle-part],
+         sentences: [fr.s.je-n-ai-rien-dit, fr.s.il-n-y-a-personne-a-la-maison, fr.s.je-ne-le-trouve-nulle-part]}
+      - {id: fr.l22.u3.k2, kind: learn, vocab: [fr.v.fumer, fr.v.se-parler, fr.v.quelque-part],
+         sentences: [fr.s.je-ne-fume-plus-depuis-un-an, fr.s.ils-ne-se-parlent-plus, fr.s.tu-as-vu-mes-cles-quelque-part]}
+      - {id: fr.l22.u3.k3, kind: review}
+      - {id: fr.l22.u3.k4, kind: checkpoint}
+  - id: fr.l22.u4
+    grammar: [fr.g.sharing-news]
+    lessons:
+      - {id: fr.l22.u4.k1, kind: learn, vocab: [fr.v.tu-sais-quoi, fr.v.la-nouvelle, fr.v.deviner],
+         sentences: [fr.s.tu-sais-quoi-j-ai-une-grande-nouvelle, fr.s.devine-qui-j-ai-vu-hier]}
+      - {id: fr.l22.u4.k2, kind: learn, vocab: [fr.v.felicitations, fr.v.se-fiancer, fr.v.le-bebe],
+         sentences: [fr.s.felicitations-c-est-une-super-nouvelle, fr.s.ils-se-sont-fiances-cet-ete, fr.s.ma-soeur-attend-un-bebe]}
+      - {id: fr.l22.u4.k3, kind: speaking, sentences: [fr.s.tu-sais-quoi-j-ai-une-grande-nouvelle, fr.s.felicitations-c-est-une-super-nouvelle, fr.s.tu-as-vu-mes-cles-quelque-part, fr.s.il-n-y-a-personne-a-la-maison]}
+      - {id: fr.l22.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

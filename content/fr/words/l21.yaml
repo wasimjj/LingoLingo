@@ -1,0 +1,22 @@
+# Level 21: Telling a story. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.arrete", text: "arrêté", ipa: "a.ʁɛ.te", of: "s'arrêter", review: "draft_ai"}
+- {id: "fr.w.commence-2", text: "commencé", ipa: "kɔ.mɑ̃.se", of: "commencer", review: "draft_ai"}
+- {id: "fr.w.crie", text: "crié", ipa: "kʁi.je", of: "crier", review: "draft_ai"}
+- {id: "fr.w.devenu", text: "devenu", ipa: "də.və.ny", of: "devenir", review: "draft_ai"}
+- {id: "fr.w.eu", text: "eu", ipa: "y", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.neige-2", text: "neigé", ipa: "nɛ.ʒe", of: "neiger", review: "draft_ai"}
+- {id: "fr.w.partait", text: "partait", ipa: "paʁ.tɛ", of: "partir", review: "draft_ai"}
+- {id: "fr.w.personne", text: "personne", ipa: "pɛʁ.sɔn", review: "draft_ai"}
+- {id: "fr.w.rentrer", text: "rentrer", ipa: "ʁɑ̃.tʁe", review: "draft_ai"}
+- {id: "fr.w.rentres", text: "rentrés", ipa: "ʁɑ̃.tʁe", of: "rentrer", review: "draft_ai"}
+- {id: "fr.w.traversais", text: "traversais", ipa: "tʁa.vɛʁ.sɛ", of: "traverser", review: "draft_ai"}
+- {id: "fr.w.venait", text: "venait", ipa: "və.nɛ", of: "venir", review: "draft_ai"}
+- {id: "fr.w.venais", text: "venais", ipa: "və.nɛ", of: "venir", review: "draft_ai"}
+- {id: "fr.w.voulu", text: "voulu", ipa: "vu.ly", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.etions", text: "étions", ipa: "e.tjɔ̃", of: "être", review: "draft_ai"}
+- {id: "fr.w.coup", text: "coup", ipa: "ku", review: "draft_ai"}
+- {id: "fr.w.debut", text: "début", ipa: "de.by", review: "draft_ai"}
+- {id: "fr.w.peine", text: "peine", ipa: "pɛn", review: "draft_ai"}
+- {id: "fr.w.plaisantes", text: "plaisantes", ipa: "plɛ.zɑ̃t", of: "plaisanter", review: "draft_ai"}
+- {id: "fr.w.n-a", text: "n'a", ipa: "na", of: "ne + a", review: "draft_ai"}
+- {id: "fr.w.n-as", text: "n'as", ipa: "na", of: "ne + as", review: "draft_ai"}

@@ -1,0 +1,146 @@
+# English overlay for level 22. Drafted by AI: not yet reviewed.
+fr.l22:
+  title: "People and feelings"
+  description: "Talk about relationships, say how you feel, use never, nothing and nobody, and share big news."
+  goals:
+    - {id: g1, review: draft_ai, text: "Tell what happened between people, with reflexive verbs in the past"}
+    - {id: g2, review: draft_ai, text: "Say how you and others feel"}
+    - {id: g3, review: draft_ai, text: "Share and react to personal news"}
+fr.l22.u1:
+  title: "They had a fight"
+  description: "Reflexive verbs in the passé composé."
+  tip: "Reflexive verbs take être in the passé composé: ils se sont disputés, elle s'est mariée."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what happened between two people"}
+    - {id: g2, review: draft_ai, text: "Say when people got married or made up"}
+fr.l22.u1.k1: {title: "A fight"}
+fr.l22.u1.k2: {title: "Getting on well"}
+fr.l22.u1.k3: {title: "Listen: what happened between them?"}
+fr.l22.u1.k4: {title: "Checkpoint"}
+fr.l22.u2:
+  title: "How I feel"
+  description: "Feelings with être and se sentir."
+  tip: "Je me sens + adjective = I feel… Être fier de / jaloux de + person."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how you feel"}
+    - {id: g2, review: draft_ai, text: "Say how someone else feels"}
+fr.l22.u2.k1: {title: "I feel a bit lonely"}
+fr.l22.u2.k2: {title: "Proud and jealous"}
+fr.l22.u2.k3: {title: "How do you feel?"}
+fr.l22.u2.k4: {title: "Checkpoint"}
+fr.l22.u3:
+  title: "Nothing and nobody"
+  description: "ne… rien, ne… personne, ne… plus, nulle part."
+  tip: "ne goes before the verb, the second word after it: je ne fume plus, il n'y a personne."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say nothing"}
+    - {id: g2, review: draft_ai, text: "nobody"}
+    - {id: g3, review: draft_ai, text: "no longer and nowhere"}
+    - {id: g4, review: draft_ai, text: "Talk about habits you stopped"}
+fr.l22.u3.k1: {title: "Nothing at all"}
+fr.l22.u3.k2: {title: "Not any more"}
+fr.l22.u3.k3: {title: "Review"}
+fr.l22.u3.k4: {title: "Checkpoint"}
+fr.l22.u4:
+  title: "Big news"
+  description: "Sharing news and congratulating."
+  tip: "Tu sais quoi ? = Guess what? Félicitations ! = Congratulations!"
+  goals:
+    - {id: g1, review: draft_ai, text: "Announce some news"}
+    - {id: g2, review: draft_ai, text: "Congratulate someone"}
+fr.l22.u4.k1: {title: "Guess what?"}
+fr.l22.u4.k2: {title: "Congratulations!"}
+fr.l22.u4.k3: {title: "Tell your news"}
+fr.l22.u4.k4: {title: "Checkpoint"}
+
+fr.s.ils-se-sont-disputes-hier-soir: {tr: "They had a fight last night.", alt: ["They argued yesterday evening."]}
+fr.s.c-est-un-couple-qui-se-dispute-souvent: {tr: "They're a couple who argue a lot.", alt: ["It's a couple who often argue."]}
+fr.s.on-s-entend-tres-bien-ma-soeur-et-moi: {tr: "My sister and I get on really well.", alt: ["We get on very well, my sister and I."]}
+fr.s.le-lendemain-ils-se-sont-reconcilies: {tr: "The next day, they made up.", alt: ["The day after, they made up."]}
+fr.s.ils-se-sont-maries-il-y-a-deux-ans: {tr: "They got married two years ago."}
+fr.s.je-me-sens-un-peu-seul-ici: {tr: "I feel a bit lonely here."}
+fr.s.elle-se-sent-mieux-aujourd-hui: {tr: "She feels better today."}
+fr.s.je-suis-tres-heureux-pour-toi: {tr: "I'm very happy for you."}
+fr.s.je-suis-fier-de-toi: {tr: "I'm proud of you!"}
+fr.s.il-est-un-peu-jaloux-de-son-frere: {tr: "He's a bit jealous of his brother."}
+fr.s.j-etais-tres-decu-par-le-film: {tr: "I was very disappointed by the film.", alt: ["I was really disappointed with the film."]}
+fr.s.je-n-ai-rien-dit: {tr: "I didn't say anything.", alt: ["I said nothing."]}
+fr.s.il-n-y-a-personne-a-la-maison: {tr: "There's nobody at home.", alt: ["There is no one at home."]}
+fr.s.je-ne-le-trouve-nulle-part: {tr: "I can't find it anywhere.", alt: ["I can't find him anywhere."]}
+fr.s.je-ne-fume-plus-depuis-un-an: {tr: "I haven't smoked for a year.", alt: ["I stopped smoking a year ago."]}
+fr.s.ils-ne-se-parlent-plus: {tr: "They don't talk to each other any more.", alt: ["They're not speaking any more."]}
+fr.s.tu-as-vu-mes-cles-quelque-part: {tr: "Have you seen my keys anywhere?", alt: ["Did you see my keys somewhere?"]}
+fr.s.tu-sais-quoi-j-ai-une-grande-nouvelle: {tr: "Guess what? I have big news!", alt: ["You know what? I've got big news!"]}
+fr.s.devine-qui-j-ai-vu-hier: {tr: "Guess who I saw yesterday!"}
+fr.s.felicitations-c-est-une-super-nouvelle: {tr: "Congratulations! That's great news."}
+fr.s.ils-se-sont-fiances-cet-ete: {tr: "They got engaged this summer."}
+fr.s.ma-soeur-attend-un-bebe: {tr: "My sister is expecting a baby.", alt: ["My sister is having a baby."]}
+fr.g.pronominal-past:
+  title: "Reflexive verbs in the past: ils se sont disputés"
+  summary: "se + être + past participle"
+  body: |
+    Reflexive verbs (*se disputer, se marier, se réconcilier*) always use **être** in the passé composé:
+
+    | | |
+    |---|---|
+    | je **me suis** disputé(e) | nous **nous sommes** mariés |
+    | tu **t'es** disputé(e) | vous **vous êtes** mariés |
+    | il / elle **s'est** disputé(e) | ils / elles **se sont** mariés |
+
+    The participle agrees like an adjective: *elle s'est mari**ée***, *ils se sont réconcili**és***.
+fr.v.se-disputer: {gloss: ["to argue", "to have a fight"]}
+fr.v.se-reconcilier: {gloss: ["to make up", "to make peace"]}
+fr.v.le-couple: {gloss: ["the couple"]}
+fr.v.s-entendre: {gloss: ["to get on", "to get along"], note: "s'entendre bien avec = to get on well with"}
+fr.v.le-lendemain: {gloss: ["the next day", "the day after"]}
+fr.v.se-marier: {gloss: ["to get married"]}
+fr.g.feelings:
+  title: "Saying how you feel"
+  summary: "Je me sens seul. Je suis fier de toi."
+  body: |
+    - **se sentir** + adjective: *Je **me sens** un peu seul.* *Elle **se sent** mieux.*
+    - **être** + adjective: *Je suis **heureux** pour toi.*
+    - Many feelings take **de** + person or thing: *Je suis **fier de** toi.* *Il est **jaloux de** son frère.*
+
+    Adjectives agree: *heureux → heureuse, jaloux → jalouse, fier → fière, déçu → déçue*.
+fr.v.se-sentir: {gloss: ["to feel"]}
+fr.v.seul: {gloss: ["alone", "lonely"]}
+fr.v.heureux: {gloss: ["happy"]}
+fr.v.fier: {gloss: ["proud"]}
+fr.v.jaloux: {gloss: ["jealous"]}
+fr.v.decu: {gloss: ["disappointed"]}
+fr.g.negations:
+  title: "Nothing, nobody, no longer"
+  summary: "ne… rien, ne… personne, ne… plus, ne… nulle part"
+  body: |
+    | | |
+    |---|---|
+    | Je **ne** fume **plus**. | no longer |
+    | Je **n'**ai **rien** dit. | nothing |
+    | Il **n'**y a **personne**. | nobody |
+    | Je **ne** le trouve **nulle part**. | nowhere |
+
+    In the passé composé, *rien* goes before the participle (*je n'ai **rien** dit*), *personne* after it (*je n'ai vu **personne***).
+    You know *ne… jamais* already: it works like *ne… plus*.
+fr.v.rien: {gloss: ["nothing", "anything"], note: "ne… rien = nothing"}
+fr.v.personne: {gloss: ["nobody", "no one", "anybody"], note: "ne… personne = nobody"}
+fr.v.nulle-part: {gloss: ["nowhere", "anywhere"]}
+fr.v.fumer: {gloss: ["to smoke"]}
+fr.v.se-parler: {gloss: ["to talk to each other"]}
+fr.v.quelque-part: {gloss: ["somewhere"]}
+fr.g.sharing-news:
+  title: "Sharing news"
+  summary: "Tu sais quoi ? Devine ! Félicitations !"
+  body: |
+    - **Tu sais quoi ?** / **Devine !** — to start: Guess what?
+    - **J'ai une grande nouvelle !** — I have big news! (*une nouvelle* = one piece of news)
+    - **Félicitations !** — Congratulations!
+    - **C'est une super nouvelle !** — That's great news!
+
+    *Les nouvelles* also means the news on TV or radio.
+fr.v.tu-sais-quoi: {gloss: ["guess what?", "you know what?"]}
+fr.v.la-nouvelle: {gloss: ["the news", "a piece of news"]}
+fr.v.deviner: {gloss: ["to guess"]}
+fr.v.felicitations: {gloss: ["congratulations"]}
+fr.v.se-fiancer: {gloss: ["to get engaged"]}
+fr.v.le-bebe: {gloss: ["the baby"]}

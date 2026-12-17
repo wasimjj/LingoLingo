@@ -1,0 +1,24 @@
+# Level 21: Telling a story. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.il-pleuvait-quand-j-ai-voulu-sortir", text: "Il pleuvait quand j'ai voulu sortir."}
+- {id: "fr.s.je-traversais-la-rue-quand-mon-telephone-a-sonne", text: "Je traversais la rue quand mon téléphone a sonné."}
+- {id: "fr.s.tout-a-coup-quelqu-un-a-crie", text: "Tout à coup, quelqu'un a crié."}
+- {id: "fr.s.qu-est-ce-qui-s-est-passe", text: "Qu'est-ce qui s'est passé ?"}
+- {id: "fr.s.pendant-que-je-dormais-il-a-neige", text: "Pendant que je dormais, il a neigé."}
+- {id: "fr.s.au-moment-ou-je-suis-arrive-le-train-partait", text: "Au moment où je suis arrivé, le train partait.", alt: ["Au moment où je suis arrivée, le train partait."]}
+- {id: "fr.s.j-etais-en-train-de-faire-la-cuisine-quand-tu-as-appele", text: "J'étais en train de faire la cuisine quand tu as appelé."}
+- {id: "fr.s.il-est-en-train-de-faire-la-vaisselle", text: "Il est en train de faire la vaisselle."}
+- {id: "fr.s.nous-etions-en-train-de-manger", text: "Nous étions en train de manger."}
+- {id: "fr.s.je-venais-de-rentrer-quand-il-a-commence-a-pleuvoir", text: "Je venais de rentrer quand il a commencé à pleuvoir."}
+- {id: "fr.s.elle-venait-juste-de-partir", text: "Elle venait juste de partir."}
+- {id: "fr.s.j-avais-a-peine-fini-mon-cafe", text: "J'avais à peine fini mon café."}
+- {id: "fr.s.au-debut-tout-allait-bien", text: "Au début, tout allait bien."}
+- {id: "fr.s.puis-le-ciel-est-devenu-noir", text: "Puis le ciel est devenu noir."}
+- {id: "fr.s.finalement-on-est-rentres-a-pied", text: "Finalement, on est rentrés à pied."}
+- {id: "fr.s.il-y-avait-un-orage-et-j-avais-peur", text: "Il y avait un orage et j'avais peur."}
+- {id: "fr.s.le-ciel-etait-tout-noir", text: "Le ciel était tout noir."}
+- {id: "fr.s.a-la-fin-l-orage-s-est-arrete", text: "À la fin, l'orage s'est arrêté."}
+- {id: "fr.s.ah-bon-et-alors-qu-est-ce-que-tu-as-fait", text: "Ah bon ? Et alors, qu'est-ce que tu as fait ?"}
+- {id: "fr.s.quelle-histoire-tu-as-eu-de-la-chance", text: "Quelle histoire ! Tu as eu de la chance."}
+- {id: "fr.s.tu-plaisantes-tu-n-as-pas-eu-peur", text: "Tu plaisantes ! Tu n'as pas eu peur ?"}
+- {id: "fr.s.heureusement-personne-n-a-ete-blesse", text: "Heureusement, personne n'a été blessé."}
+- {id: "fr.s.malheureusement-j-ai-rate-le-dernier-train", text: "Malheureusement, j'ai raté le dernier train."}

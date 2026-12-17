@@ -1,0 +1,170 @@
+# Level 22 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 22
+cefr: B1.2
+stage: 3
+title: People and feelings
+description: Talk about relationships, say how you feel, use never, nothing and nobody, and share big news.
+goals:
+  - Tell what happened between people, with reflexive verbs in the past
+  - Say how you and others feel
+  - Share and react to personal news
+units:
+  - title: They had a fight
+    description: Reflexive verbs in the passé composé.
+    tip: 'Reflexive verbs take être in the passé composé: ils se sont disputés, elle s''est mariée.'
+    goals: [Say what happened between two people, Say when people got married or made up]
+    grammar:
+      id: fr.g.pronominal-past
+      title: "Reflexive verbs in the past: ils se sont disputés"
+      summary: se + être + past participle
+      body: |
+        Reflexive verbs (*se disputer, se marier, se réconcilier*) always use **être** in the passé composé:
+
+        | | |
+        |---|---|
+        | je **me suis** disputé(e) | nous **nous sommes** mariés |
+        | tu **t'es** disputé(e) | vous **vous êtes** mariés |
+        | il / elle **s'est** disputé(e) | ils / elles **se sont** mariés |
+
+        The participle agrees like an adjective: *elle s'est mari**ée***, *ils se sont réconcili**és***.
+    lessons:
+      - title: A fight
+        vocab:
+          - [se disputer, verb, sə.dis.py.te, se-dis-pu-ter, "😤", [to argue, to have a fight], suh dees-pew-TAY]
+          - [se réconcilier, verb, sə.ʁe.kɔ̃.si.lje, se-ré-con-ci-lier, "🤝", [to make up, to make peace], suh ray-kohn-see-LYAY]
+          - [le couple, noun, lə.kupl, le-cou-ple, "💑", [the couple], luh KOOPL, {g: m, pl: les couples, stress: 1}]
+        sentences:
+          - ["Ils se sont disputés hier soir.", "They had a fight last night.", ["They argued yesterday evening."]]
+          - ["C'est un couple qui se dispute souvent.", "They're a couple who argue a lot.", ["It's a couple who often argue."]]
+      - title: Getting on well
+        vocab:
+          - [s'entendre, verb, sɑ̃.tɑ̃dʁ, s'en-ten-dre, "😊", [to get on, to get along], sahn-TAHNDR, {stress: 1, note: "s'entendre bien avec = to get on well with"}]
+          - [le lendemain, noun, lə.lɑ̃d.mɛ̃, le-lende-main, "📅", [the next day, the day after], luh lahnd-MAN, {g: m}]
+          - [se marier, verb, sə.ma.ʁje, se-ma-rier, "💍", [to get married], suh ma-RYAY]
+        sentences:
+          - ["On s'entend très bien, ma sœur et moi.", "My sister and I get on really well.", ["We get on very well, my sister and I."]]
+          - ["Le lendemain, ils se sont réconciliés.", "The next day, they made up.", ["The day after, they made up."]]
+          - ["Ils se sont mariés il y a deux ans.", "They got married two years ago.", []]
+    third: "Listen: what happened between them?"
+  - title: How I feel
+    description: Feelings with être and se sentir.
+    tip: 'Je me sens + adjective = I feel… Être fier de / jaloux de + person.'
+    goals: [Say how you feel, Say how someone else feels]
+    grammar:
+      id: fr.g.feelings
+      title: "Saying how you feel"
+      summary: Je me sens seul. Je suis fier de toi.
+      body: |
+        - **se sentir** + adjective: *Je **me sens** un peu seul.* *Elle **se sent** mieux.*
+        - **être** + adjective: *Je suis **heureux** pour toi.*
+        - Many feelings take **de** + person or thing: *Je suis **fier de** toi.* *Il est **jaloux de** son frère.*
+
+        Adjectives agree: *heureux → heureuse, jaloux → jalouse, fier → fière, déçu → déçue*.
+    lessons:
+      - title: I feel a bit lonely
+        vocab:
+          - [se sentir, verb, sə.sɑ̃.tiʁ, se-sen-tir, "💭", [to feel], suh sahn-TEER]
+          - [seul, adjective, sœl, seul, "🙍", [alone, lonely], SUHL, {fem: seule, fem_ipa: sœl}]
+          - [heureux, adjective, ø.ʁø, heu-reux, "😊", [happy], uh-RUH, {fem: heureuse, fem_ipa: ø.ʁøz}]
+        sentences:
+          - ["Je me sens un peu seul ici.", "I feel a bit lonely here.", [], ["Je me sens un peu seule ici."]]
+          - ["Elle se sent mieux aujourd'hui.", "She feels better today.", []]
+          - ["Je suis très heureux pour toi.", "I'm very happy for you.", [], ["Je suis très heureuse pour toi."]]
+      - title: Proud and jealous
+        vocab:
+          - [fier, adjective, fjɛʁ, fier, "😎", [proud], FYAIR, {fem: fière, fem_ipa: fjɛʁ}]
+          - [jaloux, adjective, ʒa.lu, ja-loux, "😒", [jealous], zha-LOO, {fem: jalouse, fem_ipa: ʒa.luz}]
+          - [déçu, adjective, de.sy, dé-çu, "😞", [disappointed], day-SEW, {fem: déçue, fem_ipa: de.sy}]
+        sentences:
+          - ["Je suis fier de toi !", "I'm proud of you!", [], ["Je suis fière de toi !"]]
+          - ["Il est un peu jaloux de son frère.", "He's a bit jealous of his brother.", []]
+          - ["J'étais très déçu par le film.", "I was very disappointed by the film.", ["I was really disappointed with the film."], ["J'étais très déçue par le film."]]
+    third: How do you feel?
+  - title: Nothing and nobody
+    description: ne… rien, ne… personne, ne… plus, nulle part.
+    tip: 'ne goes before the verb, the second word after it: je ne fume plus, il n''y a personne.'
+    goals: [Say nothing, nobody, no longer and nowhere, Talk about habits you stopped]
+    grammar:
+      id: fr.g.negations
+      title: "Nothing, nobody, no longer"
+      summary: ne… rien, ne… personne, ne… plus, ne… nulle part
+      body: |
+        | | |
+        |---|---|
+        | Je **ne** fume **plus**. | no longer |
+        | Je **n'**ai **rien** dit. | nothing |
+        | Il **n'**y a **personne**. | nobody |
+        | Je **ne** le trouve **nulle part**. | nowhere |
+
+        In the passé composé, *rien* goes before the participle (*je n'ai **rien** dit*), *personne* after it (*je n'ai vu **personne***).
+        You know *ne… jamais* already: it works like *ne… plus*.
+    lessons:
+      - title: Nothing at all
+        vocab:
+          - [rien, pronoun, ʁjɛ̃, rien, "🫙", [nothing, anything], RYAN, {note: "ne… rien = nothing"}]
+          - [personne, pronoun, pɛʁ.sɔn, per-sonne, "🚫", [nobody, no one, anybody], pair-SON, {note: "ne… personne = nobody"}]
+          - [nulle part, adverb, nyl.paʁ, nulle-part, "🗺️", [nowhere, anywhere], newl PAR]
+        sentences:
+          - ["Je n'ai rien dit.", "I didn't say anything.", ["I said nothing."]]
+          - ["Il n'y a personne à la maison.", "There's nobody at home.", ["There is no one at home."]]
+          - ["Je ne le trouve nulle part.", "I can't find it anywhere.", ["I can't find him anywhere."]]
+      - title: Not any more
+        vocab:
+          - [fumer, verb, fy.me, fu-mer, "🚭", [to smoke], few-MAY]
+          - [se parler, verb, sə.paʁ.le, se-par-ler, "🗣️", [to talk to each other], suh par-LAY]
+          - [quelque part, adverb, kɛl.kə.paʁ, quel-que-part, "📍", [somewhere], kel-kuh PAR]
+        sentences:
+          - ["Je ne fume plus depuis un an.", "I haven't smoked for a year.", ["I stopped smoking a year ago."]]
+          - ["Ils ne se parlent plus.", "They don't talk to each other any more.", ["They're not speaking any more."]]
+          - ["Tu as vu mes clés quelque part ?", "Have you seen my keys anywhere?", ["Did you see my keys somewhere?"]]
+    third: Review
+  - title: Big news
+    description: Sharing news and congratulating.
+    tip: 'Tu sais quoi ? = Guess what? Félicitations ! = Congratulations!'
+    goals: [Announce some news, Congratulate someone]
+    grammar:
+      id: fr.g.sharing-news
+      title: "Sharing news"
+      summary: Tu sais quoi ? Devine ! Félicitations !
+      body: |
+        - **Tu sais quoi ?** / **Devine !** — to start: Guess what?
+        - **J'ai une grande nouvelle !** — I have big news! (*une nouvelle* = one piece of news)
+        - **Félicitations !** — Congratulations!
+        - **C'est une super nouvelle !** — That's great news!
+
+        *Les nouvelles* also means the news on TV or radio.
+    lessons:
+      - title: Guess what?
+        vocab:
+          - [tu sais quoi, expression, ty.sɛ.kwa, tu-sais-quoi, "🤫", ["guess what?", "you know what?"], tew seh KWA]
+          - [la nouvelle, noun, la.nu.vɛl, la-nou-velle, "📰", [the news, a piece of news], la noo-VEL, {g: f, pl: les nouvelles}]
+          - [deviner, verb, də.vi.ne, de-vi-ner, "🤔", [to guess], duh-vee-NAY]
+        sentences:
+          - ["Tu sais quoi ? J'ai une grande nouvelle !", "Guess what? I have big news!", ["You know what? I've got big news!"]]
+          - ["Devine qui j'ai vu hier !", "Guess who I saw yesterday!", []]
+      - title: Congratulations!
+        vocab:
+          - [félicitations, interjection, fe.li.si.ta.sjɔ̃, fé-li-ci-ta-tions, "🎉", [congratulations], fay-lee-see-ta-SYOHN]
+          - [se fiancer, verb, sə.fjɑ̃.se, se-fian-cer, "💍", [to get engaged], suh fyahn-SAY]
+          - [le bébé, noun, lə.be.be, le-bé-bé, "👶", [the baby], luh bay-BAY, {g: m, pl: les bébés}]
+        sentences:
+          - ["Félicitations ! C'est une super nouvelle.", "Congratulations! That's great news.", []]
+          - ["Ils se sont fiancés cet été.", "They got engaged this summer.", []]
+          - ["Ma sœur attend un bébé.", "My sister is expecting a baby.", ["My sister is having a baby."]]
+    third: Tell your news
+glossary:
+  - [devine, də.vin, deviner, ["guess!"], "Devine ! = Guess!"]
+  - [attend, a.tɑ̃, attendre, [waits, is waiting], "attendre un bébé = to be expecting a baby"]
+  - [dispute, dis.pyt, se disputer, [argues], "ils se disputent = they argue"]
+  - [disputés, dis.py.te, se disputer, [argued], "ils se sont disputés = they had a fight"]
+  - ["s'entend", sɑ̃.tɑ̃, s'entendre, [gets on, get on], "on s'entend bien = we get on well"]
+  - [fiancés, fjɑ̃.se, se fiancer, [got engaged, engaged]]
+  - [fume, fym, fumer, [smoke, smokes]]
+  - [mariés, ma.ʁje, se marier, [got married, married]]
+  - [parlent, paʁl, parler, [talk, speak]]
+  - [réconciliés, ʁe.kɔ̃.si.lje, se réconcilier, [made up]]
+  - [sens, sɑ̃, se sentir, [feel], "je me sens = I feel"]
+  - [sent, sɑ̃, se sentir, [feels], "elle se sent = she feels"]
+  - [son, sɔ̃, "", [his, her, its], "son frère = his / her brother"]
+  - [nulle, nyl, "", ["no", none], "nulle part = nowhere"]
+  - [sais, sɛ, savoir, [know], "tu sais = you know"]

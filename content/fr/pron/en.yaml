@@ -877,6 +877,60 @@ entries:
   fr.v.le-patron: {respelling: luh pa-TROHN}
   fr.v.delicieux: {respelling: day-lee-SYUH}
   fr.v.parler: {respelling: par-LAY}
+  # gen l21
+  fr.v.tout-a-coup: {respelling: too-ta-KOO}
+  fr.v.sortir: {respelling: sor-TEER}
+  fr.v.crier: {respelling: kree-YAY}
+  fr.v.traverser: {respelling: tra-vair-SAY}
+  fr.v.pendant-que: {respelling: pahn-dahn KUH}
+  fr.v.au-moment-ou: {respelling: oh mo-mahn OO}
+  fr.v.qu-est-ce-qui-s-est-passe: {respelling: kes kee seh pa-SAY}
+  fr.v.en-train-de: {respelling: ahn tran DUH}
+  fr.v.faire-la-cuisine: {respelling: fair la kwee-ZEEN}
+  fr.v.la-vaisselle: {respelling: la veh-SEL}
+  fr.v.je-venais-de: {respelling: zhuh vuh-neh DUH}
+  fr.v.a-peine: {respelling: a PEN}
+  fr.v.juste: {respelling: ZHEWST}
+  fr.v.au-debut: {respelling: oh day-BEW}
+  fr.v.puis: {respelling: PWEE}
+  fr.v.finalement: {respelling: fee-nal-MAHN}
+  fr.v.le-ciel: {respelling: luh SYEL}
+  fr.v.l-orage: {respelling: lo-RAZH}
+  fr.v.la-peur: {respelling: la PUR}
+  fr.v.ah-bon: {respelling: ah BOHN}
+  fr.v.et-alors: {respelling: ay a-LOR}
+  fr.v.quelle-histoire: {respelling: kel ees-TWAR}
+  fr.v.la-chance: {respelling: la SHAHNSS}
+  fr.v.tu-plaisantes: {respelling: tew pleh-ZAHNT}
+  fr.v.heureusement: {respelling: uh-ruhz-MAHN}
+  # end l21
+  # gen l22
+  fr.v.se-disputer: {respelling: suh dees-pew-TAY}
+  fr.v.se-reconcilier: {respelling: suh ray-kohn-see-LYAY}
+  fr.v.le-couple: {respelling: luh KOOPL}
+  fr.v.s-entendre: {respelling: sahn-TAHNDR}
+  fr.v.le-lendemain: {respelling: luh lahnd-MAN}
+  fr.v.se-marier: {respelling: suh ma-RYAY}
+  fr.v.se-sentir: {respelling: suh sahn-TEER}
+  fr.v.seul: {respelling: SUHL}
+  fr.v.heureux: {respelling: uh-RUH}
+  fr.v.fier: {respelling: FYAIR}
+  fr.v.jaloux: {respelling: zha-LOO}
+  fr.v.decu: {respelling: day-SEW}
+  fr.v.rien: {respelling: RYAN}
+  fr.v.personne: {respelling: pair-SON}
+  fr.v.nulle-part: {respelling: newl PAR}
+  fr.v.fumer: {respelling: few-MAY}
+  fr.v.se-parler: {respelling: suh par-LAY}
+  fr.v.quelque-part: {respelling: kel-kuh PAR}
+  fr.v.tu-sais-quoi: {respelling: tew seh KWA}
+  fr.v.la-nouvelle: {respelling: la noo-VEL}
+  fr.v.deviner: {respelling: duh-vee-NAY}
+  fr.v.felicitations: {respelling: fay-lee-see-ta-SYOHN}
+  fr.v.se-fiancer: {respelling: suh fyahn-SAY}
+  fr.v.le-bebe: {respelling: luh bay-BAY}
+  # end l22
+
 sounds:
   - id: nasal-an
     review: draft_ai

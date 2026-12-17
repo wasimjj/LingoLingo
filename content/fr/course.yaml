@@ -12,6 +12,10 @@ stages:
     cefr: [Pre-A1, A1.1, A1.2, A2.1]
   - ordinal: 2
     cefr: [A2.1, A2.2, B1.1]
+  - ordinal: 3
+    cefr: [B1.2]
+  - ordinal: 4
+    cefr: [B2.1, B2.2]
 # What scenario characters say when they don't understand the learner (used unless a scenario sets its own).
 scenario_retry:
   - "Pardon ?"
