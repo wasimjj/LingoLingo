@@ -1,0 +1,43 @@
+id: fr.l27
+ordinal: 27
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l27.u1
+    grammar: [fr.g.subjunctive-wishes]
+    lessons:
+      - {id: fr.l27.u1.k1, kind: learn, vocab: [fr.v.souhaiter, fr.v.le-rapport, fr.v.reussir],
+         sentences: [fr.s.mon-chef-veut-que-je-finisse-le-rapport-ce-soir, fr.s.je-souhaite-que-tu-reussisses-ton-entretien, fr.s.je-voudrais-que-vous-lisiez-ce-rapport]}
+      - {id: fr.l27.u1.k2, kind: learn, vocab: [fr.v.le-poste, fr.v.la-carriere, fr.v.la-promotion],
+         sentences: [fr.s.elle-veut-que-je-prenne-le-poste, fr.s.mes-parents-veulent-que-je-change-de-carriere, fr.s.j-espere-avoir-une-promotion-cette-annee]}
+      - {id: fr.l27.u1.k3, kind: listening}
+      - {id: fr.l27.u1.k4, kind: checkpoint}
+  - id: fr.l27.u2
+    grammar: [fr.g.subjunctive-feelings]
+    lessons:
+      - {id: fr.l27.u2.k1, kind: learn, vocab: [fr.v.content, fr.v.etonner, fr.v.dommage],
+         sentences: [fr.s.je-suis-content-que-tu-sois-la, fr.s.ca-m-etonne-qu-il-ne-soit-pas-venu, fr.s.c-est-dommage-que-tu-partes]}
+      - {id: fr.l27.u2.k2, kind: learn, vocab: [fr.v.regretter, fr.v.le-depart, fr.v.pouvoir],
+         sentences: [fr.s.je-regrette-que-tu-ne-puisses-pas-venir, fr.s.j-ai-peur-qu-il-soit-en-retard, fr.s.tout-le-monde-est-triste-de-ton-depart]}
+      - {id: fr.l27.u2.k3, kind: speaking, sentences: [fr.s.mon-chef-veut-que-je-finisse-le-rapport-ce-soir, fr.s.mes-parents-veulent-que-je-change-de-carriere, fr.s.je-souhaite-que-tu-reussisses-ton-entretien, fr.s.j-espere-avoir-une-promotion-cette-annee]}
+      - {id: fr.l27.u2.k4, kind: checkpoint}
+  - id: fr.l27.u3
+    grammar: [fr.g.formal-email]
+    lessons:
+      - {id: fr.l27.u3.k1, kind: learn, vocab: [fr.v.veuillez, fr.v.ci-joint, fr.v.cordialement],
+         sentences: [fr.s.veuillez-trouver-ci-joint-mon-cv, fr.s.je-reste-a-votre-disposition, fr.s.cordialement-sarah-martin]}
+      - {id: fr.l27.u3.k2, kind: learn, vocab: [fr.v.l-annonce, fr.v.la-candidature, fr.v.le-salaire],
+         sentences: [fr.s.je-vous-ecris-au-sujet-de-votre-annonce, fr.s.je-vous-envoie-ma-candidature-pour-le-poste-de-vendeur, fr.s.quel-est-le-salaire-propose]}
+      - {id: fr.l27.u3.k3, kind: review}
+      - {id: fr.l27.u3.k4, kind: checkpoint}
+  - id: fr.l27.u4
+    grammar: [fr.g.interview]
+    lessons:
+      - {id: fr.l27.u4.k1, kind: learn, vocab: [fr.v.motive, fr.v.le-point-fort, fr.v.le-defaut],
+         sentences: [fr.s.je-suis-quelqu-un-de-tres-motive, fr.s.mon-point-fort-c-est-l-organisation, fr.s.mon-defaut-c-est-que-je-parle-trop]}
+      - {id: fr.l27.u4.k2, kind: learn, vocab: [fr.v.l-envie, fr.v.evoluer, fr.v.l-avenir],
+         sentences: [fr.s.j-ai-envie-d-evoluer-dans-l-entreprise, fr.s.comment-vous-voyez-vous-dans-cinq-ans, fr.s.je-pense-souvent-a-mon-avenir]}
+      - {id: fr.l27.u4.k3, kind: speaking, sentences: [fr.s.je-vous-envoie-ma-candidature-pour-le-poste-de-vendeur, fr.s.je-vous-ecris-au-sujet-de-votre-annonce, fr.s.j-ai-envie-d-evoluer-dans-l-entreprise, fr.s.comment-vous-voyez-vous-dans-cinq-ans]}
+      - {id: fr.l27.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

@@ -1036,6 +1036,58 @@ entries:
   fr.v.le-jardin: {respelling: luh zhar-DAN}
   fr.v.planter: {respelling: plahn-TAY}
   # end l26
+  # gen l28
+  fr.v.progresser: {respelling: pro-greh-SAY}
+  fr.v.le-podcast: {respelling: luh pod-KAST}
+  fr.v.l-accent: {respelling: lak-SAHN}
+  fr.v.le-vocabulaire: {respelling: luh vo-ka-bew-LAIR}
+  fr.v.la-methode: {respelling: la may-TOD}
+  fr.v.memoriser: {respelling: may-mo-ree-ZAY}
+  fr.v.avant-de: {respelling: a-vahn DUH}
+  fr.v.reviser: {respelling: ray-vee-ZAY}
+  fr.v.l-examen: {respelling: leg-za-MAN}
+  fr.v.apres-avoir: {respelling: a-preh za-VWAR}
+  fr.v.le-diplome: {respelling: luh dee-PLOHM}
+  fr.v.obtenir: {respelling: op-tuh-NEER}
+  fr.v.la-fac: {respelling: la FAK}
+  fr.v.le-cours: {respelling: luh KOOR}
+  fr.v.se-mettre-a: {respelling: suh meh-TRA}
+  fr.v.la-note: {respelling: la NOT}
+  fr.v.continuer: {respelling: kohn-tee-NWAY}
+  fr.v.abandonner: {respelling: a-bahn-do-NAY}
+  fr.v.s-entrainer: {respelling: sahn-treh-NAY}
+  fr.v.le-niveau: {respelling: luh nee-VOH}
+  fr.v.les-progres: {respelling: lay pro-GREH}
+  fr.v.la-memoire: {respelling: la may-MWAR}
+  fr.v.l-erreur: {respelling: leh-RUHR}
+  fr.v.grave: {respelling: GRAV}
+  # end l28
+  # gen l27
+  fr.v.souhaiter: {respelling: sweh-TAY}
+  fr.v.le-rapport: {respelling: luh ra-POR}
+  fr.v.reussir: {respelling: ray-ew-SEER}
+  fr.v.le-poste: {respelling: luh POST}
+  fr.v.la-carriere: {respelling: la ka-RYAIR}
+  fr.v.la-promotion: {respelling: la pro-mo-SYOHN}
+  fr.v.content: {respelling: kohn-TAHN}
+  fr.v.etonner: {respelling: ay-to-NAY}
+  fr.v.dommage: {respelling: do-MAZH}
+  fr.v.regretter: {respelling: ruh-greh-TAY}
+  fr.v.le-depart: {respelling: luh day-PAR}
+  fr.v.pouvoir: {respelling: poo-VWAR}
+  fr.v.veuillez: {respelling: vuh-YAY}
+  fr.v.ci-joint: {respelling: see-ZHWAN}
+  fr.v.cordialement: {respelling: kor-dyal-MAHN}
+  fr.v.l-annonce: {respelling: la-NOHNSS}
+  fr.v.la-candidature: {respelling: la kahn-dee-da-TEWR}
+  fr.v.le-salaire: {respelling: luh sa-LAIR}
+  fr.v.motive: {respelling: mo-tee-VAY}
+  fr.v.le-point-fort: {respelling: luh pwan FOR}
+  fr.v.le-defaut: {respelling: luh day-FOH}
+  fr.v.l-envie: {respelling: lahn-VEE}
+  fr.v.evoluer: {respelling: ay-vo-LWAY}
+  fr.v.l-avenir: {respelling: la-vuh-NEER}
+  # end l27
 
 sounds:
   - id: nasal-an

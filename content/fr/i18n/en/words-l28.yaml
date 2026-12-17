@@ -1,0 +1,25 @@
+# English meanings for Level 28's small words. Drafted by AI: not yet reviewed.
+fr.w.n-abandonne: {gloss: ["don't give up"]}
+fr.w.abandonne: {gloss: ["give up"]}
+fr.w.relis: {gloss: ["read again"], note: "Relis ! = Read it again!"}
+fr.w.avoir: {gloss: ["to have"], note: "après avoir + past participle = after doing"}
+fr.w.s-entraine: {gloss: ["practises", "trains"]}
+fr.w.entraine: {gloss: ["practises", "trains"]}
+fr.w.espagnol: {gloss: ["Spanish"]}
+fr.w.l-espagnol: {gloss: ["Spanish (the language)"]}
+fr.w.faisant: {gloss: ["doing", "making"], note: "en faisant = by doing"}
+fr.w.fiches: {gloss: ["cards", "flashcards", "forms"]}
+fr.w.mangeant: {gloss: ["eating"], note: "en mangeant = while eating"}
+fr.w.mis: {gloss: ["put"], note: "je me suis mis à = I started"}
+fr.w.mise: {gloss: ["put"], note: "je me suis mise à = I started"}
+fr.w.memorise: {gloss: ["memorise"]}
+fr.w.obtenu: {gloss: ["got", "obtained"]}
+fr.w.parlant: {gloss: ["speaking"], note: "en parlant = by speaking"}
+fr.w.progresse: {gloss: ["improves", "makes progress"]}
+fr.w.revise: {gloss: ["revise", "study"]}
+fr.w.sortis: {gloss: ["went out"]}
+fr.w.texte: {gloss: ["text"]}
+fr.w.vivant: {gloss: ["living"], note: "en vivant = by living"}
+fr.w.voyage-2: {gloss: ["travelled"]}
+fr.w.ecoutant: {gloss: ["listening"], note: "en écoutant = by listening"}
+fr.w.etudes: {gloss: ["studies"]}

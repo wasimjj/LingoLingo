@@ -1,0 +1,25 @@
+# Level 28: Learning. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.progresser", text: "progresser", pos: "verb", ipa: "pʁɔ.ɡʁɛ.se", syllables: ["pro", "gre", "sser"], stress: 2, emoji: "📈", examples: ["fr.s.on-progresse-vite-en-parlant-tous-les-jours"]}
+- {id: "fr.v.le-podcast", text: "le podcast", pos: "noun", gender: "m", plural: "les podcasts", ipa: "lə.pɔd.kast", syllables: ["le", "pod", "cast"], stress: 2, emoji: "🎧", examples: ["fr.s.j-apprends-le-francais-en-ecoutant-des-podcasts"]}
+- {id: "fr.v.l-accent", text: "l'accent", pos: "noun", gender: "m", ipa: "lak.sɑ̃", syllables: ["l'ac", "cent"], stress: 1, emoji: "🗣️", examples: ["fr.s.il-a-perdu-son-accent-en-vivant-a-paris"]}
+- {id: "fr.v.le-vocabulaire", text: "le vocabulaire", pos: "noun", gender: "m", ipa: "lə.vɔ.ka.by.lɛʁ", syllables: ["le", "vo", "ca", "bu", "laire"], stress: 4, emoji: "📚", examples: ["fr.s.je-memorise-le-vocabulaire-en-faisant-des-fiches"]}
+- {id: "fr.v.la-methode", text: "la méthode", pos: "noun", gender: "f", ipa: "la.me.tɔd", syllables: ["la", "mé", "thode"], stress: 2, emoji: "🧭", examples: ["fr.s.quelle-est-ta-methode"]}
+- {id: "fr.v.memoriser", text: "mémoriser", pos: "verb", ipa: "me.mɔ.ʁi.ze", syllables: ["mé", "mo", "ri", "ser"], stress: 3, emoji: "🧠", examples: ["fr.s.je-memorise-le-vocabulaire-en-faisant-des-fiches"]}
+- {id: "fr.v.avant-de", text: "avant de", pos: "preposition", ipa: "a.vɑ̃.də", syllables: ["a", "vant", "de"], stress: 1, emoji: "⏮️", examples: ["fr.s.je-revise-toujours-avant-de-dormir"]}
+- {id: "fr.v.reviser", text: "réviser", pos: "verb", ipa: "ʁe.vi.ze", syllables: ["ré", "vi", "ser"], stress: 2, emoji: "📖", examples: ["fr.s.je-revise-toujours-avant-de-dormir"]}
+- {id: "fr.v.l-examen", text: "l'examen", pos: "noun", gender: "m", plural: "les examens", ipa: "lɛɡ.za.mɛ̃", syllables: ["l'e", "xa", "men"], stress: 2, emoji: "📝", examples: ["fr.s.l-examen-est-la-semaine-prochaine"]}
+- {id: "fr.v.apres-avoir", text: "après avoir", pos: "preposition", ipa: "a.pʁɛ.za.vwaʁ", syllables: ["a", "près", "a", "voir"], stress: 3, emoji: "⏭️", examples: ["fr.s.apres-avoir-fini-mes-etudes-j-ai-voyage"]}
+- {id: "fr.v.le-diplome", text: "le diplôme", pos: "noun", gender: "m", plural: "les diplômes", ipa: "lə.di.plom", syllables: ["le", "di", "plôme"], stress: 2, emoji: "🎓", examples: ["fr.s.elle-a-obtenu-son-diplome-en-juin"]}
+- {id: "fr.v.obtenir", text: "obtenir", pos: "verb", ipa: "ɔp.tə.niʁ", syllables: ["ob", "te", "nir"], stress: 2, emoji: "🏅", examples: ["fr.s.elle-a-obtenu-son-diplome-en-juin"]}
+- {id: "fr.v.la-fac", text: "la fac", pos: "noun", gender: "f", ipa: "la.fak", syllables: ["la", "fac"], stress: 1, emoji: "🏛️", examples: ["fr.s.il-est-a-la-fac-depuis-septembre"]}
+- {id: "fr.v.le-cours", text: "le cours", pos: "noun", gender: "m", ipa: "lə.kuʁ", syllables: ["le", "cours"], stress: 1, emoji: "🧑‍🏫", examples: ["fr.s.j-ai-cours-a-huit-heures-demain"]}
+- {id: "fr.v.se-mettre-a", text: "se mettre à", pos: "verb", ipa: "sə.mɛ.tʁa", syllables: ["se", "me", "ttre", "à"], stress: 3, emoji: "▶️", examples: ["fr.s.je-me-suis-mis-a-l-espagnol-cette-annee"]}
+- {id: "fr.v.la-note", text: "la note", pos: "noun", gender: "f", plural: "les notes", ipa: "la.nɔt", syllables: ["la", "note"], stress: 1, emoji: "💯", examples: ["fr.s.j-ai-eu-une-bonne-note-en-maths"]}
+- {id: "fr.v.continuer", text: "continuer", pos: "verb", ipa: "kɔ̃.ti.nɥe", syllables: ["con", "ti", "nuer"], stress: 2, emoji: "⏩", examples: ["fr.s.continue-a-travailler-comme-ca"]}
+- {id: "fr.v.abandonner", text: "abandonner", pos: "verb", ipa: "a.bɑ̃.dɔ.ne", syllables: ["a", "ban", "do", "nner"], stress: 3, emoji: "🏳️", examples: ["fr.s.n-abandonne-pas-maintenant"]}
+- {id: "fr.v.s-entrainer", text: "s'entraîner", pos: "verb", ipa: "sɑ̃.tʁɛ.ne", syllables: ["s'en", "traî", "ner"], stress: 2, emoji: "🏋️", examples: ["fr.s.plus-on-s-entraine-plus-on-progresse"]}
+- {id: "fr.v.le-niveau", text: "le niveau", pos: "noun", gender: "m", ipa: "lə.ni.vo", syllables: ["le", "ni", "veau"], stress: 2, emoji: "📶", examples: ["fr.s.quel-est-ton-niveau-en-francais"]}
+- {id: "fr.v.les-progres", text: "les progrès", pos: "noun", gender: "m", ipa: "le.pʁɔ.ɡʁɛ", syllables: ["les", "pro", "grès"], stress: 2, emoji: "🚀", examples: ["fr.s.tu-as-fait-beaucoup-de-progres"]}
+- {id: "fr.v.la-memoire", text: "la mémoire", pos: "noun", gender: "f", ipa: "la.me.mwaʁ", syllables: ["la", "mé", "moire"], stress: 2, emoji: "🧠", examples: ["fr.s.j-ai-une-bonne-memoire-pour-les-noms"]}
+- {id: "fr.v.l-erreur", text: "l'erreur", pos: "noun", gender: "f", plural: "les erreurs", ipa: "lɛ.ʁœʁ", syllables: ["l'e", "rreur"], stress: 1, emoji: "❌", examples: ["fr.s.ce-n-est-pas-grave-de-faire-des-erreurs"]}
+- {id: "fr.v.grave", text: "grave", pos: "adjective", ipa: "ɡʁav", syllables: ["grave"], stress: 0, emoji: "⚠️", examples: ["fr.s.ce-n-est-pas-grave-de-faire-des-erreurs"]}

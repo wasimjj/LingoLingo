@@ -1,0 +1,25 @@
+# Level 28: Learning. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.n-abandonne", text: "n'abandonne", ipa: "na.bɑ̃.dɔn", of: "ne + abandonner", review: "draft_ai"}
+- {id: "fr.w.abandonne", text: "abandonne", ipa: "a.bɑ̃.dɔn", of: "abandonner", review: "draft_ai"}
+- {id: "fr.w.relis", text: "relis", ipa: "ʁə.li", of: "relire", review: "draft_ai"}
+- {id: "fr.w.avoir", text: "avoir", ipa: "a.vwaʁ", review: "draft_ai"}
+- {id: "fr.w.s-entraine", text: "s'entraîne", ipa: "sɑ̃.tʁɛn", of: "s'entraîner", review: "draft_ai"}
+- {id: "fr.w.entraine", text: "entraîne", ipa: "ɑ̃.tʁɛn", of: "s'entraîner", review: "draft_ai"}
+- {id: "fr.w.espagnol", text: "espagnol", ipa: "ɛs.pa.ɲɔl", review: "draft_ai"}
+- {id: "fr.w.l-espagnol", text: "l'espagnol", ipa: "lɛs.pa.ɲɔl", review: "draft_ai"}
+- {id: "fr.w.faisant", text: "faisant", ipa: "fə.zɑ̃", of: "faire", review: "draft_ai"}
+- {id: "fr.w.fiches", text: "fiches", ipa: "fiʃ", of: "la fiche", review: "draft_ai"}
+- {id: "fr.w.mangeant", text: "mangeant", ipa: "mɑ̃.ʒɑ̃", of: "manger", review: "draft_ai"}
+- {id: "fr.w.mis", text: "mis", ipa: "mi", of: "mettre", review: "draft_ai"}
+- {id: "fr.w.mise", text: "mise", ipa: "miz", of: "mettre", review: "draft_ai"}
+- {id: "fr.w.memorise", text: "mémorise", ipa: "me.mɔ.ʁiz", of: "mémoriser", review: "draft_ai"}
+- {id: "fr.w.obtenu", text: "obtenu", ipa: "ɔp.tə.ny", of: "obtenir", review: "draft_ai"}
+- {id: "fr.w.parlant", text: "parlant", ipa: "paʁ.lɑ̃", of: "parler", review: "draft_ai"}
+- {id: "fr.w.progresse", text: "progresse", ipa: "pʁɔ.ɡʁɛs", of: "progresser", review: "draft_ai"}
+- {id: "fr.w.revise", text: "révise", ipa: "ʁe.viz", of: "réviser", review: "draft_ai"}
+- {id: "fr.w.sortis", text: "sortis", ipa: "sɔʁ.ti", of: "sortir", review: "draft_ai"}
+- {id: "fr.w.texte", text: "texte", ipa: "tɛkst", review: "draft_ai"}
+- {id: "fr.w.vivant", text: "vivant", ipa: "vi.vɑ̃", of: "vivre", review: "draft_ai"}
+- {id: "fr.w.voyage-2", text: "voyagé", ipa: "vwa.ja.ʒe", of: "voyager", review: "draft_ai"}
+- {id: "fr.w.ecoutant", text: "écoutant", ipa: "e.ku.tɑ̃", of: "écouter", review: "draft_ai"}
+- {id: "fr.w.etudes", text: "études", ipa: "e.tyd", review: "draft_ai"}

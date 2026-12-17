@@ -1,0 +1,26 @@
+# Level 27: Work and careers. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.j-espere", text: "j'espère", ipa: "ʒɛs.pɛʁ", of: "espérer", review: "draft_ai"}
+- {id: "fr.w.espere", text: "espère", ipa: "ɛs.pɛʁ", of: "espérer", review: "draft_ai"}
+- {id: "fr.w.annee", text: "année", ipa: "a.ne", of: "l'an", review: "draft_ai"}
+- {id: "fr.w.disposition", text: "disposition", ipa: "dis.po.zi.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.d-evoluer", text: "d'évoluer", ipa: "de.vɔ.lɥe", of: "de + évoluer", review: "draft_ai"}
+- {id: "fr.w.fort", text: "fort", ipa: "fɔʁ", review: "draft_ai"}
+- {id: "fr.w.organisation", text: "organisation", ipa: "ɔʁ.ɡa.ni.za.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.l-organisation", text: "l'organisation", ipa: "lɔʁ.ɡa.ni.za.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.finisse", text: "finisse", ipa: "fi.nis", of: "finir", review: "draft_ai"}
+- {id: "fr.w.lisiez", text: "lisiez", ipa: "li.zje", of: "lire", review: "draft_ai"}
+- {id: "fr.w.m-etonne", text: "m'étonne", ipa: "me.tɔn", of: "me + étonner", review: "draft_ai"}
+- {id: "fr.w.etonne", text: "étonne", ipa: "e.tɔn", of: "étonner", review: "draft_ai"}
+- {id: "fr.w.partes", text: "partes", ipa: "paʁt", of: "partir", review: "draft_ai"}
+- {id: "fr.w.prenne", text: "prenne", ipa: "pʁɛn", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.propose-2", text: "proposé", ipa: "pʁɔ.po.ze", of: "proposer", review: "draft_ai"}
+- {id: "fr.w.puisses", text: "puisses", ipa: "pɥis", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.regrette", text: "regrette", ipa: "ʁə.ɡʁɛt", of: "regretter", review: "draft_ai"}
+- {id: "fr.w.reussisses", text: "réussisses", ipa: "ʁe.y.sis", of: "réussir", review: "draft_ai"}
+- {id: "fr.w.souhaite", text: "souhaite", ipa: "swɛt", of: "souhaiter", review: "draft_ai"}
+- {id: "fr.w.sujet", text: "sujet", ipa: "sy.ʒɛ", review: "draft_ai"}
+- {id: "fr.w.trouver", text: "trouver", ipa: "tʁu.ve", review: "draft_ai"}
+- {id: "fr.w.veulent", text: "veulent", ipa: "vœl", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.voyez-vous", text: "voyez-vous", ipa: "vwa.je.vu", of: "voir", review: "draft_ai"}
+- {id: "fr.w.ecris", text: "écris", ipa: "e.kʁi", of: "écrire", review: "draft_ai"}
+- {id: "fr.w.sois", text: "sois", ipa: "swa", of: "être", review: "draft_ai"}

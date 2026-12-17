@@ -1,0 +1,175 @@
+# Level 28 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 28
+cefr: B1.2
+stage: 3
+title: Learning
+description: Say how you learn, what you do before and after, talk about studies and keep yourself motivated.
+goals:
+  - Say how you do something with en + -ant
+  - Put actions in order with avant de and après avoir
+  - Talk about your studies, your level and your progress
+units:
+  - title: By listening
+    description: The gérondif, en + -ant.
+    tip: 'en + -ant = by doing / while doing: en écoutant, en parlant. Take the nous form, drop -ons, add -ant: nous faisons → en faisant.'
+    goals: [Say how you learn, Say what you do at the same time]
+    grammar:
+      id: fr.g.gerund
+      title: "By doing, while doing: en + -ant"
+      summary: J'apprends en écoutant des podcasts.
+      body: |
+        **en** + **-ant** answers *how?* or *when?*:
+
+        - *J'apprends le français **en écoutant** des podcasts.* — by listening
+        - *Ne lis pas **en mangeant** !* — while eating
+
+        Form: *nous* form of the present, drop **-ons**, add **-ant**: *nous parlons → en parlant, nous faisons → en faisant, nous vivons → en vivant*.
+    lessons:
+      - title: Podcasts
+        vocab:
+          - [progresser, verb, pʁɔ.ɡʁɛ.se, pro-gre-sser, "📈", [to improve, to make progress], pro-greh-SAY]
+          - [le podcast, noun, lə.pɔd.kast, le-pod-cast, "🎧", [the podcast], luh pod-KAST, {g: m, pl: les podcasts}]
+          - [l'accent, noun, lak.sɑ̃, l'ac-cent, "🗣️", [the accent], lak-SAHN, {g: m}]
+        sentences:
+          - ["J'apprends le français en écoutant des podcasts.", "I learn French by listening to podcasts.", []]
+          - ["On progresse vite en parlant tous les jours.", "You improve quickly by speaking every day.", []]
+          - ["Il a perdu son accent en vivant à Paris.", "He lost his accent by living in Paris.", []]
+      - title: My method
+        vocab:
+          - [le vocabulaire, noun, lə.vɔ.ka.by.lɛʁ, le-vo-ca-bu-laire, "📚", [vocabulary], luh vo-ka-bew-LAIR, {g: m}]
+          - [la méthode, noun, la.me.tɔd, la-mé-thode, "🧭", [the method], la may-TOD, {g: f}]
+          - [mémoriser, verb, me.mɔ.ʁi.ze, mé-mo-ri-ser, "🧠", [to memorise, to learn by heart], may-mo-ree-ZAY]
+        sentences:
+          - ["Je mémorise le vocabulaire en faisant des fiches.", "I memorise vocabulary by making flashcards.", []]
+          - ["Quelle est ta méthode ?", "What's your method?", []]
+          - ["Ne lis pas en mangeant !", "Don't read while you eat!", []]
+    third: "Listen: how do they learn?"
+  - title: Before and after
+    description: avant de + infinitive, après avoir + past participle.
+    tip: 'avant de + infinitive: avant de dormir. après avoir / après être + past participle: après avoir fini, après être rentré.'
+    goals: [Say what you do before something, Say what you did after something]
+    grammar:
+      id: fr.g.avant-de-apres-avoir
+      title: "Before doing, after doing"
+      summary: Je révise avant de dormir. Après avoir fini, j'ai voyagé.
+      body: |
+        - **avant de** + infinitive: *Je révise **avant de dormir**.* *Relis ton texte **avant de** l'envoyer.*
+        - **après avoir** + past participle: ***Après avoir fini** mes études, j'ai voyagé.*
+        - Verbs with *être* use **après être**: ***Après être rentrée**, elle a dîné.*
+
+        Both parts are about the same person.
+    lessons:
+      - title: Before the exam
+        vocab:
+          - [avant de, preposition, a.vɑ̃.də, a-vant-de, "⏮️", [before], a-vahn DUH, {stress: 1}]
+          - [réviser, verb, ʁe.vi.ze, ré-vi-ser, "📖", [to revise, to study for a test], ray-vee-ZAY]
+          - [l'examen, noun, lɛɡ.za.mɛ̃, l'e-xa-men, "📝", [the exam], leg-za-MAN, {g: m, pl: les examens}]
+        sentences:
+          - ["Je révise toujours avant de dormir.", "I always revise before going to sleep.", []]
+          - ["Relis ton texte avant de l'envoyer.", "Read your text again before you send it.", []]
+          - ["L'examen est la semaine prochaine.", "The exam is next week.", []]
+      - title: After my studies
+        vocab:
+          - [après avoir, preposition, a.pʁɛ.za.vwaʁ, a-près-a-voir, "⏭️", [after], a-preh za-VWAR]
+          - [le diplôme, noun, lə.di.plom, le-di-plôme, "🎓", [the degree, the diploma], luh dee-PLOHM, {g: m, pl: les diplômes}]
+          - [obtenir, verb, ɔp.tə.niʁ, ob-te-nir, "🏅", [to get, to obtain], op-tuh-NEER, {ex: obtenu}]
+        sentences:
+          - ["Après avoir fini mes études, j'ai voyagé.", "After finishing my studies, I travelled.", []]
+          - ["Elle a obtenu son diplôme en juin.", "She got her degree in June.", []]
+          - ["Après avoir mangé, on est sortis.", "After eating, we went out.", []]
+    third: What do you do before?
+  - title: At university
+    description: Studies, classes and marks, and starting or stopping something.
+    tip: 'se mettre à + verb = to start doing. continuer à = to keep doing. arrêter de = to stop doing.'
+    goals: [Talk about your classes and marks, Say what you started or keep doing]
+    grammar:
+      id: fr.g.start-continue-stop
+      title: "Start, keep, stop doing"
+      summary: Je me suis mis à l'espagnol. Continue à travailler !
+      body: |
+        | | |
+        |---|---|
+        | **se mettre à** + verb / noun | to start (doing) |
+        | **continuer à** + verb | to keep (doing) |
+        | **arrêter de** + verb | to stop (doing) |
+        | **abandonner** | to give up |
+
+        *Je **me suis mis à** l'espagnol.* *Continue **à** travailler comme ça !* *N'abandonne pas maintenant !*
+    lessons:
+      - title: Classes
+        vocab:
+          - [la fac, noun, la.fak, la-fac, "🏛️", [uni, university, college], la FAK, {g: f}]
+          - [le cours, noun, lə.kuʁ, le-cours, "🧑‍🏫", [the class, the lesson, the course], luh KOOR, {g: m}]
+          - [se mettre à, verb, sə.mɛ.tʁa, se-me-ttre-à, "▶️", [to start, to take up], suh meh-TRA, {ex: mis}]
+        sentences:
+          - ["Je me suis mis à l'espagnol cette année.", "I took up Spanish this year.", [], ["Je me suis mise à l'espagnol cette année."]]
+          - ["J'ai cours à huit heures demain.", "I have class at eight tomorrow.", []]
+          - ["Il est à la fac depuis septembre.", "He's been at university since September.", []]
+      - title: Good marks
+        vocab:
+          - [la note, noun, la.nɔt, la-note, "💯", [the mark, the grade], la NOT, {g: f, pl: les notes}]
+          - [continuer, verb, kɔ̃.ti.nɥe, con-ti-nuer, "⏩", [to continue, to keep on], kohn-tee-NWAY]
+          - [abandonner, verb, a.bɑ̃.dɔ.ne, a-ban-do-nner, "🏳️", [to give up, to drop], a-bahn-do-NAY]
+        sentences:
+          - ["J'ai eu une bonne note en maths.", "I got a good mark in maths.", []]
+          - ["Continue à travailler comme ça !", "Keep working like that!", []]
+          - ["N'abandonne pas maintenant !", "Don't give up now!", []]
+    third: Review
+  - title: The more you practise…
+    description: Progress, level, mistakes and motivation.
+    tip: 'Plus…, plus… = the more…, the more… Moins…, mieux… = the less…, the better…'
+    goals: [Talk about your level and progress, Encourage someone who makes mistakes]
+    grammar:
+      id: fr.g.plus-plus
+      title: "The more…, the more…"
+      summary: Plus on s'entraîne, plus on progresse.
+      body: |
+        - **Plus** on s'entraîne, **plus** on progresse. — The more you practise, the more you improve.
+        - **Moins** on a peur, **mieux** on parle. — The less you're afraid, the better you speak.
+
+        No article: French says *plus on…*, not *le plus*.
+    lessons:
+      - title: Progress
+        vocab:
+          - [s'entraîner, verb, sɑ̃.tʁɛ.ne, s'en-traî-ner, "🏋️", [to practise, to train], sahn-treh-NAY]
+          - [le niveau, noun, lə.ni.vo, le-ni-veau, "📶", [the level], luh nee-VOH, {g: m}]
+          - [les progrès, noun, le.pʁɔ.ɡʁɛ, les-pro-grès, "🚀", [progress], lay pro-GREH, {g: m, note: "faire des progrès = to make progress"}]
+        sentences:
+          - ["Plus on s'entraîne, plus on progresse.", "The more you practise, the more you improve.", []]
+          - ["Tu as fait beaucoup de progrès !", "You've made a lot of progress!", []]
+          - ["Quel est ton niveau en français ?", "What's your level in French?", []]
+      - title: It's not serious
+        vocab:
+          - [la mémoire, noun, la.me.mwaʁ, la-mé-moire, "🧠", [the memory], la may-MWAR, {g: f}]
+          - [l'erreur, noun, lɛ.ʁœʁ, l'e-rreur, "❌", [the mistake, the error], leh-RUHR, {g: f, pl: les erreurs}]
+          - [grave, adjective, ɡʁav, grave, "⚠️", [serious], GRAV, {note: "ce n'est pas grave = it doesn't matter"}]
+        sentences:
+          - ["Ce n'est pas grave de faire des erreurs.", "It doesn't matter if you make mistakes.", []]
+          - ["Moins on a peur, mieux on parle.", "The less you're afraid, the better you speak.", []]
+          - ["J'ai une bonne mémoire pour les noms.", "I have a good memory for names.", []]
+    third: Encourage a friend
+glossary:
+  - ["n'abandonne", na.bɑ̃.dɔn, ne + abandonner, ["don't give up"]]
+  - [abandonne, a.bɑ̃.dɔn, abandonner, [give up]]
+  - [relis, ʁə.li, relire, [read again], "Relis ! = Read it again!"]
+  - [avoir, a.vwaʁ, "", [to have], "après avoir + past participle = after doing"]
+  - ["s'entraîne", sɑ̃.tʁɛn, s'entraîner, [practises, trains]]
+  - [entraîne, ɑ̃.tʁɛn, s'entraîner, [practises, trains]]
+  - [espagnol, ɛs.pa.ɲɔl, "", [Spanish]]
+  - ["l'espagnol", lɛs.pa.ɲɔl, "", [Spanish (the language)]]
+  - [faisant, fə.zɑ̃, faire, [doing, making], "en faisant = by doing"]
+  - [fiches, fiʃ, la fiche, [cards, flashcards, forms]]
+  - [mangeant, mɑ̃.ʒɑ̃, manger, [eating], "en mangeant = while eating"]
+  - [mis, mi, mettre, [put], "je me suis mis à = I started"]
+  - [mise, miz, mettre, [put], "je me suis mise à = I started"]
+  - [mémorise, me.mɔ.ʁiz, mémoriser, [memorise]]
+  - [obtenu, ɔp.tə.ny, obtenir, [got, obtained]]
+  - [parlant, paʁ.lɑ̃, parler, [speaking], "en parlant = by speaking"]
+  - [progresse, pʁɔ.ɡʁɛs, progresser, [improves, makes progress]]
+  - [révise, ʁe.viz, réviser, [revise, study]]
+  - [sortis, sɔʁ.ti, sortir, [went out]]
+  - [texte, tɛkst, "", [text]]
+  - [vivant, vi.vɑ̃, vivre, [living], "en vivant = by living"]
+  - [voyagé, vwa.ja.ʒe, voyager, [travelled]]
+  - [écoutant, e.ku.tɑ̃, écouter, [listening], "en écoutant = by listening"]
+  - [études, e.tyd, "", [studies]]
