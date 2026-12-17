@@ -3,16 +3,16 @@ fr.l19:
   title: Pronouns y and en
   description: Say "there" and "some" without repeating yourself, and send a parcel at the post office.
   goals:
-    - {id: g1, review: draft_ai, text: "Use y for places you go to"}
-    - {id: g2, review: draft_ai, text: "Use en for amounts and things you need"}
-    - {id: g3, review: draft_ai, text: "Send a parcel at the post office"}
+    - {id: g1, review: reviewed, approved: "a518e266c338", text: "Use y for places you go to"}
+    - {id: g2, review: reviewed, approved: "313e0afd2e12", text: "Use en for amounts and things you need"}
+    - {id: g3, review: reviewed, approved: "6d2bcb86c432", text: "Send a parcel at the post office"}
 fr.l19.u1:
   title: I go there
   description: y for places and things you think about.
   tip: 'y replaces à + a place: je vais à la piscine → j''y vais. It goes before the verb.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say how often you go somewhere"}
-    - {id: g2, review: draft_ai, text: "Say you'll think about something"}
+    - {id: g1, review: reviewed, approved: "98d07cc36fab", text: "Say how often you go somewhere"}
+    - {id: g2, review: reviewed, approved: "0edd34ff3d69", text: "Say you'll think about something"}
 fr.l19.u1.k1: {title: "I go there on Saturdays"}
 fr.l19.u1.k2: {title: "I'll think about it"}
 fr.l19.u1.k3: {title: "Listen: let's go!"}
@@ -22,8 +22,8 @@ fr.l19.u2:
   description: en for amounts.
   tip: 'en replaces des / du / de + a thing: j''en voudrais une douzaine (I''d like a dozen of them). Keep the number at the end.'
   goals:
-    - {id: g1, review: draft_ai, text: "Ask for an amount of something in a shop"}
-    - {id: g2, review: draft_ai, text: "Say there is some or there is none left"}
+    - {id: g1, review: reviewed, approved: "9962e38406eb", text: "Ask for an amount of something in a shop"}
+    - {id: g2, review: reviewed, approved: "1d88a254e9cd", text: "Say there is some or there is none left"}
 fr.l19.u2.k1: {title: "A dozen eggs"}
 fr.l19.u2.k2: {title: "Do you want some?"}
 fr.l19.u2.k3: {title: "At the market"}
@@ -33,8 +33,8 @@ fr.l19.u3:
   description: en after verbs with de.
   tip: 'avoir besoin de, parler de: j''en ai besoin (I need it), on en parle (we talk about it).'
   goals:
-    - {id: g1, review: draft_ai, text: "Say you need or don't need something"}
-    - {id: g2, review: draft_ai, text: "Ask what someone thinks of something"}
+    - {id: g1, review: reviewed, approved: "3c180cf9b5c4", text: "Say you need or don't need something"}
+    - {id: g2, review: reviewed, approved: "2d5abbbd8019", text: "Ask what someone thinks of something"}
 fr.l19.u3.k1: {title: "Do you need the car?"}
 fr.l19.u3.k2: {title: "What do you think?"}
 fr.l19.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l19.u4:
   description: Sending a parcel abroad.
   tip: 'In the negative, y and en stay before the verb: il n''y en a pas, je n''y suis jamais allé.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you want to send and where"}
-    - {id: g2, review: draft_ai, text: "Answer questions about what's inside"}
+    - {id: g1, review: reviewed, approved: "126ebc422c2f", text: "Say what you want to send and where"}
+    - {id: g2, review: reviewed, approved: "65b94df6e343", text: "Answer questions about what's inside"}
 fr.l19.u4.k1: {title: "A parcel to Morocco"}
 fr.l19.u4.k2: {title: "Anything fragile?"}
 fr.l19.u4.k3: {title: "At the counter"}

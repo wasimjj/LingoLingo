@@ -3,16 +3,16 @@ fr.l35:
   title: "How it's made"
   description: "Use the passive to say what is made, built or decided, get things done for you, and explain how something works."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what is made or was built with the passive"}
-    - {id: g2, review: draft_ai, text: "Understand passive news and notices (a été arrêté, est réservé)"}
-    - {id: g3, review: draft_ai, text: "Say what you had done for you, and explain a process step by step"}
+    - {id: g1, review: reviewed, approved: "70219be28824", text: "Say what is made or was built with the passive"}
+    - {id: g2, review: reviewed, approved: "90864b44d06b", text: "Understand passive news and notices (a été arrêté, est réservé)"}
+    - {id: g3, review: reviewed, approved: "58992c7fa5a5", text: "Say what you had done for you, and explain a process step by step"}
 fr.l35.u1:
   title: "Made in France"
   description: "The passive with être + past participle."
   tip: "Passive = être + past participle, which agrees: ces voitures sont fabriquées. par = by."
   goals:
-    - {id: g1, review: draft_ai, text: "Say where something is made"}
-    - {id: g2, review: draft_ai, text: "Say who built something"}
+    - {id: g1, review: reviewed, approved: "66b95fe84523", text: "Say where something is made"}
+    - {id: g2, review: reviewed, approved: "1397172aeed2", text: "Say who built something"}
 fr.l35.u1.k1: {title: "The old bridge"}
 fr.l35.u1.k2: {title: "The factory"}
 fr.l35.u1.k3: {title: "Listen: how is it made?"}
@@ -22,8 +22,8 @@ fr.l35.u2:
   description: "The passive in news and notices."
   tip: "Future passive: sera + past participle (sera inauguré). You see the passive a lot on signs: l'accès est réservé…"
   goals:
-    - {id: g1, review: draft_ai, text: "Understand news in the passive"}
-    - {id: g2, review: draft_ai, text: "Understand signs and notices"}
+    - {id: g1, review: reviewed, approved: "16f9255c39c2", text: "Understand news in the passive"}
+    - {id: g2, review: reviewed, approved: "3d1ccde8bc14", text: "Understand signs and notices"}
 fr.l35.u2.k1: {title: "In the news"}
 fr.l35.u2.k2: {title: "Staff only"}
 fr.l35.u2.k3: {title: "Read the signs"}
@@ -33,8 +33,8 @@ fr.l35.u3:
   description: "se faire + infinitive, faire + infinitive."
   tip: "se faire + infinitive = to have something done to you. faire réparer = to have something repaired."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you had done for you"}
-    - {id: g2, review: draft_ai, text: "Say what happened to you"}
+    - {id: g1, review: reviewed, approved: "5b8da8036457", text: "Say what you had done for you"}
+    - {id: g2, review: reviewed, approved: "77a0bbdec529", text: "Say what happened to you"}
 fr.l35.u3.k1: {title: "At the hairdresser's"}
 fr.l35.u3.k2: {title: "Getting it repaired"}
 fr.l35.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l35.u4:
   description: "Explaining how something works."
   tip: "Il suffit de + infinitive = all you have to do is… Une fois que = once."
   goals:
-    - {id: g1, review: draft_ai, text: "Explain how to use a machine"}
-    - {id: g2, review: draft_ai, text: "Follow a recipe"}
+    - {id: g1, review: reviewed, approved: "518ea6d856be", text: "Explain how to use a machine"}
+    - {id: g2, review: reviewed, approved: "6a0f10ab2bbf", text: "Follow a recipe"}
 fr.l35.u4.k1: {title: "The instructions"}
 fr.l35.u4.k2: {title: "The recipe"}
 fr.l35.u4.k3: {title: "Explain how it works"}

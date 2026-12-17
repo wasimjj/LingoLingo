@@ -3,16 +3,16 @@ fr.l24:
   title: "Choosing and buying"
   description: "Say what you want and which one, compare whose things are whose, and sort out an online order."
   goals:
-    - {id: g1, review: draft_ai, text: "Say exactly what you want with ce qui and ce que"}
-    - {id: g2, review: draft_ai, text: "Choose between things with lequel, celui-là and le mien"}
-    - {id: g3, review: draft_ai, text: "Follow up an online order and ask for a refund"}
+    - {id: g1, review: reviewed, approved: "076eee8c185d", text: "Say exactly what you want with ce qui and ce que"}
+    - {id: g2, review: reviewed, approved: "9b773ac23e74", text: "Choose between things with lequel, celui-là and le mien"}
+    - {id: g3, review: reviewed, approved: "55a0b2d3b735", text: "Follow up an online order and ask for a refund"}
 fr.l24.u1:
   title: "What I'm looking for"
   description: "ce qui and ce que."
   tip: "ce que = what, when a subject follows (ce que tu veux). ce qui = what, when a verb follows (ce qui me plaît)."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you want"}
-    - {id: g2, review: draft_ai, text: "Say what you like about something"}
+    - {id: g1, review: reviewed, approved: "2d769b8901f2", text: "Say what you want"}
+    - {id: g2, review: reviewed, approved: "c3042e4c9473", text: "Say what you like about something"}
 fr.l24.u1.k1: {title: "Tell me what you want"}
 fr.l24.u1.k2: {title: "Just what I wanted"}
 fr.l24.u1.k3: {title: "Listen: what does she want?"}
@@ -22,8 +22,8 @@ fr.l24.u2:
   description: "lequel, laquelle, celui-là, celle-là."
   tip: "lequel / laquelle = which one? celui-là / celle-là = that one. They agree with the thing: le pull → lequel, la robe → laquelle."
   goals:
-    - {id: g1, review: draft_ai, text: "Ask which one someone prefers"}
-    - {id: g2, review: draft_ai, text: "Point to the one you want"}
+    - {id: g1, review: reviewed, approved: "5ed1371c800f", text: "Ask which one someone prefers"}
+    - {id: g2, review: reviewed, approved: "e6d2c3a3e9be", text: "Point to the one you want"}
 fr.l24.u2.k1: {title: "Which one do you prefer?"}
 fr.l24.u2.k2: {title: "The one in the window"}
 fr.l24.u2.k3: {title: "In the shop"}
@@ -33,8 +33,8 @@ fr.l24.u3:
   description: "le mien, le tien, le sien."
   tip: "le mien / la mienne agree with the thing owned, not the owner: c'est le sien = it's his OR hers."
   goals:
-    - {id: g1, review: draft_ai, text: "Say whose something is"}
-    - {id: g2, review: draft_ai, text: "Compare your things with someone else's"}
+    - {id: g1, review: reviewed, approved: "696bd8b047c7", text: "Say whose something is"}
+    - {id: g2, review: reviewed, approved: "7cd3b678c557", text: "Compare your things with someone else's"}
 fr.l24.u3.k1: {title: "It's yours"}
 fr.l24.u3.k2: {title: "Whose is it?"}
 fr.l24.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l24.u4:
   description: "Ordering online, delivery and refunds."
   tip: "Je n'ai toujours pas reçu… = I still haven't received… Est-ce qu'il serait possible de… ? is a very polite way to ask."
   goals:
-    - {id: g1, review: draft_ai, text: "Ask about a delivery"}
-    - {id: g2, review: draft_ai, text: "Complain politely and ask for a refund"}
+    - {id: g1, review: reviewed, approved: "78d64c72cfbe", text: "Ask about a delivery"}
+    - {id: g2, review: reviewed, approved: "b4966fb02c66", text: "Complain politely and ask for a refund"}
 fr.l24.u4.k1: {title: "Delivery"}
 fr.l24.u4.k2: {title: "Still nothing"}
 fr.l24.u4.k3: {title: "Call customer service"}

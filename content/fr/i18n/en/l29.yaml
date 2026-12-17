@@ -3,16 +3,16 @@ fr.l29:
   title: "Places I love"
   description: "Describe places with où and dont, say what is the most beautiful, and give travel advice."
   goals:
-    - {id: g1, review: draft_ai, text: "Describe places and moments with où"}
-    - {id: g2, review: draft_ai, text: "Join ideas with dont"}
-    - {id: g3, review: draft_ai, text: "Say what is the best or most beautiful, and give travel advice"}
+    - {id: g1, review: reviewed, approved: "eb9ec26689cb", text: "Describe places and moments with où"}
+    - {id: g2, review: reviewed, approved: "f1b79244417e", text: "Join ideas with dont"}
+    - {id: g3, review: reviewed, approved: "b4813a5fcb72", text: "Say what is the best or most beautiful, and give travel advice"}
 fr.l29.u1:
   title: "The town where I was born"
   description: "The relative pronoun où, for places and times."
   tip: "où is used for a place (la ville où je suis né) and also for a time (le jour où on s'est rencontrés)."
   goals:
-    - {id: g1, review: draft_ai, text: "Say where you were born or used to go"}
-    - {id: g2, review: draft_ai, text: "Describe a quiet place you know"}
+    - {id: g1, review: reviewed, approved: "cb162178394c", text: "Say where you were born or used to go"}
+    - {id: g2, review: reviewed, approved: "7287fc9d16b9", text: "Describe a quiet place you know"}
 fr.l29.u1.k1: {title: "Where I was born"}
 fr.l29.u1.k2: {title: "A quiet spot"}
 fr.l29.u1.k3: {title: "Listen: where is it?"}
@@ -22,8 +22,8 @@ fr.l29.u2:
   description: "The relative pronoun dont."
   tip: "dont replaces de + something: j'ai besoin de ce guide → le guide dont j'ai besoin."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you need or dream of"}
-    - {id: g2, review: draft_ai, text: "Talk about famous places"}
+    - {id: g1, review: reviewed, approved: "d197216a1da8", text: "Say what you need or dream of"}
+    - {id: g2, review: reviewed, approved: "2f059b0a85c0", text: "Talk about famous places"}
 fr.l29.u2.k1: {title: "What I need"}
 fr.l29.u2.k2: {title: "Famous places"}
 fr.l29.u2.k3: {title: "The trip I dream of"}
@@ -33,8 +33,8 @@ fr.l29.u3:
   description: "Superlatives to describe places."
   tip: "le / la / les plus + adjective + de: la plus belle plage de la région. l'un des plus… = one of the most…"
   goals:
-    - {id: g1, review: draft_ai, text: "Say what is the most beautiful or the oldest"}
-    - {id: g2, review: draft_ai, text: "Describe a view or a landscape"}
+    - {id: g1, review: reviewed, approved: "581635569584", text: "Say what is the most beautiful or the oldest"}
+    - {id: g2, review: reviewed, approved: "e03844e4f569", text: "Describe a view or a landscape"}
 fr.l29.u3.k1: {title: "Beautiful landscapes"}
 fr.l29.u3.k2: {title: "The old castle"}
 fr.l29.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l29.u4:
   description: "Advice, borders, jet lag and getting lost."
   tip: "il vaut mieux + infinitive = it's better to. It is softer than il faut."
   goals:
-    - {id: g1, review: draft_ai, text: "Give travel advice"}
-    - {id: g2, review: draft_ai, text: "Tell how your stay went"}
+    - {id: g1, review: reviewed, approved: "ab5152a57ff9", text: "Give travel advice"}
+    - {id: g2, review: reviewed, approved: "b81d014cdae3", text: "Tell how your stay went"}
 fr.l29.u4.k1: {title: "Better to book"}
 fr.l29.u4.k2: {title: "Lost in the old town"}
 fr.l29.u4.k3: {title: "Give travel advice"}

@@ -3,16 +3,16 @@ fr.l40:
   title: "Making your case"
   description: "Say how sure you are, persuade, build an argument from start to finish, and look back on your French."
   goals:
-    - {id: g1, review: draft_ai, text: "Choose the indicative or the subjunctive by how sure you are"}
-    - {id: g2, review: draft_ai, text: "Persuade someone with arguments and examples"}
-    - {id: g3, review: draft_ai, text: "Build an argument from introduction to conclusion"}
+    - {id: g1, review: reviewed, approved: "0727b3e2a953", text: "Choose the indicative or the subjunctive by how sure you are"}
+    - {id: g2, review: reviewed, approved: "00db2725363e", text: "Persuade someone with arguments and examples"}
+    - {id: g3, review: reviewed, approved: "5f0acb737afd", text: "Build an argument from introduction to conclusion"}
 fr.l40.u1:
   title: "It's clear that…"
   description: "Certainty takes the indicative, possibility the subjunctive."
   tip: "Il est évident / clair que + indicative (sure). Il est possible que + subjunctive (not sure)."
   goals:
-    - {id: g1, review: draft_ai, text: "Say how sure you are"}
-    - {id: g2, review: draft_ai, text: "Say that we must act"}
+    - {id: g1, review: reviewed, approved: "cb970c14be66", text: "Say how sure you are"}
+    - {id: g2, review: reviewed, approved: "0311e27ecef0", text: "Say that we must act"}
 fr.l40.u1.k1: {title: "It's obvious"}
 fr.l40.u1.k2: {title: "We must act"}
 fr.l40.u1.k3: {title: "Listen: how sure are they?"}
@@ -22,8 +22,8 @@ fr.l40.u2:
   description: "Persuading with arguments and examples."
   tip: "Je vous assure que… = I assure you that… Il faut bien reconnaître que… = You have to admit that…"
   goals:
-    - {id: g1, review: draft_ai, text: "Defend your point of view"}
-    - {id: g2, review: draft_ai, text: "Give an example as proof"}
+    - {id: g1, review: reviewed, approved: "03683eddfedb", text: "Defend your point of view"}
+    - {id: g2, review: reviewed, approved: "68dc110abbcc", text: "Give an example as proof"}
 fr.l40.u2.k1: {title: "Convince me"}
 fr.l40.u2.k2: {title: "For example"}
 fr.l40.u2.k3: {title: "Persuade me"}
@@ -33,8 +33,8 @@ fr.l40.u3:
   description: "Building an argument from start to finish."
   tip: "Tout d'abord → de plus / en outre → en conclusion / en somme."
   goals:
-    - {id: g1, review: draft_ai, text: "Organise an argument"}
-    - {id: g2, review: draft_ai, text: "Agree in part and add nuance"}
+    - {id: g1, review: reviewed, approved: "273fb69bd84f", text: "Organise an argument"}
+    - {id: g2, review: reviewed, approved: "f0c736bf19fe", text: "Agree in part and add nuance"}
 fr.l40.u3.k1: {title: "In conclusion"}
 fr.l40.u3.k2: {title: "My point of view"}
 fr.l40.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l40.u4:
   description: "Looking back on your learning."
   tip: "Depuis que + present = since (and still now): Depuis que j'apprends le français, je comprends mieux."
   goals:
-    - {id: g1, review: draft_ai, text: "Say how well you manage in French now"}
-    - {id: g2, review: draft_ai, text: "Say what comes next for you"}
+    - {id: g1, review: reviewed, approved: "516d44bb850c", text: "Say how well you manage in French now"}
+    - {id: g2, review: reviewed, approved: "28d0462a1348", text: "Say what comes next for you"}
 fr.l40.u4.k1: {title: "I get by"}
 fr.l40.u4.k2: {title: "What comes next"}
 fr.l40.u4.k3: {title: "Your French story"}

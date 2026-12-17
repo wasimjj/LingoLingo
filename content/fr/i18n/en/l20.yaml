@@ -3,16 +3,16 @@ fr.l20:
   title: Opinions
   description: Describe people and things with qui and que, give your opinion, agree and disagree, and talk about a film.
   goals:
-    - {id: g1, review: draft_ai, text: "Join two ideas with qui and que"}
-    - {id: g2, review: draft_ai, text: "Give your opinion and say why"}
-    - {id: g3, review: draft_ai, text: "Talk about a film with a friend, agreeing or disagreeing"}
+    - {id: g1, review: reviewed, approved: "c66c5ca8f8f0", text: "Join two ideas with qui and que"}
+    - {id: g2, review: reviewed, approved: "de3b1e267c4d", text: "Give your opinion and say why"}
+    - {id: g3, review: reviewed, approved: "db627bfaf275", text: "Talk about a film with a friend, agreeing or disagreeing"}
 fr.l20.u1:
   title: A woman who…
   description: qui to describe people and things.
   tip: 'qui is followed by a verb: une femme qui change de vie, un acteur qui joue bien.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say what a film or book is about"}
-    - {id: g2, review: draft_ai, text: "Describe a person with qui"}
+    - {id: g1, review: reviewed, approved: "0befb1583736", text: "Say what a film or book is about"}
+    - {id: g2, review: reviewed, approved: "fe2ba896347f", text: "Describe a person with qui"}
 fr.l20.u1.k1: {title: "The story of a woman who…"}
 fr.l20.u1.k2: {title: "A famous actress"}
 fr.l20.u1.k3: {title: "Listen: what's it about?"}
@@ -22,8 +22,8 @@ fr.l20.u2:
   description: que for things you watch, read and love.
   tip: 'que is followed by a subject: le film que tu as vu, la chanson que j''adore.'
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about a series, a song or a book you like"}
-    - {id: g2, review: draft_ai, text: "Recommend something"}
+    - {id: g1, review: reviewed, approved: "928d7d612e9e", text: "Talk about a series, a song or a book you like"}
+    - {id: g2, review: reviewed, approved: "7885472b5cf0", text: "Recommend something"}
 fr.l20.u2.k1: {title: "The series I'm watching"}
 fr.l20.u2.k2: {title: "I recommend it"}
 fr.l20.u2.k3: {title: "My favourites"}
@@ -33,8 +33,8 @@ fr.l20.u3:
   description: Giving an opinion.
   tip: 'je pense que, je trouve que, à mon avis: all followed by a full sentence.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you think of a film"}
-    - {id: g2, review: draft_ai, text: "Say what you liked and what you didn't"}
+    - {id: g1, review: reviewed, approved: "bb63f94c2b88", text: "Say what you think of a film"}
+    - {id: g2, review: reviewed, approved: "c7a24bc6edcc", text: "Say what you liked and what you didn't"}
 fr.l20.u3.k1: {title: "I think that…"}
 fr.l20.u3.k2: {title: "A sad ending"}
 fr.l20.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l20.u4:
   description: Agreeing and disagreeing with a friend.
   tip: 'Je suis d''accord / je ne suis pas d''accord. Add moi to stress your own view: moi, j''ai trouvé…'
   goals:
-    - {id: g1, review: draft_ai, text: "Agree or disagree politely"}
-    - {id: g2, review: draft_ai, text: "Talk about a film you saw with a friend"}
+    - {id: g1, review: reviewed, approved: "543e6d459cc2", text: "Agree or disagree politely"}
+    - {id: g2, review: reviewed, approved: "f5d93987cf03", text: "Talk about a film you saw with a friend"}
 fr.l20.u4.k1: {title: "I don't agree"}
 fr.l20.u4.k2: {title: "What did you think?"}
 fr.l20.u4.k3: {title: "After the film"}

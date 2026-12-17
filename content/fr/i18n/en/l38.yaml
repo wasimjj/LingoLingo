@@ -3,16 +3,16 @@ fr.l38:
   title: "Arts and culture"
   description: "Talk about art, shows and exhibitions with lequel, auquel and duquel, and give a nuanced review."
   goals:
-    - {id: g1, review: draft_ai, text: "Join ideas with a preposition + lequel (avec lequel, pour laquelle)"}
-    - {id: g2, review: draft_ai, text: "Use auquel, duquel and ce à quoi"}
-    - {id: g3, review: draft_ai, text: "Give a nuanced opinion of a show or a work of art"}
+    - {id: g1, review: reviewed, approved: "123f64d24cac", text: "Join ideas with a preposition + lequel (avec lequel, pour laquelle)"}
+    - {id: g2, review: reviewed, approved: "fad8d567b879", text: "Use auquel, duquel and ce à quoi"}
+    - {id: g3, review: reviewed, approved: "46e5ca61ed0a", text: "Give a nuanced opinion of a show or a work of art"}
 fr.l38.u1:
   title: "The artist I worked with"
   description: "Preposition + lequel, laquelle."
   tip: "After a preposition (avec, pour, dans), use lequel / laquelle / lesquels for things: le stylo avec lequel j'écris."
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about artists and exhibitions"}
-    - {id: g2, review: draft_ai, text: "Say the reason why"}
+    - {id: g1, review: reviewed, approved: "ac9bf3abf874", text: "Talk about artists and exhibitions"}
+    - {id: g2, review: reviewed, approved: "b7675747b8ba", text: "Say the reason why"}
 fr.l38.u1.k1: {title: "The exhibition"}
 fr.l38.u1.k2: {title: "The painter"}
 fr.l38.u1.k3: {title: "Listen: at the museum"}
@@ -22,8 +22,8 @@ fr.l38.u2:
   description: "auquel, à laquelle, duquel."
   tip: "à + lequel = auquel, de + lequel = duquel. à + laquelle stays à laquelle."
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about events you took part in"}
-    - {id: g2, review: draft_ai, text: "Describe where something is"}
+    - {id: g1, review: reviewed, approved: "922771f41f22", text: "Talk about events you took part in"}
+    - {id: g2, review: reviewed, approved: "1a09889971c8", text: "Describe where something is"}
 fr.l38.u2.k1: {title: "A competition"}
 fr.l38.u2.k2: {title: "The park"}
 fr.l38.u2.k3: {title: "Where is it?"}
@@ -33,8 +33,8 @@ fr.l38.u3:
   description: "ce à quoi; shows and theatre."
   tip: "ce à quoi = what, with verbs that take à: s'attendre à, penser à. Ce n'est pas ce à quoi je m'attendais."
   goals:
-    - {id: g1, review: draft_ai, text: "Say a show was or wasn't what you expected"}
-    - {id: g2, review: draft_ai, text: "Describe the atmosphere of a show"}
+    - {id: g1, review: reviewed, approved: "55a3db74696a", text: "Say a show was or wasn't what you expected"}
+    - {id: g2, review: reviewed, approved: "dad3df44a339", text: "Describe the atmosphere of a show"}
 fr.l38.u3.k1: {title: "The play"}
 fr.l38.u3.k2: {title: "The atmosphere"}
 fr.l38.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l38.u4:
   description: "Giving a nuanced review."
   tip: "Shade your opinion: pas du tout < un peu < assez < plutôt < très / vraiment."
   goals:
-    - {id: g1, review: draft_ai, text: "Give a nuanced opinion"}
-    - {id: g2, review: draft_ai, text: "Talk about reviews"}
+    - {id: g1, review: reviewed, approved: "ac6c2aeec16b", text: "Give a nuanced opinion"}
+    - {id: g2, review: reviewed, approved: "ebf7bf3014a2", text: "Talk about reviews"}
 fr.l38.u4.k1: {title: "A masterpiece"}
 fr.l38.u4.k2: {title: "The reviews"}
 fr.l38.u4.k3: {title: "Review a show"}

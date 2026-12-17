@@ -140,14 +140,14 @@ def page(courses: list[cc.Course]) -> str:
                     cov = lv["coverage"]
                     us = lv["units"]
                     body.append(
-                        f'<section><h2>Level {lv["ordinal"]}: {e(lv["title"])}</h2><p class=m>'
+                        f'<section data-l="{lv["ordinal"]}"><h2>Level {lv["ordinal"]}: {e(lv["title"])}</h2><p class=m>'
                         f'{"Covers parts of " + " and ".join(cov) if cov else "CEFR coverage unavailable"} · '
                         f'{sum(len(u["new_vocab"]) for u in us)} new words · {sum(len(u["new_sentences"]) for u in us)} new sentences'
                         f'<br>Conversations: {scen(lv["scenarios"])}</p><h3>Level goals</h3>{cards(lv["id"])}')
                     for n, u in enumerate(us, 1):
-                        body.append(f'<h3>Unit {n}: {e(u["title"])}</h3><p class=m>{len(u["new_vocab"])} new words · '
+                        body.append(f'<div class=u><h3>Unit {n}: {e(u["title"])}</h3><p class=m>{len(u["new_vocab"])} new words · '
                                     f'{len(u["new_sentences"])} new sentences<br>Conversations using these words: '
-                                    f'{scen(u["situations"])}</p>{cards(u["id"])}')
+                                    f'{scen(u["situations"])}</p>{cards(u["id"])}</div>')
                     body.append("</section>")
     unavailable = ", ".join(f"{c.id} level {lv['ordinal']}" for c in courses for lv in c.levels if not c.level_coverage(lv))
     return (PAGE.replace("@@BODY@@", "".join(body)).replace("@@PENDING@@", str(pending)).replace("@@TOTAL@@", str(total))
@@ -167,14 +167,19 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}.v
 label{padding:6px 0}.n{flex:1 1 100%;display:none;font:inherit;padding:8px}fieldset:has([value^="change"]:checked) .n{display:block}
 #bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:2px solid var(--line);padding:12px 16px}
 #bar div{max-width:800px;margin:auto}textarea{width:100%;height:90px;box-sizing:border-box;font:13px monospace}
+.g{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}.g button{padding:4px 12px;font-size:14px}
+.g button.r{background:transparent;color:var(--acc);border:1px solid var(--line)}#bar input{width:4em;font:inherit;padding:4px}
 button{font:inherit;padding:8px 16px;background:var(--acc);color:var(--bg);border:0;border-radius:6px;cursor:pointer}
 </style></head><body><h1>Outcome review</h1>
 <p>@@PENDING@@ of @@TOTAL@@ outcomes are drafts. Decide each one separately; anything left on "Decide later" stays a draft.
-Nothing is approved by this page: copy the decisions and send them to Claude. Reload starts again, so copy before closing.</p>
+Group buttons fill in a whole level or unit at once ("Approve" picks the current wording, not a suggestion); you can still change
+any single outcome afterwards. Nothing is approved by this page: copy the decisions and send them to Claude. Reload starts again, so copy before closing.</p>
 <p class=m>New words and sentences are counted where they first appear in the course. CEFR coverage comes only from the grammar a
 level teaches. It is unavailable for: @@UNAVAILABLE@@.</p>
 @@BODY@@
-<div id=bar><div><button id=copy>Copy decisions</button> <span id=n role=status>0 decided</span>
+<div id=bar><div><p class=g style="align-items:center;margin:0 0 8px">Approve Levels <input id=from type=number min=1 aria-label="From level">
+to <input id=to type=number min=1 aria-label="To level"> <button id=range>Approve range</button></p>
+<button id=copy>Copy decisions</button> <span id=n role=status>0 decided</span>
 <textarea id=out readonly aria-label="Decisions"></textarea></div></div>
 <script>
 const out=document.getElementById('out'),n=document.getElementById('n');
@@ -182,6 +187,15 @@ function render(){const l=[];document.querySelectorAll('fieldset').forEach(f=>{c
 if(r&&r.value){const t=f.querySelector('.n').value.trim();l.push(r.value+(r.value.startsWith('change')&&t?'  | '+t:''))}});
 out.value=l.join('\\n');n.textContent=l.length+' decided'}
 document.addEventListener('input',render);
+// set every undecided-or-not outcome in a group: approve = first "approve" choice (current wording), reset = Decide later
+function setAll(root,how){root.querySelectorAll('fieldset').forEach(f=>{const r=how==='approve'?f.querySelector('input[value^="approve"]'):f.querySelector('input[value=""]');if(r)r.checked=true});render()}
+function tools(root,where,label){const k=root.querySelectorAll('fieldset').length;if(!k)return;const d=document.createElement('p');d.className='g';
+[['approve','Approve all '+k+' in this '+label],['reset','Reset this '+label]].forEach(([how,t])=>{const b=document.createElement('button');b.type='button';
+b.textContent=t;if(how==='reset')b.className='r';b.onclick=()=>setAll(root,how);d.append(b)});where.after(d)}
+document.querySelectorAll('section').forEach(s=>tools(s,s.querySelector('h2 + .m'),'level'));
+document.querySelectorAll('.u').forEach(u=>tools(u,u.querySelector('.m'),'unit'));
+document.getElementById('range').onclick=()=>{const a=+document.getElementById('from').value,b=+document.getElementById('to').value||a;
+document.querySelectorAll('section').forEach(s=>{const l=+s.dataset.l;if(a&&l>=a&&l<=b)setAll(s,'approve')})};
 document.getElementById('copy').onclick=()=>{out.select();
 if(navigator.clipboard)navigator.clipboard.writeText(out.value).catch(()=>document.execCommand('copy'));else document.execCommand('copy');
 n.textContent='Copied'};render();

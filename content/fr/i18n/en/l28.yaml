@@ -3,16 +3,16 @@ fr.l28:
   title: "Learning"
   description: "Say how you learn, what you do before and after, talk about studies and keep yourself motivated."
   goals:
-    - {id: g1, review: draft_ai, text: "Say how you do something with en + -ant"}
-    - {id: g2, review: draft_ai, text: "Put actions in order with avant de and après avoir"}
-    - {id: g3, review: draft_ai, text: "Talk about your studies, your level and your progress"}
+    - {id: g1, review: reviewed, approved: "68a8a7d1372d", text: "Say how you do something with en + -ant"}
+    - {id: g2, review: reviewed, approved: "019b7020f0a1", text: "Put actions in order with avant de and après avoir"}
+    - {id: g3, review: reviewed, approved: "7db8a2b81a37", text: "Talk about your studies, your level and your progress"}
 fr.l28.u1:
   title: "By listening"
   description: "The gérondif, en + -ant."
   tip: "en + -ant = by doing / while doing: en écoutant, en parlant. Take the nous form, drop -ons, add -ant: nous faisons → en faisant."
   goals:
-    - {id: g1, review: draft_ai, text: "Say how you learn"}
-    - {id: g2, review: draft_ai, text: "Say what you do at the same time"}
+    - {id: g1, review: reviewed, approved: "8cc831d20270", text: "Say how you learn"}
+    - {id: g2, review: reviewed, approved: "41ffcb5a308e", text: "Say what you do at the same time"}
 fr.l28.u1.k1: {title: "Podcasts"}
 fr.l28.u1.k2: {title: "My method"}
 fr.l28.u1.k3: {title: "Listen: how do they learn?"}
@@ -22,8 +22,8 @@ fr.l28.u2:
   description: "avant de + infinitive, après avoir + past participle."
   tip: "avant de + infinitive: avant de dormir. après avoir / après être + past participle: après avoir fini, après être rentré."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you do before something"}
-    - {id: g2, review: draft_ai, text: "Say what you did after something"}
+    - {id: g1, review: reviewed, approved: "eee6c484f3ba", text: "Say what you do before something"}
+    - {id: g2, review: reviewed, approved: "e4c94ccb1761", text: "Say what you did after something"}
 fr.l28.u2.k1: {title: "Before the exam"}
 fr.l28.u2.k2: {title: "After my studies"}
 fr.l28.u2.k3: {title: "What do you do before?"}
@@ -33,8 +33,8 @@ fr.l28.u3:
   description: "Studies, classes and marks, and starting or stopping something."
   tip: "se mettre à + verb = to start doing. continuer à = to keep doing. arrêter de = to stop doing."
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about your classes and marks"}
-    - {id: g2, review: draft_ai, text: "Say what you started or keep doing"}
+    - {id: g1, review: reviewed, approved: "28d0e793b33d", text: "Talk about your classes and marks"}
+    - {id: g2, review: reviewed, approved: "e7e8b6ec2287", text: "Say what you started or keep doing"}
 fr.l28.u3.k1: {title: "Classes"}
 fr.l28.u3.k2: {title: "Good marks"}
 fr.l28.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l28.u4:
   description: "Progress, level, mistakes and motivation."
   tip: "Plus…, plus… = the more…, the more… Moins…, mieux… = the less…, the better…"
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about your level and progress"}
-    - {id: g2, review: draft_ai, text: "Encourage someone who makes mistakes"}
+    - {id: g1, review: reviewed, approved: "804443c4ce5e", text: "Talk about your level and progress"}
+    - {id: g2, review: reviewed, approved: "e018da52cdb8", text: "Encourage someone who makes mistakes"}
 fr.l28.u4.k1: {title: "Progress"}
 fr.l28.u4.k2: {title: "It's not serious"}
 fr.l28.u4.k3: {title: "Encourage a friend"}

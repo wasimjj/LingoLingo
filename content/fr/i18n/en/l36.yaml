@@ -3,16 +3,16 @@ fr.l36:
   title: "Tomorrow's world"
   description: "Talk about what will have happened, how likely things are, science and our digital lives."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what will have happened with the futur antérieur"}
-    - {id: g2, review: draft_ai, text: "Say how likely something is (il se peut que, sans doute)"}
-    - {id: g3, review: draft_ai, text: "Put emphasis with c'est… qui / que and talk about trends"}
+    - {id: g1, review: reviewed, approved: "95d244df85f5", text: "Say what will have happened with the futur antérieur"}
+    - {id: g2, review: reviewed, approved: "28aabc839dbe", text: "Say how likely something is (il se peut que, sans doute)"}
+    - {id: g3, review: reviewed, approved: "8e1ba1c083e4", text: "Put emphasis with c'est… qui / que and talk about trends"}
 fr.l36.u1:
   title: "As soon as I've finished"
   description: "The futur antérieur, with dès que and lorsque."
   tip: "Futur antérieur = avoir / être in the futur + past participle: j'aurai fini, je serai arrivé. After dès que / lorsque about the future, French uses a future tense."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you will do once something is done"}
-    - {id: g2, review: draft_ai, text: "Say what will have happened by a date"}
+    - {id: g1, review: reviewed, approved: "9d73a5f58c7d", text: "Say what you will do once something is done"}
+    - {id: g2, review: reviewed, approved: "d12f738936ec", text: "Say what will have happened by a date"}
 fr.l36.u1.k1: {title: "As soon as I arrive"}
 fr.l36.u1.k2: {title: "By tomorrow"}
 fr.l36.u1.k3: {title: "Listen: when will it be done?"}
@@ -22,8 +22,8 @@ fr.l36.u2:
   description: "Saying how likely something is."
   tip: "il se peut que + subjunctive = it may be that. sans doute = probably (not \"without doubt\"!)."
   goals:
-    - {id: g1, review: draft_ai, text: "Say how likely something is"}
-    - {id: g2, review: draft_ai, text: "Talk about robots and jobs"}
+    - {id: g1, review: reviewed, approved: "3aa36d9fea2b", text: "Say how likely something is"}
+    - {id: g2, review: reviewed, approved: "186b577eb4cc", text: "Talk about robots and jobs"}
 fr.l36.u2.k1: {title: "Maybe it will rain"}
 fr.l36.u2.k2: {title: "Robots"}
 fr.l36.u2.k3: {title: "How likely is it?"}
@@ -33,8 +33,8 @@ fr.l36.u3:
   description: "Putting emphasis with c'est… qui, c'est… que, ce qui… c'est."
   tip: "c'est… qui / c'est… que puts the spotlight on one part: C'est une chercheuse qui a découvert…"
   goals:
-    - {id: g1, review: draft_ai, text: "Put the important part first"}
-    - {id: g2, review: draft_ai, text: "Talk about science and discoveries"}
+    - {id: g1, review: reviewed, approved: "82dee675c44f", text: "Put the important part first"}
+    - {id: g2, review: reviewed, approved: "25f83224d085", text: "Talk about science and discoveries"}
 fr.l36.u3.k1: {title: "A discovery"}
 fr.l36.u3.k2: {title: "Artificial intelligence"}
 fr.l36.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l36.u4:
   description: "Trends and our digital lives."
   tip: "de plus en plus = more and more. de moins en moins = less and less. + de before a noun: de plus en plus de temps."
   goals:
-    - {id: g1, review: draft_ai, text: "Describe a trend"}
-    - {id: g2, review: draft_ai, text: "Talk about screens and personal data"}
+    - {id: g1, review: reviewed, approved: "aca8f79524bd", text: "Describe a trend"}
+    - {id: g2, review: reviewed, approved: "55f30a26bdd4", text: "Talk about screens and personal data"}
 fr.l36.u4.k1: {title: "Screens"}
 fr.l36.u4.k2: {title: "Your data"}
 fr.l36.u4.k3: {title: "Talk about your screen time"}

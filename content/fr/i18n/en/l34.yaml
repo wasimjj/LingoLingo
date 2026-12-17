@@ -3,16 +3,16 @@ fr.l34:
   title: "He said that…"
   description: "Report what people say and ask, in the present and the past, and pass on messages."
   goals:
-    - {id: g1, review: draft_ai, text: "Report what someone says or tells you to do"}
-    - {id: g2, review: draft_ai, text: "Report what someone said, with the tense changes"}
-    - {id: g3, review: draft_ai, text: "Report questions and pass on a message"}
+    - {id: g1, review: reviewed, approved: "1aa44392b53d", text: "Report what someone says or tells you to do"}
+    - {id: g2, review: reviewed, approved: "8173ef0dddcb", text: "Report what someone said, with the tense changes"}
+    - {id: g3, review: reviewed, approved: "479dbbc524cc", text: "Report questions and pass on a message"}
 fr.l34.u1:
   title: "He says that…"
   description: "Reporting in the present."
   tip: "dire que + sentence. dire / demander à quelqu'un de + infinitive: Elle me demande de l'appeler."
   goals:
-    - {id: g1, review: draft_ai, text: "Report what someone says"}
-    - {id: g2, review: draft_ai, text: "Report what someone tells you to do"}
+    - {id: g1, review: reviewed, approved: "04f9b260bbeb", text: "Report what someone says"}
+    - {id: g2, review: reviewed, approved: "7a92d83b7476", text: "Report what someone tells you to do"}
 fr.l34.u1.k1: {title: "The announcement"}
 fr.l34.u1.k2: {title: "She asks me to call"}
 fr.l34.u1.k3: {title: "Listen: what did they say?"}
@@ -22,8 +22,8 @@ fr.l34.u2:
   description: "Reporting in the past, with the tense changes."
   tip: "After a past verb (il a dit que): présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel."
   goals:
-    - {id: g1, review: draft_ai, text: "Report what someone said yesterday"}
-    - {id: g2, review: draft_ai, text: "Say who lied or told the truth"}
+    - {id: g1, review: reviewed, approved: "1976837198da", text: "Report what someone said yesterday"}
+    - {id: g2, review: reviewed, approved: "ec9630a1e88a", text: "Say who lied or told the truth"}
 fr.l34.u2.k1: {title: "He admitted it"}
 fr.l34.u2.k2: {title: "I thought you'd left"}
 fr.l34.u2.k3: {title: "Who said what?"}
@@ -33,8 +33,8 @@ fr.l34.u3:
   description: "Reporting questions."
   tip: "Il m'a demandé si… / où… / ce que… The question becomes a normal sentence, with the same tense changes."
   goals:
-    - {id: g1, review: draft_ai, text: "Report a question someone asked you"}
-    - {id: g2, review: draft_ai, text: "Say what you found out"}
+    - {id: g1, review: reviewed, approved: "f17250f02c05", text: "Report a question someone asked you"}
+    - {id: g2, review: reviewed, approved: "1751e9c321be", text: "Say what you found out"}
 fr.l34.u3.k1: {title: "Asking for information"}
 fr.l34.u3.k2: {title: "An explanation"}
 fr.l34.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l34.u4:
   description: "Passing on messages."
   tip: "de ma part = from me. Tu lui diras que… = Tell him that… (futur, friendly)."
   goals:
-    - {id: g1, review: draft_ai, text: "Pass on a message"}
-    - {id: g2, review: draft_ai, text: "Say you can't reach someone"}
+    - {id: g1, review: reviewed, approved: "24684fd7168c", text: "Pass on a message"}
+    - {id: g2, review: reviewed, approved: "9ab9586b7e76", text: "Say you can't reach someone"}
 fr.l34.u4.k1: {title: "From me"}
 fr.l34.u4.k2: {title: "Voicemail"}
 fr.l34.u4.k3: {title: "Pass on a message"}

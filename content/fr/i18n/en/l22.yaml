@@ -3,16 +3,16 @@ fr.l22:
   title: "People and feelings"
   description: "Talk about relationships, say how you feel, use never, nothing and nobody, and share big news."
   goals:
-    - {id: g1, review: draft_ai, text: "Tell what happened between people, with reflexive verbs in the past"}
-    - {id: g2, review: draft_ai, text: "Say how you and others feel"}
-    - {id: g3, review: draft_ai, text: "Share and react to personal news"}
+    - {id: g1, review: reviewed, approved: "4a6b79cc3983", text: "Tell what happened between people, with reflexive verbs in the past"}
+    - {id: g2, review: reviewed, approved: "ed3a40cd0433", text: "Say how you and others feel"}
+    - {id: g3, review: reviewed, approved: "a903c7e8a167", text: "Share and react to personal news"}
 fr.l22.u1:
   title: "They had a fight"
   description: "Reflexive verbs in the passé composé."
   tip: "Reflexive verbs take être in the passé composé: ils se sont disputés, elle s'est mariée."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what happened between two people"}
-    - {id: g2, review: draft_ai, text: "Say when people got married or made up"}
+    - {id: g1, review: reviewed, approved: "a9c5905a150a", text: "Say what happened between two people"}
+    - {id: g2, review: reviewed, approved: "31c5ab0a292d", text: "Say when people got married or made up"}
 fr.l22.u1.k1: {title: "A fight"}
 fr.l22.u1.k2: {title: "Getting on well"}
 fr.l22.u1.k3: {title: "Listen: what happened between them?"}
@@ -22,8 +22,8 @@ fr.l22.u2:
   description: "Feelings with être and se sentir."
   tip: "Je me sens + adjective = I feel… Être fier de / jaloux de + person."
   goals:
-    - {id: g1, review: draft_ai, text: "Say how you feel"}
-    - {id: g2, review: draft_ai, text: "Say how someone else feels"}
+    - {id: g1, review: reviewed, approved: "b8f794319712", text: "Say how you feel"}
+    - {id: g2, review: reviewed, approved: "60b2db2bf154", text: "Say how someone else feels"}
 fr.l22.u2.k1: {title: "I feel a bit lonely"}
 fr.l22.u2.k2: {title: "Proud and jealous"}
 fr.l22.u2.k3: {title: "How do you feel?"}
@@ -33,10 +33,10 @@ fr.l22.u3:
   description: "ne… rien, ne… personne, ne… plus, nulle part."
   tip: "ne goes before the verb, the second word after it: je ne fume plus, il n'y a personne."
   goals:
-    - {id: g1, review: draft_ai, text: "Say nothing"}
-    - {id: g2, review: draft_ai, text: "nobody"}
-    - {id: g3, review: draft_ai, text: "no longer and nowhere"}
-    - {id: g4, review: draft_ai, text: "Talk about habits you stopped"}
+    - {id: g1, review: reviewed, approved: "eaa43ee6ca6d", text: "Say nothing"}
+    - {id: g2, review: reviewed, approved: "6382b3cc8814", text: "nobody"}
+    - {id: g3, review: reviewed, approved: "3ee6946a896c", text: "no longer and nowhere"}
+    - {id: g4, review: reviewed, approved: "6d3ea8bfb724", text: "Talk about habits you stopped"}
 fr.l22.u3.k1: {title: "Nothing at all"}
 fr.l22.u3.k2: {title: "Not any more"}
 fr.l22.u3.k3: {title: "Review"}
@@ -46,8 +46,8 @@ fr.l22.u4:
   description: "Sharing news and congratulating."
   tip: "Tu sais quoi ? = Guess what? Félicitations ! = Congratulations!"
   goals:
-    - {id: g1, review: draft_ai, text: "Announce some news"}
-    - {id: g2, review: draft_ai, text: "Congratulate someone"}
+    - {id: g1, review: reviewed, approved: "eeb122eca973", text: "Announce some news"}
+    - {id: g2, review: reviewed, approved: "e8203b338d36", text: "Congratulate someone"}
 fr.l22.u4.k1: {title: "Guess what?"}
 fr.l22.u4.k2: {title: "Congratulations!"}
 fr.l22.u4.k3: {title: "Tell your news"}

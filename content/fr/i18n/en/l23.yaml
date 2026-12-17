@@ -3,16 +3,16 @@ fr.l23:
   title: "Life at home"
   description: "Talk about housework and sharing a flat, and replace words with le, la, lui, leur."
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about housework without repeating the same words"}
-    - {id: g2, review: draft_ai, text: "Ask someone to lend, show or explain something"}
-    - {id: g3, review: draft_ai, text: "Agree on house rules with a flatmate"}
+    - {id: g1, review: reviewed, approved: "8f66c2005152", text: "Talk about housework without repeating the same words"}
+    - {id: g2, review: reviewed, approved: "d06c0ab89831", text: "Ask someone to lend, show or explain something"}
+    - {id: g3, review: reviewed, approved: "a0643c2fd27d", text: "Agree on house rules with a flatmate"}
 fr.l23.u1:
   title: "I put it away"
   description: "le, la, les instead of a thing or a person."
   tip: "le / la / les go before the verb: je la range, je les ai trouvées. Before a vowel: l'."
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about housework"}
-    - {id: g2, review: draft_ai, text: "Replace a thing with le / la / les"}
+    - {id: g1, review: reviewed, approved: "7ef1b6f45daa", text: "Talk about housework"}
+    - {id: g2, review: reviewed, approved: "f92761ed840c", text: "Replace a thing with le / la / les"}
 fr.l23.u1.k1: {title: "Tidying up"}
 fr.l23.u1.k2: {title: "Housework"}
 fr.l23.u1.k3: {title: "Listen: who does what?"}
@@ -22,9 +22,9 @@ fr.l23.u2:
   description: "lui and leur for \"to him, to her, to them\"."
   tip: "Verbs with à + person take lui / leur: je téléphone à Marie → je lui téléphone."
   goals:
-    - {id: g1, review: draft_ai, text: "Say who you call"}
-    - {id: g2, review: draft_ai, text: "give or tell something to"}
-    - {id: g3, review: draft_ai, text: "Ask to borrow something"}
+    - {id: g1, review: reviewed, approved: "29d24522b6cc", text: "Say who you call"}
+    - {id: g2, review: reviewed, approved: "8b3d90ca7756", text: "give or tell something to"}
+    - {id: g3, review: reviewed, approved: "3aaad5f95873", text: "Ask to borrow something"}
 fr.l23.u2.k1: {title: "I'll call her tonight"}
 fr.l23.u2.k2: {title: "Can you lend me…?"}
 fr.l23.u2.k3: {title: "Asking for things"}
@@ -34,8 +34,8 @@ fr.l23.u3:
   description: "Pronouns with the imperative."
   tip: "In a positive command the pronoun comes after, with a hyphen: pose-le, montre-moi. In a negative one it stays before: ne le touche pas."
   goals:
-    - {id: g1, review: draft_ai, text: "Tell someone to do something with it"}
-    - {id: g2, review: draft_ai, text: "Tell someone not to touch or throw something"}
+    - {id: g1, review: reviewed, approved: "0be6dd013e14", text: "Tell someone to do something with it"}
+    - {id: g2, review: reviewed, approved: "fc23736b350c", text: "Tell someone not to touch or throw something"}
 fr.l23.u3.k1: {title: "Don't touch it!"}
 fr.l23.u3.k2: {title: "Show me!"}
 fr.l23.u3.k3: {title: "Review"}
@@ -45,8 +45,8 @@ fr.l23.u4:
   description: "Sharing a flat."
   tip: "avoir le droit de + verb = to be allowed to. Il est interdit de + verb = it is forbidden to."
   goals:
-    - {id: g1, review: draft_ai, text: "Ask what is allowed"}
-    - {id: g2, review: draft_ai, text: "Agree on whose turn it is"}
+    - {id: g1, review: reviewed, approved: "42d4182608e0", text: "Ask what is allowed"}
+    - {id: g2, review: reviewed, approved: "b73c685538dc", text: "Agree on whose turn it is"}
 fr.l23.u4.k1: {title: "My flatmate"}
 fr.l23.u4.k2: {title: "Your turn!"}
 fr.l23.u4.k3: {title: "Agree on the rules"}

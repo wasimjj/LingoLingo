@@ -3,16 +3,16 @@ fr.l14:
   title: Paperwork
   description: Open a bank account, bring the right documents, sign up online and deal with offices.
   goals:
-    - {id: g1, review: draft_ai, text: "Open a bank account and ask about fees"}
-    - {id: g2, review: draft_ai, text: "Understand which documents you need and bring them"}
-    - {id: g3, review: draft_ai, text: "Give your personal details at an office"}
+    - {id: g1, review: reviewed, approved: "dfc6764d0074", text: "Open a bank account and ask about fees"}
+    - {id: g2, review: reviewed, approved: "fec8cb91ab98", text: "Understand which documents you need and bring them"}
+    - {id: g3, review: reviewed, approved: "bd2b5652e8a6", text: "Give your personal details at an office"}
 fr.l14.u1:
   title: At the bank
   description: Accounts, cash machines, transfers, fees.
   tip: 'After words of quantity, use de: assez d''argent, beaucoup de frais.'
   goals:
-    - {id: g1, review: draft_ai, text: "Ask to open an account or take out money"}
-    - {id: g2, review: draft_ai, text: "Ask whether something is free or what it costs"}
+    - {id: g1, review: reviewed, approved: "ee0062e79384", text: "Ask to open an account or take out money"}
+    - {id: g2, review: reviewed, approved: "58d4d622669a", text: "Ask whether something is free or what it costs"}
 fr.l14.u1.k1: {title: "Opening an account"}
 fr.l14.u1.k2: {title: "Is it free?"}
 fr.l14.u1.k3: {title: "Listen: at the bank"}
@@ -22,8 +22,8 @@ fr.l14.u2:
   description: ID, proof of address, bills, forms.
   tip: 'Les replaces several things, before the verb: les documents ? Je les apporte demain.'
   goals:
-    - {id: g1, review: draft_ai, text: "Understand which documents are asked for"}
-    - {id: g2, review: draft_ai, text: "Say when you will bring them"}
+    - {id: g1, review: reviewed, approved: "c788d1a91390", text: "Understand which documents are asked for"}
+    - {id: g2, review: reviewed, approved: "c3adf365a1e2", text: "Say when you will bring them"}
 fr.l14.u2.k1: {title: "Your documents"}
 fr.l14.u2.k2: {title: "I'll bring them"}
 fr.l14.u2.k3: {title: "At the counter"}
@@ -33,8 +33,8 @@ fr.l14.u3:
   description: Apps, websites, signing up.
   tip: 'Reflexive verbs use être in the past: je me suis inscrit (inscrite for a woman).'
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about doing things online or in an app"}
-    - {id: g2, review: draft_ai, text: "Say you have signed up or created an account"}
+    - {id: g1, review: reviewed, approved: "02c3f71587a9", text: "Talk about doing things online or in an app"}
+    - {id: g2, review: reviewed, approved: "2186d470c436", text: "Say you have signed up or created an account"}
 fr.l14.u3.k1: {title: "There's an app"}
 fr.l14.u3.k2: {title: "Create an account"}
 fr.l14.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l14.u4:
   description: Queues, counters, your personal details.
   tip: 'Quel changes with the noun: quel identifiant, quelle date, quels documents, quelles questions.'
   goals:
-    - {id: g1, review: draft_ai, text: "Find your way through an office: counters, queues, appointments"}
-    - {id: g2, review: draft_ai, text: "Give your date of birth, nationality and family status"}
+    - {id: g1, review: reviewed, approved: "901cc9691c34", text: "Find your way through an office: counters, queues, appointments"}
+    - {id: g2, review: reviewed, approved: "e3982fdf0b74", text: "Give your date of birth, nationality and family status"}
 fr.l14.u4.k1: {title: "Take a number"}
 fr.l14.u4.k2: {title: "Your details"}
 fr.l14.u4.k3: {title: "Fill it in"}

@@ -3,16 +3,16 @@ fr.l33:
   title: "Regrets"
   description: "Say what you should or could have done, imagine a different past, apologise and look back on your choices."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you should have done with the conditionnel passé"}
-    - {id: g2, review: draft_ai, text: "Imagine a different past with si + plus-que-parfait"}
-    - {id: g3, review: draft_ai, text: "Apologise, forgive and look back on a decision"}
+    - {id: g1, review: reviewed, approved: "052ce451784f", text: "Say what you should have done with the conditionnel passé"}
+    - {id: g2, review: reviewed, approved: "c6e5a21060c4", text: "Imagine a different past with si + plus-que-parfait"}
+    - {id: g3, review: reviewed, approved: "ff72b61f4858", text: "Apologise, forgive and look back on a decision"}
 fr.l33.u1:
   title: "I should have…"
   description: "j'aurais dû, j'aurais pu."
   tip: "j'aurais dû + infinitive = I should have. j'aurais pu + infinitive = I could have."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you should have done"}
-    - {id: g2, review: draft_ai, text: "Say what you missed"}
+    - {id: g1, review: reviewed, approved: "c413ab8364d7", text: "Say what you should have done"}
+    - {id: g2, review: reviewed, approved: "31449fe840e3", text: "Say what you missed"}
 fr.l33.u1.k1: {title: "I should have left earlier"}
 fr.l33.u1.k2: {title: "A missed chance"}
 fr.l33.u1.k3: {title: "Listen: what went wrong?"}
@@ -22,8 +22,8 @@ fr.l33.u2:
   description: "si + plus-que-parfait, then conditionnel passé."
   tip: "Si j'avais su, je serais venu. si + plus-que-parfait, then the conditionnel passé."
   goals:
-    - {id: g1, review: draft_ai, text: "Imagine a different past"}
-    - {id: g2, review: draft_ai, text: "Talk about a chance meeting"}
+    - {id: g1, review: reviewed, approved: "c0c98de45a05", text: "Imagine a different past"}
+    - {id: g2, review: reviewed, approved: "ef6296e1b2b0", text: "Talk about a chance meeting"}
 fr.l33.u2.k1: {title: "If I had known"}
 fr.l33.u2.k2: {title: "By chance"}
 fr.l33.u2.k3: {title: "What if…?"}
@@ -33,8 +33,8 @@ fr.l33.u3:
   description: "Excuses, apologies and forgiveness."
   tip: "Je ne l'ai pas fait exprès = I didn't do it on purpose. Tu m'en veux ? = Are you angry with me?"
   goals:
-    - {id: g1, review: draft_ai, text: "Apologise and explain"}
-    - {id: g2, review: draft_ai, text: "Forgive someone"}
+    - {id: g1, review: reviewed, approved: "42ca04ed94f9", text: "Apologise and explain"}
+    - {id: g2, review: reviewed, approved: "82c5595cebde", text: "Forgive someone"}
 fr.l33.u3.k1: {title: "Not on purpose"}
 fr.l33.u3.k2: {title: "Forgive me"}
 fr.l33.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l33.u4:
   description: "Hindsight, lessons and decisions."
   tip: "Avec le recul = with hindsight. Si c'était à refaire, je… = If I had to do it again, I would…"
   goals:
-    - {id: g1, review: draft_ai, text: "Look back on a decision"}
-    - {id: g2, review: draft_ai, text: "Say what you learned"}
+    - {id: g1, review: reviewed, approved: "93c4989486c5", text: "Look back on a decision"}
+    - {id: g2, review: reviewed, approved: "71de2238e8a3", text: "Say what you learned"}
 fr.l33.u4.k1: {title: "With hindsight"}
 fr.l33.u4.k2: {title: "My choices"}
 fr.l33.u4.k3: {title: "Look back on a choice"}

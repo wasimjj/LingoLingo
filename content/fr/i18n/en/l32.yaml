@@ -3,16 +3,16 @@ fr.l32:
   title: "What if…"
   description: "Imagine other situations, set conditions, make suggestions and talk about your dreams."
   goals:
-    - {id: g1, review: draft_ai, text: "Imagine a situation with si + imparfait and the conditionnel"}
-    - {id: g2, review: draft_ai, text: "Set a condition (au cas où, à condition de, sinon)"}
-    - {id: g3, review: draft_ai, text: "Suggest plans and talk about dreams (et si…, si seulement…)"}
+    - {id: g1, review: reviewed, approved: "64dbb7ef16a6", text: "Imagine a situation with si + imparfait and the conditionnel"}
+    - {id: g2, review: reviewed, approved: "c3d3118e96a9", text: "Set a condition (au cas où, à condition de, sinon)"}
+    - {id: g3, review: reviewed, approved: "eaa94d4bd808", text: "Suggest plans and talk about dreams (et si…, si seulement…)"}
 fr.l32.u1:
   title: "If I won the lottery"
   description: "si + imparfait, then the conditionnel."
   tip: "si + imparfait, conditionnel: Si je gagnais, j'achèterais… Never the conditionnel right after si."
   goals:
-    - {id: g1, review: draft_ai, text: "Imagine what you would do"}
-    - {id: g2, review: draft_ai, text: "Ask someone what they would do"}
+    - {id: g1, review: reviewed, approved: "f76e0a4ba39d", text: "Imagine what you would do"}
+    - {id: g2, review: reviewed, approved: "bb95cf2cd9c0", text: "Ask someone what they would do"}
 fr.l32.u1.k1: {title: "The lottery"}
 fr.l32.u1.k2: {title: "Changing the world"}
 fr.l32.u1.k3: {title: "Listen: what would they do?"}
@@ -22,8 +22,8 @@ fr.l32.u2:
   description: "Setting conditions."
   tip: "au cas où + conditionnel (in case). à condition de + infinitive (as long as). sinon = otherwise."
   goals:
-    - {id: g1, review: draft_ai, text: "Plan for something that might happen"}
-    - {id: g2, review: draft_ai, text: "Accept with a condition"}
+    - {id: g1, review: reviewed, approved: "59450e0dc005", text: "Plan for something that might happen"}
+    - {id: g2, review: reviewed, approved: "bb6328ac07ad", text: "Accept with a condition"}
 fr.l32.u2.k1: {title: "In case it rains"}
 fr.l32.u2.k2: {title: "As long as…"}
 fr.l32.u2.k3: {title: "Set your conditions"}
@@ -33,8 +33,8 @@ fr.l32.u3:
   description: "Making suggestions and giving advice."
   tip: "Et si on + imparfait ? = How about…? Ça te dirait de + infinitive ? = Would you like to…?"
   goals:
-    - {id: g1, review: draft_ai, text: "Suggest a plan"}
-    - {id: g2, review: draft_ai, text: "Accept or refuse a suggestion"}
+    - {id: g1, review: reviewed, approved: "133543a60370", text: "Suggest a plan"}
+    - {id: g2, review: reviewed, approved: "4b57e6893e50", text: "Accept or refuse a suggestion"}
 fr.l32.u3.k1: {title: "How about a picnic?"}
 fr.l32.u3.k2: {title: "I'd love to"}
 fr.l32.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l32.u4:
   description: "Dreams, wishes and courage."
   tip: "Si seulement + imparfait = If only… J'aimerais tellement + infinitive = I would so love to…"
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you wish were different"}
-    - {id: g2, review: draft_ai, text: "Talk about your dreams"}
+    - {id: g1, review: reviewed, approved: "429e6a064e9a", text: "Say what you wish were different"}
+    - {id: g2, review: reviewed, approved: "717be68ac712", text: "Talk about your dreams"}
 fr.l32.u4.k1: {title: "My dream"}
 fr.l32.u4.k2: {title: "Adventure"}
 fr.l32.u4.k3: {title: "Tell us your dream"}

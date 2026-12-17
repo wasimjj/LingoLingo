@@ -3,16 +3,16 @@ fr.l37:
   title: "Business"
   description: "Contrast facts, negotiate a deal and present results at work."
   goals:
-    - {id: g1, review: draft_ai, text: "Contrast two facts with malgré, pourtant, alors que and quand même"}
-    - {id: g2, review: draft_ai, text: "Negotiate a price or a compromise"}
-    - {id: g3, review: draft_ai, text: "Present figures and results in a meeting"}
+    - {id: g1, review: reviewed, approved: "c6494d7bf076", text: "Contrast two facts with malgré, pourtant, alors que and quand même"}
+    - {id: g2, review: reviewed, approved: "e9e42f25c0d8", text: "Negotiate a price or a compromise"}
+    - {id: g3, review: reviewed, approved: "e8a61c7b0965", text: "Present figures and results in a meeting"}
 fr.l37.u1:
   title: "Despite the crisis"
   description: "malgré and pourtant."
   tip: "malgré + noun = despite. pourtant + sentence = yet, and still. Malgré tout = in spite of everything."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what happened despite a problem"}
-    - {id: g2, review: draft_ai, text: "Talk about a company's results"}
+    - {id: g1, review: reviewed, approved: "f7d9ae3dd497", text: "Say what happened despite a problem"}
+    - {id: g2, review: reviewed, approved: "4119333f77ec", text: "Talk about a company's results"}
 fr.l37.u1.k1: {title: "Staying positive"}
 fr.l37.u1.k2: {title: "The crisis"}
 fr.l37.u1.k3: {title: "Listen: good or bad news?"}
@@ -22,8 +22,8 @@ fr.l37.u2:
   description: "alors que, tandis que, quand même."
   tip: "alors que / tandis que = whereas, while (contrast). quand même = all the same, anyway."
   goals:
-    - {id: g1, review: draft_ai, text: "Contrast two people or facts"}
-    - {id: g2, review: draft_ai, text: "Talk about competitors"}
+    - {id: g1, review: reviewed, approved: "b494cc980356", text: "Contrast two people or facts"}
+    - {id: g2, review: reviewed, approved: "9c1c43f2d564", text: "Talk about competitors"}
 fr.l37.u2.k1: {title: "All the same"}
 fr.l37.u2.k2: {title: "The competition"}
 fr.l37.u2.k3: {title: "Compare"}
@@ -33,8 +33,8 @@ fr.l37.u3:
   description: "Negotiating."
   tip: "Use the conditionnel to stay polite: On pourrait… Vous pourriez… Qu'en pensez-vous ? = What do you think about it?"
   goals:
-    - {id: g1, review: draft_ai, text: "Ask for a discount"}
-    - {id: g2, review: draft_ai, text: "Make and answer an offer"}
+    - {id: g1, review: reviewed, approved: "6f9d6fc43dbf", text: "Ask for a discount"}
+    - {id: g2, review: reviewed, approved: "e996204f4256", text: "Make and answer an offer"}
 fr.l37.u3.k1: {title: "A discount"}
 fr.l37.u3.k2: {title: "Our offer"}
 fr.l37.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l37.u4:
   description: "Presenting figures."
   tip: "en hausse = up, en baisse = down. par rapport à = compared with."
   goals:
-    - {id: g1, review: draft_ai, text: "Say if figures are up or down"}
-    - {id: g2, review: draft_ai, text: "Say if a goal was reached"}
+    - {id: g1, review: reviewed, approved: "1aa623366ab1", text: "Say if figures are up or down"}
+    - {id: g2, review: reviewed, approved: "57261bf7a4d2", text: "Say if a goal was reached"}
 fr.l37.u4.k1: {title: "Up and down"}
 fr.l37.u4.k2: {title: "Our target"}
 fr.l37.u4.k3: {title: "Present the results"}
