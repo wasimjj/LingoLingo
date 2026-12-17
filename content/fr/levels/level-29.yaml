@@ -1,0 +1,43 @@
+id: fr.l29
+ordinal: 29
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l29.u1
+    grammar: [fr.g.relative-ou]
+    lessons:
+      - {id: fr.l29.u1.k1, kind: learn, vocab: [fr.v.naitre, fr.v.la-region, fr.v.le-jour],
+         sentences: [fr.s.c-est-la-ville-ou-je-suis-ne, fr.s.la-region-ou-il-habite-est-tres-belle, fr.s.je-me-souviens-du-jour-ou-on-s-est-rencontres]}
+      - {id: fr.l29.u1.k2, kind: learn, vocab: [fr.v.l-endroit, fr.v.tranquille, fr.v.le-coin],
+         sentences: [fr.s.c-est-l-endroit-ou-on-venait-en-vacances, fr.s.je-connais-un-petit-coin-tranquille, fr.s.l-hotel-ou-nous-avons-dormi-etait-parfait]}
+      - {id: fr.l29.u1.k3, kind: listening}
+      - {id: fr.l29.u1.k4, kind: checkpoint}
+  - id: fr.l29.u2
+    grammar: [fr.g.relative-dont]
+    lessons:
+      - {id: fr.l29.u2.k1, kind: learn, vocab: [fr.v.dont, fr.v.le-guide, fr.v.rever],
+         sentences: [fr.s.voila-le-guide-dont-j-ai-besoin, fr.s.c-est-le-voyage-dont-je-reve, fr.s.c-est-un-ami-dont-le-frere-habite-a-lyon]}
+      - {id: fr.l29.u2.k2, kind: learn, vocab: [fr.v.ce-dont, fr.v.celebre, fr.v.le-monument],
+         sentences: [fr.s.ce-dont-j-ai-besoin-c-est-de-vacances, fr.s.c-est-le-monument-dont-tout-le-monde-parle, fr.s.paris-est-celebre-pour-ses-monuments]}
+      - {id: fr.l29.u2.k3, kind: speaking, sentences: [fr.s.je-me-souviens-du-jour-ou-on-s-est-rencontres, fr.s.c-est-le-monument-dont-tout-le-monde-parle, fr.s.l-hotel-ou-nous-avons-dormi-etait-parfait, fr.s.c-est-l-endroit-ou-on-venait-en-vacances]}
+      - {id: fr.l29.u2.k4, kind: checkpoint}
+  - id: fr.l29.u3
+    grammar: [fr.g.superlative-places]
+    lessons:
+      - {id: fr.l29.u3.k1, kind: learn, vocab: [fr.v.l-un-des, fr.v.le-paysage, fr.v.magnifique],
+         sentences: [fr.s.c-est-l-un-des-plus-beaux-paysages-de-france, fr.s.c-est-la-plus-belle-plage-de-la-region, fr.s.le-paysage-est-magnifique]}
+      - {id: fr.l29.u3.k2, kind: learn, vocab: [fr.v.la-vue, fr.v.le-chateau, fr.v.ancien],
+         sentences: [fr.s.c-est-le-chateau-le-plus-ancien-de-la-ville, fr.s.on-a-une-belle-vue-sur-la-mer, fr.s.c-est-le-meilleur-restaurant-du-quartier]}
+      - {id: fr.l29.u3.k3, kind: review}
+      - {id: fr.l29.u3.k4, kind: checkpoint}
+  - id: fr.l29.u4
+    grammar: [fr.g.il-vaut-mieux]
+    lessons:
+      - {id: fr.l29.u4.k1, kind: learn, vocab: [fr.v.il-vaut-mieux, fr.v.la-frontiere, fr.v.le-visa],
+         sentences: [fr.s.il-vaut-mieux-reserver-a-l-avance, fr.s.il-faut-un-visa-pour-passer-la-frontiere, fr.s.il-vaut-mieux-prendre-le-train]}
+      - {id: fr.l29.u4.k2, kind: learn, vocab: [fr.v.le-decalage-horaire, fr.v.se-perdre, fr.v.le-sejour],
+         sentences: [fr.s.j-ai-du-mal-avec-le-decalage-horaire, fr.s.on-s-est-perdus-dans-la-vieille-ville, fr.s.mon-sejour-s-est-tres-bien-passe]}
+      - {id: fr.l29.u4.k3, kind: speaking, sentences: [fr.s.c-est-l-un-des-plus-beaux-paysages-de-france, fr.s.c-est-le-chateau-le-plus-ancien-de-la-ville, fr.s.il-faut-un-visa-pour-passer-la-frontiere, fr.s.c-est-le-meilleur-restaurant-du-quartier]}
+      - {id: fr.l29.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

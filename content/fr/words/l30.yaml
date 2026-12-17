@@ -1,0 +1,16 @@
+# Level 30: Celebrations. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.grace", text: "grâce", ipa: "ɡʁas", review: "draft_ai"}
+- {id: "fr.w.afin", text: "afin", ipa: "a.fɛ̃", review: "draft_ai"}
+- {id: "fr.w.ait", text: "ait", ipa: "ɛ", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.boutiques", text: "boutiques", ipa: "bu.tik", of: "la boutique", review: "draft_ai"}
+- {id: "fr.w.d-artifice", text: "d'artifice", ipa: "daʁ.ti.fis", review: "draft_ai"}
+- {id: "fr.w.feu", text: "feu", ipa: "fø", review: "draft_ai"}
+- {id: "fr.w.dehors", text: "dehors", ipa: "də.ɔʁ", review: "draft_ai"}
+- {id: "fr.w.dure-2", text: "duré", ipa: "dy.ʁe", of: "durer", review: "draft_ai"}
+- {id: "fr.w.decore", text: "décore", ipa: "de.kɔʁ", of: "décorer", review: "draft_ai"}
+- {id: "fr.w.decorees", text: "décorées", ipa: "de.kɔ.ʁe", of: "décorer", review: "draft_ai"}
+- {id: "fr.w.fermes", text: "fermés", ipa: "fɛʁ.me", of: "fermer", review: "draft_ai"}
+- {id: "fr.w.neigeait", text: "neigeait", ipa: "nɛ.ʒɛ", of: "neiger", review: "draft_ai"}
+- {id: "fr.w.restes", text: "restés", ipa: "ʁɛs.te", of: "rester", review: "draft_ai"}
+- {id: "fr.w.reunit", text: "réunit", ipa: "ʁe.y.ni", of: "se réunir", review: "draft_ai"}
+- {id: "fr.w.venus", text: "venus", ipa: "və.ny", of: "venir", review: "draft_ai"}

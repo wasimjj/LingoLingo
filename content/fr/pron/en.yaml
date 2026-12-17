@@ -1088,6 +1088,58 @@ entries:
   fr.v.evoluer: {respelling: ay-vo-LWAY}
   fr.v.l-avenir: {respelling: la-vuh-NEER}
   # end l27
+  # gen l29
+  fr.v.naitre: {respelling: NETR}
+  fr.v.la-region: {respelling: la ray-ZHYOHN}
+  fr.v.le-jour: {respelling: luh ZHOOR}
+  fr.v.l-endroit: {respelling: lahn-DRWA}
+  fr.v.tranquille: {respelling: trahn-KEEL}
+  fr.v.le-coin: {respelling: luh KWAN}
+  fr.v.dont: {respelling: DOHN}
+  fr.v.le-guide: {respelling: luh GEED}
+  fr.v.rever: {respelling: reh-VAY}
+  fr.v.ce-dont: {respelling: suh DOHN}
+  fr.v.celebre: {respelling: say-LEBR}
+  fr.v.le-monument: {respelling: luh mo-new-MAHN}
+  fr.v.l-un-des: {respelling: luhn DAY}
+  fr.v.le-paysage: {respelling: luh pay-ee-ZAZH}
+  fr.v.magnifique: {respelling: ma-nyee-FEEK}
+  fr.v.la-vue: {respelling: la VEW}
+  fr.v.le-chateau: {respelling: luh sha-TOH}
+  fr.v.ancien: {respelling: ahn-SYAN}
+  fr.v.il-vaut-mieux: {respelling: eel voh MYUH}
+  fr.v.la-frontiere: {respelling: la frohn-TYAIR}
+  fr.v.le-visa: {respelling: luh vee-ZA}
+  fr.v.le-decalage-horaire: {respelling: luh day-ka-lazh o-RAIR}
+  fr.v.se-perdre: {respelling: suh PAIRDR}
+  fr.v.le-sejour: {respelling: luh say-ZHOOR}
+  # end l29
+  # gen l30
+  fr.v.grace-a: {respelling: gra-SA}
+  fr.v.puisque: {respelling: pweess-KUH}
+  fr.v.la-fete: {respelling: la FET}
+  fr.v.la-tradition: {respelling: la tra-dee-SYOHN}
+  fr.v.feter: {respelling: feh-TAY}
+  fr.v.noel: {respelling: no-EL}
+  fr.v.donc: {respelling: DOHNK}
+  fr.v.c-est-pourquoi: {respelling: seh poor-KWA}
+  fr.v.le-jour-ferie: {respelling: luh zhoor fay-RYAY}
+  fr.v.le-feu-d-artifice: {respelling: luh fuh dar-tee-FEESS}
+  fr.v.national: {respelling: na-syo-NAL}
+  fr.v.le-defile: {respelling: luh day-fee-LAY}
+  fr.v.afin-de: {respelling: a-fan DUH}
+  fr.v.decorer: {respelling: day-ko-RAY}
+  fr.v.le-sapin: {respelling: luh sa-PAN}
+  fr.v.afin-que: {respelling: a-fan KUH}
+  fr.v.le-souvenir: {respelling: luh soo-vuh-NEER}
+  fr.v.offrir: {respelling: o-FREER}
+  fr.v.tous: {respelling: TOO}
+  fr.v.toute: {respelling: TOOT}
+  fr.v.toutes: {respelling: TOOT}
+  fr.v.partout: {respelling: par-TOO}
+  fr.v.le-repas: {respelling: luh ruh-PA}
+  fr.v.la-bougie: {respelling: la boo-ZHEE}
+  # end l30
 
 sounds:
   - id: nasal-an

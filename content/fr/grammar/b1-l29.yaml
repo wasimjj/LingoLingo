@@ -1,0 +1,5 @@
+# Level 29: Places I love. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.relative-ou", cefr: "B1.2", examples: ["fr.s.c-est-la-ville-ou-je-suis-ne", "fr.s.la-region-ou-il-habite-est-tres-belle", "fr.s.je-me-souviens-du-jour-ou-on-s-est-rencontres"]}
+- {id: "fr.g.relative-dont", cefr: "B1.2", examples: ["fr.s.voila-le-guide-dont-j-ai-besoin", "fr.s.c-est-le-voyage-dont-je-reve", "fr.s.c-est-un-ami-dont-le-frere-habite-a-lyon"]}
+- {id: "fr.g.superlative-places", cefr: "B1.2", examples: ["fr.s.c-est-l-un-des-plus-beaux-paysages-de-france", "fr.s.c-est-la-plus-belle-plage-de-la-region", "fr.s.le-paysage-est-magnifique"]}
+- {id: "fr.g.il-vaut-mieux", cefr: "B1.2", examples: ["fr.s.il-vaut-mieux-reserver-a-l-avance", "fr.s.il-faut-un-visa-pour-passer-la-frontiere", "fr.s.il-vaut-mieux-prendre-le-train"]}

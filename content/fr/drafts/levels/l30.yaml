@@ -1,0 +1,165 @@
+# Level 30 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 30
+cefr: B1.2
+stage: 3
+title: Celebrations
+description: Talk about festivals and family traditions, and explain causes, consequences and purposes.
+goals:
+  - Give the cause of something (grâce à, comme, puisque)
+  - Say what happened as a result (donc, c'est pourquoi)
+  - Say why you do something (afin de, afin que) and use tout, tous, toute
+units:
+  - title: Thanks to you
+    description: Giving the cause.
+    tip: 'grâce à = thanks to (good). à cause de = because of (bad). comme comes first in the sentence: Comme il faisait beau, …'
+    goals: [Explain why something happened, Talk about family traditions]
+    grammar:
+      id: fr.g.cause
+      title: "Giving the cause"
+      summary: Grâce à toi… Comme il faisait beau… Puisque tu es là…
+      body: |
+        | | |
+        |---|---|
+        | **parce que** | because (answer to *pourquoi ?*) |
+        | **comme** (at the start) | as, since |
+        | **puisque** | since (the reason is obvious) |
+        | **grâce à** + noun | thanks to (a good result) |
+        | **à cause de** + noun | because of (a bad result) |
+
+        ***Comme** il faisait beau, on a mangé dehors.* ***Puisque** tu es là, aide-moi !*
+    lessons:
+      - title: Thanks to you
+        vocab:
+          - [grâce à, preposition, ɡʁa.sa, grâ-ce-à, "🙏", [thanks to], gra-SA]
+          - [puisque, conjunction, pɥis.kə, puis-que, "➡️", [since, as], pweess-KUH, {stress: 0}]
+          - [la fête, noun, la.fɛt, la-fête, "🎉", [the party, the celebration, the festival], la FET, {g: f, pl: les fêtes}]
+        sentences:
+          - ["Grâce à toi, la fête était parfaite.", "Thanks to you, the party was perfect.", []]
+          - ["Comme il faisait beau, on a mangé dehors.", "As the weather was nice, we ate outside.", []]
+          - ["Puisque tu es là, aide-moi !", "Since you're here, help me!", []]
+      - title: Family traditions
+        vocab:
+          - [la tradition, noun, la.tʁa.di.sjɔ̃, la-tra-di-tion, "🎎", [the tradition], la tra-dee-SYOHN, {g: f, pl: les traditions}]
+          - [fêter, verb, fɛ.te, fê-ter, "🥳", [to celebrate], feh-TAY]
+          - [Noël, noun, nɔ.ɛl, no-ël, "🎄", [Christmas], no-EL, {g: m}]
+        sentences:
+          - ["À Noël, on mange en famille.", "At Christmas, we eat with the family.", []]
+          - ["C'est une tradition dans ma famille.", "It's a tradition in my family.", []]
+          - ["On fête l'anniversaire de ma grand-mère.", "We're celebrating my grandmother's birthday.", []]
+    third: "Listen: why?"
+  - title: So, that's why
+    description: Saying what happened as a result.
+    tip: 'donc = so, therefore. c''est pourquoi = that''s why. Both come before the result.'
+    goals: [Say what happened as a result, Talk about a national holiday]
+    grammar:
+      id: fr.g.consequence
+      title: "Giving the result"
+      summary: C'est un jour férié, donc les magasins sont fermés.
+      body: |
+        - **donc**: *C'est un jour férié, **donc** les magasins sont fermés.*
+        - **alors**: *Il pleuvait, **alors** on est restés.* (spoken)
+        - **c'est pourquoi**: *Il neigeait, **c'est pourquoi** on est restés à la maison.*
+
+        Cause → **parce que, comme, grâce à**. Result → **donc, alors, c'est pourquoi**.
+    lessons:
+      - title: A public holiday
+        vocab:
+          - [donc, conjunction, dɔ̃k, donc, "∴", [so, therefore], DOHNK]
+          - [c'est pourquoi, expression, sɛ.puʁ.kwa, c'est-pour-quoi, "👉", ["that's why"], seh poor-KWA]
+          - [le jour férié, noun, lə.ʒuʁ.fe.ʁje, le-jour-fé-rié, "📅", [the public holiday, the bank holiday], luh zhoor fay-RYAY, {g: m, pl: les jours fériés}]
+        sentences:
+          - ["C'est un jour férié, donc les magasins sont fermés.", "It's a public holiday, so the shops are closed.", []]
+          - ["Il neigeait, c'est pourquoi on est restés à la maison.", "It was snowing, that's why we stayed at home.", []]
+      - title: Fireworks
+        vocab:
+          - [le feu d'artifice, noun, lə.fø.daʁ.ti.fis, le-feu-d'ar-ti-fice, "🎆", [the fireworks, the firework display], luh fuh dar-tee-FEESS, {g: m}]
+          - [national, adjective, na.sjɔ.nal, na-tio-nal, "🇫🇷", [national], na-syo-NAL, {fem: nationale, fem_ipa: na.sjɔ.nal}]
+          - [le défilé, noun, lə.de.fi.le, le-dé-fi-lé, "🎺", [the parade], luh day-fee-LAY, {g: m}]
+        sentences:
+          - ["Le quatorze juillet, c'est la fête nationale.", "The 14th of July is the national holiday.", ["July 14th is the national day."]]
+          - ["On regarde le feu d'artifice le soir.", "We watch the fireworks in the evening.", []]
+          - ["Il y a un grand défilé à Paris.", "There's a big parade in Paris.", []]
+    third: What happened next?
+  - title: In order to…
+    description: afin de and afin que.
+    tip: 'afin de + infinitive (same person). afin que + subjunctive (different person). They mean pour / pour que, a bit more formal.'
+    goals: [Say why you do something, Talk about decorations and presents]
+    grammar:
+      id: fr.g.purpose
+      title: "In order to: afin de, afin que"
+      summary: On se réunit afin de fêter la nouvelle année.
+      body: |
+        - **pour / afin de** + infinitive: *On se réunit **afin de** fêter la nouvelle année.*
+        - **pour que / afin que** + subjunctive: *J'ai pris des photos **afin que** tout le monde **ait** un souvenir.*
+
+        *afin de / afin que* are more formal than *pour / pour que*, often written.
+    lessons:
+      - title: Decorating the tree
+        vocab:
+          - [afin de, preposition, a.fɛ̃.də, a-fin-de, "🎯", [in order to, so as to], a-fan DUH, {stress: 1}]
+          - [décorer, verb, de.kɔ.ʁe, dé-co-rer, "🎀", [to decorate], day-ko-RAY]
+          - [le sapin, noun, lə.sa.pɛ̃, le-sa-pin, "🎄", [the fir tree, the Christmas tree], luh sa-PAN, {g: m}]
+        sentences:
+          - ["On décore le sapin ensemble.", "We decorate the Christmas tree together.", []]
+          - ["On se réunit afin de fêter la nouvelle année.", "We get together to celebrate the new year.", []]
+      - title: A present
+        vocab:
+          - [afin que, conjunction, a.fɛ̃.kə, a-fin-que, "🎯", [so that], a-fan KUH, {stress: 1}]
+          - [le souvenir, noun, lə.su.və.niʁ, le-sou-ve-nir, "📸", [the memory, the souvenir], luh soo-vuh-NEER, {g: m, pl: les souvenirs}]
+          - [offrir, verb, ɔ.fʁiʁ, o-ffrir, "🎁", [to give (as a present), to offer], o-FREER]
+        sentences:
+          - ["J'ai pris des photos afin que tout le monde ait un souvenir.", "I took photos so that everyone has a memory.", []]
+          - ["Qu'est-ce que tu vas lui offrir ?", "What are you going to give him?", ["What are you going to give her?"]]
+          - ["Je lui ai offert des fleurs.", "I gave her flowers.", ["I gave him flowers."]]
+    third: Review
+  - title: Everyone was there
+    description: tout, tous, toute, toutes.
+    tip: 'tout agrees: tout le repas, toute la famille, tous mes amis, toutes les boutiques. tous as a pronoun is said "tooss": merci à tous.'
+    goals: [Say that everyone or everything was there, Describe a big family meal]
+    grammar:
+      id: fr.g.tout
+      title: "All, every: tout, tous, toute, toutes"
+      summary: Toute la famille était là. Tous mes amis sont venus.
+      body: |
+        | | masculine | feminine |
+        |---|---|---|
+        | singular | **tout** le repas | **toute** la famille |
+        | plural | **tous** mes amis | **toutes** les boutiques |
+
+        As a pronoun, *tous* is said with an s: *Merci à **tous** !* (tooss). **partout** = everywhere.
+    lessons:
+      - title: All my friends
+        vocab:
+          - [tous, determiner, tu, tous, "👥", [all, every], TOO, {note: "As a pronoun (merci à tous), said tooss."}]
+          - [toute, determiner, tut, toute, "👨‍👩‍👧", [all, the whole], TOOT]
+          - [toutes, determiner, tut, toutes, "👭", [all, every], TOOT]
+        sentences:
+          - ["Tous mes amis sont venus.", "All my friends came.", []]
+          - ["Toute la famille était là.", "The whole family was there.", []]
+          - ["Toutes les boutiques étaient décorées.", "All the shops were decorated.", []]
+      - title: Candles everywhere
+        vocab:
+          - [partout, adverb, paʁ.tu, par-tout, "🌐", [everywhere], par-TOO]
+          - [le repas, noun, lə.ʁə.pa, le-re-pas, "🍽️", [the meal], luh ruh-PA, {g: m}]
+          - [la bougie, noun, la.bu.ʒi, la-bou-gie, "🕯️", [the candle], la boo-ZHEE, {g: f, pl: les bougies}]
+        sentences:
+          - ["Il y avait des bougies partout.", "There were candles everywhere.", []]
+          - ["Le repas a duré tout l'après-midi.", "The meal lasted all afternoon.", []]
+          - ["Merci à tous d'être venus !", "Thank you all for coming!", []]
+    third: Tell us about a celebration
+glossary:
+  - [grâce, ɡʁas, "", [grace], "grâce à = thanks to"]
+  - [afin, a.fɛ̃, "", [so as], "afin de / afin que = in order to / so that"]
+  - [ait, ɛ, avoir, [has], "que tout le monde ait (subjunctive)"]
+  - [boutiques, bu.tik, la boutique, [shops]]
+  - ["d'artifice", daʁ.ti.fis, "", [of fireworks], "le feu d'artifice = fireworks"]
+  - [feu, fø, "", [fire], "le feu d'artifice = fireworks"]
+  - [dehors, də.ɔʁ, "", [outside]]
+  - [duré, dy.ʁe, durer, [lasted]]
+  - [décore, de.kɔʁ, décorer, [decorate]]
+  - [décorées, de.kɔ.ʁe, décorer, [decorated]]
+  - [fermés, fɛʁ.me, fermer, [closed]]
+  - [neigeait, nɛ.ʒɛ, neiger, [was snowing]]
+  - [restés, ʁɛs.te, rester, [stayed]]
+  - [réunit, ʁe.y.ni, se réunir, [get together, meet], "on se réunit = we get together"]
+  - [venus, və.ny, venir, [came, come]]

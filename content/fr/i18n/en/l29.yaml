@@ -1,0 +1,139 @@
+# English overlay for level 29. Drafted by AI: not yet reviewed.
+fr.l29:
+  title: "Places I love"
+  description: "Describe places with où and dont, say what is the most beautiful, and give travel advice."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe places and moments with où"}
+    - {id: g2, review: draft_ai, text: "Join ideas with dont"}
+    - {id: g3, review: draft_ai, text: "Say what is the best or most beautiful, and give travel advice"}
+fr.l29.u1:
+  title: "The town where I was born"
+  description: "The relative pronoun où, for places and times."
+  tip: "où is used for a place (la ville où je suis né) and also for a time (le jour où on s'est rencontrés)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say where you were born or used to go"}
+    - {id: g2, review: draft_ai, text: "Describe a quiet place you know"}
+fr.l29.u1.k1: {title: "Where I was born"}
+fr.l29.u1.k2: {title: "A quiet spot"}
+fr.l29.u1.k3: {title: "Listen: where is it?"}
+fr.l29.u1.k4: {title: "Checkpoint"}
+fr.l29.u2:
+  title: "The trip I dream of"
+  description: "The relative pronoun dont."
+  tip: "dont replaces de + something: j'ai besoin de ce guide → le guide dont j'ai besoin."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you need or dream of"}
+    - {id: g2, review: draft_ai, text: "Talk about famous places"}
+fr.l29.u2.k1: {title: "What I need"}
+fr.l29.u2.k2: {title: "Famous places"}
+fr.l29.u2.k3: {title: "The trip I dream of"}
+fr.l29.u2.k4: {title: "Checkpoint"}
+fr.l29.u3:
+  title: "The most beautiful beach"
+  description: "Superlatives to describe places."
+  tip: "le / la / les plus + adjective + de: la plus belle plage de la région. l'un des plus… = one of the most…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what is the most beautiful or the oldest"}
+    - {id: g2, review: draft_ai, text: "Describe a view or a landscape"}
+fr.l29.u3.k1: {title: "Beautiful landscapes"}
+fr.l29.u3.k2: {title: "The old castle"}
+fr.l29.u3.k3: {title: "Review"}
+fr.l29.u3.k4: {title: "Checkpoint"}
+fr.l29.u4:
+  title: "Travel tips"
+  description: "Advice, borders, jet lag and getting lost."
+  tip: "il vaut mieux + infinitive = it's better to. It is softer than il faut."
+  goals:
+    - {id: g1, review: draft_ai, text: "Give travel advice"}
+    - {id: g2, review: draft_ai, text: "Tell how your stay went"}
+fr.l29.u4.k1: {title: "Better to book"}
+fr.l29.u4.k2: {title: "Lost in the old town"}
+fr.l29.u4.k3: {title: "Give travel advice"}
+fr.l29.u4.k4: {title: "Checkpoint"}
+
+fr.s.c-est-la-ville-ou-je-suis-ne: {tr: "It's the town where I was born."}
+fr.s.la-region-ou-il-habite-est-tres-belle: {tr: "The region where he lives is very beautiful."}
+fr.s.je-me-souviens-du-jour-ou-on-s-est-rencontres: {tr: "I remember the day we met."}
+fr.s.c-est-l-endroit-ou-on-venait-en-vacances: {tr: "It's the place where we used to go on holiday."}
+fr.s.je-connais-un-petit-coin-tranquille: {tr: "I know a quiet little spot."}
+fr.s.l-hotel-ou-nous-avons-dormi-etait-parfait: {tr: "The hotel where we slept was perfect."}
+fr.s.voila-le-guide-dont-j-ai-besoin: {tr: "Here's the guidebook I need."}
+fr.s.c-est-le-voyage-dont-je-reve: {tr: "It's the trip I dream of."}
+fr.s.c-est-un-ami-dont-le-frere-habite-a-lyon: {tr: "He's a friend whose brother lives in Lyon."}
+fr.s.ce-dont-j-ai-besoin-c-est-de-vacances: {tr: "What I need is a holiday."}
+fr.s.c-est-le-monument-dont-tout-le-monde-parle: {tr: "It's the monument everyone talks about."}
+fr.s.paris-est-celebre-pour-ses-monuments: {tr: "Paris is famous for its monuments."}
+fr.s.c-est-l-un-des-plus-beaux-paysages-de-france: {tr: "It's one of the most beautiful landscapes in France."}
+fr.s.c-est-la-plus-belle-plage-de-la-region: {tr: "It's the most beautiful beach in the region."}
+fr.s.le-paysage-est-magnifique: {tr: "The scenery is magnificent."}
+fr.s.c-est-le-chateau-le-plus-ancien-de-la-ville: {tr: "It's the oldest castle in the town."}
+fr.s.on-a-une-belle-vue-sur-la-mer: {tr: "We have a lovely view of the sea."}
+fr.s.c-est-le-meilleur-restaurant-du-quartier: {tr: "It's the best restaurant in the area."}
+fr.s.il-vaut-mieux-reserver-a-l-avance: {tr: "It's better to book in advance."}
+fr.s.il-faut-un-visa-pour-passer-la-frontiere: {tr: "Do you need a visa to cross the border?"}
+fr.s.il-vaut-mieux-prendre-le-train: {tr: "It's better to take the train."}
+fr.s.j-ai-du-mal-avec-le-decalage-horaire: {tr: "I'm struggling with the jet lag."}
+fr.s.on-s-est-perdus-dans-la-vieille-ville: {tr: "We got lost in the old town."}
+fr.s.mon-sejour-s-est-tres-bien-passe: {tr: "My stay went very well."}
+fr.g.relative-ou:
+  title: "Where, when: où"
+  summary: "C'est la ville où je suis né."
+  body: |
+    **où** joins a place, or a moment, to what happened there:
+
+    - *C'est la ville **où** je suis né.* — the town where
+    - *L'hôtel **où** nous avons dormi était parfait.*
+    - *Je me souviens du jour **où** on s'est rencontrés.* — the day when
+
+    In English "when" after a time word; in French **où**.
+fr.v.naitre: {gloss: ["to be born"]}
+fr.v.la-region: {gloss: ["the region", "the area"]}
+fr.v.le-jour: {gloss: ["the day"]}
+fr.v.l-endroit: {gloss: ["the place", "the spot"]}
+fr.v.tranquille: {gloss: ["quiet", "calm", "peaceful"]}
+fr.v.le-coin: {gloss: ["the corner", "the area", "the spot"]}
+fr.g.relative-dont:
+  title: "Of which, whose: dont"
+  summary: "Voilà le guide dont j'ai besoin."
+  body: |
+    **dont** replaces **de** + something, with verbs like *avoir besoin de, rêver de, parler de*:
+
+    - *J'ai besoin **de ce guide**.* → *le guide **dont** j'ai besoin*
+    - *Je rêve **de ce voyage**.* → *le voyage **dont** je rêve*
+    - *un ami **dont** le frère habite à Lyon* — whose
+
+    **ce dont** = what (of which): ***Ce dont** j'ai besoin, c'est de vacances.*
+fr.v.dont: {gloss: ["of which", "whose", "that"]}
+fr.v.le-guide: {gloss: ["the guide", "the guidebook"]}
+fr.v.rever: {gloss: ["to dream"], note: "rêver de = to dream of"}
+fr.v.ce-dont: {gloss: ["what"]}
+fr.v.celebre: {gloss: ["famous"]}
+fr.v.le-monument: {gloss: ["the monument", "the sight"]}
+fr.g.superlative-places:
+  title: "The most…, one of the most…"
+  summary: "C'est la plus belle plage de la région."
+  body: |
+    - **le / la / les plus** + adjective + **de**: *la plus belle plage **de** la région*
+    - After the noun, repeat the article: *le château **le plus ancien** de la ville*
+    - **l'un des / l'une des plus** + plural: *l'un des plus beaux paysages de France*
+    - *bon → **le meilleur***: *le meilleur restaurant du quartier*
+fr.v.l-un-des: {gloss: ["one of the"]}
+fr.v.le-paysage: {gloss: ["the landscape", "the scenery"]}
+fr.v.magnifique: {gloss: ["magnificent", "beautiful"]}
+fr.v.la-vue: {gloss: ["the view"]}
+fr.v.le-chateau: {gloss: ["the castle"]}
+fr.v.ancien: {gloss: ["old", "ancient", "former"]}
+fr.g.il-vaut-mieux:
+  title: "It's better to: il vaut mieux"
+  summary: "Il vaut mieux réserver à l'avance."
+  body: |
+    - **Il vaut mieux** + infinitive: *Il vaut mieux réserver à l'avance.* — It's better to book ahead.
+    - **Il faut** + infinitive is stronger: you must.
+    - **J'ai du mal avec** + noun = I struggle with: *J'ai du mal avec le décalage horaire.*
+    - Reflexive verbs in the past take *être*: *On **s'est perdus**.* *Mon séjour **s'est** bien **passé**.*
+fr.v.il-vaut-mieux: {gloss: ["it's better to", "you'd better"]}
+fr.v.la-frontiere: {gloss: ["the border"]}
+fr.v.le-visa: {gloss: ["the visa"]}
+fr.v.le-decalage-horaire: {gloss: ["jet lag", "the time difference"]}
+fr.v.se-perdre: {gloss: ["to get lost"]}
+fr.v.le-sejour: {gloss: ["the stay"]}

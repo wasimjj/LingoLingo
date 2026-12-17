@@ -1,0 +1,25 @@
+# Level 30: Celebrations. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.grace-a", text: "grâce à", pos: "preposition", ipa: "ɡʁa.sa", syllables: ["grâ", "ce", "à"], stress: 2, emoji: "🙏", examples: ["fr.s.grace-a-toi-la-fete-etait-parfaite"]}
+- {id: "fr.v.puisque", text: "puisque", pos: "conjunction", ipa: "pɥis.kə", syllables: ["puis", "que"], stress: 0, emoji: "➡️", examples: ["fr.s.puisque-tu-es-la-aide-moi"]}
+- {id: "fr.v.la-fete", text: "la fête", pos: "noun", gender: "f", plural: "les fêtes", ipa: "la.fɛt", syllables: ["la", "fête"], stress: 1, emoji: "🎉", examples: ["fr.s.grace-a-toi-la-fete-etait-parfaite"]}
+- {id: "fr.v.la-tradition", text: "la tradition", pos: "noun", gender: "f", plural: "les traditions", ipa: "la.tʁa.di.sjɔ̃", syllables: ["la", "tra", "di", "tion"], stress: 3, emoji: "🎎", examples: ["fr.s.c-est-une-tradition-dans-ma-famille"]}
+- {id: "fr.v.feter", text: "fêter", pos: "verb", ipa: "fɛ.te", syllables: ["fê", "ter"], stress: 1, emoji: "🥳", examples: ["fr.s.grace-a-toi-la-fete-etait-parfaite"]}
+- {id: "fr.v.noel", text: "Noël", pos: "noun", gender: "m", ipa: "nɔ.ɛl", syllables: ["no", "ël"], stress: 1, emoji: "🎄", examples: ["fr.s.a-noel-on-mange-en-famille"]}
+- {id: "fr.v.donc", text: "donc", pos: "conjunction", ipa: "dɔ̃k", syllables: ["donc"], stress: 0, emoji: "∴", examples: ["fr.s.c-est-un-jour-ferie-donc-les-magasins-sont-fermes"]}
+- {id: "fr.v.c-est-pourquoi", text: "c'est pourquoi", pos: "expression", ipa: "sɛ.puʁ.kwa", syllables: ["c'est", "pour", "quoi"], stress: 2, emoji: "👉", examples: ["fr.s.il-neigeait-c-est-pourquoi-on-est-restes-a-la-maison"]}
+- {id: "fr.v.le-jour-ferie", text: "le jour férié", pos: "noun", gender: "m", plural: "les jours fériés", ipa: "lə.ʒuʁ.fe.ʁje", syllables: ["le", "jour", "fé", "rié"], stress: 3, emoji: "📅", examples: ["fr.s.c-est-un-jour-ferie-donc-les-magasins-sont-fermes"]}
+- {id: "fr.v.le-feu-d-artifice", text: "le feu d'artifice", pos: "noun", gender: "m", ipa: "lə.fø.daʁ.ti.fis", syllables: ["le", "feu", "d'ar", "ti", "fice"], stress: 4, emoji: "🎆", examples: ["fr.s.on-regarde-le-feu-d-artifice-le-soir"]}
+- {id: "fr.v.national", text: "national", pos: "adjective", ipa: "na.sjɔ.nal", syllables: ["na", "tio", "nal"], stress: 2, emoji: "🇫🇷", feminine: "nationale", feminine_ipa: "na.sjɔ.nal", examples: ["fr.s.le-quatorze-juillet-c-est-la-fete-nationale"]}
+- {id: "fr.v.le-defile", text: "le défilé", pos: "noun", gender: "m", ipa: "lə.de.fi.le", syllables: ["le", "dé", "fi", "lé"], stress: 3, emoji: "🎺", examples: ["fr.s.il-y-a-un-grand-defile-a-paris"]}
+- {id: "fr.v.afin-de", text: "afin de", pos: "preposition", ipa: "a.fɛ̃.də", syllables: ["a", "fin", "de"], stress: 1, emoji: "🎯", examples: ["fr.s.on-se-reunit-afin-de-feter-la-nouvelle-annee"]}
+- {id: "fr.v.decorer", text: "décorer", pos: "verb", ipa: "de.kɔ.ʁe", syllables: ["dé", "co", "rer"], stress: 2, emoji: "🎀", examples: ["fr.s.on-decore-le-sapin-ensemble"]}
+- {id: "fr.v.le-sapin", text: "le sapin", pos: "noun", gender: "m", ipa: "lə.sa.pɛ̃", syllables: ["le", "sa", "pin"], stress: 2, emoji: "🎄", examples: ["fr.s.on-decore-le-sapin-ensemble"]}
+- {id: "fr.v.afin-que", text: "afin que", pos: "conjunction", ipa: "a.fɛ̃.kə", syllables: ["a", "fin", "que"], stress: 1, emoji: "🎯", examples: ["fr.s.j-ai-pris-des-photos-afin-que-tout-le-monde-ait-un-souvenir"]}
+- {id: "fr.v.le-souvenir", text: "le souvenir", pos: "noun", gender: "m", plural: "les souvenirs", ipa: "lə.su.və.niʁ", syllables: ["le", "sou", "ve", "nir"], stress: 3, emoji: "📸", examples: ["fr.s.j-ai-pris-des-photos-afin-que-tout-le-monde-ait-un-souvenir"]}
+- {id: "fr.v.offrir", text: "offrir", pos: "verb", ipa: "ɔ.fʁiʁ", syllables: ["o", "ffrir"], stress: 1, emoji: "🎁", examples: ["fr.s.qu-est-ce-que-tu-vas-lui-offrir"]}
+- {id: "fr.v.tous", text: "tous", pos: "determiner", ipa: "tu", syllables: ["tous"], stress: 0, emoji: "👥", examples: ["fr.s.tous-mes-amis-sont-venus"]}
+- {id: "fr.v.toute", text: "toute", pos: "determiner", ipa: "tut", syllables: ["toute"], stress: 0, emoji: "👨‍👩‍👧", examples: ["fr.s.toute-la-famille-etait-la"]}
+- {id: "fr.v.toutes", text: "toutes", pos: "determiner", ipa: "tut", syllables: ["toutes"], stress: 0, emoji: "👭", examples: ["fr.s.toutes-les-boutiques-etaient-decorees"]}
+- {id: "fr.v.partout", text: "partout", pos: "adverb", ipa: "paʁ.tu", syllables: ["par", "tout"], stress: 1, emoji: "🌐", examples: ["fr.s.il-y-avait-des-bougies-partout"]}
+- {id: "fr.v.le-repas", text: "le repas", pos: "noun", gender: "m", ipa: "lə.ʁə.pa", syllables: ["le", "re", "pas"], stress: 2, emoji: "🍽️", examples: ["fr.s.le-repas-a-dure-tout-l-apres-midi"]}
+- {id: "fr.v.la-bougie", text: "la bougie", pos: "noun", gender: "f", plural: "les bougies", ipa: "la.bu.ʒi", syllables: ["la", "bou", "gie"], stress: 2, emoji: "🕯️", examples: ["fr.s.il-y-avait-des-bougies-partout"]}
