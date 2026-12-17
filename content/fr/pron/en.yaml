@@ -1347,6 +1347,58 @@ entries:
   fr.v.pas-du-tout: {respelling: pa dew TOO}
   fr.v.la-critique: {respelling: la kree-TEEK}
   # end l38
+  # gen l39
+  fr.v.cependant: {respelling: suh-pahn-DAHN}
+  fr.v.en-revanche: {respelling: ahn ruh-VAHNSH}
+  fr.v.par-consequent: {respelling: par kohn-say-KAHN}
+  fr.v.d-ailleurs: {respelling: da-YUHR}
+  fr.v.neanmoins: {respelling: nay-ahn-MWAN}
+  fr.v.en-effet: {respelling: ahn-nay-FEH}
+  fr.v.l-augmentation: {respelling: log-mahn-ta-SYOHN}
+  fr.v.la-baisse: {respelling: la BESS}
+  fr.v.la-fermeture: {respelling: la fair-muh-TEWR}
+  fr.v.l-ouverture: {respelling: loo-vair-TEWR}
+  fr.v.l-arrivee: {respelling: la-ree-VAY}
+  fr.v.la-construction: {respelling: la kohns-trewk-SYOHN}
+  fr.v.le-boulot: {respelling: luh boo-LOH}
+  fr.v.bosser: {respelling: bo-SAY}
+  fr.v.le-mec: {respelling: luh MEK}
+  fr.v.la-bagnole: {respelling: la ba-NYOL}
+  fr.v.le-fric: {respelling: luh FREEK}
+  fr.v.creve: {respelling: kruh-VAY}
+  fr.v.reconnaissant: {respelling: ruh-ko-neh-SAHN}
+  fr.v.se-permettre: {respelling: suh pair-METR}
+  fr.v.l-attente: {respelling: la-TAHNT}
+  fr.v.la-reclamation: {respelling: la ray-kla-ma-SYOHN}
+  fr.v.suite-a: {respelling: swee-TA}
+  fr.v.concerner: {respelling: kohn-sair-NAY}
+  # end l39
+  # gen l40
+  fr.v.evident: {respelling: ay-vee-DAHN}
+  fr.v.il-est-clair-que: {respelling: ee-leh klair KUH}
+  fr.v.la-situation: {respelling: la see-twa-SYOHN}
+  fr.v.agir: {respelling: a-ZHEER}
+  fr.v.convaincu: {respelling: kohn-van-KEW}
+  fr.v.complique: {respelling: kohn-plee-KAY}
+  fr.v.assurer: {respelling: a-sew-RAY}
+  fr.v.l-argument: {respelling: lar-gew-MAHN}
+  fr.v.convaincre: {respelling: kohn-VANKR}
+  fr.v.reconnaitre: {respelling: ruh-ko-NETR}
+  fr.v.l-exemple: {respelling: leg-ZAHNPL}
+  fr.v.prouver: {respelling: proo-VAY}
+  fr.v.tout-d-abord: {respelling: too da-BOR}
+  fr.v.en-outre: {respelling: ahn NOOTR}
+  fr.v.en-conclusion: {respelling: ahn kohn-klew-ZYOHN}
+  fr.v.le-point-de-vue: {respelling: luh pwan duh VEW}
+  fr.v.en-somme: {respelling: ahn SOM}
+  fr.v.nuancer: {respelling: nwahn-SAY}
+  fr.v.se-debrouiller: {respelling: suh day-broo-YAY}
+  fr.v.capable: {respelling: ka-PABL}
+  fr.v.l-impression: {respelling: lan-preh-SYOHN}
+  fr.v.depuis-que: {respelling: duh-pwee KUH}
+  fr.v.le-defi: {respelling: luh day-FEE}
+  fr.v.la-suite: {respelling: la SWEET}
+  # end l40
 
 sounds:
   - id: nasal-an

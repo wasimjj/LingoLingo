@@ -1,0 +1,25 @@
+# Level 40: Making your case. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.evident", text: "évident", pos: "adjective", ipa: "e.vi.dɑ̃", syllables: ["é", "vi", "dent"], stress: 2, emoji: "💡", feminine: "évidente", feminine_ipa: "e.vi.dɑ̃t", examples: ["fr.s.il-est-evident-que-la-situation-a-change"]}
+- {id: "fr.v.il-est-clair-que", text: "il est clair que", pos: "expression", ipa: "i.lɛ.klɛʁ.kə", syllables: ["i", "lest", "clair", "que"], stress: 2, emoji: "🔦", examples: ["fr.s.il-est-clair-qu-il-faut-agir"]}
+- {id: "fr.v.la-situation", text: "la situation", pos: "noun", gender: "f", ipa: "la.si.tɥa.sjɔ̃", syllables: ["la", "si", "tua", "tion"], stress: 3, emoji: "🧭", examples: ["fr.s.il-est-evident-que-la-situation-a-change"]}
+- {id: "fr.v.agir", text: "agir", pos: "verb", ipa: "a.ʒiʁ", syllables: ["a", "gir"], stress: 1, emoji: "🏃", examples: ["fr.s.il-est-clair-qu-il-faut-agir"]}
+- {id: "fr.v.convaincu", text: "convaincu", pos: "adjective", ipa: "kɔ̃.vɛ̃.ky", syllables: ["con", "vain", "cu"], stress: 2, emoji: "💪", feminine: "convaincue", feminine_ipa: "kɔ̃.vɛ̃.ky", examples: ["fr.s.je-suis-convaincu-qu-on-peut-reussir"]}
+- {id: "fr.v.complique", text: "compliqué", pos: "adjective", ipa: "kɔ̃.pli.ke", syllables: ["com", "pli", "qué"], stress: 2, emoji: "🧶", feminine: "compliquée", feminine_ipa: "kɔ̃.pli.ke", examples: ["fr.s.la-situation-est-plus-compliquee-qu-on-le-pense"]}
+- {id: "fr.v.assurer", text: "assurer", pos: "verb", ipa: "a.sy.ʁe", syllables: ["a", "ssu", "rer"], stress: 2, emoji: "🤞", examples: ["fr.s.je-vous-assure-que-c-est-vrai"]}
+- {id: "fr.v.l-argument", text: "l'argument", pos: "noun", gender: "m", plural: "les arguments", ipa: "laʁ.ɡy.mɑ̃", syllables: ["l'ar", "gu", "ment"], stress: 2, emoji: "🗣️", examples: ["fr.s.ton-argument-ne-me-convainc-pas"]}
+- {id: "fr.v.convaincre", text: "convaincre", pos: "verb", ipa: "kɔ̃.vɛ̃kʁ", syllables: ["con", "vaincre"], stress: 1, emoji: "🎯", examples: ["fr.s.je-suis-convaincu-qu-on-peut-reussir"]}
+- {id: "fr.v.reconnaitre", text: "reconnaître", pos: "verb", ipa: "ʁə.kɔ.nɛtʁ", syllables: ["re", "co", "nnaître"], stress: 2, emoji: "🙆", examples: ["fr.s.il-faut-bien-reconnaitre-que-tu-as-raison"]}
+- {id: "fr.v.l-exemple", text: "l'exemple", pos: "noun", gender: "m", ipa: "lɛɡ.zɑ̃pl", syllables: ["l'e", "xemple"], stress: 1, emoji: "📌", examples: ["fr.s.prenons-un-exemple"]}
+- {id: "fr.v.prouver", text: "prouver", pos: "verb", ipa: "pʁu.ve", syllables: ["prou", "ver"], stress: 1, emoji: "🔬", examples: ["fr.s.ca-prouve-que-j-avais-raison"]}
+- {id: "fr.v.tout-d-abord", text: "tout d'abord", pos: "adverb", ipa: "tu.da.bɔʁ", syllables: ["tout", "d'a", "bord"], stress: 2, emoji: "1️⃣", examples: ["fr.s.tout-d-abord-je-voudrais-vous-remercier"]}
+- {id: "fr.v.en-outre", text: "en outre", pos: "adverb", ipa: "ɑ̃.nutʁ", syllables: ["en", "noutre"], stress: 1, emoji: "➕", examples: ["fr.s.en-outre-le-projet-coute-moins-cher"]}
+- {id: "fr.v.en-conclusion", text: "en conclusion", pos: "adverb", ipa: "ɑ̃.kɔ̃.kly.zjɔ̃", syllables: ["en", "con", "clu", "sion"], stress: 3, emoji: "🏁", examples: ["fr.s.en-conclusion-je-suis-pour"]}
+- {id: "fr.v.le-point-de-vue", text: "le point de vue", pos: "noun", gender: "m", ipa: "lə.pwɛ̃.də.vy", syllables: ["le", "point", "de", "vue"], stress: 3, emoji: "👓", examples: ["fr.s.je-partage-ton-point-de-vue"]}
+- {id: "fr.v.en-somme", text: "en somme", pos: "adverb", ipa: "ɑ̃.sɔm", syllables: ["en", "somme"], stress: 1, emoji: "🧾", examples: ["fr.s.en-somme-tout-le-monde-est-d-accord"]}
+- {id: "fr.v.nuancer", text: "nuancer", pos: "verb", ipa: "nɥɑ̃.se", syllables: ["nuan", "cer"], stress: 1, emoji: "🎚️", examples: ["fr.s.je-voudrais-nuancer-ce-que-tu-dis"]}
+- {id: "fr.v.se-debrouiller", text: "se débrouiller", pos: "verb", ipa: "sə.de.bʁu.je", syllables: ["se", "dé", "brou", "iller"], stress: 3, emoji: "🛠️", examples: ["fr.s.je-me-debrouille-bien-en-francais-maintenant"]}
+- {id: "fr.v.capable", text: "capable", pos: "adjective", ipa: "ka.pabl", syllables: ["ca", "pable"], stress: 1, emoji: "💪", examples: ["fr.s.je-me-sens-capable-de-tenir-une-conversation"]}
+- {id: "fr.v.l-impression", text: "l'impression", pos: "noun", gender: "f", ipa: "lɛ̃.pʁɛ.sjɔ̃", syllables: ["l'im", "pre", "ssion"], stress: 2, emoji: "💭", examples: ["fr.s.j-ai-l-impression-d-avoir-beaucoup-progresse"]}
+- {id: "fr.v.depuis-que", text: "depuis que", pos: "conjunction", ipa: "də.pɥi.kə", syllables: ["de", "puis", "que"], stress: 2, emoji: "⏳", examples: ["fr.s.depuis-que-j-apprends-le-francais-je-comprends-mieux-les-films"]}
+- {id: "fr.v.le-defi", text: "le défi", pos: "noun", gender: "m", ipa: "lə.de.fi", syllables: ["le", "dé", "fi"], stress: 2, emoji: "🧗", examples: ["fr.s.c-etait-un-vrai-defi-et-je-suis-fier-de-moi"]}
+- {id: "fr.v.la-suite", text: "la suite", pos: "noun", gender: "f", ipa: "la.sɥit", syllables: ["la", "suite"], stress: 1, emoji: "⏭️", examples: ["fr.s.et-maintenant-la-suite"]}

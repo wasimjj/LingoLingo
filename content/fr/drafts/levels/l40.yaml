@@ -1,0 +1,169 @@
+# Level 40 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 40
+cefr: B2.2
+stage: 4
+title: Making your case
+description: Say how sure you are, persuade, build an argument from start to finish, and look back on your French.
+goals:
+  - Choose the indicative or the subjunctive by how sure you are
+  - Persuade someone with arguments and examples
+  - Build an argument from introduction to conclusion
+units:
+  - title: It's clear that…
+    description: Certainty takes the indicative, possibility the subjunctive.
+    tip: 'Il est évident / clair que + indicative (sure). Il est possible que + subjunctive (not sure).'
+    goals: [Say how sure you are, Say that we must act]
+    grammar:
+      id: fr.g.certainty-mood
+      title: "Sure or not: indicative or subjunctive"
+      summary: Il est évident que la situation a changé. Il est possible que la réunion soit annulée.
+      body: |
+        | Sure → indicative | Not sure → subjunctive |
+        |---|---|
+        | **il est évident que** … | **il est possible que** … |
+        | **il est clair que** … | **il se peut que** … |
+        | **je suis convaincu que** … | **je doute que** … |
+
+        *Il est clair qu'il **faut** agir.* / *Il est possible que la réunion **soit** annulée.*
+    lessons:
+      - title: It's obvious
+        vocab:
+          - [évident, adjective, e.vi.dɑ̃, é-vi-dent, "💡", [obvious, clear], ay-vee-DAHN, {fem: évidente, fem_ipa: e.vi.dɑ̃t}]
+          - [il est clair que, expression, i.lɛ.klɛʁ.kə, i-lest-clair-que, "🔦", ["it's clear that"], ee-leh klair KUH, {stress: 2, ex: il est clair}]
+          - [la situation, noun, la.si.tɥa.sjɔ̃, la-si-tua-tion, "🧭", [the situation], la see-twa-SYOHN, {g: f}]
+        sentences:
+          - ["Il est évident que la situation a changé.", "It's obvious the situation has changed.", []]
+          - ["Il est clair qu'il faut agir.", "It's clear we have to act.", []]
+          - ["Il est possible que la réunion soit annulée.", "The meeting may be cancelled.", []]
+      - title: We must act
+        vocab:
+          - [agir, verb, a.ʒiʁ, a-gir, "🏃", [to act, to take action], a-ZHEER]
+          - [convaincu, adjective, kɔ̃.vɛ̃.ky, con-vain-cu, "💪", [convinced], kohn-van-KEW, {fem: convaincue, fem_ipa: kɔ̃.vɛ̃.ky}]
+          - [compliqué, adjective, kɔ̃.pli.ke, com-pli-qué, "🧶", [complicated], kohn-plee-KAY, {fem: compliquée, fem_ipa: kɔ̃.pli.ke}]
+        sentences:
+          - ["Je suis convaincu qu'on peut réussir.", "I'm convinced we can succeed.", [], ["Je suis convaincue qu'on peut réussir."]]
+          - ["Il faut agir maintenant.", "We have to act now.", []]
+          - ["La situation est plus compliquée qu'on le pense.", "The situation is more complicated than people think.", []]
+    third: "Listen: how sure are they?"
+  - title: I assure you
+    description: Persuading with arguments and examples.
+    tip: 'Je vous assure que… = I assure you that… Il faut bien reconnaître que… = You have to admit that…'
+    goals: [Defend your point of view, Give an example as proof]
+    grammar:
+      id: fr.g.persuading
+      title: "Persuading"
+      summary: Je vous assure que c'est vrai. Il faut bien reconnaître que tu as raison.
+      body: |
+        - **Je vous assure que** … — I assure you that…
+        - **Il faut bien reconnaître que** … — You have to admit that…
+        - **Prenons un exemple.** — Let's take an example.
+        - **Ça prouve que** … — That proves that…
+        - *Ton argument **ne me convainc pas**.* — Your argument doesn't convince me.
+    lessons:
+      - title: Convince me
+        vocab:
+          - [assurer, verb, a.sy.ʁe, a-ssu-rer, "🤞", [to assure, to insure], a-sew-RAY]
+          - [l'argument, noun, laʁ.ɡy.mɑ̃, l'ar-gu-ment, "🗣️", [the argument, the point], lar-gew-MAHN, {g: m, pl: les arguments}]
+          - [convaincre, verb, kɔ̃.vɛ̃kʁ, con-vaincre, "🎯", [to convince, to persuade], kohn-VANKR]
+        sentences:
+          - ["Je vous assure que c'est vrai.", "I assure you it's true.", []]
+          - ["Ton argument ne me convainc pas.", "Your argument doesn't convince me.", []]
+          - ["Il a réussi à me convaincre.", "He managed to convince me.", []]
+      - title: For example
+        vocab:
+          - [reconnaître, verb, ʁə.kɔ.nɛtʁ, re-co-nnaître, "🙆", [to admit, to recognise], ruh-ko-NETR]
+          - [l'exemple, noun, lɛɡ.zɑ̃pl, l'e-xemple, "📌", [the example], leg-ZAHNPL, {g: m}]
+          - [prouver, verb, pʁu.ve, prou-ver, "🔬", [to prove], proo-VAY]
+        sentences:
+          - ["Il faut bien reconnaître que tu as raison.", "You have to admit you're right.", []]
+          - ["Prenons un exemple.", "Let's take an example.", []]
+          - ["Ça prouve que j'avais raison.", "That proves I was right.", []]
+    third: Persuade me
+  - title: First of all…
+    description: Building an argument from start to finish.
+    tip: 'Tout d''abord → de plus / en outre → en conclusion / en somme.'
+    goals: [Organise an argument, Agree in part and add nuance]
+    grammar:
+      id: fr.g.structuring-argument
+      title: "Building an argument"
+      summary: Tout d'abord… En outre… En conclusion…
+      body: |
+        | | |
+        |---|---|
+        | **Tout d'abord**, … | First of all |
+        | **De plus / En outre**, … | Moreover, furthermore |
+        | **En somme / En conclusion**, … | In short / In conclusion |
+        | **Je partage ton point de vue.** | I share your view. |
+        | **Je voudrais nuancer** … | I'd like to qualify… |
+    lessons:
+      - title: In conclusion
+        vocab:
+          - [tout d'abord, adverb, tu.da.bɔʁ, tout-d'a-bord, "1️⃣", [first of all], too da-BOR]
+          - [en outre, adverb, ɑ̃.nutʁ, en-noutre, "➕", [furthermore, moreover], ahn NOOTR]
+          - [en conclusion, adverb, ɑ̃.kɔ̃.kly.zjɔ̃, en-con-clu-sion, "🏁", [in conclusion], ahn kohn-klew-ZYOHN]
+        sentences:
+          - ["Tout d'abord, je voudrais vous remercier.", "First of all, I would like to thank you.", []]
+          - ["En outre, le projet coûte moins cher.", "Furthermore, the project costs less.", []]
+          - ["En conclusion, je suis pour.", "In conclusion, I'm in favour.", []]
+      - title: My point of view
+        vocab:
+          - [le point de vue, noun, lə.pwɛ̃.də.vy, le-point-de-vue, "👓", [the point of view, the view], luh pwan duh VEW, {g: m}]
+          - [en somme, adverb, ɑ̃.sɔm, en-somme, "🧾", [in short, all in all], ahn SOM]
+          - [nuancer, verb, nɥɑ̃.se, nuan-cer, "🎚️", [to qualify, to add nuance to], nwahn-SAY]
+        sentences:
+          - ["Je partage ton point de vue.", "I share your point of view.", []]
+          - ["En somme, tout le monde est d'accord.", "In short, everyone agrees.", []]
+          - ["Je voudrais nuancer ce que tu dis.", "I'd like to add some nuance to what you're saying.", []]
+    third: Review
+  - title: My French story
+    description: Looking back on your learning.
+    tip: 'Depuis que + present = since (and still now): Depuis que j''apprends le français, je comprends mieux.'
+    goals: [Say how well you manage in French now, Say what comes next for you]
+    grammar:
+      id: fr.g.my-french-story
+      title: "Looking back on your French"
+      summary: Je me débrouille bien. Depuis que j'apprends le français…
+      body: |
+        - **Je me débrouille** (bien) en français. — I get by (well) in French.
+        - **Je me sens capable de** + infinitive. — I feel able to…
+        - **J'ai l'impression de / que** … — I feel that…
+        - **Depuis que** + present: *Depuis que j'apprends le français, je comprends mieux les films.*
+
+        Félicitations: you have reached B2!
+    lessons:
+      - title: I get by
+        vocab:
+          - [se débrouiller, verb, sə.de.bʁu.je, se-dé-brou-iller, "🛠️", [to manage, to get by], suh day-broo-YAY, {ex: débrouille}]
+          - [capable, adjective, ka.pabl, ca-pable, "💪", [able, capable], ka-PABL]
+          - [l'impression, noun, lɛ̃.pʁɛ.sjɔ̃, l'im-pre-ssion, "💭", [the feeling, the impression], lan-preh-SYOHN, {g: f}]
+        sentences:
+          - ["Je me débrouille bien en français maintenant.", "I get by well in French now.", []]
+          - ["Je me sens capable de tenir une conversation.", "I feel able to hold a conversation.", []]
+          - ["J'ai l'impression d'avoir beaucoup progressé.", "I feel I've made a lot of progress.", []]
+      - title: What comes next
+        vocab:
+          - [depuis que, conjunction, də.pɥi.kə, de-puis-que, "⏳", [since, ever since], duh-pwee KUH]
+          - [le défi, noun, lə.de.fi, le-dé-fi, "🧗", [the challenge], luh day-FEE, {g: m}]
+          - [la suite, noun, la.sɥit, la-suite, "⏭️", [what comes next, the rest, the sequel], la SWEET, {g: f}]
+        sentences:
+          - ["Depuis que j'apprends le français, je comprends mieux les films.", "Since I started learning French, I understand films better.", []]
+          - ["C'était un vrai défi, et je suis fier de moi.", "It was a real challenge, and I'm proud of myself.", [], ["C'était un vrai défi, et je suis fière de moi."]]
+          - ["Et maintenant, la suite !", "And now, what comes next!", ["And now, on to the next part!"]]
+    third: Your French story
+glossary:
+  - [prenons, pʁə.nɔ̃, prendre, ["let's take"]]
+  - [assure, a.syʁ, assurer, [assure]]
+  - [changé, ʃɑ̃.ʒe, changer, [changed]]
+  - [clair, klɛʁ, "", [clear, light]]
+  - [conclusion, kɔ̃.kly.zjɔ̃, "", [conclusion], "en conclusion = in conclusion"]
+  - [convainc, kɔ̃.vɛ̃, convaincre, [convinces]]
+  - ["d'avoir", da.vwaʁ, de + avoir, [to have, of having]]
+  - [débrouille, de.bʁuj, se débrouiller, [get by, manage], "je me débrouille = I get by"]
+  - [outre, utʁ, "", [besides], "en outre = furthermore"]
+  - [partage, paʁ.taʒ, partager, [share]]
+  - [progressé, pʁɔ.ɡʁɛ.se, progresser, [improved, made progress]]
+  - [prouve, pʁuv, prouver, [proves]]
+  - [réussi, ʁe.y.si, réussir, [managed, succeeded]]
+  - [somme, sɔm, "", [sum, amount], "en somme = in short"]
+  - [tenir, tə.niʁ, "", [to hold, to keep]]
+  - [remercier, ʁə.mɛʁ.sje, "", [to thank]]

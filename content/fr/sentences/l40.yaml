@@ -1,0 +1,25 @@
+# Level 40: Making your case. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.il-est-evident-que-la-situation-a-change", text: "Il est évident que la situation a changé."}
+- {id: "fr.s.il-est-clair-qu-il-faut-agir", text: "Il est clair qu'il faut agir."}
+- {id: "fr.s.il-est-possible-que-la-reunion-soit-annulee", text: "Il est possible que la réunion soit annulée."}
+- {id: "fr.s.je-suis-convaincu-qu-on-peut-reussir", text: "Je suis convaincu qu'on peut réussir.", alt: ["Je suis convaincue qu'on peut réussir."]}
+- {id: "fr.s.il-faut-agir-maintenant", text: "Il faut agir maintenant."}
+- {id: "fr.s.la-situation-est-plus-compliquee-qu-on-le-pense", text: "La situation est plus compliquée qu'on le pense."}
+- {id: "fr.s.je-vous-assure-que-c-est-vrai", text: "Je vous assure que c'est vrai."}
+- {id: "fr.s.ton-argument-ne-me-convainc-pas", text: "Ton argument ne me convainc pas."}
+- {id: "fr.s.il-a-reussi-a-me-convaincre", text: "Il a réussi à me convaincre."}
+- {id: "fr.s.il-faut-bien-reconnaitre-que-tu-as-raison", text: "Il faut bien reconnaître que tu as raison."}
+- {id: "fr.s.prenons-un-exemple", text: "Prenons un exemple."}
+- {id: "fr.s.ca-prouve-que-j-avais-raison", text: "Ça prouve que j'avais raison."}
+- {id: "fr.s.tout-d-abord-je-voudrais-vous-remercier", text: "Tout d'abord, je voudrais vous remercier."}
+- {id: "fr.s.en-outre-le-projet-coute-moins-cher", text: "En outre, le projet coûte moins cher."}
+- {id: "fr.s.en-conclusion-je-suis-pour", text: "En conclusion, je suis pour."}
+- {id: "fr.s.je-partage-ton-point-de-vue", text: "Je partage ton point de vue."}
+- {id: "fr.s.en-somme-tout-le-monde-est-d-accord", text: "En somme, tout le monde est d'accord."}
+- {id: "fr.s.je-voudrais-nuancer-ce-que-tu-dis", text: "Je voudrais nuancer ce que tu dis."}
+- {id: "fr.s.je-me-debrouille-bien-en-francais-maintenant", text: "Je me débrouille bien en français maintenant."}
+- {id: "fr.s.je-me-sens-capable-de-tenir-une-conversation", text: "Je me sens capable de tenir une conversation."}
+- {id: "fr.s.j-ai-l-impression-d-avoir-beaucoup-progresse", text: "J'ai l'impression d'avoir beaucoup progressé."}
+- {id: "fr.s.depuis-que-j-apprends-le-francais-je-comprends-mieux-les-films", text: "Depuis que j'apprends le français, je comprends mieux les films."}
+- {id: "fr.s.c-etait-un-vrai-defi-et-je-suis-fier-de-moi", text: "C'était un vrai défi, et je suis fier de moi.", alt: ["C'était un vrai défi, et je suis fière de moi."]}
+- {id: "fr.s.et-maintenant-la-suite", text: "Et maintenant, la suite !"}

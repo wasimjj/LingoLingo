@@ -336,7 +336,8 @@ def test_real_course_unit_facts_and_cefr_coverage():
     assert rep.errors == []
     fr = next(c for c in loaded if c.id == "fr")
     assert {lv["ordinal"]: fr.level_coverage(lv) for lv in fr.levels} == {
-        1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"], 6: ["A1", "A2"], 7: ["A2"], 8: ["A1", "A2"], 9: ["A2"], 10: ["A2"], 11: ["A2"], 12: ["A2"], 13: ["A2"], 14: ["A2"], 15: ["B1"], 16: ["B1"], 17: ["B1"], 18: ["B1"], 19: ["B1"], 20: ["B1"]}
+        1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"], 6: ["A1", "A2"], 7: ["A2"], 8: ["A1", "A2"], 9: ["A2"], 10: ["A2"], 11: ["A2"], 12: ["A2"], 13: ["A2"], 14: ["A2"], 15: ["B1"], 16: ["B1"], 17: ["B1"], 18: ["B1"], 19: ["B1"], 20: ["B1"],
+        **{n: ["B1"] for n in range(21, 31)}, **{n: ["B2"] for n in range(31, 41)}}
     assert not [w for w in rep.warnings if "does not match the grammar" in w]  # after the level 2 fix (Q3)
     lvl2 = next(lv for lv in fr.levels if lv["ordinal"] == 2)
     assert lvl2["id"] == "fr.l02" and lvl2["cefr"] == "A1.1" and len(lvl2["units"]) == 4

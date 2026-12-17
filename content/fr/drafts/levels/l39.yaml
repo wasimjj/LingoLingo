@@ -1,0 +1,177 @@
+# Level 39 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 39
+cefr: B2.2
+stage: 4
+title: Formal and informal
+description: Link ideas like a written text, turn verbs into nouns, recognise everyday slang and write formal requests.
+goals:
+  - Link ideas with formal connectors (cependant, en revanche, par conséquent)
+  - Turn actions into nouns, as news and reports do
+  - Recognise informal words and write a formal request or complaint
+units:
+  - title: However…
+    description: Formal connectors.
+    tip: 'Spoken: mais, alors, donc. Written: cependant, en revanche, par conséquent, néanmoins.'
+    goals: [Contrast two facts in writing, Give a consequence in writing]
+    grammar:
+      id: fr.g.formal-connectors
+      title: "Linking words for writing"
+      summary: Cependant… En revanche… Par conséquent…
+      body: |
+        | Spoken | Written | |
+        |---|---|---|
+        | mais | **cependant, néanmoins** | however, nevertheless |
+        | par contre | **en revanche** | on the other hand |
+        | donc, alors | **par conséquent** | consequently |
+        | et puis | **d'ailleurs** | besides |
+        | oui, c'est vrai | **en effet** | indeed |
+    lessons:
+      - title: On the other hand
+        vocab:
+          - [cependant, adverb, sə.pɑ̃.dɑ̃, ce-pen-dant, "↩️", [however], suh-pahn-DAHN]
+          - [en revanche, expression, ɑ̃.ʁə.vɑ̃ʃ, en-re-vanche, "⚖️", [on the other hand, however], ahn ruh-VAHNSH]
+          - [par conséquent, expression, paʁ.kɔ̃.se.kɑ̃, par-con-sé-quent, "➡️", [consequently, as a result], par kohn-say-KAHN]
+        sentences:
+          - ["Le projet est intéressant. Cependant, il coûte trop cher.", "The project is interesting. However, it costs too much.", []]
+          - ["Le nord est pluvieux. En revanche, le sud est ensoleillé.", "The north is rainy. The south, on the other hand, is sunny.", []]
+          - ["Le train est annulé. Par conséquent, la réunion est reportée.", "The train is cancelled. Consequently, the meeting is postponed.", []]
+      - title: Indeed
+        vocab:
+          - [d'ailleurs, adverb, da.jœʁ, d'a-illeurs, "➕", [besides, moreover, by the way], da-YUHR]
+          - [néanmoins, adverb, ne.ɑ̃.mwɛ̃, né-an-moins, "🤨", [nevertheless, even so], nay-ahn-MWAN]
+          - [en effet, expression, ɑ̃.ne.fɛ, en-ne-ffet, "✔️", [indeed, in fact], ahn-nay-FEH]
+        sentences:
+          - ["D'ailleurs, je ne suis pas le seul à le penser.", "Besides, I'm not the only one who thinks so.", []]
+          - ["C'est difficile, néanmoins c'est possible.", "It's difficult, but it's possible nevertheless.", []]
+          - ["En effet, les chiffres sont bons.", "Indeed, the figures are good.", []]
+    third: "Listen: the report"
+  - title: The rise in prices
+    description: Nouns from verbs, as in the news.
+    tip: 'augmenter → l''augmentation, fermer → la fermeture, arriver → l''arrivée. Most -tion nouns are feminine.'
+    goals: [Understand headlines with nouns, Say what is planned or has happened in a news style]
+    grammar:
+      id: fr.g.nominalisation
+      title: "Turning verbs into nouns"
+      summary: L'augmentation des prix… La fermeture de l'usine…
+      body: |
+        News and reports often use a **noun** instead of a verb:
+
+        | verb | noun |
+        |---|---|
+        | augmenter | **l'augmentation** (f) |
+        | baisser | **la baisse** |
+        | fermer / ouvrir | **la fermeture / l'ouverture** |
+        | arriver | **l'arrivée** |
+        | construire | **la construction** |
+
+        *Les prix augmentent.* → ***L'augmentation** des prix.*
+    lessons:
+      - title: The closure
+        vocab:
+          - [l'augmentation, noun, loɡ.mɑ̃.ta.sjɔ̃, l'aug-men-ta-tion, "📈", [the rise, the increase], log-mahn-ta-SYOHN, {g: f}]
+          - [la baisse, noun, la.bɛs, la-baisse, "📉", [the fall, the drop], la BESS, {g: f}]
+          - [la fermeture, noun, la.fɛʁ.mə.tyʁ, la-fer-me-ture, "🔒", [the closure, the closing], la fair-muh-TEWR, {g: f}]
+        sentences:
+          - ["L'augmentation des prix inquiète les gens.", "The rise in prices worries people.", []]
+          - ["On annonce la fermeture de l'usine.", "The closure of the factory has been announced.", []]
+          - ["La baisse du chômage continue.", "The fall in unemployment continues.", []]
+      - title: The opening
+        vocab:
+          - [l'ouverture, noun, lu.vɛʁ.tyʁ, l'ou-ver-ture, "🔓", [the opening], loo-vair-TEWR, {g: f}]
+          - [l'arrivée, noun, la.ʁi.ve, l'a-rri-vée, "🛬", [the arrival], la-ree-VAY, {g: f}]
+          - [la construction, noun, la.kɔ̃s.tʁyk.sjɔ̃, la-cons-truc-tion, "🏗️", [the building, the construction], la kohns-trewk-SYOHN, {g: f}]
+        sentences:
+          - ["L'ouverture du magasin est prévue lundi.", "The shop is due to open on Monday.", []]
+          - ["Après l'arrivée du ministre, la réunion a commencé.", "After the minister arrived, the meeting began.", []]
+          - ["La construction du pont a duré trois ans.", "Building the bridge took three years.", []]
+    third: Read the headlines
+  - title: My car's broken down again
+    description: Everyday informal French.
+    tip: 'Informal words are fine with friends, never in a formal email: le boulot = le travail, la bagnole = la voiture, le fric = l''argent.'
+    goals: [Understand informal words, Know which word to use with whom]
+    grammar:
+      id: fr.g.registers
+      title: "Informal and formal words"
+      summary: le boulot = le travail, bosser = travailler, crevé = très fatigué
+      body: |
+        | Informal | Neutral |
+        |---|---|
+        | le **boulot** | le travail |
+        | **bosser** | travailler |
+        | un **mec** | un homme, un garçon |
+        | la **bagnole** | la voiture |
+        | le **fric** | l'argent |
+        | **crevé** | très fatigué |
+
+        Learn to understand them; use them only with friends.
+    lessons:
+      - title: Work
+        vocab:
+          - [le boulot, noun, lə.bu.lo, le-bou-lot, "💼", [job, work], luh boo-LOH, {g: m, reg: informal}]
+          - [bosser, verb, bɔ.se, bo-sser, "🛠️", [to work], bo-SAY, {reg: informal}]
+          - [le mec, noun, lə.mɛk, le-mec, "🧑", [guy, bloke], luh MEK, {g: m, pl: les mecs, reg: informal}]
+        sentences:
+          - ["J'ai trop de boulot cette semaine.", "I've got too much work this week.", []]
+          - ["Il bosse dans un restaurant.", "He works in a restaurant.", []]
+          - ["C'est un mec super sympa.", "He's a really nice guy.", []]
+      - title: Money and cars
+        vocab:
+          - [la bagnole, noun, la.ba.ɲɔl, la-ba-gnole, "🚗", [car], la ba-NYOL, {g: f, reg: informal}]
+          - [le fric, noun, lə.fʁik, le-fric, "💸", [money, cash], luh FREEK, {g: m, reg: informal}]
+          - [crevé, adjective, kʁə.ve, cre-vé, "🥱", [exhausted, shattered], kruh-VAY, {fem: crevée, fem_ipa: kʁə.ve, reg: informal}]
+        sentences:
+          - ["Ma bagnole est encore en panne !", "My car's broken down again!", []]
+          - ["Je n'ai plus de fric.", "I've got no money left.", []]
+          - ["Je suis crevé, je vais me coucher.", "I'm shattered, I'm going to bed.", [], ["Je suis crevée, je vais me coucher."]]
+    third: Review
+  - title: I would be grateful…
+    description: Formal requests and complaints.
+    tip: 'Je vous serais reconnaissant de… = I would be grateful if you… Je me permets de… = I am taking the liberty of…'
+    goals: [Make a formal request, Write a formal complaint]
+    grammar:
+      id: fr.g.formal-requests
+      title: "Formal requests"
+      summary: Je vous serais reconnaissant de me répondre rapidement.
+      body: |
+        - **Je me permets de** vous contacter… — I am writing to you… (polite opening)
+        - **Suite à** notre conversation, … — Following our conversation, …
+        - **Je souhaite faire une réclamation.** — I would like to make a complaint.
+        - **Je vous serais reconnaissant(e) de** + infinitive — I would be grateful if you could…
+        - **Dans l'attente de votre réponse**, … — I look forward to your reply.
+    lessons:
+      - title: Grateful
+        vocab:
+          - [reconnaissant, adjective, ʁə.kɔ.nɛ.sɑ̃, re-co-nnai-ssant, "🙏", [grateful], ruh-ko-neh-SAHN, {fem: reconnaissante, fem_ipa: ʁə.kɔ.nɛ.sɑ̃t}]
+          - [se permettre, verb, sə.pɛʁ.mɛtʁ, se-per-mettre, "✉️", [to take the liberty of, to allow yourself], suh pair-METR, {ex: permets}]
+          - [l'attente, noun, la.tɑ̃t, l'a-ttente, "⏳", [the wait, waiting], la-TAHNT, {g: f, note: "dans l'attente de = looking forward to"}]
+        sentences:
+          - ["Je vous serais reconnaissant de me répondre rapidement.", "I would be grateful if you could reply quickly.", [], ["Je vous serais reconnaissante de me répondre rapidement."]]
+          - ["Je me permets de vous contacter.", "I am writing to you.", ["I am taking the liberty of contacting you."]]
+          - ["Dans l'attente de votre réponse, cordialement.", "I look forward to your reply. Kind regards.", []]
+      - title: A complaint
+        vocab:
+          - [la réclamation, noun, la.ʁe.kla.ma.sjɔ̃, la-ré-cla-ma-tion, "📢", [the complaint, the claim], la ray-kla-ma-SYOHN, {g: f}]
+          - [suite à, preposition, sɥi.ta, sui-te-à, "➡️", [following], swee-TA]
+          - [concerner, verb, kɔ̃.sɛʁ.ne, con-cer-ner, "📌", [to concern, to be about], kohn-sair-NAY]
+        sentences:
+          - ["Je souhaite faire une réclamation.", "I would like to make a complaint.", []]
+          - ["Suite à notre conversation, je vous envoie le dossier.", "Following our conversation, I'm sending you the file.", []]
+          - ["Ma demande concerne la facture de mars.", "My request is about the March invoice.", []]
+    third: Write a formal request
+glossary:
+  - [bons, bɔ̃, bon, [good]]
+  - [bosse, bɔs, bosser, [works (informal)]]
+  - [chiffres, ʃifʁ, le chiffre, [figures, numbers]]
+  - [conséquent, kɔ̃.se.kɑ̃, "", [consequent], "par conséquent = consequently"]
+  - [contacter, kɔ̃.tak.te, "", [to contact]]
+  - [conversation, kɔ̃.vɛʁ.sa.sjɔ̃, la conversation, [conversation]]
+  - [coucher, ku.ʃe, se coucher, [to go to bed], "je vais me coucher = I'm going to bed"]
+  - [effet, e.fɛ, "", [effect], "en effet = indeed"]
+  - [ensoleillé, ɑ̃.sɔ.le.je, "", [sunny]]
+  - [permets, pɛʁ.mɛ, se permettre, [allow], "je me permets de = I take the liberty of"]
+  - [pluvieux, ply.vjø, "", [rainy]]
+  - [penser, pɑ̃.se, "", [to think]]
+  - [prévue, pʁe.vy, prévoir, [planned, due]]
+  - [rapidement, ʁa.pid.mɑ̃, rapide, [quickly]]
+  - [reportée, ʁə.pɔʁ.te, reporter, [postponed]]
+  - [revanche, ʁə.vɑ̃ʃ, "", [revenge, return match], "en revanche = on the other hand"]
