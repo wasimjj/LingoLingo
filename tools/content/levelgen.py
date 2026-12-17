@@ -113,7 +113,7 @@ def build(n: int, known: dict[str, str]) -> None:
                 vids.append(vid)
                 parts = syl.split("-")
                 stress = x.get("stress", len(parts) - 1)
-                forms = [text] + [f for f in (x.get("pl"), x.get("fem")) if f]
+                forms = [text] + [f for f in (x.get("pl"), x.get("fem"), x.get("ex")) if f]  # ex: a form to find its example by
                 if pos == "noun":
                     forms += [re.sub(r"^(le |la |les |l')", "", f) for f in forms]
                 last = text.split()[-1].split("'")[-1]

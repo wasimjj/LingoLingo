@@ -930,6 +930,58 @@ entries:
   fr.v.se-fiancer: {respelling: suh fyahn-SAY}
   fr.v.le-bebe: {respelling: luh bay-BAY}
   # end l22
+  # gen l23
+  fr.v.ranger: {respelling: rahn-ZHAY}
+  fr.v.le-linge: {respelling: luh LANZH}
+  fr.v.la-machine-a-laver: {respelling: la ma-sheen a la-VAY}
+  fr.v.l-aspirateur: {respelling: las-pee-ra-TUHR}
+  fr.v.la-poubelle: {respelling: la poo-BEL}
+  fr.v.le-menage: {respelling: luh may-NAZH}
+  fr.v.lui: {respelling: LWEE}
+  fr.v.leur: {respelling: LUR}
+  fr.v.telephoner: {respelling: tay-lay-fo-NAY}
+  fr.v.preter: {respelling: preh-TAY}
+  fr.v.emprunter: {respelling: ahn-prun-TAY}
+  fr.v.la-verite: {respelling: la vay-ree-TAY}
+  fr.v.toucher: {respelling: too-SHAY}
+  fr.v.poser: {respelling: po-ZAY}
+  fr.v.jeter: {respelling: zhuh-TAY}
+  fr.v.montrer: {respelling: mohn-TRAY}
+  fr.v.expliquer: {respelling: eks-plee-KAY}
+  fr.v.vas-y: {respelling: va-ZEE}
+  fr.v.le-colocataire: {respelling: luh ko-lo-ka-TAIR}
+  fr.v.le-droit: {respelling: luh DRWA}
+  fr.v.inviter: {respelling: an-vee-TAY}
+  fr.v.interdit: {respelling: an-tair-DEE}
+  fr.v.chacun: {respelling: sha-KUHN}
+  fr.v.c-est-a-toi: {respelling: seh ta TWA}
+  # end l23
+  # gen l24
+  fr.v.ce-que: {respelling: suh KUH}
+  fr.v.ce-qui: {respelling: suh KEE}
+  fr.v.plaire: {respelling: PLAIR}
+  fr.v.exactement: {respelling: eg-zak-tuh-MAHN}
+  fr.v.interesser: {respelling: an-tay-reh-SAY}
+  fr.v.l-idee: {respelling: lee-DAY}
+  fr.v.lequel: {respelling: luh-KEL}
+  fr.v.celui-la: {respelling: suh-lwee-LA}
+  fr.v.le-rayon: {respelling: luh reh-YOHN}
+  fr.v.la-vitrine: {respelling: la vee-TREEN}
+  fr.v.en-solde: {respelling: ahn SOLD}
+  fr.v.la-marque: {respelling: la MARK}
+  fr.v.le-mien: {respelling: luh MYAN}
+  fr.v.le-tien: {respelling: luh TYAN}
+  fr.v.le-sien: {respelling: luh SYAN}
+  fr.v.la-mienne: {respelling: la MYEN}
+  fr.v.le-parapluie: {respelling: luh pa-ra-PLWEE}
+  fr.v.a-qui: {respelling: a KEE}
+  fr.v.la-livraison: {respelling: la lee-vreh-ZOHN}
+  fr.v.livrer: {respelling: lee-VRAY}
+  fr.v.le-delai: {respelling: luh day-LEH}
+  fr.v.suivre: {respelling: SWEEVR}
+  fr.v.la-commande: {respelling: la ko-MAHND}
+  fr.v.toujours-pas: {respelling: too-zhoor PA}
+  # end l24
 
 sounds:
   - id: nasal-an

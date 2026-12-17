@@ -1,0 +1,143 @@
+# English overlay for level 24. Drafted by AI: not yet reviewed.
+fr.l24:
+  title: "Choosing and buying"
+  description: "Say what you want and which one, compare whose things are whose, and sort out an online order."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say exactly what you want with ce qui and ce que"}
+    - {id: g2, review: draft_ai, text: "Choose between things with lequel, celui-là and le mien"}
+    - {id: g3, review: draft_ai, text: "Follow up an online order and ask for a refund"}
+fr.l24.u1:
+  title: "What I'm looking for"
+  description: "ce qui and ce que."
+  tip: "ce que = what, when a subject follows (ce que tu veux). ce qui = what, when a verb follows (ce qui me plaît)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you want"}
+    - {id: g2, review: draft_ai, text: "Say what you like about something"}
+fr.l24.u1.k1: {title: "Tell me what you want"}
+fr.l24.u1.k2: {title: "Just what I wanted"}
+fr.l24.u1.k3: {title: "Listen: what does she want?"}
+fr.l24.u1.k4: {title: "Checkpoint"}
+fr.l24.u2:
+  title: "Which one?"
+  description: "lequel, laquelle, celui-là, celle-là."
+  tip: "lequel / laquelle = which one? celui-là / celle-là = that one. They agree with the thing: le pull → lequel, la robe → laquelle."
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask which one someone prefers"}
+    - {id: g2, review: draft_ai, text: "Point to the one you want"}
+fr.l24.u2.k1: {title: "Which one do you prefer?"}
+fr.l24.u2.k2: {title: "The one in the window"}
+fr.l24.u2.k3: {title: "In the shop"}
+fr.l24.u2.k4: {title: "Checkpoint"}
+fr.l24.u3:
+  title: "Is it yours?"
+  description: "le mien, le tien, le sien."
+  tip: "le mien / la mienne agree with the thing owned, not the owner: c'est le sien = it's his OR hers."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say whose something is"}
+    - {id: g2, review: draft_ai, text: "Compare your things with someone else's"}
+fr.l24.u3.k1: {title: "It's yours"}
+fr.l24.u3.k2: {title: "Whose is it?"}
+fr.l24.u3.k3: {title: "Review"}
+fr.l24.u3.k4: {title: "Checkpoint"}
+fr.l24.u4:
+  title: "My order"
+  description: "Ordering online, delivery and refunds."
+  tip: "Je n'ai toujours pas reçu… = I still haven't received… Est-ce qu'il serait possible de… ? is a very polite way to ask."
+  goals:
+    - {id: g1, review: draft_ai, text: "Ask about a delivery"}
+    - {id: g2, review: draft_ai, text: "Complain politely and ask for a refund"}
+fr.l24.u4.k1: {title: "Delivery"}
+fr.l24.u4.k2: {title: "Still nothing"}
+fr.l24.u4.k3: {title: "Call customer service"}
+fr.l24.u4.k4: {title: "Checkpoint"}
+
+fr.s.dis-moi-ce-que-tu-veux: {tr: "Tell me what you want."}
+fr.s.ce-qui-me-plait-c-est-la-couleur: {tr: "What I like is the colour.", alt: ["What I like about it is the colour."]}
+fr.s.je-ne-sais-pas-ce-que-je-vais-acheter: {tr: "I don't know what I'm going to buy."}
+fr.s.c-est-exactement-ce-que-je-cherchais: {tr: "It's exactly what I was looking for."}
+fr.s.ce-qui-m-interesse-c-est-le-prix: {tr: "What interests me is the price.", alt: ["What I care about is the price."]}
+fr.s.tu-as-une-idee-de-cadeau: {tr: "Do you have an idea for a present?", alt: ["Any gift ideas?"]}
+fr.s.lequel-tu-preferes: {tr: "Which one do you prefer?"}
+fr.s.je-prefere-celle-la-la-bleue: {tr: "I prefer that one, the blue one."}
+fr.s.le-rayon-des-chaussures-est-a-quel-etage: {tr: "Which floor is the shoe department on?"}
+fr.s.je-voudrais-celle-qui-est-dans-la-vitrine: {tr: "I'd like the one in the window.", alt: ["I would like the one that's in the window."]}
+fr.s.ces-chaussures-sont-en-solde: {tr: "Are these shoes on sale?"}
+fr.s.celui-ci-est-d-une-bonne-marque: {tr: "This one is a good brand.", alt: ["This one is from a good brand."]}
+fr.s.ce-n-est-pas-mon-sac-c-est-le-tien: {tr: "It's not my bag, it's yours."}
+fr.s.ton-telephone-est-plus-recent-que-le-mien: {tr: "Your phone is newer than mine."}
+fr.s.ce-manteau-c-est-le-sien: {tr: "Is this coat his?", alt: ["Is this coat hers?"]}
+fr.s.c-est-a-qui-ce-parapluie: {tr: "Whose umbrella is this?"}
+fr.s.ta-valise-est-plus-lourde-que-la-mienne: {tr: "Your suitcase is heavier than mine."}
+fr.s.ce-n-est-pas-ma-cle-c-est-la-sienne: {tr: "It's not my key, it's hers.", alt: ["It's not my key, it's his."]}
+fr.s.j-ai-commande-un-pull-en-ligne: {tr: "I ordered a jumper online.", alt: ["I ordered a sweater online."]}
+fr.s.la-livraison-est-gratuite: {tr: "Is delivery free?"}
+fr.s.le-colis-sera-livre-demain: {tr: "The parcel will be delivered tomorrow."}
+fr.s.quel-est-le-delai-de-livraison: {tr: "How long does delivery take?", alt: ["What is the delivery time?"]}
+fr.s.je-peux-suivre-ma-commande-en-ligne: {tr: "Can I track my order online?"}
+fr.s.je-n-ai-toujours-pas-recu-ma-commande: {tr: "I still haven't received my order."}
+fr.s.est-ce-qu-il-serait-possible-d-etre-rembourse: {tr: "Would it be possible to get a refund?", alt: ["Could I possibly get a refund?"]}
+fr.g.ce-qui-ce-que:
+  title: "What: ce qui, ce que"
+  summary: "Dis-moi ce que tu veux. Ce qui me plaît, c'est la couleur."
+  body: |
+    In the middle of a sentence, English "what" is **ce que** or **ce qui**:
+
+    - **ce que** + subject + verb: *Dis-moi **ce que tu** veux.* *C'est exactement **ce que je** cherchais.*
+    - **ce qui** + verb: ***Ce qui** me plaît, c'est la couleur.* ***Ce qui** m'intéresse, c'est le prix.*
+
+    It is the same choice as *que* / *qui* (Level 20), with *ce* for "the thing".
+fr.v.ce-que: {gloss: ["what", "that which"]}
+fr.v.ce-qui: {gloss: ["what", "that which"]}
+fr.v.plaire: {gloss: ["to please"], note: "ça me plaît = I like it"}
+fr.v.exactement: {gloss: ["exactly"]}
+fr.v.interesser: {gloss: ["to interest"]}
+fr.v.l-idee: {gloss: ["the idea"]}
+fr.g.lequel-celui:
+  title: "Which one? That one: lequel, celui-là"
+  summary: "Lequel tu préfères ? Je préfère celle-là."
+  body: |
+    | | masculine | feminine |
+    |---|---|---|
+    | which one? | **lequel** | **laquelle** |
+    | this one / that one | **celui-ci / celui-là** | **celle-ci / celle-là** |
+    | the one (that…) | **celui qui / que** | **celle qui / que** |
+
+    *Je voudrais **celle qui** est dans la vitrine.* = I'd like the one in the window.
+fr.v.lequel: {gloss: ["which one", "which"]}
+fr.v.celui-la: {gloss: ["that one"]}
+fr.v.le-rayon: {gloss: ["the department", "the aisle", "the section"]}
+fr.v.la-vitrine: {gloss: ["the shop window"]}
+fr.v.en-solde: {gloss: ["on sale", "reduced"]}
+fr.v.la-marque: {gloss: ["the brand"]}
+fr.g.possessive-pronouns:
+  title: "Mine, yours, his, hers"
+  summary: "C'est le tien ? Non, c'est le sien."
+  body: |
+    | | masculine | feminine |
+    |---|---|---|
+    | mine | **le mien** | **la mienne** |
+    | yours (tu) | **le tien** | **la tienne** |
+    | his / hers | **le sien** | **la sienne** |
+
+    They agree with the **thing**: *ta valise* → *la mienne*. **C'est à qui ?** = Whose is it? → *C'est à moi.*
+fr.v.le-mien: {gloss: ["mine"]}
+fr.v.le-tien: {gloss: ["yours"]}
+fr.v.le-sien: {gloss: ["his", "hers"]}
+fr.v.la-mienne: {gloss: ["mine"]}
+fr.v.le-parapluie: {gloss: ["the umbrella"]}
+fr.v.a-qui: {gloss: ["whose", "to whom"]}
+fr.g.polite-complaint:
+  title: "Complaining politely"
+  summary: "Je n'ai toujours pas reçu ma commande. Est-ce qu'il serait possible de… ?"
+  body: |
+    - **Je n'ai toujours pas reçu** ma commande. — I still haven't received my order.
+    - **Est-ce qu'il serait possible de** + verb ? — Would it be possible to…?
+    - **Le colis sera livré** demain. — The parcel will be delivered tomorrow.
+
+    *toujours pas* = still not. *serait* is the conditionnel of *être* (Level 18): it makes the request softer.
+fr.v.la-livraison: {gloss: ["the delivery"]}
+fr.v.livrer: {gloss: ["to deliver"]}
+fr.v.le-delai: {gloss: ["the delivery time", "the wait", "the deadline"]}
+fr.v.suivre: {gloss: ["to follow", "to track"]}
+fr.v.la-commande: {gloss: ["the order"]}
+fr.v.toujours-pas: {gloss: ["still not"]}

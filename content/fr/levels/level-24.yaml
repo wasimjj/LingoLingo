@@ -1,0 +1,43 @@
+id: fr.l24
+ordinal: 24
+stage: 3
+cefr: B1.2
+units:
+  - id: fr.l24.u1
+    grammar: [fr.g.ce-qui-ce-que]
+    lessons:
+      - {id: fr.l24.u1.k1, kind: learn, vocab: [fr.v.ce-que, fr.v.ce-qui, fr.v.plaire],
+         sentences: [fr.s.dis-moi-ce-que-tu-veux, fr.s.ce-qui-me-plait-c-est-la-couleur, fr.s.je-ne-sais-pas-ce-que-je-vais-acheter]}
+      - {id: fr.l24.u1.k2, kind: learn, vocab: [fr.v.exactement, fr.v.interesser, fr.v.l-idee],
+         sentences: [fr.s.c-est-exactement-ce-que-je-cherchais, fr.s.ce-qui-m-interesse-c-est-le-prix, fr.s.tu-as-une-idee-de-cadeau]}
+      - {id: fr.l24.u1.k3, kind: listening}
+      - {id: fr.l24.u1.k4, kind: checkpoint}
+  - id: fr.l24.u2
+    grammar: [fr.g.lequel-celui]
+    lessons:
+      - {id: fr.l24.u2.k1, kind: learn, vocab: [fr.v.lequel, fr.v.celui-la, fr.v.le-rayon],
+         sentences: [fr.s.lequel-tu-preferes, fr.s.je-prefere-celle-la-la-bleue, fr.s.le-rayon-des-chaussures-est-a-quel-etage]}
+      - {id: fr.l24.u2.k2, kind: learn, vocab: [fr.v.la-vitrine, fr.v.en-solde, fr.v.la-marque],
+         sentences: [fr.s.je-voudrais-celle-qui-est-dans-la-vitrine, fr.s.ces-chaussures-sont-en-solde, fr.s.celui-ci-est-d-une-bonne-marque]}
+      - {id: fr.l24.u2.k3, kind: speaking, sentences: [fr.s.le-rayon-des-chaussures-est-a-quel-etage, fr.s.je-voudrais-celle-qui-est-dans-la-vitrine, fr.s.je-ne-sais-pas-ce-que-je-vais-acheter, fr.s.c-est-exactement-ce-que-je-cherchais]}
+      - {id: fr.l24.u2.k4, kind: checkpoint}
+  - id: fr.l24.u3
+    grammar: [fr.g.possessive-pronouns]
+    lessons:
+      - {id: fr.l24.u3.k1, kind: learn, vocab: [fr.v.le-mien, fr.v.le-tien, fr.v.le-sien],
+         sentences: [fr.s.ce-n-est-pas-mon-sac-c-est-le-tien, fr.s.ton-telephone-est-plus-recent-que-le-mien, fr.s.ce-manteau-c-est-le-sien]}
+      - {id: fr.l24.u3.k2, kind: learn, vocab: [fr.v.la-mienne, fr.v.le-parapluie, fr.v.a-qui],
+         sentences: [fr.s.c-est-a-qui-ce-parapluie, fr.s.ta-valise-est-plus-lourde-que-la-mienne, fr.s.ce-n-est-pas-ma-cle-c-est-la-sienne]}
+      - {id: fr.l24.u3.k3, kind: review}
+      - {id: fr.l24.u3.k4, kind: checkpoint}
+  - id: fr.l24.u4
+    grammar: [fr.g.polite-complaint]
+    lessons:
+      - {id: fr.l24.u4.k1, kind: learn, vocab: [fr.v.la-livraison, fr.v.livrer, fr.v.le-delai],
+         sentences: [fr.s.j-ai-commande-un-pull-en-ligne, fr.s.la-livraison-est-gratuite, fr.s.le-colis-sera-livre-demain, fr.s.quel-est-le-delai-de-livraison]}
+      - {id: fr.l24.u4.k2, kind: learn, vocab: [fr.v.suivre, fr.v.la-commande, fr.v.toujours-pas],
+         sentences: [fr.s.je-peux-suivre-ma-commande-en-ligne, fr.s.je-n-ai-toujours-pas-recu-ma-commande, fr.s.est-ce-qu-il-serait-possible-d-etre-rembourse]}
+      - {id: fr.l24.u4.k3, kind: speaking, sentences: [fr.s.est-ce-qu-il-serait-possible-d-etre-rembourse, fr.s.ton-telephone-est-plus-recent-que-le-mien, fr.s.ta-valise-est-plus-lourde-que-la-mienne, fr.s.je-n-ai-toujours-pas-recu-ma-commande]}
+      - {id: fr.l24.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

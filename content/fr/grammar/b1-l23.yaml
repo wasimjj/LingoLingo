@@ -1,0 +1,5 @@
+# Level 23: Life at home. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.direct-pronouns", cefr: "B1.2", examples: ["fr.s.le-linge-je-le-mets-dans-la-machine-a-laver", "fr.s.ta-chambre-tu-la-ranges-quand", "fr.s.les-cles-je-les-ai-trouvees-sous-le-canape"]}
+- {id: "fr.g.indirect-pronouns", cefr: "B1.2", examples: ["fr.s.je-lui-telephone-ce-soir", "fr.s.je-leur-ai-donne-un-cadeau", "fr.s.tu-peux-me-preter-ton-velo"]}
+- {id: "fr.g.imperative-pronouns", cefr: "B1.2", examples: ["fr.s.ne-le-touche-pas-c-est-fragile", "fr.s.pose-le-sur-la-table", "fr.s.ne-jette-pas-ca"]}
+- {id: "fr.g.house-rules", cefr: "B1.2", examples: ["fr.s.mon-colocataire-ne-fait-jamais-la-vaisselle", "fr.s.on-a-le-droit-d-inviter-des-amis", "fr.s.je-peux-inviter-ma-copine-ce-soir"]}

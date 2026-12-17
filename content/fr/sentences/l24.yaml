@@ -1,0 +1,26 @@
+# Level 24: Choosing and buying. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.dis-moi-ce-que-tu-veux", text: "Dis-moi ce que tu veux."}
+- {id: "fr.s.ce-qui-me-plait-c-est-la-couleur", text: "Ce qui me plaît, c'est la couleur."}
+- {id: "fr.s.je-ne-sais-pas-ce-que-je-vais-acheter", text: "Je ne sais pas ce que je vais acheter."}
+- {id: "fr.s.c-est-exactement-ce-que-je-cherchais", text: "C'est exactement ce que je cherchais."}
+- {id: "fr.s.ce-qui-m-interesse-c-est-le-prix", text: "Ce qui m'intéresse, c'est le prix."}
+- {id: "fr.s.tu-as-une-idee-de-cadeau", text: "Tu as une idée de cadeau ?"}
+- {id: "fr.s.lequel-tu-preferes", text: "Lequel tu préfères ?"}
+- {id: "fr.s.je-prefere-celle-la-la-bleue", text: "Je préfère celle-là, la bleue."}
+- {id: "fr.s.le-rayon-des-chaussures-est-a-quel-etage", text: "Le rayon des chaussures est à quel étage ?"}
+- {id: "fr.s.je-voudrais-celle-qui-est-dans-la-vitrine", text: "Je voudrais celle qui est dans la vitrine."}
+- {id: "fr.s.ces-chaussures-sont-en-solde", text: "Ces chaussures sont en solde ?"}
+- {id: "fr.s.celui-ci-est-d-une-bonne-marque", text: "Celui-ci est d'une bonne marque."}
+- {id: "fr.s.ce-n-est-pas-mon-sac-c-est-le-tien", text: "Ce n'est pas mon sac, c'est le tien."}
+- {id: "fr.s.ton-telephone-est-plus-recent-que-le-mien", text: "Ton téléphone est plus récent que le mien."}
+- {id: "fr.s.ce-manteau-c-est-le-sien", text: "Ce manteau, c'est le sien ?"}
+- {id: "fr.s.c-est-a-qui-ce-parapluie", text: "C'est à qui, ce parapluie ?"}
+- {id: "fr.s.ta-valise-est-plus-lourde-que-la-mienne", text: "Ta valise est plus lourde que la mienne."}
+- {id: "fr.s.ce-n-est-pas-ma-cle-c-est-la-sienne", text: "Ce n'est pas ma clé, c'est la sienne."}
+- {id: "fr.s.j-ai-commande-un-pull-en-ligne", text: "J'ai commandé un pull en ligne."}
+- {id: "fr.s.la-livraison-est-gratuite", text: "La livraison est gratuite ?"}
+- {id: "fr.s.le-colis-sera-livre-demain", text: "Le colis sera livré demain."}
+- {id: "fr.s.quel-est-le-delai-de-livraison", text: "Quel est le délai de livraison ?"}
+- {id: "fr.s.je-peux-suivre-ma-commande-en-ligne", text: "Je peux suivre ma commande en ligne ?"}
+- {id: "fr.s.je-n-ai-toujours-pas-recu-ma-commande", text: "Je n'ai toujours pas reçu ma commande."}
+- {id: "fr.s.est-ce-qu-il-serait-possible-d-etre-rembourse", text: "Est-ce qu'il serait possible d'être remboursé ?"}

@@ -1,0 +1,171 @@
+# Level 23 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 23
+cefr: B1.2
+stage: 3
+title: Life at home
+description: Talk about housework and sharing a flat, and replace words with le, la, lui, leur.
+goals:
+  - Talk about housework without repeating the same words
+  - Ask someone to lend, show or explain something
+  - Agree on house rules with a flatmate
+units:
+  - title: I put it away
+    description: le, la, les instead of a thing or a person.
+    tip: 'le / la / les go before the verb: je la range, je les ai trouvées. Before a vowel: l''.'
+    goals: [Talk about housework, Replace a thing with le / la / les]
+    grammar:
+      id: fr.g.direct-pronouns
+      title: "Him, her, it, them: le, la, les"
+      summary: Ta chambre ? Je la range.
+      body: |
+        **le, la, les** replace a thing or person that the verb acts on directly. They go **before** the verb:
+
+        - *Le linge ? Je **le** mets dans la machine.*
+        - *Ta chambre, tu **la** ranges quand ?*
+        - *Les clés ? Je **les** ai trouvées.*
+
+        Before a vowel, *le* and *la* become **l'**: *je **l'**ai passé*. With *aller* + verb, the pronoun goes before the second verb: *je vais **la** sortir*.
+    lessons:
+      - title: Tidying up
+        vocab:
+          - [ranger, verb, ʁɑ̃.ʒe, ran-ger, "🧹", [to tidy, to put away], rahn-ZHAY]
+          - [le linge, noun, lə.lɛ̃ʒ, le-linge, "👕", [the laundry, the washing], luh LANZH, {g: m}]
+          - [la machine à laver, noun, la.ma.ʃi.na.la.ve, la-ma-chi-na-la-ver, "🧺", [the washing machine], la ma-sheen a la-VAY, {g: f}]
+        sentences:
+          - ["Le linge ? Je le mets dans la machine à laver.", "The laundry? I'm putting it in the washing machine.", ["The washing? I put it in the washing machine."]]
+          - ["Ta chambre, tu la ranges quand ?", "When are you tidying your room?", ["Your room, when are you going to tidy it?"]]
+          - ["Les clés ? Je les ai trouvées sous le canapé.", "The keys? I found them under the sofa.", []]
+      - title: Housework
+        vocab:
+          - [l'aspirateur, noun, las.pi.ʁa.tœʁ, l'as-pi-ra-teur, "🧹", [the vacuum cleaner, the hoover], las-pee-ra-TUHR, {g: m, note: "passer l'aspirateur = to vacuum"}]
+          - [la poubelle, noun, la.pu.bɛl, la-pou-belle, "🗑️", [the bin, the rubbish], la poo-BEL, {g: f, pl: les poubelles}]
+          - [le ménage, noun, lə.me.naʒ, le-mé-nage, "🧽", [the housework, the cleaning], luh may-NAZH, {g: m, note: "faire le ménage = to clean the house"}]
+        sentences:
+          - ["L'aspirateur ? Je l'ai passé ce matin.", "The vacuuming? I did it this morning.", ["The hoovering? I did it this morning."]]
+          - ["La poubelle ? Je vais la sortir.", "The bin? I'll take it out.", ["The rubbish? I'm going to take it out."]]
+          - ["Je fais le ménage le samedi.", "I do the cleaning on Saturdays.", ["I clean the house on Saturdays."]]
+    third: "Listen: who does what?"
+  - title: I'll call her
+    description: lui and leur for "to him, to her, to them".
+    tip: 'Verbs with à + person take lui / leur: je téléphone à Marie → je lui téléphone.'
+    goals: [Say who you call, give or tell something to, Ask to borrow something]
+    grammar:
+      id: fr.g.indirect-pronouns
+      title: "To him, to her, to them: lui, leur"
+      summary: Je lui téléphone. Je leur ai donné un cadeau.
+      body: |
+        **lui** (to him / to her) and **leur** (to them) replace **à + person**:
+
+        - *Je téléphone **à ma mère**.* → *Je **lui** téléphone.*
+        - *J'ai donné un cadeau **à mes parents**.* → *Je **leur** ai donné un cadeau.*
+
+        Common verbs: *téléphoner à, dire à, donner à, prêter à, parler à, répondre à*.
+        **me / te** work the same way: *Tu peux **me** prêter ton vélo ?*
+    lessons:
+      - title: I'll call her tonight
+        vocab:
+          - [lui, pronoun, lɥi, lui, "👤", [to him, to her, him, her], LWEE]
+          - [leur, pronoun, lœʁ, leur, "👥", [to them, them], LUR, {note: "Also: their (leur maison)."}]
+          - [téléphoner, verb, te.le.fɔ.ne, té-lé-pho-ner, "📞", [to phone, to call], tay-lay-fo-NAY]
+        sentences:
+          - ["Je lui téléphone ce soir.", "I'm calling him tonight.", ["I'll phone her this evening."]]
+          - ["Je leur ai donné un cadeau.", "I gave them a present.", ["I gave them a gift."]]
+      - title: Can you lend me…?
+        vocab:
+          - [prêter, verb, pʁɛ.te, prê-ter, "🤲", [to lend], preh-TAY]
+          - [emprunter, verb, ɑ̃.pʁœ̃.te, em-prun-ter, "🔄", [to borrow], ahn-prun-TAY]
+          - [la vérité, noun, la.ve.ʁi.te, la-vé-ri-té, "✅", [the truth], la vay-ree-TAY, {g: f}]
+        sentences:
+          - ["Tu peux me prêter ton vélo ?", "Can you lend me your bike?", []]
+          - ["J'ai emprunté la voiture de mon frère.", "I borrowed my brother's car.", []]
+          - ["Tu leur as dit la vérité ?", "Did you tell them the truth?", []]
+          - ["Dis-lui la vérité.", "Tell him the truth.", ["Tell her the truth."]]
+    third: Asking for things
+  - title: Show me!
+    description: Pronouns with the imperative.
+    tip: 'In a positive command the pronoun comes after, with a hyphen: pose-le, montre-moi. In a negative one it stays before: ne le touche pas.'
+    goals: [Tell someone to do something with it, Tell someone not to touch or throw something]
+    grammar:
+      id: fr.g.imperative-pronouns
+      title: "Commands with pronouns: pose-le, ne le touche pas"
+      summary: Montre-moi ! Ne le touche pas !
+      body: |
+        | Do it | Don't do it |
+        |---|---|
+        | **Pose-le** sur la table. | **Ne le pose pas** ici. |
+        | **Montre-moi** ta chambre. | **Ne me montre pas** ça. |
+        | **Explique-lui** le problème. | **Ne lui explique pas.** |
+
+        After the verb, *me* becomes **moi**: *montre-**moi***, *aide-**moi***.
+        **Vas-y !** = Go on! Go ahead!
+    lessons:
+      - title: Don't touch it!
+        vocab:
+          - [toucher, verb, tu.ʃe, tou-cher, "✋", [to touch], too-SHAY]
+          - [poser, verb, po.ze, po-ser, "📥", [to put down, to put], po-ZAY]
+          - [jeter, verb, ʒə.te, je-ter, "🗑️", [to throw away, to throw], zhuh-TAY]
+        sentences:
+          - ["Ne le touche pas, c'est fragile !", "Don't touch it, it's fragile!", []]
+          - ["Pose-le sur la table.", "Put it on the table.", ["Put it down on the table."]]
+          - ["Ne jette pas ça !", "Don't throw that away!", []]
+      - title: Show me!
+        vocab:
+          - [montrer, verb, mɔ̃.tʁe, mon-trer, "👉", [to show], mohn-TRAY]
+          - [expliquer, verb, ɛks.pli.ke, ex-pli-quer, "🧑‍🏫", [to explain], eks-plee-KAY]
+          - [vas-y, interjection, va.zi, va-zy, "👍", ["go on!", "go ahead!"], va-ZEE]
+        sentences:
+          - ["Montre-moi ta nouvelle chambre !", "Show me your new room!", []]
+          - ["Explique-lui le problème.", "Explain the problem to him.", ["Explain the problem to her."]]
+          - ["Vas-y, je t'écoute.", "Go on, I'm listening.", ["Go ahead, I'm listening."]]
+    third: Review
+  - title: House rules
+    description: Sharing a flat.
+    tip: 'avoir le droit de + verb = to be allowed to. Il est interdit de + verb = it is forbidden to.'
+    goals: [Ask what is allowed, Agree on whose turn it is]
+    grammar:
+      id: fr.g.house-rules
+      title: "Allowed, forbidden, your turn"
+      summary: On a le droit de… Il est interdit de… C'est à toi de…
+      body: |
+        - **On a le droit de** + verb? — Are we allowed to…?
+        - **Il est interdit de** + verb. — It is forbidden to…
+        - **C'est à toi de** + verb. — It's your turn to… / It's up to you to…
+        - **Chacun** + verb (il form). — Everyone… / each person…
+
+        *de* becomes **d'** before a vowel: *le droit **d'**inviter*.
+    lessons:
+      - title: My flatmate
+        vocab:
+          - [le colocataire, noun, lə.kɔ.lɔ.ka.tɛʁ, le-co-lo-ca-taire, "🏠", [the flatmate, the roommate], luh ko-lo-ka-TAIR, {g: m, pl: les colocataires}]
+          - [le droit, noun, lə.dʁwa, le-droit, "⚖️", [the right], luh DRWA, {g: m, note: "avoir le droit de = to be allowed to"}]
+          - [inviter, verb, ɛ̃.vi.te, in-vi-ter, "💌", [to invite], an-vee-TAY]
+        sentences:
+          - ["Mon colocataire ne fait jamais la vaisselle.", "My flatmate never does the dishes.", []]
+          - ["On a le droit d'inviter des amis ?", "Are we allowed to invite friends?", ["Can we invite friends?"]]
+          - ["Je peux inviter ma copine ce soir ?", "Can I invite my girlfriend tonight?", ["Can I invite my friend this evening?"]]
+      - title: Your turn!
+        vocab:
+          - [interdit, adjective, ɛ̃.tɛʁ.di, in-ter-dit, "🚫", [forbidden, not allowed], an-tair-DEE, {fem: interdite, fem_ipa: ɛ̃.tɛʁ.dit}]
+          - [chacun, pronoun, ʃa.kœ̃, cha-cun, "👥", [each one, everyone], sha-KUHN]
+          - [c'est à toi, expression, sɛ.ta.twa, c'est-à-toi, "👉", ["it's your turn", "it's up to you"], seh ta TWA]
+        sentences:
+          - ["Il est interdit de fumer dans l'appartement.", "Smoking is not allowed in the flat.", ["It is forbidden to smoke in the apartment."]]
+          - ["C'est à toi de sortir la poubelle !", "It's your turn to take out the bin!", ["It's your turn to take the rubbish out!"]]
+          - ["Chacun fait le ménage une fois par semaine.", "Everyone cleans once a week.", ["Each person does the cleaning once a week."]]
+    third: Agree on the rules
+glossary:
+  - [explique-lui, ɛks.plik.lɥi, expliquer, [explain to him, explain to her]]
+  - [montre-moi, mɔ̃.tʁə.mwa, montrer, [show me]]
+  - [pose-le, poz.lə, poser, [put it, put it down]]
+  - [dis-lui, di.lɥi, dire, [tell him, tell her]]
+  - [donné, dɔ.ne, donner, [given, gave]]
+  - [emprunté, ɑ̃.pʁœ̃.te, emprunter, [borrowed]]
+  - [jette, ʒɛt, jeter, [throw, throw away]]
+  - [mets, mɛ, mettre, [put], "je mets = I put"]
+  - [ranges, ʁɑ̃ʒ, ranger, [tidy, put away]]
+  - [touche, tuʃ, toucher, [touch]]
+  - [trouvées, tʁu.ve, trouver, [found]]
+  - ["d'inviter", dɛ̃.vi.te, de + inviter, [to invite]]
+  - [laver, la.ve, "", [to wash], "la machine à laver = the washing machine"]
+  - [machine, ma.ʃin, "", [machine]]
+  - ["t'écoute", te.kut, te + écouter, ["I'm listening to you"], "je t'écoute = I'm listening (to you)"]
