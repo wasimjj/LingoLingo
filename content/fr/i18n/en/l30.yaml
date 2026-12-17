@@ -3,16 +3,16 @@ fr.l30:
   title: "Celebrations"
   description: "Talk about festivals and family traditions, and explain causes, consequences and purposes."
   goals:
-    - {id: g1, review: draft_ai, text: "Give the cause of something (grâce à, comme, puisque)"}
-    - {id: g2, review: draft_ai, text: "Say what happened as a result (donc, c'est pourquoi)"}
-    - {id: g3, review: draft_ai, text: "Say why you do something (afin de, afin que) and use tout, tous, toute"}
+    - {id: g1, review: reviewed, approved: "f11188598ec7", text: "Give the cause of something (grâce à, comme, puisque)"}
+    - {id: g2, review: reviewed, approved: "9cb578c6a598", text: "Say what happened as a result (donc, c'est pourquoi)"}
+    - {id: g3, review: reviewed, approved: "2262c0760fd1", text: "Say why you do something (afin de, afin que) and use tout, tous, toute"}
 fr.l30.u1:
   title: "Thanks to you"
   description: "Giving the cause."
   tip: "grâce à = thanks to (good). à cause de = because of (bad). comme comes first in the sentence: Comme il faisait beau, …"
   goals:
-    - {id: g1, review: draft_ai, text: "Explain why something happened"}
-    - {id: g2, review: draft_ai, text: "Talk about family traditions"}
+    - {id: g1, review: reviewed, approved: "edb87d28286f", text: "Explain why something happened"}
+    - {id: g2, review: reviewed, approved: "fb60e6ef3484", text: "Talk about family traditions"}
 fr.l30.u1.k1: {title: "Thanks to you"}
 fr.l30.u1.k2: {title: "Family traditions"}
 fr.l30.u1.k3: {title: "Listen: why?"}
@@ -22,8 +22,8 @@ fr.l30.u2:
   description: "Saying what happened as a result."
   tip: "donc = so, therefore. c'est pourquoi = that's why. Both come before the result."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what happened as a result"}
-    - {id: g2, review: draft_ai, text: "Talk about a national holiday"}
+    - {id: g1, review: reviewed, approved: "043b8f0c9c64", text: "Say what happened as a result"}
+    - {id: g2, review: reviewed, approved: "02be3cd3fd69", text: "Talk about a national holiday"}
 fr.l30.u2.k1: {title: "A public holiday"}
 fr.l30.u2.k2: {title: "Fireworks"}
 fr.l30.u2.k3: {title: "What happened next?"}
@@ -33,8 +33,8 @@ fr.l30.u3:
   description: "afin de and afin que."
   tip: "afin de + infinitive (same person). afin que + subjunctive (different person). They mean pour / pour que, a bit more formal."
   goals:
-    - {id: g1, review: draft_ai, text: "Say why you do something"}
-    - {id: g2, review: draft_ai, text: "Talk about decorations and presents"}
+    - {id: g1, review: reviewed, approved: "900389051736", text: "Say why you do something"}
+    - {id: g2, review: reviewed, approved: "371e91be70fc", text: "Talk about decorations and presents"}
 fr.l30.u3.k1: {title: "Decorating the tree"}
 fr.l30.u3.k2: {title: "A present"}
 fr.l30.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l30.u4:
   description: "tout, tous, toute, toutes."
   tip: "tout agrees: tout le repas, toute la famille, tous mes amis, toutes les boutiques. tous as a pronoun is said \"tooss\": merci à tous."
   goals:
-    - {id: g1, review: draft_ai, text: "Say that everyone or everything was there"}
-    - {id: g2, review: draft_ai, text: "Describe a big family meal"}
+    - {id: g1, review: reviewed, approved: "a379e3c4fd93", text: "Say that everyone or everything was there"}
+    - {id: g2, review: reviewed, approved: "00f97c8fab7b", text: "Describe a big family meal"}
 fr.l30.u4.k1: {title: "All my friends"}
 fr.l30.u4.k2: {title: "Candles everywhere"}
 fr.l30.u4.k3: {title: "Tell us about a celebration"}

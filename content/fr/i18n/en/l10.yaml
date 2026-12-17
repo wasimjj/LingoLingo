@@ -3,16 +3,16 @@ fr.l10:
   title: Problems and complaints
   description: Return things, report problems and find a solution, politely.
   goals:
-    - {id: g1, review: draft_ai, text: "Return or exchange something you bought"}
-    - {id: g2, review: draft_ai, text: "Report a problem in a hotel room or a restaurant"}
-    - {id: g3, review: draft_ai, text: "Choose between the solutions you are offered"}
+    - {id: g1, review: reviewed, approved: "e2b2055bb3b1", text: "Return or exchange something you bought"}
+    - {id: g2, review: reviewed, approved: "87209155d9ea", text: "Report a problem in a hotel room or a restaurant"}
+    - {id: g3, review: reviewed, approved: "666c1d201b7e", text: "Choose between the solutions you are offered"}
 fr.l10.u1:
   title: Returning something
   description: Refunds, exchanges, receipts; what's wrong with it.
   tip: 'Le, la and l'' can replace a thing, before the verb: je l''ai perdu = I lost it.'
   goals:
-    - {id: g1, review: draft_ai, text: "Ask to return or exchange an item"}
-    - {id: g2, review: draft_ai, text: "Say what is wrong with it and whether you have the receipt"}
+    - {id: g1, review: reviewed, approved: "bab02eeb0884", text: "Ask to return or exchange an item"}
+    - {id: g2, review: reviewed, approved: "e0f4705195c4", text: "Say what is wrong with it and whether you have the receipt"}
 fr.l10.u1.k1: {title: "Can I return this?"}
 fr.l10.u1.k2: {title: "What's wrong with it"}
 fr.l10.u1.k3: {title: "Listen: at the till"}
@@ -22,8 +22,8 @@ fr.l10.u2:
   description: Heating, hot water, noise; asking for a repair.
   tip: 'Ne … plus = not any more: il n''y a plus d''eau chaude = there is no hot water any more.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say what doesn't work in your room"}
-    - {id: g2, review: draft_ai, text: "Complain about noise and ask for a repair"}
+    - {id: g1, review: reviewed, approved: "770752aabfe8", text: "Say what doesn't work in your room"}
+    - {id: g2, review: reviewed, approved: "b47e3f67d696", text: "Complain about noise and ask for a repair"}
 fr.l10.u2.k1: {title: "Something's wrong"}
 fr.l10.u2.k2: {title: "Too noisy"}
 fr.l10.u2.k3: {title: "Call the manager"}
@@ -33,8 +33,8 @@ fr.l10.u3:
   description: A cold dish, a dirty glass, a long wait.
   tip: 'In the past, ne … pas goes around avoir: je n''ai pas commandé ça = I didn''t order that.'
   goals:
-    - {id: g1, review: draft_ai, text: "Point out a problem with your meal politely"}
-    - {id: g2, review: draft_ai, text: "Say what has gone wrong, using the past"}
+    - {id: g1, review: reviewed, approved: "b1c07bb94f94", text: "Point out a problem with your meal politely"}
+    - {id: g2, review: reviewed, approved: "82db7e2aeeaf", text: "Say what has gone wrong, using the past"}
 fr.l10.u3.k1: {title: "My dish is cold"}
 fr.l10.u3.k2: {title: "We waited"}
 fr.l10.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l10.u4:
   description: Another room, a refund, an apology.
   tip: 'Je préfère + a thing or a verb: je préfère un remboursement, je préfère rester.'
   goals:
-    - {id: g1, review: draft_ai, text: "Understand what you are offered and say what you prefer"}
-    - {id: g2, review: draft_ai, text: "Accept an apology and thank someone"}
+    - {id: g1, review: reviewed, approved: "9e7ec230c125", text: "Understand what you are offered and say what you prefer"}
+    - {id: g2, review: reviewed, approved: "d6927c34e5aa", text: "Accept an apology and thank someone"}
 fr.l10.u4.k1: {title: "Another room"}
 fr.l10.u4.k2: {title: "Sorry for the trouble"}
 fr.l10.u4.k3: {title: "Sort it out"}

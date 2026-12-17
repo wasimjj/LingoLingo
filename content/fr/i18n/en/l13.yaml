@@ -3,16 +3,16 @@ fr.l13:
   title: Planning at work
   description: Find a time, run a meeting, send documents and meet deadlines.
   goals:
-    - {id: g1, review: draft_ai, text: "Arrange a time that suits everyone"}
-    - {id: g2, review: draft_ai, text: "Talk about meetings, emails and documents"}
-    - {id: g3, review: draft_ai, text: "Say what you have just done and what is still to do"}
+    - {id: g1, review: reviewed, approved: "f60d421a1947", text: "Arrange a time that suits everyone"}
+    - {id: g2, review: reviewed, approved: "7128c74dcaad", text: "Talk about meetings, emails and documents"}
+    - {id: g3, review: reviewed, approved: "11dfb7c6d94c", text: "Say what you have just done and what is still to do"}
 fr.l13.u1:
   title: Are you free?
   description: Free or busy, suggesting another time.
   tip: 'Ça te va ? (with tu) and ça vous va ? (with vous) = does that suit you?'
   goals:
-    - {id: g1, review: draft_ai, text: "Say whether you are free or busy"}
-    - {id: g2, review: draft_ai, text: "Suggest another day or time"}
+    - {id: g1, review: reviewed, approved: "129f83ddb60a", text: "Say whether you are free or busy"}
+    - {id: g2, review: reviewed, approved: "e7308712a7ef", text: "Suggest another day or time"}
 fr.l13.u1.k1: {title: "Free or busy"}
 fr.l13.u1.k2: {title: "How about Thursday?"}
 fr.l13.u1.k3: {title: "Listen: finding a time"}
@@ -22,8 +22,8 @@ fr.l13.u2:
   description: The agenda, a presentation, sending invitations.
   tip: 'With aller + a verb, le, la or l'' go before the second verb: je vais l''envoyer.'
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about a meeting and a project"}
-    - {id: g2, review: draft_ai, text: "Say you'll take care of something"}
+    - {id: g1, review: reviewed, approved: "f53aff314910", text: "Talk about a meeting and a project"}
+    - {id: g2, review: reviewed, approved: "0a0f7911d5c2", text: "Say you'll take care of something"}
 fr.l13.u2.k1: {title: "The meeting"}
 fr.l13.u2.k2: {title: "I'll send it"}
 fr.l13.u2.k3: {title: "Set up a meeting"}
@@ -33,8 +33,8 @@ fr.l13.u3:
   description: Attachments, printing, replying.
   tip: 'Venir de + a verb = to have just done something: je viens d''envoyer le mail.'
   goals:
-    - {id: g1, review: draft_ai, text: "Send, open and print documents"}
-    - {id: g2, review: draft_ai, text: "Say you have just done something"}
+    - {id: g1, review: reviewed, approved: "9cd886dd0348", text: "Send, open and print documents"}
+    - {id: g2, review: reviewed, approved: "f8d5799f5547", text: "Say you have just done something"}
 fr.l13.u3.k1: {title: "Attached"}
 fr.l13.u3.k2: {title: "I've just sent it"}
 fr.l13.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l13.u4:
   description: When it's due, almost done, already sent.
   tip: 'Déjà and presque go between avoir and the past participle: j''ai déjà envoyé, j''ai presque fini.'
   goals:
-    - {id: g1, review: draft_ai, text: "Ask and say when something is due"}
-    - {id: g2, review: draft_ai, text: "Say what you have already or almost finished"}
+    - {id: g1, review: reviewed, approved: "bbfcd761735d", text: "Ask and say when something is due"}
+    - {id: g2, review: reviewed, approved: "768955599c97", text: "Say what you have already or almost finished"}
 fr.l13.u4.k1: {title: "When is it for?"}
 fr.l13.u4.k2: {title: "Almost done"}
 fr.l13.u4.k3: {title: "On time"}

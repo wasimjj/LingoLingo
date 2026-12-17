@@ -3,16 +3,16 @@ fr.l26:
   title: "Our planet"
   description: "Say what must be done for the environment with il faut que and the subjunctive."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what someone must do with il faut que + subjunctive"}
-    - {id: g2, review: draft_ai, text: "Say what is important or necessary for the planet"}
-    - {id: g3, review: draft_ai, text: "Suggest small changes in everyday life"}
+    - {id: g1, review: reviewed, approved: "a19c0c70667b", text: "Say what someone must do with il faut que + subjunctive"}
+    - {id: g2, review: reviewed, approved: "91a16dbcbadd", text: "Say what is important or necessary for the planet"}
+    - {id: g3, review: reviewed, approved: "a899b7cc13bb", text: "Suggest small changes in everyday life"}
 fr.l26.u1:
   title: "You have to recycle"
   description: "il faut que + subjunctive of regular verbs."
   tip: "Subjunctive of most verbs = ils form of the present without -ent, + -e, -es, -e, -ions, -iez, -ent: ils trient → que je trie."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what someone has to do"}
-    - {id: g2, review: draft_ai, text: "Talk about rubbish and recycling"}
+    - {id: g1, review: reviewed, approved: "318a48780605", text: "Say what someone has to do"}
+    - {id: g2, review: reviewed, approved: "4c40153e194a", text: "Talk about rubbish and recycling"}
 fr.l26.u1.k1: {title: "Recycling"}
 fr.l26.u1.k2: {title: "Sorting the rubbish"}
 fr.l26.u1.k3: {title: "Listen: what must we do?"}
@@ -22,8 +22,8 @@ fr.l26.u2:
   description: "Irregular subjunctives soit, ait, fasse, aille."
   tip: "Four common verbs are irregular: être → que je sois, avoir → que j'aie, faire → que je fasse, aller → que j'aille."
   goals:
-    - {id: g1, review: draft_ai, text: "Say how things must be"}
-    - {id: g2, review: draft_ai, text: "Talk about pollution and the climate"}
+    - {id: g1, review: reviewed, approved: "5b5634a06d82", text: "Say how things must be"}
+    - {id: g2, review: reviewed, approved: "3d78233006ea", text: "Talk about pollution and the climate"}
 fr.l26.u2.k1: {title: "A cleaner city"}
 fr.l26.u2.k2: {title: "The climate"}
 fr.l26.u2.k3: {title: "What must change?"}
@@ -33,8 +33,8 @@ fr.l26.u3:
   description: "Other expressions with the subjunctive, and pour que."
   tip: "Same person in both parts? Use de / pour + infinitive: Il est important de protéger… Different people? que + subjunctive."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what is important or necessary"}
-    - {id: g2, review: draft_ai, text: "Say why you do something with pour que"}
+    - {id: g1, review: reviewed, approved: "defbcd211606", text: "Say what is important or necessary"}
+    - {id: g2, review: reviewed, approved: "2bbed24809bc", text: "Say why you do something with pour que"}
 fr.l26.u3.k1: {title: "It's necessary"}
 fr.l26.u3.k2: {title: "So that…"}
 fr.l26.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l26.u4:
   description: "Everyday habits for the planet."
   tip: "Ce serait bien que + subjunctive = it would be nice if… Arrête de + verb = stop doing…"
   goals:
-    - {id: g1, review: draft_ai, text: "Suggest a small change"}
-    - {id: g2, review: draft_ai, text: "Ask someone to stop wasting"}
+    - {id: g1, review: reviewed, approved: "a63fa94b506f", text: "Suggest a small change"}
+    - {id: g2, review: reviewed, approved: "cffda595d9d7", text: "Ask someone to stop wasting"}
 fr.l26.u4.k1: {title: "Don't waste it"}
 fr.l26.u4.k2: {title: "Let's plant trees"}
 fr.l26.u4.k3: {title: "Make a suggestion"}

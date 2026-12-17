@@ -3,16 +3,16 @@ fr.l16:
   title: Comparing
   description: Compare things, places and prices, say what is best, and choose a phone in a shop.
   goals:
-    - {id: g1, review: draft_ai, text: "Compare two things with plus, moins and aussi"}
-    - {id: g2, review: draft_ai, text: "Say what is better, worse and the best"}
-    - {id: g3, review: draft_ai, text: "Compare two products and choose one in a shop"}
+    - {id: g1, review: reviewed, approved: "e8cab2a3bcb3", text: "Compare two things with plus, moins and aussi"}
+    - {id: g2, review: reviewed, approved: "fb5dabbbdee0", text: "Say what is better, worse and the best"}
+    - {id: g3, review: reviewed, approved: "49229893fc2e", text: "Compare two products and choose one in a shop"}
 fr.l16.u1:
   title: Faster, slower
   description: More, less and as … as.
   tip: 'plus … que (more … than), moins … que (less … than), aussi … que (as … as). The adjective still agrees: ma valise est plus lourde.'
   goals:
-    - {id: g1, review: draft_ai, text: "Compare two things"}
-    - {id: g2, review: draft_ai, text: "Say something is easier or harder"}
+    - {id: g1, review: reviewed, approved: "5e91987030a0", text: "Compare two things"}
+    - {id: g2, review: reviewed, approved: "47bb4473b172", text: "Say something is easier or harder"}
 fr.l16.u1.k1: {title: "Faster than the bus"}
 fr.l16.u1.k2: {title: "Easier, more comfortable"}
 fr.l16.u1.k3: {title: "Listen: which is better?"}
@@ -22,8 +22,8 @@ fr.l16.u2:
   description: meilleur, mieux, pire; comparing places.
   tip: 'Not "plus bon": say meilleur (better, with nouns) and mieux (better, with verbs). Worse is pire.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say what is better or worse"}
-    - {id: g2, review: draft_ai, text: "Compare places and the weather"}
+    - {id: g1, review: reviewed, approved: "d982c6932299", text: "Say what is better or worse"}
+    - {id: g2, review: reviewed, approved: "c2fb06daab43", text: "Compare places and the weather"}
 fr.l16.u2.k1: {title: "Better than the other"}
 fr.l16.u2.k2: {title: "North and south"}
 fr.l16.u2.k3: {title: "What do you prefer?"}
@@ -33,8 +33,8 @@ fr.l16.u3:
   description: The most, the least; more and fewer things.
   tip: 'The best: le meilleur café, la plus belle plage. With nouns: plus de, moins de, autant de (more, less, as much).'
   goals:
-    - {id: g1, review: draft_ai, text: "Say what is the best or the cheapest"}
-    - {id: g2, review: draft_ai, text: "Compare amounts: more time, more choice"}
+    - {id: g1, review: reviewed, approved: "262c8ec3cdf1", text: "Say what is the best or the cheapest"}
+    - {id: g2, review: reviewed, approved: "4c3f6d7bb4b1", text: "Compare amounts: more time, more choice"}
 fr.l16.u3.k1: {title: "The best café in town"}
 fr.l16.u3.k2: {title: "More choice, less time"}
 fr.l16.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l16.u4:
   description: Compare two models and decide.
   tip: 'This one: celui-ci (masculine), celle-ci (feminine). Je prends celle-ci: I''ll take this one.'
   goals:
-    - {id: g1, review: draft_ai, text: "Ask about the difference between two products"}
-    - {id: g2, review: draft_ai, text: "Compare price and quality, then choose"}
+    - {id: g1, review: reviewed, approved: "81948ce9811b", text: "Ask about the difference between two products"}
+    - {id: g2, review: reviewed, approved: "d1e967b09e59", text: "Compare price and quality, then choose"}
 fr.l16.u4.k1: {title: "Which model?"}
 fr.l16.u4.k2: {title: "A hundred euros more"}
 fr.l16.u4.k3: {title: "In the phone shop"}

@@ -3,16 +3,16 @@ fr.l09:
   title: Travel and hotels
   description: Book a room, check in, take a taxi and call reception.
   goals:
-    - {id: g1, review: draft_ai, text: "Book a hotel room and check in"}
-    - {id: g2, review: draft_ai, text: "Find your room and ask for what you need"}
-    - {id: g3, review: draft_ai, text: "Take a taxi and pay for it"}
+    - {id: g1, review: reviewed, approved: "477214670e1a", text: "Book a hotel room and check in"}
+    - {id: g2, review: reviewed, approved: "755de6cd3d83", text: "Find your room and ask for what you need"}
+    - {id: g3, review: reviewed, approved: "e34a6a059483", text: "Take a taxi and pay for it"}
 fr.l09.u1:
   title: Booking a room
   description: Nights, double or single rooms, breakfast and wifi.
   tip: 'Pour + a length of time says how long you plan to stay: pour deux nuits = for two nights.'
   goals:
-    - {id: g1, review: draft_ai, text: "Book a room for a number of nights"}
-    - {id: g2, review: draft_ai, text: "Check in and ask about breakfast and wifi"}
+    - {id: g1, review: reviewed, approved: "c254245d8af5", text: "Book a room for a number of nights"}
+    - {id: g2, review: reviewed, approved: "cb069571f373", text: "Check in and ask about breakfast and wifi"}
 fr.l09.u1.k1: {title: "A room for two nights"}
 fr.l09.u1.k2: {title: "At reception"}
 fr.l09.u1.k3: {title: "Listen: checking in"}
@@ -22,8 +22,8 @@ fr.l09.u2:
   description: Keys, floors, the lift; towels and pillows.
   tip: 'Floors use ordinal numbers: premier (1st), deuxième (2nd), troisième (3rd). Au premier étage = on the first floor.'
   goals:
-    - {id: g1, review: draft_ai, text: "Understand which floor your room is on"}
-    - {id: g2, review: draft_ai, text: "Ask for towels or a pillow and say something doesn't work"}
+    - {id: g1, review: reviewed, approved: "e7199d697478", text: "Understand which floor your room is on"}
+    - {id: g2, review: reviewed, approved: "409495c98dfe", text: "Ask for towels or a pillow and say something doesn't work"}
 fr.l09.u2.k1: {title: "Your key, your floor"}
 fr.l09.u2.k2: {title: "Towels, please"}
 fr.l09.u2.k3: {title: "In the room"}
@@ -33,8 +33,8 @@ fr.l09.u3:
   description: Where to, how long, paying the driver.
   tip: 'Dans + a time means "in … from now": dans vingt minutes = in twenty minutes.'
   goals:
-    - {id: g1, review: draft_ai, text: "Tell a taxi driver where to go and ask how long it takes"}
-    - {id: g2, review: draft_ai, text: "Pay the driver and ask for a receipt"}
+    - {id: g1, review: reviewed, approved: "2b1f00c4acff", text: "Tell a taxi driver where to go and ask how long it takes"}
+    - {id: g2, review: reviewed, approved: "b6a47b3bc8eb", text: "Pay the driver and ask for a receipt"}
 fr.l09.u3.k1: {title: "To the airport"}
 fr.l09.u3.k2: {title: "Paying the driver"}
 fr.l09.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l09.u4:
   description: On the phone, a wake-up call, checking out.
   tip: 'Me (m'') goes before the verb: vous pouvez me réveiller ? = can you wake me up?'
   goals:
-    - {id: g1, review: draft_ai, text: "Call reception and ask for something to be brought up"}
-    - {id: g2, review: draft_ai, text: "Ask about checking out and leaving your luggage"}
+    - {id: g1, review: reviewed, approved: "fb4f551eb998", text: "Call reception and ask for something to be brought up"}
+    - {id: g2, review: reviewed, approved: "1f061823dead", text: "Ask about checking out and leaving your luggage"}
 fr.l09.u4.k1: {title: "Hello, reception?"}
 fr.l09.u4.k2: {title: "Checking out"}
 fr.l09.u4.k3: {title: "On the phone"}

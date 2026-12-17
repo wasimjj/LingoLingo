@@ -3,16 +3,16 @@ fr.l39:
   title: "Formal and informal"
   description: "Link ideas like a written text, turn verbs into nouns, recognise everyday slang and write formal requests."
   goals:
-    - {id: g1, review: draft_ai, text: "Link ideas with formal connectors (cependant, en revanche, par conséquent)"}
-    - {id: g2, review: draft_ai, text: "Turn actions into nouns, as news and reports do"}
-    - {id: g3, review: draft_ai, text: "Recognise informal words and write a formal request or complaint"}
+    - {id: g1, review: reviewed, approved: "a9f7d18896fe", text: "Link ideas with formal connectors (cependant, en revanche, par conséquent)"}
+    - {id: g2, review: reviewed, approved: "d5230e3361b1", text: "Turn actions into nouns, as news and reports do"}
+    - {id: g3, review: reviewed, approved: "df1d62410164", text: "Recognise informal words and write a formal request or complaint"}
 fr.l39.u1:
   title: "However…"
   description: "Formal connectors."
   tip: "Spoken: mais, alors, donc. Written: cependant, en revanche, par conséquent, néanmoins."
   goals:
-    - {id: g1, review: draft_ai, text: "Contrast two facts in writing"}
-    - {id: g2, review: draft_ai, text: "Give a consequence in writing"}
+    - {id: g1, review: reviewed, approved: "61d30ca5c86d", text: "Contrast two facts in writing"}
+    - {id: g2, review: reviewed, approved: "70be3be1d272", text: "Give a consequence in writing"}
 fr.l39.u1.k1: {title: "On the other hand"}
 fr.l39.u1.k2: {title: "Indeed"}
 fr.l39.u1.k3: {title: "Listen: the report"}
@@ -22,8 +22,8 @@ fr.l39.u2:
   description: "Nouns from verbs, as in the news."
   tip: "augmenter → l'augmentation, fermer → la fermeture, arriver → l'arrivée. Most -tion nouns are feminine."
   goals:
-    - {id: g1, review: draft_ai, text: "Understand headlines with nouns"}
-    - {id: g2, review: draft_ai, text: "Say what is planned or has happened in a news style"}
+    - {id: g1, review: reviewed, approved: "8f3df94a4caf", text: "Understand headlines with nouns"}
+    - {id: g2, review: reviewed, approved: "ef3389f26012", text: "Say what is planned or has happened in a news style"}
 fr.l39.u2.k1: {title: "The closure"}
 fr.l39.u2.k2: {title: "The opening"}
 fr.l39.u2.k3: {title: "Read the headlines"}
@@ -33,8 +33,8 @@ fr.l39.u3:
   description: "Everyday informal French."
   tip: "Informal words are fine with friends, never in a formal email: le boulot = le travail, la bagnole = la voiture, le fric = l'argent."
   goals:
-    - {id: g1, review: draft_ai, text: "Understand informal words"}
-    - {id: g2, review: draft_ai, text: "Know which word to use with whom"}
+    - {id: g1, review: reviewed, approved: "43a5be40b613", text: "Understand informal words"}
+    - {id: g2, review: reviewed, approved: "f96ac58073f0", text: "Know which word to use with whom"}
 fr.l39.u3.k1: {title: "Work"}
 fr.l39.u3.k2: {title: "Money and cars"}
 fr.l39.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l39.u4:
   description: "Formal requests and complaints."
   tip: "Je vous serais reconnaissant de… = I would be grateful if you… Je me permets de… = I am taking the liberty of…"
   goals:
-    - {id: g1, review: draft_ai, text: "Make a formal request"}
-    - {id: g2, review: draft_ai, text: "Write a formal complaint"}
+    - {id: g1, review: reviewed, approved: "34040a53407e", text: "Make a formal request"}
+    - {id: g2, review: reviewed, approved: "1c034a66ab58", text: "Write a formal complaint"}
 fr.l39.u4.k1: {title: "Grateful"}
 fr.l39.u4.k2: {title: "A complaint"}
 fr.l39.u4.k3: {title: "Write a formal request"}

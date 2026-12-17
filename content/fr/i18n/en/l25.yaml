@@ -3,16 +3,16 @@ fr.l25:
   title: "In the news"
   description: "Tell what had happened before, ask questions indirectly, say where news comes from and check it."
   goals:
-    - {id: g1, review: draft_ai, text: "Tell a news story with what had happened before (plus-que-parfait)"}
-    - {id: g2, review: draft_ai, text: "Ask and report questions inside a sentence"}
-    - {id: g3, review: draft_ai, text: "Say where information comes from and whether it is true"}
+    - {id: g1, review: reviewed, approved: "3be691e9b1dd", text: "Tell a news story with what had happened before (plus-que-parfait)"}
+    - {id: g2, review: reviewed, approved: "1fee7068722a", text: "Ask and report questions inside a sentence"}
+    - {id: g3, review: reviewed, approved: "a51290cc9456", text: "Say where information comes from and whether it is true"}
 fr.l25.u1:
   title: "It had already happened"
   description: "The plus-que-parfait."
   tip: "Plus-que-parfait = imparfait of avoir / être + past participle: j'avais lu, il était parti. It is one step further back in the past."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what had happened before something else"}
-    - {id: g2, review: draft_ai, text: "Tell a short news story"}
+    - {id: g1, review: reviewed, approved: "d8d3984287f9", text: "Say what had happened before something else"}
+    - {id: g2, review: reviewed, approved: "73de68aee418", text: "Tell a short news story"}
 fr.l25.u1.k1: {title: "In the paper"}
 fr.l25.u1.k2: {title: "The thief had run away"}
 fr.l25.u1.k3: {title: "Listen: the news"}
@@ -22,8 +22,8 @@ fr.l25.u2:
   description: "Questions inside a sentence."
   tip: "No inversion and no est-ce que inside a sentence: Où habite-t-il ? → Je ne sais pas où il habite."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you wonder or don't know"}
-    - {id: g2, review: draft_ai, text: "Report what someone asked"}
+    - {id: g1, review: reviewed, approved: "29b5b69f7bc4", text: "Say what you wonder or don't know"}
+    - {id: g2, review: reviewed, approved: "a1baa1d286de", text: "Report what someone asked"}
 fr.l25.u2.k1: {title: "I wonder"}
 fr.l25.u2.k2: {title: "The journalist asked"}
 fr.l25.u2.k3: {title: "Ask indirectly"}
@@ -33,8 +33,8 @@ fr.l25.u3:
   description: "Saying where news comes from."
   tip: "selon / d'après + source. Il paraît que… = apparently, I've heard that…"
   goals:
-    - {id: g1, review: draft_ai, text: "Say where you heard something"}
-    - {id: g2, review: draft_ai, text: "Say that something is only a rumour"}
+    - {id: g1, review: reviewed, approved: "1318d26e717b", text: "Say where you heard something"}
+    - {id: g2, review: reviewed, approved: "dcd04bdebaa4", text: "Say that something is only a rumour"}
 fr.l25.u3.k1: {title: "According to the radio"}
 fr.l25.u3.k2: {title: "Apparently…"}
 fr.l25.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l25.u4:
   description: "Sharing and checking information online."
   tip: "faux / fausse = false, fake. Ça vient d'où ? = Where does it come from?"
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about what you saw online"}
-    - {id: g2, review: draft_ai, text: "Say that you check the source"}
+    - {id: g1, review: reviewed, approved: "d102afe3576a", text: "Talk about what you saw online"}
+    - {id: g2, review: reviewed, approved: "3a8ff19341ea", text: "Say that you check the source"}
 fr.l25.u4.k1: {title: "Shared online"}
 fr.l25.u4.k2: {title: "Check the source"}
 fr.l25.u4.k3: {title: "Is it true or fake?"}

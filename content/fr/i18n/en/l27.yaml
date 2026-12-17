@@ -3,16 +3,16 @@ fr.l27:
   title: "Work and careers"
   description: "Say what others want you to do, react with feelings, write a formal email and talk about yourself in an interview."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what someone wants or wishes, with the subjunctive"}
-    - {id: g2, review: draft_ai, text: "React to news with feelings (content que, dommage que)"}
-    - {id: g3, review: draft_ai, text: "Write a short formal email and present yourself in an interview"}
+    - {id: g1, review: reviewed, approved: "c3ecc3bb8f86", text: "Say what someone wants or wishes, with the subjunctive"}
+    - {id: g2, review: reviewed, approved: "e8a8bd6e2348", text: "React to news with feelings (content que, dommage que)"}
+    - {id: g3, review: reviewed, approved: "5d84c02b7f63", text: "Write a short formal email and present yourself in an interview"}
 fr.l27.u1:
   title: "My boss wants me to…"
   description: "vouloir que, souhaiter que + subjunctive."
   tip: "Different people? vouloir que + subjunctive: je veux que tu viennes. Same person? infinitive: je veux venir."
   goals:
-    - {id: g1, review: draft_ai, text: "Say what someone wants you to do"}
-    - {id: g2, review: draft_ai, text: "Talk about your job and career"}
+    - {id: g1, review: reviewed, approved: "7adc3e40e2b0", text: "Say what someone wants you to do"}
+    - {id: g2, review: reviewed, approved: "bbc4c2324b73", text: "Talk about your job and career"}
 fr.l27.u1.k1: {title: "The report"}
 fr.l27.u1.k2: {title: "A new job"}
 fr.l27.u1.k3: {title: "Listen: what does the boss want?"}
@@ -22,9 +22,9 @@ fr.l27.u2:
   description: "Feelings + que + subjunctive."
   tip: "Je suis content que tu sois là. C'est dommage que tu partes. The feeling is in the first part, the subjunctive in the second."
   goals:
-    - {id: g1, review: draft_ai, text: "Say you're glad"}
-    - {id: g2, review: draft_ai, text: "sorry or surprised about something"}
-    - {id: g3, review: draft_ai, text: "Say goodbye to a colleague"}
+    - {id: g1, review: reviewed, approved: "8fc9c265bd9c", text: "Say you're glad"}
+    - {id: g2, review: reviewed, approved: "73a44bbe3453", text: "sorry or surprised about something"}
+    - {id: g3, review: reviewed, approved: "a02b1ec245f6", text: "Say goodbye to a colleague"}
 fr.l27.u2.k1: {title: "What a pity!"}
 fr.l27.u2.k2: {title: "Your leaving party"}
 fr.l27.u2.k3: {title: "Glad or sorry?"}
@@ -34,8 +34,8 @@ fr.l27.u3:
   description: "Writing to a company."
   tip: "Start with Madame, Monsieur, end with Cordialement. Use vous and the conditionnel to be polite."
   goals:
-    - {id: g1, review: draft_ai, text: "Write a short email to apply for a job"}
-    - {id: g2, review: draft_ai, text: "Ask about the salary politely"}
+    - {id: g1, review: reviewed, approved: "113766f26ba5", text: "Write a short email to apply for a job"}
+    - {id: g2, review: reviewed, approved: "6199b9914250", text: "Ask about the salary politely"}
 fr.l27.u3.k1: {title: "Please find attached"}
 fr.l27.u3.k2: {title: "The job advert"}
 fr.l27.u3.k3: {title: "Review"}
@@ -45,8 +45,8 @@ fr.l27.u4:
   description: "Presenting yourself in an interview."
   tip: "Je suis quelqu'un de + adjective = I am a … person. Mon point fort, c'est… = My strength is…"
   goals:
-    - {id: g1, review: draft_ai, text: "Describe your strengths and weaknesses"}
-    - {id: g2, review: draft_ai, text: "Say where you see yourself in the future"}
+    - {id: g1, review: reviewed, approved: "812b5cf77ca8", text: "Describe your strengths and weaknesses"}
+    - {id: g2, review: reviewed, approved: "fca1c39ceacd", text: "Say where you see yourself in the future"}
 fr.l27.u4.k1: {title: "My strengths"}
 fr.l27.u4.k2: {title: "In five years"}
 fr.l27.u4.k3: {title: "The interview"}

@@ -3,16 +3,16 @@ fr.l15:
   title: Memories
   description: Talk about your childhood, your school days, how life used to be, and tell a short story.
   goals:
-    - {id: g1, review: draft_ai, text: "Describe where you lived and what you did as a child"}
-    - {id: g2, review: draft_ai, text: "Say how things used to be and what has changed"}
-    - {id: g3, review: draft_ai, text: "Tell a short story in the past"}
+    - {id: g1, review: reviewed, approved: "26a7b5720d7b", text: "Describe where you lived and what you did as a child"}
+    - {id: g2, review: reviewed, approved: "d73681d6996f", text: "Say how things used to be and what has changed"}
+    - {id: g3, review: reviewed, approved: "01a4314ea1a0", text: "Tell a short story in the past"}
 fr.l15.u1:
   title: Childhood
   description: Where you lived, who you played with.
   tip: 'The imparfait describes the past: j''habitais (I lived / I used to live), on jouait (we used to play).'
   goals:
-    - {id: g1, review: draft_ai, text: "Say where you lived as a child"}
-    - {id: g2, review: draft_ai, text: "Recognise an old friend and remember together"}
+    - {id: g1, review: reviewed, approved: "c97bfe520b91", text: "Say where you lived as a child"}
+    - {id: g2, review: reviewed, approved: "de24fd9f756d", text: "Recognise an old friend and remember together"}
 fr.l15.u1.k1: {title: "When I was little"}
 fr.l15.u1.k2: {title: "Do you remember me?"}
 fr.l15.u1.k3: {title: "Listen: my old street"}
@@ -22,8 +22,8 @@ fr.l15.u2:
   description: Teachers, classes, favourite subjects.
   tip: 'Être and avoir in the imparfait: j''étais (I was), j''avais (I had).'
   goals:
-    - {id: g1, review: draft_ai, text: "Describe your school and your teachers"}
-    - {id: g2, review: draft_ai, text: "Say which subjects you loved or hated"}
+    - {id: g1, review: reviewed, approved: "bf423448b29c", text: "Describe your school and your teachers"}
+    - {id: g2, review: reviewed, approved: "853f83eae0ec", text: "Say which subjects you loved or hated"}
 fr.l15.u2.k1: {title: "My school"}
 fr.l15.u2.k2: {title: "My favourite subject"}
 fr.l15.u2.k3: {title: "Tell me about school"}
@@ -33,8 +33,8 @@ fr.l15.u3:
   description: Before and now; habits and holidays.
   tip: 'The imparfait is for habits: tous les samedis, chaque été, on allait à la mer.'
   goals:
-    - {id: g1, review: draft_ai, text: "Compare life before and now"}
-    - {id: g2, review: draft_ai, text: "Say what you used to do regularly"}
+    - {id: g1, review: reviewed, approved: "994905ef1668", text: "Compare life before and now"}
+    - {id: g2, review: reviewed, approved: "c4b8a17f8a26", text: "Say what you used to do regularly"}
 fr.l15.u3.k1: {title: "Before and now"}
 fr.l15.u3.k2: {title: "Every summer"}
 fr.l15.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l15.u4:
   description: The setting, then what happened.
   tip: 'Imparfait for the background, passé composé for what happened: il pleuvait quand je suis arrivé.'
   goals:
-    - {id: g1, review: draft_ai, text: "Set the scene and say what happened"}
-    - {id: g2, review: draft_ai, text: "Catch up with an old friend"}
+    - {id: g1, review: reviewed, approved: "44d9ca704910", text: "Set the scene and say what happened"}
+    - {id: g2, review: reviewed, approved: "55c821177ff4", text: "Catch up with an old friend"}
 fr.l15.u4.k1: {title: "It was raining"}
 fr.l15.u4.k2: {title: "The good old days"}
 fr.l15.u4.k3: {title: "My story"}

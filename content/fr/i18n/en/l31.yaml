@@ -3,16 +3,16 @@ fr.l31:
   title: "Society"
   description: "Express doubt, concede a point, weigh up arguments and talk about getting involved in your community."
   goals:
-    - {id: g1, review: draft_ai, text: "Express doubt with the subjunctive (je ne pense pas que, je doute que)"}
-    - {id: g2, review: draft_ai, text: "Concede a point with bien que and même si"}
-    - {id: g3, review: draft_ai, text: "Weigh up the pros and cons of an idea"}
+    - {id: g1, review: reviewed, approved: "c4910cde6911", text: "Express doubt with the subjunctive (je ne pense pas que, je doute que)"}
+    - {id: g2, review: reviewed, approved: "c11a8ed993d6", text: "Concede a point with bien que and même si"}
+    - {id: g3, review: reviewed, approved: "b16d40accea1", text: "Weigh up the pros and cons of an idea"}
 fr.l31.u1:
   title: "I'm not sure that…"
   description: "Subjunctive after doubt and negative opinions."
   tip: "Je pense que + indicative (you are sure). Je ne pense pas que + subjunctive (you doubt it)."
   goals:
-    - {id: g1, review: draft_ai, text: "Say you doubt something"}
-    - {id: g2, review: draft_ai, text: "Say who is right"}
+    - {id: g1, review: reviewed, approved: "a35c11ad0225", text: "Say you doubt something"}
+    - {id: g2, review: reviewed, approved: "3c4528e7ef56", text: "Say who is right"}
 fr.l31.u1.k1: {title: "I doubt it"}
 fr.l31.u1.k2: {title: "Who is right?"}
 fr.l31.u1.k3: {title: "Listen: do they agree?"}
@@ -22,8 +22,8 @@ fr.l31.u2:
   description: "bien que + subjunctive, même si + indicative."
   tip: "bien que is followed by the subjunctive (bien qu'il soit jeune). même si takes the normal tense (même si c'est difficile)."
   goals:
-    - {id: g1, review: draft_ai, text: "Admit a point but keep your opinion"}
-    - {id: g2, review: draft_ai, text: "Talk about fairness and equality"}
+    - {id: g1, review: reviewed, approved: "ea53fc7b8434", text: "Admit a point but keep your opinion"}
+    - {id: g2, review: reviewed, approved: "2fea4867b383", text: "Talk about fairness and equality"}
 fr.l31.u2.k1: {title: "Even if it's hard"}
 fr.l31.u2.k2: {title: "Equality"}
 fr.l31.u2.k3: {title: "Although…"}
@@ -33,8 +33,8 @@ fr.l31.u3:
   description: "Weighing up arguments."
   tip: "d'un côté…, de l'autre… = on the one hand…, on the other… Par contre = however, on the other hand."
   goals:
-    - {id: g1, review: draft_ai, text: "Give the pros and cons"}
-    - {id: g2, review: draft_ai, text: "Take part in a debate"}
+    - {id: g1, review: reviewed, approved: "fc46ee153d46", text: "Give the pros and cons"}
+    - {id: g2, review: reviewed, approved: "e6fd42f9e30d", text: "Take part in a debate"}
 fr.l31.u3.k1: {title: "The advantages"}
 fr.l31.u3.k2: {title: "The drawbacks"}
 fr.l31.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l31.u4:
   description: "Volunteering and helping your community."
   tip: "ça vaut la peine de + infinitive = it's worth (doing). s'engager pour = to get involved for a cause."
   goals:
-    - {id: g1, review: draft_ai, text: "Talk about volunteering"}
-    - {id: g2, review: draft_ai, text: "Say why something is worth doing"}
+    - {id: g1, review: reviewed, approved: "c5014e96c210", text: "Talk about volunteering"}
+    - {id: g2, review: reviewed, approved: "7d0d03506dfb", text: "Say why something is worth doing"}
 fr.l31.u4.k1: {title: "Volunteering"}
 fr.l31.u4.k2: {title: "It's worth it"}
 fr.l31.u4.k3: {title: "Why get involved?"}

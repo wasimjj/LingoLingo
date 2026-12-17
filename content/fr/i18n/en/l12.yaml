@@ -3,16 +3,16 @@ fr.l12:
   title: When things go wrong
   description: Cancelled trains, lost or stolen things, and emergencies.
   goals:
-    - {id: g1, review: draft_ai, text: "Deal with a cancelled or delayed train"}
-    - {id: g2, review: draft_ai, text: "Report something lost or stolen and describe it"}
-    - {id: g3, review: draft_ai, text: "Ask for help in an emergency"}
+    - {id: g1, review: reviewed, approved: "60146323c9d0", text: "Deal with a cancelled or delayed train"}
+    - {id: g2, review: reviewed, approved: "9bcdf53da95a", text: "Report something lost or stolen and describe it"}
+    - {id: g3, review: reviewed, approved: "b710f2a58a3e", text: "Ask for help in an emergency"}
 fr.l12.u1:
   title: The train is cancelled
   description: Platforms, the next train, why it's late.
   tip: 'À cause de + a noun, parce que + a sentence: à cause d''une grève, parce que le train est annulé.'
   goals:
-    - {id: g1, review: draft_ai, text: "Ask about the next train and whether your ticket is valid"}
-    - {id: g2, review: draft_ai, text: "Explain why you are late"}
+    - {id: g1, review: reviewed, approved: "f1fb6a2e19aa", text: "Ask about the next train and whether your ticket is valid"}
+    - {id: g2, review: reviewed, approved: "9043b4a5e07e", text: "Explain why you are late"}
 fr.l12.u1.k1: {title: "Cancelled"}
 fr.l12.u1.k2: {title: "Because of a strike"}
 fr.l12.u1.k3: {title: "Listen: at the station"}
@@ -22,8 +22,8 @@ fr.l12.u2:
   description: A wallet, the police station, when and where.
   tip: 'Put est-ce que after a question word: où est-ce que…, quand est-ce que…, qu''est-ce que…'
   goals:
-    - {id: g1, review: draft_ai, text: "Report that something was lost or stolen"}
-    - {id: g2, review: draft_ai, text: "Say when and where it happened and what was inside"}
+    - {id: g1, review: reviewed, approved: "a68257406401", text: "Report that something was lost or stolen"}
+    - {id: g2, review: reviewed, approved: "527388a95e48", text: "Say when and where it happened and what was inside"}
 fr.l12.u2.k1: {title: "My wallet!"}
 fr.l12.u2.k2: {title: "When and where?"}
 fr.l12.u2.k3: {title: "At the police station"}
@@ -33,8 +33,8 @@ fr.l12.u3:
   description: Small, black, leather; blocking a card.
   tip: 'Most adjectives come after the noun (un sac noir); a few short ones come before (un petit sac, un vieux sac).'
   goals:
-    - {id: g1, review: draft_ai, text: "Describe a lost object"}
-    - {id: g2, review: draft_ai, text: "Say what you have done about a lost card"}
+    - {id: g1, review: reviewed, approved: "90d18e202906", text: "Describe a lost object"}
+    - {id: g2, review: reviewed, approved: "7df5e2026645", text: "Say what you have done about a lost card"}
 fr.l12.u3.k1: {title: "What does it look like?"}
 fr.l12.u3.k2: {title: "Block the card"}
 fr.l12.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l12.u4:
   description: Help! Ambulance, police, fire brigade.
   tip: 'Orders with vous end in -ez: appelez, restez. To say don''t: ne bougez pas.'
   goals:
-    - {id: g1, review: draft_ai, text: "Call for help and ask someone to call the emergency services"}
-    - {id: g2, review: draft_ai, text: "Say someone is hurt and understand simple instructions"}
+    - {id: g1, review: reviewed, approved: "1e8fae7d6c0c", text: "Call for help and ask someone to call the emergency services"}
+    - {id: g2, review: reviewed, approved: "e43f009ae2bb", text: "Say someone is hurt and understand simple instructions"}
 fr.l12.u4.k1: {title: "Help!"}
 fr.l12.u4.k2: {title: "Don't move"}
 fr.l12.u4.k3: {title: "In an emergency"}

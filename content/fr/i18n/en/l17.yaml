@@ -3,16 +3,16 @@ fr.l17:
   title: The future
   description: Talk about plans and dreams, the weather to come, make promises, and plan a trip with a friend.
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you will do next summer and one day"}
-    - {id: g2, review: draft_ai, text: "Say what will happen if something else happens"}
-    - {id: g3, review: draft_ai, text: "Plan a trip with a friend"}
+    - {id: g1, review: reviewed, approved: "30f32514253d", text: "Say what you will do next summer and one day"}
+    - {id: g2, review: reviewed, approved: "e5f3f05d19d1", text: "Say what will happen if something else happens"}
+    - {id: g3, review: reviewed, approved: "92fb1359a5bd", text: "Plan a trip with a friend"}
 fr.l17.u1:
   title: Plans and dreams
   description: Next year, one day.
   tip: 'The futur simple: the infinitive + -ai, -as, -a: je voyager-ai, tu partir-as, on visiter-a.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you will do next year"}
-    - {id: g2, review: draft_ai, text: "Talk about a dream for one day"}
+    - {id: g1, review: reviewed, approved: "992ce8b713d3", text: "Say what you will do next year"}
+    - {id: g2, review: reviewed, approved: "dd557102ef3f", text: "Talk about a dream for one day"}
 fr.l17.u1.k1: {title: "Next summer"}
 fr.l17.u1.k2: {title: "One day"}
 fr.l17.u1.k3: {title: "Listen: holiday plans"}
@@ -22,8 +22,8 @@ fr.l17.u2:
   description: Common verbs with their own future.
   tip: 'Some verbs change their stem but keep the endings: aller → j''irai, faire → je ferai, être → je serai, avoir → j''aurai, pouvoir → je pourrai.'
   goals:
-    - {id: g1, review: draft_ai, text: "Use irai, ferai, serai, aurai, pourrai"}
-    - {id: g2, review: draft_ai, text: "Say what the weather will be like"}
+    - {id: g1, review: reviewed, approved: "c7133468f40e", text: "Use irai, ferai, serai, aurai, pourrai"}
+    - {id: g2, review: reviewed, approved: "3bf04cc0a986", text: "Say what the weather will be like"}
 fr.l17.u2.k1: {title: "We'll go to Brittany"}
 fr.l17.u2.k2: {title: "The forecast"}
 fr.l17.u2.k3: {title: "My plans"}
@@ -33,8 +33,8 @@ fr.l17.u3:
   description: Conditions and promises.
   tip: 'Si + present, then the future: s''il fait beau, on ira à la plage.'
   goals:
-    - {id: g1, review: draft_ai, text: "Say what you will do if something happens"}
-    - {id: g2, review: draft_ai, text: "Make a promise"}
+    - {id: g1, review: reviewed, approved: "4686b9a75c04", text: "Say what you will do if something happens"}
+    - {id: g2, review: reviewed, approved: "d2dcbfa733e7", text: "Make a promise"}
 fr.l17.u3.k1: {title: "If it rains"}
 fr.l17.u3.k2: {title: "I promise"}
 fr.l17.u3.k3: {title: "Review"}
@@ -44,8 +44,8 @@ fr.l17.u4:
   description: Where, how and where to sleep.
   tip: 'After quand about the future, French uses the future too: quand on sera en Bretagne (when we are in Brittany).'
   goals:
-    - {id: g1, review: draft_ai, text: "Decide where to go and how to travel"}
-    - {id: g2, review: draft_ai, text: "Share out the tasks for a trip"}
+    - {id: g1, review: reviewed, approved: "7d0b8d8951bc", text: "Decide where to go and how to travel"}
+    - {id: g2, review: reviewed, approved: "d00ccf1b140f", text: "Share out the tasks for a trip"}
 fr.l17.u4.k1: {title: "Train or car?"}
 fr.l17.u4.k2: {title: "When we're there"}
 fr.l17.u4.k3: {title: "Planning with a friend"}

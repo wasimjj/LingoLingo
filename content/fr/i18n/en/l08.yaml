@@ -4,7 +4,7 @@ fr.l08:
   description: Talk about your home and your clothes, say what hurts and give simple advice.
   goals:
     - {id: g1, review: reviewed, approved: "424551d27598", text: "Describe your home and say where things are"}
-    - {id: g2, review: draft_ai, text: "Talk about clothes and try something on in a shop"}
+    - {id: g2, review: reviewed, approved: "e60b03566fd9", text: "Talk about clothes and try something on in a shop"}
     - {id: g3, review: reviewed, approved: "9508c6d4ed58", text: "Say what hurts and understand simple advice"}
 fr.l08.u1:
   title: My home
