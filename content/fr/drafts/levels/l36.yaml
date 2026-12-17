@@ -1,0 +1,173 @@
+# Level 36 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 36
+cefr: B2.1
+stage: 4
+title: Tomorrow's world
+description: Talk about what will have happened, how likely things are, science and our digital lives.
+goals:
+  - Say what will have happened with the futur antérieur
+  - Say how likely something is (il se peut que, sans doute)
+  - Put emphasis with c'est… qui / que and talk about trends
+units:
+  - title: As soon as I've finished
+    description: The futur antérieur, with dès que and lorsque.
+    tip: 'Futur antérieur = avoir / être in the futur + past participle: j''aurai fini, je serai arrivé. After dès que / lorsque about the future, French uses a future tense.'
+    goals: [Say what you will do once something is done, Say what will have happened by a date]
+    grammar:
+      id: fr.g.futur-anterieur
+      title: "Will have done: the futur antérieur"
+      summary: Je t'appellerai dès que je serai arrivé.
+      body: |
+        **avoir / être** in the futur + past participle: *j'**aurai** fini, tu **auras** terminé, je **serai** arrivé*.
+
+        - Done before another future action: *Lorsque tu **auras fini**, tu pourras sortir.*
+        - Done by a future time: ***D'ici demain**, j'**aurai** tout **terminé**.*
+
+        Unlike English, after **dès que / lorsque / quand** about the future, French uses the future: *dès que je **serai** arrivé* (as soon as I arrive).
+    lessons:
+      - title: As soon as I arrive
+        vocab:
+          - [dès que, conjunction, dɛ.kə, dès-que, "⚡", [as soon as], deh KUH]
+          - [lorsque, conjunction, lɔʁs.kə, lors-que, "🕰️", [when], lorss-KUH]
+        sentences:
+          - ["Je t'appellerai dès que je serai arrivé.", "I'll call you as soon as I've arrived.", [], ["Je t'appellerai dès que je serai arrivée."]]
+          - ["Lorsque tu auras fini, tu pourras sortir.", "When you've finished, you can go out.", []]
+          - ["Dès que j'aurai terminé, je t'aide.", "As soon as I'm done, I'll help you.", []]
+      - title: By tomorrow
+        vocab:
+          - [d'ici, preposition, di.si, d'i-ci, "📅", [by, from here], dee-SEE, {note: "d'ici demain = by tomorrow"}]
+          - [la mise à jour, noun, la.mi.za.ʒuʁ, la-mi-sa-jour, "🔄", [the update], la mee-za-ZHOOR, {g: f}]
+          - [la solution, noun, la.sɔ.ly.sjɔ̃, la-so-lu-tion, "🧩", [the solution], la so-lew-SYOHN, {g: f}]
+        sentences:
+          - ["D'ici demain, j'aurai tout terminé.", "By tomorrow, I'll have finished everything.", []]
+          - ["La mise à jour sera installée dans une heure.", "The update will be installed in an hour.", []]
+          - ["Dans dix ans, on aura trouvé une solution.", "In ten years, we'll have found a solution.", []]
+    third: "Listen: when will it be done?"
+  - title: It may happen
+    description: Saying how likely something is.
+    tip: 'il se peut que + subjunctive = it may be that. sans doute = probably (not "without doubt"!).'
+    goals: [Say how likely something is, Talk about robots and jobs]
+    grammar:
+      id: fr.g.probability
+      title: "Probably, maybe"
+      summary: Il se peut qu'il pleuve. Il viendra sans doute plus tard.
+      body: |
+        From sure to unsure:
+
+        | | |
+        |---|---|
+        | **certainement** | certainly |
+        | **probablement / sans doute** | probably |
+        | **peut-être** | maybe |
+        | **il se peut que** + subjunctive | it may be that |
+
+        Careful: **sans doute** means *probably*. "Without any doubt" is **sans aucun doute**.
+    lessons:
+      - title: Maybe it will rain
+        vocab:
+          - [il se peut que, expression, il.sə.pø.kə, il-se-peut-que, "🌦️", ["it may be that", "maybe"], eel suh puh KUH, {stress: 2}]
+          - [probablement, adverb, pʁɔ.ba.blə.mɑ̃, pro-ba-ble-ment, "🎲", [probably], pro-ba-bluh-MAHN]
+          - [sans doute, adverb, sɑ̃.dut, sans-doute, "🤔", [probably], sahn DOOT]
+        sentences:
+          - ["Il se peut qu'il pleuve demain.", "It may rain tomorrow.", []]
+          - ["Il viendra sans doute plus tard.", "He'll probably come later.", []]
+          - ["Probablement, oui.", "Probably, yes.", []]
+      - title: Robots
+        vocab:
+          - [le robot, noun, lə.ʁɔ.bo, le-ro-bot, "🤖", [the robot], luh ro-BOH, {g: m, pl: les robots}]
+          - [remplacer, verb, ʁɑ̃.pla.se, rem-pla-cer, "🔁", [to replace], rahn-pla-SAY]
+          - [le métier, noun, lə.me.tje, le-mé-tier, "🧑‍🔧", [the job, the trade, the profession], luh may-TYAY, {g: m, pl: les métiers}]
+        sentences:
+          - ["Les robots vont remplacer certains métiers.", "Robots are going to replace some jobs.", []]
+          - ["Il se peut que ce métier disparaisse.", "This job may disappear.", []]
+    third: How likely is it?
+  - title: It was a researcher who…
+    description: Putting emphasis with c'est… qui, c'est… que, ce qui… c'est.
+    tip: 'c''est… qui / c''est… que puts the spotlight on one part: C''est une chercheuse qui a découvert…'
+    goals: [Put the important part first, Talk about science and discoveries]
+    grammar:
+      id: fr.g.emphasis
+      title: "Emphasis: c'est… qui, ce qui… c'est"
+      summary: C'est une chercheuse qui a découvert ce vaccin. Ce qui me fascine, c'est…
+      body: |
+        - **C'est** + person / thing + **qui** + verb: ***C'est** une chercheuse **qui** a découvert ce vaccin.*
+        - **C'est** + other part + **que**: ***C'est** ici **qu'**ils ont fait cette découverte.*
+        - **Ce qui** + verb, **c'est** …: ***Ce qui** me fascine, **c'est** l'intelligence artificielle.*
+
+        English often uses stress in the voice instead: *IT was a researcher who…*
+    lessons:
+      - title: A discovery
+        vocab:
+          - [la recherche, noun, la.ʁə.ʃɛʁʃ, la-re-cherche, "🔬", [research], la ruh-SHAIRSH, {g: f}]
+          - [le chercheur, noun, lə.ʃɛʁ.ʃœʁ, le-cher-cheur, "🧑‍🔬", [the researcher, the scientist], luh shair-SHUHR, {g: m, fem: la chercheuse, fem_ipa: la.ʃɛʁ.ʃøz}]
+          - [découvrir, verb, de.ku.vʁiʁ, dé-cou-vrir, "🔭", [to discover, to find out], day-koo-VREER, {ex: découvert}]
+        sentences:
+          - ["C'est une chercheuse qui a découvert ce vaccin.", "It was a researcher who discovered this vaccine.", []]
+          - ["La recherche avance très vite.", "Research is moving very fast.", []]
+          - ["C'est ici qu'ils ont fait cette découverte.", "It's here that they made this discovery.", []]
+      - title: Artificial intelligence
+        vocab:
+          - [l'intelligence artificielle, noun, lɛ̃.te.li.ʒɑ̃.saʁ.ti.fi.sjɛl, l'in-te-lli-gen-sar-ti-fi-cielle, "🧠", [artificial intelligence, AI], lan-tay-lee-zhahns ar-tee-fee-SYEL, {g: f}]
+          - [fasciner, verb, fa.si.ne, fa-sci-ner, "🤩", [to fascinate], fa-see-NAY]
+          - [le danger, noun, lə.dɑ̃.ʒe, le-dan-ger, "⚠️", [the danger], luh dahn-ZHAY, {g: m}]
+        sentences:
+          - ["Ce qui me fascine, c'est l'intelligence artificielle.", "What fascinates me is artificial intelligence.", []]
+          - ["C'est le danger qui m'inquiète.", "It's the danger that worries me.", []]
+          - ["C'est toi qui as raison.", "You're the one who's right.", []]
+    third: Review
+  - title: More and more screens
+    description: Trends and our digital lives.
+    tip: 'de plus en plus = more and more. de moins en moins = less and less. + de before a noun: de plus en plus de temps.'
+    goals: [Describe a trend, Talk about screens and personal data]
+    grammar:
+      id: fr.g.trends
+      title: "More and more, less and less"
+      summary: On passe de plus en plus de temps devant les écrans.
+      body: |
+        - **de plus en plus** / **de moins en moins** + adjective or verb: *Les jeunes lisent **de moins en moins**.*
+        - + **de** + noun: ***de plus en plus de** temps*
+
+        Commands with *vous*: ***Protégez** vos données.* — Protect your data.
+    lessons:
+      - title: Screens
+        vocab:
+          - [l'écran, noun, le.kʁɑ̃, l'é-cran, "🖥️", [the screen], lay-KRAHN, {g: m, pl: les écrans}]
+          - [de plus en plus, adverb, də.ply.zɑ̃.ply, de-plu-zen-plus, "📈", [more and more], duh plew-zahn PLEW]
+          - [de moins en moins, adverb, də.mwɛ̃.zɑ̃.mwɛ̃, de-moin-zen-moins, "📉", [less and less, fewer and fewer], duh mwan-zahn MWAN]
+        sentences:
+          - ["On passe de plus en plus de temps devant les écrans.", "We spend more and more time in front of screens.", []]
+          - ["Les jeunes lisent de moins en moins.", "Young people read less and less.", []]
+      - title: Your data
+        vocab:
+          - [se déconnecter, verb, sə.de.kɔ.nɛk.te, se-dé-co-nnec-ter, "📴", [to log off, to disconnect, to switch off], suh day-ko-nek-TAY]
+          - [dépendant, adjective, de.pɑ̃.dɑ̃, dé-pen-dant, "🔗", [dependent, addicted], day-pahn-DAHN, {fem: dépendante, fem_ipa: de.pɑ̃.dɑ̃t}]
+          - [les données, noun, le.dɔ.ne, les-do-nnées, "🗄️", [data], lay do-NAY, {g: f}]
+        sentences:
+          - ["Je me déconnecte le week-end.", "I switch off at the weekend.", []]
+          - ["Il est devenu dépendant à son téléphone.", "He's become addicted to his phone.", []]
+          - ["Protégez vos données personnelles.", "Protect your personal data.", []]
+    third: Talk about your screen time
+glossary:
+  - [dès, dɛ, "", [from, as soon as], "dès que = as soon as"]
+  - [artificielle, aʁ.ti.fi.sjɛl, artificiel, [artificial]]
+  - ["l'intelligence", lɛ̃.te.li.ʒɑ̃s, "", [intelligence]]
+  - [auras, ɔ.ʁa, avoir, [will have]]
+  - [certains, sɛʁ.tɛ̃, certain, [some, certain]]
+  - [déconnecte, de.kɔ.nɛkt, se déconnecter, [switch off, log off]]
+  - [découvert, de.ku.vɛʁ, découvrir, [discovered]]
+  - [découverte, de.ku.vɛʁt, "", [discovery]]
+  - [disparaisse, dis.pa.ʁɛs, disparaître, [disappear], "qu'il disparaisse (subjunctive)"]
+  - [fascine, fa.sin, fasciner, [fascinates]]
+  - [installée, ɛ̃s.ta.le, installer, [installed]]
+  - [jeunes, ʒœn, jeune, [young people, young]]
+  - [lisent, liz, lire, [read]]
+  - ["m'inquiète", mɛ̃.kjɛt, me + inquiéter, [worries me]]
+  - [personnelles, pɛʁ.sɔ.nɛl, personnel, [personal]]
+  - [pleuve, plœv, pleuvoir, [rain], "qu'il pleuve (subjunctive)"]
+  - [pourras, pu.ʁa, pouvoir, [will be able to, can]]
+  - [protégez, pʁɔ.te.ʒe, protéger, [protect]]
+  - ["qu'ils", kil, que + ils, [that they]]
+  - ["t'aide", tɛd, te + aider, ["help you"]]
+  - [terminé, tɛʁ.mi.ne, terminer, [finished]]
+  - [vaccin, vak.sɛ̃, le vaccin, [vaccine]]
+  - [viendra, vjɛ̃.dʁa, venir, [will come]]

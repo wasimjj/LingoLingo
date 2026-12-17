@@ -1,0 +1,139 @@
+# English overlay for level 36. Drafted by AI: not yet reviewed.
+fr.l36:
+  title: "Tomorrow's world"
+  description: "Talk about what will have happened, how likely things are, science and our digital lives."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what will have happened with the futur antérieur"}
+    - {id: g2, review: draft_ai, text: "Say how likely something is (il se peut que, sans doute)"}
+    - {id: g3, review: draft_ai, text: "Put emphasis with c'est… qui / que and talk about trends"}
+fr.l36.u1:
+  title: "As soon as I've finished"
+  description: "The futur antérieur, with dès que and lorsque."
+  tip: "Futur antérieur = avoir / être in the futur + past participle: j'aurai fini, je serai arrivé. After dès que / lorsque about the future, French uses a future tense."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you will do once something is done"}
+    - {id: g2, review: draft_ai, text: "Say what will have happened by a date"}
+fr.l36.u1.k1: {title: "As soon as I arrive"}
+fr.l36.u1.k2: {title: "By tomorrow"}
+fr.l36.u1.k3: {title: "Listen: when will it be done?"}
+fr.l36.u1.k4: {title: "Checkpoint"}
+fr.l36.u2:
+  title: "It may happen"
+  description: "Saying how likely something is."
+  tip: "il se peut que + subjunctive = it may be that. sans doute = probably (not \"without doubt\"!)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how likely something is"}
+    - {id: g2, review: draft_ai, text: "Talk about robots and jobs"}
+fr.l36.u2.k1: {title: "Maybe it will rain"}
+fr.l36.u2.k2: {title: "Robots"}
+fr.l36.u2.k3: {title: "How likely is it?"}
+fr.l36.u2.k4: {title: "Checkpoint"}
+fr.l36.u3:
+  title: "It was a researcher who…"
+  description: "Putting emphasis with c'est… qui, c'est… que, ce qui… c'est."
+  tip: "c'est… qui / c'est… que puts the spotlight on one part: C'est une chercheuse qui a découvert…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Put the important part first"}
+    - {id: g2, review: draft_ai, text: "Talk about science and discoveries"}
+fr.l36.u3.k1: {title: "A discovery"}
+fr.l36.u3.k2: {title: "Artificial intelligence"}
+fr.l36.u3.k3: {title: "Review"}
+fr.l36.u3.k4: {title: "Checkpoint"}
+fr.l36.u4:
+  title: "More and more screens"
+  description: "Trends and our digital lives."
+  tip: "de plus en plus = more and more. de moins en moins = less and less. + de before a noun: de plus en plus de temps."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe a trend"}
+    - {id: g2, review: draft_ai, text: "Talk about screens and personal data"}
+fr.l36.u4.k1: {title: "Screens"}
+fr.l36.u4.k2: {title: "Your data"}
+fr.l36.u4.k3: {title: "Talk about your screen time"}
+fr.l36.u4.k4: {title: "Checkpoint"}
+
+fr.s.je-t-appellerai-des-que-je-serai-arrive: {tr: "I'll call you as soon as I've arrived."}
+fr.s.lorsque-tu-auras-fini-tu-pourras-sortir: {tr: "When you've finished, you can go out."}
+fr.s.des-que-j-aurai-termine-je-t-aide: {tr: "As soon as I'm done, I'll help you."}
+fr.s.d-ici-demain-j-aurai-tout-termine: {tr: "By tomorrow, I'll have finished everything."}
+fr.s.la-mise-a-jour-sera-installee-dans-une-heure: {tr: "The update will be installed in an hour."}
+fr.s.dans-dix-ans-on-aura-trouve-une-solution: {tr: "In ten years, we'll have found a solution."}
+fr.s.il-se-peut-qu-il-pleuve-demain: {tr: "It may rain tomorrow."}
+fr.s.il-viendra-sans-doute-plus-tard: {tr: "He'll probably come later."}
+fr.s.probablement-oui: {tr: "Probably, yes."}
+fr.s.les-robots-vont-remplacer-certains-metiers: {tr: "Robots are going to replace some jobs."}
+fr.s.il-se-peut-que-ce-metier-disparaisse: {tr: "This job may disappear."}
+fr.s.c-est-une-chercheuse-qui-a-decouvert-ce-vaccin: {tr: "It was a researcher who discovered this vaccine."}
+fr.s.la-recherche-avance-tres-vite: {tr: "Research is moving very fast."}
+fr.s.c-est-ici-qu-ils-ont-fait-cette-decouverte: {tr: "It's here that they made this discovery."}
+fr.s.ce-qui-me-fascine-c-est-l-intelligence-artificielle: {tr: "What fascinates me is artificial intelligence."}
+fr.s.c-est-le-danger-qui-m-inquiete: {tr: "It's the danger that worries me."}
+fr.s.c-est-toi-qui-as-raison: {tr: "You're the one who's right."}
+fr.s.on-passe-de-plus-en-plus-de-temps-devant-les-ecrans: {tr: "We spend more and more time in front of screens."}
+fr.s.les-jeunes-lisent-de-moins-en-moins: {tr: "Young people read less and less."}
+fr.s.je-me-deconnecte-le-week-end: {tr: "I switch off at the weekend."}
+fr.s.il-est-devenu-dependant-a-son-telephone: {tr: "He's become addicted to his phone."}
+fr.s.protegez-vos-donnees-personnelles: {tr: "Protect your personal data."}
+fr.g.futur-anterieur:
+  title: "Will have done: the futur antérieur"
+  summary: "Je t'appellerai dès que je serai arrivé."
+  body: |
+    **avoir / être** in the futur + past participle: *j'**aurai** fini, tu **auras** terminé, je **serai** arrivé*.
+
+    - Done before another future action: *Lorsque tu **auras fini**, tu pourras sortir.*
+    - Done by a future time: ***D'ici demain**, j'**aurai** tout **terminé**.*
+
+    Unlike English, after **dès que / lorsque / quand** about the future, French uses the future: *dès que je **serai** arrivé* (as soon as I arrive).
+fr.v.des-que: {gloss: ["as soon as"]}
+fr.v.lorsque: {gloss: ["when"]}
+fr.v.d-ici: {gloss: ["by", "from here"], note: "d'ici demain = by tomorrow"}
+fr.v.la-mise-a-jour: {gloss: ["the update"]}
+fr.v.la-solution: {gloss: ["the solution"]}
+fr.g.probability:
+  title: "Probably, maybe"
+  summary: "Il se peut qu'il pleuve. Il viendra sans doute plus tard."
+  body: |
+    From sure to unsure:
+
+    | | |
+    |---|---|
+    | **certainement** | certainly |
+    | **probablement / sans doute** | probably |
+    | **peut-être** | maybe |
+    | **il se peut que** + subjunctive | it may be that |
+
+    Careful: **sans doute** means *probably*. "Without any doubt" is **sans aucun doute**.
+fr.v.il-se-peut-que: {gloss: ["it may be that", "maybe"]}
+fr.v.probablement: {gloss: ["probably"]}
+fr.v.sans-doute: {gloss: ["probably"]}
+fr.v.le-robot: {gloss: ["the robot"]}
+fr.v.remplacer: {gloss: ["to replace"]}
+fr.v.le-metier: {gloss: ["the job", "the trade", "the profession"]}
+fr.g.emphasis:
+  title: "Emphasis: c'est… qui, ce qui… c'est"
+  summary: "C'est une chercheuse qui a découvert ce vaccin. Ce qui me fascine, c'est…"
+  body: |
+    - **C'est** + person / thing + **qui** + verb: ***C'est** une chercheuse **qui** a découvert ce vaccin.*
+    - **C'est** + other part + **que**: ***C'est** ici **qu'**ils ont fait cette découverte.*
+    - **Ce qui** + verb, **c'est** …: ***Ce qui** me fascine, **c'est** l'intelligence artificielle.*
+
+    English often uses stress in the voice instead: *IT was a researcher who…*
+fr.v.la-recherche: {gloss: ["research"]}
+fr.v.le-chercheur: {gloss: ["the researcher", "the scientist"]}
+fr.v.decouvrir: {gloss: ["to discover", "to find out"]}
+fr.v.l-intelligence-artificielle: {gloss: ["artificial intelligence", "AI"]}
+fr.v.fasciner: {gloss: ["to fascinate"]}
+fr.v.le-danger: {gloss: ["the danger"]}
+fr.g.trends:
+  title: "More and more, less and less"
+  summary: "On passe de plus en plus de temps devant les écrans."
+  body: |
+    - **de plus en plus** / **de moins en moins** + adjective or verb: *Les jeunes lisent **de moins en moins**.*
+    - + **de** + noun: ***de plus en plus de** temps*
+
+    Commands with *vous*: ***Protégez** vos données.* — Protect your data.
+fr.v.l-ecran: {gloss: ["the screen"]}
+fr.v.de-plus-en-plus: {gloss: ["more and more"]}
+fr.v.de-moins-en-moins: {gloss: ["less and less", "fewer and fewer"]}
+fr.v.se-deconnecter: {gloss: ["to log off", "to disconnect", "to switch off"]}
+fr.v.dependant: {gloss: ["dependent", "addicted"]}
+fr.v.les-donnees: {gloss: ["data"]}

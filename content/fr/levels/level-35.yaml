@@ -1,0 +1,43 @@
+id: fr.l35
+ordinal: 35
+stage: 4
+cefr: B2.1
+units:
+  - id: fr.l35.u1
+    grammar: [fr.g.passive]
+    lessons:
+      - {id: fr.l35.u1.k1, kind: learn, vocab: [fr.v.fabriquer, fr.v.construire, fr.v.le-pont],
+         sentences: [fr.s.ces-voitures-sont-fabriquees-en-france, fr.s.le-pont-a-ete-construit-il-y-a-cent-ans, fr.s.cette-maison-a-ete-construite-par-mon-grand-pere]}
+      - {id: fr.l35.u1.k2, kind: learn, vocab: [fr.v.l-usine, fr.v.le-produit, fr.v.inventer],
+         sentences: [fr.s.ce-produit-est-fabrique-dans-une-petite-usine, fr.s.internet-a-ete-invente-il-y-a-plus-de-trente-ans, fr.s.tous-nos-produits-sont-testes]}
+      - {id: fr.l35.u1.k3, kind: listening}
+      - {id: fr.l35.u1.k4, kind: checkpoint}
+  - id: fr.l35.u2
+    grammar: [fr.g.passive-tenses]
+    lessons:
+      - {id: fr.l35.u2.k1, kind: learn, vocab: [fr.v.arreter, fr.v.le-suspect, fr.v.inaugurer],
+         sentences: [fr.s.le-suspect-a-ete-arrete-hier-soir, fr.s.le-nouveau-musee-sera-inaugure-en-mai, fr.s.la-route-sera-fermee-pendant-deux-jours]}
+      - {id: fr.l35.u2.k2, kind: learn, vocab: [fr.v.l-acces, fr.v.reserve, fr.v.le-personnel],
+         sentences: [fr.s.l-acces-est-reserve-au-personnel, fr.s.les-resultats-seront-publies-demain, fr.s.le-parking-est-reserve-aux-clients]}
+      - {id: fr.l35.u2.k3, kind: speaking, sentences: [fr.s.cette-maison-a-ete-construite-par-mon-grand-pere, fr.s.internet-a-ete-invente-il-y-a-plus-de-trente-ans, fr.s.ce-produit-est-fabrique-dans-une-petite-usine, fr.s.le-pont-a-ete-construit-il-y-a-cent-ans]}
+      - {id: fr.l35.u2.k4, kind: checkpoint}
+  - id: fr.l35.u3
+    grammar: [fr.g.se-faire]
+    lessons:
+      - {id: fr.l35.u3.k1, kind: learn, vocab: [fr.v.se-faire, fr.v.couper, fr.v.le-coiffeur],
+         sentences: [fr.s.je-me-suis-fait-couper-les-cheveux, fr.s.elle-se-fait-aider-par-sa-soeur, fr.s.je-vais-chez-le-coiffeur-demain]}
+      - {id: fr.l35.u3.k2, kind: learn, vocab: [fr.v.le-garagiste, fr.v.installer, fr.v.faire-reparer],
+         sentences: [fr.s.il-s-est-fait-voler-son-portefeuille, fr.s.je-dois-faire-reparer-ma-voiture-chez-le-garagiste, fr.s.on-a-fait-installer-une-nouvelle-cuisine]}
+      - {id: fr.l35.u3.k3, kind: review}
+      - {id: fr.l35.u3.k4, kind: checkpoint}
+  - id: fr.l35.u4
+    grammar: [fr.g.processes]
+    lessons:
+      - {id: fr.l35.u4.k1, kind: learn, vocab: [fr.v.il-suffit-de, fr.v.le-mode-d-emploi, fr.v.brancher],
+         sentences: [fr.s.il-suffit-de-brancher-l-appareil, fr.s.lis-le-mode-d-emploi-avant-de-commencer, fr.s.il-suffit-d-appuyer-sur-ce-bouton]}
+      - {id: fr.l35.u4.k2, kind: learn, vocab: [fr.v.une-fois-que, fr.v.la-recette, fr.v.melanger],
+         sentences: [fr.s.une-fois-que-c-est-melange-on-met-au-four, fr.s.tu-as-la-recette-du-gateau, fr.s.melange-la-farine-et-le-sucre]}
+      - {id: fr.l35.u4.k3, kind: speaking, sentences: [fr.s.je-dois-faire-reparer-ma-voiture-chez-le-garagiste, fr.s.une-fois-que-c-est-melange-on-met-au-four, fr.s.on-a-fait-installer-une-nouvelle-cuisine, fr.s.lis-le-mode-d-emploi-avant-de-commencer]}
+      - {id: fr.l35.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

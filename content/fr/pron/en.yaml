@@ -1244,6 +1244,57 @@ entries:
   fr.v.joindre: {respelling: ZHWANDR}
   fr.v.arriver-a: {respelling: a-ree-vay A}
   # end l34
+  # gen l35
+  fr.v.fabriquer: {respelling: fa-bree-KAY}
+  fr.v.construire: {respelling: kohns-TRWEER}
+  fr.v.le-pont: {respelling: luh POHN}
+  fr.v.l-usine: {respelling: lew-ZEEN}
+  fr.v.le-produit: {respelling: luh pro-DWEE}
+  fr.v.inventer: {respelling: an-vahn-TAY}
+  fr.v.arreter: {respelling: a-reh-TAY}
+  fr.v.le-suspect: {respelling: luh sews-PEH}
+  fr.v.inaugurer: {respelling: ee-noh-gew-RAY}
+  fr.v.l-acces: {respelling: lak-SEH}
+  fr.v.reserve: {respelling: ray-zair-VAY}
+  fr.v.le-personnel: {respelling: luh pair-so-NEL}
+  fr.v.se-faire: {respelling: suh FAIR}
+  fr.v.couper: {respelling: koo-PAY}
+  fr.v.le-coiffeur: {respelling: luh kwa-FUHR}
+  fr.v.le-garagiste: {respelling: luh ga-ra-ZHEEST}
+  fr.v.installer: {respelling: ans-ta-LAY}
+  fr.v.faire-reparer: {respelling: fair ray-pa-RAY}
+  fr.v.il-suffit-de: {respelling: eel sew-fee DUH}
+  fr.v.le-mode-d-emploi: {respelling: luh mod dahn-PLWA}
+  fr.v.brancher: {respelling: brahn-SHAY}
+  fr.v.une-fois-que: {respelling: ewn fwa KUH}
+  fr.v.la-recette: {respelling: la ruh-SET}
+  fr.v.melanger: {respelling: may-lahn-ZHAY}
+  # end l35
+  # gen l36
+  fr.v.des-que: {respelling: deh KUH}
+  fr.v.lorsque: {respelling: lorss-KUH}
+  fr.v.d-ici: {respelling: dee-SEE}
+  fr.v.la-mise-a-jour: {respelling: la mee-za-ZHOOR}
+  fr.v.la-solution: {respelling: la so-lew-SYOHN}
+  fr.v.il-se-peut-que: {respelling: eel suh puh KUH}
+  fr.v.probablement: {respelling: pro-ba-bluh-MAHN}
+  fr.v.sans-doute: {respelling: sahn DOOT}
+  fr.v.le-robot: {respelling: luh ro-BOH}
+  fr.v.remplacer: {respelling: rahn-pla-SAY}
+  fr.v.le-metier: {respelling: luh may-TYAY}
+  fr.v.la-recherche: {respelling: la ruh-SHAIRSH}
+  fr.v.le-chercheur: {respelling: luh shair-SHUHR}
+  fr.v.decouvrir: {respelling: day-koo-VREER}
+  fr.v.l-intelligence-artificielle: {respelling: lan-tay-lee-zhahns ar-tee-fee-SYEL}
+  fr.v.fasciner: {respelling: fa-see-NAY}
+  fr.v.le-danger: {respelling: luh dahn-ZHAY}
+  fr.v.l-ecran: {respelling: lay-KRAHN}
+  fr.v.de-plus-en-plus: {respelling: duh plew-zahn PLEW}
+  fr.v.de-moins-en-moins: {respelling: duh mwan-zahn MWAN}
+  fr.v.se-deconnecter: {respelling: suh day-ko-nek-TAY}
+  fr.v.dependant: {respelling: day-pahn-DAHN}
+  fr.v.les-donnees: {respelling: lay do-NAY}
+  # end l36
 
 sounds:
   - id: nasal-an

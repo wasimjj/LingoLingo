@@ -1,0 +1,5 @@
+# Level 36: Tomorrow's world. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.futur-anterieur", cefr: "B2.1", examples: ["fr.s.je-t-appellerai-des-que-je-serai-arrive", "fr.s.lorsque-tu-auras-fini-tu-pourras-sortir", "fr.s.des-que-j-aurai-termine-je-t-aide"]}
+- {id: "fr.g.probability", cefr: "B2.1", examples: ["fr.s.il-se-peut-qu-il-pleuve-demain", "fr.s.il-viendra-sans-doute-plus-tard", "fr.s.probablement-oui"]}
+- {id: "fr.g.emphasis", cefr: "B2.1", examples: ["fr.s.c-est-une-chercheuse-qui-a-decouvert-ce-vaccin", "fr.s.la-recherche-avance-tres-vite", "fr.s.c-est-ici-qu-ils-ont-fait-cette-decouverte"]}
+- {id: "fr.g.trends", cefr: "B2.1", examples: ["fr.s.on-passe-de-plus-en-plus-de-temps-devant-les-ecrans", "fr.s.les-jeunes-lisent-de-moins-en-moins", "fr.s.je-me-deconnecte-le-week-end"]}
