@@ -45,7 +45,7 @@ Each level follows the Level 1–20 pattern: 4 units. Each unit has 2 learn less
 | Content tests | 42 of 42 pass. The coverage test now expects B1 for Levels 21–30 and B2 for 31–40 |
 | Android unit tests | 266 of 266 pass (forced rerun, all 4 stages) |
 | Word meanings | 0 words and 0 answer tiles without a meaning (WordLookupTest, and the new quick script `tools/content/lookup_check.py`) |
-| Audio | Recording on the local GPU (free). Levels 21–24 are being recorded now; 25–40 are queued next. Human-checked: 0 |
+| Audio | 1,572 new clips for Levels 21–40 (a147d11), recorded locally for free. 4,655 clips in the app. About 49 short texts (mostly one-syllable tiles) keep failing the automatic check and use the phone's own voice. Human-checked: 0 |
 | Phone (QA app) | Not done yet for Levels 21–40 |
 | Native review | Not done (needs a native French speaker) |
 
@@ -56,7 +56,7 @@ Each level follows the Level 1–20 pattern: 4 units. Each unit has 2 learn less
 
 ## Not done yet (my next steps unless you say otherwise)
 
-1. Voice clips for Levels 25–40, then a quick listen check.
+1. A quick listen check of the new clips.
 2. A phone pass on the QA app, Levels 21–40.
 3. Kami News episodes and conversations for Levels 21–40. These levels have none yet.
 
