@@ -188,7 +188,7 @@ private fun MainNav(vm: AppViewModel) {
                     val held = remember { arrayOfNulls<LessonSession>(1) }
                     if (session != null) held[0] = session
                     when {
-                        session == null && result != null -> ResultScreen(vm, result, onContinue = leaveSession, onPractise = { vm.startMistakePractice() },
+                        session == null && result != null -> ResultScreen(vm, result, onContinue = leaveSession,
                             onNextPart = { result.lessonId?.let { id -> vm.startLesson(id) {} } })
                         else -> held[0]?.let { s ->
                             LessonScreen(vm, s, onQuit = {

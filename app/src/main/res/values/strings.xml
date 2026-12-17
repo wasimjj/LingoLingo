@@ -389,7 +389,6 @@
     <string name="reward_next_test">Next: the level test</string>
     <string name="reward_milestones">New milestones</string>
     <string name="result_accuracy">Accuracy</string>
-    <string name="result_time">Time</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">Total: %1$d XP</string>
     <string name="result_xp_already">You already earned the XP for this lesson.</string>
@@ -419,10 +418,6 @@
     <string name="result_hide_mistakes">Hide mistakes</string>
     <string name="result_mistakes">Answered wrong the first time</string>
     <string name="result_you_answered">You answered: %1$s</string>
-    <plurals name="result_practise">
-        <item quantity="one">Practise %1$d mistake</item>
-        <item quantity="other">Practise %1$d mistakes</item>
-    </plurals>
     <plurals name="result_practised">
         <item quantity="one">Mistake practice: %2$d of %1$d right. Your accuracy stays %3$d%%, from your first answers.</item>
         <item quantity="other">Mistake practice: %2$d of %1$d right. Your accuracy stays %3$d%%, from your first answers.</item>

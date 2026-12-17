@@ -165,13 +165,12 @@ fun rewardPages(s: ResultSummary, levels: List<LevelPack>, hasNext: Boolean = fa
  * works at once on every page. Back leaves straight away.
  */
 @Composable
-fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onPractise: () -> Unit, onNextPart: () -> Unit) = SoftLayer(vm.profile.settings) {
+fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Unit, onNextPart: () -> Unit) = SoftLayer(vm.profile.settings) {
     val c = LocalSoft.current
     val levels = vm.active?.levels.orEmpty()
     val nextLesson = remember(summary) { summary.lessonId?.takeIf { !summary.partial && summary.testLevel == null }?.let(vm::nextInUnit) }
     val pages = remember(summary) { rewardPages(summary, levels, nextLesson != null) }
     var at by rememberSaveable { mutableIntStateOf(0) }
-    val offer = if (summary.practised == null) summary.result.questionsToPractise else 0
     val page = pages[at.coerceIn(pages.indices)]
     val reduce = LocalReduceMotion.current
     val haptic = rewardHaptic()
@@ -261,7 +260,6 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                     else -> stringResource(R.string.action_continue)
                 }, {
                     if (next) onNextPart() else if (at < pages.lastIndex) at++ else if (onward) vm.startLesson(nextLesson!!.id) {} else onContinue() }, Modifier.fillMaxWidth())
-                if (page == RewardPage.RESULT && offer > 0) QuietButton(plural(R.plurals.result_practise, offer, offer), onPractise, Modifier.fillMaxWidth())
                 if (next || onward) QuietButton(stringResource(R.string.part_later), onContinue, Modifier.fillMaxWidth())
                 // The level sequence can be skipped to its last page, where the next step is.
                 val last = pages.indexOf(RewardPage.COURSE)
@@ -350,7 +348,6 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
     SoftCard {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             Figure(stringResource(R.string.result_percent_value, r.accuracy), stringResource(R.string.result_accuracy), c.done, Modifier.weight(1f))
-            Figure(formatDuration(r.durationMillis), stringResource(R.string.result_time), c.accent, Modifier.weight(1f))
         }
         if (s.parts > 1) PartSteps(s.parts, (0 until s.part).toSet(), if (s.partial) s.part else null, arriving = s.part - 1)
         if (s.partial) Muted(stringResource(R.string.part_xp_later))
@@ -625,9 +622,4 @@ private fun WeekRun(streak: Int, shown: Boolean) {
             }
         }
     }
-}
-
-private fun formatDuration(ms: Long): String {
-    val s = (ms / 1000).coerceAtLeast(0)
-    return "%d:%02d".format(s / 60, s % 60)
 }

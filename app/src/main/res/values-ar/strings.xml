@@ -442,7 +442,6 @@
     <string name="reward_next_test">التالي: اختبار المستوى</string>
     <string name="reward_milestones">إنجازات جديدة</string>
     <string name="result_accuracy">الدقة</string>
-    <string name="result_time">الوقت</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">المجموع: %1$d XP</string>
     <string name="result_xp_already">حصلت بالفعل على نقاط XP لهذا الدرس.</string>
@@ -484,14 +483,6 @@
     <string name="result_hide_mistakes">إخفاء الأخطاء</string>
     <string name="result_mistakes">أُجيب عنها خطأً في المرة الأولى</string>
     <string name="result_you_answered">أجبت: %1$s</string>
-    <plurals name="result_practise">
-        <item quantity="zero">تدرّب على %1$d أخطاء</item>
-        <item quantity="one">تدرّب على الخطأ</item>
-        <item quantity="two">تدرّب على الخطأين</item>
-        <item quantity="few">تدرّب على %1$d أخطاء</item>
-        <item quantity="many">تدرّب على %1$d خطأً</item>
-        <item quantity="other">تدرّب على %1$d خطأً</item>
-    </plurals>
     <plurals name="result_practised">
         <item quantity="zero">التدرّب على الأخطاء: %2$d من %1$d صحيحة. تبقى دقتك %3$d%%، من إجاباتك الأولى.</item>
         <item quantity="one">التدرّب على الأخطاء: %2$d من %1$d صحيحة. تبقى دقتك %3$d%%، من إجاباتك الأولى.</item>

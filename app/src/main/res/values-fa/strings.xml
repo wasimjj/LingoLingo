@@ -362,7 +362,6 @@
     <string name="reward_next_test">بعدی: آزمون سطح</string>
     <string name="reward_milestones">دستاوردهای تازه</string>
     <string name="result_accuracy">دقت</string>
-    <string name="result_time">زمان</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">مجموع: %1$d XP</string>
     <string name="result_xp_already">‏XP این درس را قبلاً گرفته‌اید.</string>
@@ -392,10 +391,6 @@
     <string name="result_hide_mistakes">پنهان کردن اشتباه‌ها</string>
     <string name="result_mistakes">بار اول اشتباه جواب داده شد</string>
     <string name="result_you_answered">پاسخ شما: %1$s</string>
-    <plurals name="result_practise">
-        <item quantity="one">تمرین %1$d اشتباه</item>
-        <item quantity="other">تمرین %1$d اشتباه</item>
-    </plurals>
     <plurals name="result_practised">
         <item quantity="one">تمرین اشتباه‌ها: %2$d از %1$d درست. دقت شما از پاسخ‌های اولتان %3$d%% می‌ماند.</item>
         <item quantity="other">تمرین اشتباه‌ها: %2$d از %1$d درست. دقت شما از پاسخ‌های اولتان %3$d%% می‌ماند.</item>

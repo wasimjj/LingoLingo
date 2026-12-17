@@ -382,7 +382,6 @@
     <string name="reward_next_test">Ensuite : le test de niveau</string>
     <string name="reward_milestones">Nouvelles étapes</string>
     <string name="result_accuracy">Précision</string>
-    <string name="result_time">Temps</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">Total : %1$d XP</string>
     <string name="result_xp_already">Vous avez déjà gagné l\'XP de cette leçon.</string>
@@ -415,11 +414,6 @@
     <string name="result_hide_mistakes">Masquer les erreurs</string>
     <string name="result_mistakes">Mal répondu la première fois</string>
     <string name="result_you_answered">Vous avez répondu : %1$s</string>
-    <plurals name="result_practise">
-        <item quantity="one">Travailler %1$d erreur</item>
-        <item quantity="many">Travailler %1$d erreurs</item>
-        <item quantity="other">Travailler %1$d erreurs</item>
-    </plurals>
     <plurals name="result_practised">
         <item quantity="one">Entraînement sur les erreurs : %2$d juste sur %1$d. Votre précision reste de %3$d %%, d\'après vos premières réponses.</item>
         <item quantity="many">Entraînement sur les erreurs : %2$d justes sur %1$d. Votre précision reste de %3$d %%, d\'après vos premières réponses.</item>

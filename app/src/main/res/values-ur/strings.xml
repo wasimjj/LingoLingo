@@ -375,7 +375,6 @@
     <string name="reward_next_test">اگلا: لیول ٹیسٹ</string>
     <string name="reward_milestones">نئے سنگ میل</string>
     <string name="result_accuracy">درستی</string>
-    <string name="result_time">وقت</string>
     <string name="result_xp_big">+%1$d XP</string>
     <string name="result_xp_total">کل: %1$d XP</string>
     <string name="result_xp_already">آپ اس سبق کے XP پہلے ہی حاصل کر چکے ہیں۔</string>
@@ -405,10 +404,6 @@
     <string name="result_hide_mistakes">غلطیاں چھپائیں</string>
     <string name="result_mistakes">پہلی بار غلط جواب</string>
     <string name="result_you_answered">آپ کا جواب: %1$s</string>
-    <plurals name="result_practise">
-        <item quantity="one">%1$d غلطی کی مشق کریں</item>
-        <item quantity="other">%1$d غلطیوں کی مشق کریں</item>
-    </plurals>
     <plurals name="result_practised">
         <item quantity="one">غلطیوں کی مشق: %1$d میں سے %2$d درست۔ آپ کی درستی پہلے جوابوں کے مطابق %3$d%% رہے گی۔</item>
         <item quantity="other">غلطیوں کی مشق: %1$d میں سے %2$d درست۔ آپ کی درستی پہلے جوابوں کے مطابق %3$d%% رہے گی۔</item>

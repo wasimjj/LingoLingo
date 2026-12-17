@@ -301,8 +301,9 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
         }
         Column(Modifier.imePadding().padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             if (finished) {
+                // Small and above, so the thumb rests on the main button.
+                QuietButton(stringResource(R.string.scenario_play_again), { vm.startScenario(sc.id); hint = null }, Modifier.align(Alignment.CenterHorizontally))
                 SoftButton(stringResource(R.string.action_done), onBack, Modifier.fillMaxWidth())
-                QuietButton(stringResource(R.string.scenario_play_again), { vm.startScenario(sc.id); hint = null }, Modifier.fillMaxWidth())
             } else {
                 (hint ?: if (!ai && s.shouldOfferHint) stringResource(R.string.scenario_offer_hint) else null)?.let { GuideNote(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, stringResource(R.string.scenario_hint)) { Buddy(Modifier.size(40.dp), BuddyMood.CURIOUS) } }
                 if (!ai && (sc.cefr.startsWith("Pre") || sc.cefr.startsWith("A1"))) FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {

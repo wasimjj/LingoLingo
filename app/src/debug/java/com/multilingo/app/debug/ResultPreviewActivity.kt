@@ -34,7 +34,7 @@ class ResultPreviewActivity : ComponentActivity() {
             SoftTheme(vm.profile.settings) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     val levels = vm.active?.levels
-                    if (vm.loadState == LoadState.Ready && levels != null) ResultScreen(vm, sample(page, levels), {}, {}, {})
+                    if (vm.loadState == LoadState.Ready && levels != null) ResultScreen(vm, sample(page, levels), {}, {})
                 }
             }
         }

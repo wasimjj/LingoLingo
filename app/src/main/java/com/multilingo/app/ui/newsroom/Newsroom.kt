@@ -94,8 +94,9 @@ fun NewsroomScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onVocab: (S
             QuietButton(stringResource(R.string.newsroom_previous), { if (at > 0) at-- }, Modifier.weight(1f))
             SoftButton(stringResource(R.string.newsroom_next), { at++ }, Modifier.weight(1f))
         } else {
+            // Small and above, so the thumb rests on the main button.
+            QuietButton(stringResource(R.string.newsroom_again), { at = 0 }, Modifier.align(Alignment.CenterHorizontally))
             SoftButton(stringResource(R.string.newsroom_challenge), { vm.startEpisode(id, startSession) }, Modifier.fillMaxWidth())
-            QuietButton(stringResource(R.string.newsroom_again), { at = 0 }, Modifier.fillMaxWidth())
         }
     }) {
         LOCATIONS[ep.id]?.let { Broadcast(vm, ep, line, at, it) } ?: Studio(vm, ep, line, at)
