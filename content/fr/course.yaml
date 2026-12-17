@@ -7,6 +7,9 @@ flag: 🇫🇷
 # Explanation languages that ship: they must be fully translated (errors otherwise).
 # Other folders under i18n/ build as incomplete packs (warnings only). Urdu is deferred to a later milestone.
 explain_langs: [en]
+# Release builds stop after this level (owner, 2026-12-18): Levels 21-40 ship as an update after native review.
+# Debug and QA builds keep every level.
+release_levels: 20
 stages:
   - ordinal: 1
     cefr: [Pre-A1, A1.1, A1.2, A2.1]

@@ -385,3 +385,19 @@ def test_levels_without_grammar_report_cefr_coverage_as_unavailable():
         "es/levels/level-01.yaml", "es/levels/level-02.yaml", "es/levels/level-03.yaml"]
     table = cc.coverage_markdown(loaded)
     assert "| 1 | Pre-A1 | — | Unavailable (no grammar topics; no CEFR line) |" in table
+
+
+def test_release_stops_at_release_levels(tmp_path):
+    """French release builds ship Levels 1-20 only (course.yaml release_levels); debug builds keep every level."""
+    for release, name in ((False, "dev"), (True, "rel")):
+        rep = cc.Report()
+        index = cc.compile_all(REPO / "content", tmp_path / name, rep, release)
+        assert rep.errors == [], rep.errors
+        fr = [p for p in index["packs"] if p["course"] == "fr" and p["explain"] == "en"]
+        top = max(lv for p in fr for lv in p["levels"])
+        assert top == (20 if release else 40)
+        assert next(c for c in index["courses"] if c["id"] == "fr")["levels"][-1] == top
+        assert (tmp_path / name / "fr-en-s03.json").exists() is not release
+    rep = cc.Report()  # the QA app's release build keeps every level, still with approved outcomes only
+    index = cc.compile_all(REPO / "content", tmp_path / "qa", rep, True, all_levels=True)
+    assert rep.errors == [] and max(lv for p in index["packs"] if p["course"] == "fr" for lv in p["levels"]) == 40

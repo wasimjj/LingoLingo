@@ -1,6 +1,8 @@
 # French Levels 21–40 · report for owner review
 
-Status: **drafted, checked and committed** on `m5-crossword-sounds-qa` (last commit 54d33ad). You asked me to build up to B2 without stopping, so I committed as I went. Everything is an AI draft (`draft_ai`). Nothing has been reviewed by a native speaker, and no learning outcome is approved.
+Status: **drafted, checked and committed** on `m5-crossword-sounds-qa` (last commit 54d33ad). You asked me to build up to B2 without stopping, so I committed as I went. Everything is an AI draft (`draft_ai`). Nothing has been reviewed by a native speaker.
+
+**Update 2026-12-18:** you approved every learning goal of Levels 21–40 (merged in #2) and answered the six questions below. Release builds now stop after Level 20; Levels 21–40 stay in debug and QA builds. The full content for the native reviewer is in [LEVELS_21_40_REVIEW.md](LEVELS_21_40_REVIEW.md).
 
 The course now runs **Pre-A1 → B2** in 40 levels and 4 stages:
 
@@ -75,11 +77,13 @@ QA data was backed up first and restored afterwards (database checksum identical
 | Speed (release build) | **Fixed:** with 640 lessons, Home spent about 1 s working out lesson states (debug build). Now Home ↔ Learn: median frame 10 ms, 99th percentile 29 ms, the same as with 20 levels. App start 0.3 s |
 | Long sentences | 9-word sentences fit, but the spare tiles below need a scroll ("Show more"). Usable; worth a closer look if B2 sentences feel crowded |
 
-## Questions for you
+## Your answers (2026-12-18)
 
-1. **Informal words in Level 39.** The unit teaches *le boulot, bosser, le mec, la bagnole, le fric, crevé*, labelled informal. Keep them, or teach recognition only?
-2. **Stage split.** Stage 3 = Levels 21–30 (B1.2), stage 4 = Levels 31–40 (B2). Fine, or do you want 5 stages of 8?
-3. **Lesson size.** These levels have about 24 words each, against 27–47 in Levels 9–20. I chose fewer words and more grammar because B2 is about structures. More words?
-4. **A new lesson kind to learn faster.** My recommendation: a *"Say it another way"* lesson, where the learner rewrites a sentence (active → passive, direct → reported speech, informal → formal). It practises the B2 grammar directly. Should I build it?
-5. **Release scope.** The MVP plan was Levels 1–20. Ship 21–40 later as an update, or hold the release until they are reviewed?
-6. **Native review** of Levels 21–40. Who will do it, and when?
+| # | Question | Decision | What changed |
+|---|---|---|---|
+| 1 | Informal words in Level 39 (*le boulot, bosser, le mec, la bagnole, le fric, crevé*) | Keep, labelled informal, as "fine with friends, never in a formal email". Register awareness is part of B2 | Nothing |
+| 2 | Stage split | Keep 4 stages of 10: stage 3 = Levels 21–30 (B1.2), stage 4 = Levels 31–40 (B2) | Nothing |
+| 3 | Lesson size (about 24 words per level) | Keep for now. Each level also glosses 12–29 extra word forms. Add words to a single level if it feels thin when played | Nothing |
+| 4 | "Say it another way" | Yes, as a new exercise type inside existing lessons (Levels 33–35 and 39), not a new lesson kind. Build it after the native review | Not built yet |
+| 5 | Release scope | Release Levels 1–20 first; Levels 21–40 follow as an update after native review | `release_levels: 20` in `content/fr/course.yaml`: release packs stop at Level 20 (test `test_release_stops_at_release_levels`). Debug and QA builds keep all 40 |
+| 6 | Native review | A native French speaker reviews [LEVELS_21_40_REVIEW.md](LEVELS_21_40_REVIEW.md), after Levels 9–20 ([LEVELS_09_20_REVIEW.md](LEVELS_09_20_REVIEW.md)). Who: your choice of a French-speaking friend or teacher (free) or a paid reviewer (needs your approval first) | Review document generated |
