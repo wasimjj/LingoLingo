@@ -4605,6 +4605,27 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "sentence",
+   "text": "Il dit : « Je suis malade. »",
+   "take": "8ffdc09231c2-8.wav",
+   "heard": "Il dit, je suis malade.",
+   "heard_ipa": "ildiʒosymalad",
+   "wrong": [
+    "ə>o",
+    "i>-"
+   ],
+   "sounds": 0.143,
+   "per": 0.0,
+   "same": 0.47,
+   "closest": "david",
+   "voiced": 0.42,
+   "f0": 76,
+   "audio_s": 3.36,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "sentence",
    "text": "Il dit qu'il est malade.",
    "take": "9d1aaf782052-7.wav",
    "heard": "Il dit qu'il est malade.",
@@ -7298,6 +7319,26 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "sentence",
+   "text": "Le train est annulé, alors la réunion est reportée.",
+   "take": "c7574054fefa-8.wav",
+   "heard": "Le train est annulé. Alors la réunion est reportée.",
+   "heard_ipa": "lətʁɛ̃ɛtanylealɔʁlaʁeinjɔ̃ɛʁəpɔʁte",
+   "wrong": [
+    "y>i"
+   ],
+   "sounds": 0.031,
+   "per": 0.0,
+   "same": 0.87,
+   "closest": "david",
+   "voiced": 0.67,
+   "f0": 88,
+   "audio_s": 3.84,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "sentence",
    "text": "Le train est annulé. Par conséquent, la réunion est reportée.",
    "take": "525a91800a55-7.wav",
    "heard": "Le train est annulé. Par conséquent, la réunion est reportée.",
@@ -7791,6 +7832,27 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "sentence",
+   "text": "Mon grand-père a construit cette maison.",
+   "take": "985aa13d8f52-8.wav",
+   "heard": "Mon grand-père a construit cette maison.",
+   "heard_ipa": "mɔ̃ɡʁɑ̃pɛʁakɔ̃stʁisɛtmezɔ̃",
+   "wrong": [
+    "y>-",
+    "ɛ>e"
+   ],
+   "sounds": 0.065,
+   "per": 0.0,
+   "same": 0.85,
+   "closest": "david",
+   "voiced": 0.7,
+   "f0": 100,
+   "audio_s": 2.4,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "sentence",
    "text": "Mon mari est français.",
    "take": "f1f3cf77f66c-8.wav",
    "heard": "Mon mari est français.",
@@ -7996,6 +8058,26 @@
    "character": "david",
    "voice": "david.v2",
    "kind": "sentence",
+   "text": "On fabrique ces voitures en France.",
+   "take": "9a3d1067b1b9-8.wav",
+   "heard": "On fabrique ces voitures en France.",
+   "heard_ipa": "ɔ̃fabʁiksevwatyʁɑ̃fʁɑ̃s",
+   "wrong": [
+    "z>-"
+   ],
+   "sounds": 0.048,
+   "per": 0.0,
+   "same": 0.7,
+   "closest": "david",
+   "voiced": 0.54,
+   "f0": 101,
+   "audio_s": 2.08,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "sentence",
    "text": "On fête l'anniversaire de ma grand-mère.",
    "take": "863685e9dcee-8.wav",
    "heard": "On fête l'anniversaire de ma grand-mère.",
@@ -8067,6 +8149,27 @@
    "voiced": 0.55,
    "f0": 88,
    "audio_s": 2.56,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "sentence",
+   "text": "On teste tous nos produits.",
+   "take": "10e66cc1b9f5-8.wav",
+   "heard": "On teste tous nos produits.",
+   "heard_ipa": "ɑ̃tɛstətunopʁodyi",
+   "wrong": [
+    "3>2",
+    "->ə"
+   ],
+   "sounds": 0.053,
+   "per": 0.0,
+   "same": 0.8,
+   "closest": "david",
+   "voiced": 0.68,
+   "f0": 96,
+   "audio_s": 1.76,
    "rejected": []
   },
   {
@@ -11360,6 +11463,24 @@
    "voiced": 0.5,
    "f0": 1,
    "audio_s": 0.42,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "tile",
+   "text": "fabrique",
+   "take": "0b1575c0a8d2-7.wav",
+   "heard": "Fabrique",
+   "heard_ipa": "fabrik",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.26,
+   "closest": "david",
+   "voiced": 0.58,
+   "f0": 1,
+   "audio_s": 1.6,
    "rejected": []
   },
   {
@@ -14920,6 +15041,26 @@
    "voiced": 0.86,
    "f0": 118,
    "audio_s": 1.44,
+   "rejected": []
+  },
+  {
+   "character": "david",
+   "voice": "david.v2",
+   "kind": "tile",
+   "text": "teste",
+   "take": "f5dd22951d01-21c.wav",
+   "heard": "Test",
+   "heard_ipa": "test",
+   "wrong": [
+    "ɛ>e"
+   ],
+   "sounds": 0.125,
+   "per": 0.0,
+   "same": 0.61,
+   "closest": "david",
+   "voiced": 0.4,
+   "f0": 566,
+   "audio_s": 0.62,
    "rejected": []
   },
   {
@@ -29640,6 +29781,24 @@
    "voiced": 0.9,
    "f0": 135,
    "audio_s": 1.6,
+   "rejected": []
+  },
+  {
+   "character": "james",
+   "voice": "james.v1",
+   "kind": "sentence",
+   "text": "Il m'a demandé : « Tu es libre ? »",
+   "take": "2782be3e14ac-8.wav",
+   "heard": "Il m'a demandé « Tu es libre ? »",
+   "heard_ipa": "ilmadəmɑ̃detyɛlibʁ",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.79,
+   "closest": "james",
+   "voiced": 0.84,
+   "f0": 96,
+   "audio_s": 2.88,
    "rejected": []
   },
   {
@@ -51399,6 +51558,27 @@
    "character": "sarah",
    "voice": "sarah.v1",
    "kind": "sentence",
+   "text": "Elle a expliqué : « Je suis malade. »",
+   "take": "8bf28b3f7ba0-8.wav",
+   "heard": "Elle a expliqué « Je suis malade ».",
+   "heard_ipa": "ɛlaeksplikeʒəsymalad",
+   "wrong": [
+    "ɛ>e",
+    "i>-"
+   ],
+   "sounds": 0.071,
+   "per": 0.0,
+   "same": 0.63,
+   "closest": "sarah",
+   "voiced": 0.81,
+   "f0": 204,
+   "audio_s": 3.36,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
    "text": "Elle a expliqué qu'elle était malade.",
    "take": "71d3d7f82dad-8.wav",
    "heard": "Elle a expliqué qu'elle était malade.",
@@ -52035,6 +52215,27 @@
    "voiced": 0.76,
    "f0": 204,
    "audio_s": 2.24,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
+   "text": "Il m'a dit : « Je viendrai demain. »",
+   "take": "c6799c366605-8.wav",
+   "heard": "Il m'a dit, je viendrai demain.",
+   "heard_ipa": "ilmadiʒəvjɛ̃dʁɛdəm",
+   "wrong": [
+    "e>ɛ",
+    "1>-"
+   ],
+   "sounds": 0.083,
+   "per": 0.0,
+   "same": 0.64,
+   "closest": "sarah",
+   "voiced": 0.97,
+   "f0": 197,
+   "audio_s": 3.68,
    "rejected": []
   },
   {
@@ -54079,6 +54280,30 @@
    "character": "sarah",
    "voice": "sarah.v1",
    "kind": "sentence",
+   "text": "La police a arrêté le suspect hier soir.",
+   "take": "f49847ce152d-7.wav",
+   "heard": "La police a arrêté le suspect hier soir.",
+   "heard_ipa": "lapolisaʁeteləsyspejɛʁswaʁ",
+   "wrong": [
+    "a>-",
+    "ɛ>e",
+    "ɛ>e",
+    "k>-",
+    "t>-"
+   ],
+   "sounds": 0.138,
+   "per": 0.0,
+   "same": 0.67,
+   "closest": "sarah",
+   "voiced": 0.72,
+   "f0": 201,
+   "audio_s": 2.72,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
    "text": "La police ne sait pas encore qui a fait ça.",
    "take": "d9e1d59f8ab2-8.wav",
    "heard": "La police ne sait pas encore qui a fait ça.",
@@ -54304,6 +54529,26 @@
    "voiced": 0.78,
    "f0": 192,
    "audio_s": 3.2,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
+   "text": "Le magasin va ouvrir lundi.",
+   "take": "8d907d4e4f3c-8.wav",
+   "heard": "Le magasin va ouvrir lundi.",
+   "heard_ipa": "ləmaɡazɑ̃vauvʁiʁlɛ̃di",
+   "wrong": [
+    "1>2"
+   ],
+   "sounds": 0.026,
+   "per": 0.0,
+   "same": 0.73,
+   "closest": "sarah",
+   "voiced": 0.99,
+   "f0": 187,
+   "audio_s": 2.88,
    "rejected": []
   },
   {
@@ -54580,6 +54825,27 @@
    "voiced": 0.81,
    "f0": 223,
    "audio_s": 2.4,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
+   "text": "Les prix augmentent et ça inquiète les gens.",
+   "take": "efb0b4d2c1db-7.wav",
+   "heard": "Les prix augmentent et ça inquiète les gens.",
+   "heard_ipa": "lepʁioɡmɑ̃tesɛ̃kjɛtleʒɑ̃",
+   "wrong": [
+    "t>-",
+    "a>-"
+   ],
+   "sounds": 0.087,
+   "per": 0.0,
+   "same": 0.81,
+   "closest": "sarah",
+   "voiced": 0.59,
+   "f0": 217,
+   "audio_s": 2.88,
    "rejected": []
   },
   {
@@ -55083,6 +55349,28 @@
    "closest": "sarah",
    "voiced": 0.87,
    "f0": 193,
+   "audio_s": 1.76,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "sentence",
+   "text": "On publiera les résultats demain.",
+   "take": "6562c87117b0-7.wav",
+   "heard": "On publiera les résultats demain.",
+   "heard_ipa": "ɔ̃pybleʁalɛʁezyltadəmɑ̃",
+   "wrong": [
+    "i>e",
+    "e>ɛ",
+    "1>2"
+   ],
+   "sounds": 0.095,
+   "per": 0.0,
+   "same": 0.78,
+   "closest": "sarah",
+   "voiced": 0.97,
+   "f0": 189,
    "audio_s": 1.76,
    "rejected": []
   },
@@ -56993,6 +57281,26 @@
    "voiced": 0.9,
    "f0": 217,
    "audio_s": 0.39,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "tile",
+   "text": "augmentent",
+   "take": "fde85b95115d-7.wav",
+   "heard": "Augmente.",
+   "heard_ipa": "oɡmot",
+   "wrong": [
+    "2>o"
+   ],
+   "sounds": 0.2,
+   "per": 0.0,
+   "same": 0.55,
+   "closest": "sarah",
+   "voiced": 0.89,
+   "f0": 208,
+   "audio_s": 1.44,
    "rejected": []
   },
   {
@@ -61548,6 +61856,24 @@
    "voiced": 0.92,
    "f0": 219,
    "audio_s": 1.12,
+   "rejected": []
+  },
+  {
+   "character": "sarah",
+   "voice": "sarah.v1",
+   "kind": "tile",
+   "text": "publiera",
+   "take": "b484e1c3e24b-8.wav",
+   "heard": "Publira",
+   "heard_ipa": "pybliʁa",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.38,
+   "closest": "sarah",
+   "voiced": 0.89,
+   "f0": 178,
+   "audio_s": 1.76,
    "rejected": []
   },
   {
@@ -76960,6 +77286,26 @@
    "character": "tina",
    "voice": "tina.v1",
    "kind": "sentence",
+   "text": "Il a dit : « Je rappellerai plus tard. »",
+   "take": "98a2b0fe2f54-7.wav",
+   "heard": "Il a dit, je rappellerai plus tard.",
+   "heard_ipa": "iladiʒəʁapɛlʁeplitaʁ",
+   "wrong": [
+    "y>i"
+   ],
+   "sounds": 0.05,
+   "per": 0.0,
+   "same": 0.57,
+   "closest": "tina",
+   "voiced": 0.63,
+   "f0": 216,
+   "audio_s": 1.92,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "sentence",
    "text": "Il a dit qu'il rappellerait plus tard.",
    "take": "fee4294aaec5-7.wav",
    "heard": "Il a dit qu'il rappellerait plus tard.",
@@ -78651,6 +78997,27 @@
    "voiced": 0.87,
    "f0": 234,
    "audio_s": 1.28,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "sentence",
+   "text": "Je veux faire une réclamation.",
+   "take": "dac8224d131e-7.wav",
+   "heard": "Je veux faire une réclamation.",
+   "heard_ipa": "ʒəvəfɛʁynʁeklamasjɑ̃",
+   "wrong": [
+    "ø>ə",
+    "3>2"
+   ],
+   "sounds": 0.053,
+   "per": 0.0,
+   "same": 0.76,
+   "closest": "tina",
+   "voiced": 0.66,
+   "f0": 229,
+   "audio_s": 1.6,
    "rejected": []
   },
   {
@@ -80803,6 +81170,28 @@
    "closest": "tina",
    "voiced": 0.68,
    "f0": 299,
+   "audio_s": 1.44,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "sentence",
+   "text": "Répondez-moi vite, s'il vous plaît.",
+   "take": "a5dbd27e6e5b-7.wav",
+   "heard": "Répondez-moi vite, s'il vous plaît.",
+   "heard_ipa": "ʁɛpʁɑ̃demwavitsilvuplɛ",
+   "wrong": [
+    "e>ɛ",
+    "->ʁ",
+    "3>2"
+   ],
+   "sounds": 0.1,
+   "per": 0.0,
+   "same": 0.75,
+   "closest": "tina",
+   "voiced": 0.78,
+   "f0": 250,
    "audio_s": 1.44,
    "rejected": []
   },
@@ -86467,6 +86856,28 @@
    "character": "tina",
    "voice": "tina.v1",
    "kind": "tile",
+   "text": "rappellerai",
+   "take": "1fd2f2c36486-9.wav",
+   "heard": "Rappellerai.",
+   "heard_ipa": "aʁapeːnʁeː",
+   "wrong": [
+    "->a",
+    "ɛ>e",
+    "l>n"
+   ],
+   "sounds": 0.357,
+   "per": 0.0,
+   "same": 0.4,
+   "closest": "tina",
+   "voiced": 0.52,
+   "f0": 1,
+   "audio_s": 1.28,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "tile",
    "text": "rappellerait",
    "take": "f9fba4499fef-8.wav",
    "heard": "Rappellerai.",
@@ -86781,6 +87192,24 @@
    "voiced": 0.58,
    "f0": 1,
    "audio_s": 1.76,
+   "rejected": []
+  },
+  {
+   "character": "tina",
+   "voice": "tina.v1",
+   "kind": "tile",
+   "text": "répondez-moi",
+   "take": "96ea405c2aad-8.wav",
+   "heard": "Répondez-moi.",
+   "heard_ipa": "ʁepɔ̃demwa",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.41,
+   "closest": "tina",
+   "voiced": 0.69,
+   "f0": 196,
+   "audio_s": 2.08,
    "rejected": []
   },
   {
