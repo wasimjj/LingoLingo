@@ -15,3 +15,5 @@
 - {id: "fr.w.rapidement", text: "rapidement", ipa: "ʁa.pid.mɑ̃", of: "rapide", review: "draft_ai"}
 - {id: "fr.w.reportee", text: "reportée", ipa: "ʁə.pɔʁ.te", of: "reporter", review: "draft_ai"}
 - {id: "fr.w.revanche", text: "revanche", ipa: "ʁə.vɑ̃ʃ", review: "draft_ai"}
+- {id: "fr.w.repondez", text: "répondez", ipa: "ʁe.pɔ̃.de", of: "répondre", review: "draft_ai"}
+- {id: "fr.w.augmentent", text: "augmentent", ipa: "ɔɡ.mɑ̃t", of: "augmenter", review: "draft_ai"}

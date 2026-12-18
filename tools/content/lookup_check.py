@@ -58,7 +58,7 @@ def main():
     longest = max(f.count(" ") + 1 for f in forms)
     texts = []
     for p in packs:
-        texts += [t for s in p["sentences"].values() for t in [s["text"]] + s.get("alt", [])]
+        texts += [t for s in p["sentences"].values() for t in [s["text"]] + s.get("alt", []) + ([s["from"]] if "from" in s else [])]
         for sc in p["scenarios"].values():
             texts += [t["say"] for t in (sc["turns"].values() if isinstance(sc["turns"], dict) else sc["turns"])] + sc.get("retry", [])
         for ep in p["episodes"].values():

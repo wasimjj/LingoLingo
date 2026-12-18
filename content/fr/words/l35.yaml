@@ -20,3 +20,6 @@
 - {id: "fr.w.seront", text: "seront", ipa: "sə.ʁɔ̃", of: "être", review: "draft_ai"}
 - {id: "fr.w.suffit", text: "suffit", ipa: "sy.fi", of: "suffire", review: "draft_ai"}
 - {id: "fr.w.testes", text: "testés", ipa: "tɛs.te", of: "tester", review: "draft_ai"}
+- {id: "fr.w.fabrique-2", text: "fabrique", ipa: "fa.bʁik", of: "fabriquer", review: "draft_ai"}
+- {id: "fr.w.teste", text: "teste", ipa: "tɛst", of: "tester", review: "draft_ai"}
+- {id: "fr.w.publiera", text: "publiera", ipa: "py.bli.ʁa", of: "publier", review: "draft_ai"}

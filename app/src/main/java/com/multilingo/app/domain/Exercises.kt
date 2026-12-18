@@ -73,16 +73,22 @@ sealed interface Exercise {
         override val instruction get() = Instruction.MATCH_PAIRS
     }
 
-    /** Build a sentence from tiles. [buildTarget] = answer is in the learned language. */
+    /**
+     * Build a sentence from tiles. [buildTarget] = answer is in the learned language. With [rewrite] ("Say it another way":
+     * passive, reported or formal) the prompt is the same idea in another form, in the learned language too.
+     */
     data class WordBank(
         val item: ItemRef,
         val prompt: String,
         val buildTarget: Boolean,
         val bank: List<String>,
         val accepted: List<String>,
+        val rewrite: String? = null,
     ) : Exercise {
         override val items get() = listOf(item)
-        override val instruction get() = Instruction.TRANSLATE
+        override val instruction get() = if (rewrite != null) Instruction.REWRITE else Instruction.TRANSLATE
+        /** The prompt is in the learned language: it can be heard and its words tapped. */
+        val targetPrompt get() = !buildTarget || rewrite != null
     }
 
     /** Type the native translation of a target-language prompt. */
@@ -134,7 +140,7 @@ sealed interface Exercise {
 }
 
 /** Exercise instructions as codes (no interface text in the domain layer). */
-enum class Instruction { PICTURE_SELECT, MEANING, SAY_IN_TARGET, SPEAK, MATCH_PAIRS, TRANSLATE, WRITE_TRANSLATION, LISTEN_TAP, FILL_BLANK, CROSSWORD, TRUE_FALSE }
+enum class Instruction { PICTURE_SELECT, MEANING, SAY_IN_TARGET, SPEAK, MATCH_PAIRS, TRANSLATE, WRITE_TRANSLATION, LISTEN_TAP, FILL_BLANK, CROSSWORD, TRUE_FALSE, REWRITE }
 
 /** Exercises graded word by word, whose answer lists the words that were wrong. */
 val Exercise.perItem: Boolean get() = this is Exercise.MatchPairs || this is Exercise.Crossword

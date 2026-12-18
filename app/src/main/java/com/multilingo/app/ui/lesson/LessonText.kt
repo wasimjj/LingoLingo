@@ -23,6 +23,11 @@ fun instructionText(e: Exercise): String = when (e.instruction) {
     Instruction.FILL_BLANK -> stringResource(R.string.ex_fill_blank)
     Instruction.CROSSWORD -> stringResource(R.string.ex_crossword)
     Instruction.TRUE_FALSE -> stringResource(R.string.ex_true_false)
+    Instruction.REWRITE -> stringResource(when ((e as Exercise.WordBank).rewrite) {
+        "passive" -> R.string.ex_rewrite_passive
+        "reported" -> R.string.ex_rewrite_reported
+        else -> R.string.ex_rewrite_formal
+    })
 }
 
 /** What the learner answered, as it stood on the screen. Null for matching pairs: the pair itself says it. */

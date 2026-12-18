@@ -355,6 +355,9 @@
     <string name="ex_fill_blank">املأ الفراغ</string>
     <string name="ex_crossword">املأ الكلمات المتقاطعة</string>
     <string name="ex_true_false">هل هذا صحيح؟</string>
+    <string name="ex_rewrite_passive">قلها بطريقة أخرى: بصيغة المبني للمجهول</string>
+    <string name="ex_rewrite_reported">قلها بطريقة أخرى: بالكلام المنقول</string>
+    <string name="ex_rewrite_formal">قلها بطريقة أخرى: بأسلوب رسمي</string>
     <string name="ex_true">صحيح</string>
     <string name="ex_false">خطأ</string>
     <string name="newsroom_name">أخبار كامي</string>

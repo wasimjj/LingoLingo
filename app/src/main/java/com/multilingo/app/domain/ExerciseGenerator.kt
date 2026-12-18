@@ -108,6 +108,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
             practice += when {
                 !revisit -> wordBank(ref, s, buildTarget = true)
                 lesson.kind == LessonKind.LISTENING && i % 3 != 2 -> listen()
+                s.rewrite != null -> rewrite(ref, s)
                 else -> when (i % 4) {
                     0 -> wordBank(ref, s, buildTarget = true)
                     1 -> listen()
@@ -115,7 +116,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
                     else -> typeAnswer(ref, s)
                 }
             }
-            if (!revisit) practice += when (i % 3) {
+            if (!revisit) practice += if (s.rewrite != null) rewrite(ref, s) else when (i % 3) {
                 0 -> typeAnswer(ref, s)
                 1 -> listen()
                 else -> fillBlank(ref, s) ?: typeAnswer(ref, s)
@@ -271,6 +272,10 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
             accepted = if (buildTarget) s.acceptedTarget else s.acceptedNative,
         )
     }
+
+    /** "Say it another way": the sentence's other form is shown, and the learner builds the sentence itself from tiles. */
+    private fun rewrite(ref: ItemRef, s: Sentence): Exercise =
+        (wordBank(ref, s, buildTarget = true) as Exercise.WordBank).copy(prompt = s.rewrite!!.from, rewrite = s.rewrite.how)
 
     private fun typeAnswer(ref: ItemRef, s: Sentence): Exercise = Exercise.TypeAnswer(ref, s.target, s.acceptedNative)
     private fun typeAnswer(ref: ItemRef, w: Word): Exercise = Exercise.TypeAnswer(ref, w.target, w.acceptedNative)

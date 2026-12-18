@@ -34,7 +34,7 @@ units:
         sentences:
           - ["Le projet est intéressant. Cependant, il coûte trop cher.", "The project is interesting. However, it costs too much.", []]
           - ["Le nord est pluvieux. En revanche, le sud est ensoleillé.", "The north is rainy. The south, on the other hand, is sunny.", []]
-          - ["Le train est annulé. Par conséquent, la réunion est reportée.", "The train is cancelled. Consequently, the meeting is postponed.", []]
+          - ["Le train est annulé. Par conséquent, la réunion est reportée.", "The train is cancelled. Consequently, the meeting is postponed.", [], [], {from: "Le train est annulé, alors la réunion est reportée.", how: formal}]
       - title: Indeed
         vocab:
           - [d'ailleurs, adverb, da.jœʁ, d'a-illeurs, "➕", [besides, moreover, by the way], da-YUHR]
@@ -72,7 +72,7 @@ units:
           - [la baisse, noun, la.bɛs, la-baisse, "📉", [the fall, the drop], la BESS, {g: f}]
           - [la fermeture, noun, la.fɛʁ.mə.tyʁ, la-fer-me-ture, "🔒", [the closure, the closing], la fair-muh-TEWR, {g: f}]
         sentences:
-          - ["L'augmentation des prix inquiète les gens.", "The rise in prices worries people.", []]
+          - ["L'augmentation des prix inquiète les gens.", "The rise in prices worries people.", [], [], {from: "Les prix augmentent et ça inquiète les gens.", how: formal}]
           - ["On annonce la fermeture de l'usine.", "The closure of the factory has been announced.", []]
           - ["La baisse du chômage continue.", "The fall in unemployment continues.", []]
       - title: The opening
@@ -81,7 +81,7 @@ units:
           - [l'arrivée, noun, la.ʁi.ve, l'a-rri-vée, "🛬", [the arrival], la-ree-VAY, {g: f}]
           - [la construction, noun, la.kɔ̃s.tʁyk.sjɔ̃, la-cons-truc-tion, "🏗️", [the building, the construction], la kohns-trewk-SYOHN, {g: f}]
         sentences:
-          - ["L'ouverture du magasin est prévue lundi.", "The shop is due to open on Monday.", []]
+          - ["L'ouverture du magasin est prévue lundi.", "The shop is due to open on Monday.", [], [], {from: "Le magasin va ouvrir lundi.", how: formal}]
           - ["Après l'arrivée du ministre, la réunion a commencé.", "After the minister arrived, the meeting began.", []]
           - ["La construction du pont a duré trois ans.", "Building the bridge took three years.", []]
     third: Read the headlines
@@ -145,7 +145,7 @@ units:
           - [se permettre, verb, sə.pɛʁ.mɛtʁ, se-per-mettre, "✉️", [to take the liberty of, to allow yourself], suh pair-METR, {ex: permets}]
           - [l'attente, noun, la.tɑ̃t, l'a-ttente, "⏳", [the wait, waiting], la-TAHNT, {g: f, note: "dans l'attente de = looking forward to"}]
         sentences:
-          - ["Je vous serais reconnaissant de me répondre rapidement.", "I would be grateful if you could reply quickly.", [], ["Je vous serais reconnaissante de me répondre rapidement."]]
+          - ["Je vous serais reconnaissant de me répondre rapidement.", "I would be grateful if you could reply quickly.", [], ["Je vous serais reconnaissante de me répondre rapidement."], {from: "Répondez-moi vite, s'il vous plaît.", how: formal}]
           - ["Je me permets de vous contacter.", "I am writing to you.", ["I am taking the liberty of contacting you."]]
           - ["Dans l'attente de votre réponse, cordialement.", "I look forward to your reply. Kind regards.", []]
       - title: A complaint
@@ -154,7 +154,7 @@ units:
           - [suite à, preposition, sɥi.ta, sui-te-à, "➡️", [following], swee-TA]
           - [concerner, verb, kɔ̃.sɛʁ.ne, con-cer-ner, "📌", [to concern, to be about], kohn-sair-NAY]
         sentences:
-          - ["Je souhaite faire une réclamation.", "I would like to make a complaint.", []]
+          - ["Je souhaite faire une réclamation.", "I would like to make a complaint.", [], [], {from: "Je veux faire une réclamation.", how: formal}]
           - ["Suite à notre conversation, je vous envoie le dossier.", "Following our conversation, I'm sending you the file.", []]
           - ["Ma demande concerne la facture de mars.", "My request is about the March invoice.", []]
     third: Write a formal request
@@ -175,3 +175,5 @@ glossary:
   - [rapidement, ʁa.pid.mɑ̃, rapide, [quickly]]
   - [reportée, ʁə.pɔʁ.te, reporter, [postponed]]
   - [revanche, ʁə.vɑ̃ʃ, "", [revenge, return match], "en revanche = on the other hand"]
+  - [répondez, ʁe.pɔ̃.de, répondre, [reply, answer]]
+  - [augmentent, ɔɡ.mɑ̃t, augmenter, [go up, rise]]

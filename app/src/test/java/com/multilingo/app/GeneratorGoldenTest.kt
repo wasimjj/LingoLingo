@@ -6,6 +6,7 @@ import com.multilingo.app.data.PackAdapter
 import com.multilingo.app.data.PackParser
 import com.multilingo.app.data.Word
 import com.multilingo.app.domain.CourseTexts
+import com.multilingo.app.domain.Exercise
 import com.multilingo.app.domain.ExerciseGenerator
 import com.multilingo.app.domain.GeneratorOptions
 import com.multilingo.app.domain.LessonParts
@@ -25,6 +26,9 @@ import kotlin.random.Random
  * cover the lessons that teach and practice from items only, recorded before that change: those stay exactly as they were.
  */
 class GeneratorGoldenTest {
+    // An exercise as recorded before "Say it another way": a tile exercise without a rewrite prints as it did then.
+    private fun golden(e: Exercise) = e.toString().replace(", rewrite=null)", ")")
+
     private fun fingerprint(pack: String): String {
         val course = PackAdapter.toCourse(listOf(PackParser.parse(javaClass.classLoader!!.getResource("packs/$pack.json")!!.readText())))
         val noRule = object : CourseTexts(course) {
@@ -35,9 +39,9 @@ class GeneratorGoldenTest {
         for (seed in 1..4) for (lesson in course.lessons.filter { LessonParts.teaches(it.kind) }) for (listening in listOf(true, false)) {
             val o = GeneratorOptions(listening = listening, crosswords = false)
             val gen = ExerciseGenerator(course, Random(seed), noRule)
-            gen.forLesson(lesson, o).forEach { md.update(it.toString().toByteArray()) }
+            gen.forLesson(lesson, o).forEach { md.update(golden(it).toByteArray()) }
             val refs = lesson.words.indices.map { ItemRef(lesson.id, ItemKind.WORD, it) } + lesson.sentences.indices.map { ItemRef(lesson.id, ItemKind.SENTENCE, it) }
-            gen.forItems(refs, o.copy(maxReviewItems = 20)).forEach { md.update(it.toString().toByteArray()) }
+            gen.forItems(refs, o.copy(maxReviewItems = 20)).forEach { md.update(golden(it).toByteArray()) }
         }
         return md.digest().joinToString("") { "%02x".format(it) }.take(32)
     }

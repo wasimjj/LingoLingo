@@ -30,9 +30,9 @@ units:
           - [construire, verb, kɔ̃s.tʁɥiʁ, cons-truire, "🏗️", [to build], kohns-TRWEER, {ex: construit}]
           - [le pont, noun, lə.pɔ̃, le-pont, "🌉", [the bridge], luh POHN, {g: m}]
         sentences:
-          - ["Ces voitures sont fabriquées en France.", "These cars are made in France.", []]
+          - ["Ces voitures sont fabriquées en France.", "These cars are made in France.", [], [], {from: "On fabrique ces voitures en France.", how: passive}]
           - ["Le pont a été construit il y a cent ans.", "The bridge was built a hundred years ago.", []]
-          - ["Cette maison a été construite par mon grand-père.", "This house was built by my grandfather.", []]
+          - ["Cette maison a été construite par mon grand-père.", "This house was built by my grandfather.", [], [], {from: "Mon grand-père a construit cette maison.", how: passive}]
       - title: The factory
         vocab:
           - [l'usine, noun, ly.zin, l'u-sine, "🏭", [the factory], lew-ZEEN, {g: f}]
@@ -41,7 +41,7 @@ units:
         sentences:
           - ["Ce produit est fabriqué dans une petite usine.", "This product is made in a small factory.", []]
           - ["Internet a été inventé il y a plus de trente ans.", "The internet was invented more than thirty years ago.", []]
-          - ["Tous nos produits sont testés.", "All our products are tested.", []]
+          - ["Tous nos produits sont testés.", "All our products are tested.", [], [], {from: "On teste tous nos produits.", how: passive}]
     third: "Listen: how is it made?"
   - title: The suspect was arrested
     description: The passive in news and notices.
@@ -65,7 +65,7 @@ units:
           - [le suspect, noun, lə.sys.pɛ, le-sus-pect, "🕵️", [the suspect], luh sews-PEH, {g: m}]
           - [inaugurer, verb, i.no.ɡy.ʁe, i-nau-gu-rer, "✂️", [to open officially, to inaugurate], ee-noh-gew-RAY]
         sentences:
-          - ["Le suspect a été arrêté hier soir.", "The suspect was arrested last night.", []]
+          - ["Le suspect a été arrêté hier soir.", "The suspect was arrested last night.", [], [], {from: "La police a arrêté le suspect hier soir.", how: passive}]
           - ["Le nouveau musée sera inauguré en mai.", "The new museum will be opened in May.", []]
           - ["La route sera fermée pendant deux jours.", "The road will be closed for two days.", []]
       - title: Staff only
@@ -75,7 +75,7 @@ units:
           - [le personnel, noun, lə.pɛʁ.sɔ.nɛl, le-per-so-nnel, "👷", [the staff], luh pair-so-NEL, {g: m}]
         sentences:
           - ["L'accès est réservé au personnel.", "Staff only.", ["Access is reserved for staff."]]
-          - ["Les résultats seront publiés demain.", "The results will be published tomorrow.", []]
+          - ["Les résultats seront publiés demain.", "The results will be published tomorrow.", [], [], {from: "On publiera les résultats demain.", how: passive}]
           - ["Le parking est réservé aux clients.", "The car park is for customers only.", []]
     third: Read the signs
   - title: I had my hair cut
@@ -165,3 +165,6 @@ glossary:
   - [seront, sə.ʁɔ̃, être, [will be]]
   - [suffit, sy.fi, suffire, [is enough], "il suffit de = all you have to do is"]
   - [testés, tɛs.te, tester, [tested]]
+  - [fabrique, fa.bʁik, fabriquer, [make, makes]]
+  - [teste, tɛst, tester, [test, tests]]
+  - [publiera, py.bli.ʁa, publier, [will publish]]

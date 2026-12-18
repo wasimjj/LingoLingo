@@ -134,7 +134,8 @@ data class VocabEntry(
 /** A glossary word: [text] as it appears in sentences, [of] the dictionary form it comes from (être for "est"). */
 data class WordEntry(val id: String, val text: String, val ipa: String?, val of: String?, val gloss: List<String>, val note: String?, val review: String = "draft_ai")
 
-data class SentenceEntry(val id: String, val text: String, val alt: List<String>, val tr: String?, val trAlt: List<String>, val note: String?)
+data class SentenceEntry(val id: String, val text: String, val alt: List<String>, val tr: String?, val trAlt: List<String>, val note: String?,
+                         val from: String? = null, val how: String? = null)
 
 /** An interactive conversation. Character lines are in the learning language; [tr]/[hint] in the explanation language. */
 data class ScenarioPack(
@@ -234,7 +235,7 @@ object PackParser {
             levels = o.getJSONArray("levels").objects().map(::level),
             vocab = o.optJSONObject("vocab").entries { id, v -> vocab(id, v) },
             sentences = o.optJSONObject("sentences").entries { id, s ->
-                SentenceEntry(id, s.getString("text"), s.optJSONArray("alt").strings(), s.str("tr"), s.optJSONArray("tr_alt").strings(), s.str("note"))
+                SentenceEntry(id, s.getString("text"), s.optJSONArray("alt").strings(), s.str("tr"), s.optJSONArray("tr_alt").strings(), s.str("note"), s.str("from"), s.str("how"))
             },
             grammar = o.optJSONObject("grammar").entries { id, g ->
                 GrammarEntry(id, g.optString("cefr"), g.str("title"), g.str("summary"), g.str("body"), g.optJSONArray("examples").strings())
@@ -379,7 +380,7 @@ object PackAdapter {
                                 Word(v.text, v.gloss.first(), v.emoji, v.gloss.drop(1), first.explain, v.id)
                             },
                             sentences = k.sentences.mapNotNull { sentences[it] }.filter { it.tr != null }.map { s ->
-                                Sentence(s.text, s.tr!!, s.trAlt, s.alt, s.id)
+                                Sentence(s.text, s.tr!!, s.trAlt, s.alt, s.id, s.from?.let { f -> s.how?.let { Rewrite(f, it) } })
                             },
                         )
                     },

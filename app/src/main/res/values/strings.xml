@@ -297,6 +297,9 @@
     <string name="ex_fill_blank">Fill in the blank</string>
     <string name="ex_crossword">Fill in the crossword</string>
     <string name="ex_true_false">Is it true?</string>
+    <string name="ex_rewrite_passive">Say it another way: make it passive</string>
+    <string name="ex_rewrite_reported">Say it another way: report what was said</string>
+    <string name="ex_rewrite_formal">Say it another way: make it formal</string>
     <string name="ex_true">True</string>
     <string name="ex_false">False</string>
     <string name="newsroom_name">Kami News</string>
