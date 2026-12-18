@@ -35,6 +35,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -81,6 +85,7 @@ import com.multilingo.app.ui.components.OptionState
 import com.multilingo.app.ui.characters.Cast
 import com.multilingo.app.ui.characters.CharacterAvatar
 import com.multilingo.app.ui.characters.Expression
+import com.multilingo.app.ui.characters.Joints
 import com.multilingo.app.ui.soft.FitWords
 import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.WholeWords
@@ -90,11 +95,14 @@ import com.multilingo.app.ui.soft.SoftCard
 import com.multilingo.app.ui.soft.SoftIconButton
 import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.soft.sunk
+import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.Motion
 import com.multilingo.app.ui.theme.SoftShape
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 import kotlinx.coroutines.delay
+import kotlin.random.Random
 
 /**
  * Renders one exercise. Local input state is keyed by [turn], so a repeated exercise starts fresh.
@@ -212,11 +220,25 @@ private fun Sound(vm: AppViewModel, text: String) {
 internal fun Narrator(vm: AppViewModel, text: String, size: Dp = 32.dp) {
     val c = LocalSoft.current
     @Suppress("UNUSED_VARIABLE") val tick = vm.sessionTick // reacts to the answer just checked
-    // The speaker reacts to the answer: a small bounce when it is right, an encouraging face when it is not. Never a sad face.
-    val grade = vm.session?.lastGrade
+    // The speaker reacts to the answer: a little hop when it is right (dip, jump, springy landing), a kind head tilt and an
+    // encouraging face when it is not. Never a sad face. Blinks now and then. Still, apart from the face, with reduced motion.
+    val right = vm.session?.lastGrade?.correct
+    val reduce = LocalReduceMotion.current
+    val hop = remember { Animatable(0f) }
+    val tilt = remember { Animatable(0f) }
+    var blink by remember { mutableStateOf(false) }
+    LaunchedEffect(right, reduce) {
+        if (reduce) { hop.snapTo(0f); tilt.snapTo(0f); return@LaunchedEffect }
+        when (right) {
+            true -> { tilt.animateTo(0f, tween(Motion.QUICK)); hop.animateTo(-1f, tween(90)); hop.animateTo(4f, tween(150, easing = Motion.Enter)); hop.animateTo(0f, spring(.4f, Spring.StiffnessMedium)) }
+            false -> tilt.animateTo(6f, spring(.55f, Spring.StiffnessLow))
+            null -> tilt.animateTo(0f, tween(Motion.STANDARD))
+        }
+    }
+    LaunchedEffect(reduce) { while (!reduce) { delay(2200L + Random.nextLong(2600)); blink = true; delay(130); blink = false } }
     vm.voices.narrator(text)?.let(Cast::byId)?.let {
-        CharacterAvatar(it, Modifier.popIn(grade?.correct), size = size, expression = if (grade?.correct == false) Expression.ENCOURAGING else Expression.HAPPY,
-            ring = c.line, background = c.inset)
+        CharacterAvatar(it, Modifier.popIn(), size = size, expression = if (right == false) Expression.ENCOURAGING else Expression.HAPPY,
+            ring = c.line, background = c.inset, joints = { Joints(bob = hop.value, neck = tilt.value) }, blink = { blink })
     }
 }
 

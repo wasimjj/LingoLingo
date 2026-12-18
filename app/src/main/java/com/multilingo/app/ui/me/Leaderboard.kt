@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.me
 
+import com.multilingo.app.ui.components.SkeletonRows
 import android.text.format.DateUtils
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
@@ -68,7 +69,6 @@ import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.Routes
 import com.multilingo.app.ui.components.Buzz
 import com.multilingo.app.ui.components.LazyScreen
-import com.multilingo.app.ui.components.LoadingState
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.components.countUp
 import com.multilingo.app.ui.components.rememberHaptics
@@ -113,7 +113,7 @@ fun LeaderboardScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit
                 Text(error.resolve(), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = SoftType.body)
                 SoftButton(stringResource(R.string.action_try_again), { vm.openBoard() }, Modifier.fillMaxWidth())
             }
-            b == null -> LoadingState()
+            b == null -> SkeletonRows(stringResource(R.string.board_loading), LocalSoft.current.line.copy(alpha = .55f), LocalSoft.current.surface)
             else -> SoftCard {
                 Text(stringResource(R.string.board_join_body, vm.boardName), style = SoftType.body)
                 SoftButton(stringResource(R.string.board_join), { vm.joinBoard(true) }, Modifier.fillMaxWidth())

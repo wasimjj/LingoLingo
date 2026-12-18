@@ -137,7 +137,8 @@ fun StickmanFrame(look: Look, modifier: Modifier = Modifier, expression: Express
 /** Round head-and-shoulders avatar for chat, cards and lists. */
 @Composable
 fun CharacterAvatar(look: Look, modifier: Modifier = Modifier, size: Dp = 40.dp, expression: Expression = Expression.NEUTRAL,
-                    ring: Color = MaterialTheme.colorScheme.outline, background: Color = MaterialTheme.colorScheme.surfaceVariant) {
+                    ring: Color = MaterialTheme.colorScheme.outline, background: Color = MaterialTheme.colorScheme.surfaceVariant,
+                    joints: () -> Joints = { Joints() }, blink: () -> Boolean = { false }) {
     Box(modifier.size(size).clip(CircleShape).background(background).border(1.dp, ring, CircleShape)
         .semantics { contentDescription = look.name }) {
         Canvas(Modifier.fillMaxSize()) {
@@ -145,7 +146,8 @@ fun CharacterAvatar(look: Look, modifier: Modifier = Modifier, size: Dp = 40.dp,
             val p = Proportions.of(look)
             val headY = look.height - p.headR
             // Put the head centre at 42 % height; the rest of the body falls outside the circle.
-            drawFigure(look, expression, Joints(), u, Offset(this.size.width / 2, this.size.height * 0.42f + headY * u))
+            // joints and blink are read while drawing, so a moving avatar redraws without recomposing.
+            drawFigure(look, expression, joints(), u, Offset(this.size.width / 2, this.size.height * 0.42f + headY * u), blink())
         }
     }
 }

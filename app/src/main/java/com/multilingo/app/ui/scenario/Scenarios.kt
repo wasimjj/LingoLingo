@@ -1,5 +1,8 @@
 package com.multilingo.app.ui.scenario
 
+import com.multilingo.app.ui.components.TypingDots
+import com.multilingo.app.ui.theme.LocalReduceMotion
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -241,11 +244,24 @@ private fun WarmUp(vm: AppViewModel, sc: ScenarioPack) {
     }
 }
 
-/** The person you meet. Moves once when the page opens, then rests; never with reduced motion. */
+/**
+ * The person you meet. Waves hello when the page opens, cheers for a moment once the conversation is [finished], wonders with a
+ * hand at the chin while [puzzled] (the hint is offered), and otherwise rests. Only the face changes with reduced motion.
+ */
 @Composable
-private fun Figure(look: Look) = Box(Modifier.size(72.dp, 104.dp).clip(RoundedCornerShape(SoftShape.control)).background(LocalSoft.current.inset), contentAlignment = Alignment.BottomCenter) {
-    if (openingMotion()) AnimatedStickman(look, Motion.IDLE, Modifier.size(72.dp, 100.dp), widthUnits = 46f)
-    else Stickman(look, Modifier.size(72.dp, 100.dp), Expression.HAPPY, widthUnits = 46f)
+private fun Figure(look: Look, finished: Boolean = false, puzzled: Boolean = false) = Box(Modifier.size(72.dp, 104.dp).clip(RoundedCornerShape(SoftShape.control)).background(LocalSoft.current.inset), contentAlignment = Alignment.BottomCenter) {
+    val greet = openingMotion()
+    val reduce = LocalReduceMotion.current
+    var cheer by remember { mutableStateOf(false) }
+    LaunchedEffect(finished) { if (finished && !reduce) { cheer = true; delay(2800); cheer = false } }
+    val m = 62f // room for raised arms
+    when {
+        cheer -> AnimatedStickman(look, Motion.CHEER, Modifier.size(72.dp, 100.dp), Expression.HAPPY, widthUnits = m)
+        puzzled && !reduce -> AnimatedStickman(look, Motion.THINK, Modifier.size(72.dp, 100.dp), Expression.THINKING, widthUnits = m)
+        puzzled -> Stickman(look, Modifier.size(72.dp, 100.dp), Expression.THINKING, widthUnits = m)
+        greet -> AnimatedStickman(look, Motion.WAVE, Modifier.size(72.dp, 100.dp), Expression.HAPPY, widthUnits = m)
+        else -> Stickman(look, Modifier.size(72.dp, 100.dp), Expression.HAPPY, widthUnits = m)
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -266,6 +282,7 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
     val goals = sc.objectives.associate { it.id to it.text }
     val met = if (ai) vm.aiScenarioMet else reached
     val finished = !ai && s.isFinished
+    val puzzled = remember(s, tick) { !ai && s.shouldOfferHint } // two replies in a row not understood: the person wonders
     val small = cramped() // the dialogue needs the room: the scene scrolls with it
     val state = rememberLazyListState()
     val rows = (if (ai) vm.aiScenarioLines.size + 1 + (if (vm.aiBusy) 1 else 0) else lines.size) + (if (small) 1 else 0) + (if (finished) 1 else 0)
@@ -278,9 +295,9 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
     ScreenScaffold(sc.title, onBack = onBack, scroll = false, actions = {
         QuietButton(stringResource(if (showTr) R.string.scenario_hide_translation else R.string.scenario_translate), { showTr = !showTr })
     }) {
-        if (!small) Scene(vm, sc, met, finished, ai)
+        if (!small) Scene(vm, sc, met, finished, ai, puzzled)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = state, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            if (small) item { Scene(vm, sc, met, finished, ai) }
+            if (small) item { Scene(vm, sc, met, finished, ai, puzzled) }
             if (!ai) items(lines) { line ->
                 when (line) {
                     is ScenarioLine.Character -> Said(castOf(line.characterId), names[line.characterId], line.text, if (showTr) line.translation else null, vm) { vm.speakLine(sc.id, line.characterId, line.text) }
@@ -295,7 +312,12 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
                 val first = sc.turns.getValue(sc.start)
                 item { Said(castOf(first.by), names[first.by], first.say, if (showTr) first.tr else null, vm) { vm.speakTutor(first.say) } }
                 items(vm.aiScenarioLines) { l: ChatLine -> AiLine(vm, l, names[sc.characters.first().id].orEmpty(), castOf(sc.characters.first().id)) }
-                if (vm.aiBusy) item { Muted(stringResource(R.string.ai_writing), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+                if (vm.aiBusy) item {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        TypingDots(LocalSoft.current.muted)
+                        Muted(stringResource(R.string.ai_writing), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                    }
+                }
             }
             if (finished) item { Finished(vm, s.score(), s.toPractise, sc.reviewNote) }
         }
@@ -320,12 +342,12 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
 
 /** Who you are talking to (the scenario's name; its cast member only lends the picture) and how far you are. */
 @Composable
-private fun Scene(vm: AppViewModel, sc: ScenarioPack, met: Set<String>, finished: Boolean, ai: Boolean) {
+private fun Scene(vm: AppViewModel, sc: ScenarioPack, met: Set<String>, finished: Boolean, ai: Boolean, puzzled: Boolean) {
     val c = LocalSoft.current
     SoftCard(padding = Spacing.m) {
         SoftRow {
             val person = sc.characters.first()
-            vm.roles.castFor(sc.id, person.id)?.let(Cast::byId)?.let { if (LocalConfiguration.current.screenHeightDp < 720 || largeText()) Face(it, 48) else Figure(it) }
+            vm.roles.castFor(sc.id, person.id)?.let(Cast::byId)?.let { if (LocalConfiguration.current.screenHeightDp < 720 || largeText()) Face(it, 48) else Figure(it, finished, puzzled) }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 Text(person.name ?: person.id, style = SoftType.strong, color = c.text)
                 SoftProgress(if (sc.objectives.isEmpty()) 0f else met.size.toFloat() / sc.objectives.size, height = 8.dp, color = c.done)

@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.home
 
+import androidx.compose.foundation.layout.Box
+import com.multilingo.app.ui.components.breathe
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -84,7 +86,7 @@ private fun BoostRow(vm: AppViewModel) {
     val text = if (boost != null) stringResource(R.string.boost_chip, boost.boost.mult, clock(boost.endsAt - now)) else stringResource(R.string.boost_saved_chip)
     val label = if (boost != null) stringResource(R.string.boost_a11y, boost.boost.mult, timeOfDay(boost.endsAt)) else text
     SoftCard(onClick = { sheet = true }, modifier = Modifier.semantics { contentDescription = label }) {
-        SoftRow { Text(stringResource(R.string.boost_title_short), Modifier.weight(1f), style = SoftType.strong); SoftTag(text, if (boost != null) Tone.WARM else Tone.NEUTRAL) }
+        SoftRow { Text(stringResource(R.string.boost_title_short), Modifier.weight(1f), style = SoftType.strong); Box(Modifier.breathe(boost != null, LocalSoft.current.warm)) { SoftTag(text, if (boost != null) Tone.WARM else Tone.NEUTRAL) } }
     }
     if (sheet) BoostSheet(vm) { sheet = false }
 }

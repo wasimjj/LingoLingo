@@ -104,7 +104,7 @@ data class MotionStyle(val swing: Float = 1f, val bounce: Float = 1f, val sway: 
  * and lifts ease in and out.
  */
 enum class Motion(val period: Float) {
-    IDLE(3.6f), WALK(1.2f), WAVE(1.2f);
+    IDLE(3.6f), WALK(1.2f), WAVE(1.2f), CHEER(1.4f), THINK(3.2f);
 
     /** Joints at [t] seconds. Same code for every body type; [style] only scales amplitudes. */
     fun at(t: Float, style: MotionStyle = MotionStyle()): Joints {
@@ -150,12 +150,49 @@ enum class Motion(val period: Float) {
                 neck = -6f + 2.5f * sin(2 * p - 1.6f),
                 bob = 0.5f * style.bounce * (1 - cos(2 * p)) / 2,
             )
+            // Anticipation (a dip with the arms swung low), a jump with both arms up and a little stretch, a soft landing, then the
+            // arms stay up and sway while the head bobs along. The approved CELEBRATE pose is the key pose.
+            CHEER -> {
+                val x = t / period - kotlin.math.floor(t / period)
+                val crouch = hump(x, 0f, 0.2f)
+                val air = if (x in 0.18f..0.6f) sin(pi * (x - 0.18f) / 0.42f) else 0f
+                val land = hump(x, 0.58f, 0.8f)
+                val arm = 145f - 115f * crouch + 8f * air
+                Joints(
+                    shoulderL = arm + 5f * sin(2 * p), elbowL = 15f + 30f * crouch,
+                    shoulderR = arm + 5f * sin(2 * p + 0.7f), elbowR = 15f + 30f * crouch,
+                    hipL = 2f + 5f * air, hipR = 2f + 5f * air,
+                    neck = 3f * style.sway * sin(2 * p) * (1 - crouch),
+                    bob = style.bounce * (6f * air - 1.2f * crouch - 0.8f * land),
+                )
+            }
+            // Hand at the chin (the approved THINK pose), the head tilted and slowly rocking, two small chin taps, weight shifting.
+            THINK -> {
+                val x = t / period - kotlin.math.floor(t / period)
+                val tap = hump(x, 0.55f, 0.68f) + hump(x, 0.7f, 0.83f)
+                Joints(
+                    shoulderR = 70f + 2f * sin(p), elbowR = 145f - 8f * tap,
+                    shoulderL = 12f + 1.5f * sin(p + 1f), elbowL = -6f,
+                    hipL = 2f + 0.8f * sin(p), hipR = 2f - 0.8f * sin(p),
+                    lean = 1.2f * style.sway * sin(p),
+                    neck = 7f + 2.5f * sin(p - 0.8f),
+                    bob = 0.5f * style.bounce * (1 - cos(p)) / 2,
+                )
+            }
         }
     }
 
     /** The resting key pose shown when Reduce motion is on. */
-    val still: Joints get() = when (this) { WAVE -> Joints(shoulderR = 142f, elbowR = 25f, lean = -3.5f, neck = -6f); else -> Joints() }
+    val still: Joints get() = when (this) {
+        WAVE -> Joints(shoulderR = 142f, elbowR = 25f, lean = -3.5f, neck = -6f)
+        CHEER -> Pose.CELEBRATE.joints
+        THINK -> Joints(shoulderR = 70f, elbowR = 145f, neck = 7f)
+        else -> Joints()
+    }
 }
+
+/** Smooth 0→1→0 between [a] and [b] of a loop position. */
+private fun hump(x: Float, a: Float, b: Float): Float = if (x <= a || x >= b) 0f else sin(PI.toFloat() * (x - a) / (b - a)).let { it * it }
 
 /** Blink for 0.12 s every few seconds; [seed] offsets characters so they don't blink in unison. */
 fun blinkAt(t: Float, seed: Int = 0): Boolean = ((t + (seed and 0xFF) * 0.37f) % 3.4f) < 0.12f

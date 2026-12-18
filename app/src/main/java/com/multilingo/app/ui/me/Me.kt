@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.me
 
+import com.multilingo.app.ui.components.flicker
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -111,7 +112,7 @@ fun MeScreen(vm: AppViewModel, go: (String) -> Unit) {
         val c = LocalSoft.current
         GuideNote(stringResource(if (vm.practicedToday) R.string.me_kami_done else R.string.me_kami_open), title = vm.active?.course?.title) { Buddy(Modifier.size(64.dp), BuddyMood.HAPPY, BuddyAnim.WAVE, openingMotion()) }
         Tiles(listOf(
-            Stat(R.drawable.ic_flame, vm.displayedStreak.toString(), stringResource(R.string.me_day_streak)),
+            Stat(R.drawable.ic_flame, vm.displayedStreak.toString(), stringResource(R.string.me_day_streak), live = vm.practicedToday && vm.displayedStreak > 0),
             Stat(R.drawable.ic_bolt, vm.totalXp.toString(), stringResource(R.string.me_total_xp)),
             Stat(R.drawable.ic_book, stats.wordsLearned.toString(), stringResource(R.string.me_words_learned)),
         ))
@@ -131,7 +132,7 @@ fun MeScreen(vm: AppViewModel, go: (String) -> Unit) {
     }
 }
 
-private class Stat(val icon: Int, val value: String, val label: String)
+private class Stat(val icon: Int, val value: String, val label: String, val live: Boolean = false)
 
 /** Figures in rows of three, equally high; with large text one per line. */
 @Composable
@@ -139,12 +140,12 @@ private fun Tiles(all: List<Stat>) {
     val c = LocalSoft.current
     if (largeText()) SoftCard(gap = Spacing.s) {
         all.forEach { s -> SoftRow(Modifier.semantics(mergeDescendants = true) {}) {
-            Icon(painterResource(s.icon), null, Modifier.size(22.dp), tint = c.warm); Text(s.value, style = SoftType.title, color = c.text); WholeWords(s.label, SoftType.small, Modifier.weight(1f), c.muted)
+            Icon(painterResource(s.icon), null, Modifier.size(22.dp).flicker(s.live), tint = c.warm); Text(s.value, style = SoftType.title, color = c.text); WholeWords(s.label, SoftType.small, Modifier.weight(1f), c.muted)
         } }
     } else FitWords(all.map { it.label }, SoftType.label, 16.dp, columns = 3, gap = Spacing.s) { fit, height ->
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) { all.chunked(3).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { row.forEach { s ->
             Column(Modifier.weight(1f).raised(16.dp, 3.dp).semantics(mergeDescendants = true) {}.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(painterResource(s.icon), null, Modifier.size(22.dp), tint = c.warm)
+                Icon(painterResource(s.icon), null, Modifier.size(22.dp).flicker(s.live), tint = c.warm)
                 Text(s.value, style = SoftType.title, color = c.text)
                 Text(s.label, Modifier.heightIn(min = height), style = fit, color = c.muted, textAlign = TextAlign.Center)
             }

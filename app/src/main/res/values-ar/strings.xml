@@ -875,6 +875,7 @@
     <string name="unlock_running">يعمل الآن</string>
     <string name="ach_new">جديد</string>
     <string name="board_title">ترتيب الأسبوع</string>
+    <string name="board_loading">جارٍ تحميل لوحة الصدارة…</string>
     <string name="board_body">نقاط XP هذا الأسبوع للمشاركين</string>
     <string name="board_join_body">قارن نقاط XP هذا الأسبوع مع متعلمين آخرين. إذا شاركت، سيرون اسمك (%1$s) ونقاطك لهذا الأسبوع فقط. يمكنك المغادرة في أي وقت.</string>
     <string name="board_join">المشاركة</string>

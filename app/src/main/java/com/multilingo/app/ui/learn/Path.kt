@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.learn
 
+import com.multilingo.app.ui.components.riseIn
+import com.multilingo.app.ui.components.rememberListReveal
 import com.multilingo.app.ui.me.achievementTitle
 import com.multilingo.app.domain.LearnerStats
 import com.multilingo.app.domain.Achievements
@@ -66,6 +68,7 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit, onSounds: () -> Unit, s
     val here = map.levels.indexOfFirst { it.status == StepStatus.CURRENT }
     // A long course opens where the learner is; a short one at the top.
     val list = rememberLazyListState(if (here > 4) here else 0)
+    val reveal = rememberListReveal()
     LazyScreen(stringResource(R.string.path_title), onBack = null, state = list, gap = Spacing.l, bottom = {
         next?.let { SoftButton(it.lessonTitle?.let { t -> stringResource(R.string.goal_continue, t) } ?: stringResource(R.string.goal_take_test), it.start, Modifier.fillMaxWidth()) }
     }) {
@@ -78,7 +81,9 @@ fun PathScreen(vm: AppViewModel, onLevel: (Int) -> Unit, onSounds: () -> Unit, s
                 Muted(stringResource(R.string.sounds_card_body))
             }
         }
-        itemsIndexed(map.levels, key = { _, l -> l.level.id }) { i, l -> Step(vm, l, map, last = i == map.levels.lastIndex) { onLevel(l.number) } }
+        itemsIndexed(map.levels, key = { _, l -> l.level.id }) { i, l ->
+            Box(Modifier.riseIn(l.level.id, reveal)) { Step(vm, l, map, last = i == map.levels.lastIndex) { onLevel(l.number) } }
+        }
     }
 }
 
