@@ -286,6 +286,9 @@
     <string name="ex_fill_blank">خالی جگہ پُر کریں</string>
     <string name="ex_crossword">کراس ورڈ پُر کریں</string>
     <string name="ex_true_false">کیا یہ سچ ہے؟</string>
+    <string name="ex_rewrite_passive">اسے دوسرے طریقے سے کہیں: مجہول میں</string>
+    <string name="ex_rewrite_reported">اسے دوسرے طریقے سے کہیں: بالواسطہ کلام میں</string>
+    <string name="ex_rewrite_formal">اسے دوسرے طریقے سے کہیں: رسمی انداز میں</string>
     <string name="ex_true">سچ</string>
     <string name="ex_false">غلط</string>
     <string name="newsroom_name">کامی نیوز</string>

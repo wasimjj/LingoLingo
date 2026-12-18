@@ -6,7 +6,7 @@ Spec (all French texts as the learner sees them):
     level, cefr, stage, title, description, goals: [3 texts]
     units: 4 x {title, description, tip, goals: [2], grammar: {id, title, summary, body},
                 lessons: 2 x {title, vocab: [[text, pos, ipa, "syl-la-bles", emoji, [gloss], RESPELLING, {g, pl, fem, fem_ipa, note, stress}]],
-                              sentences: [[fr, en, [en alts], [fr alts]]]},
+                              sentences: [[fr, en, [en alts], [fr alts], {from, how}?]]},
                 third: title of the unit's third lesson}
     glossary: [[text, ipa, of, [gloss], note?]]   small words and forms used in sentences, not taught as vocab
 
@@ -87,7 +87,8 @@ def build(n: int) -> None:
                 sid = new_id("fr.s." + slug(s[0]), s[0])
                 all_sents.append((sid, s[0]))
                 fr_alt = s[3] if len(s) > 3 else []
-                sents.append(f"- {flow({'id': sid, 'text': s[0], 'alt': fr_alt})}")
+                # optional "Say it another way": {from: the same idea in another form, how: passive | reported | formal}
+                sents.append(f"- {flow({'id': sid, 'text': s[0], 'alt': fr_alt} | (s[4] if len(s) > 4 else {}))}")
                 ov.append(f"{sid}: {flow({'tr': s[1], 'alt': s[2] if len(s) > 2 else []})}")
 
     lv = [f"id: {lid}", f"ordinal: {n}", f"stage: {spec['stage']}", f"cefr: {spec['cefr']}", "units:"]

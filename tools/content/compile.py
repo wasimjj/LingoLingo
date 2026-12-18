@@ -50,6 +50,8 @@ LESSON_KINDS = ["learn", "practice", "listening", "speaking", "review", "checkpo
 POS = ["noun", "verb", "adjective", "adverb", "pronoun", "determiner", "preposition", "conjunction",
        "interjection", "number", "phrase", "expression"]
 REGISTERS = ["neutral", "formal", "informal"]
+# "Say it another way": a sentence can carry the same idea in another form (`from`), which the learner turns into the sentence.
+REWRITES = ["passive", "reported", "formal"]
 ID = re.compile(r"^[a-z0-9]+(?:[._-][a-z0-9]+)*$")
 
 # Which overlay fields each entity type accepts, and which are required in a shipping language.
@@ -274,6 +276,8 @@ class Course:
                 rep.err(f"sentence '{sid}'", "missing 'text'")
             if s.get("review", "draft_ai") not in REVIEW:
                 rep.err(f"sentence '{sid}'", f"review must be one of {REVIEW}")
+            if ("from" in s) != ("how" in s) or s.get("how", REWRITES[0]) not in REWRITES or "from" in s and not str(s["from"]).strip():
+                rep.err(f"sentence '{sid}'", f"'from' and 'how' go together; how is one of {REWRITES}")
         for gid, g in self.grammar.items():
             if g.get("cefr") not in CEFR:
                 rep.err(f"grammar '{gid}'", f"unknown CEFR {g.get('cefr')!r}")
@@ -601,6 +605,7 @@ class Course:
                 "vocab": {vid: self._vocab_out(vid, t, pron) for vid in sorted(vocab_ids)},
                 "sentences": {sid: {"text": self.sentences[sid]["text"], "alt": self.sentences[sid].get("alt", []),
                                     "tr": t(sid, "tr"), "tr_alt": t(sid, "alt", []), "note": t(sid, "note")}
+                                   | {k: self.sentences[sid][k] for k in ("from", "how") if k in self.sentences[sid]}
                               for sid in sorted(sent_ids)},
                 "grammar": {gid: {"cefr": self.grammar[gid]["cefr"], "title": t(gid, "title"), "summary": t(gid, "summary"),
                                   "body": t(gid, "body"), "examples": self.grammar[gid].get("examples", [])}

@@ -1,14 +1,14 @@
 # Level 39: Formal and informal. French only. Drafted by AI: not yet reviewed.
 - {id: "fr.s.le-projet-est-interessant-cependant-il-coute-trop-cher", text: "Le projet est intéressant. Cependant, il coûte trop cher."}
 - {id: "fr.s.le-nord-est-pluvieux-en-revanche-le-sud-est-ensoleille", text: "Le nord est pluvieux. En revanche, le sud est ensoleillé."}
-- {id: "fr.s.le-train-est-annule-par-consequent-la-reunion-est-reportee", text: "Le train est annulé. Par conséquent, la réunion est reportée."}
+- {id: "fr.s.le-train-est-annule-par-consequent-la-reunion-est-reportee", text: "Le train est annulé. Par conséquent, la réunion est reportée.", from: "Le train est annulé, alors la réunion est reportée.", how: "formal"}
 - {id: "fr.s.d-ailleurs-je-ne-suis-pas-le-seul-a-le-penser", text: "D'ailleurs, je ne suis pas le seul à le penser."}
 - {id: "fr.s.c-est-difficile-neanmoins-c-est-possible", text: "C'est difficile, néanmoins c'est possible."}
 - {id: "fr.s.en-effet-les-chiffres-sont-bons", text: "En effet, les chiffres sont bons."}
-- {id: "fr.s.l-augmentation-des-prix-inquiete-les-gens", text: "L'augmentation des prix inquiète les gens."}
+- {id: "fr.s.l-augmentation-des-prix-inquiete-les-gens", text: "L'augmentation des prix inquiète les gens.", from: "Les prix augmentent et ça inquiète les gens.", how: "formal"}
 - {id: "fr.s.on-annonce-la-fermeture-de-l-usine", text: "On annonce la fermeture de l'usine."}
 - {id: "fr.s.la-baisse-du-chomage-continue", text: "La baisse du chômage continue."}
-- {id: "fr.s.l-ouverture-du-magasin-est-prevue-lundi", text: "L'ouverture du magasin est prévue lundi."}
+- {id: "fr.s.l-ouverture-du-magasin-est-prevue-lundi", text: "L'ouverture du magasin est prévue lundi.", from: "Le magasin va ouvrir lundi.", how: "formal"}
 - {id: "fr.s.apres-l-arrivee-du-ministre-la-reunion-a-commence", text: "Après l'arrivée du ministre, la réunion a commencé."}
 - {id: "fr.s.la-construction-du-pont-a-dure-trois-ans", text: "La construction du pont a duré trois ans."}
 - {id: "fr.s.j-ai-trop-de-boulot-cette-semaine", text: "J'ai trop de boulot cette semaine."}
@@ -17,9 +17,9 @@
 - {id: "fr.s.ma-bagnole-est-encore-en-panne", text: "Ma bagnole est encore en panne !"}
 - {id: "fr.s.je-n-ai-plus-de-fric", text: "Je n'ai plus de fric."}
 - {id: "fr.s.je-suis-creve-je-vais-me-coucher", text: "Je suis crevé, je vais me coucher.", alt: ["Je suis crevée, je vais me coucher."]}
-- {id: "fr.s.je-vous-serais-reconnaissant-de-me-repondre-rapidement", text: "Je vous serais reconnaissant de me répondre rapidement.", alt: ["Je vous serais reconnaissante de me répondre rapidement."]}
+- {id: "fr.s.je-vous-serais-reconnaissant-de-me-repondre-rapidement", text: "Je vous serais reconnaissant de me répondre rapidement.", alt: ["Je vous serais reconnaissante de me répondre rapidement."], from: "Répondez-moi vite, s'il vous plaît.", how: "formal"}
 - {id: "fr.s.je-me-permets-de-vous-contacter", text: "Je me permets de vous contacter."}
 - {id: "fr.s.dans-l-attente-de-votre-reponse-cordialement", text: "Dans l'attente de votre réponse, cordialement."}
-- {id: "fr.s.je-souhaite-faire-une-reclamation", text: "Je souhaite faire une réclamation."}
+- {id: "fr.s.je-souhaite-faire-une-reclamation", text: "Je souhaite faire une réclamation.", from: "Je veux faire une réclamation.", how: "formal"}
 - {id: "fr.s.suite-a-notre-conversation-je-vous-envoie-le-dossier", text: "Suite à notre conversation, je vous envoie le dossier."}
 - {id: "fr.s.ma-demande-concerne-la-facture-de-mars", text: "Ma demande concerne la facture de mars."}

@@ -20,3 +20,6 @@ fr.w.publies: {gloss: ["published"]}
 fr.w.seront: {gloss: ["will be"]}
 fr.w.suffit: {gloss: ["is enough"], note: "il suffit de = all you have to do is"}
 fr.w.testes: {gloss: ["tested"]}
+fr.w.fabrique-2: {gloss: ["make", "makes"]}
+fr.w.teste: {gloss: ["test", "tests"]}
+fr.w.publiera: {gloss: ["will publish"]}

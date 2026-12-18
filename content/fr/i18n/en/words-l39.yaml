@@ -15,3 +15,5 @@ fr.w.prevue: {gloss: ["planned", "due"]}
 fr.w.rapidement: {gloss: ["quickly"]}
 fr.w.reportee: {gloss: ["postponed"]}
 fr.w.revanche: {gloss: ["revenge", "return match"], note: "en revanche = on the other hand"}
+fr.w.repondez: {gloss: ["reply", "answer"]}
+fr.w.augmentent: {gloss: ["go up", "rise"]}

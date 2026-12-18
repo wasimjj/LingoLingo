@@ -41,7 +41,7 @@ class WordLookupTest {
 
     /** Every word of every sentence, conversation line and newsroom line can be tapped, except names and numbers. */
     @Test fun everyFrenchWordInTheCourseHasAMeaning() {
-        val texts = all.flatMap { it.sentences.values }.flatMap { listOf(it.text) + it.alt } +
+        val texts = all.flatMap { it.sentences.values }.flatMap { listOf(it.text) + it.alt + listOfNotNull(it.from) } +
             all.flatMap { it.scenarios.values }.flatMap { sc -> sc.turns.values.map { it.say } + sc.retry } +
             all.flatMap { it.episodes.values }.flatMap { ep -> listOf(ep.headline) + (ep.lines + ep.outro.values).map { it.say } + ep.challenge.mapNotNull { it.say } }
         val missing = sortedSetOf<String>()

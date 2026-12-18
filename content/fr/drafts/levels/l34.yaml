@@ -30,7 +30,7 @@ units:
           - [annoncer, verb, a.nɔ̃.se, a-nnon-cer, "📢", [to announce], a-nohn-SAY]
           - [la retraite, noun, la.ʁə.tʁɛt, la-re-traite, "👴", [retirement], la ruh-TRET, {g: f, note: "partir à la retraite = to retire"}]
         sentences:
-          - ["Il dit qu'il est malade.", "He says he's ill.", []]
+          - ["Il dit qu'il est malade.", "He says he's ill.", [], [], {from: "Il dit : « Je suis malade. »", how: reported}]
           - ["Elle répète toujours qu'elle est fatiguée.", "She keeps saying she's tired.", []]
           - ["Le directeur annonce qu'il part à la retraite.", "The director announces he's retiring.", []]
       - title: She asks me to call
@@ -66,8 +66,8 @@ units:
           - [avouer, verb, a.vwe, a-vouer, "🙊", [to admit, to confess], a-VWAY]
           - [mentir, verb, mɑ̃.tiʁ, men-tir, "🤥", [to lie], mahn-TEER]
         sentences:
-          - ["Il m'a dit qu'il viendrait demain.", "He told me he would come tomorrow.", []]
-          - ["Elle a expliqué qu'elle était malade.", "She explained that she was ill.", []]
+          - ["Il m'a dit qu'il viendrait demain.", "He told me he would come tomorrow.", [], [], {from: "Il m'a dit : « Je viendrai demain. »", how: reported}]
+          - ["Elle a expliqué qu'elle était malade.", "She explained that she was ill.", [], [], {from: "Elle a expliqué : « Je suis malade. »", how: reported}]
           - ["Il a avoué qu'il avait menti.", "He admitted he had lied.", []]
       - title: I thought you'd left
         vocab:
@@ -100,7 +100,7 @@ units:
           - [l'horaire, noun, lɔ.ʁɛʁ, l'ho-raire, "🕒", [the timetable, the schedule, the times], lo-RAIR, {g: m, pl: les horaires}]
           - [se trouver, verb, sə.tʁu.ve, se-trou-ver, "📍", [to be (located), to be found], suh troo-VAY]
         sentences:
-          - ["Il m'a demandé si j'étais libre.", "He asked me if I was free.", []]
+          - ["Il m'a demandé si j'étais libre.", "He asked me if I was free.", [], [], {from: "Il m'a demandé : « Tu es libre ? »", how: reported}]
           - ["Elle voulait savoir où se trouvait la gare.", "She wanted to know where the station was.", []]
           - ["Je me suis renseigné sur les horaires.", "I found out about the times.", [], ["Je me suis renseignée sur les horaires."]]
       - title: An explanation
@@ -145,7 +145,7 @@ units:
         sentences:
           - ["J'ai laissé un message sur son répondeur.", "I left a message on his voicemail.", []]
           - ["Je n'arrive pas à le joindre.", "I can't get hold of him.", []]
-          - ["Il a dit qu'il rappellerait plus tard.", "He said he would call back later.", []]
+          - ["Il a dit qu'il rappellerait plus tard.", "He said he would call back later.", [], [], {from: "Il a dit : « Je rappellerai plus tard. »", how: reported}]
     third: Pass on a message
 glossary:
   - ["j'ignorais", ʒi.ɲɔ.ʁɛ, ignorer, ["I didn't know"]]
@@ -177,3 +177,4 @@ glossary:
   - [voulais, vu.lɛ, vouloir, [wanted]]
   - [voulait, vu.lɛ, vouloir, [wanted]]
   - [étais, e.tɛ, être, [were, was]]
+  - [rappellerai, ʁa.pɛl.ʁe, rappeler, [will call back]]

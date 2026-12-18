@@ -295,6 +295,9 @@
     <string name="ex_fill_blank">Complétez le blanc</string>
     <string name="ex_crossword">Remplissez les mots croisés</string>
     <string name="ex_true_false">Est-ce vrai ?</string>
+    <string name="ex_rewrite_passive">Dites-le autrement : à la voix passive</string>
+    <string name="ex_rewrite_reported">Dites-le autrement : au discours indirect</string>
+    <string name="ex_rewrite_formal">Dites-le autrement : en registre soutenu</string>
     <string name="ex_true">Vrai</string>
     <string name="ex_false">Faux</string>
     <string name="newsroom_name">Kami Info</string>

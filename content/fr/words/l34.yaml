@@ -28,3 +28,4 @@
 - {id: "fr.w.voulais", text: "voulais", ipa: "vu.lɛ", of: "vouloir", review: "draft_ai"}
 - {id: "fr.w.voulait", text: "voulait", ipa: "vu.lɛ", of: "vouloir", review: "draft_ai"}
 - {id: "fr.w.etais", text: "étais", ipa: "e.tɛ", of: "être", review: "draft_ai"}
+- {id: "fr.w.rappellerai", text: "rappellerai", ipa: "ʁa.pɛl.ʁe", of: "rappeler", review: "draft_ai"}

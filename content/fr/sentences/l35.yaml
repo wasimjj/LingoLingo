@@ -1,15 +1,15 @@
 # Level 35: How it's made. French only. Drafted by AI: not yet reviewed.
-- {id: "fr.s.ces-voitures-sont-fabriquees-en-france", text: "Ces voitures sont fabriquées en France."}
+- {id: "fr.s.ces-voitures-sont-fabriquees-en-france", text: "Ces voitures sont fabriquées en France.", from: "On fabrique ces voitures en France.", how: "passive"}
 - {id: "fr.s.le-pont-a-ete-construit-il-y-a-cent-ans", text: "Le pont a été construit il y a cent ans."}
-- {id: "fr.s.cette-maison-a-ete-construite-par-mon-grand-pere", text: "Cette maison a été construite par mon grand-père."}
+- {id: "fr.s.cette-maison-a-ete-construite-par-mon-grand-pere", text: "Cette maison a été construite par mon grand-père.", from: "Mon grand-père a construit cette maison.", how: "passive"}
 - {id: "fr.s.ce-produit-est-fabrique-dans-une-petite-usine", text: "Ce produit est fabriqué dans une petite usine."}
 - {id: "fr.s.internet-a-ete-invente-il-y-a-plus-de-trente-ans", text: "Internet a été inventé il y a plus de trente ans."}
-- {id: "fr.s.tous-nos-produits-sont-testes", text: "Tous nos produits sont testés."}
-- {id: "fr.s.le-suspect-a-ete-arrete-hier-soir", text: "Le suspect a été arrêté hier soir."}
+- {id: "fr.s.tous-nos-produits-sont-testes", text: "Tous nos produits sont testés.", from: "On teste tous nos produits.", how: "passive"}
+- {id: "fr.s.le-suspect-a-ete-arrete-hier-soir", text: "Le suspect a été arrêté hier soir.", from: "La police a arrêté le suspect hier soir.", how: "passive"}
 - {id: "fr.s.le-nouveau-musee-sera-inaugure-en-mai", text: "Le nouveau musée sera inauguré en mai."}
 - {id: "fr.s.la-route-sera-fermee-pendant-deux-jours", text: "La route sera fermée pendant deux jours."}
 - {id: "fr.s.l-acces-est-reserve-au-personnel", text: "L'accès est réservé au personnel."}
-- {id: "fr.s.les-resultats-seront-publies-demain", text: "Les résultats seront publiés demain."}
+- {id: "fr.s.les-resultats-seront-publies-demain", text: "Les résultats seront publiés demain.", from: "On publiera les résultats demain.", how: "passive"}
 - {id: "fr.s.le-parking-est-reserve-aux-clients", text: "Le parking est réservé aux clients."}
 - {id: "fr.s.je-me-suis-fait-couper-les-cheveux", text: "Je me suis fait couper les cheveux."}
 - {id: "fr.s.elle-se-fait-aider-par-sa-soeur", text: "Elle se fait aider par sa sœur."}

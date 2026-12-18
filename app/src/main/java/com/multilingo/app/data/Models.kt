@@ -23,10 +23,15 @@ data class Sentence(
     val nativeAlternatives: List<String> = emptyList(),
     val targetAlternatives: List<String> = emptyList(),
     val id: String? = null,
+    /** "Say it another way": the same idea in another form, which the learner turns into this sentence. */
+    val rewrite: Rewrite? = null,
 ) {
     val acceptedNative: List<String> get() = listOf(native) + nativeAlternatives
     val acceptedTarget: List<String> get() = listOf(target) + targetAlternatives
 }
+
+/** [from] in the learned language; [how] is a code: passive, reported or formal. */
+data class Rewrite(val from: String, val how: String)
 
 data class Lesson(
     val id: String,

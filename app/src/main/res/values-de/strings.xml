@@ -275,6 +275,9 @@
     <string name="ex_fill_blank">Füll die Lücke</string>
     <string name="ex_crossword">Füll das Kreuzworträtsel aus</string>
     <string name="ex_true_false">Stimmt das?</string>
+    <string name="ex_rewrite_passive">Sag es anders: im Passiv</string>
+    <string name="ex_rewrite_reported">Sag es anders: in indirekter Rede</string>
+    <string name="ex_rewrite_formal">Sag es anders: förmlicher</string>
     <string name="ex_true">Richtig</string>
     <string name="ex_false">Falsch</string>
     <string name="newsroom_name">Kami News</string>

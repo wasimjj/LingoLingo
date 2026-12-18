@@ -275,6 +275,9 @@
     <string name="ex_fill_blank">جای خالی را پر کنید</string>
     <string name="ex_crossword">جدول را پر کنید</string>
     <string name="ex_true_false">آیا درست است؟</string>
+    <string name="ex_rewrite_passive">جور دیگری بگو: به صورت مجهول</string>
+    <string name="ex_rewrite_reported">جور دیگری بگو: به صورت نقل قول غیرمستقیم</string>
+    <string name="ex_rewrite_formal">جور دیگری بگو: رسمی‌تر</string>
     <string name="ex_true">درست</string>
     <string name="ex_false">نادرست</string>
     <string name="newsroom_name">اخبار کامی</string>

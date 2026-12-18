@@ -121,8 +121,8 @@ fun ExerciseContent(
         is Exercise.Crossword -> CrosswordView(vm, exercise, turn, grade, onAnswerChange)
         is Exercise.Speak -> SpeakView(vm, exercise, turn, grade, onAnswerChange, onSubmitNow)
         is Exercise.WordBank -> {
-            if (!exercise.buildTarget) LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.prompt) }
-            PromptCard(vm, exercise.prompt, speakable = !exercise.buildTarget)
+            if (exercise.targetPrompt) LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.prompt) }
+            PromptCard(vm, exercise.prompt, speakable = exercise.targetPrompt)
             TileBuilder(exercise.bank, turn, grade, onAnswerChange, speakTiles = if (exercise.buildTarget) { t -> vm.speak(t) } else null,
                 vm = if (exercise.buildTarget) vm else null, rtl = vm.isRtl(if (exercise.buildTarget) vm.active?.target else vm.active?.explain))
         }
