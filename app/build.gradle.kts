@@ -74,7 +74,8 @@ val releaseSrc = rootProject.file("content-packs/release")
 val releasePacksDir = layout.buildDirectory.dir("generated/packs-release")
 val compileReleasePacks by tasks.registering(Exec::class) {
     workingDir = rootProject.projectDir
-    commandLine(python, compiler, "--release", "--quiet", "--out", releaseSrc.path)
+    // The QA app keeps every level for testing; the real release stops at the course's release_levels.
+    commandLine(listOf(python, compiler, "--release", "--quiet", "--out", releaseSrc.path) + if (project.hasProperty("qaApp")) listOf("--all-levels") else emptyList())
 }
 val bundleReleasePacks by tasks.registering(Sync::class) {
     dependsOn(compileReleasePacks)

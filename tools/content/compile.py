@@ -161,9 +161,10 @@ def _load_list_dir(d: Path, kind: str, rep: Report, into: dict[str, dict], cours
 class Course:
     """Loaded, validated course. Holds source entities and per-language overlays."""
 
-    def __init__(self, course_dir: Path, registry: dict, rep: Report, release: bool = False):
+    def __init__(self, course_dir: Path, registry: dict, rep: Report, release: bool = False, all_levels: bool = False):
         self.dir = course_dir
         self.release = release  # release packs carry only reviewed/published learning outcomes
+        self.all_levels = all_levels  # QA release builds: ignore release_levels
         self.rep = rep
         self.registry = registry
         self.meta = _load(course_dir / "course.yaml")
@@ -529,7 +530,7 @@ class Course:
         packs = []
         first_v, first_s = self.first_units()
         for stage in self.meta["stages"]:
-            levels = [lv for lv in self.levels if lv["stage"] == stage["ordinal"]]
+            levels = [lv for lv in self.shipped_levels() if lv["stage"] == stage["ordinal"]]
             if not levels:
                 continue
             vocab_ids, sent_ids, gram_ids, scen_ids = set(), set(), set(), set()
@@ -618,6 +619,11 @@ class Course:
             packs.append((f"{self.id}-{lang}-s{stage['ordinal']:02d}", pack))
         return packs
 
+    def shipped_levels(self) -> list[dict]:
+        """Every level, except in release packs when the course sets `release_levels`: levels above it wait for an update."""
+        cap = self.meta.get("release_levels") if self.release and not self.all_levels else None
+        return [lv for lv in self.levels if cap is None or lv["ordinal"] <= cap]
+
     def _vocab_out(self, vid: str, t, pron: dict) -> dict:
         v = self.vocab[vid]
         guide = pron["entries"].get(vid, {})
@@ -638,11 +644,11 @@ class Course:
 
 
 def compile_all(content_dir: Path, out_dir: Path | None, rep: Report, release: bool = False,
-                loaded: list | None = None) -> dict:
+                loaded: list | None = None, all_levels: bool = False) -> dict:
     registry = load_registry(content_dir, rep)
     courses, packs = [], []
     for course_dir in sorted(p for p in content_dir.iterdir() if p.is_dir() and (p / "course.yaml").exists()):
-        c = Course(course_dir, registry, rep, release)
+        c = Course(course_dir, registry, rep, release, all_levels)
         before = len(rep.errors)
         c.load()
         if len(rep.errors) > before:
@@ -655,7 +661,7 @@ def compile_all(content_dir: Path, out_dir: Path | None, rep: Report, release: b
             loaded.append(c)
         langs = sorted(set(c.meta["explain_langs"]) | set(c.overlays))
         courses.append({"id": c.id, "target": c.meta["target"], "version": c.meta["version"],
-                        "levels": [lv["ordinal"] for lv in c.levels],
+                        "levels": [lv["ordinal"] for lv in c.shipped_levels()],
                         "explain": [{"lang": lg, "shipping": lg in c.meta["explain_langs"],
                                      "complete": not c.missing_for(lg), "coverage": c.coverage(lg)} for lg in langs]})
         for lang in langs:
@@ -745,6 +751,7 @@ def main(argv=None) -> int:
     ap.add_argument("--report", action="store_true", help="print per-pair coverage")
     ap.add_argument("--quiet", action="store_true", help="do not list warnings")
     ap.add_argument("--release", action="store_true", help="leave unreviewed learning outcomes out of the packs")
+    ap.add_argument("--all-levels", action="store_true", help="with --release: keep levels above release_levels (QA app)")
     ap.add_argument("--verify-release", type=Path, metavar="DIR", help="check built packs in DIR are fit for a release build")
     args = ap.parse_args(argv)
     if args.verify_release:
@@ -756,7 +763,7 @@ def main(argv=None) -> int:
     rep = Report()
     loaded: list[Course] = []
     try:
-        index = compile_all(args.content, None if args.check else args.out, rep, args.release, loaded)
+        index = compile_all(args.content, None if args.check else args.out, rep, args.release, loaded, args.all_levels)
     except yaml.YAMLError as e:
         print("error: invalid YAML: " + " ".join(str(e).split()), file=sys.stderr)
         return 1
