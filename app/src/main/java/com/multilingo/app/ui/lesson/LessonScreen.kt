@@ -165,7 +165,7 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                                 onAnswerChange = { if (live) pending = it },
                                 onSubmitNow = { if (live) vm.submit(it) },
                             )
-                            if (s.isRetry) GuideNote(stringResource(R.string.lesson_retry_hint)) { Buddy(Modifier.size(44.dp), BuddyMood.ENCOURAGING) }
+                            if (s.isRetry) GuideNote(stringResource(R.string.lesson_retry_hint)) { Buddy(Modifier.size(44.dp), BuddyMood.CURIOUS, BuddyAnim.THINK, openingMotion()) }
                         }
                     }
                 }

@@ -1,5 +1,7 @@
 package com.multilingo.app.debug
 
+import com.multilingo.app.ui.components.breathe
+import com.multilingo.app.ui.components.flicker
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -85,6 +87,7 @@ class DesignGalleryActivity : ComponentActivity() {
                     "characters" -> CharacterSheet()
                     "animation" -> AnimationDemo(frozen)
                     "frames" -> FrameStrips()
+                    "ambient" -> AmbientDemo()
                     "kami" -> KamiComparison(frozen)
                     "kamianim" -> KamiConceptDemo(concept, frozen)
                     "gallery" -> Gallery()
@@ -232,8 +235,16 @@ private fun FrameStrips() {
         Modifier.fillMaxSize().background(s.background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        Text("Walk and wave · 6 frames per cycle", style = MaterialTheme.typography.titleLarge, color = s.onBackground)
-        listOf(Motion.WALK, Motion.WAVE).forEach { m ->
+        Text("Every motion · 6 frames per cycle", style = MaterialTheme.typography.titleLarge, color = s.onBackground)
+        SectionCard("kami") {
+            com.multilingo.app.ui.characters.BuddyAnim.entries.forEach { m ->
+                Row(Modifier.fillMaxWidth().height(64.dp), verticalAlignment = Alignment.Bottom) {
+                    Text(m.name.lowercase(), Modifier.width(48.dp), style = MaterialTheme.typography.labelSmall)
+                    (0 until 6).forEach { k -> com.multilingo.app.ui.characters.BuddyFrame(Modifier.weight(1f).height(64.dp), pose = m.at(k * m.period / 6)) }
+                }
+            }
+        }
+        Motion.entries.filter { it != Motion.IDLE }.forEach { m ->
             SectionCard(m.name.lowercase()) {
                 listOf(Cast.james, Cast.david, Cast.lucas).forEach { look ->
                     Row(Modifier.fillMaxWidth().height(96.dp), verticalAlignment = Alignment.Bottom) {
@@ -329,3 +340,19 @@ internal fun SampleBubbles() {
 
 @Composable
 internal fun SampleRing() = ProgressRing(0.7f, size = 56.dp) { Text("7/10", style = MaterialTheme.typography.labelMedium) }
+
+/** The looping and waiting motion of components/Ambient.kt, side by side. */
+@Composable
+private fun AmbientDemo() {
+    val c = com.multilingo.app.ui.theme.LocalSoft.current
+    Column(Modifier.fillMaxSize().background(c.ground).safeDrawingPadding().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        Text("Ambient motion", style = MaterialTheme.typography.titleLarge, color = c.text)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            com.multilingo.app.ui.components.TypingDots(c.muted); Text("Writing…", color = c.muted)
+        }
+        Box(Modifier.breathe(true, c.warm)) { com.multilingo.app.ui.soft.SoftTag("×2 · 14:59", com.multilingo.app.ui.soft.Tone.WARM) }
+        androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(com.multilingo.app.R.drawable.ic_flame), null,
+            Modifier.size(44.dp).flicker(true), tint = c.warm)
+        com.multilingo.app.ui.components.SkeletonRows("Loading", c.line.copy(alpha = .55f), c.surface, rows = 4)
+    }
+}

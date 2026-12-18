@@ -759,6 +759,7 @@
     <string name="unlock_running">Läuft jetzt</string>
     <string name="ach_new">Neu</string>
     <string name="board_title">Wochenrangliste</string>
+    <string name="board_loading">Rangliste wird geladen…</string>
     <string name="board_body">XP dieser Woche von allen, die mitmachen</string>
     <string name="board_join_body">Vergleiche deine XP dieser Woche mit anderen Lernenden. Wenn du mitmachst, sehen sie deinen Namen (%1$s) und deine XP der Woche, sonst nichts. Du kannst jederzeit aussteigen.</string>
     <string name="board_join">Mitmachen</string>

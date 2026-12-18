@@ -70,12 +70,14 @@ def narration():
                             out.setdefault(t, (c, "word"))
                 for q in k["sentences"]:
                     out.setdefault(pack["sentences"][q]["text"], (c, "sentence"))
+                    if f := pack["sentences"][q].get("from"):  # "Say it another way": the other form, in the same voice
+                        out.setdefault(f, (c, "sentence"))
     first = {}
     for level in pack["levels"]:
         for u in level["units"]:
             for k in u["lessons"]:
                 for q in k["sentences"]:
-                    for t in tokens(pack["sentences"][q]["text"]):
+                    for t in tokens(pack["sentences"][q]["text"]) + tokens(pack["sentences"][q].get("from", "")):
                         if u["id"] in who:
                             first.setdefault(t.lower(), who[u["id"]])
     have = {t.lower() for t in out}

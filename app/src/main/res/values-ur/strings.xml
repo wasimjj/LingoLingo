@@ -781,6 +781,7 @@
     <string name="unlock_running">ابھی جاری ہے</string>
     <string name="ach_new">نیا</string>
     <string name="board_title">ہفتہ وار لیڈر بورڈ</string>
+    <string name="board_loading">لیڈر بورڈ لوڈ ہو رہا ہے…</string>
     <string name="board_body">شامل ہونے والوں کا اس ہفتے کا XP</string>
     <string name="board_join_body">اس ہفتے کا اپنا XP دوسرے سیکھنے والوں سے ملائیں۔ اگر آپ شامل ہوں تو انہیں صرف آپ کا نام (%1$s) اور اس ہفتے کا XP نظر آئے گا۔ آپ کسی بھی وقت نکل سکتے ہیں۔</string>
     <string name="board_join">شامل ہوں</string>

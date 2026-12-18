@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.tutor
 
+import com.multilingo.app.ui.components.TypingDots
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -99,7 +100,12 @@ fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit) {
                 }
             } else if (vm.tutorLines.isEmpty()) item { Starters(vm) }
             items(vm.tutorLines) { l -> Line(vm, l, mode) }
-            if (vm.aiBusy) item { Muted(stringResource(R.string.ai_writing), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+            if (vm.aiBusy) item {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        TypingDots(LocalSoft.current.muted)
+                        Muted(stringResource(R.string.ai_writing), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                    }
+                }
         }
         Box(Modifier.imePadding().padding(bottom = Spacing.s)) {
             ChatInput(input, { input = it }, stringResource(R.string.tutor_placeholder, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), 1000,

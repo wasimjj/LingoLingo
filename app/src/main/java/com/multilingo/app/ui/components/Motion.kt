@@ -84,3 +84,16 @@ fun Modifier.popIn(key: Any? = Unit): Modifier {
     }
     return graphicsLayer { scaleX = s.value; scaleY = s.value }
 }
+
+/** A small spring bounce each time [on] turns true, not when first shown: a tab icon as it is picked. Nothing with reduced motion. */
+@Composable
+fun Modifier.bounceWhen(on: Boolean): Modifier {
+    if (LocalReduceMotion.current) return this
+    val s = remember { Animatable(1f) }
+    val was = remember { booleanArrayOf(on) }
+    LaunchedEffect(on) {
+        if (on && !was[0]) { s.snapTo(.78f); s.animateTo(1f, spring(dampingRatio = .4f, stiffness = Spring.StiffnessMedium)) }
+        was[0] = on
+    }
+    return graphicsLayer { scaleX = s.value; scaleY = s.value }
+}

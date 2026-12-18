@@ -788,6 +788,7 @@
     <string name="unlock_running">En cours</string>
     <string name="ach_new">Nouveau</string>
     <string name="board_title">Classement de la semaine</string>
+    <string name="board_loading">Chargement du classement…</string>
     <string name="board_body">Les XP de la semaine des participants</string>
     <string name="board_join_body">Comparez vos XP de la semaine avec ceux d\'autres apprenants. Si vous participez, ils voient votre nom (%1$s) et vos XP de la semaine, rien d\'autre. Vous pouvez vous retirer à tout moment.</string>
     <string name="board_join">Participer</string>

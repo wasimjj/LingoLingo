@@ -50,7 +50,7 @@ data class BuddyPose(
 )
 
 enum class BuddyAnim(val period: Float) {
-    IDLE(3.6f), WAVE(1.2f), CHEER(1.2f);
+    IDLE(3.6f), WAVE(1.2f), CHEER(1.2f), DANCE(1.6f), THINK(3.2f);
 
     fun at(t: Float): BuddyPose {
         val x = ((t % period) + period) % period / period   // 0..1 within the loop
@@ -90,6 +90,29 @@ enum class BuddyAnim(val period: Float) {
                     tail = 18f * air - 8f * land,
                 )
             }
+            // A little dance for the biggest moments: two bounces a loop (squash on each beat, stretch in between), the arms take
+            // turns going up, the head and eyes sway from side to side and the tail swings a beat behind.
+            DANCE -> {
+                val hop = kotlin.math.abs(sin(2 * p))
+                BuddyPose(
+                    bob = 2.6f * hop, squash = 0.07f * (1 - hop) - 0.03f,
+                    headTilt = 10f * sin(p), lookX = 0.6f * sin(p), lookY = 0.2f,
+                    lid = blinks(x * period, listOf(0.7f)),
+                    armL = 60f + 70f * maxOf(0f, sin(p)), armR = 60f + 70f * maxOf(0f, -sin(p)),
+                    tail = 20f * sin(p - 0.8f),
+                )
+            }
+            // Thinking: the head tilted, eyes up and to the side, lids a little lowered, one arm up near the chin, tapping slowly.
+            THINK -> {
+                val breath = (1 - cos(p)) / 2
+                BuddyPose(
+                    bob = 0.4f * breath, headTilt = 10f + 2f * sin(p),
+                    lookX = 0.55f + 0.15f * sin(p), lookY = 0.6f,
+                    lid = maxOf(0.2f, blinks(x * period, listOf(1.6f))),
+                    armL = 26f + 3f * breath, armR = 72f + 6f * sin(2 * p),
+                    tail = 6f * sin(p - 0.9f),
+                )
+            }
         }
     }
 
@@ -97,6 +120,8 @@ enum class BuddyAnim(val period: Float) {
         IDLE -> BuddyPose()
         WAVE -> BuddyPose(headTilt = -7f, armL = 128f, lookX = 0.35f)
         CHEER -> BuddyPose(armL = 136f, armR = 136f, bob = 3f)
+        DANCE -> BuddyPose(armL = 130f, armR = 60f, headTilt = 8f, lookX = 0.5f)
+        THINK -> BuddyPose(headTilt = 10f, lookX = 0.55f, lookY = 0.6f, lid = 0.2f, armR = 72f)
     }
 }
 
@@ -250,6 +275,17 @@ internal class BuddyArm(val angle: Float, val raised: Float) {
 }
 
 internal fun buddyArm(angle: Float) = BuddyArm(angle, ((angle - 60f) / 40f).coerceIn(0f, 1f))
+
+/** One frame of Kami in [pose]: for frame strips and previews. */
+@Composable
+fun BuddyFrame(modifier: Modifier = Modifier, mood: BuddyMood = BuddyMood.HAPPY, pose: BuddyPose = BuddyPose()) {
+    val name = stringResource(R.string.kami_name)
+    Canvas(modifier.semantics { contentDescription = name }) {
+        val u = min(size.height / 58f, size.width / 56f)
+        val rig = BuddyRig(u, Offset(size.width / 2, size.height - 2 * u))
+        scale(1f + pose.squash, 1f - pose.squash, rig.p(0f, 0f)) { bigEyes(pose, mood, rig) }
+    }
+}
 
 /** Kami, full body. [anim] plays while [playing]; otherwise its resting pose is shown. Redraws only, never recomposes. */
 @Composable

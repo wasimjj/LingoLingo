@@ -1,5 +1,6 @@
 package com.multilingo.app.ui
 
+import com.multilingo.app.ui.components.bounceWhen
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -148,7 +149,7 @@ private fun MainNav(vm: AppViewModel) {
                 NavigationBarItem(
                     selected = current == t.route,
                     onClick = { nav.switchTab(t.route) },
-                    icon = { Icon(painterResource(t.icon), contentDescription = null) },
+                    icon = { Icon(painterResource(t.icon), contentDescription = null, Modifier.bounceWhen(current == t.route)) },
                     label = {
                         // Five labels share the width: they grow with the text size only as far as a word still fits on one line.
                         val d = LocalDensity.current
@@ -165,7 +166,7 @@ private fun MainNav(vm: AppViewModel) {
                 androidx.compose.material3.NavigationRailItem(
                     selected = current == t.route,
                     onClick = { nav.switchTab(t.route) },
-                    icon = { Icon(painterResource(t.icon), contentDescription = null) },
+                    icon = { Icon(painterResource(t.icon), contentDescription = null, Modifier.bounceWhen(current == t.route)) },
                     label = { Text(stringResource(t.label), maxLines = 1, softWrap = false) },
                 )
             }

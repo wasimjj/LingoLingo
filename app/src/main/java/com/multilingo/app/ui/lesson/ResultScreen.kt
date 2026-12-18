@@ -450,7 +450,7 @@ private fun LevelPage(s: ResultSummary, news: PathNews.LevelDone) {
     }
     val level = news.level
     val lessons = level.units.sumOf { it.lessons.size }
-    Buddy(Modifier.size(96.dp), anim = BuddyAnim.CHEER, playing = greeting())
+    Buddy(Modifier.size(96.dp), anim = BuddyAnim.DANCE, playing = greeting()) // a whole level: the one place Kami dances
     Title(newsTitle(news))
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         val share = if (step >= 1) 1f else lessons / (lessons + 1f) // the test was the last step

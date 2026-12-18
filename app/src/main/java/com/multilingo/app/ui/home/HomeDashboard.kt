@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.home
 
+import com.multilingo.app.ui.components.riseIn
+import com.multilingo.app.ui.components.rememberListReveal
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -119,6 +121,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
         }
     }
 
+    val reveal = rememberListReveal()
     Box(Modifier.fillMaxSize()) {
     LazyScreen(greeting, onBack = null, state = list, gap = Spacing.m, actions = { SparksChip(vm.sparks, onClick = { go(Routes.SPARKS) }) }, bottom = {
         if (position != null && next != null) {
@@ -132,12 +135,12 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                 OfferCards(vm)
             }
         }
-        item(key = "goal") { GoalRow(vm) { go(Routes.GOAL) } }
+        item(key = "goal") { Box(Modifier.riseIn("goal", reveal)) { GoalRow(vm) { go(Routes.GOAL) } } }
         map.levels.forEach { l ->
-            item(key = "level-${l.number}") { LevelHeader(l, pulse != null && pulse == l.units.firstOrNull()?.unit?.lessons?.firstOrNull()?.id) { go(Routes.level(l.number)) } }
+            item(key = "level-${l.number}") { Box(Modifier.riseIn("level-${l.number}", reveal)) { LevelHeader(l, pulse != null && pulse == l.units.firstOrNull()?.unit?.lessons?.firstOrNull()?.id) { go(Routes.level(l.number)) } } }
             l.units.forEachIndexed { ui, u ->
                 item(key = "unit-${u.unit.id}") {
-                    Column(Modifier.padding(start = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Column(Modifier.riseIn("unit-${u.unit.id}", reveal).padding(start = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         UnitLine(u)
                         u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, l.number, current, startSession, pulse = pulse == k.id) }
                         if (ui == l.units.lastIndex) LevelTestRow(vm, l, startSession)

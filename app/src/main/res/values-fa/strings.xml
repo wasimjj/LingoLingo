@@ -759,6 +759,7 @@
     <string name="unlock_running">در حال اجرا</string>
     <string name="ach_new">تازه</string>
     <string name="board_title">رده‌بندی هفته</string>
+    <string name="board_loading">در حال بارگذاری جدول امتیازات…</string>
     <string name="board_body">XP این هفته شرکت‌کنندگان</string>
     <string name="board_join_body">XP این هفته خود را با زبان‌آموزان دیگر مقایسه کنید. اگر شرکت کنید، آن‌ها فقط نام شما (%1$s) و XP این هفته شما را می‌بینند. هر زمان می‌توانید خارج شوید.</string>
     <string name="board_join">شرکت</string>

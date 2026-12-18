@@ -806,6 +806,7 @@
     <string name="unlock_running">Running now</string>
     <string name="ach_new">New</string>
     <string name="board_title">Weekly leaderboard</string>
+    <string name="board_loading">Loading the leaderboard…</string>
     <string name="board_body">This week\'s XP among learners who joined</string>
     <string name="board_join_body">Compare this week\'s XP with other learners. If you join, they see your name (%1$s) and your XP for the week, nothing else. You can leave at any time.</string>
     <string name="board_join">Join</string>
