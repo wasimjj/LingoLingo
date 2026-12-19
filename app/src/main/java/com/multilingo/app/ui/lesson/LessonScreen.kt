@@ -2,14 +2,11 @@ package com.multilingo.app.ui.lesson
 
 import com.multilingo.app.ui.components.MainAndActions
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -70,11 +67,11 @@ import com.multilingo.app.ui.home.openingMotion
 import com.multilingo.app.ui.soft.GuideNote
 import com.multilingo.app.ui.soft.MoreBelow
 import com.multilingo.app.ui.soft.Muted
-import com.multilingo.app.ui.soft.withText
+import com.multilingo.app.ui.soft.largeText
+import com.multilingo.app.ui.soft.raised
 import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftIconButton
 import com.multilingo.app.ui.soft.SoftProgress
-import com.multilingo.app.ui.theme.SoftShape
 import com.multilingo.app.ui.soft.SoftButton
 import com.multilingo.app.ui.soft.SoftCard
 import com.multilingo.app.ui.soft.SoftHeading
@@ -133,16 +130,6 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                 } else SoftProgress(session.progress, Modifier.weight(1f))
             }
         }
-        // Below the bar, not next to it: the combo used to take width from the bar, so the filled part jumped back and forth.
-        Centered {
-            Row(Modifier.fillMaxWidth().heightIn(min = 26.dp.withText()).padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
-                val act = vm.activity as? Activity.Lesson
-                val part = if (act != null && act.parts > 1) stringResource(R.string.part_of, act.part.index + 1, act.parts) + stringResource(R.string.dot_separator) else ""
-                Text(part + plural(R.plurals.lesson_steps_left, session.stepsLeft, session.stepsLeft), Modifier.weight(1f), color = LocalSoft.current.muted, style = SoftType.label)
-                if (session.combo >= 3) Text(stringResource(R.string.lesson_combo, session.combo), color = LocalSoft.current.warm, style = SoftType.label,
-                    modifier = Modifier.popIn(session.combo).semantics { liveRegion = LiveRegionMode.Polite })
-            }
-        }
         // A bonus run is timed; the run ends with the answers given when the time is up.
         if (vm.activity is Activity.Bonus) Centered { Box(Modifier.padding(horizontal = Spacing.l)) { com.multilingo.app.ui.home.BonusTimer(vm) { vm.endBonus() } } }
         val scroll = rememberScrollState()
@@ -156,7 +143,12 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                     if (practice) Text(stringResource(R.string.practice_session), color = LocalSoft.current.accent, style = SoftType.label)
                     ExerciseSwap(now, key = { it.turn }) { s, live ->
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            SoftHeading(instructionText(s.exercise))
+                            // The combo stands here, not next to the bar: there it took width, so the filled part jumped back and forth.
+                            SoftRow {
+                                SoftHeading(instructionText(s.exercise), Modifier.weight(1f))
+                                if (live && session.combo >= 3) Text(stringResource(R.string.lesson_combo, session.combo), color = LocalSoft.current.warm, style = SoftType.label,
+                                    modifier = Modifier.popIn(session.combo).semantics { liveRegion = LiveRegionMode.Polite })
+                            }
                             ExerciseContent(
                                 vm = vm,
                                 exercise = s.exercise,
@@ -176,11 +168,15 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
             val ex = s.exercise
             if (s.grade == null) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (ex is Exercise.ListenTap || ex is Exercise.Speak) {
-                        QuietButton(stringResource(if (ex is Exercise.Speak) R.string.lesson_cant_speak else R.string.lesson_cant_listen), { if (live) vm.submit(if (ex is Exercise.Speak) pending ?: UserAnswer.Skip else UserAnswer.Skip) }, Modifier.fillMaxWidth())
-                    }
-                    if (ex !is Exercise.MatchPairs && ex !is Exercise.Speak) {
-                        SoftButton(stringResource(R.string.lesson_check), { if (live) pending?.let { vm.submit(it) } }, Modifier.fillMaxWidth(), enabled = live && pending != null)
+                    val check = @Composable { m: Modifier -> SoftButton(stringResource(R.string.lesson_check), { if (live) pending?.let { vm.submit(it) } }, m, enabled = live && pending != null) }
+                    val skip = @Composable { m: Modifier -> QuietButton(stringResource(if (ex is Exercise.Speak) R.string.lesson_cant_speak else R.string.lesson_cant_listen),
+                        { if (live) vm.submit(if (ex is Exercise.Speak) pending ?: UserAnswer.Skip else UserAnswer.Skip) }, m) }
+                    when {
+                        ex is Exercise.Speak -> skip(Modifier.fillMaxWidth())
+                        ex is Exercise.MatchPairs -> {}
+                        // Side by side: the row saved leaves room for the word tiles.
+                        ex is Exercise.ListenTap && !largeText() -> SoftRow { skip(Modifier.weight(1f)); check(Modifier.weight(1f)) }
+                        else -> { if (ex is Exercise.ListenTap) skip(Modifier.fillMaxWidth()); check(Modifier.fillMaxWidth()) }
                     }
                 }
             } else {
@@ -306,7 +302,7 @@ private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, on
     }
     Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.card)).background(bg).padding(Spacing.l).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive },
+            Modifier.fillMaxWidth().raised(color = bg).padding(Spacing.l).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive },
             verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
             val title = when {

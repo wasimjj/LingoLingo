@@ -1,0 +1,20 @@
+# Words of the conversations in scenarios/b12.yaml that no lesson teaches. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.marchez", text: "marchez", ipa: "maʁ.ʃe", of: "marcher", review: "draft_ai"}
+- {id: "fr.w.ange", text: "ange", ipa: "ɑ̃ʒ", review: "draft_ai"}
+- {id: "fr.w.assis", text: "assis", ipa: "a.si", of: "s'asseoir", review: "draft_ai"}
+- {id: "fr.w.bizarre", text: "bizarre", ipa: "bi.zaʁ", review: "draft_ai"}
+- {id: "fr.w.bras", text: "bras", ipa: "bʁa", review: "draft_ai"}
+- {id: "fr.w.chat", text: "chat", ipa: "ʃa", review: "draft_ai"}
+- {id: "fr.w.descendais", text: "descendais", ipa: "de.sɑ̃.dɛ", of: "descendre", review: "draft_ai"}
+- {id: "fr.w.decorent", text: "décorent", ipa: "de.kɔʁ", of: "décorer", review: "draft_ai"}
+- {id: "fr.w.eux", text: "eux", ipa: "ø", review: "draft_ai"}
+- {id: "fr.w.invites", text: "invités", ipa: "ɛ̃.vi.te", of: "inviter", review: "draft_ai"}
+- {id: "fr.w.minuit", text: "minuit", ipa: "mi.nɥi", review: "draft_ai"}
+- {id: "fr.w.poches", text: "poches", ipa: "pɔʃ", of: "la poche", review: "draft_ai"}
+- {id: "fr.w.portez", text: "portez", ipa: "pɔʁ.te", of: "porter", review: "draft_ai"}
+- {id: "fr.w.revenez", text: "revenez", ipa: "ʁə.və.ne", of: "revenir", review: "draft_ai"}
+- {id: "fr.w.sentez", text: "sentez", ipa: "sɑ̃.te", of: "sentir", review: "draft_ai"}
+- {id: "fr.w.special", text: "spécial", ipa: "spe.sjal", review: "draft_ai"}
+- {id: "fr.w.traverse", text: "traversé", ipa: "tʁa.vɛʁ.se", of: "traverser", review: "draft_ai"}
+- {id: "fr.w.vert", text: "vert", ipa: "vɛʁ", review: "draft_ai"}
+- {id: "fr.w.votre-sc", text: "vôtre", ipa: "votʁ", review: "draft_ai"}

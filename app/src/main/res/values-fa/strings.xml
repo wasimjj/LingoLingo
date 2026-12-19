@@ -204,10 +204,6 @@
     <string name="lesson_cant_speak">الان نمی‌توانم حرف بزنم</string>
     <string name="lesson_cant_listen">الان نمی‌توانم گوش کنم</string>
     <string name="lesson_check">بررسی</string>
-    <plurals name="lesson_steps_left">
-        <item quantity="one">%1$d قدم مانده</item>
-        <item quantity="other">%1$d قدم مانده</item>
-    </plurals>
     <plurals name="lesson_words">
         <item quantity="one">%1$d کلمه</item>
         <item quantity="other">%1$d کلمه</item>

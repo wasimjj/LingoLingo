@@ -2,6 +2,7 @@
 
     .tools/voice/.venv/Scripts/python tools/voice/record.py make [lang]     # VoxCPM2: one take per line, several if a take is rejected
     .tools/voice/.venv/Scripts/python tools/voice/record.py phrase [lang]   # what is still missing, said inside a short phrase
+    .tools/voice/.venv/Scripts/python tools/voice/record.py redo [lang]     # words neither check heard right: again, kept only if better
     .tools/comfy_env/.venv/Scripts/python tools/voice/record.py pack [lang] # Opus files and manifests in app/src/main/assets/voices
 
 Who speaks comes from app/src/main/assets/character-roles.json, the voice from voices.json. A reference recording that is not exactly
@@ -294,7 +295,15 @@ def make():
 PHRASE_SEEDS = tuple(range(40, 48))
 
 
-def phrase():
+REDO_SEEDS = tuple(range(50, 58))
+
+
+def doubtful(e):
+    """A word kept although neither ear heard it right: recognition wrote another word and the phoneme check found a wrong sound."""
+    return not accepted(e) or (e["kind"] in ("word", "tile") and e.get("per", 1) > 0 and e.get("sounds", 1) > .1)
+
+
+def phrase(seeds=PHRASE_SEEDS, again=lambda e: not accepted(e)):
     """For what still has no good take: the text said inside "Alors. … Merci." and the middle cut out at its pauses, so it is
     neither the first nor the last thing the engine says (where words were misheard or cut off). A line is retried as it is."""
     import gc
@@ -303,8 +312,8 @@ def phrase():
     import torch
     locked()
     log = json.loads(LOG.read_text(encoding="utf-8"))
-    for s in PHRASE_SEEDS:
-        todo = [(c, t, k) for c, t, k in wanted() if not accepted(log.get(name(c, t), {"rejected": ["not made"]}))]
+    for s in seeds:
+        todo = [(c, t, k) for c, t, k in wanted() if again(log.get(name(c, t), {"rejected": ["not made"]}))]
         print("seed", s, "open", len(todo), flush=True)
         if not todo:
             break
@@ -329,7 +338,7 @@ def phrase():
             for g in parts:
                 x = assess(g, c, text, kind, judge, ear, refs)
                 old = log[name(c, text)]
-                if not x["rejected"] or (x["rejected"] == ["sounds"] and x.get("per") == 0) or rank(x) > rank(old):
+                if (accepted(x) and not accepted(old)) or rank(x) > rank(old):
                     log[name(c, text)] = {**old, **x, "tried": old.get("tried", []) + [f"p{s}"]}
         LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
         del judge, ear
@@ -380,4 +389,4 @@ def pack():
 
 
 if __name__ == "__main__":
-    {"make": make, "phrase": phrase, "pack": pack}[sys.argv[1]]()
+    {"make": make, "phrase": phrase, "redo": lambda: phrase(REDO_SEEDS, doubtful), "pack": pack}[sys.argv[1]]()

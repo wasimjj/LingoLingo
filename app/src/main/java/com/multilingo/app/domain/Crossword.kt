@@ -6,6 +6,7 @@ import kotlin.random.Random
  * One word of a crossword. [letters] is how it is written in the grid: capitals without accents, as French crosswords are
  * written; [word] is the word as taught ("vingt", "gare"), shown after the answer. [article] is the article it is taught
  * with ("la"), shown next to the clue as a gender hint. Cells run right from ([row], [col]) when [across], else down.
+ * [shown]: letters filled in from the start, because another word of the course fits the clue and the cells too.
  */
 data class CrossEntry(
     val ref: com.multilingo.app.data.ItemRef,
@@ -16,6 +17,7 @@ data class CrossEntry(
     val row: Int,
     val col: Int,
     val across: Boolean,
+    val shown: Set<Int> = emptySet(),
 ) {
     fun cell(i: Int): Pair<Int, Int> = if (across) row to col + i else row + i to col
     val cells: List<Pair<Int, Int>> get() = letters.indices.map(::cell)
@@ -57,6 +59,10 @@ object Crosswords {
     /** Capitals without accents, or null when the word has anything but letters or does not fit. */
     fun letters(word: String): String? =
         AnswerChecker.stripDiacritics(word).uppercase().takeIf { it.length in 2..MAX_SIZE && it.all { c -> c in 'A'..'Z' } }
+
+    /** The places of [word] that tell it from each of [others]: "the lesson" is LECON or COURS, so the L is shown. */
+    fun telling(word: String, others: List<String>): Set<Int> = others.filter { it.length == word.length && it != word }
+        .fold(emptySet()) { at, o -> if (at.any { o[it] != word[it] }) at else at + word.indices.first { o[it] != word[it] } }
 
     /** Where each word goes: (row, col, across) in the order of [words], or null for a word left out. */
     data class Spot(val row: Int, val col: Int, val across: Boolean)

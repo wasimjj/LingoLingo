@@ -219,11 +219,6 @@
     <string name="lesson_cant_speak">Je ne peux pas parler</string>
     <string name="lesson_cant_listen">Je ne peux pas écouter</string>
     <string name="lesson_check">Vérifier</string>
-    <plurals name="lesson_steps_left">
-        <item quantity="one">Encore %1$d étape</item>
-        <item quantity="many">Encore %1$d étapes</item>
-        <item quantity="other">Encore %1$d étapes</item>
-    </plurals>
     <plurals name="lesson_words">
         <item quantity="one">%1$d mot</item>
         <item quantity="many">%1$d mots</item>

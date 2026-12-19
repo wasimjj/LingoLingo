@@ -214,10 +214,6 @@
     <string name="lesson_cant_speak">ابھی بولنا ممکن نہیں</string>
     <string name="lesson_cant_listen">ابھی سننا ممکن نہیں</string>
     <string name="lesson_check">جانچیں</string>
-    <plurals name="lesson_steps_left">
-        <item quantity="one">%1$d قدم باقی</item>
-        <item quantity="other">%1$d قدم باقی</item>
-    </plurals>
     <plurals name="lesson_words">
         <item quantity="one">%1$d لفظ</item>
         <item quantity="other">%1$d الفاظ</item>

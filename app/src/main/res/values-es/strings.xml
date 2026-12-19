@@ -219,11 +219,6 @@
     <string name="lesson_cant_speak">No puedo hablar ahora</string>
     <string name="lesson_cant_listen">No puedo escuchar ahora</string>
     <string name="lesson_check">Comprobar</string>
-    <plurals name="lesson_steps_left">
-        <item quantity="one">Queda %1$d paso</item>
-        <item quantity="many">Quedan %1$d pasos</item>
-        <item quantity="other">Quedan %1$d pasos</item>
-    </plurals>
     <plurals name="lesson_words">
         <item quantity="one">%1$d palabra</item>
         <item quantity="many">%1$d palabras</item>

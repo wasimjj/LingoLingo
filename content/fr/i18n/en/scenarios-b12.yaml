@@ -1,0 +1,68 @@
+fr.sc.broken-arm:
+  title: A long story about an arm
+  description: A friend arrives with a broken arm. Find out what happened and offer to help.
+  context: You are waiting for a friend in a café. She comes in with her arm in plaster.
+  characters: {friend: "Your friend"}
+  objectives: {ask: "Ask what happened", react: "React to the story", after: "Ask about the arm", help: "Offer your help"}
+  turns:
+    t1: "Hi! Don't look at my arm like that, it's a long story."
+    t2: "I was going down the stairs with my bike when, all of a sudden, the cat ran across."
+    t3: "Yes, and the bike fell on me! But the cat is absolutely fine."
+    t4: "Yes, it's broken. I can't cook for a month!"
+    end: "You're an angel! But this time, I'm taking the lift."
+  hints:
+    t1: "Ask what happened: \"Qu'est-ce qui s'est passé ?\""
+    t2: "React, or ask if she fell: \"Tu es tombée ?\""
+    t3: "Ask if she went to hospital, or if her arm is broken."
+    t4: "Offer to help: \"Je peux t'aider.\""
+fr.sc.sore-back:
+  title: My back hurts
+  description: Tell the doctor what is wrong and ask about the advice.
+  context: You helped a friend move house. Now your back hurts and you are at the doctor's.
+  characters: {doctor: "The doctor"}
+  objectives: {problem: "Say what is wrong", when: "Say when it started", work: "Answer about your day", advice: "React to the advice"}
+  turns:
+    t1: "Hello, have a seat. How are you feeling today?"
+    t2: "I see. When did it start?"
+    t3: "All right. And do you often sit all day?"
+    t4: "It's nothing serious. Walk a little every day and don't carry anything heavy."
+    end: "Wait a week. If it isn't better, come back and see me."
+  hints:
+    t1: "Say where it hurts: \"J'ai mal au dos.\""
+    t2: "Say when it started: \"Depuis samedi.\""
+    t3: "Talk about your work: \"Je travaille dans un bureau.\""
+    t4: "Ask a question: \"Je peux faire du sport ?\""
+fr.sc.winter-coat:
+  title: Ten minutes before closing
+  description: Find a winter coat before the shop closes.
+  context: It is cold and your old coat is finished. You walk into a shop just before it closes.
+  characters: {assistant: "The shop assistant"}
+  objectives: {look: "Say what you are looking for", which: "Choose one of the two", size: "Talk about the size", decide: "Decide"}
+  turns:
+    t1: "Good evening! We close in ten minutes, but I can help you."
+    t2: "There are two in the window, the blue one and the green one. Which one do you like?"
+    t3: "Very good choice, and it's on sale. What size do you need?"
+    t4: "Here's yours. It's warm, and it has four pockets for your keys!"
+    end: "Very good. Go to the checkout quickly, we're about to close!"
+  hints:
+    t1: "Say what you want: \"Je cherche un manteau pour l'hiver.\""
+    t2: "Choose one, and ask if it is on sale: \"Le vert. Il est en solde ?\""
+    t3: "Give your size, or ask to try it on: \"Je peux l'essayer ?\""
+    t4: "Take it, or say why not: \"C'est exactement ce que je cherchais !\""
+fr.sc.christmas-eve:
+  title: Everyone brings a dish
+  description: A neighbour invites you for Christmas Eve. Decide what you will bring.
+  context: It is December. Your neighbour has come over for a chat.
+  characters: {friend: "Your neighbour"}
+  objectives: {plans: "Talk about your plans", accept: "Answer the invitation", bring: "Say what you will bring", tradition: "React to the tradition"}
+  turns:
+    t1: "Tell me, are you doing anything special for Christmas this year?"
+    t2: "Then come to ours on the twenty-fourth! All the neighbours are invited."
+    t3: "Everyone brings a dish from their country, so we can have a big meal together."
+    t4: "Perfect! And we have a tradition: the children decorate the tree at midnight."
+    end: "Yes, and thanks to them, it's always a bit strange. See you soon!"
+  hints:
+    t1: "Say what you are doing: \"Je reste ici cette année.\""
+    t2: "Accept, or say you can't: \"Avec plaisir !\""
+    t3: "Say what you will bring: \"J'apporterai un gâteau.\""
+    t4: "React, or say what you do at home: \"Chez moi, on…\""
