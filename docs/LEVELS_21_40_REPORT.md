@@ -48,7 +48,7 @@ Each level follows the Level 1–20 pattern: 4 units. Each unit has 2 learn less
 | Android unit tests | 266 of 266 pass (forced rerun, all 4 stages) |
 | Word meanings | 0 words and 0 answer tiles without a meaning (WordLookupTest, and the new quick script `tools/content/lookup_check.py`) |
 | Audio | 1,572 new clips for Levels 21–40 (a147d11), recorded locally for free. 4,655 clips in the app. About 49 short texts (mostly one-syllable tiles) keep failing the automatic check and use the phone's own voice. Human-checked: 0 |
-| Phone (QA app) | Level 21 lesson 1 and Level 40 lesson 1 played to the end; 3 problems found and fixed (353b3a5), see below |
+| Phone (QA app) | 2026-12-17: Level 21 lesson 1 and Level 40 lesson 1, 3 problems fixed (353b3a5). 2026-12-19: Levels 20–40, 63 lessons (listening, speaking, review, checkpoints, every level test). No crash, no app error. See below |
 | Native review | Not done (needs a native French speaker) |
 
 ## New tools
@@ -59,7 +59,7 @@ Each level follows the Level 1–20 pattern: 4 units. Each unit has 2 learn less
 ## Not done yet (my next steps unless you say otherwise)
 
 1. A quick listen check of the new clips.
-2. More of Levels 21–40 on the phone (listening, speaking, checkpoints, level test).
+2. ~~More of Levels 21–40 on the phone~~ Done 2026-12-19, see "Phone pass Levels 20–40".
 3. Kami News episodes and conversations for Levels 21–40. These levels have none yet.
 
 ## Phone check (2026-12-17, QA app on the Doogee N55 Pro)
@@ -76,6 +76,49 @@ QA data was backed up first and restored afterwards (database checksum identical
 | Grammar tables | **Fixed:** tables were wrapped monospace text and hard to read. They now show as columns with a bold header |
 | Speed (release build) | **Fixed:** with 640 lessons, Home spent about 1 s working out lesson states (debug build). Now Home ↔ Learn: median frame 10 ms, 99th percentile 29 ms, the same as with 20 levels. App start 0.3 s |
 | Long sentences | 9-word sentences fit, but the spare tiles below need a scroll ("Show more"). Usable; worth a closer look if B2 sentences feel crowded |
+
+## Phone pass Levels 20–40 (2026-12-19, QA app on the Doogee N55 Pro)
+
+A script played the lessons on the phone and answered from the course files; speaking used the debug build's typed-in speech. QA data was backed up first and restored afterwards (database checksum identical); the QA release build is reinstalled. The real app was not touched.
+
+Per level: one listening, speaking or review lesson (rotating), one checkpoint (rotating unit) and the level test. 63 lessons, every one reached "Lesson complete!".
+
+| Level | 3rd lesson | Checkpoint | Level test |
+|---|---|---|---|
+| 20 | Listening 100% | Unit 3 100% | 100% |
+| 21 | Speaking 100% | Unit 4 100% | 95%* |
+| 22 | Review 100% | Unit 1 100% | 100% |
+| 23 | Speaking 100% | Unit 2 100% | 95%* |
+| 24 | Listening 100% | Unit 3 100% | 100% |
+| 25 | Speaking 100% | Unit 4 100% | 100% |
+| 26 | Review 100% | Unit 1 100% | 100% |
+| 27 | Speaking 100% | Unit 2 100% (2 parts) | 100% |
+| 28 | Listening 100% | Unit 3 100% | 100% |
+| 29 | Speaking 87%* | Unit 4 100% | 100% |
+| 30 | Review 100% | Unit 1 100% | 100% |
+| 31 | Speaking 75%* | Unit 2 100% | 100% |
+| 32 | Listening 86%* | Unit 3 100% | 95%* |
+| 33 | Speaking 100% | Unit 4 94%* | 100% |
+| 34 | Review 100% | Unit 1 100% | 100% |
+| 35 | Speaking 100% | Unit 2 100% (2 parts) | 100% |
+| 36 | Listening 100% | Unit 3 100% | 100% |
+| 37 | Speaking 100% | Unit 4 100% | 100% |
+| 38 | Review 100% | Unit 1 100% | 100% |
+| 39 | Speaking 100% | Unit 2 100% | 100% |
+| 40 | Listening 100% | Unit 3 100% | 100% |
+
+\* Every mistake was the script's, not the app's: it skipped the second copy of a repeated word ("Tu … tu", "le … le", "on … on"), or in the L33 crossword it typed COURS for "the lesson" where LEÇON was meant. Sessions rerun after the script was fixed all scored 100%. No answer was marked wrong that should have been right.
+
+Also checked:
+- Two-part checkpoints (L27, L35): Part 1 is saved, Part 2 resumes after leaving, XP comes at the end ("2 of 2 parts done").
+- Level 40 test ends the course: "Keep your memory fresh with daily reviews and scenarios".
+- Phone voice instead of a recording: only "eu" (L21 test) and "ans" (L27), both already on the list of ~49 short texts.
+- Logcat: no crash, no ANR in any lesson.
+
+Findings for you:
+1. **Long sentences hide needed tiles.** In about 18 B1/B2 tile sentences (mostly "Tap what you hear"), a word the answer needs sits behind "Show more", sometimes the first word ("Je", "On"). Example: "Les ventes sont en hausse de dix pour cent." hides "dix pour". A learner has to know to open "Show more". Suggestion: never hide answer tiles, only spare ones.
+2. **Crossword clue with two answers.** "the lesson" fits both COURS and LEÇON (5 letters each). The crossing letters decide, so it is solvable, but a different clue would be clearer.
+3. QA menu only: the last row (Unit 4 checkpoint) sits on the bottom edge of the screen with no padding.
 
 ## Your answers (2026-12-18)
 
