@@ -125,8 +125,9 @@ Findings for you:
 - Findings 1 and 2 above are fixed (4d610d6): no answer tile is hidden any more, and a crossword clue with two possible answers shows the letter that tells them apart.
 - Four new conversations, with voices: "A long story about an arm" (Level 21, Tina), "My back hurts" (Level 22, David), "Ten minutes before closing" (Level 24, Sarah), "Everyone brings a dish" (Level 30, James). Cast approved by the owner. Texts are AI drafts and still need the native review. Each was played to the end on the QA app, with the recorded voice on all 20 lines.
 - 116 words recorded again because the automatic sound check doubted them. A machine made and checked them; nobody has listened to them yet.
-- Still spoken by the phone's own voice (no recording passed): ans, y, ont, bu, œufs, août, eu, queue.
-- In the app, but the sound check still doubts them: erreur, fort, joindre, fier, heureuse, heureux, leurs, parts, ait, offre, on, tien, an, bord, peintre, ranges, un, wifi, and 37 sentences (entries with "rejected" in `tools/voice/recordings-fr.json`). Speech recognition heard the right words in these.
+- Still spoken by the phone's own voice (no recording passed): bu, œufs, eu. On 2026-12-20, "y", "queue" and "août" passed after the engine was given another spelling of the same sound ("I", "Keu", "Oute"; the app still shows the word). "ans" and "ont" play David's "an" and James's "on", which sound the same. 30 more words got better takes.
+- The sound check had its own mistakes: it expected "y" as "i grec", misread "œ" and expected English "wifi" and "maths". Fixed in `tools/voice/phonemes.py`.
+- In the app, but the sound check still doubts them: erreur, fort, joindre, fier, heureuse, heureux, leurs, parts, ait, offre, on, tien, an, bord, peintre, ranges, un, and 31 sentences (entries with "rejected" in `tools/voice/recordings-fr.json`). Speech recognition heard the right words in these. Many short words fail the same way (a final "r" or a nasal vowel not heard), which may be the checker's ear rather than the voice. A person needs to listen.
 
 ## Your answers (2026-12-18)
 
