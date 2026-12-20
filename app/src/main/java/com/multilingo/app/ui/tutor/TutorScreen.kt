@@ -43,6 +43,7 @@ import com.multilingo.app.ui.characters.Expression
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.scenario.Trouble
 import com.multilingo.app.ui.soft.ChatInput
+import com.multilingo.app.ui.soft.KeepNewestInView
 import com.multilingo.app.ui.soft.HearButton
 import com.multilingo.app.ui.soft.LinkRow
 import com.multilingo.app.ui.soft.Muted
@@ -83,6 +84,7 @@ fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit) {
     val small = largeText() || LocalConfiguration.current.screenHeightDp < 640
     val rows = vm.tutorLines.size + (if (small) 1 else 0) + (if (vm.aiBusy) 1 else 0)
     LaunchedEffect(rows) { if (vm.tutorLines.isNotEmpty()) state.animateScrollToItem(rows - 1) }
+    KeepNewestInView(state)
 
     ScreenScaffold(stringResource(R.string.tutor_title), onBack = null, scroll = false, actions = {
         if (vm.tutorLines.isNotEmpty()) QuietButton(stringResource(R.string.tutor_new_chat), { vm.clearTutor() })

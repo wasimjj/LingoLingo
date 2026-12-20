@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -17,6 +18,8 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +47,17 @@ fun HearButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier
     Box(modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         Icon(painterResource(R.drawable.ic_speaker), null, Modifier.size(22.dp), tint = LocalSoft.current.accent)
     }
+
+/** When the keyboard (or a longer answer) takes height from a chat, the messages move up with it, so the newest one is not cut off. */
+@Composable
+fun KeepNewestInView(list: LazyListState) = LaunchedEffect(list) {
+    var before = 0
+    snapshotFlow { list.layoutInfo.viewportSize.height }.collect { now ->
+        // Raw, so it never cancels the glide to a new message.
+        if (now < before) list.dispatchRawDelta((before - now).toFloat())
+        before = now
+    }
+}
 
 /** Where the learner writes. Nothing is sent, and nothing is lost, while [enabled] is false. */
 @Composable
