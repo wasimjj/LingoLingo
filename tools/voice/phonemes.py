@@ -12,8 +12,18 @@ import torch
 REPO, REV = "facebook/wav2vec2-lv-60-espeak-cv-ft", "ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4"
 
 
+def plain(text):
+    """Spellings espeak-ng reads wrong in French: "œ" (sœur as "s ɛ yʁ"), a lone "y" (the letter name "i grec"), and the English "wifi", "maths"."""
+    for a, b in (("œ", "oe"), ("Œ", "Oe"), (r"(?i)(^|-)y\b", r"\1i"), (r"(?i)\bwifi\b", "wi-fi"), (r"(?i)\bmaths\b", "mat")):
+        text = re.sub(a, b, text)
+    return text
+
+
+assert plain("Vas-y, des œufs, le wifi, les maths") == "Vas-i, des oeufs, le wi-fi, les mat" and plain("y") == "i" and plain("Il y a") == "Il y a"
+
+
 def expected(text, voice="fr-fr"):
-    p = subprocess.run(["C:/Program Files/eSpeak NG/espeak-ng", "-q", "--ipa", "-v", voice, text], capture_output=True).stdout.decode("utf-8", "replace")
+    p = subprocess.run(["C:/Program Files/eSpeak NG/espeak-ng", "-q", "--ipa", "-v", voice, plain(text) if voice.startswith("fr") else text], capture_output=True).stdout.decode("utf-8", "replace")
     return re.sub(r"\([a-z-]+\)", "", p)
 
 

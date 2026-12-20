@@ -2203,20 +2203,16 @@
     "ə>o",
     "ɛ>e",
     "ɛ>e",
-    "e>i",
-    "θ>-",
-    "s>t"
+    "e>i"
    ],
-   "sounds": 0.286,
+   "sounds": 0.2,
    "per": 0.0,
    "same": 0.82,
    "closest": "david",
    "voiced": 0.55,
    "f0": 107,
    "audio_s": 3.52,
-   "rejected": [
-    "sounds"
-   ]
+   "rejected": []
   },
   {
    "character": "david",
@@ -8779,22 +8775,16 @@
    "wrong": [
     "ɛ>e",
     "ə>u",
-    "ɔ>o",
-    "a>-",
-    "ɪ>i",
-    "a>-",
-    "ɪ>i"
+    "ɔ>o"
    ],
-   "sounds": 0.4,
+   "sounds": 0.154,
    "per": 0.0,
    "same": 0.68,
    "closest": "david",
    "voiced": 0.71,
    "f0": 104,
    "audio_s": 2.08,
-   "rejected": [
-    "sounds"
-   ]
+   "rejected": []
   },
   {
    "character": "david",
@@ -10050,7 +10040,7 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "auras",
-   "take": "deb69992e99e-p55b.wav",
+   "take": "deb69992e99e-p61b.wav",
    "heard": "Horace.",
    "heard_ipa": "oʁas",
    "wrong": [
@@ -10058,11 +10048,11 @@
    ],
    "sounds": 0.333,
    "per": 0.333,
-   "same": 0.43,
+   "same": 0.46,
    "closest": "david",
    "voiced": 0.5,
    "f0": 1,
-   "audio_s": 0.65,
+   "audio_s": 0.7,
    "rejected": []
   },
   {
@@ -10445,20 +10435,19 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "cherchais",
-   "take": "f5656cd03b69-31a.wav",
+   "take": "f5656cd03b69-p62b.wav",
    "heard": "Cherchez.",
-   "heard_ipa": "ʃaʁʃe",
+   "heard_ipa": "ʃɛʁʃe",
    "wrong": [
-    "ɛ>a",
     "ɛ>e"
    ],
-   "sounds": 0.3,
+   "sounds": 0.1,
    "per": 0.2,
-   "same": 0.41,
+   "same": 0.53,
    "closest": "david",
-   "voiced": 0.55,
-   "f0": 127,
-   "audio_s": 0.64,
+   "voiced": 0.43,
+   "f0": 89,
+   "audio_s": 0.65,
    "rejected": []
   },
   {
@@ -11346,19 +11335,19 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "dès",
-   "take": "687f5ff6d4d3-p51b.wav",
-   "heard": "D.",
-   "heard_ipa": "de",
+   "take": "687f5ff6d4d3-p60b.wav",
+   "heard": "Dès.",
+   "heard_ipa": "deː",
    "wrong": [
     "ɛ>e"
    ],
    "sounds": 0.25,
-   "per": 0.5,
-   "same": 0.53,
+   "per": 0.0,
+   "same": 0.41,
    "closest": "david",
-   "voiced": 0.45,
-   "f0": 1,
-   "audio_s": 0.45,
+   "voiced": 0.8,
+   "f0": 111,
+   "audio_s": 0.43,
    "rejected": []
   },
   {
@@ -11484,19 +11473,19 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "enfants",
-   "take": "8b9dd00b3077-22a.wav",
-   "heard": "Enfin.",
-   "heard_ipa": "ɑ̃fɔ",
+   "take": "8b9dd00b3077-p66b.wav",
+   "heard": "Enfant.",
+   "heard_ipa": "ɑ̃fo",
    "wrong": [
-    "2>ɔ"
+    "2>o"
    ],
    "sounds": 0.333,
-   "per": 0.2,
-   "same": 0.49,
+   "per": 0.0,
+   "same": 0.55,
    "closest": "david",
-   "voiced": 0.5,
-   "f0": 86,
-   "audio_s": 0.53,
+   "voiced": 0.38,
+   "f0": 82,
+   "audio_s": 0.57,
    "rejected": []
   },
   {
@@ -11656,7 +11645,7 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "faisant",
-   "take": "95bf289123b9-p54b.wav",
+   "take": "95bf289123b9-p66b.wav",
    "heard": "Faisons.",
    "heard_ipa": "fœzɑ̃",
    "wrong": [
@@ -11664,11 +11653,11 @@
    ],
    "sounds": 0.125,
    "per": 0.2,
-   "same": 0.66,
+   "same": 0.69,
    "closest": "david",
-   "voiced": 0.54,
-   "f0": 97,
-   "audio_s": 0.53,
+   "voiced": 0.83,
+   "f0": 1,
+   "audio_s": 0.51,
    "rejected": []
   },
   {
@@ -11788,7 +11777,7 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "fille",
-   "take": "e552e405ab26-p50b.wav",
+   "take": "e552e405ab26-p65b.wav",
    "heard": "File.",
    "heard_ipa": "fil",
    "wrong": [
@@ -11796,11 +11785,11 @@
    ],
    "sounds": 0.333,
    "per": 0.333,
-   "same": 0.31,
+   "same": 0.38,
    "closest": "david",
-   "voiced": 0.77,
-   "f0": 86,
-   "audio_s": 0.54,
+   "voiced": 0.67,
+   "f0": 1,
+   "audio_s": 0.48,
    "rejected": []
   },
   {
@@ -12391,19 +12380,19 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "jouait",
-   "take": "cdd5299b9331-p56b.wav",
+   "take": "cdd5299b9331-p67b.wav",
    "heard": "Jouer.",
-   "heard_ipa": "ʒuːɛ",
+   "heard_ipa": "ʒweː",
    "wrong": [
-    "w>u"
+    "ɛ>e"
    ],
    "sounds": 0.167,
    "per": 0.333,
-   "same": 0.48,
+   "same": 0.5,
    "closest": "david",
-   "voiced": 0.54,
+   "voiced": 0.5,
    "f0": 1,
-   "audio_s": 0.5,
+   "audio_s": 0.47,
    "rejected": []
   },
   {
@@ -12812,7 +12801,7 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "mangiez",
-   "take": "c2b1cacd4bb9-p51b.wav",
+   "take": "c2b1cacd4bb9-p65b.wav",
    "heard": "Mangez.",
    "heard_ipa": "mɑ̃ʒe",
    "wrong": [
@@ -12820,11 +12809,11 @@
    ],
    "sounds": 0.2,
    "per": 0.167,
-   "same": 0.54,
+   "same": 0.58,
    "closest": "david",
-   "voiced": 0.75,
-   "f0": 89,
-   "audio_s": 0.59,
+   "voiced": 0.86,
+   "f0": 96,
+   "audio_s": 0.64,
    "rejected": []
   },
   {
@@ -13415,20 +13404,20 @@
    "voice": "david.v2",
    "kind": "tile",
    "text": "parlant",
-   "take": "4be8d3630e98-9.wav",
+   "take": "4be8d3630e98-p61b.wav",
    "heard": "Parlons.",
-   "heard_ipa": "taʁlo",
+   "heard_ipa": "baʁlo",
    "wrong": [
-    "p>t",
+    "p>b",
     "2>o"
    ],
-   "sounds": 0.4,
+   "sounds": 0.3,
    "per": 0.167,
-   "same": 0.27,
+   "same": 0.37,
    "closest": "david",
-   "voiced": 0.31,
+   "voiced": 0.53,
    "f0": 1,
-   "audio_s": 1.28,
+   "audio_s": 0.55,
    "rejected": []
   },
   {
@@ -15809,47 +15798,33 @@
    "take": "a563842c68fb-12.wav",
    "heard": "Wifi",
    "heard_ipa": "wifi",
-   "wrong": [
-    "a>-",
-    "ɪ>i",
-    "a>-",
-    "ɪ>i"
-   ],
-   "sounds": 0.667,
+   "wrong": [],
+   "sounds": 0.0,
    "per": 0.0,
    "same": 0.4,
    "closest": "david",
    "voiced": 0.47,
    "f0": 91,
    "audio_s": 1.28,
-   "rejected": [
-    "sounds"
-   ]
+   "rejected": []
   },
   {
    "character": "david",
    "voice": "david.v2",
    "kind": "tile",
    "text": "y",
-   "take": "21c7941a8692-p46b.wav",
-   "heard": "Yves.",
-   "heard_ipa": "is",
-   "wrong": [
-    "g>-",
-    "ʁ>-",
-    "ɛ>-",
-    "k>s"
-   ],
-   "sounds": 0.8,
-   "per": 0.8,
-   "same": 0.36,
+   "take": "21c7941a8692-p60b.wav",
+   "heard": "I.",
+   "heard_ipa": "i",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.17,
    "closest": "david",
-   "voiced": 0.46,
-   "f0": 1,
-   "audio_s": 0.48,
-   "rejected": [
-    "sounds"
-   ]
+   "voiced": 0.57,
+   "f0": 97,
+   "audio_s": 0.36,
+   "rejected": []
   },
   {
    "character": "david",
@@ -22335,7 +22310,7 @@
    "voice": "david.v2",
    "kind": "word",
    "text": "moins",
-   "take": "29640a6c51b1-p52b.wav",
+   "take": "29640a6c51b1-p66b.wav",
    "heard": "Moi.",
    "heard_ipa": "mwa",
    "wrong": [
@@ -22343,11 +22318,11 @@
    ],
    "sounds": 0.333,
    "per": 0.5,
-   "same": 0.3,
+   "same": 0.38,
    "closest": "david",
-   "voiced": 0.55,
-   "f0": 81,
-   "audio_s": 0.44,
+   "voiced": 0.73,
+   "f0": 89,
+   "audio_s": 0.46,
    "rejected": []
   },
   {
@@ -33911,22 +33886,16 @@
    "heard": "Vas-y, je t'écoute.",
    "heard_ipa": "vaziʒətɛkut",
    "wrong": [
-    "g>-",
-    "ʁ>-",
-    "ɛ>-",
-    "k>-",
     "e>ɛ"
    ],
-   "sounds": 0.3,
+   "sounds": 0.045,
    "per": 0.0,
    "same": 0.73,
    "closest": "james",
    "voiced": 0.56,
    "f0": 178,
    "audio_s": 1.76,
-   "rejected": [
-    "sounds"
-   ]
+   "rejected": []
   },
   {
    "character": "james",
@@ -34484,19 +34453,19 @@
    "voice": "james.v1",
    "kind": "tile",
    "text": "allait",
-   "take": "37381afd548e-p51b.wav",
+   "take": "37381afd548e-p65b.wav",
    "heard": "Allez !",
-   "heard_ipa": "ali",
+   "heard_ipa": "ale",
    "wrong": [
-    "ɛ>i"
+    "ɛ>e"
    ],
-   "sounds": 0.333,
+   "sounds": 0.167,
    "per": 0.333,
-   "same": 0.48,
+   "same": 0.34,
    "closest": "james",
-   "voiced": 0.8,
-   "f0": 112,
-   "audio_s": 0.51,
+   "voiced": 0.71,
+   "f0": 106,
+   "audio_s": 0.53,
    "rejected": []
   },
   {
@@ -37667,7 +37636,7 @@
    "voice": "james.v1",
    "kind": "tile",
    "text": "paraît",
-   "take": "18d971e3e58b-p51b.wav",
+   "take": "18d971e3e58b-p62b.wav",
    "heard": "Pareil.",
    "heard_ipa": "paʁe",
    "wrong": [
@@ -37675,11 +37644,11 @@
    ],
    "sounds": 0.125,
    "per": 0.25,
-   "same": 0.48,
+   "same": 0.54,
    "closest": "james",
-   "voiced": 0.79,
-   "f0": 162,
-   "audio_s": 0.53,
+   "voiced": 0.85,
+   "f0": 119,
+   "audio_s": 0.51,
    "rejected": []
   },
   {
@@ -37825,19 +37794,19 @@
    "voice": "james.v1",
    "kind": "tile",
    "text": "passait",
-   "take": "1973af046d5c-p51b.wav",
-   "heard": "Passez !",
+   "take": "1973af046d5c-p66b.wav",
+   "heard": "Passez.",
    "heard_ipa": "pase",
    "wrong": [
     "ɛ>e"
    ],
    "sounds": 0.125,
    "per": 0.25,
-   "same": 0.65,
+   "same": 0.67,
    "closest": "james",
-   "voiced": 0.67,
-   "f0": 130,
-   "audio_s": 0.59,
+   "voiced": 0.59,
+   "f0": 137,
+   "audio_s": 0.58,
    "rejected": []
   },
   {
@@ -37925,19 +37894,17 @@
    "voice": "james.v1",
    "kind": "tile",
    "text": "pensais",
-   "take": "a4f11a701539-p57b.wav",
+   "take": "a4f11a701539-p66b.wav",
    "heard": "Pensez.",
-   "heard_ipa": "pɑ̃se",
-   "wrong": [
-    "ɛ>e"
-   ],
-   "sounds": 0.125,
+   "heard_ipa": "pɑ̃sɛ",
+   "wrong": [],
+   "sounds": 0.0,
    "per": 0.2,
-   "same": 0.6,
+   "same": 0.46,
    "closest": "james",
-   "voiced": 0.39,
-   "f0": 119,
-   "audio_s": 0.59,
+   "voiced": 0.5,
+   "f0": 99,
+   "audio_s": 0.55,
    "rejected": []
   },
   {
@@ -46877,19 +46844,19 @@
    "voice": "james.v1",
    "kind": "word",
    "text": "un ami",
-   "take": "79aa0ec4ace9-8.wav",
-   "heard": "Une amie.",
-   "heard_ipa": "ynami",
+   "take": "79aa0ec4ace9-p61b.wav",
+   "heard": "Un ami.",
+   "heard_ipa": "anami",
    "wrong": [
-    "1>y"
+    "1>a"
    ],
    "sounds": 0.2,
-   "per": 0.333,
-   "same": 0.46,
+   "per": 0.0,
+   "same": 0.33,
    "closest": "james",
-   "voiced": 1.0,
+   "voiced": 0.95,
    "f0": 139,
-   "audio_s": 1.12,
+   "audio_s": 0.65,
    "rejected": []
   },
   {
@@ -53352,20 +53319,16 @@
    "heard_ipa": "ʒetebɔ̃ɑ̃mat",
    "wrong": [
     "ɛ>e",
-    "n>-",
-    "θ>-",
-    "s>t"
+    "n>-"
    ],
-   "sounds": 0.292,
+   "sounds": 0.136,
    "per": 0.0,
    "same": 0.7,
    "closest": "sarah",
    "voiced": 0.77,
    "f0": 183,
    "audio_s": 1.76,
-   "rejected": [
-    "sounds"
-   ]
+   "rejected": []
   },
   {
    "character": "sarah",
@@ -56924,20 +56887,16 @@
    "heard_ipa": "uzavidezø",
    "wrong": [
     "v>-",
-    "e>i",
-    "y>-",
-    "f>ø"
+    "e>i"
    ],
-   "sounds": 0.364,
+   "sounds": 0.2,
    "per": 0.0,
    "same": 0.58,
    "closest": "sarah",
    "voiced": 0.97,
    "f0": 203,
    "audio_s": 0.82,
-   "rejected": [
-    "sounds"
-   ]
+   "rejected": []
   },
   {
    "character": "sarah",
@@ -58731,7 +58690,7 @@
    "voice": "sarah.v1",
    "kind": "tile",
    "text": "croyais",
-   "take": "cab4f86d6353-p57b.wav",
+   "take": "cab4f86d6353-p60b.wav",
    "heard": "Croyez.",
    "heard_ipa": "kwaje",
    "wrong": [
@@ -58740,11 +58699,11 @@
    ],
    "sounds": 0.25,
    "per": 0.167,
-   "same": 0.46,
+   "same": 0.55,
    "closest": "sarah",
    "voiced": 0.81,
-   "f0": 190,
-   "audio_s": 0.6,
+   "f0": 184,
+   "audio_s": 0.59,
    "rejected": []
   },
   {
@@ -62215,18 +62174,18 @@
    "voice": "sarah.v1",
    "kind": "tile",
    "text": "pull",
-   "take": "be6b76d995f5-p54b.wav",
-   "heard": "Poules",
-   "heard_ipa": "pul",
+   "take": "be6b76d995f5-p61b.wav",
+   "heard": "Poule.",
+   "heard_ipa": "puːl",
    "wrong": [
     "ʊ>u"
    ],
    "sounds": 0.333,
    "per": 0.333,
-   "same": 0.4,
+   "same": 0.46,
    "closest": "sarah",
-   "voiced": 0.91,
-   "f0": 244,
+   "voiced": 1.0,
+   "f0": 198,
    "audio_s": 0.47,
    "rejected": []
   },
@@ -63299,7 +63258,7 @@
    "voice": "sarah.v1",
    "kind": "tile",
    "text": "te",
-   "take": "4c3de4c08eec-p52b.wav",
+   "take": "4c3de4c08eec-p61b.wav",
    "heard": "Tout.",
    "heard_ipa": "t",
    "wrong": [
@@ -63307,11 +63266,11 @@
    ],
    "sounds": 0.15,
    "per": 0.5,
-   "same": 0.27,
+   "same": 0.37,
    "closest": "sarah",
-   "voiced": 0.62,
-   "f0": 197,
-   "audio_s": 0.37,
+   "voiced": 0.56,
+   "f0": 201,
+   "audio_s": 0.38,
    "rejected": []
   },
   {
@@ -63649,20 +63608,19 @@
    "voice": "sarah.v1",
    "kind": "tile",
    "text": "viendrai",
-   "take": "6a6b2181686a-9.wav",
-   "heard": "viendrait.",
-   "heard_ipa": "vzɛ̃tʁe",
+   "take": "6a6b2181686a-p60b.wav",
+   "heard": "viendraient.",
+   "heard_ipa": "vzɛ̃dʁe",
    "wrong": [
-    "j>z",
-    "d>t"
+    "j>z"
    ],
-   "sounds": 0.25,
+   "sounds": 0.167,
    "per": 0.143,
-   "same": 0.29,
+   "same": 0.45,
    "closest": "sarah",
-   "voiced": 0.76,
-   "f0": 188,
-   "audio_s": 1.12,
+   "voiced": 0.85,
+   "f0": 194,
+   "audio_s": 0.62,
    "rejected": []
   },
   {
@@ -64055,19 +64013,19 @@
    "voice": "sarah.v1",
    "kind": "tile",
    "text": "œufs",
-   "take": "c7e500418300-33a.wav",
-   "heard": "oeuf",
-   "heard_ipa": "af",
+   "take": "c7e500418300-p65b.wav",
+   "heard": "Euh ?",
+   "heard_ipa": "",
    "wrong": [
-    "y>a"
+    "ø>-"
    ],
-   "sounds": 0.5,
-   "per": 0.5,
-   "same": 0.26,
-   "closest": "sarah",
-   "voiced": 0.91,
-   "f0": 181,
-   "audio_s": 0.57,
+   "sounds": 1.0,
+   "per": 1.0,
+   "same": 0.09,
+   "closest": "kami",
+   "voiced": 1.0,
+   "f0": 239,
+   "audio_s": 0.37,
    "rejected": [
     "sounds"
    ]
@@ -65069,18 +65027,18 @@
    "voice": "sarah.v1",
    "kind": "word",
    "text": "des œufs",
-   "take": "e96ce2287bd5-p51b.wav",
+   "take": "e96ce2287bd5-p60b.wav",
    "heard": "des oeufs.",
-   "heard_ipa": "dezy",
+   "heard_ipa": "dezə",
    "wrong": [
-    "f>-"
+    "ø>ə"
    ],
-   "sounds": 0.2,
-   "per": 0.4,
-   "same": 0.58,
+   "sounds": 0.125,
+   "per": 0.0,
+   "same": 0.49,
    "closest": "sarah",
-   "voiced": 0.94,
-   "f0": 190,
+   "voiced": 0.76,
+   "f0": 181,
    "audio_s": 0.56,
    "rejected": []
   },
@@ -80209,22 +80167,18 @@
    "heard": "Ma sœur attend un bébé.",
    "heard_ipa": "masœʁatɔ̃ɑ̃bebe",
    "wrong": [
-    "ɛ>-",
-    "y>œ",
     "2>3",
     "t>-",
     "1>2"
    ],
-   "sounds": 0.267,
+   "sounds": 0.143,
    "per": 0.0,
    "same": 0.64,
    "closest": "tina",
    "voiced": 0.77,
    "f0": 202,
    "audio_s": 2.08,
-   "rejected": [
-    "sounds"
-   ]
+   "rejected": []
   },
   {
    "character": "tina",
@@ -84528,19 +84482,19 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "faisait",
-   "take": "5974447ffdeb-9.wav",
-   "heard": "Fusée",
+   "take": "5974447ffdeb-p66b.wav",
+   "heard": "Fais-y.",
    "heard_ipa": "fəze",
    "wrong": [
     "ɛ>e"
    ],
    "sounds": 0.125,
    "per": 0.5,
-   "same": 0.43,
+   "same": 0.47,
    "closest": "tina",
-   "voiced": 0.88,
-   "f0": 235,
-   "audio_s": 1.12,
+   "voiced": 0.58,
+   "f0": 1,
+   "audio_s": 0.54,
    "rejected": []
   },
   {
@@ -84975,19 +84929,17 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "horaire",
-   "take": "748cc37dde5d-7.wav",
+   "take": "748cc37dde5d-p60b.wav",
    "heard": "Au revoir.",
-   "heard_ipa": "o1ɛr",
-   "wrong": [
-    "ʁ>1"
-   ],
-   "sounds": 0.25,
+   "heard_ipa": "oʁɛr",
+   "wrong": [],
+   "sounds": 0.0,
    "per": 1.0,
-   "same": 0.4,
+   "same": 0.29,
    "closest": "tina",
-   "voiced": 0.33,
-   "f0": 1,
-   "audio_s": 0.64,
+   "voiced": 0.65,
+   "f0": 259,
+   "audio_s": 0.65,
    "rejected": []
   },
   {
@@ -86342,19 +86294,19 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "pars",
-   "take": "3268d1683efb-p53b.wav",
-   "heard": "Pâques.",
+   "take": "3268d1683efb-p64b.wav",
+   "heard": "par",
    "heard_ipa": "bar",
    "wrong": [
     "p>b"
    ],
    "sounds": 0.167,
-   "per": 0.333,
-   "same": 0.25,
+   "per": 0.0,
+   "same": 0.44,
    "closest": "tina",
-   "voiced": 0.55,
+   "voiced": 0.5,
    "f0": 1,
-   "audio_s": 0.6,
+   "audio_s": 0.84,
    "rejected": []
   },
   {
@@ -86787,19 +86739,19 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "pommes",
-   "take": "bb2417f52d82-7.wav",
-   "heard": "Pomp !",
+   "take": "bb2417f52d82-p60b.wav",
+   "heard": "Pomme.",
    "heard_ipa": "pɑm",
    "wrong": [
     "ɔ>a"
    ],
    "sounds": 0.333,
-   "per": 0.667,
-   "same": 0.14,
+   "per": 0.0,
+   "same": 0.31,
    "closest": "tina",
-   "voiced": 0.75,
-   "f0": 280,
-   "audio_s": 0.8,
+   "voiced": 0.8,
+   "f0": 430,
+   "audio_s": 0.67,
    "rejected": []
   },
   {
@@ -86927,19 +86879,19 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "prendre",
-   "take": "a819fc79fddd-9.wav",
-   "heard": "Prendre et...",
-   "heard_ipa": "pʁɑ̃dʁe",
+   "take": "a819fc79fddd-p64b.wav",
+   "heard": "Prendre.",
+   "heard_ipa": "pʁɑ̃d",
    "wrong": [
-    "->e"
+    "ʁ>-"
    ],
    "sounds": 0.2,
-   "per": 0.167,
-   "same": 0.2,
+   "per": 0.0,
+   "same": 0.4,
    "closest": "tina",
-   "voiced": 0.58,
-   "f0": 304,
-   "audio_s": 1.6,
+   "voiced": 0.33,
+   "f0": 1,
+   "audio_s": 0.55,
    "rejected": []
   },
   {
@@ -86967,19 +86919,17 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "prix",
-   "take": "22a46e12a0a3-p52b.wav",
-   "heard": "Peace.",
-   "heard_ipa": "pi",
-   "wrong": [
-    "ʁ>-"
-   ],
-   "sounds": 0.333,
-   "per": 0.667,
-   "same": 0.09,
+   "take": "22a46e12a0a3-p60b.wav",
+   "heard": "Prix",
+   "heard_ipa": "pʁi",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 0.0,
+   "same": 0.3,
    "closest": "tina",
-   "voiced": 0.67,
-   "f0": 324,
-   "audio_s": 0.6,
+   "voiced": 0.55,
+   "f0": 339,
+   "audio_s": 0.49,
    "rejected": []
   },
   {
@@ -87160,22 +87110,18 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "queue",
-   "take": "89b7335ec1d9-23b.wav",
-   "heard": "Cue.",
-   "heard_ipa": "ky",
-   "wrong": [
-    "ø>y"
-   ],
-   "sounds": 0.5,
-   "per": 0.5,
-   "same": 0.28,
+   "take": "89b7335ec1d9-p60b.wav",
+   "heard": "C'est parti !",
+   "heard_ipa": "kø",
+   "wrong": [],
+   "sounds": 0.0,
+   "per": 3.5,
+   "same": 0.16,
    "closest": "tina",
-   "voiced": 0.62,
-   "f0": 292,
-   "audio_s": 0.5,
-   "rejected": [
-    "sounds"
-   ]
+   "voiced": 0.44,
+   "f0": 1,
+   "audio_s": 0.36,
+   "rejected": []
   },
   {
    "character": "tina",
@@ -87704,19 +87650,19 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "sais",
-   "take": "787021968d33-7.wav",
-   "heard": "C.",
+   "take": "787021968d33-p66b.wav",
+   "heard": "C'est...",
    "heard_ipa": "se",
    "wrong": [
     "ɛ>e"
    ],
    "sounds": 0.25,
-   "per": 0.5,
-   "same": 0.39,
+   "per": 0.0,
+   "same": 0.27,
    "closest": "tina",
-   "voiced": 0.42,
+   "voiced": 0.38,
    "f0": 1,
-   "audio_s": 0.64,
+   "audio_s": 0.54,
    "rejected": []
   },
   {
@@ -88308,19 +88254,19 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "vais",
-   "take": "414cd9b9f89d-10.wav",
-   "heard": "Vous ?",
+   "take": "414cd9b9f89d-p62b.wav",
+   "heard": "V...",
    "heard_ipa": "ve",
    "wrong": [
     "ɛ>e"
    ],
    "sounds": 0.25,
    "per": 0.5,
-   "same": 0.28,
+   "same": 0.38,
    "closest": "tina",
-   "voiced": 0.83,
-   "f0": 278,
-   "audio_s": 0.8,
+   "voiced": 0.67,
+   "f0": 551,
+   "audio_s": 0.73,
    "rejected": []
   },
   {
@@ -88384,19 +88330,17 @@
    "voice": "tina.v1",
    "kind": "tile",
    "text": "veux",
-   "take": "5a306af504d0-21c.wav",
-   "heard": "V.",
-   "heard_ipa": "və",
-   "wrong": [
-    "ø>ə"
-   ],
-   "sounds": 0.25,
+   "take": "5a306af504d0-p61b.wav",
+   "heard": "Vous ?",
+   "heard_ipa": "vø",
+   "wrong": [],
+   "sounds": 0.0,
    "per": 0.5,
-   "same": 0.2,
-   "closest": "james",
-   "voiced": 0.92,
-   "f0": 254,
-   "audio_s": 0.45,
+   "same": 0.35,
+   "closest": "tina",
+   "voiced": 0.93,
+   "f0": 236,
+   "audio_s": 0.52,
    "rejected": []
   },
   {
@@ -88766,22 +88710,18 @@
    "voice": "tina.v1",
    "kind": "word",
    "text": "août",
-   "take": "0eeeb71fddea-7.wav",
-   "heard": "Out.",
-   "heard_ipa": "ɑːt",
-   "wrong": [
-    "u>a"
-   ],
-   "sounds": 0.5,
+   "take": "0eeeb71fddea-p61b.wav",
+   "heard": "OUTS !",
+   "heard_ipa": "ut",
+   "wrong": [],
+   "sounds": 0.0,
    "per": 0.5,
-   "same": 0.21,
+   "same": 0.29,
    "closest": "tina",
-   "voiced": 0.67,
-   "f0": 545,
-   "audio_s": 0.96,
-   "rejected": [
-    "sounds"
-   ]
+   "voiced": 0.56,
+   "f0": 377,
+   "audio_s": 0.51,
+   "rejected": []
   },
   {
    "character": "tina",
@@ -89215,19 +89155,19 @@
    "voice": "tina.v1",
    "kind": "word",
    "text": "brun",
-   "take": "b3e589021567-p55b.wav",
-   "heard": "Bon.",
+   "take": "b3e589021567-p64b.wav",
+   "heard": "Brun.",
    "heard_ipa": "bʁa",
    "wrong": [
     "1>a"
    ],
    "sounds": 0.333,
-   "per": 0.5,
-   "same": 0.43,
+   "per": 0.0,
+   "same": 0.17,
    "closest": "tina",
-   "voiced": 0.33,
-   "f0": 1,
-   "audio_s": 0.49,
+   "voiced": 0.67,
+   "f0": 409,
+   "audio_s": 0.74,
    "rejected": []
   },
   {
