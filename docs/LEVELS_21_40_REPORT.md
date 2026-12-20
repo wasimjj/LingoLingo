@@ -120,6 +120,14 @@ Findings for you:
 2. **Crossword clue with two answers.** "the lesson" fits both COURS and LEÇON (5 letters each). The crossing letters decide, so it is solvable, but a different clue would be clearer.
 3. QA menu only: the last row (Unit 4 checkpoint) sits on the bottom edge of the screen with no padding.
 
+## Fixes and new stories (2026-12-20)
+
+- Findings 1 and 2 above are fixed (4d610d6): no answer tile is hidden any more, and a crossword clue with two possible answers shows the letter that tells them apart.
+- Four new conversations, with voices: "A long story about an arm" (Level 21, Tina), "My back hurts" (Level 22, David), "Ten minutes before closing" (Level 24, Sarah), "Everyone brings a dish" (Level 30, James). Cast approved by the owner. Texts are AI drafts and still need the native review. Each was played to the end on the QA app, with the recorded voice on all 20 lines.
+- 116 words recorded again because the automatic sound check doubted them. A machine made and checked them; nobody has listened to them yet.
+- Still spoken by the phone's own voice (no recording passed): ans, y, ont, bu, œufs, août, eu, queue.
+- In the app, but the sound check still doubts them: erreur, fort, joindre, fier, heureuse, heureux, leurs, parts, ait, offre, on, tien, an, bord, peintre, ranges, un, wifi, and 37 sentences (entries with "rejected" in `tools/voice/recordings-fr.json`). Speech recognition heard the right words in these.
+
 ## Your answers (2026-12-18)
 
 | # | Question | Decision | What changed |

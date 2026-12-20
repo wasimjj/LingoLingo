@@ -33,11 +33,11 @@ roles:
   - {scenario: fr.sc.schedule-meeting, who: manager, cast: david, approved: true, why: "Julien, the manager, has another face than the colleague."}
   - {scenario: fr.sc.lost-wallet, who: officer, cast: david, approved: true, why: "Calm and serious."}
 
-  # The four conversations of 2026-12-19 (Levels 21-30). Applied under the owner's free hand for Levels 21-40; not yet looked at.
-  - {scenario: fr.sc.broken-arm, who: friend, cast: tina, approved: false, why: "A young friend who laughs about her own accident."}
-  - {scenario: fr.sc.sore-back, who: doctor, cast: david, approved: false, why: "The doctor David was kept free for."}
-  - {scenario: fr.sc.winter-coat, who: assistant, cast: sarah, approved: false, why: "Tina and James already work in the other clothes shop."}
-  - {scenario: fr.sc.christmas-eve, who: friend, cast: james, approved: false, why: "A relaxed neighbour."}
+  # The four conversations of 2026-12-19 (Levels 21-30). Approved by the owner on 2026-12-20.
+  - {scenario: fr.sc.broken-arm, who: friend, cast: tina, approved: true, why: "A young friend who laughs about her own accident."}
+  - {scenario: fr.sc.sore-back, who: doctor, cast: david, approved: true, why: "The doctor David was kept free for."}
+  - {scenario: fr.sc.winter-coat, who: assistant, cast: sarah, approved: true, why: "Tina and James already work in the other clothes shop."}
+  - {scenario: fr.sc.christmas-eve, who: friend, cast: james, approved: true, why: "A relaxed neighbour."}
 
 # Roles the owner asked about that no conversation has yet. Only an idea for later: nothing to assign today.
 later:

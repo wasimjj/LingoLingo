@@ -313,7 +313,7 @@ def phrase(seeds=PHRASE_SEEDS, again=lambda e: not accepted(e)):
     locked()
     log = json.loads(LOG.read_text(encoding="utf-8"))
     for s in seeds:
-        todo = [(c, t, k) for c, t, k in wanted() if again(log.get(name(c, t), {"rejected": ["not made"]}))]
+        todo = [(c, t, k) for c, t, k in wanted() if name(c, t) in log and again(log[name(c, t)])]  # never made: that is for make
         print("seed", s, "open", len(todo), flush=True)
         if not todo:
             break
@@ -321,6 +321,8 @@ def phrase(seeds=PHRASE_SEEDS, again=lambda e: not accepted(e)):
         m = VoxCPM.from_pretrained(bench.local("voxcpm"), load_denoiser=False, optimize=False)
         for c, text, kind in todo:
             f = TAKES / f"{name(c, text)}-p{s}.wav"
+            if f.exists():
+                continue
             bench.seed(s)
             ref = str(ROOT / VOICES[c]["reference"])
             said = spoken(c, text, kind) if kind == "line" else f"Alors. {spoken(c, text, kind)} Merci."
