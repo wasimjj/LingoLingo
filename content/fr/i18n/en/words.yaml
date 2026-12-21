@@ -721,3 +721,56 @@ fr.w.cours-v: {gloss: ["run"], note: "Je cours = I run."}
 fr.w.nagez: {gloss: ["swim"], note: "Vous nagez ? = Do you swim?"}
 fr.w.attendez: {gloss: ["wait", "are waiting"], note: "Vous attendez = you are waiting. Attendez ! = Wait!"}
 fr.w.desserts: {gloss: ["desserts"]}
+fr.w.criait: {gloss: ["was shouting"]}
+fr.w.sorti: {gloss: ["went out", "came out"]}
+fr.w.traverse-pres: {gloss: ["crosses"]}
+fr.w.chats: {gloss: ["cats"]}
+fr.w.entendez: {gloss: ["get on (with each other)"], note: "Vous vous entendez bien ? = Do you get on well?"}
+fr.w.reconcilie: {gloss: ["made up"]}
+fr.w.sentais: {gloss: ["felt"]}
+fr.w.prete: {gloss: ["lent"]}
+fr.w.range: {gloss: ["tidy", "tidies"]}
+fr.w.range-pp: {gloss: ["tidied"]}
+fr.w.rangee: {gloss: ["tidy", "tidied"]}
+fr.w.telephone: {gloss: ["phoned"]}
+fr.w.mangeons: {gloss: ["eat"], note: "Nous mangeons = we eat"}
+fr.w.rangeons: {gloss: ["tidy"], note: "Nous rangeons = we tidy"}
+fr.w.recycle: {gloss: ["recycle", "recycles"]}
+fr.w.trions: {gloss: ["sort"], note: "Nous trions = we sort"}
+fr.w.voit: {gloss: ["sees", "can see"]}
+fr.w.apprend: {gloss: ["learns", "is learning"]}
+fr.w.progressez: {gloss: ["make progress"], note: "Vous progressez ? = Are you making progress?"}
+fr.w.parle-2: {gloss: ["spoken", "talked"]}
+fr.w.puisqu-elided: {gloss: ["since"]}
+fr.w.dorment: {gloss: ["sleep", "are asleep"]}
+fr.w.lutte: {gloss: ["fights", "is fighting"]}
+fr.w.mangent: {gloss: ["eat"]}
+fr.w.depeche: {gloss: ["hurries"], note: "Elle se dépêche = she hurries"}
+fr.w.depechez-vous: {gloss: ["hurry up"]}
+fr.w.gagne: {gloss: ["win", "wins"]}
+fr.w.gagne-pp: {gloss: ["won"]}
+fr.w.imaginez: {gloss: ["imagine"]}
+fr.w.prennent: {gloss: ["take", "are taking"]}
+fr.w.reveils: {gloss: ["alarm clocks"]}
+fr.w.revise-pp: {gloss: ["revised"]}
+fr.w.annonce: {gloss: ["announced"]}
+fr.w.avoue-pres: {gloss: ["admit"], note: "J'avoue = I admit it"}
+fr.w.crois: {gloss: ["believe"]}
+fr.w.jure-pres: {gloss: ["swear"]}
+fr.w.ment: {gloss: ["lies", "is lying"]}
+fr.w.pretendait: {gloss: ["claimed"]}
+fr.w.meilleurs: {gloss: ["best"]}
+fr.w.oiseaux: {gloss: ["birds"]}
+fr.w.regardez: {gloss: ["look"]}
+fr.w.arrivent: {gloss: ["arrive"]}
+fr.w.gardes: {gloss: ["keep"]}
+fr.w.progresses: {gloss: ["make progress"]}
+fr.w.remplace: {gloss: ["replaces"]}
+fr.w.glaces: {gloss: ["ice creams", "ice cream"]}
+fr.w.vend: {gloss: ["sells"]}
+fr.w.vendent: {gloss: ["sell", "are selling"]}
+fr.w.vends: {gloss: ["sell"]}
+fr.w.participe-pres: {gloss: ["take part"]}
+fr.w.peins: {gloss: ["paint"]}
+fr.w.jouent: {gloss: ["play", "are playing"]}
+fr.w.agis: {gloss: ["act"]}

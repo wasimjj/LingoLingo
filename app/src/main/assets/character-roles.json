@@ -60,6 +60,26 @@
     "fr.nw.l17": {"anchor": "tina", "reporter": "david"},
     "fr.nw.l18": {"anchor": "sarah", "reporter": "james", "dog": "lucas"},
     "fr.nw.l19": {"anchor": "david", "reporter": "sarah", "woman": "tina", "seller": "james"},
-    "fr.nw.l20": {"anchor": "tina", "reporter": "james", "actor": "david"}
+    "fr.nw.l20": {"anchor": "tina", "reporter": "james", "actor": "david"},
+    "fr.nw.l21": {"anchor": "sarah", "reporter": "james", "man": "david"},
+    "fr.nw.l22": {"anchor": "david", "reporter": "tina", "wife": "sarah", "husband": "james"},
+    "fr.nw.l23": {"anchor": "tina", "reporter": "david", "sarah": "sarah"},
+    "fr.nw.l24": {"anchor": "james", "reporter": "sarah", "customer": "david", "seller": "tina"},
+    "fr.nw.l25": {"anchor": "sarah", "reporter": "david", "witness": "tina"},
+    "fr.nw.l26": {"anchor": "david", "reporter": "tina", "woman": "sarah", "man": "james"},
+    "fr.nw.l27": {"anchor": "tina", "reporter": "james", "sarah": "sarah", "david": "david"},
+    "fr.nw.l28": {"anchor": "james", "reporter": "sarah", "man": "david", "parrot": "lucas"},
+    "fr.nw.l29": {"anchor": "sarah", "reporter": "james", "guide": "tina"},
+    "fr.nw.l30": {"anchor": "david", "reporter": "tina", "man": "james"},
+    "fr.nw.l31": {"anchor": "tina", "reporter": "david", "boy": "lucas", "father": "james"},
+    "fr.nw.l32": {"anchor": "james", "reporter": "sarah", "woman": "tina"},
+    "fr.nw.l33": {"anchor": "sarah", "reporter": "david", "man": "james", "woman": "tina"},
+    "fr.nw.l34": {"anchor": "david", "reporter": "tina", "director": "james", "minister": "sarah"},
+    "fr.nw.l35": {"anchor": "tina", "reporter": "james", "engineer": "sarah", "planner": "david"},
+    "fr.nw.l36": {"anchor": "james", "reporter": "sarah", "robot": "david"},
+    "fr.nw.l37": {"anchor": "sarah", "reporter": "james", "seller": "david", "boy": "lucas"},
+    "fr.nw.l38": {"anchor": "david", "reporter": "tina", "critic": "sarah", "owner": "james"},
+    "fr.nw.l39": {"anchor": "tina", "reporter": "david", "mayor": "sarah"},
+    "fr.nw.l40": {"anchor": "james", "reporter": "sarah", "boy": "lucas", "mother": "tina"}
   }
 }
