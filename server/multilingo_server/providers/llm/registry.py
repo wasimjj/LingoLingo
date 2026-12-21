@@ -30,7 +30,6 @@ _SERVICES = [  # (label, base url, settings prefix), in the order they are tried
     ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini"),
     ("cerebras", "https://api.cerebras.ai/v1", "cerebras"),
     ("openrouter", "https://openrouter.ai/api/v1", "openrouter"),
-    ("qwen", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "qwen"),
     ("chatgpt", "https://api.openai.com/v1", "chatgpt"),
 ]
 
