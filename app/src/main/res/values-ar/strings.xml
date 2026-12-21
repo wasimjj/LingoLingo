@@ -894,4 +894,18 @@
         <item quantity="many">تراجعت %1$d مركزًا</item>
         <item quantity="other">تراجعت %1$d مركز</item>
     </plurals>
+    <string name="call_open">اتصال</string>
+    <string name="call_title">مكالمة</string>
+    <string name="call_listening">أستمع… اضغط عندما تنتهي</string>
+    <string name="call_thinking">أفكر…</string>
+    <string name="call_speaking">أتحدث… اضغط للمقاطعة</string>
+    <string name="call_start">قل مرحبًا بالـ%1$s لتبدأ.</string>
+    <string name="call_your_turn">دورك</string>
+    <string name="call_you">أنت: %1$s</string>
+    <string name="call_no_recognizer">تحتاج المكالمات إلى التعرف على الكلام دون اتصال بالـ%1$s في الهاتف (أندرويد 13 أو أحدث). يمكنك الكتابة دائمًا.</string>
+    <string name="call_talk">اضغط لتتحدث</string>
+    <string name="call_stop_talking">انتهيت</string>
+    <string name="call_subtitles_hide">إخفاء الترجمة</string>
+    <string name="call_subtitles_show">إظهار الترجمة</string>
+    <string name="call_end">إنهاء المكالمة</string>
 </resources>

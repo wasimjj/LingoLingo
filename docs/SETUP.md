@@ -37,7 +37,9 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | `multilingo` / `multilingo` / *(required)* | Used by `docker-compose.yml` to create the database |
 | `DATABASE_URL` | SQLite file | SQLAlchemy URL, e.g. `postgresql+psycopg://multilingo:<pw>@127.0.0.1:5432/multilingo` |
 | `REDIS_URL` | none | Shared rate limits and caching. Without it, limits are per-process (fine for one dev server) |
-| `LLM_PROVIDER` | `auto` | `auto` uses Anthropic if a key **and** a model are set, otherwise Ollama. Also `anthropic`, `ollama` or `none` |
+| `LLM_PROVIDER` | `auto` | `auto` uses Anthropic if a key **and** a model are set, else the hosted API if `OPENAI_API_KEY` is set, else Ollama. Also `anthropic`, `openai`, `ollama` or `none` |
+| `OPENAI_BASE_URL` / `OPENAI_API_KEY` | Groq / empty | Any OpenAI-compatible API. Groq's free tier needs no card; the key stays on the server |
+| `OPENAI_MODELS` | `openai/gpt-oss-120b,llama-3.3-70b-versatile,openai/gpt-oss-20b,llama-3.1-8b-instant` | First is used; the next take over when a model is rate limited or withdrawn |
 | `LLM_MODEL_DEFAULT` | empty | Model ID for everyday tutoring (Anthropic). Never hard-coded |
 | `LLM_MODEL_STRONG` | empty | Model ID for complex reasoning and content drafting. Falls back to the default |
 | `LLM_EFFORT` | `low` | Anthropic effort level for tutor turns (`low`, `medium` or `high`) |

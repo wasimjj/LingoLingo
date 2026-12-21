@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     cors_origins: Annotated[list[str], NoDecode] = []
 
     # AI. Model IDs are configuration only; nothing in code names a model.
-    llm_provider: str = "auto"  # auto | anthropic | ollama | none
+    llm_provider: str = "auto"  # auto | anthropic | openai | ollama | none
     llm_model_default: str | None = None
     llm_model_strong: str | None = None
     llm_effort: str = "low"
@@ -31,6 +31,12 @@ class Settings(BaseSettings):
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "llama3.2"
     llm_timeout_seconds: float = 60.0
+    # Any OpenAI-compatible API (Groq by default). OPENAI_MODELS is a comma list: the first is used, the next
+    # ones take over when a model's free allowance runs out.
+    openai_base_url: str = "https://api.groq.com/openai/v1"
+    openai_api_key: SecretStr | None = None
+    openai_models: Annotated[list[str], NoDecode] = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile",
+                                                     "openai/gpt-oss-20b", "llama-3.1-8b-instant"]
     # Only set true for a model you trust for grammar (e.g. a strong hosted model). Otherwise the model's own
     # corrections are shown as unverified suggestions; content-based corrections are always verified.
     llm_trusted_corrections: bool = False
@@ -41,14 +47,15 @@ class Settings(BaseSettings):
 
     content_packs_dir: Path = REPO_ROOT / "content-packs" / "build"
 
-    @field_validator("cors_origins", mode="before")
+    @field_validator("cors_origins", "openai_models", mode="before")
     @classmethod
     def _split_csv(cls, v):
         if isinstance(v, str):
             return [s.strip() for s in v.split(",") if s.strip()]
         return v
 
-    @field_validator("llm_model_default", "llm_model_strong", "redis_url", "anthropic_api_key", mode="before")
+    @field_validator("llm_model_default", "llm_model_strong", "redis_url", "anthropic_api_key", "openai_api_key",
+                     mode="before")
     @classmethod
     def _empty_is_none(cls, v):
         return None if v == "" else v

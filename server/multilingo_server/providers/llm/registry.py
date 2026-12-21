@@ -1,4 +1,4 @@
-"""Chooses the LLM provider from configuration (LLM_PROVIDER=auto|anthropic|ollama|none)."""
+"""Chooses the LLM provider from configuration (LLM_PROVIDER=auto|anthropic|openai|ollama|none)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -7,6 +7,7 @@ from ...config import Settings
 from .anthropic_llm import AnthropicLlm
 from .base import LlmProvider, ProviderStatus
 from .ollama_llm import OllamaLlm
+from .openai_llm import OpenAiLlm
 
 
 @dataclass
@@ -35,6 +36,14 @@ def select_llm(s: Settings) -> LlmSelection:
                             "Anthropic (configured)")
     if choice == "anthropic":
         return LlmSelection(None, f"LLM_PROVIDER=anthropic but {missing}")
+    key = s.openai_api_key.get_secret_value() if s.openai_api_key else ""
+    if choice in ("openai", "auto") and key and s.openai_models:
+        host = s.openai_base_url.split("//")[-1].split("/")[0]
+        return LlmSelection(OpenAiLlm(s.openai_base_url, key, s.openai_models, s.llm_timeout_seconds,
+                                      label="groq" if "groq" in host else "openai"),
+                            f"Hosted models at {host}")
+    if choice == "openai":
+        return LlmSelection(None, "LLM_PROVIDER=openai but " + ("OPENAI_API_KEY is not set" if not key else "OPENAI_MODELS is empty"))
     if choice in ("ollama", "auto"):
         # For Ollama, LLM_MODEL_DEFAULT/STRONG are not Claude IDs; OLLAMA_MODEL names the local model.
         return LlmSelection(OllamaLlm(s.ollama_url, s.ollama_model, None, s.llm_timeout_seconds),

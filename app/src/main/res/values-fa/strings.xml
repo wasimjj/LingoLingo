@@ -774,4 +774,18 @@
         <item quantity="one">%1$d رتبه پایین‌تر</item>
         <item quantity="other">%1$d رتبه پایین‌تر</item>
     </plurals>
+    <string name="call_open">تماس</string>
+    <string name="call_title">تماس</string>
+    <string name="call_listening">گوش می‌دهم… وقتی تمام شد بزن</string>
+    <string name="call_thinking">فکر می‌کنم…</string>
+    <string name="call_speaking">حرف می‌زنم… برای قطع کردن بزن</string>
+    <string name="call_start">برای شروع به %1$s سلام کن.</string>
+    <string name="call_your_turn">نوبت تو</string>
+    <string name="call_you">تو: %1$s</string>
+    <string name="call_no_recognizer">تماس‌ها به تشخیص گفتار آفلاین %1$s در گوشی نیاز دارند (اندروید ۱۳ یا جدیدتر). هنوز می‌توانی بنویسی.</string>
+    <string name="call_talk">برای حرف زدن بزن</string>
+    <string name="call_stop_talking">تمام شد</string>
+    <string name="call_subtitles_hide">پنهان کردن زیرنویس</string>
+    <string name="call_subtitles_show">نمایش زیرنویس</string>
+    <string name="call_end">پایان تماس</string>
 </resources>

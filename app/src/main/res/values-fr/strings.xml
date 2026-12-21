@@ -804,4 +804,18 @@
         <item quantity="many">%1$d places de moins</item>
         <item quantity="other">%1$d places de moins</item>
     </plurals>
+    <string name="call_open">Appeler</string>
+    <string name="call_title">Appel</string>
+    <string name="call_listening">J\'écoute… touche quand tu as fini</string>
+    <string name="call_thinking">Je réfléchis…</string>
+    <string name="call_speaking">Je parle… touche pour m\'interrompre</string>
+    <string name="call_start">Dis bonjour en %1$s pour commencer.</string>
+    <string name="call_your_turn">À toi</string>
+    <string name="call_you">Toi : %1$s</string>
+    <string name="call_no_recognizer">Les appels ont besoin de la reconnaissance vocale hors ligne du téléphone en %1$s (Android 13 ou plus). Tu peux toujours écrire.</string>
+    <string name="call_talk">Touche pour parler</string>
+    <string name="call_stop_talking">J\'ai fini</string>
+    <string name="call_subtitles_hide">Masquer les sous-titres</string>
+    <string name="call_subtitles_show">Afficher les sous-titres</string>
+    <string name="call_end">Raccrocher</string>
 </resources>

@@ -774,4 +774,18 @@
         <item quantity="one">%1$d Platz nach unten</item>
         <item quantity="other">%1$d Plätze nach unten</item>
     </plurals>
+    <string name="call_open">Anrufen</string>
+    <string name="call_title">Anruf</string>
+    <string name="call_listening">Ich höre zu … tippe, wenn du fertig bist</string>
+    <string name="call_thinking">Ich denke nach …</string>
+    <string name="call_speaking">Ich spreche … tippe zum Unterbrechen</string>
+    <string name="call_start">Sag Hallo auf %1$s, um anzufangen.</string>
+    <string name="call_your_turn">Du bist dran</string>
+    <string name="call_you">Du: %1$s</string>
+    <string name="call_no_recognizer">Anrufe brauchen die Offline-Spracherkennung des Telefons für %1$s (Android 13 oder neuer). Schreiben geht weiterhin.</string>
+    <string name="call_talk">Tippen zum Sprechen</string>
+    <string name="call_stop_talking">Ich bin fertig</string>
+    <string name="call_subtitles_hide">Untertitel ausblenden</string>
+    <string name="call_subtitles_show">Untertitel einblenden</string>
+    <string name="call_end">Auflegen</string>
 </resources>

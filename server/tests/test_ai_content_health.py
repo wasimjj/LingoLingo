@@ -106,3 +106,51 @@ def test_content_packs_listing_download_and_etag(client, settings):
     assert client.get("/v1/content/packs/fr-stage01", headers={"If-None-Match": f'"{sha}"'}).status_code == 304
     assert client.get("/v1/content/packs/..%2F..%2Fsecret").status_code == 404
     assert client.get("/v1/content/packs/missing").status_code == 404
+
+
+def _sse(*chunks):
+    return "\n\n".join("data: " + json.dumps(c) for c in chunks) + "\n\ndata: [DONE]\n\n"
+
+
+def test_openai_adapter_falls_back_when_a_model_is_rate_limited():
+    from multilingo_server.providers.llm.openai_llm import OpenAiLlm
+    asked = []
+
+    def handler(request: httpx.Request):
+        assert request.headers["authorization"] == "Bearer gsk-test"
+        if request.url.path.endswith("/models"):
+            return httpx.Response(200, json={"data": [{"id": "big"}, {"id": "small"}]})
+        body = json.loads(request.content)
+        asked.append(body["model"])
+        assert body["messages"][0] == {"role": "system", "content": "sys"}
+        if body["model"] == "big":
+            return httpx.Response(429, json={"error": {"message": "rate limit"}})
+        return httpx.Response(200, text=_sse(
+            {"choices": [{"delta": {"content": "<think>the learner"}}]},
+            {"choices": [{"delta": {"content": " greets</think>Bon"}}]},
+            {"choices": [{"delta": {"content": "jour !"}, "finish_reason": "stop"}],
+             "x_groq": {"usage": {"prompt_tokens": 9, "completion_tokens": 3}}}))
+
+    llm = OpenAiLlm("http://groq/v1", "gsk-test", ["big", "small"], transport=httpx.MockTransport(handler))
+    result = asyncio.run(llm.complete(ChatRequest(system="sys", messages=[ChatMessage("user", "hi")])))
+    assert asked == ["big", "small"]
+    assert result.text == "Bonjour !" and result.model == "small" and result.input_tokens == 9
+    assert asyncio.run(llm.status()).available
+
+    def all_limited(request):
+        return httpx.Response(429) if request.url.path.endswith("/completions") else httpx.Response(401)
+    spent = OpenAiLlm("http://groq/v1", "gsk-test", ["big", "small"], transport=httpx.MockTransport(all_limited))
+    try:
+        asyncio.run(spent.complete(ChatRequest(system="sys", messages=[ChatMessage("user", "hi")])))
+        raise AssertionError("expected LlmError")
+    except LlmError as e:
+        assert e.status == 429
+    st = asyncio.run(spent.status())
+    assert not st.available and "API key" in st.reason
+
+
+def test_openai_provider_is_chosen_by_key():
+    base = dict(_env_file=None, jwt_secret="t" * 40)
+    sel = select_llm(Settings(**base, llm_provider="auto", openai_api_key="gsk-x", openai_models="a, b"))
+    assert sel.provider.name == "groq" and sel.provider._models == ["a", "b"]
+    assert select_llm(Settings(**base, llm_provider="openai")).provider is None

@@ -796,4 +796,18 @@
         <item quantity="one">%1$d درجہ نیچے</item>
         <item quantity="other">%1$d درجے نیچے</item>
     </plurals>
+    <string name="call_open">کال کریں</string>
+    <string name="call_title">کال</string>
+    <string name="call_listening">سن رہا ہوں… بات ختم ہو تو دبائیں</string>
+    <string name="call_thinking">سوچ رہا ہوں…</string>
+    <string name="call_speaking">بول رہا ہوں… روکنے کے لیے دبائیں</string>
+    <string name="call_start">شروع کرنے کے لیے %1$s میں سلام کہیں۔</string>
+    <string name="call_your_turn">آپ کی باری</string>
+    <string name="call_you">آپ: %1$s</string>
+    <string name="call_no_recognizer">کال کے لیے فون میں %1$s کی آف لائن آواز کی پہچان چاہیے (اینڈرائیڈ 13 یا نیا)۔ آپ لکھ کر بات جاری رکھ سکتے ہیں۔</string>
+    <string name="call_talk">بولنے کے لیے دبائیں</string>
+    <string name="call_stop_talking">میں نے بات ختم کر لی</string>
+    <string name="call_subtitles_hide">سب ٹائٹل چھپائیں</string>
+    <string name="call_subtitles_show">سب ٹائٹل دکھائیں</string>
+    <string name="call_end">کال ختم کریں</string>
 </resources>

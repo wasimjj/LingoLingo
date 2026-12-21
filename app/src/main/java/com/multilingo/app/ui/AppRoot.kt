@@ -63,6 +63,7 @@ import com.multilingo.app.ui.scenario.ScenarioListScreen
 import com.multilingo.app.ui.scenario.ScenarioScreen
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.Motion
+import com.multilingo.app.ui.tutor.CallScreen
 import com.multilingo.app.ui.tutor.TutorScreen
 import com.multilingo.app.ui.vocab.VocabScreen
 
@@ -73,6 +74,7 @@ object Routes {
     const val PATH = "path"
     const val PRACTICE = "practice"
     const val TUTOR = "tutor"
+    const val CALL = "tutor/call"
     const val ME = "me"
     const val LEVEL = "level/{n}"
     const val SESSION = "session"
@@ -211,7 +213,8 @@ private fun MainNav(vm: AppViewModel) {
             composable(Routes.VOCAB) { e -> VocabScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back, onVocab = { go(Routes.vocab(it)) }) }
             composable(Routes.PRACTICE) { ScenarioListScreen(vm, onScenario = { go(Routes.scenario(it)) }, startSession = startSession) }
             composable(Routes.SCENARIO) { e -> ScenarioScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back, onVocab = { go(Routes.vocab(it)) }) }
-            composable(Routes.TUTOR) { TutorScreen(vm, onAccount = { go(Routes.PROFILE) }) }
+            composable(Routes.TUTOR) { TutorScreen(vm, onAccount = { go(Routes.PROFILE) }, onCall = { go(Routes.CALL) }) }
+            composable(Routes.CALL) { CallScreen(vm, onEnd = back) }
             composable(Routes.ME) { MeScreen(vm, go) }
             composable(Routes.PROGRESS) { ProgressScreen(vm, onBack = back) }
             composable(Routes.PROFILE) { ProfileScreen(vm, onBack = back) }

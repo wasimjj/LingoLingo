@@ -821,4 +821,18 @@
         <item quantity="one">%1$d place down</item>
         <item quantity="other">%1$d places down</item>
     </plurals>
+    <string name="call_open">Call</string>
+    <string name="call_title">Call</string>
+    <string name="call_listening">Listening… tap when you\'ve finished</string>
+    <string name="call_thinking">Thinking…</string>
+    <string name="call_speaking">Speaking… tap to talk to interrupt</string>
+    <string name="call_start">Say hello in %1$s to start.</string>
+    <string name="call_your_turn">Your turn</string>
+    <string name="call_you">You: %1$s</string>
+    <string name="call_no_recognizer">Calls need the phone\'s offline %1$s speech recognition (Android 13 or later). You can still chat in writing.</string>
+    <string name="call_talk">Tap to talk</string>
+    <string name="call_stop_talking">I\'ve finished</string>
+    <string name="call_subtitles_hide">Hide subtitles</string>
+    <string name="call_subtitles_show">Show subtitles</string>
+    <string name="call_end">End call</string>
 </resources>

@@ -30,7 +30,9 @@ _MODES = {
         "short and add a CORRECTION line for each important mistake. Teach at most two new words per reply (NEW lines)."
     ),
     "immersion": (
-        "IMMERSION MODE. Have a natural conversation in {target}. Do not explain grammar unless asked. Only add a CORRECTION "
+        "IMMERSION MODE. Have a natural conversation in {target}, as a friend would: always address the learner "
+        "informally (tu in French, du in German, tú in Spanish), never formally. Do not explain "
+        "grammar unless asked. Only add a CORRECTION "
         "line when a mistake makes the message hard to understand. If the learner asks what a word means, explain briefly in {explain}."
     ),
     "interview": (
@@ -62,6 +64,8 @@ class TutorContext:
     lesson_items: list[tuple[str, str | None]] = field(default_factory=list)   # (target text, translation)
     grammar_titles: list[str] = field(default_factory=list)
     mistakes: list[tuple[str, str | None]] = field(default_factory=list)
+    spoken: bool = False  # a voice call: the reply is read aloud
+    persona: str | None = None  # the cast member the learner talks to (immersion, interview)
 
 
 def tutor_system_prompt(target: str, native: str, cefr: str, mode: str) -> str:
@@ -76,13 +80,18 @@ def build_tutor_prompt(c: TutorContext) -> str:
         f"You are a warm, patient {c.target} tutor in the MultiLingo app. You are an AI and say so if asked.",
         "Stay on language learning and everyday conversation. Politely decline unrelated or unsafe requests.",
         _MODES[mode].format(target=c.target, explain=c.explain),
+        *([f"Your name in this conversation is {c.persona}. Never give yourself another name."] if c.persona else []),
         FORMAT.format(target=c.target, explain=c.explain),
-        "Keep each message under 80 words.",
+        ("This is a voice call: your message is read aloud. Say one to three short sentences, the way people talk, and end "
+         "with a question that keeps the conversation going. No lists, emoji, symbols or formatting." if c.spoken
+         else "Keep each message under 80 words. Plain text only: no Markdown such as ** or #."),
         # --- session context (changes per learner/lesson) ---
         f"The learner's native language is {c.native}; explanations must be in {c.explain}. Their app is in {c.interface}.",
         f"Their level is about CEFR {c.cefr}. {_LEVEL_STYLE[band]}",
-        f"Speak to them in {c.target}" + (f", switching to {c.explain} only for explanations." if mode == "learning" else "."),
-        "Always respond directly to what the learner just wrote. The lists below are background only: never recite them.",
+        f"Speak to them in {c.target}" + (f", switching to {c.explain} only for explanations. A question about the language, such as one written in "
+                                         f"{c.explain}, is answered in {c.explain}." if mode == "learning" else "."),
+        "Always respond directly to what the learner just wrote, like a real person would: never repeat their sentence back "
+        "to them (fixes go only in CORRECTION lines). The lists below are background only: never recite them.",
     ]
     if c.lesson_title or c.lesson_items:
         items = "; ".join(f"{t} = {tr}" if tr else t for t, tr in c.lesson_items[:20])
@@ -129,6 +138,10 @@ class ParsedReply:
 def parse_reply(raw: str, trusted: bool) -> ParsedReply:
     out = ParsedReply(text="")
     keep: list[str] = []
+    # Hosted models like Markdown; the app shows plain text, calls read it aloud, and "**NEW:**" must still parse.
+    raw = re.sub(r"^\s*[-*]\s+", "", re.sub(r"\*\*|__|^#+\s*", "", raw, flags=re.M), flags=re.M)
+    # Small models sometimes write a marker inside the message ("… demain ? NEW: demain = tomorrow | NEW: …"): own line.
+    raw = re.sub(r"[ \t]*\|?[ \t]*(?=\b(?:CORRECTION|NEW|HINT):)", "\n", raw)
     for line in raw.splitlines():
         if m := _CORR.match(line):
             out.corrections.append({"said": m[1].strip(), "better": m[2].strip(), "why": (m[3] or "").strip() or None,
@@ -139,7 +152,24 @@ def parse_reply(raw: str, trusted: bool) -> ParsedReply:
             out.hint = m[1].strip()
         else:
             keep.append(line)
-    out.text = "\n".join(keep).strip()
+    out.text = re.sub(r"\n{3,}", "\n\n", re.sub(r"[ \t]+\n", "\n", "\n".join(keep))).strip()
+    return out
+
+
+def _bare(text: str) -> str:
+    return " ".join(re.findall(r"[\w'-]+", text.lower()))
+
+
+def new_ai_corrections(ai: list[dict], verified: list[dict]) -> list[dict]:
+    """The model's corrections that teach something the checked ones don't: drops repeats of a checked fix
+    ("le cafe → le café" next to "cafe → café") and capital-letter or punctuation-only fixes."""
+    out = []
+    for c in ai:
+        said = _bare(c["said"])
+        for v in verified:
+            said = re.sub(rf"(?<![\w-]){re.escape(_bare(v['said']))}(?![\w-])", _bare(v["better"]), said)
+        if said != _bare(c["better"]):
+            out.append(c)
     return out
 
 
@@ -157,11 +187,12 @@ def content_corrections(text: str, content: CourseContent | None) -> list[dict]:
         if c.correct and c.kind in ("accents", "typo"):
             return [{"said": text.strip(), "better": cand, "why": c.kind, "source": "content", "verified": True}]
     known: dict[str, set[str]] = {}
+    # Words split at apostrophes too: "aime" is known from "j'aime", so it is not "corrected" to "aimé".
     for cand in candidates:
-        for w in re.findall(r"[\w'’-]+", cand.lower()):
+        for w in re.findall(r"[\w-]+", cand.lower()):
             known.setdefault(strip_diacritics(w), set()).add(w)
     out = []
-    for w in dict.fromkeys(re.findall(r"[\w'’-]+", text.lower())):
+    for w in dict.fromkeys(re.findall(r"[\w-]+", text.lower())):
         forms = known.get(strip_diacritics(w), set())
         if w not in forms and len(forms) == 1:
             right = next(iter(forms))

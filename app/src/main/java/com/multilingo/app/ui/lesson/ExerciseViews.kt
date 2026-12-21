@@ -762,7 +762,7 @@ private fun WordFeedback(vm: AppViewModel, words: List<com.multilingo.app.domain
 private fun micGranted(context: android.content.Context) =
     androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
 
-private fun problemText(p: SpeechProblem) = when (p) {
+internal fun problemText(p: SpeechProblem) = when (p) {
     SpeechProblem.NOTHING_HEARD -> R.string.speak_nothing_heard
     SpeechProblem.NOT_UNDERSTOOD -> R.string.speak_not_understood
     SpeechProblem.NO_LANGUAGE -> R.string.speak_no_language

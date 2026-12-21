@@ -21,7 +21,7 @@ from ..models import Account, AiUsage
 from ..providers.llm.base import ChatMessage, ChatRequest, ChatResult, LlmError, Tier
 from ..providers.llm.registry import describe
 from ..tutor import (MarkerFilter, TutorContext, build_character_prompt, build_tutor_prompt, content_corrections,
-                     parse_reply)
+                     new_ai_corrections, parse_reply)
 
 router = APIRouter(prefix="/v1/ai", tags=["ai"])
 LANG = r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
@@ -45,6 +45,8 @@ class TutorChatIn(BaseModel):
     mistake_ids: list[str] = Field(default_factory=list, max_length=20)
     messages: list[TurnIn] = Field(min_length=1, max_length=40)
     stream: bool = False
+    spoken: bool = False  # voice call: short replies for reading aloud
+    persona: str | None = Field(default=None, max_length=40)  # the cast member's name
 
 
 class ScenarioTurnIn(BaseModel):
@@ -97,7 +99,7 @@ def _tutor_context(body: TutorChatIn, svc: Services):
     content = svc.pack_store.get(body.course_id, explain) if body.course_id else None
     ctx = TutorContext(target=cat.language_name(target), explain=cat.language_name(explain),
                        native=cat.language_name(body.native_lang), interface=cat.language_name(body.ui_lang),
-                       cefr=body.cefr, mode=body.mode)
+                       cefr=body.cefr, mode=body.mode, spoken=body.spoken, persona=body.persona)
     if content:
         if body.lesson_id and (found := content.lesson(body.lesson_id)):
             lv, unit, lesson = found
@@ -123,8 +125,7 @@ async def tutor_chat(body: TutorChatIn, account: Account = Depends(current_accou
 
     def payload(result: ChatResult) -> dict:
         parsed = parse_reply(result.text, trusted)
-        seen = {(c["said"].lower(), c["better"].lower()) for c in verified}
-        ai_only = [c for c in parsed.corrections if (c["said"].lower(), c["better"].lower()) not in seen]
+        ai_only = new_ai_corrections(parsed.corrections, verified)
         return {"reply": parsed.text, "corrections": verified + ai_only, "new_words": parsed.new_words,
                 "source": "ai", "provider": result.provider, "model": result.model,
                 "usage": {"input": result.input_tokens, "cached": result.cached_input_tokens, "output": result.output_tokens},
