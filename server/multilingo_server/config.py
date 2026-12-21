@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     openrouter_api_key: SecretStr | None = None
     openrouter_models: Annotated[list[str], NoDecode] = ["z-ai/glm-5.3:free", "google/gemma-4-31b-it:free",
                                                          "google/gemma-4-26b-a4b-it:free"]
+    # Qwen (Alibaba Cloud Model Studio, international): free trial allowance for new accounts, paid afterwards.
+    qwen_api_key: SecretStr | None = None
+    qwen_models: Annotated[list[str], NoDecode] = ["qwen-plus", "qwen-turbo"]
     # ChatGPT has no free API tier: it needs both a key and CHATGPT_MODELS, so it never spends by accident.
     chatgpt_api_key: SecretStr | None = None
     chatgpt_models: Annotated[list[str], NoDecode] = []
@@ -59,7 +62,7 @@ class Settings(BaseSettings):
     content_packs_dir: Path = REPO_ROOT / "content-packs" / "build"
 
     @field_validator("cors_origins", "openai_models", "gemini_models", "cerebras_models", "openrouter_models",
-                     "chatgpt_models", mode="before")
+                     "qwen_models", "chatgpt_models", mode="before")
     @classmethod
     def _split_csv(cls, v):
         if isinstance(v, str):
@@ -67,7 +70,7 @@ class Settings(BaseSettings):
         return v
 
     @field_validator("llm_model_default", "llm_model_strong", "redis_url", "anthropic_api_key", "openai_api_key",
-                     "gemini_api_key", "cerebras_api_key", "openrouter_api_key", "chatgpt_api_key",
+                     "gemini_api_key", "cerebras_api_key", "openrouter_api_key", "qwen_api_key", "chatgpt_api_key",
                      mode="before")
     @classmethod
     def _empty_is_none(cls, v):
