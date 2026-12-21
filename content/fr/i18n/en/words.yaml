@@ -774,3 +774,4 @@ fr.w.participe-pres: {gloss: ["take part"]}
 fr.w.peins: {gloss: ["paint"]}
 fr.w.jouent: {gloss: ["play", "are playing"]}
 fr.w.agis: {gloss: ["act"]}
+fr.w.interesse: {gloss: ["interests"], note: "Ça m'intéresse = I'm interested in it"}

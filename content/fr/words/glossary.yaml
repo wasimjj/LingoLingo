@@ -776,3 +776,4 @@
 - {id: "fr.w.peins", text: "peins", ipa: "pɛ̃", of: "peindre", review: "draft_ai"}
 - {id: "fr.w.jouent", text: "jouent", ipa: "ʒu", of: "jouer", review: "draft_ai"}
 - {id: "fr.w.agis", text: "agis", ipa: "a.ʒi", of: "agir", review: "draft_ai"}
+- {id: "fr.w.interesse", text: "intéresse", ipa: "ɛ̃.te.ʁɛs", of: "intéresser", review: "draft_ai"}
