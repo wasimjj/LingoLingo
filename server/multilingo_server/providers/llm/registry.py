@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from ...config import Settings
 from .anthropic_llm import AnthropicLlm
 from .base import LlmProvider, ProviderStatus
+from .chain import ChainLlm
 from .ollama_llm import OllamaLlm
 from .openai_llm import OpenAiLlm
 
@@ -25,6 +26,28 @@ def anthropic_ready(s: Settings) -> str | None:
     return None
 
 
+_SERVICES = [  # (label, base url, settings prefix), in the order they are tried after OPENAI_*
+    ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini"),
+    ("cerebras", "https://api.cerebras.ai/v1", "cerebras"),
+    ("openrouter", "https://openrouter.ai/api/v1", "openrouter"),
+    ("chatgpt", "https://api.openai.com/v1", "chatgpt"),
+]
+
+
+def _hosted(s: Settings) -> list[LlmProvider]:
+    """Every OpenAI-compatible service that has a key and models, OPENAI_* (Groq by default) first."""
+    out: list[LlmProvider] = []
+    if s.openai_api_key and s.openai_api_key.get_secret_value() and s.openai_models:
+        host = s.openai_base_url.split("//")[-1].split("/")[0]
+        out.append(OpenAiLlm(s.openai_base_url, s.openai_api_key.get_secret_value(), s.openai_models,
+                             s.llm_timeout_seconds, label="groq" if "groq" in host else "openai"))
+    for label, url, prefix in _SERVICES:
+        key, models = getattr(s, f"{prefix}_api_key"), getattr(s, f"{prefix}_models")
+        if key and key.get_secret_value() and models:
+            out.append(OpenAiLlm(url, key.get_secret_value(), models, s.llm_timeout_seconds, label=label))
+    return out
+
+
 def select_llm(s: Settings) -> LlmSelection:
     choice = s.llm_provider.lower()
     if choice == "none":
@@ -37,11 +60,10 @@ def select_llm(s: Settings) -> LlmSelection:
     if choice == "anthropic":
         return LlmSelection(None, f"LLM_PROVIDER=anthropic but {missing}")
     key = s.openai_api_key.get_secret_value() if s.openai_api_key else ""
-    if choice in ("openai", "auto") and key and s.openai_models:
-        host = s.openai_base_url.split("//")[-1].split("/")[0]
-        return LlmSelection(OpenAiLlm(s.openai_base_url, key, s.openai_models, s.llm_timeout_seconds,
-                                      label="groq" if "groq" in host else "openai"),
-                            f"Hosted models at {host}")
+    hosted = _hosted(s)
+    if choice in ("openai", "auto") and hosted:
+        names = ", ".join(p.name for p in hosted)
+        return LlmSelection(hosted[0] if len(hosted) == 1 else ChainLlm(hosted), f"Hosted models: {names}")
     if choice == "openai":
         return LlmSelection(None, "LLM_PROVIDER=openai but " + ("OPENAI_API_KEY is not set" if not key else "OPENAI_MODELS is empty"))
     if choice in ("ollama", "auto"):

@@ -154,3 +154,25 @@ def test_openai_provider_is_chosen_by_key():
     sel = select_llm(Settings(**base, llm_provider="auto", openai_api_key="gsk-x", openai_models="a, b"))
     assert sel.provider.name == "groq" and sel.provider._models == ["a", "b"]
     assert select_llm(Settings(**base, llm_provider="openai")).provider is None
+
+
+def test_hosted_services_chain_in_order_and_skip_a_dead_one():
+    from multilingo_server.providers.llm.chain import ChainLlm
+    base = dict(_env_file=None, jwt_secret="t" * 40, llm_provider="auto")
+    sel = select_llm(Settings(**base, openai_api_key="gsk-x", gemini_api_key="g-x", chatgpt_api_key="sk-x"))
+    assert isinstance(sel.provider, ChainLlm) and sel.provider.name == "groq+gemini"  # ChatGPT needs CHATGPT_MODELS
+    only = select_llm(Settings(**base, gemini_api_key="g-x"))
+    assert only.provider.name == "gemini" and only.provider._models[0] == "gemini-flash-latest"
+
+    def groq(request):  # every Groq model spent, and the key rejected on the next call
+        return httpx.Response(429)
+
+    def gemini(request):
+        assert request.headers["authorization"] == "Bearer g-x"
+        return httpx.Response(200, text=_sse({"choices": [{"delta": {"content": "Salut"}, "finish_reason": "stop"}]}))
+
+    from multilingo_server.providers.llm.openai_llm import OpenAiLlm
+    chain = ChainLlm([OpenAiLlm("http://groq/v1", "gsk-x", ["a"], transport=httpx.MockTransport(groq), label="groq"),
+                      OpenAiLlm("http://gem/v1", "g-x", ["b"], transport=httpx.MockTransport(gemini), label="gemini")])
+    result = asyncio.run(chain.complete(ChatRequest(system="s", messages=[ChatMessage("user", "hi")])))
+    assert result.text == "Salut" and result.provider == "gemini"

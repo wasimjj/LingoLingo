@@ -43,7 +43,7 @@ class OpenAiLlm(LlmProvider):
             return ProviderStatus(self.name, False, models, "AI provider rejected the API key")
         if r.status_code != 200:
             return ProviderStatus(self.name, False, models, f"AI provider answered {r.status_code}")
-        offered = {m.get("id") for m in r.json().get("data", [])}
+        offered = {m.get("id", "").removeprefix("models/") for m in r.json().get("data", [])}  # Gemini prefixes ids
         missing = [m for m in self._models if m not in offered]
         if len(missing) == len(self._models):
             return ProviderStatus(self.name, False, models, f"none of the models are offered: {', '.join(missing)}")
