@@ -709,6 +709,11 @@
     <string name="account_sync_now">Sincronizar ahora</string>
     <string name="account_sign_out">Cerrar sesión</string>
     <string name="account_signed_out">Sesión cerrada. Tu progreso se queda en este dispositivo.</string>
+    <string name="account_delete">Eliminar cuenta</string>
+    <string name="account_delete_title">¿Eliminar tu cuenta?</string>
+    <string name="account_delete_body">Tu cuenta y todo lo que el servidor guarda de ella se eliminan para siempre: correo, perfiles, progreso sincronizado y clasificación. Tu progreso en este teléfono se conserva.</string>
+    <string name="account_delete_confirm">Eliminar para siempre</string>
+    <string name="account_deleted">Cuenta eliminada. Tu progreso sigue en este dispositivo.</string>
     <string name="account_synced">Progreso sincronizado.</string>
     <string name="account_email">Correo electrónico</string>
     <string name="account_password">Contraseña</string>
@@ -779,7 +784,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">¡Logro desbloqueado!</string>
     <string name="unlock_item">Nuevo objeto desbloqueado</string>
-    <string name="unlock_boost">Impulso de XP desbloqueado</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="unlock_running">En marcha</string>
     <string name="ach_new">Nuevo</string>
     <string name="board_title">Clasificación semanal</string>

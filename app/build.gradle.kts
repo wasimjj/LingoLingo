@@ -1,17 +1,32 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Play Store signing: keystore.properties (never committed) names the upload key. See docs/RELEASE.md.
+val signing = rootProject.file("keystore.properties").takeIf { it.exists() }
+    ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
+
 android {
     namespace = "com.multilingo.app"
-    compileSdk = 35
+    compileSdk = 36
+
+    signingConfigs {
+        if (signing != null) create("upload") {
+            storeFile = rootProject.file(signing.getProperty("storeFile"))
+            storePassword = signing.getProperty("storePassword")
+            keyAlias = signing.getProperty("keyAlias")
+            keyPassword = signing.getProperty("keyPassword")
+        }
+    }
 
     defaultConfig {
         applicationId = "com.multilingo.app"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.1.0"
         // Release builds ship with online features switched off until a production URL exists.
@@ -33,10 +48,14 @@ android {
         }
         release {
             if (project.hasProperty("qaApp")) applicationIdSuffix = ".qa" // the same build, testable without touching the real app's data
+            // -PapiBaseUrl=https://<ip-with-dashes>.sslip.io turns online features on (deploy/deploy.sh prints it).
+            val url = (project.findProperty("apiBaseUrl") as String?) ?: ""
+            buildConfigField("String", "API_BASE_URL", "\"$url\"")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Signed with the debug key so `assembleRelease` produces an installable APK locally.
-            signingConfig = signingConfigs.getByName("debug")
+            // The upload key when keystore.properties exists; otherwise the debug key, so `assembleRelease` still
+            // produces an installable APK locally.
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {

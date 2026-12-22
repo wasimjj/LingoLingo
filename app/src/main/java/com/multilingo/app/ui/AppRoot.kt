@@ -142,7 +142,7 @@ private fun MainNav(vm: AppViewModel) {
 
     WordSheet(vm)
     vm.unlocks.firstOrNull()?.let { u -> key(u, vm.unlocks.size) {
-        UnlockDialog(u, vm::unlockSeen, (u as? Unlock.Theme)?.let { t -> { vm.unlockSeen(); vm.startBonus(t.level, startSession) } })
+        UnlockDialog(u, vm::unlockSeen, (u as? Unlock.Theme)?.let { t -> { vm.unlockSeen(); vm.startBonus(t.level, startSession) } }, vm::cue)
     } }
     val rail = showBar && com.multilingo.app.ui.components.shortScreen()
     Scaffold(bottomBar = {

@@ -684,6 +684,11 @@
     <string name="account_sync_now">همگام‌سازی کنید</string>
     <string name="account_sign_out">خروج</string>
     <string name="account_signed_out">خارج شدید. پیشرفت شما روی همین دستگاه می‌ماند.</string>
+    <string name="account_delete">حذف حساب</string>
+    <string name="account_delete_title">حساب خود را حذف می‌کنید؟</string>
+    <string name="account_delete_body">حساب شما و هر آنچه سرور برای آن نگه می‌دارد برای همیشه حذف می‌شود: ایمیل، نمایه‌ها، پیشرفت همگام‌شده و جدول رده‌بندی. پیشرفت شما روی این گوشی می‌ماند.</string>
+    <string name="account_delete_confirm">حذف برای همیشه</string>
+    <string name="account_deleted">حساب حذف شد. پیشرفت شما روی این دستگاه می‌ماند.</string>
     <string name="account_synced">پیشرفت همگام شد.</string>
     <string name="account_email">ایمیل</string>
     <string name="account_password">رمز عبور</string>
@@ -751,7 +756,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">دستاورد باز شد!</string>
     <string name="unlock_item">مورد تازه باز شد</string>
-    <string name="unlock_boost">تقویت XP باز شد</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="unlock_running">در حال اجرا</string>
     <string name="ach_new">تازه</string>
     <string name="board_title">رده‌بندی هفته</string>

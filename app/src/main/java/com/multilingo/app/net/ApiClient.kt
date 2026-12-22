@@ -78,6 +78,10 @@ class ApiClient(
         call("POST", "/v1/auth/logout", JSONObject().put("refresh_token", s.refreshToken)) // best effort
     }
 
+    /** Deletes the account and everything the server keeps for it (server api/auth.py `DELETE /v1/me`); the session ends. */
+    suspend fun deleteAccount(): ApiResult<JSONObject> =
+        authed("DELETE", "/v1/me").also { if (it is ApiResult.Ok) setSession(null) }
+
     suspend fun getProgress(): ApiResult<Snapshot> {
         val pid = session?.profileId ?: return ApiResult.Failure(401, UiText.res(R.string.net_not_signed_in))
         return authed("GET", "/v1/profiles/$pid/progress").map(::snapshot)

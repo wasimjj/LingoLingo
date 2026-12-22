@@ -68,3 +68,8 @@ kokoro_env/
 
 # Local QA evidence (screenshots, exported test data)
 qa-evidence/
+
+# Play Store upload key and its passwords
+keystore.properties
+*.jks
+*.keystore
