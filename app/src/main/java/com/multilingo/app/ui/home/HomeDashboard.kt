@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -122,10 +123,12 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     }
 
     val reveal = rememberListReveal()
+    var boostSheet by remember { mutableStateOf(false) }
+    if (boostSheet) BoostSheet(vm) { boostSheet = false }
     Box(Modifier.fillMaxSize()) {
-    LazyScreen(greeting, onBack = null, state = list, gap = Spacing.m, actions = { SparksChip(vm.sparks, onClick = { go(Routes.SPARKS) }) }, bottom = {
+    LazyScreen(greeting, onBack = null, state = list, gap = Spacing.m, actions = { Row(verticalAlignment = Alignment.CenterVertically) { BoostBadge(vm, onClick = { boostSheet = true }); SparksChip(vm.sparks, onClick = { go(Routes.SPARKS) }) } }, bottom = {
         if (position != null && next != null) {
-            val worth = (position.lesson?.let { vm.lessonXpAtLeast(it, position.levelNumber) } ?: Xp.LEVEL_TEST) * vm.boostState().multiplier
+            val worth = (position.lesson?.let { vm.lessonXpAtLeast(it, position.levelNumber) } ?: Xp.LEVEL_TEST) * vm.boostState(ticking(vm)).multiplier // ticks only this button, so it drops back when the boost ends
             SoftButton(stringResource(if (next.lessonTitle != null) R.string.home_start_lesson_xp else R.string.home_take_test_xp, worth), next.start, Modifier.fillMaxWidth())
         }
     }) {

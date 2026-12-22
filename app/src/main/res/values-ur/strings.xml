@@ -778,7 +778,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">کامیابی کھل گئی!</string>
     <string name="unlock_item">نئی چیز کھل گئی</string>
-    <string name="unlock_boost">‏XP بوسٹ کھل گیا</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="unlock_running">ابھی جاری ہے</string>
     <string name="ach_new">نیا</string>
     <string name="board_title">ہفتہ وار لیڈر بورڈ</string>

@@ -29,15 +29,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.multilingo.app.R
+import com.multilingo.app.audio.Cue
+import com.multilingo.app.ui.components.BoostTile
 import com.multilingo.app.domain.Achievements
 import com.multilingo.app.domain.Sparks
 import com.multilingo.app.domain.StreakCalculator
+import com.multilingo.app.ui.components.BoostAmber
 import com.multilingo.app.ui.components.Reveal
 import com.multilingo.app.ui.components.RevealStage
 import com.multilingo.app.ui.components.RevealState
 import com.multilingo.app.ui.components.RevealTile
 import com.multilingo.app.ui.components.rememberReveal
-import com.multilingo.app.ui.home.source
 import com.multilingo.app.ui.me.AchievementBadge
 import com.multilingo.app.ui.me.achievementText
 import com.multilingo.app.ui.me.tierColors
@@ -63,26 +65,28 @@ sealed interface Unlock {
     data class Freeze(val have: Int) : Unlock
 }
 
-private val BOOST = listOf(Color(0xFFFFB547), Color(0xFFC96A0A))
 private val THEME = listOf(Color(0xFFA993EE), Color(0xFF6A52B8))
 private val FREEZE = listOf(Color(0xFF8CC6F2), Color(0xFF2F74B5))
 
 private val Unlock.tint: Color get() = when (this) {
     is Unlock.Badge -> tierColors(Achievements.byId(id)?.tier).first()
-    is Unlock.Booster -> BOOST.first()
+    is Unlock.Booster -> BoostAmber
     is Unlock.Theme -> THEME.first()
     is Unlock.Freeze -> FREEZE.first()
 }
 
-/** The reveal with its text: what kind of thing, its name, what it does or how it was earned, and the reward that came with it. */
+/**
+ * The reveal with its text: what kind of thing, its name, what it does or how it was earned, and the reward that came with it.
+ * A boost speaks through its animation: the multiplier, how long, and whether it runs now; [onCue] plays its sounds.
+ */
 @Composable
-fun UnlockStage(u: Unlock, state: RevealState) {
+fun UnlockStage(u: Unlock, state: RevealState, onCue: (Cue) -> Unit = {}) {
     val c = LocalSoft.current
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         RevealStage(state, u.tint) { open ->
             when (u) {
                 is Unlock.Badge -> AchievementBadge(u.id, open, size = 132.dp)
-                is Unlock.Booster -> RevealTile(painterResource(R.drawable.ic_bolt), BOOST, open, mark = "${u.mult}×")
+                is Unlock.Booster -> BoostTile(state, u.mult, u.waits, onCue = onCue)
                 is Unlock.Theme -> RevealTile(painterResource(R.drawable.ic_book), THEME, open, mark = u.level.toString())
                 is Unlock.Freeze -> RevealTile(painterResource(R.drawable.ic_snowflake), FREEZE, open)
             }
@@ -91,11 +95,11 @@ fun UnlockStage(u: Unlock, state: RevealState) {
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             val (name, about) = when (u) {
                 is Unlock.Badge -> achievementText(u.id)
-                is Unlock.Booster -> stringResource(R.string.offer_title, u.mult, u.minutes) to stringResource(source(u.source))
+                is Unlock.Booster -> stringResource(R.string.offer_title, u.mult, u.minutes) to null
                 is Unlock.Theme -> stringResource(R.string.shop_theme, u.level, u.title) to stringResource(R.string.shop_theme_body)
                 is Unlock.Freeze -> stringResource(R.string.shop_freeze) to stringResource(R.string.shop_freeze_body, u.have, StreakCalculator.MAX_FREEZES)
             }
-            Text(stringResource(when (u) { is Unlock.Badge -> R.string.unlock_achievement; is Unlock.Booster -> R.string.unlock_boost; else -> R.string.unlock_item }),
+            if (u !is Unlock.Booster) Text(stringResource(if (u is Unlock.Badge) R.string.unlock_achievement else R.string.unlock_item),
                 style = SoftType.label, color = c.accent, textAlign = TextAlign.Center)
             Text(name, Modifier.semantics { heading() }, style = SoftType.title, color = c.text, textAlign = TextAlign.Center)
             about?.let { Text(it, style = SoftType.body, color = c.muted, textAlign = TextAlign.Center) }
@@ -110,13 +114,13 @@ fun UnlockStage(u: Unlock, state: RevealState) {
 
 /** An unlock outside the reward pages (a conversation, the shop, a claimed offer): over the dimmed screen. The buttons work at once; a tap elsewhere skips ahead. */
 @Composable
-fun UnlockDialog(u: Unlock, onDone: () -> Unit, onStart: (() -> Unit)? = null) = Dialog(onDone, DialogProperties(usePlatformDefaultWidth = false)) {
+fun UnlockDialog(u: Unlock, onDone: () -> Unit, onStart: (() -> Unit)? = null, onCue: (Cue) -> Unit = {}) = Dialog(onDone, DialogProperties(usePlatformDefaultWidth = false)) {
     val state = rememberReveal(u.reveal, u)
     val scope = rememberCoroutineScope()
     Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { scope.launch { state.skip() } }.safeDrawingPadding().padding(Spacing.xl),
         contentAlignment = Alignment.Center) {
         SoftCard(Modifier.widthIn(max = 380.dp).verticalScroll(rememberScrollState()), padding = Spacing.xl) {
-            UnlockStage(u, state)
+            UnlockStage(u, state, onCue)
             SoftButton(stringResource(R.string.action_continue), onDone, Modifier.fillMaxWidth())
             onStart?.let { QuietButton(stringResource(R.string.bonus_start_short), it, Modifier.fillMaxWidth()) }
         }

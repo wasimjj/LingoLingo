@@ -7,6 +7,8 @@ import com.multilingo.app.ui.components.Buzz
 import com.multilingo.app.ui.components.Pulse
 import com.multilingo.app.ui.components.Reveal
 import com.multilingo.app.ui.components.amplitudes
+import com.multilingo.app.ui.components.multiplierPop
+import com.multilingo.app.ui.components.shownMultiplier
 import com.multilingo.app.ui.components.timings
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -51,5 +53,23 @@ class UnlockMotionTest {
         assertEquals(IN_PROGRESS, Achievements.state(a, LearnerStats(lessonsCompleted = 3), emptySet(), emptyList()))
         assertEquals(NEW, Achievements.state(a, LearnerStats(lessonsCompleted = 10), setOf(a.id), listOf(a.id)))
         assertEquals(UNLOCKED, Achievements.state(a, LearnerStats(lessonsCompleted = 10), setOf(a.id), emptyList()))
+    }
+
+    @Test fun theBoostSquashesWhileGatheringStretchesOnReleaseAndSettlesRound() {
+        val r = Reveal.BOOST
+        assertTrue("wide and low before it opens", r.at(.38f).squash < -.05f)
+        assertTrue("tall as it bursts open", (40..58).maxOf { r.at(it / 100f).squash } > .03f)
+        assertEquals(0f, r.at(1f).squash, .001f)
+        Reveal.entries.filter { it != Reveal.BOOST }.forEach { k -> (0..100).forEach { assertEquals(0f, k.at(it / 100f).squash, 0f) } }
+    }
+
+    @Test fun theMultiplierCountsUpOneStepAtATimeWithAPopAndEndsStill() {
+        val seen = (0..100).map { shownMultiplier(it / 100f, 3) }
+        assertEquals(listOf(1, 2, 3), seen.distinct())
+        assertEquals(seen, seen.sorted())
+        assertEquals(3, shownMultiplier(1f, 3))
+        assertTrue("overshoots on a step", (600..900).maxOf { multiplierPop(it / 1000f, 3) } > 1.3f)
+        assertEquals(1f, multiplierPop(1f, 3), 0f)
+        assertEquals(1, shownMultiplier(1f, 1)); assertEquals(1f, multiplierPop(.7f, 1), 0f)
     }
 }

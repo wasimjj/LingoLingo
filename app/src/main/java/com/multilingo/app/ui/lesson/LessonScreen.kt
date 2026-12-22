@@ -79,6 +79,7 @@ import com.multilingo.app.ui.soft.WholeWords
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
+import com.multilingo.app.ui.home.BoostBadge
 import com.multilingo.app.domain.UserAnswer
 import com.multilingo.app.domain.StepStatus
 import com.multilingo.app.ui.Activity
@@ -128,6 +129,7 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                     PartSegments(act.parts, vm.progress.openParts[act.lessonId to act.parts].orEmpty() - act.part.index, act.part.index, session.progress,
                         stringResource(R.string.part_of, act.part.index + 1, act.parts), Modifier.weight(1f))
                 } else SoftProgress(session.progress, Modifier.weight(1f))
+                BoostBadge(vm, Modifier.padding(start = Spacing.s))
             }
         }
         // A bonus run is timed; the run ends with the answers given when the time is up.

@@ -75,16 +75,25 @@ enum class Reveal(val ms: Int, private val turns: Boolean, private val peak: Flo
             t < .58f -> .88f + (peak - .88f) * turn
             else -> 1 + (peak - 1) * exp(-damping * rest) * cos(rest * 3 * PI.toFloat()) * (1 - rest)
         }
+        // What swells instead of turning squashes while it gathers (wide and low), stretches as it releases, then wobbles still.
+        val squash = when {
+            turns || t < .18f -> 0f
+            t < .40f -> -.10f * smooth(part(.18f, .40f))
+            t < .58f -> -.10f * (1 - turn) + .16f * sin(PI.toFloat() * turn)
+            else -> -.07f * exp(-damping * rest) * sin(rest * 3 * PI.toFloat()) * (1 - rest)
+        }
         return Pose(scale, if (!turns) 0f else if (turn < .5f) 180 * turn else 180 * turn - 180, turn >= .5f,
-            burst = part(.50f, .85f), shine = part(.62f, .92f), text = smooth(part(.64f, .82f)), dim = smooth(part(0f, .2f)) * (1 - smooth(part(.55f, .8f))))
+            burst = part(.50f, .85f), shine = part(.62f, .92f), text = smooth(part(.64f, .82f)), dim = smooth(part(0f, .2f)) * (1 - smooth(part(.55f, .8f))), squash = squash)
     }
 }
 
 /** [open]: the object shows its unlocked side. [burst], [shine]: 0..1 while the ring with its sparks, and the light band, pass. [dim]: how dark the surroundings are. */
-class Pose(val scale: Float, val rotationY: Float, val open: Boolean, val burst: Float, val shine: Float, val text: Float, val dim: Float)
+class Pose(val scale: Float, val rotationY: Float, val open: Boolean, val burst: Float, val shine: Float, val text: Float, val dim: Float, val squash: Float = 0f)
 
 @Stable
-class RevealState internal constructor(val kind: Reveal, internal val t: Animatable<Float, *>) {
+class RevealState internal constructor(val kind: Reveal, internal val t: Animatable<Float, *>, /** It plays now (not already seen, not still): only then sounds go with it. */ val fresh: Boolean = false) {
+    /** 0..1 through the reveal; read it in snapshotFlow or while drawing. */
+    val progress: Float get() = t.value
     /** Read it while drawing (graphicsLayer, drawBehind), so a frame of the animation recomposes nothing. */
     val pose: Pose get() = kind.at(t.value)
     val open by derivedStateOf { pose.open }
@@ -105,7 +114,7 @@ fun rememberReveal(kind: Reveal, key: Any?, go: Boolean = true): RevealState {
     val haptics = rememberHaptics()
     var played by rememberSaveable(key) { mutableStateOf(false) }
     val fresh = remember(key) { !played }
-    val state = remember(key) { RevealState(kind, Animatable(if (still || !fresh) 1f else 0f)) }
+    val state = remember(key) { RevealState(kind, Animatable(if (still || !fresh) 1f else 0f), fresh && !still) }
     LaunchedEffect(key, go) {
         if (!go || !fresh || played) return@LaunchedEffect
         played = true
@@ -135,7 +144,7 @@ fun RevealStage(state: RevealState, tint: Color, modifier: Modifier = Modifier, 
     }, contentAlignment = Alignment.Center) {
         Box(Modifier.size(size).graphicsLayer {
             val p = state.pose
-            scaleX = p.scale; scaleY = p.scale; rotationY = p.rotationY; cameraDistance = 14 * density
+            scaleX = p.scale * (1 - p.squash); scaleY = p.scale * (1 + p.squash); rotationY = p.rotationY; cameraDistance = 14 * density
         }.drawWithContent {
             drawContent()
             val s = state.pose.shine

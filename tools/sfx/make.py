@@ -46,6 +46,29 @@ def whoosh(length, lo=300, hi=3000):
     return out * env
 
 
+def zap(length, hi=3200, lo=500, seed=3):
+    """An electric crackle: a falling buzzy tone chopped into tiny bursts, with a little static. Bright, short, never harsh."""
+    n = int(RATE * length)
+    t = np.arange(n) / RATE
+    freq = np.geomspace(hi, lo, n)
+    phase = 2 * np.pi * np.cumsum(freq) / RATE
+    tone = np.tanh(2.5 * np.sin(phase)) * .6 + .4 * np.sin(2 * phase)
+    rng = np.random.default_rng(seed)
+    chop = (rng.random(n // 220 + 1) > .35).repeat(220)[:n]  # 5 ms crackle bursts
+    static = rng.standard_normal(n) * .25
+    env = np.exp(-t * 9 / length) * np.minimum(1, t / .002)
+    return (tone * (.55 + .45 * chop) + static * chop) * env
+
+
+def rise(length, lo=180, hi=900):
+    """A charge building up: a tone gliding upwards and getting louder, with a soft shimmer."""
+    n = int(RATE * length)
+    t = np.arange(n) / RATE
+    phase = 2 * np.pi * np.cumsum(np.geomspace(lo, hi, n)) / RATE
+    y = np.sin(phase) + .3 * np.sin(2 * phase) + .12 * np.sin(3 * phase)
+    return y * (t / length) ** 1.6 * np.minimum(1, (length - t) / .015 + 0)
+
+
 def mix(parts, length, peak):
     y = np.zeros(int(RATE * length))
     for start, sound, gain in parts:
@@ -80,6 +103,16 @@ SOUNDS = {
     "sfx_level": mix([(s, mallet(f, tau, 1, 2.3), g) for s, f, tau, g in
                       [(0, G4, .15, .7), (.13, C5, .15, .75), (.26, E5, .15, .8),
                        (.42, C5, .9, .6), (.42, E5, .9, .55), (.42, G5, .9, .55), (.44, C6, .8, .6), (.46, E6, .6, .3)]], 2.3, .5),
+    # Booster on: a charge builds, the bolt strikes, a bright chord rings out. Synced with the reveal's release.
+    "sfx_boost_on": mix([(0, rise(.42), .45), (.40, zap(.22), .55), (.40, whoosh(.35, 800, 6000), .25)]
+                        + [(.42 + d, mallet(f, .55, 1.2, 1.2), g) for d, f, g in ((0, C6, .7), (.02, E6, .55), (.04, G6, .5), (.06, C7, .35))], 1.6, .55),
+    # Booster saved for later: two soft notes and a small sparkle, calmer than "on".
+    "sfx_boost_saved": mix([(0, mallet(G5, .25, .8, .9), .7), (.1, mallet(C6, .35, .9, .9), .8), (.16, zap(.1, 4000, 1500, 5), .18)], 1.0, .42),
+    # Multiplier up: three quick notes climbing, then a short crackle.
+    "sfx_boost_up": mix([(0, mallet(E6, .08, 1, .4), .6), (.06, mallet(G6, .08, 1, .4), .7), (.12, mallet(C7, .2, 1, .6), .8),
+                         (.14, zap(.16, 4200, 1200, 9), .35)], .75, .5),
+    # Booster over: two gentle notes falling and the energy fading out. Never a buzzer.
+    "sfx_boost_end": mix([(0, mallet(G5, .3, .6, 1.0), .7), (.14, mallet(C5, .45, .5, 1.0), .6), (0, zap(.5, 1600, 300, 11), .08)], 1.1, .34),
 }
 
 if __name__ == "__main__":

@@ -756,7 +756,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">دستاورد باز شد!</string>
     <string name="unlock_item">مورد تازه باز شد</string>
-    <string name="unlock_boost">تقویت XP باز شد</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="unlock_running">در حال اجرا</string>
     <string name="ach_new">تازه</string>
     <string name="board_title">رده‌بندی هفته</string>

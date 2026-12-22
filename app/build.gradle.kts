@@ -12,7 +12,7 @@ val signing = rootProject.file("keystore.properties").takeIf { it.exists() }
 
 android {
     namespace = "com.multilingo.app"
-    compileSdk = 35
+    compileSdk = 36
 
     signingConfigs {
         if (signing != null) create("upload") {
@@ -26,7 +26,7 @@ android {
     defaultConfig {
         applicationId = "com.multilingo.app"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.1.0"
         // Release builds ship with online features switched off until a production URL exists.

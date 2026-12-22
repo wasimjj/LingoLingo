@@ -784,7 +784,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">Succès débloqué !</string>
     <string name="unlock_item">Nouvel objet débloqué</string>
-    <string name="unlock_boost">Bonus d\'XP débloqué</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="unlock_running">En cours</string>
     <string name="ach_new">Nouveau</string>
     <string name="board_title">Classement de la semaine</string>

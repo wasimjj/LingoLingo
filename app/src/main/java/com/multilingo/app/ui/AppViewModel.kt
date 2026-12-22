@@ -514,6 +514,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
     private var offersTick by mutableIntStateOf(0)
     fun pendingOffer(now: Long = System.currentTimeMillis()): Offer? = offersTick.let { Offers.pending(c.profiles.offers(), now) }
+    /** QA menu only: a real boost that starts now, to watch it arrive, run and end. */
+    fun qaBoost(mult: Int, minutes: Int) {
+        val now = steadyNow(save = true)
+        val key = "qa|$now"
+        if (c.repo.addBoost(key, mult, minutes, "offer", now)) { refresh(); unlocks += boosters(listOf(key), Boosts.at(c.repo.boosts(), now).waiting.any { it.boost.id == key }) }
+    }
     /** The boost starts now, the moment it is claimed. */
     fun claimOffer() {
         val o = pendingOffer() ?: return

@@ -756,7 +756,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">Erfolg freigeschaltet!</string>
     <string name="unlock_item">Neues Element freigeschaltet</string>
-    <string name="unlock_boost">XP-Boost freigeschaltet</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="unlock_running">Läuft jetzt</string>
     <string name="ach_new">Neu</string>
     <string name="board_title">Wochenrangliste</string>

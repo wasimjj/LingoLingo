@@ -25,12 +25,11 @@ keyPassword=…
 ```
 If the upload key is lost, Google can reset it, but that takes days.
 
-## 3. Target Android version (before the first upload)
-The app targets API 35 (`targetSdk` in `app/build.gradle.kts`). Google Play raises the required target every year.
-Check the current rule in the Play Console; it is probably API 36 (Android 16) for new apps from late 2026.
-- Install SDK Platform 36 in Android Studio's SDK Manager. This download needs the owner's OK.
-- Raise `compileSdk` and `targetSdk` to 36. The Gradle plugin may also need updating.
-- Run the unit tests, then a phone pass: back gestures, edge-to-edge screens, notifications.
+## 3. Target Android version (done 2026-12-22)
+The app targets API 36 (Android 16), which Google Play requires for new apps and updates from 31 August 2026.
+`compileSdk` and `targetSdk` are 36 in `app/build.gradle.kts`; AGP 8.10 supports it. The app already draws edge to edge,
+locks no orientation and uses no old `onBackPressed`, so the Android 16 changes needed no code. Unit tests and a phone pass
+(Home, lessons, rewards) were green. Check the Play Console's rule again before each upload: it rises every year.
 
 ## 4. Build the bundle
 ```

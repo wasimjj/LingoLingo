@@ -136,7 +136,7 @@ fun QaMenu(vm: AppViewModel, onBack: () -> Unit, startSession: (Boolean) -> Unit
     }
 }
 
-/** Every reward animation on demand, with sample data. Nothing is saved: no XP, Sparks, boost or achievement changes. */
+/** Every reward animation on demand, with sample data. Nothing is saved (no XP, Sparks, boost or achievement changes), except "Run a 1-min boost", which starts a real one. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Previews(vm: AppViewModel, open: (String) -> Unit) {
@@ -150,6 +150,7 @@ private fun Previews(vm: AppViewModel, open: (String) -> Unit) {
         chip("Gold achievement") { show(Unlock.Badge("level_5")) }
         chip("Booster") { show(Unlock.Booster(3, 120, "goal", false)) }
         chip("Booster, waiting") { show(Unlock.Booster(2, 30, "offer", true)) }
+        chip("Run a 1-min boost") { vm.qaBoost(3, 1) }
         chip("Item: theme") { show(Unlock.Theme(1, "Sample")) }
         chip("Item: freeze") { show(Unlock.Freeze(1)) }
         listOf("Sample leaderboard", "Level up", "All rewards", "Rank up", "Rank down").forEach { p -> chip(p) { open(p) } }
