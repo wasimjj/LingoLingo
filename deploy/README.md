@@ -41,7 +41,18 @@ sudo docker compose restart api
 
 To change an AI key, edit `multilingo/.env` on the VM, then run `sudo docker compose up -d`.
 
+## Backups
+
+Every day at 03:17 the VM saves the database to `multilingo/backups/db-<date>.sql.gz` and keeps the last 14.
+These copies stay on the same VM, so copy one to the PC from time to time:
+`scp -i ~/.ssh/oracle-multilingo.key ubuntu@<ip>:multilingo/backups/db-*.sql.gz .`
+
+To restore a backup:
+```
+gunzip -c backups/db-<date>.sql.gz | sudo docker compose exec -T db psql -U multilingo multilingo
+```
+
 ## Not done yet
 
-- Database backups: Postgres lives in the `pgdata` volume on the VM's disk.
 - Monitoring.
+- Copying backups off the VM automatically.

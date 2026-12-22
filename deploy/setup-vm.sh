@@ -25,5 +25,11 @@ fi
 
 chmod 600 .env
 sudo docker compose up -d --build
+
+# Daily database backup at 03:17, the last 14 kept in ~/multilingo/backups (cron runs as root).
+mkdir -p backups
+DIR=$(pwd)
+echo "17 3 * * * root cd $DIR && docker compose exec -T db pg_dump -U multilingo multilingo | gzip > backups/db-\$(date +\%F).sql.gz && ls -1t backups/db-*.sql.gz | tail -n +15 | xargs -r rm" \
+  | sudo tee /etc/cron.d/multilingo-backup >/dev/null
 sudo docker image prune -f >/dev/null
 sudo docker compose ps
