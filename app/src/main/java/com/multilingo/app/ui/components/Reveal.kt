@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -174,11 +175,11 @@ fun RevealTile(icon: Painter, colors: List<Color>, open: Boolean, size: Dp = 132
 }
 
 /** A four-pointed Spark. */
-internal fun DrawScope.spark(at: Offset, r: Float, color: Color) {
+internal fun DrawScope.spark(at: Offset, r: Float, color: Color, blend: BlendMode = DrawScope.DefaultBlendMode) {
     val w = r * .32f
     val path = Path().apply {
         moveTo(at.x, at.y - r); lineTo(at.x + w, at.y - w); lineTo(at.x + r, at.y); lineTo(at.x + w, at.y + w)
         lineTo(at.x, at.y + r); lineTo(at.x - w, at.y + w); lineTo(at.x - r, at.y); lineTo(at.x - w, at.y - w); close()
     }
-    drawPath(path, color)
+    drawPath(path, color, blendMode = blend)
 }

@@ -79,7 +79,6 @@ import com.multilingo.app.ui.soft.WholeWords
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
-import com.multilingo.app.ui.home.BoostBadge
 import com.multilingo.app.ui.home.BoostTint
 import com.multilingo.app.domain.UserAnswer
 import com.multilingo.app.domain.StepStatus
@@ -127,14 +126,13 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
                 IconButton(onClick = { confirmQuit = true }) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.a11y_quit_lesson)) }
                 val act = vm.activity as? Activity.Lesson
                 Box(Modifier.weight(1f)) {
-                    BoostTint(vm) {
+                    BoostTint(vm, Modifier.fillMaxWidth()) {
                         if (act != null && act.parts > 1) {
                             PartSegments(act.parts, vm.progress.openParts[act.lessonId to act.parts].orEmpty() - act.part.index, act.part.index, session.progress,
                                 stringResource(R.string.part_of, act.part.index + 1, act.parts), Modifier.fillMaxWidth())
                         } else SoftProgress(session.progress)
                     }
                 }
-                BoostBadge(vm, Modifier.padding(start = Spacing.s))
             }
         }
         // A bonus run is timed; the run ends with the answers given when the time is up.

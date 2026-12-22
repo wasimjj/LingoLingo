@@ -785,7 +785,6 @@
     <string name="unlock_achievement">¡Logro desbloqueado!</string>
     <string name="unlock_item">Nuevo objeto desbloqueado</string>
     <string name="boost_mult">%1$d×</string>
-    <string name="unlock_running">En marcha</string>
     <string name="ach_new">Nuevo</string>
     <string name="board_title">Clasificación semanal</string>
     <string name="board_loading">Cargando la clasificación…</string>

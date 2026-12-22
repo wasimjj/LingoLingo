@@ -869,7 +869,6 @@
     <string name="unlock_achievement">فُتح إنجاز!</string>
     <string name="unlock_item">فُتح عنصر جديد</string>
     <string name="boost_mult">%1$d×</string>
-    <string name="unlock_running">يعمل الآن</string>
     <string name="ach_new">جديد</string>
     <string name="board_title">ترتيب الأسبوع</string>
     <string name="board_loading">جارٍ تحميل لوحة الصدارة…</string>

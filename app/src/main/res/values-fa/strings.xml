@@ -757,7 +757,6 @@
     <string name="unlock_achievement">دستاورد باز شد!</string>
     <string name="unlock_item">مورد تازه باز شد</string>
     <string name="boost_mult">%1$d×</string>
-    <string name="unlock_running">در حال اجرا</string>
     <string name="ach_new">تازه</string>
     <string name="board_title">رده‌بندی هفته</string>
     <string name="board_loading">در حال بارگذاری جدول امتیازات…</string>

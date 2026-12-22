@@ -804,7 +804,6 @@
     <string name="unlock_achievement">Achievement unlocked!</string>
     <string name="unlock_item">New item unlocked</string>
     <string name="boost_mult">%1$d×</string>
-    <string name="unlock_running">Running now</string>
     <string name="ach_new">New</string>
     <string name="board_title">Weekly leaderboard</string>
     <string name="board_loading">Loading the leaderboard…</string>

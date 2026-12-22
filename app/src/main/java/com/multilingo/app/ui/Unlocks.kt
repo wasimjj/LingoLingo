@@ -77,7 +77,7 @@ private val Unlock.tint: Color get() = when (this) {
 
 /**
  * The reveal with its text: what kind of thing, its name, what it does or how it was earned, and the reward that came with it.
- * A boost speaks through its animation: the multiplier, how long, and whether it runs now; [onCue] plays its sounds.
+ * A boost speaks through its animation; its only words are "3× · 120 min", and "Saved for later" when it waits. [onCue] plays its sounds.
  */
 @Composable
 fun UnlockStage(u: Unlock, state: RevealState, onCue: (Cue) -> Unit = {}) {
@@ -95,7 +95,7 @@ fun UnlockStage(u: Unlock, state: RevealState, onCue: (Cue) -> Unit = {}) {
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             val (name, about) = when (u) {
                 is Unlock.Badge -> achievementText(u.id)
-                is Unlock.Booster -> stringResource(R.string.offer_title, u.mult, u.minutes) to null
+                is Unlock.Booster -> stringResource(R.string.boost_chip, u.mult, stringResource(R.string.goal_minutes_option, u.minutes)) to null
                 is Unlock.Theme -> stringResource(R.string.shop_theme, u.level, u.title) to stringResource(R.string.shop_theme_body)
                 is Unlock.Freeze -> stringResource(R.string.shop_freeze) to stringResource(R.string.shop_freeze_body, u.have, StreakCalculator.MAX_FREEZES)
             }
@@ -105,7 +105,7 @@ fun UnlockStage(u: Unlock, state: RevealState, onCue: (Cue) -> Unit = {}) {
             about?.let { Text(it, style = SoftType.body, color = c.muted, textAlign = TextAlign.Center) }
             when (u) {
                 is Unlock.Badge -> Achievements.byId(u.id)?.let { SoftTag(stringResource(R.string.result_sparks, Sparks.achievement(it.tier)), Tone.GUIDE) }
-                is Unlock.Booster -> if (u.waits) Muted(stringResource(R.string.boost_waiting)) else SoftTag(stringResource(R.string.unlock_running), Tone.WARM)
+                is Unlock.Booster -> if (u.waits) Muted(stringResource(R.string.boost_waiting))
                 else -> {}
             }
         }

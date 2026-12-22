@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -9,13 +10,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -32,15 +29,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.multilingo.app.R
 import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.theme.LocalSoft
-import com.multilingo.app.ui.theme.SoftType
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.floor
@@ -72,7 +65,7 @@ internal fun multiplierPop(t: Float, mult: Int): Float {
 private fun settle(u: Float): Float = if (u >= 1f) 1f else 1 + .42f * (1 - u) * (1 - u) * cos(u * 1.6f * PI.toFloat())
 
 /**
- * The XP boost on the reveal stage: a white bolt in a hot gold disc with a glowing ring and circling sparks, and the multiplier
+ * The XP boost on the reveal stage: a white bolt in a hot disc with circling sparks, and the multiplier
  * counting up to [mult] with a pop on each step. Its sounds follow the reveal: the charge rises as the disc gathers and strikes
  * as it opens ([waits]: a softer "saved for later"); the last step up rings.
  */
@@ -95,26 +88,37 @@ fun BoostTile(state: RevealState, mult: Int, waits: Boolean, size: Dp = 132.dp, 
         return
     }
     val spin = if (stillMotion()) null else rememberInfiniteTransition(label = "spin").animateFloat(0f, 1f, infiniteRepeatable(tween(2400, easing = LinearEasing)), label = "spin")
-    Box(Modifier.size(size), contentAlignment = Alignment.Center) {
-        // A hot gold disc with a glowing ring, a white bolt and sparks circling it.
-        Box(Modifier.size(size).drawBehind {
-            val r = this.size.minDimension / 2
-            for (i in 3 downTo 1) drawCircle(BoostAmber.copy(alpha = .16f), r + i * 4.dp.toPx(), style = Stroke(5.dp.toPx())) // the ring's glow
-            drawCircle(Brush.radialGradient(listOf(BoostCore, BoostAmber, BoostDeep), center, r), r)
-            drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = .8f), Color.Transparent), center, r * .5f), r * .5f)
-            drawCircle(BoostDeep, r - 2.dp.toPx(), style = Stroke(4.dp.toPx()))
-            drawCircle(BoostCore, r - 2.dp.toPx(), style = Stroke(1.dp.toPx()))
-            val phase = spin?.value ?: return@drawBehind
-            for (i in 0 until 8) { // sparks circling
-                val a = phase * 2 * PI.toFloat() + i * PI.toFloat() / 4
-                drawCircle(if (i % 2 == 0) BoostCore else BoostAmber, (2 + i % 3).dp.toPx(), center + Offset(cos(a), sin(a)) * (r * 1.12f))
-            }
-        }, contentAlignment = Alignment.Center) {
-            Icon(painterResource(R.drawable.ic_bolt), null, Modifier.size(size * .64f), tint = Color.White)
+    // The multiplier is shown, not written: one glowing ring per step, the colour hotter and the sparks more and faster at each.
+    val (hot, mid, edge) = heat(shown)
+    val core by animateColorAsState(hot, tween(250), label = "core")
+    val main by animateColorAsState(mid, tween(250), label = "main")
+    val deep by animateColorAsState(edge, tween(250), label = "deep")
+    Box(Modifier.size(size).graphicsLayer { val k = multiplierPop(state.progress, mult); scaleX = k; scaleY = k }.drawBehind {
+        val r = this.size.minDimension / 2
+        for (i in 0 until shown) { // the rings, one per step
+            val ring = r + (7 + 9 * i).dp.toPx()
+            drawCircle(main.copy(alpha = .18f), ring, style = Stroke(9.dp.toPx()))
+            drawCircle(main.copy(alpha = .95f - .2f * i), ring, style = Stroke(3.dp.toPx()))
         }
-        Text(stringResource(R.string.boost_mult, shown), Modifier.align(Alignment.BottomEnd).offset(10.dp, 6.dp)
-            .graphicsLayer { val k = multiplierPop(state.progress, mult); scaleX = k; scaleY = k }
-            .background(Color.White, RoundedCornerShape(50)).border(3.dp, BoostDeep, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 2.dp),
-            style = SoftType.learn.copy(fontSize = 32.sp, fontWeight = FontWeight.Black), color = BoostDeep)
+        drawCircle(Brush.radialGradient(listOf(core, main, deep), center, r), r)
+        drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = .8f), Color.Transparent), center, r * .5f), r * .5f)
+        drawCircle(deep, r - 2.dp.toPx(), style = Stroke(4.dp.toPx()))
+        drawCircle(core, r - 2.dp.toPx(), style = Stroke(1.dp.toPx()))
+        val phase = spin?.value ?: return@drawBehind
+        val count = 4 + 4 * shown
+        for (i in 0 until count) { // sparks circling, more and faster at each step
+            val a = phase * 2 * PI.toFloat() * (1 + .5f * shown) + i * 2 * PI.toFloat() / count
+            val far = r * (1.18f + .12f * (i % 3))
+            spark(center + Offset(cos(a), sin(a)) * far, (4 + 2 * (i % 2)).dp.toPx(), if (i % 2 == 0) core else main)
+        }
+    }, contentAlignment = Alignment.Center) {
+        Icon(painterResource(R.drawable.ic_bolt), null, Modifier.size(size * .64f), tint = Color.White)
     }
+}
+
+/** The boost's colours at each multiplier step (core, main, edge): gold at 1×, orange at 2×, flame red from 3×. */
+internal fun heat(step: Int): Triple<Color, Color, Color> = when {
+    step <= 1 -> Triple(BoostCore, BoostAmber, BoostDeep)
+    step == 2 -> Triple(Color(0xFFFFE08A), Color(0xFFFF8A1F), Color(0xFFB94A05))
+    else -> Triple(Color(0xFFFFE7A0), Color(0xFFFF5A2A), Color(0xFFA81E0A))
 }
