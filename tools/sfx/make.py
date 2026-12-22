@@ -17,6 +17,7 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().paren
 C5, E5, G5, B5, C6, E6, G6, C7 = 523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5, 1568.0, 2093.0
 G4, D4, AS3 = 392.0, 293.66, 233.08
 F5, A5 = 698.46, 880.0
+D6, A6, CS6, E7 = 1174.7, 1760.0, 1108.7, 2637.0
 
 
 def mallet(f, tau, bright=1.0, length=None):
@@ -69,6 +70,14 @@ def rise(length, lo=180, hi=900):
     return y * (t / length) ** 1.6 * np.minimum(1, (length - t) / .015 + 0)
 
 
+def fall(length, hi=900, lo=160):
+    """Energy draining away: a tone gliding down and fading out."""
+    n = int(RATE * length)
+    t = np.arange(n) / RATE
+    phase = 2 * np.pi * np.cumsum(np.geomspace(hi, lo, n)) / RATE
+    return (np.sin(phase) + .25 * np.sin(2 * phase)) * (1 - t / length) ** 2 * np.minimum(1, t / .01)
+
+
 def mix(parts, length, peak):
     y = np.zeros(int(RATE * length))
     for start, sound, gain in parts:
@@ -113,6 +122,21 @@ SOUNDS = {
                          (.14, zap(.16, 4200, 1200, 9), .35)], .75, .5),
     # Booster over: two gentle notes falling and the energy fading out. Never a buzzer.
     "sfx_boost_end": mix([(0, mallet(G5, .3, .6, 1.0), .7), (.14, mallet(C5, .45, .5, 1.0), .6), (0, zap(.5, 1600, 300, 11), .08)], 1.1, .34),
+
+    # Options B and C of each boost sound, to choose from in the QA menu (A is the one in use above).
+    # shortcut: the options ship in the app until one is chosen; then keep the winner under the plain name and delete the rest.
+    # B, "arcade": a quick power-up arpeggio, bright and playful.
+    "sfx_boost_on_b": mix([(i * .055, mallet(f, .18 if i < 5 else .7, 1.1, 1.0), .55 + .06 * i) for i, f in enumerate((C5, E5, G5, C6, E6, G6))]
+                          + [(.3, zap(.15, 5000, 2000, 4), .25)], 1.2, .52),
+    # C, "thunder": a deep crack and a big bright A-major bell.
+    "sfx_boost_on_c": mix([(0, rise(.3, 120, 500), .35), (.28, zap(.3, 1800, 200, 8), .6), (.28, whoosh(.5, 300, 4000), .35)]
+                          + [(.3 + d, mallet(f, .7, 1.3, 1.3), g) for d, f, g in ((0, A5, .7), (.015, CS6, .55), (.03, E6, .5), (.045, A6, .35))], 1.7, .55),
+    "sfx_boost_saved_b": mix([(0, mallet(C6, .5, .8, 1.0), .8), (.03, mallet(G6, .4, .8, 1.0), .3), (.05, zap(.12, 5000, 2500, 6), .12)], 1.0, .40),
+    "sfx_boost_saved_c": mix([(0, mallet(G5, .2, .7, .9), .7), (.12, mallet(D6, .4, .9, .9), .8), (0, whoosh(.3, 1500, 5000), .12)], 1.0, .40),
+    "sfx_boost_up_b": mix([(0, rise(.22, 600, 2400), .4), (.2, mallet(C7, .3, 1.2, .6), .9)], .7, .5),
+    "sfx_boost_up_c": mix([(0, mallet(G6, .1, 1, .4), .7), (.1, mallet(C7, .35, 1.1, .7), .8), (.1, mallet(E7, .3, 1.1, .7), .5)], .8, .5),
+    "sfx_boost_end_b": mix([(0, fall(.6), .7), (0, zap(.4, 1200, 200, 13), .06)], .8, .32),
+    "sfx_boost_end_c": mix([(0, mallet(C5, .6, .5, 1.2), .8), (0, whoosh(.5, 2000, 300), .15)], 1.2, .30),
 }
 
 if __name__ == "__main__":

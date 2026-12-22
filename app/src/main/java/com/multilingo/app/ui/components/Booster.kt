@@ -20,6 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -49,10 +51,18 @@ import kotlin.math.floor
 import kotlin.math.sin
 import kotlinx.coroutines.flow.first
 
-/** The boost's own colours: a hot core, amber, a deep edge. */
-val BoostCore = Color(0xFFFFF1A8)
-val BoostAmber = Color(0xFFFFB547)
-val BoostDeep = Color(0xFFC96A0A)
+/** The boost's own colours: a hot core, the main colour, a deep edge. */
+enum class BoostLook(val core: Color, val main: Color, val deep: Color) {
+    AMBER(Color(0xFFFFF1A8), Color(0xFFFFB547), Color(0xFFC96A0A)),
+    ELECTRIC(Color(0xFFE3FBFF), Color(0xFF38C6F4), Color(0xFF1560B0)),
+    VIOLET(Color(0xFFFFE6FB), Color(0xFFC46CF7), Color(0xFF6526B0)),
+}
+
+/** shortcut: picked in the QA menu and not saved, to compare looks; once one is chosen, keep only its colours. */
+var boostLook by mutableStateOf(BoostLook.AMBER)
+val BoostCore: Color get() = boostLook.core
+val BoostAmber: Color get() = boostLook.main
+val BoostDeep: Color get() = boostLook.deep
 
 /** When the multiplier starts counting up, and how long each step takes, as shares of the reveal. */
 private const val COUNT_FROM = .60f

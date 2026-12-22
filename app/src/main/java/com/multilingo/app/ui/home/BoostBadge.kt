@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.multilingo.app.R
 import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.AppViewModel
@@ -81,11 +82,12 @@ fun BoostBadge(vm: AppViewModel, modifier: Modifier = Modifier, onClick: (() -> 
             infiniteRepeatable(keyframes { durationMillis = 2600; 1f at 2000; 1.28f at 2120 using FastOutSlowInEasing; .92f at 2260; 1.04f at 2380; 1f at 2600 }, RepeatMode.Restart), label = "k")
         Box(Modifier.then(if (onClick != null) Modifier.clip(RoundedCornerShape(50)).clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp) else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = label }, contentAlignment = Alignment.Center) {
-            Row(Modifier.breathe(true, BoostAmber).clip(RoundedCornerShape(50))
-                .background(Brush.horizontalGradient(listOf(BoostAmber, BoostDeep))).padding(start = 6.dp, end = 10.dp, top = 3.dp, bottom = 3.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                Icon(painterResource(R.drawable.ic_bolt), null, Modifier.size(24.dp).graphicsLayer { val k = flash?.value ?: 1f; scaleX = k; scaleY = k; rotationZ = (k - 1) * 40 }, tint = Color.White)
-                Text(stringResource(R.string.boost_mult, shownMult), style = SoftType.heading.copy(fontWeight = FontWeight.Black), color = Color.White)
+            // The padding leaves room for the glow, so it stays inside the badge's own space.
+            Row(Modifier.padding(5.dp).breathe(true, BoostAmber).clip(RoundedCornerShape(50))
+                .background(Brush.horizontalGradient(listOf(BoostAmber, BoostDeep))).padding(start = 5.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+                Icon(painterResource(R.drawable.ic_bolt), null, Modifier.size(16.dp).graphicsLayer { val k = flash?.value ?: 1f; scaleX = k; scaleY = k; rotationZ = (k - 1) * 40 }, tint = Color.White)
+                Text(stringResource(R.string.boost_mult, shownMult), style = SoftType.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Black), color = Color.White)
             }
         }
     }
