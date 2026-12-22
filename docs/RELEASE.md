@@ -25,7 +25,14 @@ keyPassword=…
 ```
 If the upload key is lost, Google can reset it, but that takes days.
 
-## 3. Build the bundle
+## 3. Target Android version (before the first upload)
+The app targets API 35 (`targetSdk` in `app/build.gradle.kts`). Google Play raises the required target every year.
+Check the current rule in the Play Console; it is probably API 36 (Android 16) for new apps from late 2026.
+- Install SDK Platform 36 in Android Studio's SDK Manager. This download needs the owner's OK.
+- Raise `compileSdk` and `targetSdk` to 36. The Gradle plugin may also need updating.
+- Run the unit tests, then a phone pass: back gestures, edge-to-edge screens, notifications.
+
+## 4. Build the bundle
 ```
 server/.venv/Scripts/python tools/content/compile.py --release
 .\gradlew.bat :app:bundleRelease -PapiBaseUrl=https://<ip-with-dashes>.sslip.io
@@ -33,7 +40,7 @@ server/.venv/Scripts/python tools/content/compile.py --release
 Output: `app/build/outputs/bundle/release/app-release.aab`. Raise `versionCode` in `app/build.gradle.kts` for every
 upload.
 
-## 4. Play Console (owner)
+## 5. Play Console (owner)
 - **Developer account:** a one-time US$25 fee, which needs the owner's approval.
 - **App content forms:**
   - Privacy policy: the URL from step 1.
