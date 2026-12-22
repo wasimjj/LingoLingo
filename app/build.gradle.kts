@@ -33,6 +33,9 @@ android {
         }
         release {
             if (project.hasProperty("qaApp")) applicationIdSuffix = ".qa" // the same build, testable without touching the real app's data
+            // -PapiBaseUrl=https://<ip-with-dashes>.sslip.io turns online features on (deploy/deploy.sh prints it).
+            val url = (project.findProperty("apiBaseUrl") as String?) ?: ""
+            buildConfigField("String", "API_BASE_URL", "\"$url\"")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Signed with the debug key so `assembleRelease` produces an installable APK locally.
