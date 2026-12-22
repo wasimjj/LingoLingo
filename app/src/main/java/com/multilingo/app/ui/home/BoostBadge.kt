@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -50,10 +51,11 @@ import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.components.BoostAmber
 import com.multilingo.app.ui.components.BoostCore
-import com.multilingo.app.ui.components.BoostNight
+import com.multilingo.app.ui.components.BoostDeep
 import androidx.compose.foundation.border
 import com.multilingo.app.ui.components.breathe
 import com.multilingo.app.ui.theme.LocalReduceMotion
+import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.Motion
 import com.multilingo.app.ui.theme.SoftType
 
@@ -86,11 +88,19 @@ fun BoostBadge(vm: AppViewModel, modifier: Modifier = Modifier, onClick: (() -> 
             .semantics(mergeDescendants = true) { contentDescription = label }, contentAlignment = Alignment.Center) {
             // The padding leaves room for the glow, so it stays inside the badge's own space.
             Row(Modifier.padding(5.dp).breathe(true, BoostAmber).clip(RoundedCornerShape(50))
-                .then(Modifier.background(BoostNight).border(1.5.dp, BoostAmber, RoundedCornerShape(50))).padding(start = 5.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
+                .background(Brush.horizontalGradient(listOf(BoostAmber, BoostDeep))).border(1.5.dp, BoostCore, RoundedCornerShape(50)).padding(start = 5.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(1.dp)) {
-                Icon(painterResource(R.drawable.ic_bolt), null, Modifier.size(16.dp).graphicsLayer { val k = flash?.value ?: 1f; scaleX = k; scaleY = k; rotationZ = (k - 1) * 40 }, tint = BoostCore)
-                Text(stringResource(R.string.boost_mult, shownMult), style = SoftType.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Black), color = BoostCore)
+                Icon(painterResource(R.drawable.ic_bolt), null, Modifier.size(16.dp).graphicsLayer { val k = flash?.value ?: 1f; scaleX = k; scaleY = k; rotationZ = (k - 1) * 40 }, tint = Color.White)
+                Text(stringResource(R.string.boost_mult, shownMult), style = SoftType.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Black), color = Color.White)
             }
         }
     }
+}
+
+/** While a boost runs, [content] (the lesson's progress bar) fills in the boost's orange instead of the usual colour. */
+@Composable
+fun BoostTint(vm: AppViewModel, content: @Composable () -> Unit) {
+    val on = vm.boostState(ticking(vm)).active != null
+    val c = LocalSoft.current
+    CompositionLocalProvider(LocalSoft provides if (on) c.copy(accent = BoostAmber) else c, content = content)
 }
