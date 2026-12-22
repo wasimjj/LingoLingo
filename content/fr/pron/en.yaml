@@ -858,6 +858,11 @@ entries:
   fr.v.descendre: {respelling: day-SAHNDR}
   fr.v.tout-seul: {respelling: too SUL}
   fr.v.donner: {respelling: do-NAY}
+  fr.v.le-chat: {respelling: luh SHA}
+  fr.v.la-glace: {respelling: la GLASS}
+  fr.v.vendre: {respelling: VAHNDR}
+  fr.v.l-oiseau: {respelling: lwa-ZOH}
+  fr.v.le-perroquet: {respelling: luh pe-ro-KAY}
   fr.v.le-frigo: {respelling: luh free-GOH}
   fr.v.dire: {respelling: DEER}
   fr.v.la-voisine: {respelling: la vwa-ZEEN}

@@ -4,11 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,6 +35,7 @@ import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftIconButton
 import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.soft.SoftSheet
 import com.multilingo.app.ui.soft.WholeWords
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
@@ -81,7 +79,6 @@ fun TapWords(vm: AppViewModel, text: String, style: TextStyle, modifier: Modifie
 }
 
 /** The meaning of the tapped word: what it means, how it sounds, and its IPA. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WordSheet(vm: AppViewModel) {
     val w = vm.word ?: return
@@ -89,24 +86,21 @@ fun WordSheet(vm: AppViewModel) {
     // "c'" alone cannot be said: the full word it stands for is.
     val say = if (w.text.endsWith("'") && w.of != null) w.of.substringBefore(',') else w.text
     LaunchedEffect(w) { if (vm.profile.settings.autoPlayAudio && vm.canSay(say)) vm.speak(say) }
-    ModalBottomSheet(onDismissRequest = { vm.word = null }, containerColor = c.surface) {
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            WholeWords(w.text, SoftType.learn)
-            w.of?.let { Muted(stringResource(R.string.word_form_of, it)) }
-            WholeWords(w.gloss.firstOrNull() ?: stringResource(R.string.vocab_not_available), SoftType.heading, color = c.accent)
-            if (w.gloss.size > 1) Muted(stringResource(R.string.vocab_also, w.gloss.drop(1).joinToString(stringResource(R.string.list_separator))))
-            w.note?.let { WholeWords(it, SoftType.body) }
-            SoftRow {
-                Muted(stringResource(R.string.vocab_ipa_label), Modifier.width(48.dp))
-                WholeWords(w.ipa?.let { "/$it/" } ?: stringResource(R.string.vocab_not_available), SoftType.body, Modifier.weight(1f))
-            }
-            if (vm.canSay(say)) SoftRow {
-                SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.action_play_item, say), { vm.speak(say) }, size = 56.dp, filled = true)
-                QuietButton(stringResource(R.string.vocab_slower), { vm.speak(say, slow = true) }, Modifier.weight(1f))
-                Narrator(vm, say, 40.dp)
-            } else Text(stringResource(R.string.ex_no_audio), style = SoftType.small, color = c.danger)
-            if (w.draft) Muted(stringResource(R.string.word_draft))
+    SoftSheet({ vm.word = null }) {
+        WholeWords(w.text, SoftType.learn)
+        w.of?.let { Muted(stringResource(R.string.word_form_of, it)) }
+        WholeWords(w.gloss.firstOrNull() ?: stringResource(R.string.vocab_not_available), SoftType.heading, color = c.accent)
+        if (w.gloss.size > 1) Muted(stringResource(R.string.vocab_also, w.gloss.drop(1).joinToString(stringResource(R.string.list_separator))))
+        w.note?.let { WholeWords(it, SoftType.body) }
+        SoftRow {
+            Muted(stringResource(R.string.vocab_ipa_label), Modifier.width(48.dp))
+            WholeWords(w.ipa?.let { "/$it/" } ?: stringResource(R.string.vocab_not_available), SoftType.body, Modifier.weight(1f))
         }
+        if (vm.canSay(say)) SoftRow {
+            SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.action_play_item, say), { vm.speak(say) }, size = 56.dp, filled = true)
+            QuietButton(stringResource(R.string.vocab_slower), { vm.speak(say, slow = true) }, Modifier.weight(1f))
+            Narrator(vm, say, 40.dp)
+        } else Text(stringResource(R.string.ex_no_audio), style = SoftType.small, color = c.danger)
+        if (w.draft) Muted(stringResource(R.string.word_draft))
     }
 }

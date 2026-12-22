@@ -9,12 +9,9 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -42,6 +39,7 @@ import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.components.OptionCard
 import com.multilingo.app.ui.components.OptionState
 import com.multilingo.app.ui.components.LazyScreen
+import com.multilingo.app.ui.soft.SoftSheet
 import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftButton
@@ -92,39 +90,35 @@ private fun BoostRow(vm: AppViewModel) {
 }
 
 /** The running boost, why it came, what it applies to, and the ones waiting. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BoostSheet(vm: AppViewModel, onDismiss: () -> Unit) {
     val c = LocalSoft.current
     val now = ticking(vm)
     val s = vm.boostState(now)
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = c.surface) {
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            val a = s.active
-            if (a != null) {
-                Text(stringResource(R.string.boost_title, a.boost.mult), style = SoftType.learn, color = c.warm)
-                Text(stringResource(R.string.boost_left, clock(a.endsAt - now), timeOfDay(a.endsAt)), style = SoftType.strong)
-                Muted(stringResource(source(a.boost.source)))
-                // Optional: more time for Sparks, at most Sparks.EXTEND_MAX_MIN minutes per boost (Boosts.canExtend).
-                val room = Sparks.EXTEND_MAX_MIN - a.boost.extended
-                Sparks.EXTEND.filter { Boosts.canExtend(s, now, it.first) }.forEach { (m, price) ->
-                    ShopRow(stringResource(R.string.boost_extend, m), stringResource(R.string.boost_extend_body, timeOfDay(a.endsAt + m * 60_000L), room),
-                        price, enabled = vm.sparks >= price) { vm.extendBoost(m) }
-                }
-            } else Text(stringResource(R.string.boost_none), style = SoftType.heading)
-            Muted(stringResource(R.string.boost_counts))
-            if (s.waiting.isNotEmpty()) {
-                HorizontalDivider(color = c.line)
-                Text(stringResource(R.string.boost_waiting), style = SoftType.strong)
-                s.waiting.forEach { w ->
-                    Muted(stringResource(R.string.boost_waiting_line, w.boost.mult, (w.leftMs / 60_000).toInt(), timeOfDay(w.expiresAt),
-                        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(Instant.ofEpochMilli(w.expiresAt).atZone(ZoneId.systemDefault()))))
-                }
+    SoftSheet(onDismiss) {
+        val a = s.active
+        if (a != null) {
+            Text(stringResource(R.string.boost_title, a.boost.mult), style = SoftType.learn, color = c.warm)
+            Text(stringResource(R.string.boost_left, clock(a.endsAt - now), timeOfDay(a.endsAt)), style = SoftType.strong)
+            Muted(stringResource(source(a.boost.source)))
+            // Optional: more time for Sparks, at most Sparks.EXTEND_MAX_MIN minutes per boost (Boosts.canExtend).
+            val room = Sparks.EXTEND_MAX_MIN - a.boost.extended
+            Sparks.EXTEND.filter { Boosts.canExtend(s, now, it.first) }.forEach { (m, price) ->
+                ShopRow(stringResource(R.string.boost_extend, m), stringResource(R.string.boost_extend_body, timeOfDay(a.endsAt + m * 60_000L), room),
+                    price, enabled = vm.sparks >= price) { vm.extendBoost(m) }
             }
+        } else Text(stringResource(R.string.boost_none), style = SoftType.heading)
+        Muted(stringResource(R.string.boost_counts))
+        if (s.waiting.isNotEmpty()) {
             HorizontalDivider(color = c.line)
-            Muted(stringResource(R.string.boost_rules, Boosts.MAX_MULT))
+            Text(stringResource(R.string.boost_waiting), style = SoftType.strong)
+            s.waiting.forEach { w ->
+                Muted(stringResource(R.string.boost_waiting_line, w.boost.mult, (w.leftMs / 60_000).toInt(), timeOfDay(w.expiresAt),
+                    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(Instant.ofEpochMilli(w.expiresAt).atZone(ZoneId.systemDefault()))))
+            }
         }
+        HorizontalDivider(color = c.line)
+        Muted(stringResource(R.string.boost_rules, Boosts.MAX_MULT))
     }
 }
 

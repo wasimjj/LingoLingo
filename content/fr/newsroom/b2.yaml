@@ -1,0 +1,706 @@
+# Kami Newsroom episodes for Levels 21-40 (B1.2-B2). Drafted by AI: not yet reviewed.
+# Each episode uses only words taught by Unit 2 of its level, plus its `new` words and the course names.
+- id: fr.nw.l21
+  level: 21
+  review: draft_ai
+  emoji: "🍽️"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: man, voice: m, guest: true}]
+  vocab: [fr.v.tout-a-coup, fr.v.sortir, fr.v.crier, fr.v.traverser, fr.v.pendant-que, fr.v.au-moment-ou, fr.v.qu-est-ce-qui-s-est-passe, fr.v.en-train-de, fr.v.la-vaisselle, fr.v.je-venais-de, fr.v.juste]
+  new: [fr.v.le-chat]
+  headline: "Un chat traverse le restaurant !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! James est dans un restaurant. James, qu'est-ce qui s'est passé ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Sarah ! Je venais de manger un gâteau, et tout à coup…", face: surprised, gesture: explain, show: "🍽️"}
+    - {id: l3, by: reporter, say: "…un chat est sorti de la cuisine ! Il a traversé le restaurant !", face: surprised, gesture: talk, show: "🐈"}
+    - {id: l4, by: man, say: "Au moment où il a traversé, j'étais en train de manger mon poisson.", face: confused, gesture: talk}
+    - {id: l5, by: anchor, say: "Et le chat ? Qu'est-ce qu'il a fait ?", face: thinking, gesture: think}
+    - {id: l6, by: man, say: "Il a pris mon poisson ! J'ai crié, mais il est sorti !", face: sad, gesture: explain}
+    - {id: l7, by: anchor, say: "Pendant que le monsieur criait ?", face: surprised, gesture: talk}
+    - {id: l8, by: reporter, say: "Oui ! Et maintenant, je suis en train de faire la vaisselle.", face: sad, gesture: talk, show: "🧽"}
+    - {id: l9, by: anchor, say: "La vaisselle ? Mais… James ?", face: confused, gesture: talk}
+    - {id: l10, by: reporter, say: "Parce que le chat… c'est mon chat !", face: surprised, gesture: explain, show: "🐈", gag: true, beat: 1.2}
+    - {id: l11, by: man, say: "Juste un petit problème : qui va payer mon poisson ?", face: confused, gesture: talk}
+    - {id: l12, by: reporter, say: "Moi… avec la vaisselle !", face: sad, gesture: celebrate, gag: true, beat: 1.0}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu n'as pas fait la vaisselle !"}
+    mid: {by: anchor, say: "Pas mal ! Qu'est-ce qui s'est passé avec le chat ?"}
+    low: {by: reporter, say: "Pas de problème… moi, je fais encore la vaisselle !"}
+  challenge:
+    - {type: meaning, word: fr.v.tout-a-coup}
+    - {type: write, word: fr.v.la-vaisselle}
+    - {type: blank, line: l3, answer: traversé, options: [crié, mangé], word: fr.v.traverser}
+    - {type: truefalse, id: q4, say: "Le chat a pris le poisson du monsieur.", answer: true}
+    - {type: listen, line: l7, word: fr.v.pendant-que}
+    - {type: order, line: l8, word: fr.v.en-train-de, accept: ["Oui ! Et maintenant, je suis en train de faire la vaisselle."]}
+    - {type: truefalse, id: q7, say: "Le chat est le chat du monsieur.", answer: false}
+    - {type: build, word: fr.v.je-venais-de, tiles: [Je, venais, de, manger, un, gâteau, chat, vaisselle], accept: ["Je venais de manger un gâteau."]}
+
+- id: fr.nw.l22
+  level: 22
+  review: draft_ai
+  emoji: "🐈"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: wife, voice: f, guest: true}, {id: husband, voice: m, guest: true}]
+  vocab: [fr.v.se-disputer, fr.v.se-reconcilier, fr.v.le-couple, fr.v.s-entendre, fr.v.le-lendemain, fr.v.se-marier, fr.v.se-sentir, fr.v.seul, fr.v.heureux, fr.v.fier, fr.v.jaloux, fr.v.decu]
+  new: [fr.v.le-chat]
+  headline: "Jaloux… d'un chat !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Tina est avec un couple.", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, David ! Ils se sont mariés il y a trente ans. Mais hier, ils se sont disputés !", face: surprised, gesture: explain, show: "💔"}
+    - {id: l3, by: reporter, say: "Qu'est-ce qui s'est passé, madame ?", face: thinking, gesture: talk}
+    - {id: l4, by: wife, say: "À cause du chat ! Il adore mon mari. Moi, il ne me regarde pas !", face: sad, gesture: explain, show: "🐈"}
+    - {id: l5, by: anchor, say: "Vous êtes jalouse… d'un chat ?", face: confused, gesture: talk}
+    - {id: l6, by: wife, say: "Oui ! Je me sentais seule. J'étais très déçue.", face: sad, gesture: talk}
+    - {id: l7, by: reporter, say: "Et le lendemain ?", face: thinking, gesture: talk}
+    - {id: l8, by: husband, say: "Le lendemain, on s'est réconciliés. On a acheté un deuxième chat !", face: happy, gesture: explain, show: "🐈🐈"}
+    - {id: l9, by: wife, say: "Et le deuxième chat m'adore ! Je suis heureuse et fière !", face: happy, gesture: celebrate}
+    - {id: l10, by: reporter, say: "Et vous, monsieur ? Vous vous sentez comment ?", face: encouraging, gesture: talk}
+    - {id: l11, by: husband, say: "Moi ? Les deux chats sont avec ma femme… Je suis jaloux !", face: sad, gesture: talk, gag: true, beat: 1.2}
+    - {id: l12, by: anchor, say: "Alors, vous vous entendez bien ?", face: thinking, gesture: think}
+    - {id: l13, by: husband, say: "Oui… mais demain, on achète un troisième chat !", face: happy, gesture: celebrate, show: "🐈🐈🐈", gag: true, beat: 1.2}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu es fier, non ?"}
+    mid: {by: anchor, say: "Pas mal ! Tu te souviens de l'histoire ?"}
+    low: {by: reporter, say: "Pas de problème ! Le chat est très heureux."}
+  challenge:
+    - {type: meaning, word: fr.v.jaloux}
+    - {type: write, word: fr.v.le-couple}
+    - {type: blank, line: l6, answer: déçue, options: [fière, heureuse], word: fr.v.decu}
+    - {type: truefalse, id: q4, say: "Le premier chat adore la femme.", answer: false}
+    - {type: listen, line: l7, word: fr.v.le-lendemain}
+    - {type: order, line: l12, word: fr.v.s-entendre, accept: ["Alors, vous vous entendez bien ?"]}
+    - {type: truefalse, id: q7, say: "Le couple s'est réconcilié le lendemain.", answer: true}
+    - {type: build, word: fr.v.se-sentir, tiles: [Je, me, sentais, seule, heureuse, chat], accept: ["Je me sentais seule."]}
+
+- id: fr.nw.l23
+  level: 23
+  review: draft_ai
+  emoji: "🧹"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: sarah, voice: f, guest: true}]
+  vocab: [fr.v.ranger, fr.v.le-linge, fr.v.la-machine-a-laver, fr.v.l-aspirateur, fr.v.la-poubelle, fr.v.le-menage, fr.v.lui, fr.v.telephoner, fr.v.preter, fr.v.emprunter, fr.v.la-verite]
+  new: []
+  headline: "L'aspirateur qui mange tout !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Ce soir, David fait le ménage.", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Tina ! Je range mon appartement. Le linge est dans la machine à laver.", face: happy, gesture: explain, show: "🧺"}
+    - {id: l3, by: anchor, say: "Et l'aspirateur ?", face: thinking, gesture: talk}
+    - {id: l4, by: reporter, say: "Je n'ai pas d'aspirateur. J'ai emprunté l'aspirateur de Sarah. Elle me l'a prêté hier.", face: neutral, gesture: talk}
+    - {id: l5, by: anchor, say: "C'est gentil ! Tu lui as dit merci ?", face: encouraging, gesture: talk}
+    - {id: l6, by: reporter, say: "Oui, je lui ai téléphoné. Mais il y a un petit problème…", face: confused, gesture: talk}
+    - {id: l7, by: reporter, say: "L'aspirateur a mangé mes chaussures !", face: surprised, gesture: explain, show: "👟", gag: true, beat: 1.0}
+    - {id: l8, by: anchor, say: "Et maintenant ?", face: surprised, gesture: talk}
+    - {id: l9, by: reporter, say: "Maintenant… il mange la poubelle !", face: surprised, gesture: explain, show: "🗑️", gag: true, beat: 1.2}
+    - {id: l10, by: sarah, say: "Allô, David ? Ça va, mon aspirateur ?", face: happy, gesture: talk, show: "📞"}
+    - {id: l11, by: reporter, say: "Oui… oui ! Il va très bien !", face: confused, gesture: talk}
+    - {id: l12, by: anchor, say: "David… dis-lui la vérité !", face: thinking, gesture: think}
+    - {id: l13, by: reporter, say: "D'accord… Sarah, je vais t'acheter un aspirateur.", face: sad, gesture: talk}
+  outro:
+    high: {by: anchor, say: "Très bien ! Ta maison est bien rangée !"}
+    mid: {by: anchor, say: "Pas mal ! Encore un peu de ménage ?"}
+    low: {by: reporter, say: "Pas de problème ! L'aspirateur a mangé mes réponses !"}
+  challenge:
+    - {type: meaning, word: fr.v.emprunter}
+    - {type: write, word: fr.v.la-poubelle}
+    - {type: blank, line: l6, answer: téléphoné, options: [prêté, rangé], word: fr.v.telephoner}
+    - {type: truefalse, id: q4, say: "L'aspirateur est à David.", answer: false}
+    - {type: listen, line: l2, word: fr.v.le-linge}
+    - {type: order, line: l12, word: fr.v.la-verite, accept: ["David… dis-lui la vérité !"]}
+    - {type: truefalse, id: q7, say: "L'aspirateur a mangé les chaussures de David.", answer: true}
+    - {type: build, word: fr.v.preter, tiles: [Elle, me, l'a, prêté, hier, aspirateur, linge], accept: ["Elle me l'a prêté hier."]}
+
+- id: fr.nw.l24
+  level: 24
+  review: draft_ai
+  emoji: "🛍️"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: customer, voice: m, guest: true}, {id: seller, voice: f, guest: true}]
+  vocab: [fr.v.ce-que, fr.v.ce-qui, fr.v.plaire, fr.v.exactement, fr.v.interesser, fr.v.l-idee, fr.v.lequel, fr.v.celui-la, fr.v.la-vitrine, fr.v.en-solde, fr.v.la-marque]
+  new: []
+  headline: "Le pull de la vitrine"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Aujourd'hui, tout est en solde ! Sarah ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, James ! Je suis devant une vitrine. Il y a beaucoup de monde !", face: surprised, gesture: explain, show: "🛍️"}
+    - {id: l3, by: reporter, say: "Monsieur, qu'est-ce qui vous intéresse ?", face: encouraging, gesture: talk}
+    - {id: l4, by: customer, say: "Je cherche un pull. Exactement le pull de la vitrine !", face: happy, gesture: explain, show: "🧶"}
+    - {id: l5, by: anchor, say: "Lequel ? Il y a trois pulls.", face: thinking, gesture: think}
+    - {id: l6, by: customer, say: "Le bleu ! Ce qui me plaît, c'est la marque.", face: happy, gesture: talk}
+    - {id: l7, by: seller, say: "Désolée, monsieur. Celui-là n'est pas en solde.", face: neutral, gesture: talk}
+    - {id: l8, by: customer, say: "Pas de problème ! Ce que je veux, c'est ce pull.", face: encouraging, gesture: talk}
+    - {id: l9, by: seller, say: "Mais… c'est mon pull, monsieur ! J'avais chaud !", face: surprised, gesture: explain, gag: true, beat: 1.2}
+    - {id: l10, by: customer, say: "Il me plaît. Combien ?", face: thinking, gesture: talk}
+    - {id: l11, by: seller, say: "Pour vous… deux cents euros !", face: happy, gesture: celebrate, show: "💶", gag: true, beat: 1.0}
+    - {id: l12, by: anchor, say: "En solde ? Ce n'est pas une bonne idée !", face: confused, gesture: talk}
+  outro:
+    high: {by: anchor, say: "Très bien ! C'est exactement ça !"}
+    mid: {by: anchor, say: "Pas mal ! Lequel était le bon pull ?"}
+    low: {by: reporter, say: "Pas de problème ! Moi aussi, j'aime ce pull."}
+  challenge:
+    - {type: meaning, word: fr.v.la-vitrine}
+    - {type: write, word: fr.v.la-marque}
+    - {type: blank, line: l4, answer: Exactement, options: [Toujours, Déjà], word: fr.v.exactement}
+    - {type: truefalse, id: q4, say: "Le pull bleu est en solde.", answer: false}
+    - {type: listen, line: l3, word: fr.v.interesser}
+    - {type: order, line: l8, word: fr.v.ce-que, accept: ["Pas de problème ! Ce que je veux, c'est ce pull."]}
+    - {type: truefalse, id: q7, say: "Le pull de la vitrine est le pull de la vendeuse.", answer: true}
+    - {type: build, word: fr.v.ce-qui, tiles: [Ce, qui, me, plaît, c'est, la, marque, vitrine], accept: ["Ce qui me plaît, c'est la marque."]}
+
+- id: fr.nw.l25
+  level: 25
+  review: draft_ai
+  emoji: "🥐"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: witness, voice: f, guest: true}]
+  vocab: [fr.v.le-journal, fr.v.le-lieu, fr.v.la-veille, fr.v.le-voleur, fr.v.s-enfuir, fr.v.le-temoin, fr.v.se-demander, fr.v.pourquoi, fr.v.venir, fr.v.demander, fr.v.le-journaliste, fr.v.l-enquete]
+  new: []
+  headline: "Le voleur de croissants"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Un voleur dans une boulangerie ! David est sur le lieu.", face: surprised, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Sarah ! La veille, le soir, un voleur est venu ici.", face: neutral, gesture: explain, show: "🥖"}
+    - {id: l3, by: reporter, say: "Il a pris tous les croissants… et il s'est enfui !", face: surprised, gesture: talk, show: "🥐"}
+    - {id: l4, by: anchor, say: "Il y a un témoin ?", face: thinking, gesture: talk}
+    - {id: l5, by: reporter, say: "Oui ! Madame, vous êtes le témoin. Qu'est-ce que vous avez vu ?", face: encouraging, gesture: talk}
+    - {id: l6, by: witness, say: "J'ai vu un homme avec un grand sac. Il est parti très vite !", face: surprised, gesture: explain}
+    - {id: l7, by: anchor, say: "Et l'enquête ? On se demande qui c'est ?", face: thinking, gesture: think}
+    - {id: l8, by: reporter, say: "Non ! La police sait déjà qui c'est.", face: happy, gesture: talk}
+    - {id: l9, by: anchor, say: "Ah bon ? Pourquoi ?", face: confused, gesture: talk}
+    - {id: l10, by: reporter, say: "Le voleur a oublié son sac… avec son nom et son adresse !", face: surprised, gesture: explain, show: "👜", gag: true, beat: 1.2}
+    - {id: l11, by: witness, say: "Et ce matin, il est encore venu… pour demander son sac !", face: happy, gesture: talk, gag: true, beat: 1.2}
+    - {id: l12, by: anchor, say: "Ça alors ! Ce voleur va être dans tous les journaux !", face: happy, gesture: celebrate, show: "📰"}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu es un très bon journaliste !"}
+    mid: {by: anchor, say: "Pas mal ! L'enquête continue !"}
+    low: {by: reporter, say: "Pas de problème ! Le voleur, lui aussi, a oublié son sac."}
+  challenge:
+    - {type: meaning, word: fr.v.le-voleur}
+    - {type: write, word: fr.v.le-temoin}
+    - {type: blank, line: l3, answer: enfui, options: [venu, demandé], word: fr.v.s-enfuir}
+    - {type: truefalse, id: q4, say: "Le voleur a pris des croissants.", answer: true}
+    - {type: listen, line: l7, word: fr.v.l-enquete}
+    - {type: order, line: l2, word: fr.v.la-veille, accept: ["Bonsoir, Sarah ! La veille, le soir, un voleur est venu ici."]}
+    - {type: truefalse, id: q7, say: "La police ne sait pas qui est le voleur.", answer: false}
+    - {type: build, word: fr.v.demander, tiles: [Il, est, venu, pour, demander, son, sac, croissant], accept: ["Il est venu pour demander son sac."]}
+
+- id: fr.nw.l26
+  level: 26
+  review: draft_ai
+  emoji: "🌍"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: woman, voice: f, guest: true}, {id: man, voice: m, guest: true}]
+  vocab: [fr.v.l-environnement, fr.v.recycler, fr.v.le-plastique, fr.v.trier, fr.v.le-dechet, fr.v.eteindre, fr.v.la-lumiere, fr.v.la-planete, fr.v.la-pollution, fr.v.propre, fr.v.le-climat, fr.v.le-rechauffement, fr.v.en-commun]
+  new: [fr.v.le-chat]
+  headline: "Manger dans le noir"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Ce soir, une famille qui aime la planète. Tina ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, David ! Ici, on recycle tout, le plastique aussi !", face: happy, gesture: explain, show: "♻️"}
+    - {id: l3, by: woman, say: "Nous trions tous nos déchets. C'est bon pour l'environnement !", face: encouraging, gesture: talk}
+    - {id: l4, by: anchor, say: "Très bien ! Et la lumière ?", face: thinking, gesture: talk}
+    - {id: l5, by: woman, say: "On éteint toujours la lumière. La pollution et le réchauffement du climat, c'est un problème !", face: happy, gesture: explain, show: "💡"}
+    - {id: l6, by: reporter, say: "Le soir aussi ?", face: surprised, gesture: talk}
+    - {id: l7, by: woman, say: "Le soir aussi ! Hier, on a mangé dans le noir.", face: neutral, gesture: talk, show: "🌑"}
+    - {id: l8, by: man, say: "Oui… et j'ai mangé le poisson du chat !", face: sad, gesture: explain, gag: true, beat: 1.2}
+    - {id: l9, by: anchor, say: "Et le chat ?", face: happy, gesture: talk}
+    - {id: l10, by: man, say: "Et le chat a mangé mon gâteau. Lui, il voit dans le noir !", face: confused, gesture: talk, show: "🐈", gag: true, beat: 1.0}
+    - {id: l11, by: reporter, say: "Une planète propre… mais un monsieur qui a faim !", face: happy, gesture: talk}
+    - {id: l12, by: anchor, say: "Nous avons tous ça en commun : on aime la planète… et manger !", face: happy, gesture: celebrate}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu peux éteindre la lumière !"}
+    mid: {by: anchor, say: "Pas mal ! Encore un peu de lumière ?"}
+    low: {by: reporter, say: "Pas de problème ! Dans le noir, c'est difficile."}
+  challenge:
+    - {type: meaning, word: fr.v.recycler}
+    - {type: write, word: fr.v.la-planete}
+    - {type: blank, line: l3, answer: trions, options: [mangeons, rangeons], word: fr.v.trier}
+    - {type: truefalse, id: q4, say: "La famille mange avec la lumière.", answer: false}
+    - {type: listen, line: l5, word: fr.v.eteindre}
+    - {type: order, line: l11, word: fr.v.propre, accept: ["Une planète propre… mais un monsieur qui a faim !"]}
+    - {type: truefalse, id: q7, say: "Le monsieur a mangé le poisson du chat.", answer: true}
+    - {type: build, word: fr.v.le-dechet, tiles: [Nous, trions, tous, nos, déchets, lumière, chat], accept: ["Nous trions tous nos déchets."]}
+
+- id: fr.nw.l27
+  level: 27
+  review: draft_ai
+  emoji: "🏢"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: sarah, voice: f, guest: true}, {id: david, voice: m, guest: true}]
+  vocab: [fr.v.souhaiter, fr.v.le-rapport, fr.v.reussir, fr.v.le-poste, fr.v.la-carriere, fr.v.la-promotion, fr.v.content, fr.v.etonner, fr.v.dommage, fr.v.regretter, fr.v.le-depart]
+  new: [fr.v.le-chat]
+  headline: "Une promotion pour le chat !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! James est dans un bureau. Cette promotion va vous étonner !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Tina ! Aujourd'hui, c'est le départ de Sarah. Elle part à Paris.", face: neutral, gesture: explain, show: "🏢"}
+    - {id: l3, by: sarah, say: "Je regrette de partir. Mais c'est bon pour ma carrière !", face: sad, gesture: talk}
+    - {id: l4, by: reporter, say: "Et qui va avoir votre poste ?", face: thinking, gesture: talk}
+    - {id: l5, by: sarah, say: "Le chat du bureau ! Il a très bien réussi son rapport.", face: happy, gesture: explain, show: "🐈", gag: true, beat: 1.2}
+    - {id: l6, by: anchor, say: "Un chat ? Ça m'étonne !", face: surprised, gesture: talk}
+    - {id: l7, by: david, say: "Moi aussi, je veux ce poste ! C'est dommage…", face: sad, gesture: talk}
+    - {id: l8, by: reporter, say: "Vous n'êtes pas content ?", face: thinking, gesture: talk}
+    - {id: l9, by: david, say: "Non ! Je travaille ici depuis dix ans. Le chat, depuis deux semaines !", face: confused, gesture: explain}
+    - {id: l10, by: sarah, say: "Oui, mais lui, il ne parle jamais pendant les réunions !", face: happy, gesture: talk, gag: true, beat: 1.0}
+    - {id: l11, by: anchor, say: "Alors, on souhaite une bonne carrière au chat !", face: happy, gesture: celebrate}
+    - {id: l12, by: reporter, say: "Et une promotion pour David… l'année prochaine !", face: encouraging, gesture: talk}
+  outro:
+    high: {by: anchor, say: "Très bien ! Une promotion pour toi !"}
+    mid: {by: anchor, say: "Pas mal ! On te souhaite bonne chance !"}
+    low: {by: reporter, say: "C'est dommage… mais le chat non plus n'était pas parfait !"}
+  challenge:
+    - {type: meaning, word: fr.v.la-promotion}
+    - {type: write, word: fr.v.la-carriere}
+    - {type: blank, line: l3, answer: regrette, options: [souhaite, travaille], word: fr.v.regretter}
+    - {type: truefalse, id: q4, say: "Sarah va avoir le poste de David.", answer: false}
+    - {type: listen, line: l6, word: fr.v.etonner}
+    - {type: order, line: l11, word: fr.v.souhaiter, accept: ["Alors, on souhaite une bonne carrière au chat !"]}
+    - {type: truefalse, id: q7, say: "Le chat a réussi son rapport.", answer: true}
+    - {type: build, word: fr.v.le-depart, tiles: [Aujourd'hui, c'est, le, départ, de, Sarah, chat, poste], accept: ["Aujourd'hui, c'est le départ de Sarah."]}
+
+- id: fr.nw.l28
+  level: 28
+  review: draft_ai
+  emoji: "🦜"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: man, voice: m, guest: true}, {id: parrot, voice: m, guest: true, emoji: "🦜"}]
+  vocab: [fr.v.progresser, fr.v.le-podcast, fr.v.l-accent, fr.v.le-vocabulaire, fr.v.la-methode, fr.v.memoriser, fr.v.avant-de, fr.v.reviser, fr.v.l-examen, fr.v.apres-avoir, fr.v.le-diplome, fr.v.obtenir]
+  new: [fr.v.le-perroquet]
+  headline: "Le perroquet a son diplôme !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Une nouvelle méthode pour apprendre une langue. Sarah ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, James ! Ce monsieur apprend le français avec des podcasts.", face: happy, gesture: explain, show: "🎧"}
+    - {id: l3, by: man, say: "J'écoute un podcast tous les jours. Avant de dormir, je révise le vocabulaire.", face: encouraging, gesture: talk}
+    - {id: l4, by: reporter, say: "Et vous progressez ?", face: thinking, gesture: talk}
+    - {id: l5, by: man, say: "Moi ? Un peu. Mais mon perroquet, oui !", face: happy, gesture: explain, show: "🦜"}
+    - {id: l6, by: parrot, say: "Bonjour ! Comment allez-vous ? J'adore le fromage !", face: happy, gesture: talk, gag: true, beat: 1.0}
+    - {id: l7, by: anchor, say: "Ça alors ! Il a un très bon accent !", face: surprised, gesture: talk}
+    - {id: l8, by: man, say: "Il mémorise tout. Après avoir écouté le podcast une fois, il sait tout !", face: neutral, gesture: talk}
+    - {id: l9, by: reporter, say: "Et l'examen ?", face: thinking, gesture: talk}
+    - {id: l10, by: man, say: "Hier, on a passé l'examen tous les deux.", face: neutral, gesture: talk, show: "📝"}
+    - {id: l11, by: parrot, say: "Moi, j'ai obtenu le diplôme ! Lui, non !", face: happy, gesture: celebrate, show: "🎓", gag: true, beat: 1.2}
+    - {id: l12, by: anchor, say: "Il faut changer de méthode, monsieur !", face: happy, gesture: talk}
+    - {id: l13, by: man, say: "Oui… maintenant, c'est le perroquet qui m'aide à réviser !", face: sad, gesture: talk}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu as obtenu ton diplôme !"}
+    mid: {by: anchor, say: "Pas mal ! Encore un podcast avant de dormir ?"}
+    low: {by: reporter, say: "Pas de problème ! Le perroquet peut t'aider à réviser."}
+  challenge:
+    - {type: meaning, word: fr.v.le-diplome}
+    - {type: write, word: fr.v.le-perroquet}
+    - {type: blank, line: l3, answer: révise, options: [mémorise, progresse], word: fr.v.reviser}
+    - {type: truefalse, id: q4, say: "Le monsieur a obtenu le diplôme.", answer: false}
+    - {type: listen, line: l7, word: fr.v.l-accent}
+    - {type: order, line: l12, word: fr.v.la-methode, accept: ["Il faut changer de méthode, monsieur !"]}
+    - {type: truefalse, id: q7, say: "Le perroquet mémorise tout.", answer: true}
+    - {type: build, word: fr.v.avant-de, tiles: [Avant, de, dormir, je, révise, le, vocabulaire, diplôme], accept: ["Avant de dormir, je révise le vocabulaire."]}
+
+- id: fr.nw.l29
+  level: 29
+  review: draft_ai
+  emoji: "🏡"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: guide, voice: f, guest: true}]
+  vocab: [fr.v.naitre, fr.v.la-region, fr.v.l-endroit, fr.v.tranquille, fr.v.le-coin, fr.v.dont, fr.v.le-guide, fr.v.rever, fr.v.ce-dont, fr.v.celebre, fr.v.le-monument]
+  new: []
+  headline: "Le monument le plus célèbre du village"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! James est dans une région très tranquille.", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Sarah ! Ici, c'est un petit coin de campagne. Et voici notre guide !", face: happy, gesture: explain, show: "🌳"}
+    - {id: l3, by: guide, say: "Bienvenue ! Voici le village dont je vous ai parlé. C'est un endroit célèbre !", face: happy, gesture: wave}
+    - {id: l4, by: reporter, say: "Célèbre ? Pourquoi ?", face: confused, gesture: talk}
+    - {id: l5, by: guide, say: "Il y a un monument très important.", face: encouraging, gesture: explain}
+    - {id: l6, by: anchor, say: "Un musée ? Un vieux monument ?", face: thinking, gesture: think}
+    - {id: l7, by: guide, say: "Non ! C'est la maison où je suis née !", face: happy, gesture: explain, show: "🏡", gag: true, beat: 1.2}
+    - {id: l8, by: reporter, say: "Mais… vous n'êtes pas célèbre !", face: confused, gesture: talk}
+    - {id: l9, by: guide, say: "Pas encore ! Mais je rêve d'être célèbre. C'est ce dont j'ai besoin !", face: encouraging, gesture: talk}
+    - {id: l10, by: reporter, say: "Et il y a beaucoup de gens ?", face: thinking, gesture: talk}
+    - {id: l11, by: guide, say: "Oui ! Un. Tous les jours. C'est ma mère !", face: happy, gesture: celebrate, gag: true, beat: 1.2}
+    - {id: l12, by: anchor, say: "Un jour, ce monument sera très célèbre !", face: happy, gesture: talk}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu es un très bon guide !"}
+    mid: {by: anchor, say: "Pas mal ! On rêve tous d'un monument célèbre !"}
+    low: {by: reporter, say: "Pas de problème ! La mère de la guide, elle, est contente."}
+  challenge:
+    - {type: meaning, word: fr.v.tranquille}
+    - {type: write, word: fr.v.le-monument}
+    - {type: blank, line: l7, answer: née, options: [célèbre, tranquille], word: fr.v.naitre}
+    - {type: truefalse, id: q4, say: "Le monument est un musée.", answer: false}
+    - {type: listen, line: l9, word: fr.v.rever}
+    - {type: order, line: l3, word: fr.v.dont, accept: ["Bienvenue ! Voici le village dont je vous ai parlé. C'est un endroit célèbre !"]}
+    - {type: truefalse, id: q7, say: "La mère de la guide vient tous les jours.", answer: true}
+    - {type: build, word: fr.v.ce-dont, tiles: [C'est, ce, dont, j'ai, besoin, monument, rêve], accept: ["C'est ce dont j'ai besoin."]}
+
+- id: fr.nw.l30
+  level: 30
+  review: draft_ai
+  emoji: "🎅"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: man, voice: m, guest: true}]
+  vocab: [fr.v.grace-a, fr.v.puisque, fr.v.la-fete, fr.v.la-tradition, fr.v.feter, fr.v.noel, fr.v.donc, fr.v.c-est-pourquoi, fr.v.le-jour-ferie, fr.v.le-feu-d-artifice, fr.v.national, fr.v.le-defile]
+  new: []
+  headline: "Noël en juillet !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Aujourd'hui, c'est le 14 juillet, la fête nationale. Tina ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, David ! Ici, il y a un défilé… mais regarde : c'est le père Noël !", face: surprised, gesture: explain, show: "🎅"}
+    - {id: l3, by: anchor, say: "Le père Noël ? En juillet ?", face: confused, gesture: talk}
+    - {id: l4, by: man, say: "Oui ! Dans notre village, on fête Noël en juillet. C'est la tradition !", face: happy, gesture: explain}
+    - {id: l5, by: reporter, say: "Pourquoi ?", face: thinking, gesture: talk}
+    - {id: l6, by: man, say: "Puisqu'il fait beau, on fait la fête dehors. Donc, on fête Noël en été !", face: happy, gesture: talk, show: "☀️"}
+    - {id: l7, by: reporter, say: "Et le soir ?", face: thinking, gesture: talk}
+    - {id: l8, by: man, say: "Le soir, il y a un grand feu d'artifice !", face: happy, gesture: celebrate, show: "🎆"}
+    - {id: l9, by: anchor, say: "Et à Noël, en décembre ?", face: thinking, gesture: think}
+    - {id: l10, by: man, say: "En décembre ? C'est un jour férié… on va à la plage !", face: happy, gesture: explain, show: "🏖️", gag: true, beat: 1.2}
+    - {id: l11, by: reporter, say: "Grâce à ce village, c'est Noël deux fois par an !", face: happy, gesture: talk}
+    - {id: l12, by: anchor, say: "C'est pourquoi j'adore Kami Info !", face: happy, gesture: celebrate}
+  outro:
+    high: {by: anchor, say: "Très bien ! C'est la fête !"}
+    mid: {by: anchor, say: "Pas mal ! Encore un feu d'artifice ?"}
+    low: {by: reporter, say: "Pas de problème ! Noël, c'est encore en juillet."}
+  challenge:
+    - {type: meaning, word: fr.v.le-defile}
+    - {type: write, word: fr.v.la-tradition}
+    - {type: blank, line: l4, answer: fête, options: [regarde, change], word: fr.v.feter}
+    - {type: truefalse, id: q4, say: "Dans ce village, on fête Noël en juillet.", answer: true}
+    - {type: listen, line: l8, word: fr.v.le-feu-d-artifice}
+    - {type: order, line: l12, word: fr.v.c-est-pourquoi, accept: ["C'est pourquoi j'adore Kami Info !"]}
+    - {type: truefalse, id: q7, say: "En décembre, les gens du village vont à la montagne.", answer: false}
+    - {type: build, word: fr.v.grace-a, tiles: [Grâce, à, ce, village, c'est, Noël, été, plage], accept: ["Grâce à ce village, c'est Noël."]}
+
+- id: fr.nw.l31
+  level: 31
+  review: draft_ai
+  emoji: "🍫"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: boy, voice: m, guest: true}, {id: father, voice: m, guest: true}]
+  vocab: [fr.v.douter, fr.v.la-societe, fr.v.le-changement, fr.v.la-raison, fr.v.certain, fr.v.bien-que, fr.v.meme-si, fr.v.l-egalite, fr.v.injuste, fr.v.lutter]
+  new: []
+  headline: "Le chocolat pour tous !"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Ce soir, un enfant lutte pour l'égalité !", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Tina ! Voici un petit garçon qui n'est pas content.", face: neutral, gesture: explain}
+    - {id: l3, by: boy, say: "C'est injuste ! Les parents mangent du chocolat quand les enfants dorment !", face: sad, gesture: explain, show: "🍫"}
+    - {id: l4, by: anchor, say: "Tu en es certain ?", face: thinking, gesture: talk}
+    - {id: l5, by: boy, say: "Oui ! Le matin, il n'y a plus de chocolat !", face: confused, gesture: talk}
+    - {id: l6, by: reporter, say: "Et qu'est-ce que tu veux ?", face: encouraging, gesture: talk}
+    - {id: l7, by: boy, say: "L'égalité ! Du chocolat pour tout le monde, même si on est petit !", face: happy, gesture: celebrate}
+    - {id: l8, by: anchor, say: "Bien que ce soit une bonne raison… je doute que ce soit facile !", face: thinking, gesture: think}
+    - {id: l9, by: reporter, say: "Il y a un changement, Tina ! Voici son père.", face: surprised, gesture: talk}
+    - {id: l10, by: father, say: "Bon… d'accord. Le chocolat, c'est pour tout le monde.", face: neutral, gesture: talk}
+    - {id: l11, by: boy, say: "Super ! La société change !", face: happy, gesture: celebrate}
+    - {id: l12, by: father, say: "…mais le poisson aussi, c'est pour tout le monde !", face: happy, gesture: explain, show: "🐟", gag: true, beat: 1.2}
+    - {id: l13, by: boy, say: "Non ! Ça, c'est injuste !", face: sad, gesture: talk, gag: true, beat: 1.0}
+  outro:
+    high: {by: anchor, say: "Très bien ! Du chocolat pour toi !"}
+    mid: {by: anchor, say: "Pas mal ! Tu as une bonne raison de continuer !"}
+    low: {by: reporter, say: "Pas de problème ! Même si c'est injuste, on continue !"}
+  challenge:
+    - {type: meaning, word: fr.v.injuste}
+    - {type: write, word: fr.v.l-egalite}
+    - {type: blank, line: l4, answer: certain, options: [injuste, content], word: fr.v.certain}
+    - {type: truefalse, id: q4, say: "Le garçon veut du chocolat pour tout le monde.", answer: true}
+    - {type: listen, line: l11, word: fr.v.la-societe}
+    - {type: order, line: l8, word: fr.v.bien-que, accept: ["Bien que ce soit une bonne raison… je doute que ce soit facile !"]}
+    - {type: truefalse, id: q7, say: "Le garçon adore le poisson.", answer: false}
+    - {type: build, word: fr.v.meme-si, tiles: [Du, chocolat, pour, tout, le, monde, même, si, "on", est, petit, poisson], accept: ["Du chocolat pour tout le monde, même si on est petit."]}
+
+- id: fr.nw.l32
+  level: 32
+  review: draft_ai
+  emoji: "🎟️"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: woman, voice: f, guest: true}]
+  vocab: [fr.v.gagner, fr.v.le-loto, fr.v.le-bord, fr.v.imaginer, fr.v.le-pouvoir, fr.v.le-monde, fr.v.au-cas-ou, fr.v.sinon, fr.v.se-depecher, fr.v.a-condition-de, fr.v.accepter, fr.v.la-machine-a-laver]
+  new: []
+  headline: "Le billet dans la machine à laver"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Une femme a gagné au loto ! Sarah ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, James ! Madame, vous avez gagné beaucoup d'argent ! Qu'est-ce que vous allez faire ?", face: surprised, gesture: explain, show: "🎟️"}
+    - {id: l3, by: woman, say: "Imaginez ! Une maison au bord de la mer… et un grand voyage dans le monde !", face: happy, gesture: celebrate, show: "🏝️"}
+    - {id: l4, by: reporter, say: "Et le billet ? Il est où ?", face: thinking, gesture: talk}
+    - {id: l5, by: woman, say: "Dans mon pull… au cas où.", face: neutral, gesture: talk}
+    - {id: l6, by: woman, say: "Non ! Mon pull… est dans la machine à laver !", face: surprised, gesture: explain, show: "🧺", gag: true, beat: 1.2}
+    - {id: l7, by: anchor, say: "Dépêchez-vous, madame ! Sinon, le billet va être très propre !", face: surprised, gesture: talk}
+    - {id: l8, by: reporter, say: "Elle se dépêche… elle ouvre la machine…", face: thinking, gesture: talk}
+    - {id: l9, by: woman, say: "Le voilà ! Il est très propre… mais on peut lire les numéros !", face: happy, gesture: celebrate}
+    - {id: l10, by: anchor, say: "Très bien ! Alors, vous acceptez l'argent ?", face: happy, gesture: talk}
+    - {id: l11, by: woman, say: "Oui… à condition d'acheter une nouvelle machine à laver !", face: happy, gesture: talk, gag: true, beat: 1.0}
+    - {id: l12, by: reporter, say: "Voilà le pouvoir de l'argent, James !", face: happy, gesture: talk}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu as gagné… mais pas au loto !"}
+    mid: {by: anchor, say: "Pas mal ! Imagine encore un peu !"}
+    low: {by: reporter, say: "Pas de problème ! Moi non plus, je ne gagne jamais au loto."}
+  challenge:
+    - {type: meaning, word: fr.v.gagner}
+    - {type: write, word: fr.v.le-loto}
+    - {type: blank, line: l7, answer: Sinon, options: [Puisque, Donc], word: fr.v.sinon}
+    - {type: truefalse, id: q4, say: "Le billet était dans la machine à laver.", answer: true}
+    - {type: listen, line: l5, word: fr.v.au-cas-ou}
+    - {type: order, line: l3, word: fr.v.le-bord, accept: ["Imaginez ! Une maison au bord de la mer… et un grand voyage dans le monde !"]}
+    - {type: truefalse, id: q7, say: "La femme n'accepte pas l'argent.", answer: false}
+    - {type: build, word: fr.v.a-condition-de, tiles: [à, condition, d'acheter, une, nouvelle, machine, laver, à, billet], accept: ["à condition d'acheter une nouvelle machine à laver"]}
+
+- id: fr.nw.l33
+  level: 33
+  review: draft_ai
+  emoji: "⏰"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: man, voice: m, guest: true}, {id: woman, voice: f, guest: true}]
+  vocab: [fr.v.j-aurais-du, fr.v.se-tromper, fr.v.prevoir, fr.v.manquer, fr.v.l-occasion, fr.v.si-j-avais-su, fr.v.le-reveil, fr.v.rencontrer, fr.v.le-hasard, fr.v.different]
+  new: []
+  headline: "Le réveil, le train… et le hasard"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! David est à la gare avec un monsieur très triste.", face: neutral, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Sarah ! Monsieur, qu'est-ce qui s'est passé ?", face: thinking, gesture: talk, show: "🚆"}
+    - {id: l3, by: man, say: "J'ai manqué mon train ! Mon réveil n'a pas sonné.", face: sad, gesture: explain, show: "⏰"}
+    - {id: l4, by: man, say: "J'aurais dû prévoir un deuxième réveil…", face: sad, gesture: talk}
+    - {id: l5, by: anchor, say: "Et un taxi ?", face: thinking, gesture: talk}
+    - {id: l6, by: man, say: "Je me suis trompé : j'ai pris le bus pour l'aéroport !", face: confused, gesture: talk, gag: true, beat: 1.0}
+    - {id: l7, by: reporter, say: "Mais il y a une bonne nouvelle, non ?", face: encouraging, gesture: talk}
+    - {id: l8, by: man, say: "Oui ! Au café, par hasard, j'ai rencontré une femme très gentille.", face: happy, gesture: explain, show: "☕"}
+    - {id: l9, by: woman, say: "Moi aussi, j'ai manqué le train ! Mon réveil était cassé !", face: happy, gesture: talk}
+    - {id: l10, by: man, say: "Si j'avais su, j'aurais manqué le train plus tôt !", face: happy, gesture: celebrate, gag: true, beat: 1.2}
+    - {id: l11, by: anchor, say: "Une occasion différente… et une belle histoire !", face: happy, gesture: talk}
+    - {id: l12, by: reporter, say: "Demain, ils prennent le train ensemble… avec trois réveils !", face: happy, gesture: celebrate, show: "⏰⏰⏰"}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu n'as pas manqué l'occasion !"}
+    mid: {by: anchor, say: "Pas mal ! Tu aurais pu avoir dix sur dix !"}
+    low: {by: reporter, say: "Pas de problème ! Si j'avais su, j'aurais révisé aussi."}
+  challenge:
+    - {type: meaning, word: fr.v.le-reveil}
+    - {type: write, word: fr.v.le-hasard}
+    - {type: blank, line: l3, answer: manqué, options: [prévu, rencontré], word: fr.v.manquer}
+    - {type: truefalse, id: q4, say: "Le monsieur a pris un taxi pour la gare.", answer: false}
+    - {type: listen, line: l4, word: fr.v.j-aurais-du}
+    - {type: order, line: l10, word: fr.v.si-j-avais-su, accept: ["Si j'avais su, j'aurais manqué le train plus tôt !"]}
+    - {type: truefalse, id: q7, say: "La femme a aussi manqué le train.", answer: true}
+    - {type: build, word: fr.v.rencontrer, tiles: [Par, hasard, j'ai, rencontré, une, femme, très, gentille, réveil], accept: ["Par hasard, j'ai rencontré une femme très gentille."]}
+
+- id: fr.nw.l34
+  level: 34
+  review: draft_ai
+  emoji: "🏨"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: director, voice: m, guest: true}, {id: minister, voice: f, guest: true}]
+  vocab: [fr.v.repeter, fr.v.annoncer, fr.v.la-retraite, fr.v.affirmer, fr.v.le-directeur, fr.v.le-ministre, fr.v.pretendre, fr.v.avouer, fr.v.mentir, fr.v.jurer, fr.v.croire, fr.v.tout-compris]
+  new: []
+  headline: "L'hôtel tout compris… et la petite piscine"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! La ministre fête sa retraite dans un hôtel tout compris. Tina ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, David ! Le directeur de l'hôtel affirme que tout est parfait.", face: neutral, gesture: explain, show: "🏨"}
+    - {id: l3, by: director, say: "Je vous le jure : ici, tout est compris ! Le repas, la piscine, le soleil !", face: happy, gesture: celebrate}
+    - {id: l4, by: reporter, say: "Le soleil ? Mais il pleut !", face: confused, gesture: talk, show: "🌧️"}
+    - {id: l5, by: director, say: "Le soleil ? Il arrive demain. Je vous le répète : tout est compris !", face: confused, gesture: talk}
+    - {id: l6, by: anchor, say: "Et la ministre, qu'est-ce qu'elle dit ?", face: thinking, gesture: think}
+    - {id: l7, by: minister, say: "Il prétendait qu'il y avait une grande piscine. Je ne le crois plus !", face: sad, gesture: explain}
+    - {id: l8, by: reporter, say: "Monsieur le directeur, vous avez menti ?", face: thinking, gesture: talk}
+    - {id: l9, by: director, say: "Bon… j'avoue. La piscine est très petite.", face: sad, gesture: talk}
+    - {id: l10, by: minister, say: "Très petite ? C'est un verre d'eau !", face: surprised, gesture: explain, show: "🥛", gag: true, beat: 1.2}
+    - {id: l11, by: reporter, say: "La ministre a annoncé qu'elle rentre à la maison.", face: neutral, gesture: talk}
+    - {id: l12, by: anchor, say: "Une retraite tout compris… mais pas la piscine !", face: happy, gesture: celebrate, gag: true, beat: 1.0}
+  outro:
+    high: {by: anchor, say: "Très bien ! Et je te le jure, c'est vrai !"}
+    mid: {by: anchor, say: "Pas mal ! Je te le répète : continue !"}
+    low: {by: reporter, say: "Pas de problème ! J'avoue : c'était difficile."}
+  challenge:
+    - {type: meaning, word: fr.v.avouer}
+    - {type: write, word: fr.v.la-retraite}
+    - {type: blank, line: l2, answer: affirme, options: [avoue, ment], word: fr.v.affirmer}
+    - {type: truefalse, id: q4, say: "La piscine de l'hôtel est très grande.", answer: false}
+    - {type: listen, line: l8, word: fr.v.mentir}
+    - {type: order, line: l5, word: fr.v.repeter, accept: ["Le soleil ? Il arrive demain. Je vous le répète : tout est compris !"]}
+    - {type: truefalse, id: q7, say: "Il pleut à l'hôtel.", answer: true}
+    - {type: build, word: fr.v.croire, tiles: [Je, ne, le, crois, plus, piscine, jure], accept: ["Je ne le crois plus."]}
+
+- id: fr.nw.l35
+  level: 35
+  review: draft_ai
+  emoji: "🌉"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: engineer, voice: f, guest: true}, {id: planner, voice: m, guest: true}]
+  vocab: [fr.v.fabriquer, fr.v.construire, fr.v.le-pont, fr.v.l-usine, fr.v.le-produit, fr.v.inventer, fr.v.arreter, fr.v.le-suspect, fr.v.inaugurer, fr.v.l-acces, fr.v.reserve, fr.v.le-personnel, fr.v.se-tromper]
+  new: [fr.v.l-oiseau]
+  headline: "Le pont pour les oiseaux"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Un nouveau pont est inauguré aujourd'hui. James ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Tina ! Ce pont a été construit en deux ans.", face: happy, gesture: explain, show: "🌉"}
+    - {id: l3, by: engineer, say: "Il est fabriqué avec les meilleurs produits de notre usine !", face: happy, gesture: talk, show: "🏭"}
+    - {id: l4, by: anchor, say: "Et on peut traverser ?", face: thinking, gesture: talk}
+    - {id: l5, by: engineer, say: "Désolée… l'accès est réservé au personnel.", face: confused, gesture: talk}
+    - {id: l6, by: reporter, say: "Pourquoi ? Regardez ! Le pont est trop court !", face: surprised, gesture: explain, gag: true, beat: 1.2}
+    - {id: l7, by: engineer, say: "C'est vrai… On a inventé un nouveau pont : le pont pour les oiseaux !", face: encouraging, gesture: talk, show: "🐦"}
+    - {id: l8, by: anchor, say: "Et la police ?", face: thinking, gesture: think}
+    - {id: l9, by: reporter, say: "Un suspect a été arrêté : le monsieur qui a fait le plan !", face: neutral, gesture: talk, show: "🚓"}
+    - {id: l10, by: planner, say: "Ce n'est pas grave ! Je me suis trompé de plan, c'est tout !", face: confused, gesture: explain, gag: true, beat: 1.0}
+    - {id: l11, by: anchor, say: "Un pont très court… pour les oiseaux !", face: happy, gesture: celebrate}
+  outro:
+    high: {by: anchor, say: "Très bien ! Un très bon résultat !"}
+    mid: {by: anchor, say: "Pas mal ! Le pont est presque fini !"}
+    low: {by: reporter, say: "Pas de problème ! Moi aussi, je me suis trompé de plan."}
+  challenge:
+    - {type: meaning, word: fr.v.le-pont}
+    - {type: write, word: fr.v.l-usine}
+    - {type: blank, line: l2, answer: construit, options: [inventé, arrêté], word: fr.v.construire}
+    - {type: truefalse, id: q4, say: "Tout le monde peut traverser le pont.", answer: false}
+    - {type: listen, line: l5, word: fr.v.le-personnel}
+    - {type: order, line: l9, word: fr.v.le-suspect, accept: ["Un suspect a été arrêté : le monsieur qui a fait le plan !"]}
+    - {type: truefalse, id: q7, say: "Le monsieur du plan s'est trompé.", answer: true}
+    - {type: build, word: fr.v.inaugurer, tiles: [Un, nouveau, pont, est, inauguré, aujourd'hui, usine], accept: ["Un nouveau pont est inauguré aujourd'hui."]}
+
+- id: fr.nw.l36
+  level: 36
+  review: draft_ai
+  emoji: "🤖"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: robot, voice: m, guest: true, emoji: "🤖"}]
+  vocab: [fr.v.des-que, fr.v.d-ici, fr.v.la-mise-a-jour, fr.v.la-solution, fr.v.il-se-peut-que, fr.v.probablement, fr.v.sans-doute, fr.v.le-robot, fr.v.remplacer, fr.v.le-metier, fr.v.la-machine-a-laver]
+  new: []
+  headline: "Le robot journaliste"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Est-ce que les robots vont remplacer les journalistes ? Sarah ?", face: thinking, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, James ! Je suis avec le nouveau robot de Kami Info.", face: neutral, gesture: explain, show: "🤖"}
+    - {id: l3, by: robot, say: "Bonsoir. Je suis un robot. D'ici un an, je ferai votre métier.", face: neutral, gesture: talk}
+    - {id: l4, by: reporter, say: "Mon métier ? Ce n'est pas possible !", face: surprised, gesture: talk}
+    - {id: l5, by: robot, say: "Il se peut que ce soit difficile pour vous. C'est normal.", face: neutral, gesture: talk}
+    - {id: l6, by: anchor, say: "Et il est rapide ?", face: thinking, gesture: talk}
+    - {id: l7, by: robot, say: "Très rapide. Dès que les nouvelles arrivent, je les lis.", face: happy, gesture: explain}
+    - {id: l8, by: reporter, say: "Alors, lis les nouvelles de ce soir !", face: encouraging, gesture: talk}
+    - {id: l9, by: robot, say: "Une minute… je fais une mise à jour…", face: thinking, gesture: think, show: "⏳"}
+    - {id: l10, by: robot, say: "Voilà. Maintenant, je suis… une machine à laver !", face: happy, gesture: celebrate, show: "🧺", gag: true, beat: 1.2}
+    - {id: l11, by: reporter, say: "Ce n'est probablement pas la solution, James !", face: happy, gesture: talk}
+    - {id: l12, by: anchor, say: "Sans doute pas ! Merci, Sarah. Tu gardes ton métier !", face: happy, gesture: celebrate}
+  outro:
+    high: {by: anchor, say: "Très bien ! Un robot ne peut pas te remplacer !"}
+    mid: {by: anchor, say: "Pas mal ! Il se peut que tu progresses encore !"}
+    low: {by: reporter, say: "Pas de problème ! Moi aussi, j'ai besoin d'une mise à jour."}
+  challenge:
+    - {type: meaning, word: fr.v.remplacer}
+    - {type: write, word: fr.v.le-metier}
+    - {type: blank, line: l11, answer: probablement, options: [exactement, juste], word: fr.v.probablement}
+    - {type: truefalse, id: q4, say: "Après la mise à jour, le robot est une machine à laver.", answer: true}
+    - {type: listen, line: l9, word: fr.v.la-mise-a-jour}
+    - {type: order, line: l3, word: fr.v.d-ici, accept: ["Bonsoir. Je suis un robot. D'ici un an, je ferai votre métier."]}
+    - {type: truefalse, id: q7, say: "Le robot remplace Sarah ce soir.", answer: false}
+    - {type: build, word: fr.v.des-que, tiles: [Dès, que, les, nouvelles, arrivent, je, les, lis, robot], accept: ["Dès que les nouvelles arrivent, je les lis."]}
+
+- id: fr.nw.l37
+  level: 37
+  review: draft_ai
+  emoji: "🍦"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: seller, voice: m, guest: true}, {id: boy, voice: m, guest: true}]
+  vocab: [fr.v.malgre, fr.v.pourtant, fr.v.embaucher, fr.v.la-crise, fr.v.echouer, fr.v.le-chiffre-d-affaires, fr.v.alors-que, fr.v.tandis-que, fr.v.quand-meme, fr.v.le-concurrent, fr.v.baisser, fr.v.la-part-de-marche]
+  new: [fr.v.la-glace, fr.v.vendre]
+  headline: "Le petit concurrent"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Sur la plage, deux concurrents vendent des glaces ! James ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Sarah ! Ce monsieur vend des glaces ici depuis vingt ans.", face: neutral, gesture: explain, show: "🍦"}
+    - {id: l3, by: seller, say: "Malgré la crise, mon chiffre d'affaires était très bon !", face: happy, gesture: talk}
+    - {id: l4, by: reporter, say: "Et pourtant, vous n'êtes pas content.", face: thinking, gesture: talk}
+    - {id: l5, by: seller, say: "Non ! Un concurrent est arrivé. Il a baissé ses prix !", face: sad, gesture: explain}
+    - {id: l6, by: anchor, say: "Qui est ce concurrent ?", face: thinking, gesture: think}
+    - {id: l7, by: seller, say: "Lui ! Ce petit garçon !", face: confused, gesture: explain, gag: true, beat: 1.0}
+    - {id: l8, by: boy, say: "Moi, je vends une glace pour un euro, alors que lui, il la vend pour quatre !", face: happy, gesture: talk}
+    - {id: l9, by: anchor, say: "Et tu as embauché quelqu'un ?", face: surprised, gesture: talk}
+    - {id: l10, by: boy, say: "Oui ! Ma grand-mère. Tandis qu'elle fait les glaces, moi, je les vends !", face: happy, gesture: celebrate, show: "👵"}
+    - {id: l11, by: seller, say: "J'ai perdu ma part de marché… J'ai échoué !", face: sad, gesture: talk}
+    - {id: l12, by: boy, say: "Mais vous pouvez travailler pour moi quand même !", face: encouraging, gesture: talk, gag: true, beat: 1.2}
+  outro:
+    high: {by: anchor, say: "Très bien ! Malgré la crise, tu as réussi !"}
+    mid: {by: anchor, say: "Pas mal ! Tu n'as pas échoué !"}
+    low: {by: reporter, say: "Pas de problème ! Une glace, quand même ?"}
+  challenge:
+    - {type: meaning, word: fr.v.le-concurrent}
+    - {type: write, word: fr.v.la-crise}
+    - {type: blank, line: l5, answer: baissé, options: [embauché, échoué], word: fr.v.baisser}
+    - {type: truefalse, id: q4, say: "Le garçon vend ses glaces moins cher.", answer: true}
+    - {type: listen, line: l3, word: fr.v.le-chiffre-d-affaires}
+    - {type: order, line: l12, word: fr.v.quand-meme, accept: ["Mais vous pouvez travailler pour moi quand même !"]}
+    - {type: truefalse, id: q7, say: "Le garçon a embauché son grand-père.", answer: false}
+    - {type: build, word: fr.v.malgre, tiles: [Malgré, la, crise, mon, chiffre, d'affaires, était, très, bon, glace], accept: ["Malgré la crise, mon chiffre d'affaires était très bon."]}
+
+- id: fr.nw.l38
+  level: 38
+  review: draft_ai
+  emoji: "🖼️"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: critic, voice: f, guest: true}, {id: owner, voice: m, guest: true}]
+  vocab: [fr.v.l-artiste, fr.v.le-tableau, fr.v.l-exposition, fr.v.la-raison-pour-laquelle, fr.v.le-peintre, fr.v.peindre, fr.v.auquel, fr.v.le-concours, fr.v.participer, fr.v.duquel, fr.v.le-parc, fr.v.la-statue]
+  new: [fr.v.le-chat]
+  headline: "Le chat artiste"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Tina est à une exposition très célèbre.", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, David ! Ce tableau a gagné le grand concours du parc.", face: happy, gesture: explain, show: "🖼️"}
+    - {id: l3, by: reporter, say: "C'est le concours auquel cent artistes ont participé !", face: surprised, gesture: talk}
+    - {id: l4, by: critic, say: "C'est magnifique ! Les couleurs, la lumière… Quel peintre !", face: happy, gesture: celebrate}
+    - {id: l5, by: anchor, say: "Et qui est l'artiste ?", face: thinking, gesture: think}
+    - {id: l6, by: reporter, say: "C'est la raison pour laquelle nous sommes ici… L'artiste, c'est un chat !", face: surprised, gesture: explain, show: "🐈", gag: true, beat: 1.2}
+    - {id: l7, by: owner, say: "Oui ! Il a marché dans la couleur… et sur le tableau !", face: happy, gesture: explain, show: "🐾"}
+    - {id: l8, by: critic, say: "Un chat ? Mais… il peint mieux que moi !", face: sad, gesture: talk, gag: true, beat: 1.0}
+    - {id: l9, by: anchor, say: "Et maintenant ?", face: thinking, gesture: talk}
+    - {id: l10, by: owner, say: "La ville va faire une statue du chat, dans le parc !", face: happy, gesture: celebrate, show: "🗿"}
+    - {id: l11, by: reporter, say: "Le parc au milieu duquel il y a déjà la statue d'un peintre célèbre !", face: happy, gesture: talk}
+    - {id: l12, by: anchor, say: "Un chat artiste ! Merci, Tina.", face: happy, gesture: wave}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu peins comme un vrai artiste !"}
+    mid: {by: anchor, say: "Pas mal ! Tu peux participer au concours !"}
+    low: {by: reporter, say: "Pas de problème ! Le chat, lui aussi, a commencé petit."}
+  challenge:
+    - {type: meaning, word: fr.v.le-tableau}
+    - {type: write, word: fr.v.la-statue}
+    - {type: blank, line: l8, answer: peint, options: [participe, marche], word: fr.v.peindre}
+    - {type: truefalse, id: q4, say: "L'artiste est un chat.", answer: true}
+    - {type: listen, line: l3, word: fr.v.participer}
+    - {type: order, line: l6, word: fr.v.la-raison-pour-laquelle, accept: ["C'est la raison pour laquelle nous sommes ici… L'artiste, c'est un chat !"]}
+    - {type: truefalse, id: q7, say: "Il n'y a pas de statue dans le parc.", answer: false}
+    - {type: build, word: fr.v.auquel, tiles: [C'est, le, concours, auquel, cent, artistes, ont, participé, duquel], accept: ["C'est le concours auquel cent artistes ont participé."]}
+
+- id: fr.nw.l39
+  level: 39
+  review: draft_ai
+  emoji: "🏊"
+  cast: [{id: anchor, voice: f}, {id: reporter, voice: m}, {id: mayor, voice: f, guest: true}]
+  vocab: [fr.v.cependant, fr.v.en-revanche, fr.v.par-consequent, fr.v.d-ailleurs, fr.v.neanmoins, fr.v.en-effet, fr.v.l-augmentation, fr.v.la-baisse, fr.v.la-fermeture, fr.v.l-ouverture, fr.v.l-arrivee, fr.v.la-construction]
+  new: []
+  headline: "La piscine sans eau"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! L'ouverture de la nouvelle piscine, c'est aujourd'hui. David ?", face: happy, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, Tina ! En effet, la construction a duré trois ans.", face: happy, gesture: explain, show: "🏊"}
+    - {id: l3, by: reporter, say: "Cependant, il y a un petit problème.", face: confused, gesture: talk}
+    - {id: l4, by: anchor, say: "Lequel ?", face: thinking, gesture: talk}
+    - {id: l5, by: reporter, say: "Il n'y a pas d'eau. Par conséquent, il n'y a personne dans la piscine.", face: sad, gesture: explain, gag: true, beat: 1.2}
+    - {id: l6, by: mayor, say: "Néanmoins, la piscine est très belle ! Et d'ailleurs, elle est gratuite.", face: encouraging, gesture: talk}
+    - {id: l7, by: anchor, say: "Et l'eau ? C'est pour quand, l'arrivée de l'eau ?", face: confused, gesture: talk}
+    - {id: l8, by: mayor, say: "L'année prochaine ! En revanche, il y a une augmentation du sport !", face: happy, gesture: explain}
+    - {id: l9, by: reporter, say: "En effet : les enfants jouent au football dans la piscine !", face: happy, gesture: talk, show: "⚽", gag: true, beat: 1.0}
+    - {id: l10, by: anchor, say: "Et le prix ? Il y a une baisse ?", face: thinking, gesture: think}
+    - {id: l11, by: mayor, say: "Une baisse ? C'est déjà gratuit !", face: happy, gesture: talk}
+    - {id: l12, by: anchor, say: "Et la fermeture ?", face: thinking, gesture: talk}
+    - {id: l13, by: mayor, say: "La fermeture ? Le jour de l'arrivée de l'eau ! Les enfants ne sont pas d'accord !", face: happy, gesture: celebrate, gag: true, beat: 1.2}
+  outro:
+    high: {by: anchor, say: "Très bien ! Par conséquent, tu as gagné !"}
+    mid: {by: anchor, say: "Pas mal ! Néanmoins, tu peux faire mieux."}
+    low: {by: reporter, say: "Pas de problème ! D'ailleurs, la piscine n'a pas d'eau."}
+  challenge:
+    - {type: meaning, word: fr.v.cependant}
+    - {type: write, word: fr.v.la-fermeture}
+    - {type: blank, line: l5, answer: conséquent, options: [revanche, effet], word: fr.v.par-consequent}
+    - {type: truefalse, id: q4, say: "Il y a de l'eau dans la nouvelle piscine.", answer: false}
+    - {type: listen, line: l2, word: fr.v.la-construction}
+    - {type: order, line: l8, word: fr.v.en-revanche, accept: ["L'année prochaine ! En revanche, il y a une augmentation du sport !"]}
+    - {type: truefalse, id: q7, say: "La piscine est gratuite.", answer: true}
+    - {type: build, word: fr.v.neanmoins, tiles: [Néanmoins, la, piscine, est, très, belle, cependant, eau], accept: ["Néanmoins, la piscine est très belle."]}
+
+- id: fr.nw.l40
+  level: 40
+  review: draft_ai
+  emoji: "🐶"
+  cast: [{id: anchor, voice: m}, {id: reporter, voice: f}, {id: boy, voice: m, guest: true}, {id: mother, voice: f, guest: true}]
+  vocab: [fr.v.evident, fr.v.il-est-clair-que, fr.v.la-situation, fr.v.agir, fr.v.convaincu, fr.v.complique, fr.v.assurer, fr.v.l-argument, fr.v.convaincre, fr.v.reconnaitre, fr.v.l-exemple, fr.v.prouver, fr.v.accepter]
+  new: [fr.v.le-chien]
+  headline: "Comment convaincre sa mère ?"
+  lines:
+    - {id: l1, by: anchor, say: "Bonsoir ! Kami Info ! Ce soir, une situation très compliquée. Sarah ?", face: thinking, gesture: wave}
+    - {id: l2, by: reporter, say: "Bonsoir, James ! Ce petit garçon veut convaincre sa mère.", face: happy, gesture: explain}
+    - {id: l3, by: boy, say: "Je veux un chien. C'est évident !", face: happy, gesture: talk, show: "🐶"}
+    - {id: l4, by: mother, say: "Ce n'est pas évident du tout. Tu as un argument ?", face: neutral, gesture: talk}
+    - {id: l5, by: boy, say: "Il est clair que je suis grand. Je range ma chambre tous les jours !", face: encouraging, gesture: explain}
+    - {id: l6, by: mother, say: "Je ne suis pas convaincue. Tu dois le prouver !", face: thinking, gesture: think}
+    - {id: l7, by: boy, say: "Par exemple… regardez ma chambre !", face: happy, gesture: explain, show: "🛏️"}
+    - {id: l8, by: reporter, say: "Je reconnais que la chambre est très propre !", face: surprised, gesture: talk}
+    - {id: l9, by: mother, say: "C'est vrai… Bon, d'accord, j'accepte.", face: happy, gesture: talk}
+    - {id: l10, by: boy, say: "Merci ! Je vous assure, j'agis comme un grand !", face: happy, gesture: celebrate}
+    - {id: l11, by: reporter, say: "Mais… qui a rangé ta chambre ?", face: thinking, gesture: talk}
+    - {id: l12, by: boy, say: "Mon père ! Lui aussi, il veut un chien !", face: happy, gesture: celebrate, gag: true, beat: 1.2}
+    - {id: l13, by: anchor, say: "Une situation très compliquée… pour la mère !", face: happy, gesture: wave}
+  outro:
+    high: {by: anchor, say: "Très bien ! Tu m'as convaincu !"}
+    mid: {by: anchor, say: "Pas mal ! Encore un argument ?"}
+    low: {by: reporter, say: "Pas de problème ! Je t'assure, tu vas progresser."}
+  challenge:
+    - {type: meaning, word: fr.v.convaincre}
+    - {type: write, word: fr.v.l-argument}
+    - {type: blank, line: l6, answer: convaincue, options: [compliquée, évidente], word: fr.v.convaincu}
+    - {type: truefalse, id: q4, say: "Le garçon a rangé sa chambre.", answer: false}
+    - {type: listen, line: l8, word: fr.v.reconnaitre}
+    - {type: order, line: l5, word: fr.v.il-est-clair-que, accept: ["Il est clair que je suis grand. Je range ma chambre tous les jours !"]}
+    - {type: truefalse, id: q7, say: "La mère accepte le chien.", answer: true}
+    - {type: build, word: fr.v.prouver, tiles: [Je, ne, suis, pas, convaincue, Tu, dois, le, prouver, chien, argument], accept: ["Je ne suis pas convaincue. Tu dois le prouver !"]}

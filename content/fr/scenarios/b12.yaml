@@ -1,0 +1,194 @@
+# Conversations for Levels 21-30 (B1.2), asked for by the owner on 2026-12-19: everyday stories about health, shopping and
+# celebrations. Original texts, drafted by AI: not yet reviewed.
+- id: fr.sc.broken-arm
+  category: everyday
+  cefr: B1.2
+  unlock_level: 21
+  setting: cafe
+  characters: [{id: friend, voice: f}]
+  vocab: [fr.v.tout-a-coup, fr.v.la-peur, fr.v.heureusement, fr.v.quelle-histoire, fr.v.ah-bon]
+  grammar: [fr.g.pc-vs-imparfait, fr.g.reacting]
+  objectives: [ask, react, after, help]
+  start: t1
+  turns:
+    - id: t1
+      by: friend
+      say: "Salut ! Ne regarde pas mon bras comme ça, c'est une longue histoire."
+      replies:
+        - id: ask
+          objective: ask
+          next: t2
+          accept: ["Ah bon ? Qu'est-ce qui s'est passé ?", "Qu'est-ce qui s'est passé ?", "Qu'est-ce qui t'est arrivé ?", "Oh là là, raconte !", "Raconte-moi !"]
+          keywords: [[passe, arrive, raconte]]
+    - id: t2
+      by: friend
+      say: "Je descendais l'escalier avec mon vélo quand, tout à coup, le chat a traversé."
+      replies:
+        - id: react
+          objective: react
+          next: t3
+          accept: ["Quelle histoire ! Tu es tombée ?", "Tu es tombée ?", "Et alors, tu es tombée ?", "Oh non ! Tu as eu peur ?", "Ma pauvre ! Tu as eu mal ?"]
+          keywords: [[tombee, peur, mal, histoire]]
+    - id: t3
+      by: friend
+      say: "Oui, et le vélo est tombé sur moi ! Mais le chat va très bien, lui."
+      replies:
+        - id: after
+          objective: after
+          next: t4
+          accept: ["Heureusement ! Et toi, tu es allée à l'hôpital ?", "Tu es allée à l'hôpital ?", "Et ton bras, il est cassé ?", "Tu as vu un médecin ?", "Ton bras est cassé ?"]
+          keywords: [[hopital, medecin, casse, bras]]
+    - id: t4
+      by: friend
+      say: "Oui, il est cassé. Je ne peux pas faire la cuisine pendant un mois !"
+      replies:
+        - id: help
+          objective: help
+          next: end
+          accept: ["Je peux t'aider. Je viens ce soir ?", "Je peux t'aider !", "Je vais faire les courses pour toi.", "Viens manger chez moi ce soir.", "Je peux faire la cuisine pour toi.", "Appelle-moi si tu as besoin de quelque chose."]
+          keywords: [[aider, courses, viens, cuisine, appelle]]
+    - {id: end, by: friend, say: "Tu es un ange ! Mais cette fois, je prends l'ascenseur.", end: true}
+- id: fr.sc.sore-back
+  category: problems
+  cefr: B1.2
+  unlock_level: 22
+  setting: office
+  characters: [{id: doctor, voice: m}]
+  vocab: [fr.v.se-sentir]
+  grammar: [fr.g.pronominal-past, fr.g.feelings]
+  objectives: [problem, when, work, advice]
+  start: t1
+  turns:
+    - id: t1
+      by: doctor
+      say: "Bonjour, asseyez-vous. Comment vous sentez-vous aujourd'hui ?"
+      replies:
+        - id: problem
+          objective: problem
+          next: t2
+          accept: ["Pas très bien. J'ai très mal au dos.", "Je ne me sens pas bien. J'ai mal au dos.", "J'ai mal au dos.", "Je me sens fatigué et j'ai mal au dos.", "Je me sens fatiguée et j'ai mal au dos."]
+          keywords: [[dos, mal]]
+    - id: t2
+      by: doctor
+      say: "Je vois. Ça a commencé quand ?"
+      replies:
+        - id: when
+          objective: when
+          next: t3
+          accept: ["Samedi, quand j'ai aidé un ami à déménager.", "Samedi dernier.", "Depuis samedi.", "Il y a trois jours.", "Depuis trois jours.", "Hier, quand je me suis levé.", "Hier, quand je me suis levée.", "Depuis *."]
+          keywords: [[samedi, hier, depuis, jours, semaine, quand]]
+    - id: t3
+      by: doctor
+      say: "D'accord. Et vous restez souvent assis toute la journée ?"
+      replies:
+        - id: work
+          objective: work
+          next: t4
+          accept: ["Oui, je travaille devant un ordinateur.", "Oui, je travaille dans un bureau.", "Oui, toute la journée.", "Non, je marche beaucoup.", "Non, je suis souvent debout."]
+          keywords: [[travaille, oui, non, journee, marche]]
+    - id: t4
+      by: doctor
+      say: "Ce n'est pas grave. Marchez un peu chaque jour et ne portez rien de lourd."
+      replies:
+        - id: advice
+          objective: advice
+          next: end
+          accept: ["D'accord. Je peux faire du sport ?", "Je peux faire du sport ?", "Pendant combien de temps ?", "Est-ce que je dois prendre des médicaments ?", "D'accord, je vais marcher tous les jours.", "Merci, docteur."]
+          keywords: [[sport, temps, medicaments, marcher, merci, accord]]
+    - {id: end, by: doctor, say: "Attendez une semaine. Si ça ne va pas mieux, revenez me voir.", end: true}
+- id: fr.sc.winter-coat
+  category: shopping
+  cefr: B1.2
+  unlock_level: 24
+  setting: shop
+  characters: [{id: assistant, voice: f}]
+  vocab: [fr.v.la-vitrine, fr.v.en-solde, fr.v.lequel, fr.v.ce-que, fr.v.plaire]
+  grammar: [fr.g.ce-qui-ce-que, fr.g.lequel-celui]
+  objectives: [look, which, size, decide]
+  start: t1
+  turns:
+    - id: t1
+      by: assistant
+      say: "Bonsoir ! On ferme dans dix minutes, mais je peux vous aider."
+      replies:
+        - id: look
+          objective: look
+          next: t2
+          accept: ["Je cherche un manteau pour l'hiver.", "Merci ! Je cherche un manteau chaud.", "Je voudrais voir le manteau qui est dans la vitrine.", "Je cherche un cadeau pour mon père.", "Le manteau dans la vitrine me plaît beaucoup."]
+          keywords: [[manteau, cadeau, vitrine, cherche]]
+    - id: t2
+      by: assistant
+      say: "Il y en a deux dans la vitrine, le bleu et le vert. Lequel vous plaît ?"
+      replies:
+        - id: which
+          objective: which
+          next: t3
+          accept: ["Le vert. Il est en solde ?", "Le bleu. Il est en solde ?", "Celui-là, le vert.", "Je préfère le bleu.", "Je préfère le vert.", "Le moins cher !"]
+          keywords: [[vert, bleu, cher, celui]]
+    - id: t3
+      by: assistant
+      say: "Très bon choix, et il est en solde. Quelle taille vous faut-il ?"
+      replies:
+        - id: size
+          objective: size
+          next: t4
+          accept: ["Je ne sais pas exactement. Je peux l'essayer ?", "Je fais du quarante.", "Taille M, s'il vous plaît.", "Un grand, s'il vous plaît.", "Je peux l'essayer ?", "Je fais du *."]
+          keywords: [[essayer, taille, fais, grand, petit, quarante]]
+    - id: t4
+      by: assistant
+      say: "Voilà le vôtre. Il est chaud, et il a quatre poches pour vos clés !"
+      replies:
+        - id: decide
+          objective: decide
+          next: end
+          accept: ["C'est exactement ce que je cherchais !", "Parfait, je le prends.", "Il me plaît beaucoup, je le prends.", "Il est trop grand pour moi.", "Je vais réfléchir, merci."]
+          keywords: [[cherchais, prends, plait, grand, reflechir]]
+    - {id: end, by: assistant, say: "Très bien. Passez vite à la caisse, on va fermer !", end: true}
+- id: fr.sc.christmas-eve
+  category: everyday
+  cefr: B1.2
+  unlock_level: 30
+  setting: home
+  characters: [{id: friend, voice: m}]
+  vocab: [fr.v.noel, fr.v.la-tradition, fr.v.le-sapin, fr.v.decorer, fr.v.le-repas, fr.v.la-bougie]
+  grammar: [fr.g.cause, fr.g.purpose]
+  objectives: [plans, accept, bring, tradition]
+  start: t1
+  turns:
+    - id: t1
+      by: friend
+      say: "Dis-moi, tu fais quelque chose de spécial pour Noël cette année ?"
+      replies:
+        - id: plans
+          objective: plans
+          next: t2
+          accept: ["Non, rien de spécial. Ma famille est loin.", "Non, je reste ici cette année.", "Pas encore. Et toi ?", "Je vais chez ma sœur le vingt-cinq.", "Non, je ne fête pas Noël.", "Je ne sais pas encore."]
+          keywords: [[non, reste, encore, famille, vais, fete, rien]]
+    - id: t2
+      by: friend
+      say: "Alors viens chez nous le vingt-quatre ! Tous les voisins sont invités."
+      replies:
+        - id: accept
+          objective: accept
+          next: t3
+          accept: ["Avec plaisir, merci beaucoup !", "Merci, c'est très gentil !", "Volontiers ! À quelle heure ?", "Super idée ! À quelle heure ?", "Désolé, je ne peux pas le vingt-quatre.", "Désolée, je ne peux pas le vingt-quatre."]
+          keywords: [[plaisir, merci, idee, heure, volontiers, desole, desolee]]
+    - id: t3
+      by: friend
+      say: "Chacun apporte un plat de son pays, afin de faire un grand repas ensemble."
+      replies:
+        - id: bring
+          objective: bring
+          next: t4
+          accept: ["J'apporterai un gâteau.", "Je vais faire un gâteau.", "J'apporterai du pain et du fromage.", "Je ferai un plat de mon pays.", "J'apporterai *.", "Je ne sais pas cuisiner. J'apporterai des bougies !"]
+          keywords: [[apporterai, ferai, faire, apporte]]
+    - id: t4
+      by: friend
+      say: "Parfait ! Et il y a une tradition chez nous : les enfants décorent le sapin à minuit."
+      replies:
+        - id: tradition
+          objective: tradition
+          next: end
+          accept: ["Quelle belle tradition !", "À minuit ? Ils ne dorment pas ?", "J'adore cette idée !", "Chez moi, on décore le sapin en famille.", "Chez moi, on *.", "C'est original !"]
+          keywords: [[tradition, minuit, adore, chez, original, idee]]
+    - {id: end, by: friend, say: "Oui, et grâce à eux, il est toujours un peu bizarre. À bientôt !", end: true}

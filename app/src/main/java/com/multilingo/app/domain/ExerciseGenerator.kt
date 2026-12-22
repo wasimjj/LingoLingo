@@ -44,6 +44,11 @@ open class CourseTexts(course: Course) {
     /** Two words of the course that can mean the same. Offered together, one of two right answers would be marked wrong. */
     open fun rivals(a: Word, b: Word): Boolean = meanings.getValue(norm(a.target)).let { m -> meanings.getValue(norm(b.target)).any { it in m } }
 
+    private val byMeaning: Map<String, List<Word>> by lazy { words.flatMap { w -> w.acceptedNative.map { norm(it) to w } }.groupBy({ it.first }, { it.second }) }
+
+    /** Every word of the course that can mean [native]. */
+    fun meaning(native: String): List<Word> = byMeaning[norm(native)].orEmpty()
+
     private val byTile: Map<String, List<Word>> by lazy { tiles { listOf(it.target) } }
     private val byNativeTile: Map<String, List<Word>> by lazy { tiles { it.acceptedNative } }
 
@@ -237,7 +242,9 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
             .take(12)
         val spots = Crosswords.layout(pool.map { Crosswords.letters(it.third.first)!! }, n, random) ?: return null
         val entries = pool.zip(spots).mapNotNull { (t, s) ->
-            s?.let { CrossEntry(t.first, t.third.first, Crosswords.letters(t.third.first)!!, t.second.native, t.third.second, s.row, s.col, s.across) }
+            val letters = Crosswords.letters(t.third.first)!!
+            s?.let { CrossEntry(t.first, t.third.first, letters, t.second.native, t.third.second, s.row, s.col, s.across,
+                Crosswords.telling(letters, texts.meaning(t.second.native).mapNotNull { o -> Crosswords.term(o.target)?.let { Crosswords.letters(it.first) } })) }
         }
         // Numbered as in a printed crossword: top to bottom, then left to right.
         return Exercise.Crossword(entries.sortedWith(compareBy({ it.row }, { it.col }, { !it.across })))

@@ -11,16 +11,26 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -29,6 +39,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -41,6 +52,8 @@ import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftShape
+import com.multilingo.app.ui.theme.Spacing
 import kotlinx.coroutines.launch
 
 /** True when text is so large (Android's font size times the app's own) that things side by side should go below each other. */
@@ -90,6 +103,21 @@ fun FitWords(texts: List<String>, style: TextStyle, inset: Dp, modifier: Modifie
         s to with(density) { (texts.maxOfOrNull { measurer.measure(it, s, constraints = Constraints(maxWidth = width)).size.height } ?: 0).toDp() }
     }
     content(fit, height)
+}
+
+/** What slides up from the bottom: a card like the others, round on every side and lifted off the screen behind it. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SoftSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    val c = LocalSoft.current
+    val shape = RoundedCornerShape(SoftShape.card)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color.Transparent, contentColor = c.text, dragHandle = null) {
+        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(Spacing.l).shadow(12.dp, shape).background(c.surface, shape).border(1.dp, c.line, shape)
+            .padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally))
+            content()
+        }
+    }
 }
 
 /** One text whose words are never broken. */

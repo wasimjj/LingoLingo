@@ -723,3 +723,57 @@
 - {id: "fr.w.nagez", text: "nagez", ipa: "na.ʒe", of: "nager", review: "draft_ai"}
 - {id: "fr.w.attendez", text: "attendez", ipa: "a.tɑ̃.de", of: "attendre", review: "draft_ai"}
 - {id: "fr.w.desserts", text: "desserts", ipa: "de.sɛʁ", of: "le dessert", review: "draft_ai"}
+- {id: "fr.w.criait", text: "criait", ipa: "kʁi.ɛ", of: "crier", review: "draft_ai"}
+- {id: "fr.w.sorti", text: "sorti", ipa: "sɔʁ.ti", of: "sortir", review: "draft_ai"}
+- {id: "fr.w.traverse-pres", text: "traverse", ipa: "tʁa.vɛʁs", of: "traverser", review: "draft_ai"}
+- {id: "fr.w.chats", text: "chats", ipa: "ʃa", of: "le chat", review: "draft_ai"}
+- {id: "fr.w.entendez", text: "entendez", ipa: "ɑ̃.tɑ̃.de", of: "s'entendre", review: "draft_ai"}
+- {id: "fr.w.reconcilie", text: "réconcilié", ipa: "ʁe.kɔ̃.si.lje", of: "se réconcilier", review: "draft_ai"}
+- {id: "fr.w.sentais", text: "sentais", ipa: "sɑ̃.tɛ", of: "se sentir", review: "draft_ai"}
+- {id: "fr.w.prete", text: "prêté", ipa: "pʁɛ.te", of: "prêter", review: "draft_ai"}
+- {id: "fr.w.range", text: "range", ipa: "ʁɑ̃ʒ", of: "ranger", review: "draft_ai"}
+- {id: "fr.w.range-pp", text: "rangé", ipa: "ʁɑ̃.ʒe", of: "ranger", review: "draft_ai"}
+- {id: "fr.w.rangee", text: "rangée", ipa: "ʁɑ̃.ʒe", of: "ranger", review: "draft_ai"}
+- {id: "fr.w.telephone", text: "téléphoné", ipa: "te.le.fɔ.ne", of: "téléphoner", review: "draft_ai"}
+- {id: "fr.w.mangeons", text: "mangeons", ipa: "mɑ̃.ʒɔ̃", of: "manger", review: "draft_ai"}
+- {id: "fr.w.rangeons", text: "rangeons", ipa: "ʁɑ̃.ʒɔ̃", of: "ranger", review: "draft_ai"}
+- {id: "fr.w.recycle", text: "recycle", ipa: "ʁə.si.kl", of: "recycler", review: "draft_ai"}
+- {id: "fr.w.trions", text: "trions", ipa: "tʁi.ɔ̃", of: "trier", review: "draft_ai"}
+- {id: "fr.w.voit", text: "voit", ipa: "vwa", of: "voir", review: "draft_ai"}
+- {id: "fr.w.apprend", text: "apprend", ipa: "a.pʁɑ̃", of: "apprendre", review: "draft_ai"}
+- {id: "fr.w.progressez", text: "progressez", ipa: "pʁɔ.ɡʁɛ.se", of: "progresser", review: "draft_ai"}
+- {id: "fr.w.parle-2", text: "parlé", ipa: "paʁ.le", of: "parler", review: "draft_ai"}
+- {id: "fr.w.puisqu-elided", text: "puisqu'", ipa: "pɥisk", of: "puisque", review: "draft_ai"}
+- {id: "fr.w.dorment", text: "dorment", ipa: "dɔʁm", of: "dormir", review: "draft_ai"}
+- {id: "fr.w.lutte", text: "lutte", ipa: "lyt", of: "lutter", review: "draft_ai"}
+- {id: "fr.w.mangent", text: "mangent", ipa: "mɑ̃ʒ", of: "manger", review: "draft_ai"}
+- {id: "fr.w.depeche", text: "dépêche", ipa: "de.pɛʃ", of: "se dépêcher", review: "draft_ai"}
+- {id: "fr.w.depechez-vous", text: "dépêchez-vous", ipa: "de.pɛ.ʃe.vu", of: "se dépêcher", review: "draft_ai"}
+- {id: "fr.w.gagne", text: "gagne", ipa: "ɡaɲ", of: "gagner", review: "draft_ai"}
+- {id: "fr.w.gagne-pp", text: "gagné", ipa: "ɡa.ɲe", of: "gagner", review: "draft_ai"}
+- {id: "fr.w.imaginez", text: "imaginez", ipa: "i.ma.ʒi.ne", of: "imaginer", review: "draft_ai"}
+- {id: "fr.w.prennent", text: "prennent", ipa: "pʁɛn", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.reveils", text: "réveils", ipa: "ʁe.vɛj", of: "le réveil", review: "draft_ai"}
+- {id: "fr.w.revise-pp", text: "révisé", ipa: "ʁe.vi.ze", of: "réviser", review: "draft_ai"}
+- {id: "fr.w.annonce", text: "annoncé", ipa: "a.nɔ̃.se", of: "annoncer", review: "draft_ai"}
+- {id: "fr.w.avoue-pres", text: "avoue", ipa: "a.vu", of: "avouer", review: "draft_ai"}
+- {id: "fr.w.crois", text: "crois", ipa: "kʁwa", of: "croire", review: "draft_ai"}
+- {id: "fr.w.jure-pres", text: "jure", ipa: "ʒyʁ", of: "jurer", review: "draft_ai"}
+- {id: "fr.w.ment", text: "ment", ipa: "mɑ̃", of: "mentir", review: "draft_ai"}
+- {id: "fr.w.pretendait", text: "prétendait", ipa: "pʁe.tɑ̃.dɛ", of: "prétendre", review: "draft_ai"}
+- {id: "fr.w.meilleurs", text: "meilleurs", ipa: "mɛ.jœʁ", of: "meilleur", review: "draft_ai"}
+- {id: "fr.w.oiseaux", text: "oiseaux", ipa: "wa.zo", of: "l'oiseau", review: "draft_ai"}
+- {id: "fr.w.regardez", text: "regardez", ipa: "ʁə.ɡaʁ.de", of: "regarder", review: "draft_ai"}
+- {id: "fr.w.arrivent", text: "arrivent", ipa: "a.ʁiv", of: "arriver", review: "draft_ai"}
+- {id: "fr.w.gardes", text: "gardes", ipa: "ɡaʁd", of: "garder", review: "draft_ai"}
+- {id: "fr.w.progresses", text: "progresses", ipa: "pʁɔ.ɡʁɛs", of: "progresser", review: "draft_ai"}
+- {id: "fr.w.remplace", text: "remplace", ipa: "ʁɑ̃.plas", of: "remplacer", review: "draft_ai"}
+- {id: "fr.w.glaces", text: "glaces", ipa: "ɡlas", of: "la glace", review: "draft_ai"}
+- {id: "fr.w.vend", text: "vend", ipa: "vɑ̃", of: "vendre", review: "draft_ai"}
+- {id: "fr.w.vendent", text: "vendent", ipa: "vɑ̃d", of: "vendre", review: "draft_ai"}
+- {id: "fr.w.vends", text: "vends", ipa: "vɑ̃", of: "vendre", review: "draft_ai"}
+- {id: "fr.w.participe-pres", text: "participe", ipa: "paʁ.ti.sip", of: "participer", review: "draft_ai"}
+- {id: "fr.w.peins", text: "peins", ipa: "pɛ̃", of: "peindre", review: "draft_ai"}
+- {id: "fr.w.jouent", text: "jouent", ipa: "ʒu", of: "jouer", review: "draft_ai"}
+- {id: "fr.w.agis", text: "agis", ipa: "a.ʒi", of: "agir", review: "draft_ai"}
+- {id: "fr.w.interesse", text: "intéresse", ipa: "ɛ̃.te.ʁɛs", of: "intéresser", review: "draft_ai"}

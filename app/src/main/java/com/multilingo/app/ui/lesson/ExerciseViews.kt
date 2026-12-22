@@ -94,6 +94,7 @@ import com.multilingo.app.ui.soft.SoftButton
 import com.multilingo.app.ui.soft.SoftCard
 import com.multilingo.app.ui.soft.SoftIconButton
 import com.multilingo.app.ui.soft.SoftRow
+import com.multilingo.app.ui.soft.largeText
 import com.multilingo.app.ui.soft.sunk
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.LocalSoft
@@ -162,7 +163,7 @@ fun ExerciseContent(
             )
         }
         is Exercise.FillBlank -> {
-            SoftCard(padding = Spacing.xl) {
+            SoftCard(gap = Spacing.s) {
                 val blank = when {
                     grade != null -> exercise.options[exercise.correctIndex]
                     else -> "_____"
@@ -175,15 +176,15 @@ fun ExerciseContent(
                     SoftType.title, on = Modifier.semantics { contentDescription = blankA11y },
                 )
                 Muted(exercise.hint)
-                // The sound gives the word away, so it comes with the answer. The place is kept.
-                Box(Modifier.heightIn(min = 48.dp)) { if (grade != null) Sound(vm, exercise.fullSentence) }
+                // The sound gives the word away, so it comes with the answer.
+                if (grade != null) Sound(vm, exercise.fullSentence)
             }
             ChoiceList(exercise.options, exercise.correctIndex, turn, grade, onAnswerChange, lang = vm.active?.target)
             LaunchedEffect(grade) { if (grade != null && autoplay) vm.speak(exercise.fullSentence) }
         }
         is Exercise.TrueFalse -> {
             LaunchedEffect(turn) { if (autoplay) vm.speak(exercise.statement) }
-            SoftCard(padding = Spacing.xl) {
+            SoftCard(gap = Spacing.s) {
                 TapWords(vm, exercise.statement, SoftType.title)
                 Sound(vm, exercise.statement)
                 // The meaning would give the answer away, so it comes with it.
@@ -197,11 +198,22 @@ fun ExerciseContent(
 /** What is asked, with its sound: who says it, again, and slower. Nothing here moves when an answer is given. */
 @Composable
 private fun PromptCard(vm: AppViewModel, text: String, speakable: Boolean) {
-    SoftCard(padding = Spacing.xl) {
+    // A short word shares one row with its sound, so the card is only as big as what is in it.
+    if (speakable && text.length <= SHORT_PROMPT && vm.canSay(text) && !largeText()) SoftCard {
+        SoftRow(gap = Spacing.s) {
+            SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_hear, text), { vm.speak(text) })
+            TapWords(vm, text, SoftType.title, Modifier.weight(1f))
+            QuietButton(stringResource(R.string.vocab_slower), { vm.speak(text, slow = true) })
+            Narrator(vm, text)
+        }
+    } else SoftCard(gap = Spacing.s) {
         if (speakable) TapWords(vm, text, SoftType.title) else WholeWords(text, SoftType.title)
         if (speakable) Sound(vm, text)
     }
 }
+
+/** Letters of a prompt that fits between its two sound buttons. */
+private const val SHORT_PROMPT = 10
 
 @Composable
 private fun Sound(vm: AppViewModel, text: String) {
@@ -245,15 +257,15 @@ internal fun Narrator(vm: AppViewModel, text: String, size: Dp = 32.dp) {
 @Composable
 private fun ListenPrompt(vm: AppViewModel, text: String, revealed: Boolean) {
     val c = LocalSoft.current
-    SoftCard(padding = Spacing.xl) {
+    SoftCard(gap = Spacing.s) {
         if (!vm.canSay(text)) Text(stringResource(R.string.ex_no_audio), style = SoftType.body, color = c.danger)
         else SoftRow {
-            SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_play_sentence), { vm.speak(text) }, size = 72.dp, filled = true)
+            SoftIconButton(painterResource(R.drawable.ic_speaker), stringResource(R.string.a11y_play_sentence), { vm.speak(text) }, size = 56.dp, filled = true)
             QuietButton(stringResource(R.string.vocab_slower), { vm.speak(text, slow = true) }, Modifier.weight(1f))
             Narrator(vm, text, 40.dp)
         }
-        // Always there, so the tiles below stay where they are when the text appears.
-        if (revealed) TapWords(vm, text, SoftType.title) else WholeWords(" ", SoftType.title)
+        // Takes no place before the answer: the tiles need it. They are done with when the text appears.
+        if (revealed) TapWords(vm, text, SoftType.title)
     }
 }
 
@@ -357,27 +369,31 @@ private fun TileBuilder(
 
     if (vm != null && !vm.holdTipSeen && grade == null) HoldTip(vm)
     val hold = stringResource(R.string.a11y_word_meaning)
-    WordsInDirection(rtl) { FitWords(bank, SoftType.strong, 50.dp) { fit, _ -> Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+    // A long sentence: narrower tiles, so that every tile is in sight without scrolling.
+    val many = bank.size > 10
+    val gap = if (many) 6.dp else 8.dp
+    val side = if (many) 10.dp else 14.dp
+    WordsInDirection(rtl) { FitWords(bank, SoftType.strong, 50.dp) { fit, _ -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         FlowRow(
             Modifier.fillMaxWidth().heightIn(min = 124.dp).sunk().padding(10.dp)
                 .semantics { contentDescription = answerA11y },
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap),
         ) {
             chosen.toList().forEach { idx ->
-                Tile(bank[idx], fit, enabled = grade == null, label = stringResource(R.string.a11y_remove_word, bank[idx]), onHold = vm?.let { v -> { v.showWord(bank[idx]) } }, holdLabel = hold) {
+                Tile(bank[idx], fit, side, enabled = grade == null, label = stringResource(R.string.a11y_remove_word, bank[idx]), onHold = vm?.let { v -> { v.showWord(bank[idx]) } }, holdLabel = hold) {
                     chosen.remove(idx); publish()
                 }
             }
         }
         FlowRow(
             Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(gap),
         ) {
             bank.forEachIndexed { i, word ->
                 val used = i in chosen
-                Tile(word, fit, enabled = grade == null && !used, ghost = used, label = stringResource(R.string.a11y_add_word, word), onHold = vm?.let { v -> { v.showWord(word) } }, holdLabel = hold) {
+                Tile(word, fit, side, enabled = grade == null && !used, ghost = used, label = stringResource(R.string.a11y_add_word, word), onHold = vm?.let { v -> { v.showWord(word) } }, holdLabel = hold) {
                     chosen.add(i); publish()
                     speakTiles?.invoke(word)
                 }
@@ -410,14 +426,14 @@ private fun HoldTip(vm: AppViewModel) {
 }
 
 @Composable
-private fun Tile(text: String, style: TextStyle, enabled: Boolean, ghost: Boolean = false, label: String, onHold: (() -> Unit)? = null, holdLabel: String? = null, onClick: () -> Unit) {
+private fun Tile(text: String, style: TextStyle, side: Dp, enabled: Boolean, ghost: Boolean = false, label: String, onHold: (() -> Unit)? = null, holdLabel: String? = null, onClick: () -> Unit) {
     OptionCard(
         state = if (ghost) OptionState.DISABLED else OptionState.IDLE,
         onClick = { if (enabled) onClick() },
         onLongClick = onHold,
         onLongClickLabel = holdLabel,
         role = Role.Button,
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+        contentPadding = PaddingValues(horizontal = side, vertical = 10.dp),
         modifier = Modifier.semantics { contentDescription = label },
     ) {
         Text(
@@ -746,7 +762,7 @@ private fun WordFeedback(vm: AppViewModel, words: List<com.multilingo.app.domain
 private fun micGranted(context: android.content.Context) =
     androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
 
-private fun problemText(p: SpeechProblem) = when (p) {
+internal fun problemText(p: SpeechProblem) = when (p) {
     SpeechProblem.NOTHING_HEARD -> R.string.speak_nothing_heard
     SpeechProblem.NOT_UNDERSTOOD -> R.string.speak_not_understood
     SpeechProblem.NO_LANGUAGE -> R.string.speak_no_language

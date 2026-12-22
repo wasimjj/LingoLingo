@@ -65,6 +65,14 @@ class CrosswordTest {
         assertEquals(4, spots!!.count { it != null })
     }
 
+    /** "the lesson" is la leçon and le cours, five letters each: the letter that tells them apart is there from the start. */
+    @Test fun aClueWithTwoAnswersShowsALetter() {
+        assertEquals(setOf(0), Crosswords.telling("LECON", listOf("COURS", "LECON", "CLASSE")))
+        assertEquals(setOf(2), Crosswords.telling("QUE", listOf("QUI")))
+        assertEquals(setOf(0), Crosswords.telling("PARTIR", listOf("SORTIR", "VENDRE"))) // one letter is enough for both
+        assertEquals(emptySet<Int>(), Crosswords.telling("GARE", emptyList()))
+    }
+
     @Test fun wordsWithNoLetterInCommonDoNotFit() = assertNull(Crosswords.layout(listOf("ABC", "XYZ"), 2, Random(1)))
 
     /** Every checkpoint and review lesson of the course, every part, several seeds and levels: a valid crossword of the right size. */

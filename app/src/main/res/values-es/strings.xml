@@ -219,11 +219,6 @@
     <string name="lesson_cant_speak">No puedo hablar ahora</string>
     <string name="lesson_cant_listen">No puedo escuchar ahora</string>
     <string name="lesson_check">Comprobar</string>
-    <plurals name="lesson_steps_left">
-        <item quantity="one">Queda %1$d paso</item>
-        <item quantity="many">Quedan %1$d pasos</item>
-        <item quantity="other">Quedan %1$d pasos</item>
-    </plurals>
     <plurals name="lesson_words">
         <item quantity="one">%1$d palabra</item>
         <item quantity="many">%1$d palabras</item>
@@ -809,4 +804,18 @@
         <item quantity="many">%1$d puestos menos</item>
         <item quantity="other">%1$d puestos menos</item>
     </plurals>
+    <string name="call_open">Llamar</string>
+    <string name="call_title">Llamada</string>
+    <string name="call_listening">Te escucho… toca cuando termines</string>
+    <string name="call_thinking">Pensando…</string>
+    <string name="call_speaking">Hablando… toca para interrumpir</string>
+    <string name="call_start">Saluda en %1$s para empezar.</string>
+    <string name="call_your_turn">Tu turno</string>
+    <string name="call_you">Tú: %1$s</string>
+    <string name="call_no_recognizer">Las llamadas necesitan el reconocimiento de voz sin conexión del teléfono en %1$s (Android 13 o posterior). Puedes seguir escribiendo.</string>
+    <string name="call_talk">Toca para hablar</string>
+    <string name="call_stop_talking">He terminado</string>
+    <string name="call_subtitles_hide">Ocultar subtítulos</string>
+    <string name="call_subtitles_show">Mostrar subtítulos</string>
+    <string name="call_end">Colgar</string>
 </resources>

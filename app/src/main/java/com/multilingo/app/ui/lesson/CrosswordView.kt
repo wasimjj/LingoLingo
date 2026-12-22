@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.lesson
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,17 +8,23 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -57,16 +64,23 @@ import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
+import kotlinx.coroutines.delay
 
 private typealias Cell = Pair<Int, Int>
 
 /** "la ___" next to a clue: the article the word is taught with, a gender hint. */
 private fun articleHint(e: CrossEntry) = e.article?.let { if (it.endsWith("'")) "${it}___" else "$it ___" }
 
+/** The rows of the grid shown while the keyboard covers half the screen: the word being typed and up to two on each side. */
+internal fun typingRows(row: Int, rows: Int, show: Int = 5): IntRange =
+    (row - show / 2).coerceIn(0, (rows - show).coerceAtLeast(0)).let { it until minOf(rows, it + show) }
+
 /**
  * A small crossword: tap a word (in the grid or its clue) and type; letters go into the grid one by one, accents not
  * needed, as in French crosswords. A hint shows a letter, at most half of each word. Each word is graded on its own.
+ * While the keyboard is open the grid turns so that the chosen word lies flat, and only the rows around it are shown.
  */
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, grade: Grade?, onAnswerChange: (UserAnswer?) -> Unit) {
     val c = LocalSoft.current
@@ -97,6 +111,7 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
     fun back() { input.back(); report() }
     fun hint() { input.hint(); report() }
     LaunchedEffect(open) { if (!open) keyboard?.hide() }
+    DisposableEffect(Unit) { onDispose { keyboard?.hide() } } // leaving the lesson closes it too
 
     // Invisible: it only carries the keyboard's letters to the grid. Each change is compared with the last one, so letters
     // typed faster than the screen redraws are neither lost nor doubled. It starts with a space so a backspace is always seen.
@@ -119,22 +134,28 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
     val state = e.cells.joinToString(" ") { cells[it]?.toString() ?: "_" }
     val spoken = stringResource(if (e.across) R.string.crossword_across else R.string.crossword_down, input.sel + 1, e.clue, state)
     // Above the grid, so it stays in sight while the keyboard is open.
+    val typing = open && WindowInsets.isImeVisible
+    val flat = typing && !e.across // a word going down is laid across: the keyboard would hide its end
+    val view = remember { BringIntoViewRequester() }
+    LaunchedEffect(input.sel, typing) { if (typing) { delay(300); view.bringIntoView() } } // once the keyboard has stopped moving
+    Column(Modifier.bringIntoViewRequester(view), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
     if (open) Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
         liveRegion = LiveRegionMode.Polite
         contentDescription = spoken
     }, horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
-        Text((input.sel + 1).toString() + if (e.across) " →" else " ↓", style = SoftType.strong, color = c.muted)
+        Text((input.sel + 1).toString() + if (e.across || flat) " →" else " ↓", style = SoftType.strong, color = c.muted)
         Text(e.clue + (articleHint(e)?.let { " · $it" } ?: ""), Modifier.weight(1f), style = SoftType.body, color = c.text)
         Text(state, style = SoftType.strong, color = c.accent)
     }
 
     WordsInDirection(vm.isRtl(vm.active?.target)) { // the grid follows the learning language, not the interface
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val size = minOf(44.dp, maxWidth / cols)
+        val size = minOf(44.dp, maxWidth / if (flat) rows else cols)
+        val shown = if (flat) cols else rows
         Column(Modifier.clearAndSetSemantics {}) {
-            for (r in 0 until rows) Row {
-                for (col in 0 until cols) {
-                    val p = r to col
+            for (r in if (typing) typingRows(if (flat) e.col else e.row, shown) else 0 until shown) Row {
+                for (col in 0 until if (flat) rows else cols) {
+                    val p = if (flat) col to r else r to col
                     val here = owner[p]
                     if (here == null) { Spacer(Modifier.size(size)); continue }
                     val mine = entries[input.sel] in here
@@ -172,6 +193,7 @@ internal fun CrosswordView(vm: AppViewModel, ex: Exercise.Crossword, turn: Int, 
             }
         }
     } }
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         entries.forEachIndexed { i, x ->
@@ -219,6 +241,8 @@ internal class CrosswordInput(private val entries: List<CrossEntry>) {
         private set
     var pos by mutableIntStateOf(0)
         private set
+
+    init { entries.forEach { e -> e.shown.forEach { cells[e.cell(it)] = e.letters[it]; given[e.cell(it)] = true } } }
 
     private fun locked(i: Int): Boolean {
         val p = entries[sel].cell(i)

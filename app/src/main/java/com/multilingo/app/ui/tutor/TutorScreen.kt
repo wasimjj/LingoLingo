@@ -43,6 +43,7 @@ import com.multilingo.app.ui.characters.Expression
 import com.multilingo.app.ui.components.ScreenScaffold
 import com.multilingo.app.ui.scenario.Trouble
 import com.multilingo.app.ui.soft.ChatInput
+import com.multilingo.app.ui.soft.KeepNewestInView
 import com.multilingo.app.ui.soft.HearButton
 import com.multilingo.app.ui.soft.LinkRow
 import com.multilingo.app.ui.soft.Muted
@@ -61,9 +62,9 @@ import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 
 /** A mode of the tutor: its code (sent to the server), its name, who stands for it and what it does. */
-private class Mode(val id: String, val label: Int, val host: String?, val does: Int)
+internal class Mode(val id: String, val label: Int, val host: String?, val does: Int)
 
-private val MODES = listOf(
+internal val MODES = listOf(
     Mode("learning", R.string.tutor_mode_learning, null, R.string.tutor_does_learning),
     Mode("immersion", R.string.tutor_mode_immersion, "tina", R.string.tutor_does_immersion),
     Mode("interview", R.string.tutor_mode_interview, "james", R.string.tutor_does_interview),
@@ -74,17 +75,21 @@ private val MODES = listOf(
  * Corrections show whether they were verified against reviewed course content or are AI suggestions.
  */
 @Composable
-fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit) {
+fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit, onCall: () -> Unit) {
     val a = vm.active ?: return
     var input by rememberSaveable { mutableStateOf("") }
     val state = rememberLazyListState()
     val signedIn = vm.account.email != null
     val mode = MODES.firstOrNull { it.id == vm.tutorMode } ?: MODES.first()
+    val persona = mode.host?.let(Cast::byId)?.name ?: stringResource(R.string.kami_name)
+    androidx.compose.runtime.SideEffect { vm.tutorPersona = persona }
     val small = largeText() || LocalConfiguration.current.screenHeightDp < 640
     val rows = vm.tutorLines.size + (if (small) 1 else 0) + (if (vm.aiBusy) 1 else 0)
     LaunchedEffect(rows) { if (vm.tutorLines.isNotEmpty()) state.animateScrollToItem(rows - 1) }
+    KeepNewestInView(state)
 
     ScreenScaffold(stringResource(R.string.tutor_title), onBack = null, scroll = false, actions = {
+        if (signedIn) QuietButton(stringResource(R.string.call_open), onCall)
         if (vm.tutorLines.isNotEmpty()) QuietButton(stringResource(R.string.tutor_new_chat), { vm.clearTutor() })
     }) {
         val modes = @Composable { SoftSegments(MODES.map { stringResource(it.label) }, MODES.indexOf(mode), { vm.tutorMode = MODES[it].id }) }

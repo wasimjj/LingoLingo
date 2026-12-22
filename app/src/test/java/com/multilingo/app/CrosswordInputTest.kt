@@ -4,6 +4,7 @@ import com.multilingo.app.data.ItemKind
 import com.multilingo.app.data.ItemRef
 import com.multilingo.app.domain.CrossEntry
 import com.multilingo.app.ui.lesson.CrosswordInput
+import com.multilingo.app.ui.lesson.typingRows
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -55,6 +56,20 @@ class CrosswordInputTest {
         x.select(0); x.typeAll("MONSIAUR") // wrong letter where ET crosses
         x.select(0, 5); x.typeAll("E")
         assertEquals("MONSIEUR", x.word(0))
+    }
+
+    @Test fun aLetterShownFromTheStartIsLocked() {
+        val x = CrosswordInput(listOf(entries[0].copy(shown = setOf(0))))
+        assertEquals(1, x.cursor)
+        x.typeAll("ONSIEUR")
+        assertEquals("MONSIEUR", entries[0].cells.joinToString("") { x.cells[it].toString() })
+    }
+
+    @Test fun whileTypingOnlyTheRowsAroundTheWordAreShown() {
+        assertEquals(3..7, typingRows(5, 10))
+        assertEquals(0..4, typingRows(0, 10))
+        assertEquals(5..9, typingRows(9, 10))
+        assertEquals(0..2, typingRows(1, 3)) // a small grid stays whole
     }
 
     @Test fun anEmptyCrossingCellCanBeTypedFromEitherWord() {

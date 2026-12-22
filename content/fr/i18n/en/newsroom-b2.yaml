@@ -1,0 +1,551 @@
+# English for the Kami Newsroom episodes, Levels 21-40 (B1.2-B2). Drafted by AI: not yet reviewed.
+fr.v.le-chat: {gloss: ["the cat", "cat"]}
+fr.v.la-glace: {gloss: ["the ice cream", "ice cream"]}
+fr.v.vendre: {gloss: ["to sell", "sell"]}
+fr.v.l-oiseau: {gloss: ["the bird", "bird"]}
+fr.v.le-perroquet: {gloss: ["the parrot", "parrot"]}
+
+fr.nw.l21:
+  title: A cat crosses the restaurant
+  headline: "A cat crosses the restaurant!"
+  roles: {man: "A customer"}
+  lines:
+    l1: "Good evening! Kami News! James is in a restaurant. James, what happened?"
+    l2: "Good evening, Sarah! I had just eaten a cake, and all of a sudden…"
+    l3: "…a cat came out of the kitchen! It crossed the restaurant!"
+    l4: "When it crossed, I was in the middle of eating my fish."
+    l5: "And the cat? What did it do?"
+    l6: "It took my fish! I shouted, but it went out!"
+    l7: "While the gentleman was shouting?"
+    l8: "Yes! And now, I'm busy doing the washing-up."
+    l9: "The washing-up? But… James?"
+    l10: "Because the cat… is my cat!"
+    l11: "Just one small problem: who's going to pay for my fish?"
+    l12: "Me… with the washing-up!"
+  outro:
+    high: "Very good! You didn't do the washing-up!"
+    mid: "Not bad! What happened with the cat?"
+    low: "No problem… I'm still doing the washing-up!"
+  statements:
+    q4: "The cat took the man's fish."
+    q7: "The cat is the man's cat."
+  challenge:
+    build: "Say that you had just eaten a cake."
+
+fr.nw.l22:
+  title: Jealous of a cat
+  headline: "Jealous… of a cat!"
+  roles: {wife: "The wife", husband: "The husband"}
+  lines:
+    l1: "Good evening! Kami News! Tina is with a couple."
+    l2: "Good evening, David! They got married thirty years ago. But yesterday, they had an argument!"
+    l3: "What happened, madam?"
+    l4: "Because of the cat! It adores my husband. Me, it doesn't even look at me!"
+    l5: "You're jealous… of a cat?"
+    l6: "Yes! I felt lonely. I was very disappointed."
+    l7: "And the next day?"
+    l8: "The next day, we made up. We bought a second cat!"
+    l9: "And the second cat adores me! I'm happy and proud!"
+    l10: "And you, sir? How do you feel?"
+    l11: "Me? Both cats are with my wife… I'm jealous!"
+    l12: "So, do you get on well?"
+    l13: "Yes… but tomorrow, we're buying a third cat!"
+  outro:
+    high: "Very good! You're proud, aren't you?"
+    mid: "Not bad! Do you remember the story?"
+    low: "No problem! The cat is very happy."
+  statements:
+    q4: "The first cat adores the woman."
+    q7: "The couple made up the next day."
+  challenge:
+    build: "Say that you felt lonely."
+
+fr.nw.l23:
+  title: The vacuum cleaner that eats everything
+  headline: "The vacuum cleaner that eats everything!"
+  roles: {sarah: "Sarah (on the phone)"}
+  lines:
+    l1: "Good evening! Kami News! Tonight, David is doing the housework."
+    l2: "Good evening, Tina! I'm tidying my flat. The laundry is in the washing machine."
+    l3: "And the vacuum cleaner?"
+    l4: "I don't have a vacuum cleaner. I borrowed Sarah's vacuum cleaner. She lent it to me yesterday."
+    l5: "That's kind! Did you say thank you to her?"
+    l6: "Yes, I phoned her. But there's a small problem…"
+    l7: "The vacuum cleaner ate my shoes!"
+    l8: "And now?"
+    l9: "Now… it's eating the bin!"
+    l10: "Hello, David? How's my vacuum cleaner?"
+    l11: "Yes… yes! It's doing very well!"
+    l12: "David… tell her the truth!"
+    l13: "OK… Sarah, I'm going to buy you a vacuum cleaner."
+  outro:
+    high: "Very good! Your house is nice and tidy!"
+    mid: "Not bad! A bit more housework?"
+    low: "No problem! The vacuum cleaner ate my answers!"
+  statements:
+    q4: "The vacuum cleaner is David's."
+    q7: "The vacuum cleaner ate David's shoes."
+  challenge:
+    build: "Say that she lent it to you yesterday."
+
+fr.nw.l24:
+  title: The jumper in the shop window
+  headline: "The jumper in the shop window"
+  roles: {customer: "A customer", seller: "The shop assistant"}
+  lines:
+    l1: "Good evening! Kami News! Today, everything is on sale! Sarah?"
+    l2: "Good evening, James! I'm in front of a shop window. There are lots of people!"
+    l3: "Sir, what are you interested in?"
+    l4: "I'm looking for a jumper. Exactly the jumper in the window!"
+    l5: "Which one? There are three jumpers."
+    l6: "The blue one! What I like is the brand."
+    l7: "Sorry, sir. That one isn't on sale."
+    l8: "No problem! What I want is this jumper."
+    l9: "But… that's my jumper, sir! I was hot!"
+    l10: "I like it. How much?"
+    l11: "For you… two hundred euros!"
+    l12: "On sale? That's not a good idea!"
+  outro:
+    high: "Very good! That's exactly it!"
+    mid: "Not bad! Which one was the right jumper?"
+    low: "No problem! I like this jumper too."
+  statements:
+    q4: "The blue jumper is on sale."
+    q7: "The jumper in the window is the shop assistant's jumper."
+  challenge:
+    build: "Say that what you like is the brand."
+
+fr.nw.l25:
+  title: The croissant thief
+  headline: "The croissant thief"
+  roles: {witness: "The witness"}
+  lines:
+    l1: "Good evening! Kami News! A thief in a bakery! David is at the scene."
+    l2: "Good evening, Sarah! The day before, in the evening, a thief came here."
+    l3: "He took all the croissants… and he ran away!"
+    l4: "Is there a witness?"
+    l5: "Yes! Madam, you're the witness. What did you see?"
+    l6: "I saw a man with a big bag. He left very fast!"
+    l7: "And the investigation? Are they wondering who it is?"
+    l8: "No! The police already know who it is."
+    l9: "Really? Why?"
+    l10: "The thief forgot his bag… with his name and his address!"
+    l11: "And this morning, he came back… to ask for his bag!"
+    l12: "Well, well! This thief is going to be in all the newspapers!"
+  outro:
+    high: "Very good! You're a very good journalist!"
+    mid: "Not bad! The investigation continues!"
+    low: "No problem! The thief forgot his bag too."
+  statements:
+    q4: "The thief took some croissants."
+    q7: "The police don't know who the thief is."
+  challenge:
+    build: "Say that he came to ask for his bag."
+
+fr.nw.l26:
+  title: Eating in the dark
+  headline: "Eating in the dark"
+  roles: {woman: "The mother", man: "The father"}
+  lines:
+    l1: "Good evening! Kami News! Tonight, a family that loves the planet. Tina?"
+    l2: "Good evening, David! Here, they recycle everything, plastic too!"
+    l3: "We sort all our waste. It's good for the environment!"
+    l4: "Very good! And the light?"
+    l5: "We always turn off the light. Pollution and global warming are a problem!"
+    l6: "In the evening too?"
+    l7: "In the evening too! Yesterday, we ate in the dark."
+    l8: "Yes… and I ate the cat's fish!"
+    l9: "And the cat?"
+    l10: "And the cat ate my cake. It can see in the dark!"
+    l11: "A clean planet… but a hungry man!"
+    l12: "We all have this in common: we love the planet… and eating!"
+  outro:
+    high: "Very good! You can turn off the light!"
+    mid: "Not bad! A bit more light?"
+    low: "No problem! It's hard in the dark."
+  statements:
+    q4: "The family eats with the light on."
+    q7: "The man ate the cat's fish."
+  challenge:
+    build: "Say that you sort all your waste."
+
+fr.nw.l27:
+  title: A promotion for the cat
+  headline: "A promotion for the cat!"
+  roles: {sarah: "Sarah, who is leaving", david: "David, a colleague"}
+  lines:
+    l1: "Good evening! Kami News! James is in an office. This promotion will surprise you!"
+    l2: "Good evening, Tina! Today is Sarah's leaving day. She's going to Paris."
+    l3: "I'm sorry to leave. But it's good for my career!"
+    l4: "And who's going to get your job?"
+    l5: "The office cat! It did a very good job on its report."
+    l6: "A cat? That surprises me!"
+    l7: "I want that job too! It's a shame…"
+    l8: "Aren't you happy?"
+    l9: "No! I've worked here for ten years. The cat, for two weeks!"
+    l10: "Yes, but it never talks during meetings!"
+    l11: "So, we wish the cat a great career!"
+    l12: "And a promotion for David… next year!"
+  outro:
+    high: "Very good! A promotion for you!"
+    mid: "Not bad! We wish you good luck!"
+    low: "It's a shame… but the cat wasn't perfect either!"
+  statements:
+    q4: "Sarah is going to get David's job."
+    q7: "The cat did well on its report."
+  challenge:
+    build: "Say that today is Sarah's leaving day."
+
+fr.nw.l28:
+  title: The parrot gets its diploma
+  headline: "The parrot gets its diploma!"
+  roles: {man: "The learner", parrot: "The parrot"}
+  lines:
+    l1: "Good evening! Kami News! A new method for learning a language. Sarah?"
+    l2: "Good evening, James! This man is learning French with podcasts."
+    l3: "I listen to a podcast every day. Before going to sleep, I revise the vocabulary."
+    l4: "And are you making progress?"
+    l5: "Me? A bit. But my parrot, yes!"
+    l6: "Hello! How are you? I love cheese!"
+    l7: "Well, well! It has a very good accent!"
+    l8: "It memorises everything. After listening to the podcast once, it knows it all!"
+    l9: "And the exam?"
+    l10: "Yesterday, we both took the exam."
+    l11: "Me, I got the diploma! Him, no!"
+    l12: "You need to change your method, sir!"
+    l13: "Yes… now, it's the parrot that helps me revise!"
+  outro:
+    high: "Very good! You got your diploma!"
+    mid: "Not bad! Another podcast before bed?"
+    low: "No problem! The parrot can help you revise."
+  statements:
+    q4: "The man got the diploma."
+    q7: "The parrot memorises everything."
+  challenge:
+    build: "Say that before going to sleep, you revise the vocabulary."
+
+fr.nw.l29:
+  title: The village's most famous monument
+  headline: "The most famous monument in the village"
+  roles: {guide: "The guide"}
+  lines:
+    l1: "Good evening! Kami News! James is in a very quiet region."
+    l2: "Good evening, Sarah! Here, it's a little corner of the countryside. And here's our guide!"
+    l3: "Welcome! Here's the village I told you about. It's a famous place!"
+    l4: "Famous? Why?"
+    l5: "There's a very important monument."
+    l6: "A museum? An old monument?"
+    l7: "No! It's the house where I was born!"
+    l8: "But… you're not famous!"
+    l9: "Not yet! But I dream of being famous. That's what I need!"
+    l10: "And are there lots of people?"
+    l11: "Yes! One. Every day. It's my mother!"
+    l12: "One day, this monument will be very famous!"
+  outro:
+    high: "Very good! You're a very good guide!"
+    mid: "Not bad! We all dream of a famous monument!"
+    low: "No problem! The guide's mother is happy."
+  statements:
+    q4: "The monument is a museum."
+    q7: "The guide's mother comes every day."
+  challenge:
+    build: "Say that it's what you need."
+
+fr.nw.l30:
+  title: Christmas in July
+  headline: "Christmas in July!"
+  roles: {man: "A villager"}
+  lines:
+    l1: "Good evening! Kami News! Today is the 14th of July, the national holiday. Tina?"
+    l2: "Good evening, David! Here, there's a parade… but look: it's Father Christmas!"
+    l3: "Father Christmas? In July?"
+    l4: "Yes! In our village, we celebrate Christmas in July. It's the tradition!"
+    l5: "Why?"
+    l6: "Since the weather is nice, we party outside. So, we celebrate Christmas in summer!"
+    l7: "And in the evening?"
+    l8: "In the evening, there's a big firework display!"
+    l9: "And at Christmas, in December?"
+    l10: "In December? It's a public holiday… we go to the beach!"
+    l11: "Thanks to this village, it's Christmas twice a year!"
+    l12: "That's why I love Kami News!"
+  outro:
+    high: "Very good! It's party time!"
+    mid: "Not bad! Another firework display?"
+    low: "No problem! Christmas is in July again."
+  statements:
+    q4: "In this village, they celebrate Christmas in July."
+    q7: "In December, the villagers go to the mountains."
+  challenge:
+    build: "Say that thanks to this village, it's Christmas."
+
+fr.nw.l31:
+  title: Chocolate for everyone
+  headline: "Chocolate for everyone!"
+  roles: {boy: "The boy", father: "His father"}
+  lines:
+    l1: "Good evening! Kami News! Tonight, a child is fighting for equality!"
+    l2: "Good evening, Tina! Here's a little boy who isn't happy."
+    l3: "It's unfair! The parents eat chocolate when the children are asleep!"
+    l4: "Are you sure about that?"
+    l5: "Yes! In the morning, there's no chocolate left!"
+    l6: "And what do you want?"
+    l7: "Equality! Chocolate for everyone, even if you're small!"
+    l8: "Although it's a good reason… I doubt it'll be easy!"
+    l9: "There's a change, Tina! Here's his father."
+    l10: "Well… OK. Chocolate is for everyone."
+    l11: "Great! Society is changing!"
+    l12: "…but fish is for everyone too!"
+    l13: "No! That's unfair!"
+  outro:
+    high: "Very good! Chocolate for you!"
+    mid: "Not bad! You have a good reason to keep going!"
+    low: "No problem! Even if it's unfair, we keep going!"
+  statements:
+    q4: "The boy wants chocolate for everyone."
+    q7: "The boy loves fish."
+  challenge:
+    build: "Say chocolate for everyone, even if you're small."
+
+fr.nw.l32:
+  title: The ticket in the washing machine
+  headline: "The ticket in the washing machine"
+  roles: {woman: "The winner"}
+  lines:
+    l1: "Good evening! Kami News! A woman has won the lottery! Sarah?"
+    l2: "Good evening, James! Madam, you've won lots of money! What are you going to do?"
+    l3: "Imagine! A house by the sea… and a big trip around the world!"
+    l4: "And the ticket? Where is it?"
+    l5: "In my jumper… just in case."
+    l6: "No! My jumper… is in the washing machine!"
+    l7: "Hurry up, madam! Otherwise, the ticket is going to be very clean!"
+    l8: "She hurries… she opens the machine…"
+    l9: "Here it is! It's very clean… but you can read the numbers!"
+    l10: "Very good! So, do you accept the money?"
+    l11: "Yes… as long as I buy a new washing machine!"
+    l12: "That's the power of money, James!"
+  outro:
+    high: "Very good! You won… but not the lottery!"
+    mid: "Not bad! Imagine a bit more!"
+    low: "No problem! I never win the lottery either."
+  statements:
+    q4: "The ticket was in the washing machine."
+    q7: "The woman doesn't accept the money."
+  challenge:
+    build: "Say: as long as I buy a new washing machine."
+
+fr.nw.l33:
+  title: The alarm clock, the train… and chance
+  headline: "The alarm clock, the train… and chance"
+  roles: {man: "The traveller", woman: "Another traveller"}
+  lines:
+    l1: "Good evening! Kami News! David is at the station with a very sad man."
+    l2: "Good evening, Sarah! Sir, what happened?"
+    l3: "I missed my train! My alarm clock didn't ring."
+    l4: "I should have planned a second alarm clock…"
+    l5: "What about a taxi?"
+    l6: "I made a mistake: I took the bus to the airport!"
+    l7: "But there's some good news, isn't there?"
+    l8: "Yes! In the café, by chance, I met a very nice woman."
+    l9: "I missed the train too! My alarm clock was broken!"
+    l10: "If I'd known, I would have missed the train sooner!"
+    l11: "A different opportunity… and a lovely story!"
+    l12: "Tomorrow, they're taking the train together… with three alarm clocks!"
+  outro:
+    high: "Very good! You didn't miss the opportunity!"
+    mid: "Not bad! You could have got ten out of ten!"
+    low: "No problem! If I'd known, I would have revised too."
+  statements:
+    q4: "The man took a taxi to the station."
+    q7: "The woman also missed the train."
+  challenge:
+    build: "Say that by chance, you met a very nice woman."
+
+fr.nw.l34:
+  title: The all-inclusive hotel… and the little pool
+  headline: "The all-inclusive hotel… and the little pool"
+  roles: {director: "The hotel manager", minister: "The minister"}
+  lines:
+    l1: "Good evening! Kami News! The minister is celebrating her retirement in an all-inclusive hotel. Tina?"
+    l2: "Good evening, David! The hotel manager says that everything is perfect."
+    l3: "I swear: here, everything is included! The meals, the pool, the sun!"
+    l4: "The sun? But it's raining!"
+    l5: "The sun? It's arriving tomorrow. I'll say it again: everything is included!"
+    l6: "And the minister, what does she say?"
+    l7: "He claimed there was a big pool. I don't believe him any more!"
+    l8: "Mr Manager, did you lie?"
+    l9: "Well… I admit it. The pool is very small."
+    l10: "Very small? It's a glass of water!"
+    l11: "The minister announced that she's going home."
+    l12: "An all-inclusive retirement… but not the pool!"
+  outro:
+    high: "Very good! And I swear, it's true!"
+    mid: "Not bad! I'll say it again: keep going!"
+    low: "No problem! I admit it: it was hard."
+  statements:
+    q4: "The hotel pool is very big."
+    q7: "It's raining at the hotel."
+  challenge:
+    build: "Say that you don't believe him any more."
+
+fr.nw.l35:
+  title: The bridge for birds
+  headline: "The bridge for birds"
+  roles: {engineer: "The engineer", planner: "The man who drew the plan"}
+  lines:
+    l1: "Good evening! Kami News! A new bridge is being opened today. James?"
+    l2: "Good evening, Tina! This bridge was built in two years."
+    l3: "It's made with the best products from our factory!"
+    l4: "And can people cross?"
+    l5: "Sorry… access is for staff only."
+    l6: "Why? Look! The bridge is too short!"
+    l7: "That's true… We've invented a new bridge: the bridge for birds!"
+    l8: "And the police?"
+    l9: "A suspect has been arrested: the man who drew the plan!"
+    l10: "It's not serious! I used the wrong plan, that's all!"
+    l11: "A very short bridge… for birds!"
+  outro:
+    high: "Very good! A very good result!"
+    mid: "Not bad! The bridge is almost finished!"
+    low: "No problem! I used the wrong plan too."
+  statements:
+    q4: "Everyone can cross the bridge."
+    q7: "The man who drew the plan made a mistake."
+  challenge:
+    build: "Say that a new bridge is being opened today."
+
+fr.nw.l36:
+  title: The robot journalist
+  headline: "The robot journalist"
+  roles: {robot: "The robot"}
+  lines:
+    l1: "Good evening! Kami News! Are robots going to replace journalists? Sarah?"
+    l2: "Good evening, James! I'm with Kami News's new robot."
+    l3: "Good evening. I am a robot. Within a year, I will do your job."
+    l4: "My job? That's not possible!"
+    l5: "It may be difficult for you. That is normal."
+    l6: "And is it fast?"
+    l7: "Very fast. As soon as the news arrives, I read it."
+    l8: "Then read tonight's news!"
+    l9: "One minute… I am doing an update…"
+    l10: "There. Now, I am… a washing machine!"
+    l11: "That's probably not the solution, James!"
+    l12: "Probably not! Thanks, Sarah. You keep your job!"
+  outro:
+    high: "Very good! A robot can't replace you!"
+    mid: "Not bad! You may make even more progress!"
+    low: "No problem! I need an update too."
+  statements:
+    q4: "After the update, the robot is a washing machine."
+    q7: "The robot replaces Sarah tonight."
+  challenge:
+    build: "Say that as soon as the news arrives, you read it."
+
+fr.nw.l37:
+  title: The little competitor
+  headline: "The little competitor"
+  roles: {seller: "The ice cream seller", boy: "The boy"}
+  lines:
+    l1: "Good evening! Kami News! On the beach, two competitors are selling ice cream! James?"
+    l2: "Good evening, Sarah! This man has been selling ice cream here for twenty years."
+    l3: "Despite the crisis, my turnover was very good!"
+    l4: "And yet, you're not happy."
+    l5: "No! A competitor has arrived. He lowered his prices!"
+    l6: "Who is this competitor?"
+    l7: "Him! This little boy!"
+    l8: "I sell an ice cream for one euro, whereas he sells it for four!"
+    l9: "And have you hired anyone?"
+    l10: "Yes! My grandmother. While she makes the ice cream, I sell it!"
+    l11: "I've lost my market share… I've failed!"
+    l12: "But you can still work for me!"
+  outro:
+    high: "Very good! Despite the crisis, you succeeded!"
+    mid: "Not bad! You didn't fail!"
+    low: "No problem! An ice cream anyway?"
+  statements:
+    q4: "The boy sells his ice creams for less."
+    q7: "The boy hired his grandfather."
+  challenge:
+    build: "Say that despite the crisis, your turnover was very good."
+
+fr.nw.l38:
+  title: The cat artist
+  headline: "The cat artist"
+  roles: {critic: "An art critic", owner: "The cat's owner"}
+  lines:
+    l1: "Good evening! Kami News! Tina is at a very famous exhibition."
+    l2: "Good evening, David! This painting won the big competition in the park."
+    l3: "It's the competition that a hundred artists took part in!"
+    l4: "It's magnificent! The colours, the light… What a painter!"
+    l5: "And who is the artist?"
+    l6: "That's the reason why we're here… The artist is a cat!"
+    l7: "Yes! It walked in the paint… and on the canvas!"
+    l8: "A cat? But… it paints better than me!"
+    l9: "And now?"
+    l10: "The town is going to make a statue of the cat, in the park!"
+    l11: "The park in the middle of which there's already a statue of a famous painter!"
+    l12: "A cat artist! Thank you, Tina."
+  outro:
+    high: "Very good! You paint like a real artist!"
+    mid: "Not bad! You can take part in the competition!"
+    low: "No problem! The cat started small too."
+  statements:
+    q4: "The artist is a cat."
+    q7: "There is no statue in the park."
+  challenge:
+    build: "Say that it's the competition a hundred artists took part in."
+
+fr.nw.l39:
+  title: The pool with no water
+  headline: "The pool with no water"
+  roles: {mayor: "The mayor"}
+  lines:
+    l1: "Good evening! Kami News! The new swimming pool opens today. David?"
+    l2: "Good evening, Tina! Indeed, the construction took three years."
+    l3: "However, there's a small problem."
+    l4: "Which one?"
+    l5: "There's no water. As a result, there's nobody in the pool."
+    l6: "Nevertheless, the pool is very beautiful! And besides, it's free."
+    l7: "And the water? When is the water arriving?"
+    l8: "Next year! On the other hand, there's been an increase in sport!"
+    l9: "Indeed: the children are playing football in the pool!"
+    l10: "And the price? Is there a reduction?"
+    l11: "A reduction? It's already free!"
+    l12: "And the closing?"
+    l13: "The closing? The day the water arrives! The children don't agree!"
+  outro:
+    high: "Very good! As a result, you've won!"
+    mid: "Not bad! Nevertheless, you can do better."
+    low: "No problem! Besides, the pool has no water."
+  statements:
+    q4: "There is water in the new pool."
+    q7: "The pool is free."
+  challenge:
+    build: "Say that nevertheless, the pool is very beautiful."
+
+fr.nw.l40:
+  title: How to convince his mother
+  headline: "How to convince his mother?"
+  roles: {boy: "The boy", mother: "His mother"}
+  lines:
+    l1: "Good evening! Kami News! Tonight, a very complicated situation. Sarah?"
+    l2: "Good evening, James! This little boy wants to convince his mother."
+    l3: "I want a dog. It's obvious!"
+    l4: "It's not obvious at all. Do you have an argument?"
+    l5: "It's clear that I'm grown up. I tidy my room every day!"
+    l6: "I'm not convinced. You have to prove it!"
+    l7: "For example… look at my room!"
+    l8: "I admit that the room is very clean!"
+    l9: "That's true… Well, OK, I accept."
+    l10: "Thank you! I assure you, I act like a grown-up!"
+    l11: "But… who tidied your room?"
+    l12: "My dad! He wants a dog too!"
+    l13: "A very complicated situation… for the mother!"
+  outro:
+    high: "Very good! You've convinced me!"
+    mid: "Not bad! Another argument?"
+    low: "No problem! I assure you, you'll make progress."
+  statements:
+    q4: "The boy tidied his room."
+    q7: "The mother accepts the dog."
+  challenge:
+    build: "Say that you're not convinced, and that they have to prove it."

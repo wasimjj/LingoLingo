@@ -63,6 +63,21 @@ def test_prompt_carries_all_language_roles_and_context():
     assert "IMMERSION MODE" in build_tutor_prompt(TutorContext("English", "French", "French", "French", "B1", "immersion"))
 
 
+def test_call_prompt_asks_for_short_spoken_replies():
+    chat = build_tutor_prompt(TutorContext("French", "English", "English", "English", "A2", "immersion"))
+    call = build_tutor_prompt(TutorContext("French", "English", "English", "English", "A2", "immersion", spoken=True))
+    assert "under 80 words" in chat and "voice call" not in chat
+    assert "voice call" in call and "under 80 words" not in call
+    named = build_tutor_prompt(TutorContext("French", "English", "English", "English", "A2", "immersion", persona="Tina"))
+    assert "Your name in this conversation is Tina" in named and "Your name" not in chat
+
+
+def test_markers_inside_the_message_are_taken_out():
+    r = parse_reply("Voudrais-tu aller au cinéma demain ? NEW: demain = tomorrow | NEW: aller = to go", False)
+    assert r.text == "Voudrais-tu aller au cinéma demain ?"
+    assert [w["text"] for w in r.new_words] == ["demain", "aller"]
+
+
 def test_reply_parsing_and_stream_filter():
     raw = "Très bien !\nTu voudrais un café ?\nCORRECTION: je veux => je voudrais || plus poli\nNEW: un croissant = a croissant"
     p = parse_reply(raw, trusted=False)
@@ -145,4 +160,24 @@ def test_word_level_accent_corrections_are_verified(real_content):
     c = PackStore(REPO_PACKS).get("fr", "en")
     fixes = content_corrections("Bonjour ! Je veux un cafe et un croissant.", c)
     assert {"said": "cafe", "better": "café", "why": "accents", "source": "content", "verified": True} in fixes
+    # Found on the phone: "aime" (known only inside "j'aime") was "corrected" to "aimé" as checked against the course.
+    assert not [f for f in content_corrections("Oui, j aime beaucoup le cinéma.", c) if f["said"] == "aime"]
     assert content_corrections("Bonjour ! Je voudrais un café.", c) == []
+
+
+def test_ai_corrections_that_repeat_checked_ones_are_dropped():
+    from multilingo_server.tutor import new_ai_corrections
+    verified = [{"said": "etait", "better": "était"}, {"said": "cafe", "better": "café"}, {"said": "ca", "better": "ça"}, {"said": "coute", "better": "coûte"}]
+    ai = [{"said": "le cafe", "better": "le café"},
+          {"said": "combien ca coute", "better": "combien ça coûte ?"},
+          {"said": "je voudrais", "better": "Je voudrais"},
+          {"said": "je aime", "better": "j'aime"},
+          {"said": "a paris", "better": "à Paris"},
+          {"said": "c'etait", "better": "c'était"}]
+    assert [c["better"] for c in new_ai_corrections(ai, verified)] == ["j'aime", "à Paris"]
+
+
+def test_markdown_is_taken_out_of_replies():
+    parsed = parse_reply("## Règle\n**Tu** : un ami.\n- **Vous** : un inconnu.\n**CORRECTION:** je aime => j'aime || élision", False)
+    assert parse_reply("Super !  \n\n\n\nEt toi ?", False).text == "Super !\n\nEt toi ?"
+    assert parsed.text == "Règle\nTu : un ami.\nVous : un inconnu." and parsed.corrections[0]["better"] == "j'aime"

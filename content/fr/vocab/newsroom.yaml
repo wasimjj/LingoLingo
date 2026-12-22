@@ -25,3 +25,8 @@
 - {id: fr.v.le-patron, text: le patron, pos: noun, gender: m, plural: les patrons, ipa: lə.pa.tʁɔ̃, syllables: [le, pa, tron], stress: 2, emoji: "🤵", examples: []}
 - {id: fr.v.delicieux, text: délicieux, pos: adjective, ipa: de.li.sjø, syllables: [dé, li, cieux], stress: 2, emoji: "😋", examples: []}
 - {id: fr.v.parler, text: parler, pos: verb, ipa: paʁ.le, syllables: [par, ler], stress: 1, emoji: "🗣️", examples: []}
+- {id: fr.v.le-perroquet, text: le perroquet, pos: noun, gender: m, plural: les perroquets, ipa: lə.pɛ.ʁɔ.kɛ, syllables: [le, pe, rro, quet], stress: 3, emoji: "🦜", examples: []}
+- {id: fr.v.le-chat, text: le chat, pos: noun, gender: m, plural: les chats, ipa: lə.ʃa, syllables: [le, chat], stress: 1, emoji: "🐈", examples: []}
+- {id: fr.v.la-glace, text: la glace, pos: noun, gender: f, plural: les glaces, ipa: la.ɡlas, syllables: [la, glace], stress: 1, emoji: "🍦", examples: []}
+- {id: fr.v.vendre, text: vendre, pos: verb, ipa: vɑ̃dʁ, syllables: [vendre], stress: 0, emoji: "🏷️", examples: []}
+- {id: fr.v.l-oiseau, text: l'oiseau, pos: noun, gender: m, plural: les oiseaux, ipa: lwa.zo, syllables: [l'oi, seau], stress: 1, emoji: "🐦", examples: []}

@@ -2,6 +2,7 @@
 
     .tools/voice/.venv/Scripts/python tools/voice/record.py make [lang]     # VoxCPM2: one take per line, several if a take is rejected
     .tools/voice/.venv/Scripts/python tools/voice/record.py phrase [lang]   # what is still missing, said inside a short phrase
+    .tools/voice/.venv/Scripts/python tools/voice/record.py redo [lang]     # words neither check heard right: again, kept only if better
     .tools/comfy_env/.venv/Scripts/python tools/voice/record.py pack [lang] # Opus files and manifests in app/src/main/assets/voices
 
 Who speaks comes from app/src/main/assets/character-roles.json, the voice from voices.json. A reference recording that is not exactly
@@ -28,6 +29,10 @@ LOG = TAKES / "log.json"
 ESPEAK = {"fr": "fr-fr", "es": "es", "de": "de"}
 # The same words, punctuated the way the engine says them properly. What the app shows does not change.
 SPOKEN = {("david", "Parfait. On commence !"): "Parfait, on commence !"}
+# Short words the engine said wrong in every take, given to it in another spelling of the same sound. The app still shows the word.
+SAY = {"y": "I", "eu": "U", "queue": "Keu", "août": "Oute", "bu": "Bue", "œufs": "Eux"}
+# Words that sound exactly alike: without a good take of its own, a word plays the speaker's take of the other.
+SAME_SOUND = {"ans": "an", "en": "an", "ont": "on"}
 SEEDS = tuple(range(7, 13)) + tuple(range(20, 28)) + tuple(range(30, 34))
 EXCLAIM = 30  # from this seed on, a word or tile still without a good take is said with "!" instead of "."
 
@@ -120,7 +125,10 @@ def spoken(c, text, kind):
     """What the engine is given. A word alone is said as a sentence of one word; what the app shows does not change."""
     if (c, text) in SPOKEN:
         return SPOKEN[(c, text)]
-    return text if kind in ("line", "sentence") else text.rstrip(".…")[:1].upper() + text.rstrip(".…")[1:] + "."
+    if kind in ("line", "sentence"):
+        return text
+    w = SAY.get(text, text).rstrip(".…")
+    return w[:1].upper() + w[1:] + "."
 
 
 def name(c, text):
@@ -130,8 +138,11 @@ def name(c, text):
 def phones(text):
     # How speech recognition writes prices, times and weights.
     for a, b in ((r"(\d+)[,.](\d\d)\s*(?:€|euros?)", r"\1 euros \2"), (r"(\d+)\s*€", r"\1 euros"), (r"(\d+)\s*h\s*(\d\d)", r"\1 heures \2"), (r"(\d+)\s*h\b", r"\1 heures"),
-                 (r"\b1\s*kg\b", "un kilo"), (r"(\d+)\s*kg\b", r"\1 kilos"), (r"(?i)\bwifi\b", "wi-fi")):  # espeak reads "wifi" as English
+                 (r"\b1\s*kg\b", "un kilo"), (r"(\d+)\s*kg\b", r"\1 kilos")):
         text = re.sub(a, b, text)
+    if LANG == "fr":
+        from phonemes import plain
+        text = plain(text)
     p = subprocess.run(["C:/Program Files/eSpeak NG/espeak-ng", "-q", "--ipa", "-v", ESPEAK[LANG], text], capture_output=True).stdout.decode("utf-8", "replace")
     return re.sub(r"\([a-z-]+\)|[\sˈˌː‿\u0361.-]+", "", p)
 
@@ -294,7 +305,16 @@ def make():
 PHRASE_SEEDS = tuple(range(40, 48))
 
 
-def phrase():
+REDO_SEEDS = tuple(range(50, 58))
+RESPELL_SEEDS = tuple(range(60, 68))  # new seeds, so takes made before the respellings are not reused
+
+
+def doubtful(e):
+    """A word kept although neither ear heard it right: recognition wrote another word and the phoneme check found a wrong sound."""
+    return not accepted(e) or (e["kind"] in ("word", "tile") and e.get("per", 1) > 0 and e.get("sounds", 1) > .1)
+
+
+def phrase(seeds=PHRASE_SEEDS, again=lambda e: not accepted(e)):
     """For what still has no good take: the text said inside "Alors. … Merci." and the middle cut out at its pauses, so it is
     neither the first nor the last thing the engine says (where words were misheard or cut off). A line is retried as it is."""
     import gc
@@ -303,8 +323,8 @@ def phrase():
     import torch
     locked()
     log = json.loads(LOG.read_text(encoding="utf-8"))
-    for s in PHRASE_SEEDS:
-        todo = [(c, t, k) for c, t, k in wanted() if not accepted(log.get(name(c, t), {"rejected": ["not made"]}))]
+    for s in seeds:
+        todo = [(c, t, k) for c, t, k in wanted() if name(c, t) in log and again(log[name(c, t)])]  # never made: that is for make
         print("seed", s, "open", len(todo), flush=True)
         if not todo:
             break
@@ -312,6 +332,8 @@ def phrase():
         m = VoxCPM.from_pretrained(bench.local("voxcpm"), load_denoiser=False, optimize=False)
         for c, text, kind in todo:
             f = TAKES / f"{name(c, text)}-p{s}.wav"
+            if f.exists():
+                continue
             bench.seed(s)
             ref = str(ROOT / VOICES[c]["reference"])
             said = spoken(c, text, kind) if kind == "line" else f"Alors. {spoken(c, text, kind)} Merci."
@@ -329,7 +351,7 @@ def phrase():
             for g in parts:
                 x = assess(g, c, text, kind, judge, ear, refs)
                 old = log[name(c, text)]
-                if not x["rejected"] or (x["rejected"] == ["sounds"] and x.get("per") == 0) or rank(x) > rank(old):
+                if (accepted(x) and not accepted(old)) or rank(x) > rank(old):
                     log[name(c, text)] = {**old, **x, "tried": old.get("tried", []) + [f"p{s}"]}
         LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
         del judge, ear
@@ -353,6 +375,9 @@ def pack():
     for c, text, _ in wanted():
         e = log.get(name(c, text), {"rejected": ["not made"]})
         # Speech recognition heard exactly the right sounds and only the phoneme check doubts it: kept, and listed as weak.
+        o = log.get(name(c, SAME_SOUND.get(text, text)))
+        if not accepted(e) and o and o["character"] == c and accepted(o):
+            e = o
         if not accepted(e):
             missing.append((c, text, e["rejected"]))
         else:
@@ -379,5 +404,19 @@ def pack():
     print(len(files), "files", sum(f.stat().st_size for f in files) // 1024, "KB;", {c: len(x) for c, x in clips.items()}, "narration", {c: len(x) for c, x in narrators.items()}, "without recording:", missing)
 
 
+def rejudge():
+    """Checks every doubted take again, as it is, against the current expected pronunciation. Nothing new is recorded."""
+    from judge import Judge
+    from phonemes import Ear
+    log = json.loads(LOG.read_text(encoding="utf-8"))
+    judge, ear = Judge(gpu=True), Ear()
+    refs = {c: judge(ROOT / v["reference"], DEMO, detect=False) for c, v in VOICES.items()}
+    for k, e in log.items():
+        if e["rejected"] and (TAKES / e["take"]).exists():
+            log[k] = {**e, **assess(TAKES / e["take"], e["character"], e["text"], e["kind"], judge, ear, refs)}
+    LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
+    print("DONE still doubted:", [(v["character"], v["text"]) for v in log.values() if v["rejected"]], flush=True)
+
+
 if __name__ == "__main__":
-    {"make": make, "phrase": phrase, "pack": pack}[sys.argv[1]]()
+    {"make": make, "phrase": phrase, "redo": lambda: phrase(REDO_SEEDS, doubtful), "respell": lambda: phrase(RESPELL_SEEDS, doubtful), "rejudge": rejudge, "pack": pack}[sys.argv[1]]()

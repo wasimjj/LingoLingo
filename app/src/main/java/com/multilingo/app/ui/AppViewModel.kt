@@ -1001,8 +1001,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     val tutorLines = mutableStateListOf<ChatLine>()
     var tutorMode by mutableStateOf("learning")
+    /** The cast member's name in the chosen mode (the tutor screen sets it), so the AI keeps that name. */
+    var tutorPersona: String? = null
 
-    fun sendTutor(text: String, lessonId: String? = null) {
+    /** [spoken]: said in a call, so the tutor answers briefly, in a way that reads well aloud. */
+    fun sendTutor(text: String, lessonId: String? = null, spoken: Boolean = false) {
         val a = active ?: return
         if (text.isBlank() || aiBusy) return
         if (tutorLines.isEmpty()) c.repo.bumpCounter("tutor", "conversations")
@@ -1014,7 +1017,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val cefr = a.levels.firstOrNull { it.ordinal == level }?.cefr?.take(2)?.let { if (it == "Pr") "A1" else it } ?: "A1"
         val body = JSONObject().put("course_id", a.course.id).put("native_lang", profile.languages.native.takeIf { it != a.target } ?: "en")
             .put("explain_lang", a.explain).put("ui_lang", profile.languages.ui).put("cefr", cefr).put("mode", tutorMode)
-            .put("mistake_ids", JSONArray(c.repo.mistakes(a.course.id).take(10).map { it.itemId })).put("messages", history)
+            .put("mistake_ids", JSONArray(c.repo.mistakes(a.course.id).take(10).map { it.itemId })).put("messages", history).put("spoken", spoken)
+        tutorPersona?.let { body.put("persona", it) }
         (lessonId ?: (nextStep() as? NextStep.Lesson)?.lessonId)?.let { body.put("lesson_id", it) }
         viewModelScope.launch {
             when (val r = c.api.postJson("/v1/ai/tutor/chat", body)) {

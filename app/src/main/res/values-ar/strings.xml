@@ -264,14 +264,6 @@
     <string name="lesson_cant_speak">لا يمكنني التحدث الآن</string>
     <string name="lesson_cant_listen">لا يمكنني الاستماع الآن</string>
     <string name="lesson_check">تحقّق</string>
-    <plurals name="lesson_steps_left">
-        <item quantity="zero">بقيت %1$d خطوات</item>
-        <item quantity="one">بقيت خطوة واحدة</item>
-        <item quantity="two">بقيت خطوتان</item>
-        <item quantity="few">بقيت %1$d خطوات</item>
-        <item quantity="many">بقيت %1$d خطوة</item>
-        <item quantity="other">بقيت %1$d خطوة</item>
-    </plurals>
     <plurals name="lesson_words">
         <item quantity="zero">%1$d كلمات</item>
         <item quantity="one">كلمة واحدة</item>
@@ -902,4 +894,18 @@
         <item quantity="many">تراجعت %1$d مركزًا</item>
         <item quantity="other">تراجعت %1$d مركز</item>
     </plurals>
+    <string name="call_open">اتصال</string>
+    <string name="call_title">مكالمة</string>
+    <string name="call_listening">أستمع… اضغط عندما تنتهي</string>
+    <string name="call_thinking">أفكر…</string>
+    <string name="call_speaking">أتحدث… اضغط للمقاطعة</string>
+    <string name="call_start">قل مرحبًا بالـ%1$s لتبدأ.</string>
+    <string name="call_your_turn">دورك</string>
+    <string name="call_you">أنت: %1$s</string>
+    <string name="call_no_recognizer">تحتاج المكالمات إلى التعرف على الكلام دون اتصال بالـ%1$s في الهاتف (أندرويد 13 أو أحدث). يمكنك الكتابة دائمًا.</string>
+    <string name="call_talk">اضغط لتتحدث</string>
+    <string name="call_stop_talking">انتهيت</string>
+    <string name="call_subtitles_hide">إخفاء الترجمة</string>
+    <string name="call_subtitles_show">إظهار الترجمة</string>
+    <string name="call_end">إنهاء المكالمة</string>
 </resources>

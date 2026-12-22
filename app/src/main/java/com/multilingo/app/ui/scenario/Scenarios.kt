@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -70,6 +72,7 @@ import com.multilingo.app.ui.lesson.gradeNoteText
 import com.multilingo.app.ui.soft.ChatInput
 import com.multilingo.app.ui.soft.GuideNote
 import com.multilingo.app.ui.soft.HearButton
+import com.multilingo.app.ui.soft.KeepNewestInView
 import com.multilingo.app.ui.soft.LinkRow
 import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.QuietButton
@@ -249,8 +252,7 @@ private fun WarmUp(vm: AppViewModel, sc: ScenarioPack) {
  * hand at the chin while [puzzled] (the hint is offered), and otherwise rests. Only the face changes with reduced motion.
  */
 @Composable
-private fun Figure(look: Look, finished: Boolean = false, puzzled: Boolean = false) = Box(Modifier.size(72.dp, 104.dp).clip(RoundedCornerShape(SoftShape.control)).background(LocalSoft.current.inset), contentAlignment = Alignment.BottomCenter) {
-    val greet = openingMotion()
+private fun Figure(look: Look, finished: Boolean = false, puzzled: Boolean = false, greet: Boolean = openingMotion()) = Box(Modifier.size(72.dp, 104.dp).clip(RoundedCornerShape(SoftShape.control)).background(LocalSoft.current.inset), contentAlignment = Alignment.BottomCenter) {
     val reduce = LocalReduceMotion.current
     var cheer by remember { mutableStateOf(false) }
     LaunchedEffect(finished) { if (finished && !reduce) { cheer = true; delay(2800); cheer = false } }
@@ -287,6 +289,7 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
     val state = rememberLazyListState()
     val rows = (if (ai) vm.aiScenarioLines.size + 1 + (if (vm.aiBusy) 1 else 0) else lines.size) + (if (small) 1 else 0) + (if (finished) 1 else 0)
     LaunchedEffect(rows) { if (rows > 0) state.animateScrollToItem(rows - 1) }
+    KeepNewestInView(state)
     LaunchedEffect(s, lines.size) {
         if (!ai && vm.profile.settings.autoPlayAudio) (lines.lastOrNull() as? ScenarioLine.Character)?.let { vm.speakLine(sc.id, it.characterId, it.text) }
     }
@@ -295,7 +298,7 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
     ScreenScaffold(sc.title, onBack = onBack, scroll = false, actions = {
         QuietButton(stringResource(if (showTr) R.string.scenario_hide_translation else R.string.scenario_translate), { showTr = !showTr })
     }) {
-        if (!small) Scene(vm, sc, met, finished, ai, puzzled)
+        if (!small) Scene(vm, sc, met, finished, ai, puzzled, typing = WindowInsets.isImeVisible)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = state, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             if (small) item { Scene(vm, sc, met, finished, ai, puzzled) }
             if (!ai) items(lines) { line ->
@@ -340,18 +343,19 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
     }
 }
 
-/** Who you are talking to (the scenario's name; its cast member only lends the picture) and how far you are. */
+/** Who you are talking to (the scenario's name; its cast member only lends the picture) and how far you are. While [typing], only the goal: the messages need the room. */
 @Composable
-private fun Scene(vm: AppViewModel, sc: ScenarioPack, met: Set<String>, finished: Boolean, ai: Boolean, puzzled: Boolean) {
+private fun Scene(vm: AppViewModel, sc: ScenarioPack, met: Set<String>, finished: Boolean, ai: Boolean, puzzled: Boolean, typing: Boolean = false) {
     val c = LocalSoft.current
+    val greet = openingMotion() // kept here: the figure leaves while typing and must not wave again each time it returns
     SoftCard(padding = Spacing.m) {
         SoftRow {
             val person = sc.characters.first()
-            vm.roles.castFor(sc.id, person.id)?.let(Cast::byId)?.let { if (LocalConfiguration.current.screenHeightDp < 720 || largeText()) Face(it, 48) else Figure(it, finished, puzzled) }
+            if (!typing) vm.roles.castFor(sc.id, person.id)?.let(Cast::byId)?.let { if (LocalConfiguration.current.screenHeightDp < 720 || largeText()) Face(it, 48) else Figure(it, finished, puzzled, greet) }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                Text(person.name ?: person.id, style = SoftType.strong, color = c.text)
+                if (!typing) Text(person.name ?: person.id, style = SoftType.strong, color = c.text)
                 SoftProgress(if (sc.objectives.isEmpty()) 0f else met.size.toFloat() / sc.objectives.size, height = 8.dp, color = c.done)
-                Muted(stringResource(R.string.conversation_goals, met.size, sc.objectives.size))
+                if (!typing) Muted(stringResource(R.string.conversation_goals, met.size, sc.objectives.size))
                 if (!finished) remember(sc) { sc.goalsInOrder() }.firstOrNull { it.id !in met }?.text?.let { Text(stringResource(R.string.conversation_now, it), style = SoftType.label, color = c.accent) }
             }
         }

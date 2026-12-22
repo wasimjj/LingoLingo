@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.media.SoundPool
 import androidx.annotation.RawRes
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -29,10 +30,21 @@ class Speaker(context: Context) {
 
     @Volatile private var engineReady = false
     @Volatile private var currentLocale: Locale? = null
+    /** The phone's voice is saying something now (a call shows who is talking). */
+    var speaking by mutableStateOf(false)
+        private set
+
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { code ->
         engineReady = code == TextToSpeech.SUCCESS
         status = if (engineReady) SpeechStatus.READY else SpeechStatus.UNAVAILABLE
         currentLocale?.let { l -> run { applyLocale(l) } }
+    }.apply {
+        setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(id: String?) { speaking = true }
+            override fun onDone(id: String?) { speaking = false }
+            override fun onStop(id: String?, interrupted: Boolean) { speaking = false }
+            @Deprecated("Android's own") override fun onError(id: String?) { speaking = false }
+        })
     }
 
     fun setLanguage(tag: String) {

@@ -106,3 +106,73 @@ def test_content_packs_listing_download_and_etag(client, settings):
     assert client.get("/v1/content/packs/fr-stage01", headers={"If-None-Match": f'"{sha}"'}).status_code == 304
     assert client.get("/v1/content/packs/..%2F..%2Fsecret").status_code == 404
     assert client.get("/v1/content/packs/missing").status_code == 404
+
+
+def _sse(*chunks):
+    return "\n\n".join("data: " + json.dumps(c) for c in chunks) + "\n\ndata: [DONE]\n\n"
+
+
+def test_openai_adapter_falls_back_when_a_model_is_rate_limited():
+    from multilingo_server.providers.llm.openai_llm import OpenAiLlm
+    asked = []
+
+    def handler(request: httpx.Request):
+        assert request.headers["authorization"] == "Bearer gsk-test"
+        if request.url.path.endswith("/models"):
+            return httpx.Response(200, json={"data": [{"id": "big"}, {"id": "small"}]})
+        body = json.loads(request.content)
+        asked.append(body["model"])
+        assert body["messages"][0] == {"role": "system", "content": "sys"}
+        if body["model"] == "big":
+            return httpx.Response(429, json={"error": {"message": "rate limit"}})
+        return httpx.Response(200, text=_sse(
+            {"choices": [{"delta": {"content": "<think>the learner"}}]},
+            {"choices": [{"delta": {"content": " greets</think>Bon"}}]},
+            {"choices": [{"delta": {"content": "jour !"}, "finish_reason": "stop"}],
+             "x_groq": {"usage": {"prompt_tokens": 9, "completion_tokens": 3}}}))
+
+    llm = OpenAiLlm("http://groq/v1", "gsk-test", ["big", "small"], transport=httpx.MockTransport(handler))
+    result = asyncio.run(llm.complete(ChatRequest(system="sys", messages=[ChatMessage("user", "hi")])))
+    assert asked == ["big", "small"]
+    assert result.text == "Bonjour !" and result.model == "small" and result.input_tokens == 9
+    assert asyncio.run(llm.status()).available
+
+    def all_limited(request):
+        return httpx.Response(429) if request.url.path.endswith("/completions") else httpx.Response(401)
+    spent = OpenAiLlm("http://groq/v1", "gsk-test", ["big", "small"], transport=httpx.MockTransport(all_limited))
+    try:
+        asyncio.run(spent.complete(ChatRequest(system="sys", messages=[ChatMessage("user", "hi")])))
+        raise AssertionError("expected LlmError")
+    except LlmError as e:
+        assert e.status == 429
+    st = asyncio.run(spent.status())
+    assert not st.available and "API key" in st.reason
+
+
+def test_openai_provider_is_chosen_by_key():
+    base = dict(_env_file=None, jwt_secret="t" * 40)
+    sel = select_llm(Settings(**base, llm_provider="auto", openai_api_key="gsk-x", openai_models="a, b"))
+    assert sel.provider.name == "groq" and sel.provider._models == ["a", "b"]
+    assert select_llm(Settings(**base, llm_provider="openai")).provider is None
+
+
+def test_hosted_services_chain_in_order_and_skip_a_dead_one():
+    from multilingo_server.providers.llm.chain import ChainLlm
+    base = dict(_env_file=None, jwt_secret="t" * 40, llm_provider="auto")
+    sel = select_llm(Settings(**base, openai_api_key="gsk-x", gemini_api_key="g-x", chatgpt_api_key="sk-x"))
+    assert isinstance(sel.provider, ChainLlm) and sel.provider.name == "groq+gemini"  # ChatGPT needs CHATGPT_MODELS
+    only = select_llm(Settings(**base, gemini_api_key="g-x"))
+    assert only.provider.name == "gemini" and only.provider._models[0] == "gemini-flash-latest"
+
+    def groq(request):  # every Groq model spent, and the key rejected on the next call
+        return httpx.Response(429)
+
+    def gemini(request):
+        assert request.headers["authorization"] == "Bearer g-x"
+        return httpx.Response(200, text=_sse({"choices": [{"delta": {"content": "Salut"}, "finish_reason": "stop"}]}))
+
+    from multilingo_server.providers.llm.openai_llm import OpenAiLlm
+    chain = ChainLlm([OpenAiLlm("http://groq/v1", "gsk-x", ["a"], transport=httpx.MockTransport(groq), label="groq"),
+                      OpenAiLlm("http://gem/v1", "g-x", ["b"], transport=httpx.MockTransport(gemini), label="gemini")])
+    result = asyncio.run(chain.complete(ChatRequest(system="s", messages=[ChatMessage("user", "hi")])))
+    assert result.text == "Salut" and result.provider == "gemini"
