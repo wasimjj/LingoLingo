@@ -1061,10 +1061,27 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun signOut() {
         viewModelScope.launch { c.api.logout() }
+        forgetAccount(UiText.res(R.string.account_signed_out))
+    }
+
+    /** Deletes the account on the server. Progress on this phone stays, as after signing out. */
+    fun deleteAccount() {
+        if (account.busy) return
+        account = account.copy(busy = true, message = null)
+        viewModelScope.launch {
+            when (val r = c.api.deleteAccount()) {
+                is ApiResult.Ok -> forgetAccount(UiText.res(R.string.account_deleted))
+                is ApiResult.Failure -> account = account.copy(busy = false, message = r.message)
+                is ApiResult.Offline -> account = account.copy(busy = false, message = r.message)
+            }
+        }
+    }
+
+    private fun forgetAccount(message: UiText) {
         c.records.setCursor(0)
         c.tokens.lastSyncedAt = 0
         board = null; rankUp = null; c.profiles.boardSeen = null
-        account = account.copy(email = null, message = UiText.res(R.string.account_signed_out), lastSyncedAt = 0)
+        account = account.copy(email = null, busy = false, message = message, lastSyncedAt = 0)
     }
 
     private var syncing = false

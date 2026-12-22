@@ -727,6 +727,11 @@
     <string name="account_sync_now">Sync now</string>
     <string name="account_sign_out">Sign out</string>
     <string name="account_signed_out">Signed out. Your progress stays on this device.</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_title">Delete your account?</string>
+    <string name="account_delete_body">Your account and everything the server keeps for it are deleted for good: email, profiles, synced progress and leaderboard entries. Your progress on this phone stays.</string>
+    <string name="account_delete_confirm">Delete for good</string>
+    <string name="account_deleted">Account deleted. Your progress stays on this device.</string>
     <string name="account_synced">Progress synced.</string>
     <string name="account_email">Email</string>
     <string name="account_password">Password</string>

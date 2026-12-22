@@ -784,6 +784,11 @@
     <string name="account_sync_now">زامن الآن</string>
     <string name="account_sign_out">تسجيل الخروج</string>
     <string name="account_signed_out">تم تسجيل الخروج. يبقى تقدّمك على هذا الجهاز.</string>
+    <string name="account_delete">حذف الحساب</string>
+    <string name="account_delete_title">هل تريد حذف حسابك؟</string>
+    <string name="account_delete_body">سيُحذف حسابك وكل ما يحفظه الخادم له نهائيًا: البريد الإلكتروني والملفات الشخصية والتقدم المتزامن ولوحة المتصدرين. يبقى تقدمك على هذا الهاتف.</string>
+    <string name="account_delete_confirm">حذف نهائي</string>
+    <string name="account_deleted">حُذف الحساب. يبقى تقدمك على هذا الجهاز.</string>
     <string name="account_synced">تمت مزامنة التقدّم.</string>
     <string name="account_email">البريد الإلكتروني</string>
     <string name="account_password">كلمة المرور</string>

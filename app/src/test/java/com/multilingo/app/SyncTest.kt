@@ -49,6 +49,24 @@ class ApiClientTest {
             "POST /v1/auth/refresh -", "GET /v1/profiles/p1/progress access2"), calls)
     }
 
+    @Test fun deletingTheAccountEndsTheSessionOnlyWhenTheServerConfirms() = runBlocking {
+        val signedIn = Session("acc", "ana@example.com", "p1", "Ana", "a1", "r1")
+        val offline = MemoryTokens(signedIn)
+        val failing = ApiClient("http://server", offline, transport = { _, _, _, _ -> throw IOException("refused") })
+        assertTrue(failing.deleteAccount() is ApiResult.Offline)
+        assertEquals(signedIn, offline.stored) // still signed in: nothing was deleted
+
+        val tokens = MemoryTokens(signedIn)
+        val calls = mutableListOf<String>()
+        val api = ApiClient("http://server", tokens, transport = { method, url, _, bearer ->
+            calls += "$method ${url.removePrefix("http://server")} $bearer"; 204 to ""
+        })
+        assertTrue(api.deleteAccount() is ApiResult.Ok)
+        assertEquals(listOf("DELETE /v1/me a1"), calls)
+        assertNull(api.session)
+        assertNull(tokens.stored)
+    }
+
     @Test fun revokedRefreshTokenSignsOut() = runBlocking {
         val tokens = MemoryTokens(Session("acc", "ana@example.com", "p1", "Ana", "", "old"))
         val api = ApiClient("http://server", tokens, transport = { _, url, _, _ ->

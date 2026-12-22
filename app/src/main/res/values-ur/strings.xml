@@ -704,6 +704,11 @@
     <string name="account_sync_now">ابھی ہم آہنگ کریں</string>
     <string name="account_sign_out">سائن آؤٹ</string>
     <string name="account_signed_out">سائن آؤٹ ہو گئے۔ آپ کی ترقی اسی آلے پر رہے گی۔</string>
+    <string name="account_delete">اکاؤنٹ حذف کریں</string>
+    <string name="account_delete_title">کیا آپ اپنا اکاؤنٹ حذف کرنا چاہتے ہیں؟</string>
+    <string name="account_delete_body">آپ کا اکاؤنٹ اور سرور پر اس کا سارا ڈیٹا ہمیشہ کے لیے حذف ہو جائے گا: ای میل، پروفائل، سنک کی گئی پیش رفت اور لیڈر بورڈ۔ اس فون پر آپ کی پیش رفت باقی رہے گی۔</string>
+    <string name="account_delete_confirm">ہمیشہ کے لیے حذف کریں</string>
+    <string name="account_deleted">اکاؤنٹ حذف ہو گیا۔ آپ کی پیش رفت اس آلے پر باقی ہے۔</string>
     <string name="account_synced">ترقی ہم آہنگ ہو گئی۔</string>
     <string name="account_email">ای میل</string>
     <string name="account_password">پاس ورڈ</string>

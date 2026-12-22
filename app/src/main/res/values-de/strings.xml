@@ -684,6 +684,11 @@
     <string name="account_sync_now">Jetzt synchronisieren</string>
     <string name="account_sign_out">Abmelden</string>
     <string name="account_signed_out">Abgemeldet. Dein Fortschritt bleibt auf diesem Gerät.</string>
+    <string name="account_delete">Konto löschen</string>
+    <string name="account_delete_title">Konto löschen?</string>
+    <string name="account_delete_body">Ihr Konto und alles, was der Server dafür speichert, werden endgültig gelöscht: E-Mail, Profile, synchronisierter Fortschritt und Ranglisteneinträge. Ihr Fortschritt auf diesem Telefon bleibt.</string>
+    <string name="account_delete_confirm">Endgültig löschen</string>
+    <string name="account_deleted">Konto gelöscht. Ihr Fortschritt bleibt auf diesem Gerät.</string>
     <string name="account_synced">Fortschritt synchronisiert.</string>
     <string name="account_email">E-Mail</string>
     <string name="account_password">Passwort</string>

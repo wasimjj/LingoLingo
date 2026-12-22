@@ -709,6 +709,11 @@
     <string name="account_sync_now">Synchroniser</string>
     <string name="account_sign_out">Se déconnecter</string>
     <string name="account_signed_out">Déconnecté. Vos progrès restent sur cet appareil.</string>
+    <string name="account_delete">Supprimer le compte</string>
+    <string name="account_delete_title">Supprimer votre compte ?</string>
+    <string name="account_delete_body">Votre compte et tout ce que le serveur garde pour lui sont supprimés définitivement : e-mail, profils, progrès synchronisés et classement. Vos progrès sur ce téléphone restent.</string>
+    <string name="account_delete_confirm">Supprimer définitivement</string>
+    <string name="account_deleted">Compte supprimé. Vos progrès restent sur cet appareil.</string>
     <string name="account_synced">Progrès synchronisés.</string>
     <string name="account_email">E-mail</string>
     <string name="account_password">Mot de passe</string>

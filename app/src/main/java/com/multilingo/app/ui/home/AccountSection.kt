@@ -45,6 +45,7 @@ private enum class AuthMode { SIGN_IN, CREATE }
 fun AccountSection(vm: AppViewModel) {
     val a = vm.account
     var dialog by rememberSaveable { mutableStateOf<AuthMode?>(null) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) { vm.refreshServerStatus() }
 
     if (!a.configured) {
@@ -79,6 +80,18 @@ fun AccountSection(vm: AppViewModel) {
             QuietButton(stringResource(R.string.account_sign_out), { if (!a.busy) vm.signOut() })
             if (a.busy) CircularProgressIndicator(Modifier.size(24.dp).semantics { contentDescription = working })
         }
+        TextButton({ confirmDelete = true }, enabled = !a.busy) {
+            Text(stringResource(R.string.account_delete), color = MaterialTheme.colorScheme.error)
+        }
+    }
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text(stringResource(R.string.account_delete_title)) },
+            text = { Text(stringResource(R.string.account_delete_body)) },
+            confirmButton = { TextButton(onClick = { confirmDelete = false; vm.deleteAccount() }) { Text(stringResource(R.string.account_delete_confirm), color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
+        )
     }
     a.message?.let {
         Text(it.resolve(), color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
