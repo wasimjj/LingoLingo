@@ -48,8 +48,10 @@ import androidx.compose.ui.unit.sp
 import com.multilingo.app.R
 import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.AppViewModel
-import com.multilingo.app.ui.components.BoostAmber
-import com.multilingo.app.ui.components.BoostDeep
+import com.multilingo.app.ui.components.BoostLook
+import com.multilingo.app.ui.components.BoostNight
+import com.multilingo.app.ui.components.boostLook
+import androidx.compose.foundation.border
 import com.multilingo.app.ui.components.breathe
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.Motion
@@ -83,11 +85,17 @@ fun BoostBadge(vm: AppViewModel, modifier: Modifier = Modifier, onClick: (() -> 
         Box(Modifier.then(if (onClick != null) Modifier.clip(RoundedCornerShape(50)).clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp) else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = label }, contentAlignment = Alignment.Center) {
             // The padding leaves room for the glow, so it stays inside the badge's own space.
-            Row(Modifier.padding(5.dp).breathe(true, BoostAmber).clip(RoundedCornerShape(50))
-                .background(Brush.horizontalGradient(listOf(BoostAmber, BoostDeep))).padding(start = 5.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
+            val look = boostLook
+            val shape = if (look == BoostLook.SHIELD) RoundedCornerShape(8.dp) else RoundedCornerShape(50)
+            Row(Modifier.padding(5.dp).breathe(true, look.main).clip(shape)
+                .then(when (look) {
+                    BoostLook.ORB -> Modifier.background(Brush.horizontalGradient(listOf(look.main, look.deep)))
+                    BoostLook.SHIELD -> Modifier.background(Brush.verticalGradient(listOf(look.main, look.deep))).border(1.5.dp, Color.White.copy(alpha = .8f), shape)
+                    BoostLook.NEON -> Modifier.background(BoostNight).border(1.5.dp, look.main, shape)
+                }).padding(start = 5.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(1.dp)) {
-                Icon(painterResource(R.drawable.ic_bolt), null, Modifier.size(16.dp).graphicsLayer { val k = flash?.value ?: 1f; scaleX = k; scaleY = k; rotationZ = (k - 1) * 40 }, tint = Color.White)
-                Text(stringResource(R.string.boost_mult, shownMult), style = SoftType.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Black), color = Color.White)
+                Icon(painterResource(R.drawable.ic_bolt), null, Modifier.size(16.dp).graphicsLayer { val k = flash?.value ?: 1f; scaleX = k; scaleY = k; rotationZ = (k - 1) * 40 }, tint = if (look == BoostLook.NEON) look.core else Color.White)
+                Text(stringResource(R.string.boost_mult, shownMult), style = SoftType.label.copy(fontSize = 14.sp, fontWeight = FontWeight.Black), color = if (look == BoostLook.NEON) look.core else Color.White)
             }
         }
     }

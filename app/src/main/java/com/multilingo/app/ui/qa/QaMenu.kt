@@ -155,7 +155,7 @@ private fun Previews(vm: AppViewModel, open: (String) -> Unit) {
         chip("Booster") { show(Unlock.Booster(3, 120, "goal", false)) }
         chip("Booster, waiting") { show(Unlock.Booster(2, 30, "offer", true)) }
         chip("Run a 1-min boost") { vm.qaBoost(3, 1) }
-        BoostLook.entries.forEach { look -> chip("Boost colour: ${look.name.lowercase()}" + if (boostLook == look) " ✓" else "") { boostLook = look } }
+        BoostLook.entries.forEach { look -> chip("Boost style ${look.label}" + if (boostLook == look) " ✓" else "") { boostLook = look } }
         listOf("On" to listOf(R.raw.sfx_boost_on, R.raw.sfx_boost_on_b, R.raw.sfx_boost_on_c),
             "Saved" to listOf(R.raw.sfx_boost_saved, R.raw.sfx_boost_saved_b, R.raw.sfx_boost_saved_c),
             "Up" to listOf(R.raw.sfx_boost_up, R.raw.sfx_boost_up_b, R.raw.sfx_boost_up_c),
