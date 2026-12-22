@@ -15,7 +15,7 @@ cd "$ROOT"
 
 STAGE=$(mktemp -d)
 mkdir -p "$STAGE/multilingo/server" "$STAGE/multilingo/content-packs"
-cp deploy/docker-compose.yml deploy/Caddyfile deploy/setup-vm.sh "$STAGE/multilingo/"
+cp -r deploy/docker-compose.yml deploy/Caddyfile deploy/setup-vm.sh deploy/site "$STAGE/multilingo/"
 cp -r server/Dockerfile server/pyproject.toml server/alembic server/alembic.ini server/multilingo_server "$STAGE/multilingo/server/"
 find "$STAGE" -name __pycache__ -prune -exec rm -rf {} +
 cp content-packs/build/*.json "$STAGE/multilingo/content-packs/"

@@ -1,0 +1,81 @@
+# Releasing on Google Play
+
+What is ready in the repo, and the steps only the owner can do. Steps 1–3 come first.
+
+## 1. Server online
+See [deploy/README.md](../deploy/README.md). `deploy/deploy.sh <ip>` prints the server address,
+`https://<ip-with-dashes>.sslip.io`.
+- Privacy policy: `https://<ip-with-dashes>.sslip.io/privacy`, served from
+  [deploy/site/privacy.html](../deploy/site/privacy.html).
+- **Owner:** read the policy and replace `[CONTACT EMAIL]` with a support address (a new Gmail address is fine). Then
+  redeploy.
+
+## 2. Upload key (owner, once)
+Google Play signs the app for users. We sign uploads with our own **upload key**. Make it once, keep two copies
+outside the repo (for example a USB stick and a password manager), and never share it:
+```
+keytool -genkeypair -v -keystore D:\keys\multilingo-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+Then create `keystore.properties` in the repo root. Git ignores it.
+```
+storeFile=D:/keys/multilingo-upload.jks
+storePassword=…
+keyAlias=upload
+keyPassword=…
+```
+If the upload key is lost, Google can reset it, but that takes days.
+
+## 3. Build the bundle
+```
+server/.venv/Scripts/python tools/content/compile.py --release
+.\gradlew.bat :app:bundleRelease -PapiBaseUrl=https://<ip-with-dashes>.sslip.io
+```
+Output: `app/build/outputs/bundle/release/app-release.aab`. Raise `versionCode` in `app/build.gradle.kts` for every
+upload.
+
+## 4. Play Console (owner)
+- **Developer account:** a one-time US$25 fee, which needs the owner's approval.
+- **App content forms:**
+  - Privacy policy: the URL from step 1.
+  - Data safety: answers below.
+  - Ads: none.
+  - Target audience: see the note on children.
+  - Account deletion: in the app, and the URL from step 1.
+- **Testing first:** Google requires new personal developer accounts to run a closed test with at least 12 testers
+  for 14 days before production. Check the current rule in the Console.
+
+### Data safety answers (matches the privacy policy)
+| Question | Answer |
+|---|---|
+| Collects data | Yes, only for users who create the optional account or use the tutor |
+| Personal info | Email address, name (display name): account management |
+| App activity | In-app progress (synced): app functionality |
+| Messages | Tutor chats: sent to an AI service to answer; not stored by us |
+| Audio | No. Speech recognition runs on the device; self-recordings stay on the phone |
+| Shared with third parties | Tutor text goes to the AI services that process it (Groq, Google, OpenRouter); not shared for ads or marketing |
+| Encrypted in transit | Yes (HTTPS) |
+| Users can ask for deletion | Yes: in the app and by email |
+
+### Children
+Child profiles exist. If the store listing targets children under 13, the app falls under Google Play's Families
+policy, which brings stricter rules (for example, an AI chat may need extra safeguards). The simplest start is
+**13+**, with child profiles managed by a parent. **Owner decision.**
+
+## Store listing text (draft, English)
+- **Name:** MultiLingo: Learn French
+- **Short description (80 characters max):** French from your first word to B1, with stories, conversations and an AI tutor.
+- **Full description:**
+  > Learn French step by step, from your very first words to confident everyday conversations.
+  >
+  > • 20 levels from complete beginner to B1, with short lessons you can finish in a few minutes
+  > • Real conversations: order food, rent a flat, talk about a film, answer back and see where the story goes
+  > • Kami News: a short news story at every level, told by the characters you meet in the course
+  > • Every word and sentence spoken by a cast of characters, each with their own voice
+  > • Crosswords, listening and speaking practice, and a review of your own mistakes
+  > • An optional AI tutor to chat or call in French, with explanations in English
+  > • Works offline. No account needed; create one only to sync between phones.
+  >
+  > Explanations in English.
+
+The text is a draft: check the claims against the release build before publishing. Add Urdu to the listing only once
+the Urdu content is reviewed.

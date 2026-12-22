@@ -46,6 +46,7 @@ services:
     ports: ["80:80", "443:443"]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
       - caddydata:/data
     depends_on: [api]
     restart: unless-stopped

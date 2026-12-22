@@ -1,6 +1,12 @@
 # HTTPS with an automatic Let's Encrypt certificate for $DOMAIN (e.g. 141-145-204-199.sslip.io).
 {$DOMAIN} {
 	encode gzip
+	# The privacy policy, a public page the Play Store links to.
+	handle /privacy {
+		root * /srv
+		rewrite * /privacy.html
+		file_server
+	}
 	reverse_proxy api:8000 {
 		# The tutor streams its replies (SSE): send each piece at once.
 		flush_interval -1
