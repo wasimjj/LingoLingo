@@ -38,7 +38,6 @@ import com.multilingo.app.ui.ResultSummary
 import com.multilingo.app.ui.Routes
 import com.multilingo.app.ui.Unlock
 import com.multilingo.app.ui.components.Buzz
-import android.media.MediaPlayer
 import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.ui.lesson.ResultScreen
 import com.multilingo.app.ui.me.BoardList
@@ -50,9 +49,6 @@ import com.multilingo.app.ui.soft.SoftHeading
 import com.multilingo.app.ui.soft.SoftRow
 import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.Spacing
-import com.multilingo.app.ui.theme.SoftType
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import java.time.LocalDate
 
 // QA app only (BuildConfig.QA, built with -PqaApp). English on purpose: learners never see it, so it is not translated.
@@ -146,7 +142,6 @@ fun QaMenu(vm: AppViewModel, onBack: () -> Unit, startSession: (Boolean) -> Unit
 private fun Previews(vm: AppViewModel, open: (String) -> Unit) {
     var shown by rememberSaveable { mutableStateOf(false) }
     val haptics = rememberHaptics()
-    val context = LocalContext.current
     QuietButton(if (shown) "Hide reward previews" else "Reward previews (sample data)", { shown = !shown })
     if (shown) FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         @Composable fun chip(name: String, act: () -> Unit) = AssistChip(act, label = { Text(name) })
@@ -156,13 +151,6 @@ private fun Previews(vm: AppViewModel, open: (String) -> Unit) {
         chip("Booster") { show(Unlock.Booster(3, 120, "goal", false)) }
         chip("Booster, waiting") { show(Unlock.Booster(2, 30, "offer", true)) }
         chip("Run a 1-min boost") { vm.qaBoost(3, 1) }
-        Text("Booster sounds: tap one to hear it (A is in use now)", Modifier.fillMaxWidth().padding(top = Spacing.s), style = SoftType.strong)
-        listOf("On" to listOf(R.raw.sfx_boost_on, R.raw.sfx_boost_on_b, R.raw.sfx_boost_on_c),
-            "Saved" to listOf(R.raw.sfx_boost_saved, R.raw.sfx_boost_saved_b, R.raw.sfx_boost_saved_c),
-            "Up" to listOf(R.raw.sfx_boost_up, R.raw.sfx_boost_up_b, R.raw.sfx_boost_up_c),
-            "Ended" to listOf(R.raw.sfx_boost_end, R.raw.sfx_boost_end_b, R.raw.sfx_boost_end_c)).forEach { (name, options) ->
-            options.forEachIndexed { i, res -> chip("▶ $name ${"ABC"[i]}") { MediaPlayer.create(context, res)?.run { setOnCompletionListener { it.release() }; start() } } }
-        }
         chip("Item: theme") { show(Unlock.Theme(1, "Sample")) }
         chip("Item: freeze") { show(Unlock.Freeze(1)) }
         listOf("Sample leaderboard", "Level up", "All rewards", "Rank up", "Rank down").forEach { p -> chip(p) { open(p) } }
