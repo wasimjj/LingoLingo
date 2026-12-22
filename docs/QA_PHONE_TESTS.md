@@ -159,3 +159,17 @@ Found during the run, fixed: in the first build of the crossword fix, typing a w
 shifted the letters (LUNDI down, typing "jeudi" across gave JEUUD). Fixed as described in §4; covered by
 CrosswordInputTest.typingTheWholeWordPassesThroughTheCrossingLetter. Not yet seen on the phone: no crossword came up in the
 second run.
+
+## 6. Account deletion (2026-12-22, Claude via adb, QA app, local server)
+
+QA debug app on the N55 Pro, built with `-PqaApp -PapiBaseUrl=http://127.0.0.1:8000`, with `adb reverse tcp:8000 tcp:8000` to
+a local server that has the three free AI services.
+
+| Step | Result |
+|---|---|
+| Me → Profile and languages → Create account (new test email) | Signed in; the server accepts that login |
+| Delete account | The confirmation names what is deleted and says progress on the phone stays |
+| Delete for good | "Account deleted. Your progress stays on this device."; Create account shows again |
+| Log in to the server with the deleted account | Refused |
+
+Not tested on the phone: deletion without network. A unit test covers it: the app stays signed in and nothing changes.
