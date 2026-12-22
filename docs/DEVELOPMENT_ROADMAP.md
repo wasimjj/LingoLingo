@@ -18,6 +18,29 @@ Each milestone ends with: the app runnable, tests green, docs updated and git co
 
 French (English and Urdu explanations), Android, levels 1–20 (A1 → B1.1), 30 scenarios, AI chat + roleplay, pronunciation studio, spaced repetition, mistake notebook, optional account and sync.
 
+## Where things stand (2026-12-22)
+
+The milestone sections below keep their original wording. This table is the current status.
+
+| Area | Status |
+|---|---|
+| French Levels 1–40 (A1 → B2) | Built. Levels 21–40 were added on the owner's request of 2026-12-17. Release builds stop at Level 20 (`release_levels`); the QA app has all 40. The owner approved the learning outcomes of Levels 8–40 on 2026-12-18. Words, sentences, conversations and audio from Level 9 on are `draft_ai`. |
+| Kami News | One optional episode per level, Levels 1–40, voiced by the cast. Levels 21–40 added 2026-12-21 (PR #6). All `draft_ai`. |
+| Conversations | The 30 originals, 6 B1 drafts, and 4 new ones in Levels 21, 22, 24 and 30, voiced by the approved cast. |
+| Exercises | Crosswords, "Sounds to know", "Say it another way" (Levels 34, 35, 39), level-completion screens. Lesson audio speeds up with the level. |
+| Voices | Every course line, word and tile has a recorded clip except "bu", "œufs" and "eu", which use the phone's voice. All clips are AI-made; final approval needs a native French listener. |
+| Phone tests | Levels 20–40 on the QA app (2026-12-19): 63 lessons, no crash, no wrong grading. Its findings were fixed. |
+| AI tutor (M4) | Chat, voice calls, learning/immersion/interview modes. Hosted free models with fallback: Groq → Gemini → OpenRouter (Cerebras and ChatGPT are supported but off; free services only). Not built yet: learner memory, session summaries, cost dashboard. |
+| Hosting (M10) | In progress. Oracle Always Free VM (A1.Flex, Paris) waits for capacity, with automatic retries. Google Cloud e2-micro is the backup, waiting for billing to activate. |
+| Tests | 283 Android unit tests, server and content tests green (2026-12-21). |
+
+**Waiting on people:**
+- **Native French review:** Levels 9–40 content, Kami News, conversations and voices.
+- **Owner:** Kami mascot concept (M3 WP5), the 6 B1 conversation drafts.
+- **Native Urdu review:** Urdu content is still future work.
+
+**Next:** finish hosting, then the Play Store basics from M10 (release signing, privacy policy, listing) so testers can use the released Levels 1–20.
+
 ## Milestones
 
 ### M1 — Foundation · L · ✅ done (2026-11-25)
@@ -124,7 +147,8 @@ approval of the comparison sheet.
 - WP1b done (`550f59b`): the app reads unit facts and review states; release packs and the release gate.
 - WP1c prepared: 15 level goals and 36 unit outcomes, all `draft_ai`, wait for the owner in `docs/outcome-review.html`. Nothing is approved.
 
-### M4 — AI tutor · L
+### M4 — AI tutor · L · in progress
+Done: text chat, voice calls (tap to talk, phone voice, subtitles), the three modes, and free hosted models with a fallback chain across services. Open: personalization, session summaries, cost dashboard. The local-model benchmark is no longer needed for the tutor, because hosted free models replaced the local default.
 - **Chat tutor.** Text, voice messages and live voice. Learning, immersion and interview modes.
 - **Personalization.** Learner memory, corrections fed into the notebook, personalized exercises and next-lesson recommendations.
 - **Session summaries.**
@@ -149,7 +173,7 @@ approval of the comparison sheet.
 - **Optimization pipeline.** WebP output in Android density buckets.
 
 ### M8 — Content expansion · XL
-- **Scale-up.** Levels 21–100 and 300+ scenarios.
+- **Scale-up.** Levels 21–100 and 300+ scenarios. *Levels 21–40 (to B2) were built early, on 2026-12-17; they are drafts and not in release builds.*
 - **Grammar library.**
 - **Admin CMS** with a draft → reviewed → published workflow.
 - **More languages.** More native languages (Arabic, Hindi, Spanish, French), and Spanish and German upgraded to format 2.
@@ -163,7 +187,7 @@ approval of the comparison sheet.
 
 ### M10 — Production · L
 - **Performance and security.** Performance work, security review, load tests.
-- **Infrastructure.** Hosting chosen with the owner, backups, monitoring.
+- **Infrastructure.** Hosting chosen with the owner, backups, monitoring. *Owner chose free hosting (2026-12-22): an Oracle Always Free VM, with Google Cloud's free e2-micro as the backup.*
 - **Release.** Release signing, Play listing, privacy policy and GDPR flows.
 
 ### M4 — Stability, characters and UI redesign
@@ -200,7 +224,7 @@ M2+M3 ─► M8 ─► M9 ─► M10
 |---|---|---|
 | Content scale (≈ 1,000 words, 35 grammar points and 30 scenarios for the MVP) | Quality and schedule | Template-driven units, LLM drafts plus human review, a validator, shipping level by level. |
 | Native review of Urdu translations and respellings | Wrong guidance for learners | A respelling rule engine plus human overrides. The owner or a reviewer checks Urdu. Items stay `draft` until reviewed. |
-| Local LLM quality (`llama3.2` 3B gives weak corrections) | Tutor feels unreliable | Benchmark free 7–9B models in M4. Claude only after approval. Clear "AI tutor" labelling. |
+| Local LLM quality (`llama3.2` 3B gives weak corrections) | Tutor feels unreliable | Free hosted models (Groq, Gemini, OpenRouter) replaced the local default. Free tiers can change or rate-limit, so the tutor falls back across services. Claude only after approval. Clear "AI tutor" labelling. |
 | Pronunciation scoring accuracy for L2 speech | Learner trust | Calibration set, coarse bands, honest wording. |
 | LLM cost once paid models are enabled | Unit economics | Cost-effective default tier, caching, budgets, metering (already in place). |
 | Character consistency with diffusion on 8 GB VRAM | Off-model art | Reference-edit workflow, a LoRA if needed, int8 model. |
