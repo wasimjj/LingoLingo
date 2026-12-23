@@ -1,0 +1,25 @@
+# Level 63: Humour. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.plaisanter", text: "plaisanter", pos: "verb", ipa: "plɛ.zɑ̃.te", syllables: ["plai", "san", "ter"], stress: 2, emoji: "😜", examples: ["fr.s.mais-non-je-plaisante"]}
+- {id: "fr.v.rigoler", text: "rigoler", pos: "verb", ipa: "ʁi.ɡɔ.le", syllables: ["ri", "go", "ler"], stress: 2, emoji: "😆", examples: ["fr.s.tu-rigoles-c-est-vrai"]}
+- {id: "fr.v.taquiner", text: "taquiner", pos: "verb", ipa: "ta.ki.ne", syllables: ["ta", "qui", "ner"], stress: 2, emoji: "😏", examples: ["fr.s.il-adore-taquiner-sa-soeur"]}
+- {id: "fr.v.se-moquer-de", text: "se moquer de", pos: "verb", ipa: "sə.mɔ.ke.də", syllables: ["se", "mo", "quer", "de"], stress: 3, emoji: "🤭", examples: ["fr.s.arrete-de-te-moquer-de-moi"]}
+- {id: "fr.v.eclater-de-rire", text: "éclater de rire", pos: "expression", ipa: "e.kla.te.də.ʁiʁ", syllables: ["é", "cla", "ter", "de", "rire"], stress: 4, emoji: "🤣", examples: ["fr.s.toute-la-salle-a-eclate-de-rire"]}
+- {id: "fr.v.le-fou-rire", text: "le fou rire", pos: "noun", gender: "m", ipa: "lə.fu.ʁiʁ", syllables: ["le", "fou", "rire"], stress: 2, emoji: "😂", examples: ["fr.s.on-a-eu-un-fou-rire-pendant-la-reunion"]}
+- {id: "fr.v.le-jeu-de-mots", text: "le jeu de mots", pos: "noun", gender: "m", ipa: "lə.ʒø.də.mo", syllables: ["le", "jeu", "de", "mots"], stress: 3, emoji: "🔤", examples: ["fr.s.c-est-un-jeu-de-mots-sur-mer-et-mere"]}
+- {id: "fr.v.le-calembour", text: "le calembour", pos: "noun", gender: "m", ipa: "lə.ka.lɑ̃.buʁ", syllables: ["le", "ca", "lem", "bour"], stress: 3, emoji: "🎭", examples: ["fr.s.ce-calembour-est-vraiment-nul"]}
+- {id: "fr.v.la-devinette", text: "la devinette", pos: "noun", gender: "f", ipa: "la.də.vi.nɛt", syllables: ["la", "de", "vi", "nette"], stress: 3, emoji: "❓", examples: ["fr.s.je-te-pose-une-devinette"]}
+- {id: "fr.v.la-chute", text: "la chute", pos: "noun", gender: "f", ipa: "la.ʃyt", syllables: ["la", "chute"], stress: 1, emoji: "🥁", examples: ["fr.s.je-n-ai-pas-compris-la-chute"]}
+- {id: "fr.v.tomber-a-plat", text: "tomber à plat", pos: "expression", ipa: "tɔ̃.be.a.pla", syllables: ["tom", "ber", "à", "plat"], stress: 3, emoji: "🫓", examples: ["fr.s.ma-blague-est-tombee-a-plat"]}
+- {id: "fr.v.hilarant", text: "hilarant", pos: "adjective", ipa: "i.la.ʁɑ̃", syllables: ["hi", "la", "rant"], stress: 2, emoji: "😹", feminine: "hilarante", feminine_ipa: "i.la.ʁɑ̃t", examples: ["fr.s.ce-sketch-est-hilarant"]}
+- {id: "fr.v.le-second-degre", text: "le second degré", pos: "noun", gender: "m", ipa: "lə.sə.ɡɔ̃.də.ɡʁe", syllables: ["le", "se", "cond", "de", "gré"], stress: 4, emoji: "😉", examples: ["fr.s.c-etait-du-second-degre"]}
+- {id: "fr.v.le-premier-degre", text: "le premier degré", pos: "noun", gender: "m", ipa: "lə.pʁə.mje.də.ɡʁe", syllables: ["le", "pre", "mier", "de", "gré"], stress: 4, emoji: "😐", examples: ["fr.s.il-prend-tout-au-premier-degre"]}
+- {id: "fr.v.ironique", text: "ironique", pos: "adjective", ipa: "i.ʁɔ.nik", syllables: ["i", "ro", "nique"], stress: 2, emoji: "🙃", examples: ["fr.s.tu-es-ironique-la"]}
+- {id: "fr.v.le-sarcasme", text: "le sarcasme", pos: "noun", gender: "m", ipa: "lə.saʁ.kasm", syllables: ["le", "sar", "casme"], stress: 2, emoji: "🗡️", examples: ["fr.s.je-n-aime-pas-son-sarcasme"]}
+- {id: "fr.v.pince-sans-rire", text: "pince-sans-rire", pos: "adjective", ipa: "pɛ̃s.sɑ̃.ʁiʁ", syllables: ["pince", "sans", "rire"], stress: 2, emoji: "😶", examples: ["fr.s.mon-prof-est-tres-pince-sans-rire"]}
+- {id: "fr.v.l-autoderision", text: "l'autodérision", pos: "noun", gender: "f", ipa: "lo.to.de.ʁi.zjɔ̃", syllables: ["l'au", "to", "dé", "ri", "sion"], stress: 4, emoji: "🤡", examples: ["fr.s.l-autoderision-c-est-une-qualite"]}
+- {id: "fr.v.l-humour", text: "l'humour", pos: "noun", gender: "m", ipa: "ly.muʁ", syllables: ["l'hu", "mour"], stress: 1, emoji: "😄", examples: ["fr.s.tu-as-un-humour-tres-particulier"]}
+- {id: "fr.v.l-humoriste", text: "l'humoriste", pos: "noun", gender: "m", ipa: "ly.mɔ.ʁist", syllables: ["l'hu", "mo", "riste"], stress: 2, emoji: "🎤", examples: ["fr.s.cet-humoriste-est-tres-populaire-en-france"]}
+- {id: "fr.v.le-sketch", text: "le sketch", pos: "noun", gender: "m", ipa: "lə.skɛtʃ", syllables: ["le", "sketch"], stress: 1, emoji: "🎬", examples: ["fr.s.ce-sketch-est-hilarant"]}
+- {id: "fr.v.la-satire", text: "la satire", pos: "noun", gender: "f", ipa: "la.sa.tiʁ", syllables: ["la", "sa", "tire"], stress: 2, emoji: "🖋️", examples: ["fr.s.la-satire-politique-a-une-longue-tradition-en-france"]}
+- {id: "fr.v.la-caricature", text: "la caricature", pos: "noun", gender: "f", ipa: "la.ka.ʁi.ka.tyʁ", syllables: ["la", "ca", "ri", "ca", "ture"], stress: 4, emoji: "✏️", examples: ["fr.s.cette-caricature-a-fait-scandale"]}
+- {id: "fr.v.grincant", text: "grinçant", pos: "adjective", ipa: "ɡʁɛ̃.sɑ̃", syllables: ["grin", "çant"], stress: 1, emoji: "😬", feminine: "grinçante", feminine_ipa: "ɡʁɛ̃.sɑ̃t", examples: ["fr.s.j-aime-l-humour-grincant"]}

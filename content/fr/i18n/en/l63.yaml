@@ -1,0 +1,139 @@
+# English overlay for level 63. Drafted by AI: not yet reviewed.
+fr.l63:
+  title: "Humour"
+  description: "Get the joke (puns, irony and \"second degré\") and tell a joke yourself."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand puns and wordplay"}
+    - {id: g2, review: draft_ai, text: "Recognise irony and humour \"au second degré\""}
+    - {id: g3, review: draft_ai, text: "Tell a joke and tease someone kindly"}
+fr.l63.u1:
+  title: "Just kidding"
+  description: "Jokes, laughter and teasing."
+  tip: "Rigoler = to laugh, to joke (familiar). Taquiner = to tease. Je plaisante ! = I'm joking!"
+  goals:
+    - {id: g1, review: draft_ai, text: "Say you are joking"}
+    - {id: g2, review: draft_ai, text: "Tease someone kindly"}
+fr.l63.u1.k1: {title: "I'm joking"}
+fr.l63.u1.k2: {title: "The giggles"}
+fr.l63.u1.k3: {title: "Listen: are they joking?"}
+fr.l63.u1.k4: {title: "Checkpoint"}
+fr.l63.u2:
+  title: "Wordplay"
+  description: "Puns and riddles."
+  tip: "Un jeu de mots = a pun. Une devinette = a riddle. La chute = the punchline."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand a simple pun"}
+    - {id: g2, review: draft_ai, text: "Ask and answer a riddle"}
+fr.l63.u2.k1: {title: "A pun"}
+fr.l63.u2.k2: {title: "The punchline"}
+fr.l63.u2.k3: {title: "Explain the joke"}
+fr.l63.u2.k4: {title: "Checkpoint"}
+fr.l63.u3:
+  title: "Second degree"
+  description: "Irony and humour you shouldn't take literally."
+  tip: "Au premier degré = literally, seriously. Au second degré = ironically, not to be taken literally."
+  goals:
+    - {id: g1, review: draft_ai, text: "Recognise irony"}
+    - {id: g2, review: draft_ai, text: "Say you didn't mean it literally"}
+fr.l63.u3.k1: {title: "Don't take it literally"}
+fr.l63.u3.k2: {title: "Deadpan"}
+fr.l63.u3.k3: {title: "Review"}
+fr.l63.u3.k4: {title: "Checkpoint"}
+fr.l63.u4:
+  title: "Tell me a joke"
+  description: "Telling a joke and stand-up comedy."
+  tip: "C'est l'histoire d'un… = So there's this… (how French jokes start). Un humoriste = a comedian."
+  goals:
+    - {id: g1, review: draft_ai, text: "Tell a short joke"}
+    - {id: g2, review: draft_ai, text: "Talk about comedians and satire"}
+fr.l63.u4.k1: {title: "Have you heard this one?"}
+fr.l63.u4.k2: {title: "Satire"}
+fr.l63.u4.k3: {title: "Tell a joke"}
+fr.l63.u4.k4: {title: "Checkpoint"}
+
+fr.s.mais-non-je-plaisante: {tr: "No, I'm joking!"}
+fr.s.tu-rigoles-c-est-vrai: {tr: "Are you kidding? Is it true?"}
+fr.s.il-adore-taquiner-sa-soeur: {tr: "He loves teasing his sister."}
+fr.s.arrete-de-te-moquer-de-moi: {tr: "Stop making fun of me."}
+fr.s.toute-la-salle-a-eclate-de-rire: {tr: "The whole room burst out laughing."}
+fr.s.on-a-eu-un-fou-rire-pendant-la-reunion: {tr: "We got the giggles during the meeting."}
+fr.s.c-est-un-jeu-de-mots-sur-mer-et-mere: {tr: "It's a pun on \"sea\" and \"mother\"."}
+fr.s.ce-calembour-est-vraiment-nul: {tr: "This pun is really bad."}
+fr.s.je-te-pose-une-devinette: {tr: "Let me ask you a riddle."}
+fr.s.je-n-ai-pas-compris-la-chute: {tr: "I didn't get the punchline."}
+fr.s.ma-blague-est-tombee-a-plat: {tr: "My joke fell flat."}
+fr.s.ce-sketch-est-hilarant: {tr: "This sketch is hilarious."}
+fr.s.c-etait-du-second-degre: {tr: "I was being ironic!", alt: ["It was tongue in cheek!"]}
+fr.s.il-prend-tout-au-premier-degre: {tr: "He takes everything literally."}
+fr.s.tu-es-ironique-la: {tr: "Are you being ironic?"}
+fr.s.je-n-aime-pas-son-sarcasme: {tr: "I don't like his sarcasm."}
+fr.s.mon-prof-est-tres-pince-sans-rire: {tr: "My teacher is very deadpan."}
+fr.s.l-autoderision-c-est-une-qualite: {tr: "Being able to laugh at yourself is a quality."}
+fr.s.c-est-l-histoire-d-un-homme-qui-entre-dans-un-cafe: {tr: "So there's this man who walks into a café."}
+fr.s.tu-as-un-humour-tres-particulier: {tr: "You have a very particular sense of humour."}
+fr.s.cet-humoriste-est-tres-populaire-en-france: {tr: "This comedian is very popular in France."}
+fr.s.la-satire-politique-a-une-longue-tradition-en-france: {tr: "Political satire has a long tradition in France."}
+fr.s.cette-caricature-a-fait-scandale: {tr: "This cartoon caused a scandal."}
+fr.s.j-aime-l-humour-grincant: {tr: "I like dark humour."}
+fr.g.joking:
+  title: "Joking and laughing"
+  summary: "Je plaisante ! Arrête de te moquer de moi. On a eu un fou rire."
+  body: |
+    - **plaisanter / rigoler** — to joke · **la plaisanterie** — the joke
+    - **Tu rigoles ?** — Are you kidding?
+    - **taquiner** — to tease · **se moquer de** — to make fun of
+    - **éclater de rire** — to burst out laughing
+    - **le fou rire** — the giggles, uncontrollable laughter
+fr.v.plaisanter: {gloss: ["to joke"]}
+fr.v.rigoler: {gloss: ["to laugh", "to kid (familiar)"]}
+fr.v.taquiner: {gloss: ["to tease"]}
+fr.v.se-moquer-de: {gloss: ["to make fun of"]}
+fr.v.eclater-de-rire: {gloss: ["to burst out laughing"]}
+fr.v.le-fou-rire: {gloss: ["the giggles", "a fit of laughter"]}
+fr.g.wordplay:
+  title: "Wordplay"
+  summary: "C'est un jeu de mots sur « verre » et « vert ». Je n'ai pas compris la chute."
+  body: |
+    French has many words that sound the same (*homophones*): **verre / vert / ver / vers**, **mer / mère / maire**.
+
+    - **le jeu de mots** — the pun · **le calembour** — the pun (on sounds)
+    - **la devinette** — the riddle
+    - **la chute** — the punchline
+    - **tomber à plat** — to fall flat
+fr.v.le-jeu-de-mots: {gloss: ["the pun", "the wordplay"]}
+fr.v.le-calembour: {gloss: ["the pun (on sounds)"]}
+fr.v.la-devinette: {gloss: ["the riddle"]}
+fr.v.la-chute: {gloss: ["the punchline", "the fall"]}
+fr.v.tomber-a-plat: {gloss: ["to fall flat"]}
+fr.v.hilarant: {gloss: ["hilarious"]}
+fr.g.irony:
+  title: "Irony and second degré"
+  summary: "C'était du second degré ! Il ne faut pas le prendre au premier degré."
+  body: |
+    - **au premier degré** — literally, at face value
+    - **au second degré** — ironically, tongue in cheek
+    - **l'ironie** (f) · **ironique** — ironic
+    - **le sarcasme** — sarcasm
+    - **pince-sans-rire** — deadpan (person)
+    - **l'autodérision** (f) — self-mockery
+fr.v.le-second-degre: {gloss: ["irony", "tongue-in-cheek humour"]}
+fr.v.le-premier-degre: {gloss: ["the literal meaning", "face value"]}
+fr.v.ironique: {gloss: ["ironic"]}
+fr.v.le-sarcasme: {gloss: ["sarcasm"]}
+fr.v.pince-sans-rire: {gloss: ["deadpan"]}
+fr.v.l-autoderision: {gloss: ["self-mockery"]}
+fr.g.telling-jokes:
+  title: "Telling a joke"
+  summary: "C'est l'histoire d'un homme qui entre dans un café… Tu la connais ?"
+  body: |
+    - **C'est l'histoire d'un(e)…** — So there's this…
+    - **Tu la connais, celle-là ?** — Have you heard this one?
+    - **l'humoriste** — the comedian
+    - **le sketch** — the sketch · **le one-man-show** — the stand-up show
+    - **la satire** — satire · **la caricature** — caricature
+fr.v.l-humour: {gloss: ["humour"]}
+fr.v.l-humoriste: {gloss: ["the comedian"]}
+fr.v.le-sketch: {gloss: ["the sketch"]}
+fr.v.la-satire: {gloss: ["satire"]}
+fr.v.la-caricature: {gloss: ["the caricature", "the cartoon"]}
+fr.v.grincant: {gloss: ["sardonic", "dark (humour)"]}

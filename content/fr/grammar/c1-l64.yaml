@@ -1,0 +1,5 @@
+# Level 64: French around the world. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.francophonie", cefr: "C1.2", examples: ["fr.s.le-senegal-est-un-pays-francophone", "fr.s.la-francophonie-compte-des-millions-de-locuteurs", "fr.s.l-afrique-est-le-continent-ou-le-francais-progresse-le-plus"]}
+- {id: "fr.g.belgian-swiss-french", cefr: "C1.2", examples: ["fr.s.mon-grand-pere-a-septante-ans", "fr.s.ca-coute-nonante-euros", "fr.s.a-lausanne-on-dit-parfois-huitante"]}
+- {id: "fr.g.quebec-french", cefr: "C1.2", examples: ["fr.s.on-va-magasiner-en-fin-de-semaine", "fr.s.bonne-fin-de-semaine", "fr.s.envoie-moi-un-courriel"]}
+- {id: "fr.g.borrowings", cefr: "C1.2", examples: ["fr.s.le-mot-algebre-vient-de-l-arabe", "fr.s.week-end-est-un-anglicisme", "fr.s.chaque-emprunt-raconte-une-histoire"]}

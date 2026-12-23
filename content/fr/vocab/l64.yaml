@@ -1,0 +1,25 @@
+# Level 64: French around the world. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.la-francophonie", text: "la francophonie", pos: "noun", gender: "f", ipa: "la.fʁɑ̃.kɔ.fɔ.ni", syllables: ["la", "fran", "co", "pho", "nie"], stress: 4, emoji: "🌍", examples: ["fr.s.la-francophonie-compte-des-millions-de-locuteurs"]}
+- {id: "fr.v.francophone", text: "francophone", pos: "adjective", ipa: "fʁɑ̃.kɔ.fɔn", syllables: ["fran", "co", "phone"], stress: 2, emoji: "🗣️", examples: ["fr.s.le-senegal-est-un-pays-francophone"]}
+- {id: "fr.v.le-continent", text: "le continent", pos: "noun", gender: "m", ipa: "lə.kɔ̃.ti.nɑ̃", syllables: ["le", "con", "ti", "nent"], stress: 3, emoji: "🗺️", examples: ["fr.s.l-afrique-est-le-continent-ou-le-francais-progresse-le-plus"]}
+- {id: "fr.v.la-langue-maternelle", text: "la langue maternelle", pos: "noun", gender: "f", ipa: "la.lɑ̃ɡ.ma.tɛʁ.nɛl", syllables: ["la", "langue", "ma", "ter", "nelle"], stress: 4, emoji: "🍼", examples: ["fr.s.ma-langue-maternelle-est-l-ourdou"]}
+- {id: "fr.v.bilingue", text: "bilingue", pos: "adjective", ipa: "bi.lɛ̃ɡ", syllables: ["bi", "lingue"], stress: 1, emoji: "🔁", examples: ["fr.s.ma-fille-est-bilingue"]}
+- {id: "fr.v.l-identite", text: "l'identité", pos: "noun", gender: "f", ipa: "li.dɑ̃.ti.te", syllables: ["l'i", "den", "ti", "té"], stress: 3, emoji: "🪪", examples: ["fr.s.la-langue-fait-partie-de-notre-identite"]}
+- {id: "fr.v.septante", text: "septante", pos: "number", ipa: "sɛp.tɑ̃t", syllables: ["sep", "tante"], stress: 1, emoji: "7️⃣", examples: ["fr.s.mon-grand-pere-a-septante-ans"]}
+- {id: "fr.v.nonante", text: "nonante", pos: "number", ipa: "nɔ.nɑ̃t", syllables: ["no", "nante"], stress: 1, emoji: "9️⃣", examples: ["fr.s.ca-coute-nonante-euros"]}
+- {id: "fr.v.huitante", text: "huitante", pos: "number", ipa: "ɥi.tɑ̃t", syllables: ["hui", "tante"], stress: 1, emoji: "8️⃣", examples: ["fr.s.a-lausanne-on-dit-parfois-huitante"]}
+- {id: "fr.v.le-souper", text: "le souper", pos: "noun", gender: "m", ipa: "lə.su.pe", syllables: ["le", "sou", "per"], stress: 2, emoji: "🍲", examples: ["fr.s.le-souper-est-servi-a-sept-heures"]}
+- {id: "fr.v.le-diner", text: "le dîner", pos: "noun", gender: "m", ipa: "lə.di.ne", syllables: ["le", "dî", "ner"], stress: 2, emoji: "🍽️", examples: ["fr.s.en-belgique-le-diner-c-est-a-midi"]}
+- {id: "fr.v.la-drache", text: "la drache", pos: "noun", gender: "f", ipa: "la.dʁaʃ", syllables: ["la", "drache"], stress: 1, emoji: "🌧️", examples: ["fr.s.quelle-drache-ce-matin"]}
+- {id: "fr.v.magasiner", text: "magasiner", pos: "verb", ipa: "ma.ɡa.zi.ne", syllables: ["ma", "ga", "si", "ner"], stress: 3, emoji: "🛍️", examples: ["fr.s.on-va-magasiner-en-fin-de-semaine"]}
+- {id: "fr.v.la-fin-de-semaine", text: "la fin de semaine", pos: "noun", gender: "f", ipa: "la.fɛ̃.də.sə.mɛn", syllables: ["la", "fin", "de", "se", "maine"], stress: 4, emoji: "📅", examples: ["fr.s.on-va-magasiner-en-fin-de-semaine"]}
+- {id: "fr.v.le-courriel", text: "le courriel", pos: "noun", gender: "m", ipa: "lə.ku.ʁjɛl", syllables: ["le", "cou", "rriel"], stress: 2, emoji: "📧", examples: ["fr.s.envoie-moi-un-courriel"]}
+- {id: "fr.v.le-char", text: "le char", pos: "noun", gender: "m", ipa: "lə.ʃaʁ", syllables: ["le", "char"], stress: 1, emoji: "🚙", examples: ["fr.s.mon-char-est-en-panne"]}
+- {id: "fr.v.le-chum", text: "le chum", pos: "noun", gender: "m", ipa: "lə.tʃɔm", syllables: ["le", "chum"], stress: 1, emoji: "💑", examples: ["fr.s.je-te-presente-mon-chum"]}
+- {id: "fr.v.c-est-le-fun", text: "c'est le fun", pos: "expression", ipa: "sɛ.lə.fɔn", syllables: ["c'est", "le", "fun"], stress: 2, emoji: "🎈", examples: ["fr.s.viens-avec-nous-c-est-le-fun"]}
+- {id: "fr.v.l-emprunt", text: "l'emprunt", pos: "noun", gender: "m", ipa: "lɑ̃.pʁœ̃", syllables: ["l'em", "prunt"], stress: 1, emoji: "🔄", examples: ["fr.s.chaque-emprunt-raconte-une-histoire"]}
+- {id: "fr.v.l-anglicisme", text: "l'anglicisme", pos: "noun", gender: "m", ipa: "lɑ̃.ɡli.sism", syllables: ["l'an", "gli", "cisme"], stress: 2, emoji: "🇬🇧", examples: ["fr.s.week-end-est-un-anglicisme"]}
+- {id: "fr.v.l-arabe", text: "l'arabe", pos: "noun", gender: "m", ipa: "la.ʁab", syllables: ["l'a", "rabe"], stress: 1, emoji: "🌙", examples: ["fr.s.le-mot-algebre-vient-de-l-arabe"]}
+- {id: "fr.v.enrichir", text: "enrichir", pos: "verb", ipa: "ɑ̃.ʁi.ʃiʁ", syllables: ["en", "ri", "chir"], stress: 2, emoji: "💎", examples: ["fr.s.les-emprunts-enrichissent-la-langue"]}
+- {id: "fr.v.la-richesse", text: "la richesse", pos: "noun", gender: "f", ipa: "la.ʁi.ʃɛs", syllables: ["la", "ri", "chesse"], stress: 2, emoji: "🌈", examples: ["fr.s.la-diversite-des-accents-est-une-richesse"]}
+- {id: "fr.v.le-metissage", text: "le métissage", pos: "noun", gender: "m", ipa: "lə.me.ti.saʒ", syllables: ["le", "mé", "ti", "ssage"], stress: 3, emoji: "🤝", examples: ["fr.s.cette-musique-est-le-fruit-d-un-metissage"]}

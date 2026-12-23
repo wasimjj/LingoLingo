@@ -1976,6 +1976,58 @@ entries:
   fr.v.bof: {respelling: BOF}
   fr.v.avoir-la-dalle: {respelling: a-vwar la DAL}
   # end l62
+  # gen l63
+  fr.v.plaisanter: {respelling: pleh-zahn-TAY}
+  fr.v.rigoler: {respelling: ree-go-LAY}
+  fr.v.taquiner: {respelling: ta-kee-NAY}
+  fr.v.se-moquer-de: {respelling: suh mo-KAY duh}
+  fr.v.eclater-de-rire: {respelling: ay-kla-tay duh REER}
+  fr.v.le-fou-rire: {respelling: luh foo REER}
+  fr.v.le-jeu-de-mots: {respelling: luh zhuh duh MOH}
+  fr.v.le-calembour: {respelling: luh ka-lahn-BOOR}
+  fr.v.la-devinette: {respelling: la duh-vee-NET}
+  fr.v.la-chute: {respelling: la SHEWT}
+  fr.v.tomber-a-plat: {respelling: tohm-bay a PLA}
+  fr.v.hilarant: {respelling: ee-la-RAHN}
+  fr.v.le-second-degre: {respelling: luh suh-gohn duh-GRAY}
+  fr.v.le-premier-degre: {respelling: luh pruh-myay duh-GRAY}
+  fr.v.ironique: {respelling: ee-ro-NEEK}
+  fr.v.le-sarcasme: {respelling: luh sar-KASM}
+  fr.v.pince-sans-rire: {respelling: pans sahn REER}
+  fr.v.l-autoderision: {respelling: loh-toh-day-ree-ZYOHN}
+  fr.v.l-humour: {respelling: lew-MOOR}
+  fr.v.l-humoriste: {respelling: lew-mo-REEST}
+  fr.v.le-sketch: {respelling: luh SKETCH}
+  fr.v.la-satire: {respelling: la sa-TEER}
+  fr.v.la-caricature: {respelling: la ka-ree-ka-TEWR}
+  fr.v.grincant: {respelling: gran-SAHN}
+  # end l63
+  # gen l64
+  fr.v.la-francophonie: {respelling: la frahn-ko-fo-NEE}
+  fr.v.francophone: {respelling: frahn-ko-FON}
+  fr.v.le-continent: {respelling: luh kohn-tee-NAHN}
+  fr.v.la-langue-maternelle: {respelling: la LAHNG ma-tair-NEL}
+  fr.v.bilingue: {respelling: bee-LANG}
+  fr.v.l-identite: {respelling: lee-dahn-tee-TAY}
+  fr.v.septante: {respelling: sep-TAHNT}
+  fr.v.nonante: {respelling: no-NAHNT}
+  fr.v.huitante: {respelling: wee-TAHNT}
+  fr.v.le-souper: {respelling: luh soo-PAY}
+  fr.v.le-diner: {respelling: luh dee-NAY}
+  fr.v.la-drache: {respelling: la DRASH}
+  fr.v.magasiner: {respelling: ma-ga-zee-NAY}
+  fr.v.la-fin-de-semaine: {respelling: la fan duh suh-MEN}
+  fr.v.le-courriel: {respelling: luh koo-RYEL}
+  fr.v.le-char: {respelling: luh SHAR}
+  fr.v.le-chum: {respelling: luh TCHOM}
+  fr.v.c-est-le-fun: {respelling: seh luh FON}
+  fr.v.l-emprunt: {respelling: lahn-PRUHN}
+  fr.v.l-anglicisme: {respelling: lahn-glee-SEESM}
+  fr.v.l-arabe: {respelling: la-RAB}
+  fr.v.enrichir: {respelling: ahn-ree-SHEER}
+  fr.v.la-richesse: {respelling: la ree-SHESS}
+  fr.v.le-metissage: {respelling: luh may-tee-SAZH}
+  # end l64
 
 sounds:
   - id: nasal-an

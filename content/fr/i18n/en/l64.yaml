@@ -1,0 +1,143 @@
+# English overlay for level 64. Drafted by AI: not yet reviewed.
+fr.l64:
+  title: "French around the world"
+  description: "Discover the French of Belgium, Switzerland, Québec and Africa, and the words they share."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about the French-speaking world and language identity"}
+    - {id: g2, review: draft_ai, text: "Understand Belgian, Swiss and Québec words"}
+    - {id: g3, review: draft_ai, text: "Discuss borrowings and how languages enrich each other"}
+fr.l64.u1:
+  title: "The French-speaking world"
+  description: "Francophonie, identity and bilingualism."
+  tip: "La francophonie = all French-speaking countries and people. About 320 million people speak French."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about the French-speaking world"}
+    - {id: g2, review: draft_ai, text: "Talk about your mother tongue and identity"}
+fr.l64.u1.k1: {title: "Five continents"}
+fr.l64.u1.k2: {title: "My mother tongue"}
+fr.l64.u1.k3: {title: "Listen: where are they from?"}
+fr.l64.u1.k4: {title: "Checkpoint"}
+fr.l64.u2:
+  title: "Belgium and Switzerland"
+  description: "Numbers and words from Belgium and Switzerland."
+  tip: "Septante = 70, nonante = 90 (Belgium, Switzerland). Le dîner = lunch, le souper = dinner there."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand Belgian and Swiss numbers"}
+    - {id: g2, review: draft_ai, text: "Understand meal words outside France"}
+fr.l64.u2.k1: {title: "Seventy, ninety"}
+fr.l64.u2.k2: {title: "Lunch or dinner?"}
+fr.l64.u2.k3: {title: "Spot the difference"}
+fr.l64.u2.k4: {title: "Checkpoint"}
+fr.l64.u3:
+  title: "Québec"
+  description: "Words from Québec."
+  tip: "Magasiner = to go shopping. La fin de semaine = the weekend. Un courriel = an email (also official in France)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand common Québec words"}
+    - {id: g2, review: draft_ai, text: "Compare them with French from France"}
+fr.l64.u3.k1: {title: "Going shopping"}
+fr.l64.u3.k2: {title: "It's fun"}
+fr.l64.u3.k3: {title: "Review"}
+fr.l64.u3.k4: {title: "Checkpoint"}
+fr.l64.u4:
+  title: "Borrowed words"
+  description: "How languages enrich each other."
+  tip: "Un emprunt = a borrowing. Un anglicisme = an English word in French (le week-end, le parking)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about borrowed words"}
+    - {id: g2, review: draft_ai, text: "Discuss whether borrowings enrich or threaten a language"}
+fr.l64.u4.k1: {title: "From Arabic"}
+fr.l64.u4.k2: {title: "Enriching the language"}
+fr.l64.u4.k3: {title: "Talk about your languages"}
+fr.l64.u4.k4: {title: "Checkpoint"}
+
+fr.s.le-senegal-est-un-pays-francophone: {tr: "Senegal is a French-speaking country."}
+fr.s.la-francophonie-compte-des-millions-de-locuteurs: {tr: "The French-speaking world has millions of speakers."}
+fr.s.l-afrique-est-le-continent-ou-le-francais-progresse-le-plus: {tr: "Africa is the continent where French is growing fastest."}
+fr.s.ma-langue-maternelle-est-l-ourdou: {tr: "My mother tongue is Urdu."}
+fr.s.ma-fille-est-bilingue: {tr: "My daughter is bilingual."}
+fr.s.la-langue-fait-partie-de-notre-identite: {tr: "Language is part of our identity."}
+fr.s.mon-grand-pere-a-septante-ans: {tr: "My grandfather is seventy."}
+fr.s.ca-coute-nonante-euros: {tr: "It costs ninety euros."}
+fr.s.a-lausanne-on-dit-parfois-huitante: {tr: "In Lausanne, people sometimes say huitante."}
+fr.s.le-souper-est-servi-a-sept-heures: {tr: "The evening meal is served at seven."}
+fr.s.en-belgique-le-diner-c-est-a-midi: {tr: "In Belgium, dinner is at noon."}
+fr.s.quelle-drache-ce-matin: {tr: "What a downpour this morning!"}
+fr.s.on-va-magasiner-en-fin-de-semaine: {tr: "We're going shopping at the weekend."}
+fr.s.bonne-fin-de-semaine: {tr: "Have a good weekend!"}
+fr.s.envoie-moi-un-courriel: {tr: "Send me an email."}
+fr.s.mon-char-est-en-panne: {tr: "My car has broken down."}
+fr.s.je-te-presente-mon-chum: {tr: "Let me introduce my boyfriend."}
+fr.s.viens-avec-nous-c-est-le-fun: {tr: "Come with us, it's fun!"}
+fr.s.le-mot-algebre-vient-de-l-arabe: {tr: "The word \"algebra\" comes from Arabic."}
+fr.s.week-end-est-un-anglicisme: {tr: "\"Week-end\" is an anglicism."}
+fr.s.chaque-emprunt-raconte-une-histoire: {tr: "Every borrowing tells a story."}
+fr.s.les-emprunts-enrichissent-la-langue: {tr: "Borrowings enrich the language."}
+fr.s.la-diversite-des-accents-est-une-richesse: {tr: "The diversity of accents is a strength."}
+fr.s.cette-musique-est-le-fruit-d-un-metissage: {tr: "This music is the result of a mix of cultures."}
+fr.g.francophonie:
+  title: "The French-speaking world"
+  summary: "Le français est parlé sur cinq continents. Je suis bilingue."
+  body: |
+    - **la francophonie** — the French-speaking world
+    - **francophone** — French-speaking
+    - **la langue maternelle** — the mother tongue
+    - **bilingue** — bilingual
+    - **le patrimoine** — the heritage · **l'identité** (f) — identity
+fr.v.la-francophonie: {gloss: ["the French-speaking world"]}
+fr.v.francophone: {gloss: ["French-speaking"]}
+fr.v.le-continent: {gloss: ["the continent"]}
+fr.v.la-langue-maternelle: {gloss: ["the mother tongue"]}
+fr.v.bilingue: {gloss: ["bilingual"]}
+fr.v.l-identite: {gloss: ["identity"]}
+fr.g.belgian-swiss-french:
+  title: "Belgian and Swiss French"
+  summary: "Il a septante ans. On soupe à sept heures."
+  body: |
+    | Belgium / Switzerland | France |
+    |---|---|
+    | **septante** | soixante-dix (70) |
+    | **huitante** (some Swiss cantons) | quatre-vingts (80) |
+    | **nonante** | quatre-vingt-dix (90) |
+    | **le dîner** | le déjeuner (lunch) |
+    | **le souper** | le dîner (evening meal) |
+    | **il drache** (Belgium) | il pleut à verse |
+fr.v.septante: {gloss: ["seventy (Belgium", "Switzerland)"]}
+fr.v.nonante: {gloss: ["ninety (Belgium", "Switzerland)"]}
+fr.v.huitante: {gloss: ["eighty (some Swiss cantons)"]}
+fr.v.le-souper: {gloss: ["the evening meal (Belgium", "Switzerland", "Québec)"]}
+fr.v.le-diner: {gloss: ["dinner (France)", "lunch (Belgium", "Switzerland", "Québec)"]}
+fr.v.la-drache: {gloss: ["the downpour (Belgium)"]}
+fr.g.quebec-french:
+  title: "Québec French"
+  summary: "On va magasiner en fin de semaine. Envoie-moi un courriel."
+  body: |
+    | Québec | France |
+    |---|---|
+    | **magasiner** | faire du shopping |
+    | **la fin de semaine** | le week-end |
+    | **le courriel** | le mail, l'e-mail |
+    | **le char** | la voiture |
+    | **mon chum / ma blonde** | mon copain / ma copine |
+    | **C'est le fun !** | C'est sympa ! |
+fr.v.magasiner: {gloss: ["to go shopping (Québec)"]}
+fr.v.la-fin-de-semaine: {gloss: ["the weekend (Québec)"]}
+fr.v.le-courriel: {gloss: ["the email"]}
+fr.v.le-char: {gloss: ["the car (Québec)"]}
+fr.v.le-chum: {gloss: ["the boyfriend", "the buddy (Québec)"]}
+fr.v.c-est-le-fun: {gloss: ["it's fun (Québec)"]}
+fr.g.borrowings:
+  title: "Borrowings"
+  summary: "Le mot « algèbre » vient de l'arabe. Les anglicismes enrichissent-ils la langue ?"
+  body: |
+    - **l'emprunt** (m) — the borrowing · **emprunter à** — to borrow from
+    - **l'anglicisme** (m) — an English word used in French
+    - **venir de** — to come from: *« Café » vient de l'arabe.*
+    - **enrichir** — to enrich · **la richesse** — richness, wealth
+    - **le métissage** — the mixing of cultures
+fr.v.l-emprunt: {gloss: ["the borrowing", "the loan"]}
+fr.v.l-anglicisme: {gloss: ["the anglicism"]}
+fr.v.l-arabe: {gloss: ["Arabic (the language)"]}
+fr.v.enrichir: {gloss: ["to enrich"]}
+fr.v.la-richesse: {gloss: ["richness", "wealth"]}
+fr.v.le-metissage: {gloss: ["the mixing (of cultures)"]}

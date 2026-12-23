@@ -1,0 +1,5 @@
+# Level 63: Humour. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.joking", cefr: "C1.2", examples: ["fr.s.mais-non-je-plaisante", "fr.s.tu-rigoles-c-est-vrai", "fr.s.il-adore-taquiner-sa-soeur"]}
+- {id: "fr.g.wordplay", cefr: "C1.2", examples: ["fr.s.c-est-un-jeu-de-mots-sur-mer-et-mere", "fr.s.ce-calembour-est-vraiment-nul", "fr.s.je-te-pose-une-devinette"]}
+- {id: "fr.g.irony", cefr: "C1.2", examples: ["fr.s.c-etait-du-second-degre", "fr.s.il-prend-tout-au-premier-degre", "fr.s.tu-es-ironique-la"]}
+- {id: "fr.g.telling-jokes", cefr: "C1.2", examples: ["fr.s.c-est-l-histoire-d-un-homme-qui-entre-dans-un-cafe", "fr.s.tu-as-un-humour-tres-particulier", "fr.s.cet-humoriste-est-tres-populaire-en-france"]}

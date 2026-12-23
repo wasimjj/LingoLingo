@@ -1,0 +1,29 @@
+# Level 64: French around the world. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.cinq", text: "cinq", ipa: "sɛ̃k", review: "draft_ai"}
+- {id: "fr.w.continents", text: "continents", ipa: "kɔ̃.ti.nɑ̃", of: "continent", review: "draft_ai"}
+- {id: "fr.w.millions", text: "millions", ipa: "mi.ljɔ̃", of: "million", review: "draft_ai"}
+- {id: "fr.w.locuteurs", text: "locuteurs", ipa: "lɔ.ky.tœʁ", of: "locuteur", review: "draft_ai"}
+- {id: "fr.w.montreal", text: "Montréal", ipa: "mɔ̃.ʁe.al", review: "draft_ai"}
+- {id: "fr.w.maternelle", text: "maternelle", ipa: "ma.tɛʁ.nɛl", of: "maternel", review: "draft_ai"}
+- {id: "fr.w.l-ourdou", text: "l'ourdou", ipa: "luʁ.du", of: "le + ourdou", review: "draft_ai"}
+- {id: "fr.w.bilingues", text: "bilingues", ipa: "bi.lɛ̃ɡ", of: "bilingue", review: "draft_ai"}
+- {id: "fr.w.grand-pere", text: "grand-père", ipa: "ɡʁɑ̃.pɛʁ", review: "draft_ai"}
+- {id: "fr.w.euros", text: "euros", ipa: "ø.ʁo", of: "euro", review: "draft_ai"}
+- {id: "fr.w.lausanne", text: "Lausanne", ipa: "lo.zan", review: "draft_ai"}
+- {id: "fr.w.parfois", text: "parfois", ipa: "paʁ.fwa", review: "draft_ai"}
+- {id: "fr.w.servi", text: "servi", ipa: "sɛʁ.vi", of: "servir", review: "draft_ai"}
+- {id: "fr.w.belgique", text: "Belgique", ipa: "bɛl.ʒik", review: "draft_ai"}
+- {id: "fr.w.semaine", text: "semaine", ipa: "sə.mɛn", review: "draft_ai"}
+- {id: "fr.w.envoie-moi", text: "envoie-moi", ipa: "ɑ̃.vwa.mwa", of: "envoyer", review: "draft_ai"}
+- {id: "fr.w.fun", text: "fun", ipa: "fɔn", review: "draft_ai"}
+- {id: "fr.w.algebre", text: "algèbre", ipa: "al.ʒɛbʁ", review: "draft_ai"}
+- {id: "fr.w.week-end", text: "week-end", ipa: "wi.kɛnd", review: "draft_ai"}
+- {id: "fr.w.emprunts", text: "emprunts", ipa: "ɑ̃.pʁœ̃", of: "emprunt", review: "draft_ai"}
+- {id: "fr.w.enrichissent", text: "enrichissent", ipa: "ɑ̃.ʁi.ʃis", of: "enrichir", review: "draft_ai"}
+- {id: "fr.w.diversite", text: "diversité", ipa: "di.vɛʁ.si.te", review: "draft_ai"}
+- {id: "fr.w.accents", text: "accents", ipa: "ak.sɑ̃", of: "accent", review: "draft_ai"}
+- {id: "fr.w.fruit", text: "fruit", ipa: "fʁɥi", review: "draft_ai"}
+- {id: "fr.w.musique", text: "musique", ipa: "my.zik", review: "draft_ai"}
+- {id: "fr.w.l-afrique", text: "l'Afrique", ipa: "la.fʁik", of: "la + Afrique", review: "draft_ai"}
+- {id: "fr.w.fille", text: "fille", ipa: "fij", review: "draft_ai"}
+- {id: "fr.w.senegal", text: "Sénégal", ipa: "se.ne.ɡal", review: "draft_ai"}

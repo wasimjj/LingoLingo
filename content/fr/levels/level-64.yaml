@@ -1,0 +1,43 @@
+id: fr.l64
+ordinal: 64
+stage: 7
+cefr: C1.2
+units:
+  - id: fr.l64.u1
+    grammar: [fr.g.francophonie]
+    lessons:
+      - {id: fr.l64.u1.k1, kind: learn, vocab: [fr.v.la-francophonie, fr.v.francophone, fr.v.le-continent],
+         sentences: [fr.s.le-senegal-est-un-pays-francophone, fr.s.la-francophonie-compte-des-millions-de-locuteurs, fr.s.l-afrique-est-le-continent-ou-le-francais-progresse-le-plus]}
+      - {id: fr.l64.u1.k2, kind: learn, vocab: [fr.v.la-langue-maternelle, fr.v.bilingue, fr.v.l-identite],
+         sentences: [fr.s.ma-langue-maternelle-est-l-ourdou, fr.s.ma-fille-est-bilingue, fr.s.la-langue-fait-partie-de-notre-identite]}
+      - {id: fr.l64.u1.k3, kind: listening}
+      - {id: fr.l64.u1.k4, kind: checkpoint}
+  - id: fr.l64.u2
+    grammar: [fr.g.belgian-swiss-french]
+    lessons:
+      - {id: fr.l64.u2.k1, kind: learn, vocab: [fr.v.septante, fr.v.nonante, fr.v.huitante],
+         sentences: [fr.s.mon-grand-pere-a-septante-ans, fr.s.ca-coute-nonante-euros, fr.s.a-lausanne-on-dit-parfois-huitante]}
+      - {id: fr.l64.u2.k2, kind: learn, vocab: [fr.v.le-souper, fr.v.le-diner, fr.v.la-drache],
+         sentences: [fr.s.le-souper-est-servi-a-sept-heures, fr.s.en-belgique-le-diner-c-est-a-midi, fr.s.quelle-drache-ce-matin]}
+      - {id: fr.l64.u2.k3, kind: speaking, sentences: [fr.s.l-afrique-est-le-continent-ou-le-francais-progresse-le-plus, fr.s.la-francophonie-compte-des-millions-de-locuteurs, fr.s.la-langue-fait-partie-de-notre-identite, fr.s.a-lausanne-on-dit-parfois-huitante]}
+      - {id: fr.l64.u2.k4, kind: checkpoint}
+  - id: fr.l64.u3
+    grammar: [fr.g.quebec-french]
+    lessons:
+      - {id: fr.l64.u3.k1, kind: learn, vocab: [fr.v.magasiner, fr.v.la-fin-de-semaine, fr.v.le-courriel],
+         sentences: [fr.s.on-va-magasiner-en-fin-de-semaine, fr.s.bonne-fin-de-semaine, fr.s.envoie-moi-un-courriel]}
+      - {id: fr.l64.u3.k2, kind: learn, vocab: [fr.v.le-char, fr.v.le-chum, fr.v.c-est-le-fun],
+         sentences: [fr.s.mon-char-est-en-panne, fr.s.je-te-presente-mon-chum, fr.s.viens-avec-nous-c-est-le-fun]}
+      - {id: fr.l64.u3.k3, kind: review}
+      - {id: fr.l64.u3.k4, kind: checkpoint}
+  - id: fr.l64.u4
+    grammar: [fr.g.borrowings]
+    lessons:
+      - {id: fr.l64.u4.k1, kind: learn, vocab: [fr.v.l-emprunt, fr.v.l-anglicisme, fr.v.l-arabe],
+         sentences: [fr.s.le-mot-algebre-vient-de-l-arabe, fr.s.week-end-est-un-anglicisme, fr.s.chaque-emprunt-raconte-une-histoire]}
+      - {id: fr.l64.u4.k2, kind: learn, vocab: [fr.v.enrichir, fr.v.la-richesse, fr.v.le-metissage],
+         sentences: [fr.s.les-emprunts-enrichissent-la-langue, fr.s.la-diversite-des-accents-est-une-richesse, fr.s.cette-musique-est-le-fruit-d-un-metissage]}
+      - {id: fr.l64.u4.k3, kind: speaking, sentences: [fr.s.la-diversite-des-accents-est-une-richesse, fr.s.cette-musique-est-le-fruit-d-un-metissage, fr.s.le-mot-algebre-vient-de-l-arabe, fr.s.chaque-emprunt-raconte-une-histoire]}
+      - {id: fr.l64.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}
