@@ -1,0 +1,174 @@
+# Level 55 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 55
+cefr: C1.1
+stage: 6
+title: Technology and ethics
+description: Discuss automation, privacy, screen addiction and the ethics of technology, with formal inversion.
+goals:
+  - Use inversion after peut-être, sans doute and ainsi in formal French
+  - Talk about privacy, personal data and security
+  - Discuss screen addiction and the ethics of artificial intelligence
+units:
+  - title: Perhaps it will…
+    description: In formal French, peut-être, sans doute and ainsi at the start of a sentence bring inversion.
+    tip: 'Peut-être faut-il attendre. = Perhaps we should wait. In speech: Peut-être qu''il faut attendre.'
+    goals: [Recognise and use inversion after adverbs, Write a formal hypothesis]
+    grammar:
+      id: fr.g.inversion-after-adverbs
+      title: "Inversion after peut-être, sans doute, ainsi"
+      summary: Peut-être faut-il ralentir. Ainsi peut-on gagner du temps.
+      body: |
+        | Formal (inversion) | Everyday |
+        |---|---|
+        | ***Peut-être faut-il** attendre.* | *Peut-être qu'il faut attendre.* |
+        | ***Sans doute a-t-il** raison.* | *Il a sans doute raison.* |
+        | ***Ainsi peut-on** gagner du temps.* | *Comme ça, on peut gagner du temps.* |
+
+        With a noun subject: ***Peut-être** la machine **remplacera-t-elle** l'homme.*
+    lessons:
+      - title: Perhaps we should
+        vocab:
+          - [peut-être, adverb, pø.tɛtʁ, peut-être, "🤷", [perhaps, maybe], puh-TETR]
+          - [ainsi, adverb, ɛ̃.si, ain-si, "➡️", [thus, so, in this way], an-SEE]
+          - [l'automatisation, noun, lo.tɔ.ma.ti.za.sjɔ̃, l'au-to-ma-ti-sa-tion, "⚙️", [automation], loh-to-ma-tee-za-SYOHN, {g: f}]
+        sentences:
+          - ["Peut-être faut-il ralentir un peu.", "Perhaps we should slow down a little.", []]
+          - ["Ainsi peut-on gagner du temps.", "In this way, we can save time.", []]
+          - ["L'automatisation menace certains emplois.", "Automation threatens some jobs.", []]
+      - title: No doubt he's right
+        vocab:
+          - [automatiser, verb, o.tɔ.ma.ti.ze, au-to-ma-ti-ser, "🤖", [to automate], oh-to-ma-tee-ZAY, {ex: automatisé}]
+          - [l'outil, noun, lu.ti, l'ou-til, "🛠️", [the tool], loo-TEE, {g: m}]
+          - [l'innovation, noun, li.nɔ.va.sjɔ̃, l'i-nno-va-tion, "💡", [innovation], lee-no-va-SYOHN, {g: f}]
+        sentences:
+          - ["Sans doute a-t-il raison.", "No doubt he's right.", []]
+          - ["Cette tâche peut être automatisée.", "This task can be automated.", []]
+          - ["L'innovation n'est qu'un outil.", "Innovation is only a tool.", []]
+    third: "Listen: formal or everyday?"
+  - title: Private life
+    description: Personal data, privacy and security.
+    tip: 'La vie privée = privacy. Les données personnelles = personal data. Un logiciel = a piece of software.'
+    goals: [Talk about privacy and personal data, Explain basic security habits]
+    grammar:
+      id: fr.g.privacy
+      title: "Privacy and data"
+      summary: Protégez vos données personnelles. Ce logiciel collecte trop d'informations.
+      body: |
+        - **la vie privée** — privacy, private life
+        - **les données personnelles** — personal data
+        - **collecter** des données — to collect data
+        - **le logiciel** — the software · **l'appli(cation)** — the app
+        - **la cybersécurité** — cybersecurity
+        - **encadrer** — to regulate, to supervise
+    lessons:
+      - title: Personal data
+        vocab:
+          - [la vie privée, noun, la.vi.pʁi.ve, la-vie-pri-vée, "🔐", [privacy, private life], la vee pree-VAY, {g: f}]
+          - [personnel, adjective, pɛʁ.sɔ.nɛl, per-so-nnel, "👤", [personal], pair-so-NEL, {fem: personnelle, fem_ipa: pɛʁ.sɔ.nɛl}]
+          - [collecter, verb, kɔ.lɛk.te, co-llec-ter, "🧺", [to collect], ko-lek-TAY, {ex: collecte}]
+        sentences:
+          - ["Ma vie privée ne regarde que moi.", "My private life is nobody's business but mine.", []]
+          - ["C'est un choix très personnel.", "It's a very personal choice.", []]
+          - ["Cette application collecte trop d'informations.", "This app collects too much information.", []]
+      - title: Software and security
+        vocab:
+          - [le logiciel, noun, lə.lɔ.ʒi.sjɛl, le-lo-gi-ciel, "💾", [the software], luh lo-zhee-SYEL, {g: m}]
+          - [la cybersécurité, noun, la.si.bɛʁ.se.ky.ʁi.te, la-cy-ber-sé-cu-ri-té, "🛡️", [cybersecurity], la see-bair-say-kew-ree-TAY, {g: f}]
+          - [encadrer, verb, ɑ̃.ka.dʁe, en-ca-drer, "🖼️", [to regulate, to supervise, to frame], ahn-ka-DRAY]
+        sentences:
+          - ["Ce logiciel est gratuit et libre.", "This software is free and open.", []]
+          - ["La cybersécurité est devenue une priorité.", "Cybersecurity has become a priority.", []]
+          - ["Il faut encadrer l'usage des données.", "The use of data must be regulated.", []]
+    third: Protect your data
+  - title: Switching off
+    description: Screen addiction and the right to disconnect.
+    tip: 'Être accro = to be hooked. Le droit à la déconnexion = the right to disconnect (from work).'
+    goals: [Talk about screen addiction, Defend the right to disconnect]
+    grammar:
+      id: fr.g.disconnecting
+      title: "Screens and disconnecting"
+      summary: Je suis accro à mon téléphone. Les salariés ont droit à la déconnexion.
+      body: |
+        - **être accro à** — to be hooked on
+        - **l'addiction** (f) — addiction
+        - **se déconnecter** — to disconnect, to log off
+        - **le droit à la déconnexion** — the right to disconnect
+        - **le temps d'écran** — screen time
+    lessons:
+      - title: Hooked
+        vocab:
+          - [accro, adjective, a.kʁo, a-ccro, "🪝", [hooked, addicted (familiar)], a-KROH]
+          - [l'addiction, noun, la.dik.sjɔ̃, l'a-ddic-tion, "🔁", [addiction], la-deek-SYOHN, {g: f}]
+          - [le temps d'écran, noun, lə.tɑ̃.de.kʁɑ̃, le-temps-d'é-cran, "📱", [screen time], luh tahn day-KRAHN, {g: m}]
+        sentences:
+          - ["Je suis accro à mon téléphone.", "I'm hooked on my phone.", []]
+          - ["L'addiction aux écrans touche aussi les adultes.", "Screen addiction affects adults too.", []]
+          - ["Je limite le temps d'écran des enfants.", "I limit the children's screen time.", []]
+      - title: The right to disconnect
+        vocab:
+          - [débrancher, verb, de.bʁɑ̃.ʃe, dé-bran-cher, "🔌", [to unplug, to switch off], day-brahn-SHAY, {ex: débranche}]
+          - [la déconnexion, noun, la.de.kɔ.nɛk.sjɔ̃, la-dé-co-nnex-ion, "📴", [disconnection], la day-ko-nek-SYOHN, {g: f}]
+          - [joignable, adjective, ʒwa.ɲabl, joi-gnable, "📞", [reachable, contactable], zhwa-NYABL]
+        sentences:
+          - ["Le soir, je débranche complètement.", "In the evening, I switch off completely.", []]
+          - ["Les salariés ont droit à la déconnexion.", "Employees have the right to disconnect.", []]
+          - ["Je ne suis pas joignable le week-end.", "I'm not reachable at the weekend.", []]
+    third: Review
+  - title: The ethics of AI
+    description: Risks, bias and regulation.
+    tip: 'Une dérive = a drift towards abuse. Biaisé = biased (data, algorithm). Réguler = to regulate.'
+    goals: [Discuss the risks of artificial intelligence, Argue for or against regulation]
+    grammar:
+      id: fr.g.tech-ethics
+      title: "Ethics and regulation"
+      summary: Il faut éviter les dérives. Ces données sont biaisées, du moins en partie.
+      body: |
+        - **l'éthique** (f) — ethics · **éthique** — ethical
+        - **une dérive** — a slide into abuse, a drift
+        - **biaisé(e)** — biased · **le biais** — the bias
+        - **réguler** — to regulate
+        - **du moins** — at least (correcting yourself) · **tout au plus** — at most
+    lessons:
+      - title: Avoiding abuse
+        vocab:
+          - [l'éthique, noun, le.tik, l'é-thique, "⚖️", [ethics], lay-TEEK, {g: f}]
+          - [la dérive, noun, la.de.ʁiv, la-dé-rive, "🌊", [the drift, the slide into abuse], la day-REEV, {g: f}]
+          - [réguler, verb, ʁe.ɡy.le, ré-gu-ler, "🚦", [to regulate], ray-gew-LAY]
+        sentences:
+          - ["L'éthique doit guider la recherche.", "Ethics must guide research.", []]
+          - ["Il faut éviter toute dérive.", "Any slide into abuse must be avoided.", []]
+          - ["Faut-il réguler l'intelligence artificielle ?", "Should artificial intelligence be regulated?", []]
+      - title: Biased data
+        vocab:
+          - [biaisé, adjective, bje.ze, biai-sé, "↗️", [biased, skewed], byay-ZAY, {fem: biaisée, fem_ipa: bje.ze}]
+          - [du moins, adverb, dy.mwɛ̃, du-moins, "✏️", [at least (correcting)], dew MWAN]
+          - [tout au plus, adverb, tu.to.ply, tou-tau-plus, "🔝", [at most], too-toh PLEW]
+        sentences:
+          - ["Ces données sont biaisées, du moins en partie.", "This data is biased, at least in part.", []]
+          - ["Le résultat est biaisé.", "The result is skewed.", []]
+          - ["Ça prendra tout au plus une heure.", "It'll take an hour at most.", []]
+    third: Debate AI
+glossary:
+  - [ralentir, ʁa.lɑ̃.tiʁ, "", [to slow down]]
+  - [peut-on, pø.tɔ̃, pouvoir, [can we]]
+  - [gagner, ɡa.ɲe, "", [to save, to win]]
+  - [menace, mə.nas, menacer, [threatens]]
+  - [emplois, ɑ̃.plwa, emploi, [jobs]]
+  - [a-t-il, a.til, avoir, [has he]]
+  - [automatisée, o.tɔ.ma.ti.ze, automatiser, [automated]]
+  - ["qu'un", kœ̃, que + un, [only a]]
+  - [privée, pʁi.ve, privé, [private]]
+  - [collecte, kɔ.lɛkt, collecter, [collects]]
+  - ["d'informations", dɛ̃.fɔʁ.ma.sjɔ̃, de + informations, [of information]]
+  - [priorité, pʁi.jɔ.ʁi.te, "", [priority]]
+  - ["l'usage", ly.zaʒ, le + usage, [the use]]
+  - [écrans, e.kʁɑ̃, écran, [screens]]
+  - [adultes, a.dylt, adulte, [adults]]
+  - ["d'écran", de.kʁɑ̃, de + écran, [of screen]]
+  - [salariés, sa.la.ʁje, salarié, [employees]]
+  - [guider, ɡi.de, "", [to guide]]
+  - [éviter, e.vi.te, "", [to avoid]]
+  - [biaisées, bje.ze, biaisé, [biased]]
+  - [choix, ʃwa, "", [choice]]
+  - [débranche, de.bʁɑ̃ʃ, débrancher, [switch off, unplug]]
+  - [tâche, tɑʃ, "", [task]]

@@ -1,0 +1,140 @@
+# English overlay for level 55. Drafted by AI: not yet reviewed.
+fr.l55:
+  title: "Technology and ethics"
+  description: "Discuss automation, privacy, screen addiction and the ethics of technology, with formal inversion."
+  goals:
+    - {id: g1, review: draft_ai, text: "Use inversion after peut-être, sans doute and ainsi in formal French"}
+    - {id: g2, review: draft_ai, text: "Talk about privacy, personal data and security"}
+    - {id: g3, review: draft_ai, text: "Discuss screen addiction and the ethics of artificial intelligence"}
+fr.l55.u1:
+  title: "Perhaps it will…"
+  description: "In formal French, peut-être, sans doute and ainsi at the start of a sentence bring inversion."
+  tip: "Peut-être faut-il attendre. = Perhaps we should wait. In speech: Peut-être qu'il faut attendre."
+  goals:
+    - {id: g1, review: draft_ai, text: "Recognise and use inversion after adverbs"}
+    - {id: g2, review: draft_ai, text: "Write a formal hypothesis"}
+fr.l55.u1.k1: {title: "Perhaps we should"}
+fr.l55.u1.k2: {title: "No doubt he's right"}
+fr.l55.u1.k3: {title: "Listen: formal or everyday?"}
+fr.l55.u1.k4: {title: "Checkpoint"}
+fr.l55.u2:
+  title: "Private life"
+  description: "Personal data, privacy and security."
+  tip: "La vie privée = privacy. Les données personnelles = personal data. Un logiciel = a piece of software."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about privacy and personal data"}
+    - {id: g2, review: draft_ai, text: "Explain basic security habits"}
+fr.l55.u2.k1: {title: "Personal data"}
+fr.l55.u2.k2: {title: "Software and security"}
+fr.l55.u2.k3: {title: "Protect your data"}
+fr.l55.u2.k4: {title: "Checkpoint"}
+fr.l55.u3:
+  title: "Switching off"
+  description: "Screen addiction and the right to disconnect."
+  tip: "Être accro = to be hooked. Le droit à la déconnexion = the right to disconnect (from work)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about screen addiction"}
+    - {id: g2, review: draft_ai, text: "Defend the right to disconnect"}
+fr.l55.u3.k1: {title: "Hooked"}
+fr.l55.u3.k2: {title: "The right to disconnect"}
+fr.l55.u3.k3: {title: "Review"}
+fr.l55.u3.k4: {title: "Checkpoint"}
+fr.l55.u4:
+  title: "The ethics of AI"
+  description: "Risks, bias and regulation."
+  tip: "Une dérive = a drift towards abuse. Biaisé = biased (data, algorithm). Réguler = to regulate."
+  goals:
+    - {id: g1, review: draft_ai, text: "Discuss the risks of artificial intelligence"}
+    - {id: g2, review: draft_ai, text: "Argue for or against regulation"}
+fr.l55.u4.k1: {title: "Avoiding abuse"}
+fr.l55.u4.k2: {title: "Biased data"}
+fr.l55.u4.k3: {title: "Debate AI"}
+fr.l55.u4.k4: {title: "Checkpoint"}
+
+fr.s.peut-etre-faut-il-ralentir-un-peu: {tr: "Perhaps we should slow down a little."}
+fr.s.ainsi-peut-on-gagner-du-temps: {tr: "In this way, we can save time."}
+fr.s.l-automatisation-menace-certains-emplois: {tr: "Automation threatens some jobs."}
+fr.s.sans-doute-a-t-il-raison: {tr: "No doubt he's right."}
+fr.s.cette-tache-peut-etre-automatisee: {tr: "This task can be automated."}
+fr.s.l-innovation-n-est-qu-un-outil: {tr: "Innovation is only a tool."}
+fr.s.ma-vie-privee-ne-regarde-que-moi: {tr: "My private life is nobody's business but mine."}
+fr.s.c-est-un-choix-tres-personnel: {tr: "It's a very personal choice."}
+fr.s.cette-application-collecte-trop-d-informations: {tr: "This app collects too much information."}
+fr.s.ce-logiciel-est-gratuit-et-libre: {tr: "This software is free and open."}
+fr.s.la-cybersecurite-est-devenue-une-priorite: {tr: "Cybersecurity has become a priority."}
+fr.s.il-faut-encadrer-l-usage-des-donnees: {tr: "The use of data must be regulated."}
+fr.s.je-suis-accro-a-mon-telephone: {tr: "I'm hooked on my phone."}
+fr.s.l-addiction-aux-ecrans-touche-aussi-les-adultes: {tr: "Screen addiction affects adults too."}
+fr.s.je-limite-le-temps-d-ecran-des-enfants: {tr: "I limit the children's screen time."}
+fr.s.le-soir-je-debranche-completement: {tr: "In the evening, I switch off completely."}
+fr.s.les-salaries-ont-droit-a-la-deconnexion: {tr: "Employees have the right to disconnect."}
+fr.s.je-ne-suis-pas-joignable-le-week-end: {tr: "I'm not reachable at the weekend."}
+fr.s.l-ethique-doit-guider-la-recherche: {tr: "Ethics must guide research."}
+fr.s.il-faut-eviter-toute-derive: {tr: "Any slide into abuse must be avoided."}
+fr.s.faut-il-reguler-l-intelligence-artificielle: {tr: "Should artificial intelligence be regulated?"}
+fr.s.ces-donnees-sont-biaisees-du-moins-en-partie: {tr: "This data is biased, at least in part."}
+fr.s.le-resultat-est-biaise: {tr: "The result is skewed."}
+fr.s.ca-prendra-tout-au-plus-une-heure: {tr: "It'll take an hour at most."}
+fr.g.inversion-after-adverbs:
+  title: "Inversion after peut-être, sans doute, ainsi"
+  summary: "Peut-être faut-il ralentir. Ainsi peut-on gagner du temps."
+  body: |
+    | Formal (inversion) | Everyday |
+    |---|---|
+    | ***Peut-être faut-il** attendre.* | *Peut-être qu'il faut attendre.* |
+    | ***Sans doute a-t-il** raison.* | *Il a sans doute raison.* |
+    | ***Ainsi peut-on** gagner du temps.* | *Comme ça, on peut gagner du temps.* |
+
+    With a noun subject: ***Peut-être** la machine **remplacera-t-elle** l'homme.*
+fr.v.peut-etre: {gloss: ["perhaps", "maybe"]}
+fr.v.ainsi: {gloss: ["thus", "so", "in this way"]}
+fr.v.l-automatisation: {gloss: ["automation"]}
+fr.v.automatiser: {gloss: ["to automate"]}
+fr.v.l-outil: {gloss: ["the tool"]}
+fr.v.l-innovation: {gloss: ["innovation"]}
+fr.g.privacy:
+  title: "Privacy and data"
+  summary: "Protégez vos données personnelles. Ce logiciel collecte trop d'informations."
+  body: |
+    - **la vie privée** — privacy, private life
+    - **les données personnelles** — personal data
+    - **collecter** des données — to collect data
+    - **le logiciel** — the software · **l'appli(cation)** — the app
+    - **la cybersécurité** — cybersecurity
+    - **encadrer** — to regulate, to supervise
+fr.v.la-vie-privee: {gloss: ["privacy", "private life"]}
+fr.v.personnel: {gloss: ["personal"]}
+fr.v.collecter: {gloss: ["to collect"]}
+fr.v.le-logiciel: {gloss: ["the software"]}
+fr.v.la-cybersecurite: {gloss: ["cybersecurity"]}
+fr.v.encadrer: {gloss: ["to regulate", "to supervise", "to frame"]}
+fr.g.disconnecting:
+  title: "Screens and disconnecting"
+  summary: "Je suis accro à mon téléphone. Les salariés ont droit à la déconnexion."
+  body: |
+    - **être accro à** — to be hooked on
+    - **l'addiction** (f) — addiction
+    - **se déconnecter** — to disconnect, to log off
+    - **le droit à la déconnexion** — the right to disconnect
+    - **le temps d'écran** — screen time
+fr.v.accro: {gloss: ["hooked", "addicted (familiar)"]}
+fr.v.l-addiction: {gloss: ["addiction"]}
+fr.v.le-temps-d-ecran: {gloss: ["screen time"]}
+fr.v.debrancher: {gloss: ["to unplug", "to switch off"]}
+fr.v.la-deconnexion: {gloss: ["disconnection"]}
+fr.v.joignable: {gloss: ["reachable", "contactable"]}
+fr.g.tech-ethics:
+  title: "Ethics and regulation"
+  summary: "Il faut éviter les dérives. Ces données sont biaisées, du moins en partie."
+  body: |
+    - **l'éthique** (f) — ethics · **éthique** — ethical
+    - **une dérive** — a slide into abuse, a drift
+    - **biaisé(e)** — biased · **le biais** — the bias
+    - **réguler** — to regulate
+    - **du moins** — at least (correcting yourself) · **tout au plus** — at most
+fr.v.l-ethique: {gloss: ["ethics"]}
+fr.v.la-derive: {gloss: ["the drift", "the slide into abuse"]}
+fr.v.reguler: {gloss: ["to regulate"]}
+fr.v.biaise: {gloss: ["biased", "skewed"]}
+fr.v.du-moins: {gloss: ["at least (correcting)"]}
+fr.v.tout-au-plus: {gloss: ["at most"]}

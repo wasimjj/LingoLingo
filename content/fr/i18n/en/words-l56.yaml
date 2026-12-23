@@ -1,0 +1,31 @@
+# English meanings for Level 56's small words. Drafted by AI: not yet reviewed.
+fr.w.electeurs: {gloss: ["voters"]}
+fr.w.elu: {gloss: ["elected"]}
+fr.w.maire: {gloss: ["mayor"]}
+fr.w.lieu: {gloss: ["place"], note: "avoir lieu = to take place"}
+fr.w.second: {gloss: ["second"]}
+fr.w.record: {gloss: ["record"]}
+fr.w.abstenu: {gloss: ["abstained"]}
+fr.w.abstenue: {gloss: ["abstained"]}
+fr.w.fois-ci: {gloss: ["time"], note: "cette fois-ci = this time"}
+fr.w.tete: {gloss: ["head"], note: "en tête = in the lead"}
+fr.w.sondages: {gloss: ["polls"]}
+fr.w.representatif: {gloss: ["representative"]}
+fr.w.voix: {gloss: ["votes", "voice"]}
+fr.w.passerait: {gloss: ["went through", "passed"]}
+fr.w.greve: {gloss: ["strike"]}
+fr.w.continuerait: {gloss: ["would continue"]}
+fr.w.divise: {gloss: ["divides"]}
+fr.w.republique: {gloss: ["Republic"]}
+fr.w.milliers: {gloss: ["thousands"]}
+fr.w.manifestent: {gloss: ["demonstrate"]}
+fr.w.adoptee: {gloss: ["passed", "adopted"]}
+fr.w.manifesteraient: {gloss: ["protested (conditional)"]}
+fr.w.cederait: {gloss: ["would give in"]}
+fr.w.deputes: {gloss: ["MPs"]}
+fr.w.siegent: {gloss: ["sit"]}
+fr.w.l-assemblee: {gloss: ["the Assembly"]}
+fr.w.vote: {gloss: ["voted", "passed"]}
+fr.w.s-arrete: {gloss: ["stops"]}
+fr.w.vote-2: {gloss: ["vote", "voting"]}
+fr.w.devoirs: {gloss: ["duties"]}

@@ -1768,6 +1768,58 @@ entries:
   fr.v.l-impot: {respelling: lan-POH}
   fr.v.la-taxe: {respelling: la TAKS}
   # end l54
+  # gen l55
+  fr.v.peut-etre: {respelling: puh-TETR}
+  fr.v.ainsi: {respelling: an-SEE}
+  fr.v.l-automatisation: {respelling: loh-to-ma-tee-za-SYOHN}
+  fr.v.automatiser: {respelling: oh-to-ma-tee-ZAY}
+  fr.v.l-outil: {respelling: loo-TEE}
+  fr.v.l-innovation: {respelling: lee-no-va-SYOHN}
+  fr.v.la-vie-privee: {respelling: la vee pree-VAY}
+  fr.v.personnel: {respelling: pair-so-NEL}
+  fr.v.collecter: {respelling: ko-lek-TAY}
+  fr.v.le-logiciel: {respelling: luh lo-zhee-SYEL}
+  fr.v.la-cybersecurite: {respelling: la see-bair-say-kew-ree-TAY}
+  fr.v.encadrer: {respelling: ahn-ka-DRAY}
+  fr.v.accro: {respelling: a-KROH}
+  fr.v.l-addiction: {respelling: la-deek-SYOHN}
+  fr.v.le-temps-d-ecran: {respelling: luh tahn day-KRAHN}
+  fr.v.debrancher: {respelling: day-brahn-SHAY}
+  fr.v.la-deconnexion: {respelling: la day-ko-nek-SYOHN}
+  fr.v.joignable: {respelling: zhwa-NYABL}
+  fr.v.l-ethique: {respelling: lay-TEEK}
+  fr.v.la-derive: {respelling: la day-REEV}
+  fr.v.reguler: {respelling: ray-gew-LAY}
+  fr.v.biaise: {respelling: byay-ZAY}
+  fr.v.du-moins: {respelling: dew MWAN}
+  fr.v.tout-au-plus: {respelling: too-toh PLEW}
+  # end l55
+  # gen l56
+  fr.v.l-election: {respelling: lay-lek-SYOHN}
+  fr.v.elire: {respelling: ay-LEER}
+  fr.v.le-tour: {respelling: luh TOOR}
+  fr.v.le-scrutin: {respelling: luh skrew-TAN}
+  fr.v.l-abstention: {respelling: lap-stahn-SYOHN}
+  fr.v.s-abstenir: {respelling: sap-stuh-NEER}
+  fr.v.le-candidat: {respelling: luh kahn-dee-DA}
+  fr.v.le-sondage: {respelling: luh sohn-DAZH}
+  fr.v.en-tete: {respelling: ahn TET}
+  fr.v.le-parti: {respelling: luh par-TEE}
+  fr.v.le-programme: {respelling: luh pro-GRAM}
+  fr.v.flou: {respelling: FLOO}
+  fr.v.quand-bien-meme: {respelling: kahn byan MEM}
+  fr.v.la-reforme: {respelling: la ray-FORM}
+  fr.v.la-manifestation: {respelling: la ma-nee-fes-ta-SYOHN}
+  fr.v.manifester: {respelling: ma-nee-fes-TAY}
+  fr.v.adopter: {respelling: a-dop-TAY}
+  fr.v.ceder: {respelling: say-DAY}
+  fr.v.le-depute: {respelling: luh day-pew-TAY}
+  fr.v.le-mandat: {respelling: luh mahn-DA}
+  fr.v.l-opposition: {respelling: lo-po-zee-SYOHN}
+  fr.v.la-democratie: {respelling: la day-mo-kra-SEE}
+  fr.v.le-citoyen: {respelling: luh see-twa-YAN}
+  fr.v.la-majorite: {respelling: la ma-zho-ree-TAY}
+  # end l56
 
 sounds:
   - id: nasal-an

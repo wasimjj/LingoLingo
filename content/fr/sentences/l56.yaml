@@ -1,0 +1,25 @@
+# Level 56: Politics. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.les-electeurs-ont-elu-un-nouveau-maire", text: "Les électeurs ont élu un nouveau maire."}
+- {id: "fr.s.l-election-a-lieu-en-juin", text: "L'élection a lieu en juin."}
+- {id: "fr.s.il-a-gagne-au-second-tour", text: "Il a gagné au second tour."}
+- {id: "fr.s.le-scrutin-ferme-a-vingt-heures", text: "Le scrutin ferme à vingt heures."}
+- {id: "fr.s.l-abstention-a-atteint-un-record", text: "L'abstention a atteint un record."}
+- {id: "fr.s.je-me-suis-abstenu-cette-fois-ci", text: "Je me suis abstenu cette fois-ci.", alt: ["Je me suis abstenue cette fois-ci."]}
+- {id: "fr.s.la-candidate-de-gauche-est-en-tete-des-sondages", text: "La candidate de gauche est en tête des sondages."}
+- {id: "fr.s.ce-sondage-n-est-pas-representatif", text: "Ce sondage n'est pas représentatif."}
+- {id: "fr.s.chaque-candidat-a-deux-minutes", text: "Chaque candidat a deux minutes."}
+- {id: "fr.s.elle-a-quitte-son-parti-l-an-dernier", text: "Elle a quitté son parti l'an dernier."}
+- {id: "fr.s.son-programme-reste-assez-flou", text: "Son programme reste assez flou."}
+- {id: "fr.s.le-parti-a-perdu-des-voix", text: "Le parti a perdu des voix."}
+- {id: "fr.s.quand-bien-meme-la-reforme-passerait-la-greve-continuerait", text: "Quand bien même la réforme passerait, la grève continuerait."}
+- {id: "fr.s.cette-reforme-divise-le-pays", text: "Cette réforme divise le pays."}
+- {id: "fr.s.la-manifestation-part-de-la-place-de-la-republique", text: "La manifestation part de la place de la République."}
+- {id: "fr.s.des-milliers-de-gens-manifestent-ce-samedi", text: "Des milliers de gens manifestent ce samedi."}
+- {id: "fr.s.la-loi-a-ete-adoptee-de-justesse", text: "La loi a été adoptée de justesse."}
+- {id: "fr.s.quand-bien-meme-ils-manifesteraient-le-gouvernement-ne-cederait-pas", text: "Quand bien même ils manifesteraient, le gouvernement ne céderait pas."}
+- {id: "fr.s.les-deputes-siegent-a-l-assemblee-nationale", text: "Les députés siègent à l'Assemblée nationale."}
+- {id: "fr.s.le-mandat-du-depute-dure-cinq-ans", text: "Le mandat du député dure cinq ans."}
+- {id: "fr.s.l-opposition-a-vote-contre", text: "L'opposition a voté contre."}
+- {id: "fr.s.la-democratie-ne-s-arrete-pas-au-vote", text: "La démocratie ne s'arrête pas au vote."}
+- {id: "fr.s.chaque-citoyen-a-des-droits-et-des-devoirs", text: "Chaque citoyen a des droits et des devoirs."}
+- {id: "fr.s.la-majorite-a-vote-la-loi", text: "La majorité a voté la loi."}

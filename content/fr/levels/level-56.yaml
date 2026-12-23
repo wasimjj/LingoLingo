@@ -1,0 +1,43 @@
+id: fr.l56
+ordinal: 56
+stage: 6
+cefr: C1.2
+units:
+  - id: fr.l56.u1
+    grammar: [fr.g.elections]
+    lessons:
+      - {id: fr.l56.u1.k1, kind: learn, vocab: [fr.v.l-election, fr.v.elire, fr.v.le-tour],
+         sentences: [fr.s.les-electeurs-ont-elu-un-nouveau-maire, fr.s.l-election-a-lieu-en-juin, fr.s.il-a-gagne-au-second-tour]}
+      - {id: fr.l56.u1.k2, kind: learn, vocab: [fr.v.le-scrutin, fr.v.l-abstention, fr.v.s-abstenir],
+         sentences: [fr.s.le-scrutin-ferme-a-vingt-heures, fr.s.l-abstention-a-atteint-un-record, fr.s.je-me-suis-abstenu-cette-fois-ci]}
+      - {id: fr.l56.u1.k3, kind: listening}
+      - {id: fr.l56.u1.k4, kind: checkpoint}
+  - id: fr.l56.u2
+    grammar: [fr.g.parties-polls]
+    lessons:
+      - {id: fr.l56.u2.k1, kind: learn, vocab: [fr.v.le-candidat, fr.v.le-sondage, fr.v.en-tete],
+         sentences: [fr.s.la-candidate-de-gauche-est-en-tete-des-sondages, fr.s.ce-sondage-n-est-pas-representatif, fr.s.chaque-candidat-a-deux-minutes]}
+      - {id: fr.l56.u2.k2, kind: learn, vocab: [fr.v.le-parti, fr.v.le-programme, fr.v.flou],
+         sentences: [fr.s.elle-a-quitte-son-parti-l-an-dernier, fr.s.son-programme-reste-assez-flou, fr.s.le-parti-a-perdu-des-voix]}
+      - {id: fr.l56.u2.k3, kind: speaking, sentences: [fr.s.la-candidate-de-gauche-est-en-tete-des-sondages, fr.s.les-electeurs-ont-elu-un-nouveau-maire, fr.s.elle-a-quitte-son-parti-l-an-dernier, fr.s.ce-sondage-n-est-pas-representatif]}
+      - {id: fr.l56.u2.k4, kind: checkpoint}
+  - id: fr.l56.u3
+    grammar: [fr.g.quand-bien-meme]
+    lessons:
+      - {id: fr.l56.u3.k1, kind: learn, vocab: [fr.v.quand-bien-meme, fr.v.la-reforme, fr.v.la-manifestation],
+         sentences: [fr.s.quand-bien-meme-la-reforme-passerait-la-greve-continuerait, fr.s.cette-reforme-divise-le-pays, fr.s.la-manifestation-part-de-la-place-de-la-republique]}
+      - {id: fr.l56.u3.k2, kind: learn, vocab: [fr.v.manifester, fr.v.adopter, fr.v.ceder],
+         sentences: [fr.s.des-milliers-de-gens-manifestent-ce-samedi, fr.s.la-loi-a-ete-adoptee-de-justesse, fr.s.quand-bien-meme-ils-manifesteraient-le-gouvernement-ne-cederait-pas]}
+      - {id: fr.l56.u3.k3, kind: review}
+      - {id: fr.l56.u3.k4, kind: checkpoint}
+  - id: fr.l56.u4
+    grammar: [fr.g.democracy]
+    lessons:
+      - {id: fr.l56.u4.k1, kind: learn, vocab: [fr.v.le-depute, fr.v.le-mandat, fr.v.l-opposition],
+         sentences: [fr.s.les-deputes-siegent-a-l-assemblee-nationale, fr.s.le-mandat-du-depute-dure-cinq-ans, fr.s.l-opposition-a-vote-contre]}
+      - {id: fr.l56.u4.k2, kind: learn, vocab: [fr.v.la-democratie, fr.v.le-citoyen, fr.v.la-majorite],
+         sentences: [fr.s.la-democratie-ne-s-arrete-pas-au-vote, fr.s.chaque-citoyen-a-des-droits-et-des-devoirs, fr.s.la-majorite-a-vote-la-loi]}
+      - {id: fr.l56.u4.k3, kind: speaking, sentences: [fr.s.quand-bien-meme-ils-manifesteraient-le-gouvernement-ne-cederait-pas, fr.s.quand-bien-meme-la-reforme-passerait-la-greve-continuerait, fr.s.la-manifestation-part-de-la-place-de-la-republique, fr.s.les-deputes-siegent-a-l-assemblee-nationale]}
+      - {id: fr.l56.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

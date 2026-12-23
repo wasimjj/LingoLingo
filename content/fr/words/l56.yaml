@@ -1,0 +1,31 @@
+# Level 56: Politics. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.electeurs", text: "électeurs", ipa: "e.lɛk.tœʁ", of: "électeur", review: "draft_ai"}
+- {id: "fr.w.elu", text: "élu", ipa: "e.ly", of: "élire", review: "draft_ai"}
+- {id: "fr.w.maire", text: "maire", ipa: "mɛʁ", review: "draft_ai"}
+- {id: "fr.w.lieu", text: "lieu", ipa: "ljø", review: "draft_ai"}
+- {id: "fr.w.second", text: "second", ipa: "sə.ɡɔ̃", review: "draft_ai"}
+- {id: "fr.w.record", text: "record", ipa: "ʁə.kɔʁ", review: "draft_ai"}
+- {id: "fr.w.abstenu", text: "abstenu", ipa: "ap.stə.ny", of: "s'abstenir", review: "draft_ai"}
+- {id: "fr.w.abstenue", text: "abstenue", ipa: "ap.stə.ny", of: "s'abstenir", review: "draft_ai"}
+- {id: "fr.w.fois-ci", text: "fois-ci", ipa: "fwa.si", of: "fois", review: "draft_ai"}
+- {id: "fr.w.tete", text: "tête", ipa: "tɛt", review: "draft_ai"}
+- {id: "fr.w.sondages", text: "sondages", ipa: "sɔ̃.daʒ", of: "sondage", review: "draft_ai"}
+- {id: "fr.w.representatif", text: "représentatif", ipa: "ʁə.pʁe.zɑ̃.ta.tif", review: "draft_ai"}
+- {id: "fr.w.voix", text: "voix", ipa: "vwa", review: "draft_ai"}
+- {id: "fr.w.passerait", text: "passerait", ipa: "pas.ʁɛ", of: "passer", review: "draft_ai"}
+- {id: "fr.w.greve", text: "grève", ipa: "ɡʁɛv", review: "draft_ai"}
+- {id: "fr.w.continuerait", text: "continuerait", ipa: "kɔ̃.ti.nyʁ.ʁɛ", of: "continuer", review: "draft_ai"}
+- {id: "fr.w.divise", text: "divise", ipa: "di.viz", of: "diviser", review: "draft_ai"}
+- {id: "fr.w.republique", text: "République", ipa: "ʁe.py.blik", review: "draft_ai"}
+- {id: "fr.w.milliers", text: "milliers", ipa: "mi.lje", of: "millier", review: "draft_ai"}
+- {id: "fr.w.manifestent", text: "manifestent", ipa: "ma.ni.fɛst", of: "manifester", review: "draft_ai"}
+- {id: "fr.w.adoptee", text: "adoptée", ipa: "a.dɔp.te", of: "adopter", review: "draft_ai"}
+- {id: "fr.w.manifesteraient", text: "manifesteraient", ipa: "ma.ni.fɛs.tə.ʁɛ", of: "manifester", review: "draft_ai"}
+- {id: "fr.w.cederait", text: "céderait", ipa: "sɛd.ʁɛ", of: "céder", review: "draft_ai"}
+- {id: "fr.w.deputes", text: "députés", ipa: "de.py.te", of: "député", review: "draft_ai"}
+- {id: "fr.w.siegent", text: "siègent", ipa: "sjɛʒ", of: "siéger", review: "draft_ai"}
+- {id: "fr.w.l-assemblee", text: "l'Assemblée", ipa: "la.sɑ̃.ble", of: "la + assemblée", review: "draft_ai"}
+- {id: "fr.w.vote", text: "voté", ipa: "vɔ.te", of: "voter", review: "draft_ai"}
+- {id: "fr.w.s-arrete", text: "s'arrête", ipa: "sa.ʁɛt", of: "s'arrêter", review: "draft_ai"}
+- {id: "fr.w.vote-2", text: "vote", ipa: "vɔt", review: "draft_ai"}
+- {id: "fr.w.devoirs", text: "devoirs", ipa: "də.vwaʁ", of: "devoir", review: "draft_ai"}
