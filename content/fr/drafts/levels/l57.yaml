@@ -1,0 +1,179 @@
+# Level 57 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 57
+cefr: C1.2
+stage: 6
+title: Big questions
+description: Discuss happiness, freedom and fate, and make strong concessions like "however rich he may be".
+goals:
+  - Talk about happiness, freedom and the meaning of life
+  - Make concessions with si… que, quelque… que and quoi que
+  - Build and challenge a philosophical argument
+units:
+  - title: The meaning of life
+    description: Happiness, freedom and existence.
+    tip: 'Le bonheur = happiness (not "la joie", which is a feeling of the moment). Le sens = the meaning.'
+    goals: [Talk about happiness and freedom, Ask what gives life meaning]
+    grammar:
+      id: fr.g.abstract-nouns
+      title: "Abstract nouns"
+      summary: Le bonheur ne s'achète pas. Qu'est-ce qui donne un sens à la vie ?
+      body: |
+        Abstract nouns take the article in French, unlike English:
+
+        | French | English |
+        |---|---|
+        | ***Le** bonheur ne s'achète pas.* | Happiness can't be bought. |
+        | ***La** liberté a un prix.* | Freedom has a price. |
+        | *Qu'est-ce qui donne **un sens** à la vie ?* | What gives life meaning? |
+    lessons:
+      - title: Happiness
+        vocab:
+          - [le bonheur, noun, lə.bɔ.nœʁ, le-bo-nheur, "😊", [happiness], luh bo-NUHR, {g: m}]
+          - [la liberté, noun, la.li.bɛʁ.te, la-li-ber-té, "🕊️", [freedom, liberty], la lee-bair-TAY, {g: f}]
+          - [s'acheter, verb, sa.ʃə.te, s'a-che-ter, "🛍️", [to be bought, to buy oneself], sa-shuh-TAY, {ex: s'achète}]
+        sentences:
+          - ["Le bonheur ne s'achète pas.", "Happiness can't be bought.", ["Money can't buy happiness."]]
+          - ["La liberté a un prix.", "Freedom has a price.", []]
+          - ["Pour toi, c'est quoi, le bonheur ?", "What does happiness mean to you?", []]
+      - title: Existing
+        vocab:
+          - [le sens, noun, lə.sɑ̃s, le-sens, "🧭", [the meaning, the sense, the direction], luh SAHNS, {g: m}]
+          - [exister, verb, ɛɡ.zis.te, e-xis-ter, "🌌", [to exist], eg-zees-TAY, {ex: existe}]
+          - [l'existence, noun, lɛɡ.zis.tɑ̃s, l'e-xis-tence, "🌱", [existence, life], leg-zees-TAHNS, {g: f}]
+        sentences:
+          - ["Qu'est-ce qui donne un sens à la vie ?", "What gives life meaning?", []]
+          - ["Le hasard existe-t-il vraiment ?", "Does chance really exist?", []]
+          - ["Elle mène une existence tranquille.", "She leads a quiet life.", []]
+    third: "Listen: what do they believe?"
+  - title: However rich he may be
+    description: Si / aussi + adjective + que + subjunctive = however… may be.
+    tip: 'Si riche qu''il soit = however rich he may be. Quelque + noun + que = whatever (noun).'
+    goals: [Make a concession with si… que, Say whatever the effort, with quelque… que]
+    grammar:
+      id: fr.g.si-adjective-que
+      title: "Si… que, quelque… que"
+      summary: Si riche qu'il soit, il n'est pas heureux. Quelques efforts que tu fasses, …
+      body: |
+        | Pattern | Meaning |
+        |---|---|
+        | **si / aussi** + adjective + **que** + subjunctive | however… may be: *Si riche qu'il **soit**…* |
+        | **quelque(s)** + noun + **que** + subjunctive | whatever (noun): *Quelques efforts que tu **fasses**…* |
+        | **avoir beau** + infinitive (everyday) | *Il a beau être riche…* |
+    lessons:
+      - title: However powerful
+        vocab:
+          - [si… que, conjunction, si.kə, si-que, "⚖️", [however … (may be)], see KUH, {ex: si}]
+          - [puissant, adjective, pɥi.sɑ̃, pui-ssant, "💪", [powerful], pwee-SAHN, {fem: puissante, fem_ipa: pɥi.sɑ̃t}]
+          - [comblé, adjective, kɔ̃.ble, com-blé, "🥰", [fulfilled, overjoyed], kohn-BLAY, {fem: comblée, fem_ipa: kɔ̃.ble}]
+        sentences:
+          - ["Si riche qu'il soit, il n'est pas heureux.", "However rich he may be, he isn't happy.", []]
+          - ["Aussi puissant soit-il, il a peur.", "However powerful he may be, he's afraid.", []]
+          - ["Elle se sent comblée.", "She feels fulfilled.", []]
+      - title: Whatever the effort
+        vocab:
+          - [quelque… que, conjunction, kɛl.kə.kə, quel-que-que, "🎚️", [whatever (+ noun)], KEL-kuh kuh, {ex: quelques}]
+          - [l'effort, noun, le.fɔʁ, l'e-ffort, "🏋️", [the effort], leh-FOR, {g: m}]
+          - [vain, adjective, vɛ̃, vain, "🫥", [vain, useless], VAN, {fem: vaine, fem_ipa: vɛn}]
+        sentences:
+          - ["Quelques efforts que tu fasses, ce sera difficile.", "Whatever efforts you make, it will be hard.", []]
+          - ["Cet effort n'a pas été vain.", "This effort was not in vain.", []]
+          - ["Chaque effort compte.", "Every effort counts.", []]
+    third: Make a concession
+  - title: Whatever you do
+    description: Quoi que, qui que, où que, quel que soit + subjunctive.
+    tip: 'Quoi que tu fasses = whatever you do. Quelle que soit ta décision = whatever your decision.'
+    goals: [Say whatever, whoever and wherever, Use quel que soit]
+    grammar:
+      id: fr.g.quoi-que-qui-que
+      title: "Quoi que, qui que, où que, quel que soit"
+      summary: Quoi que tu fasses, je te soutiendrai. Quelle que soit ta décision, …
+      body: |
+        All + subjunctive:
+
+        | | |
+        |---|---|
+        | **quoi que** | whatever: *Quoi que tu **fasses**…* |
+        | **qui que** | whoever: *Qui que tu **sois**…* |
+        | **où que** | wherever: *Où que tu **ailles**…* |
+        | **quel(le)(s) que soi(en)t** + noun | whatever (agrees): *Quelle que soit ta décision…* |
+
+        Don't confuse **quoi que** (whatever) with **quoique** (although).
+    lessons:
+      - title: Whatever you do
+        vocab:
+          - [quoi que, conjunction, kwa.kə, quoi-que, "♾️", [whatever], KWA kuh]
+          - [soutenir, verb, su.tə.niʁ, sou-te-nir, "🤝", [to support], soo-tuh-NEER, {ex: soutiendrai}]
+          - [qui que, conjunction, ki.kə, qui-que, "👥", [whoever], KEE kuh]
+        sentences:
+          - ["Quoi que tu fasses, je te soutiendrai.", "Whatever you do, I'll support you.", []]
+          - ["Qui que vous soyez, vous êtes les bienvenus.", "Whoever you are, you are welcome.", []]
+          - ["Merci de me soutenir.", "Thank you for supporting me.", []]
+      - title: Wherever you go
+        vocab:
+          - [où que, conjunction, u.kə, où-que, "🌍", [wherever], OO kuh]
+          - [quel que soit, expression, kɛl.kə.swa, quel-que-soit, "🎛️", [whatever (+ noun)], kel kuh SWA, {ex: quelle que soit}]
+          - [trancher, verb, tʁɑ̃.ʃe, tran-cher, "🔪", [to decide (firmly), to settle], trahn-SHAY]
+        sentences:
+          - ["Où que tu ailles, écris-moi.", "Wherever you go, write to me.", []]
+          - ["Quelle que soit ta décision, je la respecte.", "Whatever your decision, I respect it.", []]
+          - ["Il faut trancher maintenant.", "We have to decide now.", []]
+    third: Review
+  - title: Thinking it through
+    description: Thesis, objections and free will.
+    tip: 'Réfuter = to refute. La thèse = the position defended. Le libre arbitre = free will.'
+    goals: [Present and refute a thesis, Discuss free will and fate]
+    grammar:
+      id: fr.g.philosophical-argument
+      title: "Building a philosophical argument"
+      summary: On pourrait objecter que… Cette thèse est difficile à réfuter.
+      body: |
+        - **la thèse** — the thesis · **l'objection** (f) — the objection
+        - **On pourrait objecter que** … — One might object that…
+        - **réfuter** — to refute · **absurde** — absurd
+        - **le libre arbitre** — free will · **le destin** — fate
+        - **la conscience** — consciousness, conscience
+    lessons:
+      - title: One might object
+        vocab:
+          - [la thèse, noun, la.tɛz, la-thèse, "📜", [the thesis, the position], la TEZ, {g: f}]
+          - [objecter, verb, ɔb.ʒɛk.te, ob-jec-ter, "✋", [to object], ob-zhek-TAY]
+          - [réfuter, verb, ʁe.fy.te, ré-fu-ter, "❌", [to refute], ray-few-TAY]
+        sentences:
+          - ["Cette thèse est difficile à réfuter.", "This thesis is hard to refute.", []]
+          - ["On pourrait objecter que l'homme est égoïste.", "One might object that humans are selfish.", []]
+          - ["Comment réfuter cet argument ?", "How can this argument be refuted?", []]
+      - title: Free will
+        vocab:
+          - [le libre arbitre, noun, lə.li.bʁaʁ.bitʁ, le-li-brar-bi-tre, "🕹️", [free will], luh lee-brar-BEETR, {g: m}]
+          - [le destin, noun, lə.dɛs.tɛ̃, le-des-tin, "🌠", [fate, destiny], luh des-TAN, {g: m}]
+          - [absurde, adjective, ap.syʁd, ab-surde, "🌀", [absurd], ap-SEWRD]
+        sentences:
+          - ["Croyez-vous au libre arbitre ?", "Do you believe in free will?", []]
+          - ["Personne ne choisit son destin.", "Nobody chooses their fate.", []]
+          - ["Cette situation est absurde.", "This situation is absurd.", []]
+    third: Argue your view
+glossary:
+  - ["s'achète", sa.ʃɛt, s'acheter, [can be bought]]
+  - [prix, pʁi, "", [price]]
+  - [bonheur, bɔ.nœʁ, "", [happiness]]
+  - [existe-t-il, ɛɡ.zis.til, exister, [does it exist]]
+  - [mène, mɛn, mener, [leads]]
+  - [tranquille, tʁɑ̃.kil, "", [quiet, peaceful]]
+  - [riche, ʁiʃ, "", [rich]]
+  - [soit-il, swa.til, être, [may he be]]
+  - [peur, pœʁ, "", [fear], "avoir peur = to be afraid"]
+  - [pauvre, povʁ, "", [poor]]
+  - [efforts, e.fɔʁ, effort, [efforts]]
+  - [fasses, fas, faire, [do, make (subjunctive)]]
+  - [soutiendrai, su.tjɛ̃.dʁe, soutenir, [will support]]
+  - [soyez, swa.je, être, [are (subjunctive)]]
+  - [bienvenus, bjɛ̃v.ny, bienvenu, [welcome]]
+  - [ailles, aj, aller, [go (subjunctive)]]
+  - [écris-moi, e.kʁi.mwa, écrire, [write to me]]
+  - [respecte, ʁɛs.pɛkt, respecter, [respect]]
+  - ["l'homme", lɔm, le + homme, [man, humans]]
+  - [égoïste, e.ɡɔ.ist, "", [selfish]]
+  - [arbitre, aʁ.bitʁ, "", [will, referee], "le libre arbitre = free will"]
+  - [croyez-vous, kʁwa.je.vu, croire, [do you believe]]
+  - [comblée, kɔ̃.ble, comblé, [fulfilled]]
+  - [heureux, œ.ʁø, "", [happy]]

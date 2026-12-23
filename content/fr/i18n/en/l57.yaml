@@ -1,0 +1,146 @@
+# English overlay for level 57. Drafted by AI: not yet reviewed.
+fr.l57:
+  title: "Big questions"
+  description: "Discuss happiness, freedom and fate, and make strong concessions like \"however rich he may be\"."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about happiness, freedom and the meaning of life"}
+    - {id: g2, review: draft_ai, text: "Make concessions with si… que, quelque… que and quoi que"}
+    - {id: g3, review: draft_ai, text: "Build and challenge a philosophical argument"}
+fr.l57.u1:
+  title: "The meaning of life"
+  description: "Happiness, freedom and existence."
+  tip: "Le bonheur = happiness (not \"la joie\", which is a feeling of the moment). Le sens = the meaning."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about happiness and freedom"}
+    - {id: g2, review: draft_ai, text: "Ask what gives life meaning"}
+fr.l57.u1.k1: {title: "Happiness"}
+fr.l57.u1.k2: {title: "Existing"}
+fr.l57.u1.k3: {title: "Listen: what do they believe?"}
+fr.l57.u1.k4: {title: "Checkpoint"}
+fr.l57.u2:
+  title: "However rich he may be"
+  description: "Si / aussi + adjective + que + subjunctive = however… may be."
+  tip: "Si riche qu'il soit = however rich he may be. Quelque + noun + que = whatever (noun)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Make a concession with si… que"}
+    - {id: g2, review: draft_ai, text: "Say whatever the effort"}
+    - {id: g3, review: draft_ai, text: "with quelque… que"}
+fr.l57.u2.k1: {title: "However powerful"}
+fr.l57.u2.k2: {title: "Whatever the effort"}
+fr.l57.u2.k3: {title: "Make a concession"}
+fr.l57.u2.k4: {title: "Checkpoint"}
+fr.l57.u3:
+  title: "Whatever you do"
+  description: "Quoi que, qui que, où que, quel que soit + subjunctive."
+  tip: "Quoi que tu fasses = whatever you do. Quelle que soit ta décision = whatever your decision."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say whatever"}
+    - {id: g2, review: draft_ai, text: "whoever and wherever"}
+    - {id: g3, review: draft_ai, text: "Use quel que soit"}
+fr.l57.u3.k1: {title: "Whatever you do"}
+fr.l57.u3.k2: {title: "Wherever you go"}
+fr.l57.u3.k3: {title: "Review"}
+fr.l57.u3.k4: {title: "Checkpoint"}
+fr.l57.u4:
+  title: "Thinking it through"
+  description: "Thesis, objections and free will."
+  tip: "Réfuter = to refute. La thèse = the position defended. Le libre arbitre = free will."
+  goals:
+    - {id: g1, review: draft_ai, text: "Present and refute a thesis"}
+    - {id: g2, review: draft_ai, text: "Discuss free will and fate"}
+fr.l57.u4.k1: {title: "One might object"}
+fr.l57.u4.k2: {title: "Free will"}
+fr.l57.u4.k3: {title: "Argue your view"}
+fr.l57.u4.k4: {title: "Checkpoint"}
+
+fr.s.le-bonheur-ne-s-achete-pas: {tr: "Happiness can't be bought.", alt: ["Money can't buy happiness."]}
+fr.s.la-liberte-a-un-prix: {tr: "Freedom has a price."}
+fr.s.pour-toi-c-est-quoi-le-bonheur: {tr: "What does happiness mean to you?"}
+fr.s.qu-est-ce-qui-donne-un-sens-a-la-vie: {tr: "What gives life meaning?"}
+fr.s.le-hasard-existe-t-il-vraiment: {tr: "Does chance really exist?"}
+fr.s.elle-mene-une-existence-tranquille: {tr: "She leads a quiet life."}
+fr.s.si-riche-qu-il-soit-il-n-est-pas-heureux: {tr: "However rich he may be, he isn't happy."}
+fr.s.aussi-puissant-soit-il-il-a-peur: {tr: "However powerful he may be, he's afraid."}
+fr.s.elle-se-sent-comblee: {tr: "She feels fulfilled."}
+fr.s.quelques-efforts-que-tu-fasses-ce-sera-difficile: {tr: "Whatever efforts you make, it will be hard."}
+fr.s.cet-effort-n-a-pas-ete-vain: {tr: "This effort was not in vain."}
+fr.s.chaque-effort-compte: {tr: "Every effort counts."}
+fr.s.quoi-que-tu-fasses-je-te-soutiendrai: {tr: "Whatever you do, I'll support you."}
+fr.s.qui-que-vous-soyez-vous-etes-les-bienvenus: {tr: "Whoever you are, you are welcome."}
+fr.s.merci-de-me-soutenir: {tr: "Thank you for supporting me."}
+fr.s.ou-que-tu-ailles-ecris-moi: {tr: "Wherever you go, write to me."}
+fr.s.quelle-que-soit-ta-decision-je-la-respecte: {tr: "Whatever your decision, I respect it."}
+fr.s.il-faut-trancher-maintenant: {tr: "We have to decide now."}
+fr.s.cette-these-est-difficile-a-refuter: {tr: "This thesis is hard to refute."}
+fr.s.on-pourrait-objecter-que-l-homme-est-egoiste: {tr: "One might object that humans are selfish."}
+fr.s.comment-refuter-cet-argument: {tr: "How can this argument be refuted?"}
+fr.s.croyez-vous-au-libre-arbitre: {tr: "Do you believe in free will?"}
+fr.s.personne-ne-choisit-son-destin: {tr: "Nobody chooses their fate."}
+fr.s.cette-situation-est-absurde: {tr: "This situation is absurd."}
+fr.g.abstract-nouns:
+  title: "Abstract nouns"
+  summary: "Le bonheur ne s'achète pas. Qu'est-ce qui donne un sens à la vie ?"
+  body: |
+    Abstract nouns take the article in French, unlike English:
+
+    | French | English |
+    |---|---|
+    | ***Le** bonheur ne s'achète pas.* | Happiness can't be bought. |
+    | ***La** liberté a un prix.* | Freedom has a price. |
+    | *Qu'est-ce qui donne **un sens** à la vie ?* | What gives life meaning? |
+fr.v.le-bonheur: {gloss: ["happiness"]}
+fr.v.la-liberte: {gloss: ["freedom", "liberty"]}
+fr.v.s-acheter: {gloss: ["to be bought", "to buy oneself"]}
+fr.v.le-sens: {gloss: ["the meaning", "the sense", "the direction"]}
+fr.v.exister: {gloss: ["to exist"]}
+fr.v.l-existence: {gloss: ["existence", "life"]}
+fr.g.si-adjective-que:
+  title: "Si… que, quelque… que"
+  summary: "Si riche qu'il soit, il n'est pas heureux. Quelques efforts que tu fasses, …"
+  body: |
+    | Pattern | Meaning |
+    |---|---|
+    | **si / aussi** + adjective + **que** + subjunctive | however… may be: *Si riche qu'il **soit**…* |
+    | **quelque(s)** + noun + **que** + subjunctive | whatever (noun): *Quelques efforts que tu **fasses**…* |
+    | **avoir beau** + infinitive (everyday) | *Il a beau être riche…* |
+fr.v.si-que: {gloss: ["however … (may be)"]}
+fr.v.puissant: {gloss: ["powerful"]}
+fr.v.comble: {gloss: ["fulfilled", "overjoyed"]}
+fr.v.quelque-que: {gloss: ["whatever (+ noun)"]}
+fr.v.l-effort: {gloss: ["the effort"]}
+fr.v.vain: {gloss: ["vain", "useless"]}
+fr.g.quoi-que-qui-que:
+  title: "Quoi que, qui que, où que, quel que soit"
+  summary: "Quoi que tu fasses, je te soutiendrai. Quelle que soit ta décision, …"
+  body: |
+    All + subjunctive:
+
+    | | |
+    |---|---|
+    | **quoi que** | whatever: *Quoi que tu **fasses**…* |
+    | **qui que** | whoever: *Qui que tu **sois**…* |
+    | **où que** | wherever: *Où que tu **ailles**…* |
+    | **quel(le)(s) que soi(en)t** + noun | whatever (agrees): *Quelle que soit ta décision…* |
+
+    Don't confuse **quoi que** (whatever) with **quoique** (although).
+fr.v.quoi-que: {gloss: ["whatever"]}
+fr.v.soutenir: {gloss: ["to support"]}
+fr.v.qui-que: {gloss: ["whoever"]}
+fr.v.ou-que: {gloss: ["wherever"]}
+fr.v.quel-que-soit: {gloss: ["whatever (+ noun)"]}
+fr.v.trancher: {gloss: ["to decide (firmly)", "to settle"]}
+fr.g.philosophical-argument:
+  title: "Building a philosophical argument"
+  summary: "On pourrait objecter que… Cette thèse est difficile à réfuter."
+  body: |
+    - **la thèse** — the thesis · **l'objection** (f) — the objection
+    - **On pourrait objecter que** … — One might object that…
+    - **réfuter** — to refute · **absurde** — absurd
+    - **le libre arbitre** — free will · **le destin** — fate
+    - **la conscience** — consciousness, conscience
+fr.v.la-these: {gloss: ["the thesis", "the position"]}
+fr.v.objecter: {gloss: ["to object"]}
+fr.v.refuter: {gloss: ["to refute"]}
+fr.v.le-libre-arbitre: {gloss: ["free will"]}
+fr.v.le-destin: {gloss: ["fate", "destiny"]}
+fr.v.absurde: {gloss: ["absurd"]}

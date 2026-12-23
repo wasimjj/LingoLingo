@@ -1,0 +1,25 @@
+# Level 58: Feelings and relationships. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.eprouver", text: "éprouver", pos: "verb", ipa: "e.pʁu.ve", syllables: ["é", "prou", "ver"], stress: 2, emoji: "💭", examples: ["fr.s.j-eprouve-un-vrai-sentiment-de-culpabilite"]}
+- {id: "fr.v.la-culpabilite", text: "la culpabilité", pos: "noun", gender: "f", ipa: "la.kyl.pa.bi.li.te", syllables: ["la", "cul", "pa", "bi", "li", "té"], stress: 5, emoji: "😣", examples: ["fr.s.j-eprouve-un-vrai-sentiment-de-culpabilite"]}
+- {id: "fr.v.la-honte", text: "la honte", pos: "noun", gender: "f", ipa: "la.ɔ̃t", syllables: ["la", "honte"], stress: 1, emoji: "🫣", examples: ["fr.s.elle-a-honte-de-ce-qu-elle-a-dit"]}
+- {id: "fr.v.la-colere", text: "la colère", pos: "noun", gender: "f", ipa: "la.kɔ.lɛʁ", syllables: ["la", "co", "lère"], stress: 2, emoji: "😠", examples: ["fr.s.il-est-rouge-de-colere"]}
+- {id: "fr.v.la-rancune", text: "la rancune", pos: "noun", gender: "f", ipa: "la.ʁɑ̃.kyn", syllables: ["la", "ran", "cune"], stress: 2, emoji: "🪨", examples: ["fr.s.je-ne-lui-garde-pas-rancune"]}
+- {id: "fr.v.vexe", text: "vexé", pos: "adjective", ipa: "vɛk.se", syllables: ["ve", "xé"], stress: 1, emoji: "😤", feminine: "vexée", feminine_ipa: "vɛk.se", examples: ["fr.s.ne-sois-pas-vexe-c-etait-une-blague"]}
+- {id: "fr.v.introverti", text: "introverti", pos: "adjective", ipa: "ɛ̃.tʁɔ.vɛʁ.ti", syllables: ["in", "tro", "ver", "ti"], stress: 3, emoji: "🙈", feminine: "introvertie", feminine_ipa: "ɛ̃.tʁɔ.vɛʁ.ti", examples: ["fr.s.il-est-moins-introverti-qu-il-n-en-a-l-air"]}
+- {id: "fr.v.avoir-l-air", text: "avoir l'air", pos: "expression", ipa: "a.vwaʁ.lɛʁ", syllables: ["a", "voir", "l'air"], stress: 2, emoji: "🪞", examples: ["fr.s.il-est-moins-introverti-qu-il-n-en-a-l-air"]}
+- {id: "fr.v.la-confiance-en-soi", text: "la confiance en soi", pos: "noun", gender: "f", ipa: "la.kɔ̃.fjɑ̃s.ɑ̃.swa", syllables: ["la", "con", "fiance", "en", "soi"], stress: 4, emoji: "🦸", examples: ["fr.s.elle-manque-de-confiance-en-soi"]}
+- {id: "fr.v.surmonter", text: "surmonter", pos: "verb", ipa: "syʁ.mɔ̃.te", syllables: ["sur", "mon", "ter"], stress: 2, emoji: "🧗", examples: ["fr.s.elle-a-surmonte-son-angoisse"]}
+- {id: "fr.v.l-angoisse", text: "l'angoisse", pos: "noun", gender: "f", ipa: "lɑ̃.ɡwas", syllables: ["l'an", "goisse"], stress: 1, emoji: "😰", examples: ["fr.s.elle-a-surmonte-son-angoisse"]}
+- {id: "fr.v.epanoui", text: "épanoui", pos: "adjective", ipa: "e.pa.nwi", syllables: ["é", "pa", "noui"], stress: 2, emoji: "🌻", feminine: "épanouie", feminine_ipa: "e.pa.nwi", examples: ["fr.s.il-est-plus-epanoui-qu-il-ne-l-etait-avant"]}
+- {id: "fr.v.se-mettre-a-la-place", text: "se mettre à la place", pos: "expression", ipa: "sə.mɛtʁ.a.la.plas", syllables: ["se", "mettre", "à", "la", "place"], stress: 4, emoji: "👟", examples: ["fr.s.mets-toi-a-sa-place"]}
+- {id: "fr.v.l-empathie", text: "l'empathie", pos: "noun", gender: "f", ipa: "lɑ̃.pa.ti", syllables: ["l'em", "pa", "thie"], stress: 2, emoji: "🫂", examples: ["fr.s.l-empathie-ca-s-apprend"]}
+- {id: "fr.v.ressentir", text: "ressentir", pos: "verb", ipa: "ʁə.sɑ̃.tiʁ", syllables: ["re", "ssen", "tir"], stress: 2, emoji: "💗", examples: ["fr.s.je-comprends-ce-que-tu-ressens"]}
+- {id: "fr.v.se-confier", text: "se confier", pos: "verb", ipa: "sə.kɔ̃.fje", syllables: ["se", "con", "fier"], stress: 2, emoji: "🤫", examples: ["fr.s.elle-manque-de-confiance-en-soi"]}
+- {id: "fr.v.bienveillant", text: "bienveillant", pos: "adjective", ipa: "bjɛ̃.vɛ.jɑ̃", syllables: ["bien", "vei", "llant"], stress: 2, emoji: "🤲", feminine: "bienveillante", feminine_ipa: "bjɛ̃.vɛ.jɑ̃t", examples: ["fr.s.ma-prof-etait-tres-bienveillante"]}
+- {id: "fr.v.la-solitude", text: "la solitude", pos: "noun", gender: "f", ipa: "la.sɔ.li.tyd", syllables: ["la", "so", "li", "tude"], stress: 3, emoji: "🏝️", examples: ["fr.s.la-solitude-pese-sur-beaucoup-de-personnes-agees"]}
+- {id: "fr.v.en-vouloir-a", text: "en vouloir à", pos: "expression", ipa: "ɑ̃.vu.lwaʁ.a", syllables: ["en", "vou", "loir", "à"], stress: 3, emoji: "😒", examples: ["fr.s.il-en-veut-a-tout-le-monde"]}
+- {id: "fr.v.reprocher", text: "reprocher", pos: "verb", ipa: "ʁə.pʁɔ.ʃe", syllables: ["re", "pro", "cher"], stress: 2, emoji: "👉", examples: ["fr.s.je-ne-te-reproche-rien"]}
+- {id: "fr.v.le-reproche", text: "le reproche", pos: "noun", gender: "m", ipa: "lə.ʁə.pʁɔʃ", syllables: ["le", "re", "proche"], stress: 2, emoji: "🗯️", examples: ["fr.s.je-ne-te-reproche-rien"]}
+- {id: "fr.v.tenir-a", text: "tenir à", pos: "verb", ipa: "tə.niʁ.a", syllables: ["te", "nir", "à"], stress: 2, emoji: "💞", examples: ["fr.s.je-tiens-a-toi-c-est-pour-ca-que-je-te-le-dis"]}
+- {id: "fr.v.crever-l-abces", text: "crever l'abcès", pos: "expression", ipa: "kʁə.ve.lap.sɛ", syllables: ["cre", "ver", "l'ab", "cès"], stress: 3, emoji: "🫧", examples: ["fr.s.il-fallait-crever-l-abces"]}
+- {id: "fr.v.le-malentendu", text: "le malentendu", pos: "noun", gender: "m", ipa: "lə.ma.lɑ̃.tɑ̃.dy", syllables: ["le", "ma", "len", "ten", "du"], stress: 4, emoji: "🤷", examples: ["fr.s.c-etait-juste-un-malentendu"]}

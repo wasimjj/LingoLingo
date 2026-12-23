@@ -1820,6 +1820,58 @@ entries:
   fr.v.le-citoyen: {respelling: luh see-twa-YAN}
   fr.v.la-majorite: {respelling: la ma-zho-ree-TAY}
   # end l56
+  # gen l57
+  fr.v.le-bonheur: {respelling: luh bo-NUHR}
+  fr.v.la-liberte: {respelling: la lee-bair-TAY}
+  fr.v.s-acheter: {respelling: sa-shuh-TAY}
+  fr.v.le-sens: {respelling: luh SAHNS}
+  fr.v.exister: {respelling: eg-zees-TAY}
+  fr.v.l-existence: {respelling: leg-zees-TAHNS}
+  fr.v.si-que: {respelling: see KUH}
+  fr.v.puissant: {respelling: pwee-SAHN}
+  fr.v.comble: {respelling: kohn-BLAY}
+  fr.v.quelque-que: {respelling: KEL-kuh kuh}
+  fr.v.l-effort: {respelling: leh-FOR}
+  fr.v.vain: {respelling: VAN}
+  fr.v.quoi-que: {respelling: KWA kuh}
+  fr.v.soutenir: {respelling: soo-tuh-NEER}
+  fr.v.qui-que: {respelling: KEE kuh}
+  fr.v.ou-que: {respelling: OO kuh}
+  fr.v.quel-que-soit: {respelling: kel kuh SWA}
+  fr.v.trancher: {respelling: trahn-SHAY}
+  fr.v.la-these: {respelling: la TEZ}
+  fr.v.objecter: {respelling: ob-zhek-TAY}
+  fr.v.refuter: {respelling: ray-few-TAY}
+  fr.v.le-libre-arbitre: {respelling: luh lee-brar-BEETR}
+  fr.v.le-destin: {respelling: luh des-TAN}
+  fr.v.absurde: {respelling: ap-SEWRD}
+  # end l57
+  # gen l58
+  fr.v.eprouver: {respelling: ay-proo-VAY}
+  fr.v.la-culpabilite: {respelling: la kewl-pa-bee-lee-TAY}
+  fr.v.la-honte: {respelling: la OHNT}
+  fr.v.la-colere: {respelling: la ko-LAIR}
+  fr.v.la-rancune: {respelling: la rahn-KEWN}
+  fr.v.vexe: {respelling: vek-SAY}
+  fr.v.introverti: {respelling: an-tro-vair-TEE}
+  fr.v.avoir-l-air: {respelling: a-vwar LAIR}
+  fr.v.la-confiance-en-soi: {respelling: la kohn-FYAHNS ahn SWA}
+  fr.v.surmonter: {respelling: sewr-mohn-TAY}
+  fr.v.l-angoisse: {respelling: lahn-GWAS}
+  fr.v.epanoui: {respelling: ay-pa-NWEE}
+  fr.v.se-mettre-a-la-place: {respelling: suh metr a la PLAS}
+  fr.v.l-empathie: {respelling: lahn-pa-TEE}
+  fr.v.ressentir: {respelling: ruh-sahn-TEER}
+  fr.v.se-confier: {respelling: suh kohn-FYAY}
+  fr.v.bienveillant: {respelling: byan-veh-YAHN}
+  fr.v.la-solitude: {respelling: la so-lee-TEWD}
+  fr.v.en-vouloir-a: {respelling: ahn voo-LWAR a}
+  fr.v.reprocher: {respelling: ruh-pro-SHAY}
+  fr.v.le-reproche: {respelling: luh ruh-PROSH}
+  fr.v.tenir-a: {respelling: tuh-NEER a}
+  fr.v.crever-l-abces: {respelling: kruh-VAY lap-SEH}
+  fr.v.le-malentendu: {respelling: luh ma-lahn-tahn-DEW}
+  # end l58
 
 sounds:
   - id: nasal-an

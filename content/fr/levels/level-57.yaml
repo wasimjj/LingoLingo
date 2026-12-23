@@ -1,0 +1,43 @@
+id: fr.l57
+ordinal: 57
+stage: 6
+cefr: C1.2
+units:
+  - id: fr.l57.u1
+    grammar: [fr.g.abstract-nouns]
+    lessons:
+      - {id: fr.l57.u1.k1, kind: learn, vocab: [fr.v.le-bonheur, fr.v.la-liberte, fr.v.s-acheter],
+         sentences: [fr.s.le-bonheur-ne-s-achete-pas, fr.s.la-liberte-a-un-prix, fr.s.pour-toi-c-est-quoi-le-bonheur]}
+      - {id: fr.l57.u1.k2, kind: learn, vocab: [fr.v.le-sens, fr.v.exister, fr.v.l-existence],
+         sentences: [fr.s.qu-est-ce-qui-donne-un-sens-a-la-vie, fr.s.le-hasard-existe-t-il-vraiment, fr.s.elle-mene-une-existence-tranquille]}
+      - {id: fr.l57.u1.k3, kind: listening}
+      - {id: fr.l57.u1.k4, kind: checkpoint}
+  - id: fr.l57.u2
+    grammar: [fr.g.si-adjective-que]
+    lessons:
+      - {id: fr.l57.u2.k1, kind: learn, vocab: [fr.v.si-que, fr.v.puissant, fr.v.comble],
+         sentences: [fr.s.si-riche-qu-il-soit-il-n-est-pas-heureux, fr.s.aussi-puissant-soit-il-il-a-peur, fr.s.elle-se-sent-comblee]}
+      - {id: fr.l57.u2.k2, kind: learn, vocab: [fr.v.quelque-que, fr.v.l-effort, fr.v.vain],
+         sentences: [fr.s.quelques-efforts-que-tu-fasses-ce-sera-difficile, fr.s.cet-effort-n-a-pas-ete-vain, fr.s.chaque-effort-compte]}
+      - {id: fr.l57.u2.k3, kind: speaking, sentences: [fr.s.quelques-efforts-que-tu-fasses-ce-sera-difficile, fr.s.si-riche-qu-il-soit-il-n-est-pas-heureux, fr.s.qu-est-ce-qui-donne-un-sens-a-la-vie, fr.s.elle-mene-une-existence-tranquille]}
+      - {id: fr.l57.u2.k4, kind: checkpoint}
+  - id: fr.l57.u3
+    grammar: [fr.g.quoi-que-qui-que]
+    lessons:
+      - {id: fr.l57.u3.k1, kind: learn, vocab: [fr.v.quoi-que, fr.v.soutenir, fr.v.qui-que],
+         sentences: [fr.s.quoi-que-tu-fasses-je-te-soutiendrai, fr.s.qui-que-vous-soyez-vous-etes-les-bienvenus, fr.s.merci-de-me-soutenir]}
+      - {id: fr.l57.u3.k2, kind: learn, vocab: [fr.v.ou-que, fr.v.quel-que-soit, fr.v.trancher],
+         sentences: [fr.s.ou-que-tu-ailles-ecris-moi, fr.s.quelle-que-soit-ta-decision-je-la-respecte, fr.s.il-faut-trancher-maintenant]}
+      - {id: fr.l57.u3.k3, kind: review}
+      - {id: fr.l57.u3.k4, kind: checkpoint}
+  - id: fr.l57.u4
+    grammar: [fr.g.philosophical-argument]
+    lessons:
+      - {id: fr.l57.u4.k1, kind: learn, vocab: [fr.v.la-these, fr.v.objecter, fr.v.refuter],
+         sentences: [fr.s.cette-these-est-difficile-a-refuter, fr.s.on-pourrait-objecter-que-l-homme-est-egoiste, fr.s.comment-refuter-cet-argument]}
+      - {id: fr.l57.u4.k2, kind: learn, vocab: [fr.v.le-libre-arbitre, fr.v.le-destin, fr.v.absurde],
+         sentences: [fr.s.croyez-vous-au-libre-arbitre, fr.s.personne-ne-choisit-son-destin, fr.s.cette-situation-est-absurde]}
+      - {id: fr.l57.u4.k3, kind: speaking, sentences: [fr.s.on-pourrait-objecter-que-l-homme-est-egoiste, fr.s.qui-que-vous-soyez-vous-etes-les-bienvenus, fr.s.quelle-que-soit-ta-decision-je-la-respecte, fr.s.quoi-que-tu-fasses-je-te-soutiendrai]}
+      - {id: fr.l57.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}
