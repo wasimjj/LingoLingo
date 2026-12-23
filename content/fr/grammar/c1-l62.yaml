@@ -1,0 +1,5 @@
+# Level 62: Street French. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.familiar-register", cefr: "C1.2", examples: ["fr.s.je-vais-au-resto-avec-un-pote", "fr.s.j-ai-plus-de-thune", "fr.s.c-est-mon-meilleur-pote"]}
+- {id: "fr.g.verlan", cefr: "C1.2", examples: ["fr.s.c-est-ouf-ce-concert", "fr.s.ton-voisin-est-un-peu-chelou", "fr.s.qu-est-ce-qu-il-est-relou"]}
+- {id: "fr.g.casual-reactions", cefr: "C1.2", examples: ["fr.s.je-kiffe-trop-ce-film", "fr.s.c-est-vachement-bien-ici", "fr.s.tu-viens-carrement"]}
+- {id: "fr.g.spoken-grammar", cefr: "C1.2", examples: ["fr.s.t-inquiete-je-m-en-occupe", "fr.s.ca-roule-a-demain", "fr.s.laisse-tomber-c-est-pas-grave"]}

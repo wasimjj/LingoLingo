@@ -1,0 +1,174 @@
+# Level 62 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 62
+cefr: C1.2
+stage: 7
+title: Street French
+description: Understand slang, verlan and the way French people really talk among friends.
+goals:
+  - Understand everyday slang words
+  - Recognise verlan, words said backwards
+  - Follow casual spoken grammar and choose the right register
+units:
+  - title: Everyday slang
+    description: Familiar words you hear everywhere.
+    tip: 'Le pote = friend. La thune = money. Un truc = a thing. Use them with friends, not in a job interview.'
+    goals: [Understand everyday slang, Know when slang is not appropriate]
+    grammar:
+      id: fr.g.familiar-register
+      title: "Familiar words"
+      summary: Je vais au resto avec un pote. J'ai plus de thune.
+      body: |
+        | Familiar | Standard | English |
+        |---|---|---|
+        | **un pote** | un ami | a mate |
+        | **la thune** | l'argent | cash |
+        | **bouffer** | manger | to eat |
+        | **un truc** | une chose | a thing |
+        | **un bouquin** | un livre | a book |
+        | **le resto** | le restaurant | the restaurant |
+    lessons:
+      - title: My mate
+        vocab:
+          - [le pote, noun, lə.pɔt, le-pote, "🤙", [the mate, the buddy], luh POT, {g: m}]
+          - [la thune, noun, la.tyn, la-thune, "💵", [cash, money (slang)], la TEWN, {g: f}]
+          - [le resto, noun, lə.ʁɛs.to, le-res-to, "🍽️", [the restaurant (familiar)], luh res-TOH, {g: m}]
+        sentences:
+          - ["Je vais au resto avec un pote.", "I'm going to a restaurant with a mate.", []]
+          - ["J'ai plus de thune.", "I've got no cash left.", ["I'm out of money."]]
+          - ["C'est mon meilleur pote.", "He's my best mate.", []]
+      - title: Stuff
+        vocab:
+          - [bouffer, verb, bu.fe, bou-ffer, "🍔", [to eat (familiar)], boo-FAY]
+          - [le truc, noun, lə.tʁyk, le-truc, "📦", [the thing, the stuff], luh TREWK, {g: m}]
+          - [le bouquin, noun, lə.bu.kɛ̃, le-bou-quin, "📕", [the book (familiar)], luh boo-KAN, {g: m}]
+        sentences:
+          - ["On va bouffer quelque part ?", "Shall we grab something to eat?", []]
+          - ["Passe-moi le truc, là.", "Pass me that thing there.", []]
+          - ["Ce bouquin est génial.", "This book is great.", []]
+    third: "Listen: what are they saying?"
+  - title: Backwards
+    description: Verlan turns syllables around.
+    tip: 'Verlan = l''envers (backwards). Fou → ouf. Louche → chelou. Lourd → relou. Fête → teuf.'
+    goals: [Recognise common verlan words, Work out a verlan word from its syllables]
+    grammar:
+      id: fr.g.verlan
+      title: "Verlan"
+      summary: C'est ouf ! Il est un peu chelou.
+      body: |
+        **Verlan** swaps the syllables of a word (*l'envers* → *verlan*).
+
+        | Verlan | From | Meaning |
+        |---|---|---|
+        | **ouf** | fou | crazy, amazing |
+        | **chelou** | louche | dodgy, weird |
+        | **relou** | lourd | annoying |
+        | **la teuf** | la fête | the party |
+        | **zarbi** | bizarre | weird |
+        | **vénère** | énervé | angry |
+    lessons:
+      - title: That's crazy
+        vocab:
+          - [ouf, adjective, uf, ouf, "🤪", [crazy, amazing (verlan)], OOF]
+          - [chelou, adjective, ʃə.lu, che-lou, "🤨", [weird, dodgy (verlan)], shuh-LOO]
+          - [relou, adjective, ʁə.lu, re-lou, "🙄", [annoying (verlan)], ruh-LOO]
+        sentences:
+          - ["C'est ouf, ce concert !", "This concert is amazing!", []]
+          - ["Ton voisin est un peu chelou.", "Your neighbour is a bit weird.", []]
+          - ["Qu'est-ce qu'il est relou !", "He's so annoying!", []]
+      - title: Party time
+        vocab:
+          - [la teuf, noun, la.tœf, la-teuf, "🎉", [the party (verlan)], la TUHF, {g: f}]
+          - [zarbi, adjective, zaʁ.bi, zar-bi, "👽", [weird (verlan)], zar-BEE]
+          - [vénère, adjective, ve.nɛʁ, vé-nère, "😡", [angry (verlan)], vay-NAIR]
+        sentences:
+          - ["On fait une teuf samedi.", "We're having a party on Saturday.", []]
+          - ["C'est zarbi, cette histoire.", "This story is weird.", []]
+          - ["Elle était trop vénère.", "She was really angry.", []]
+    third: Decode the verlan
+  - title: Reactions
+    description: How friends react.
+    tip: 'Kiffer = to love. Vachement = really. Galérer = to struggle. Ça craint = that sucks.'
+    goals: [React like a native speaker among friends, Say you are struggling]
+    grammar:
+      id: fr.g.casual-reactions
+      title: "Casual reactions"
+      summary: Je kiffe trop ce film ! J'ai galéré pour trouver.
+      body: |
+        - **kiffer** — to love, to be into · **trop** — really (*trop bien*)
+        - **vachement** — really, very
+        - **galérer** — to struggle · **la galère** — a pain, a nightmare
+        - **Ça craint.** — That sucks.
+        - **Carrément !** — Totally! · **T'inquiète.** — Don't worry.
+    lessons:
+      - title: I love it
+        vocab:
+          - [kiffer, verb, ki.fe, ki-ffer, "😍", [to love, to be into (slang)], kee-FAY, {ex: kiffe}]
+          - [vachement, adverb, vaʃ.mɑ̃, va-che-ment, "🐄", [really, very (familiar)], vash-MAHN]
+          - [carrément, adverb, ka.ʁe.mɑ̃, ca-rré-ment, "💯", [totally, completely], ka-ray-MAHN]
+        sentences:
+          - ["Je kiffe trop ce film !", "I really love this film!", []]
+          - ["C'est vachement bien, ici.", "It's really nice here.", []]
+          - ["Tu viens ? Carrément !", "Are you coming? Totally!", []]
+      - title: What a nightmare
+        vocab:
+          - [galérer, verb, ɡa.le.ʁe, ga-lé-rer, "🚣", [to struggle (familiar)], ga-lay-RAY, {ex: galéré}]
+          - [la galère, noun, la.ɡa.lɛʁ, la-ga-lère, "😩", [the nightmare, the hassle], la ga-LAIR, {g: f}]
+          - [ça craint, expression, sa.kʁɛ̃, ça-craint, "👎", [that sucks], sa KRAN]
+        sentences:
+          - ["J'ai galéré pour trouver une place.", "I struggled to find a parking space.", []]
+          - ["Les transports aujourd'hui, c'est la galère.", "Public transport today is a nightmare.", []]
+          - ["Ton train est annulé ? Ça craint.", "Your train is cancelled? That sucks.", []]
+    third: Review
+  - title: How people really talk
+    description: Casual spoken grammar.
+    tip: 'In speech, "ne" often disappears: Je sais pas. "Il y a" becomes "y a". "Tu es" becomes "t''es".'
+    goals: [Understand casual spoken grammar, Switch between casual and standard French]
+    grammar:
+      id: fr.g.spoken-grammar
+      title: "Casual spoken grammar"
+      summary: Je sais pas. Y a personne. T'inquiète, ça roule.
+      body: |
+        | Spoken | Standard |
+        |---|---|
+        | *Je sais **pas**.* | *Je **ne** sais pas.* |
+        | ***Y a** personne.* | ***Il y a** personne / Il n'y a personne.* |
+        | ***T'es** où ?* | *Tu es où ?* |
+        | ***On** y va.* | *Nous y allons.* |
+
+        Use it with friends. In writing and formal speech, keep the standard forms.
+    lessons:
+      - title: Don't worry
+        vocab:
+          - [t'inquiète, expression, tɛ̃.kjɛt, t'in-quiète, "😌", [don't worry (casual)], tan-KYET]
+          - [ça roule, expression, sa.ʁul, ça-roule, "🛼", [all good, fine (casual)], sa ROOL]
+          - [laisser tomber, expression, lɛ.se.tɔ̃.be, lai-sser-tom-ber, "🫳", [to drop it, to forget it], leh-say tohm-BAY, {ex: laisse tomber}]
+        sentences:
+          - ["T'inquiète, je m'en occupe.", "Don't worry, I'll take care of it.", []]
+          - ["Ça roule, à demain !", "All good, see you tomorrow!", []]
+          - ["Laisse tomber, c'est pas grave.", "Forget it, it doesn't matter.", []]
+      - title: I get it
+        vocab:
+          - [piger, verb, pi.ʒe, pi-ger, "💡", [to get it, to understand (familiar)], pee-ZHAY, {ex: pigé}]
+          - [bof, interjection, bɔf, bof, "😐", [meh, so-so], BOF]
+          - [avoir la dalle, expression, a.vwaʁ.la.dal, a-voir-la-dalle, "🍕", [to be starving (slang)], a-vwar la DAL, {ex: la dalle}]
+        sentences:
+          - ["J'ai rien pigé.", "I didn't get any of it.", []]
+          - ["Le film ? Bof.", "The film? Meh.", []]
+          - ["J'ai trop la dalle, on mange ?", "I'm starving, shall we eat?", []]
+    third: Switch register
+glossary:
+  - [meilleur, mɛ.jœʁ, "", [best]]
+  - [passe-moi, pas.mwa, passer, [pass me]]
+  - [génial, ʒe.njal, "", [great, brilliant]]
+  - [concert, kɔ̃.sɛʁ, "", [concert]]
+  - [teuf, tœf, "", [party (verlan)]]
+  - [histoire, is.twaʁ, "", [story]]
+  - [kiffe, kif, kiffer, [love]]
+  - [galéré, ɡa.le.ʁe, galérer, [struggled]]
+  - [place, plas, "", [space, seat]]
+  - [craint, kʁɛ̃, craindre, [sucks (casual)]]
+  - [roule, ʁul, rouler, [rolls], "ça roule = all good"]
+  - [laisse, lɛs, laisser, [let, leave]]
+  - [tomber, tɔ̃.be, "", [to fall], "laisser tomber = to drop it"]
+  - [pigé, pi.ʒe, piger, [understood]]
+  - [dalle, dal, "", [slab], "avoir la dalle = to be starving"]

@@ -1,0 +1,25 @@
+# Level 62: Street French. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.le-pote", text: "le pote", pos: "noun", gender: "m", ipa: "lə.pɔt", syllables: ["le", "pote"], stress: 1, emoji: "🤙", examples: ["fr.s.je-vais-au-resto-avec-un-pote"]}
+- {id: "fr.v.la-thune", text: "la thune", pos: "noun", gender: "f", ipa: "la.tyn", syllables: ["la", "thune"], stress: 1, emoji: "💵", examples: ["fr.s.j-ai-plus-de-thune"]}
+- {id: "fr.v.le-resto", text: "le resto", pos: "noun", gender: "m", ipa: "lə.ʁɛs.to", syllables: ["le", "res", "to"], stress: 2, emoji: "🍽️", examples: ["fr.s.je-vais-au-resto-avec-un-pote"]}
+- {id: "fr.v.bouffer", text: "bouffer", pos: "verb", ipa: "bu.fe", syllables: ["bou", "ffer"], stress: 1, emoji: "🍔", examples: ["fr.s.on-va-bouffer-quelque-part"]}
+- {id: "fr.v.le-truc", text: "le truc", pos: "noun", gender: "m", ipa: "lə.tʁyk", syllables: ["le", "truc"], stress: 1, emoji: "📦", examples: ["fr.s.passe-moi-le-truc-la"]}
+- {id: "fr.v.le-bouquin", text: "le bouquin", pos: "noun", gender: "m", ipa: "lə.bu.kɛ̃", syllables: ["le", "bou", "quin"], stress: 2, emoji: "📕", examples: ["fr.s.ce-bouquin-est-genial"]}
+- {id: "fr.v.ouf", text: "ouf", pos: "adjective", ipa: "uf", syllables: ["ouf"], stress: 0, emoji: "🤪", examples: ["fr.s.c-est-ouf-ce-concert"]}
+- {id: "fr.v.chelou", text: "chelou", pos: "adjective", ipa: "ʃə.lu", syllables: ["che", "lou"], stress: 1, emoji: "🤨", examples: ["fr.s.ton-voisin-est-un-peu-chelou"]}
+- {id: "fr.v.relou", text: "relou", pos: "adjective", ipa: "ʁə.lu", syllables: ["re", "lou"], stress: 1, emoji: "🙄", examples: ["fr.s.qu-est-ce-qu-il-est-relou"]}
+- {id: "fr.v.la-teuf", text: "la teuf", pos: "noun", gender: "f", ipa: "la.tœf", syllables: ["la", "teuf"], stress: 1, emoji: "🎉", examples: ["fr.s.on-fait-une-teuf-samedi"]}
+- {id: "fr.v.zarbi", text: "zarbi", pos: "adjective", ipa: "zaʁ.bi", syllables: ["zar", "bi"], stress: 1, emoji: "👽", examples: ["fr.s.c-est-zarbi-cette-histoire"]}
+- {id: "fr.v.venere", text: "vénère", pos: "adjective", ipa: "ve.nɛʁ", syllables: ["vé", "nère"], stress: 1, emoji: "😡", examples: ["fr.s.elle-etait-trop-venere"]}
+- {id: "fr.v.kiffer", text: "kiffer", pos: "verb", ipa: "ki.fe", syllables: ["ki", "ffer"], stress: 1, emoji: "😍", examples: ["fr.s.je-kiffe-trop-ce-film"]}
+- {id: "fr.v.vachement", text: "vachement", pos: "adverb", ipa: "vaʃ.mɑ̃", syllables: ["va", "che", "ment"], stress: 2, emoji: "🐄", examples: ["fr.s.c-est-vachement-bien-ici"]}
+- {id: "fr.v.carrement", text: "carrément", pos: "adverb", ipa: "ka.ʁe.mɑ̃", syllables: ["ca", "rré", "ment"], stress: 2, emoji: "💯", examples: ["fr.s.tu-viens-carrement"]}
+- {id: "fr.v.galerer", text: "galérer", pos: "verb", ipa: "ɡa.le.ʁe", syllables: ["ga", "lé", "rer"], stress: 2, emoji: "🚣", examples: ["fr.s.j-ai-galere-pour-trouver-une-place"]}
+- {id: "fr.v.la-galere", text: "la galère", pos: "noun", gender: "f", ipa: "la.ɡa.lɛʁ", syllables: ["la", "ga", "lère"], stress: 2, emoji: "😩", examples: ["fr.s.les-transports-aujourd-hui-c-est-la-galere"]}
+- {id: "fr.v.ca-craint", text: "ça craint", pos: "expression", ipa: "sa.kʁɛ̃", syllables: ["ça", "craint"], stress: 1, emoji: "👎", examples: ["fr.s.ton-train-est-annule-ca-craint"]}
+- {id: "fr.v.t-inquiete", text: "t'inquiète", pos: "expression", ipa: "tɛ̃.kjɛt", syllables: ["t'in", "quiète"], stress: 1, emoji: "😌", examples: ["fr.s.t-inquiete-je-m-en-occupe"]}
+- {id: "fr.v.ca-roule", text: "ça roule", pos: "expression", ipa: "sa.ʁul", syllables: ["ça", "roule"], stress: 1, emoji: "🛼", examples: ["fr.s.ca-roule-a-demain"]}
+- {id: "fr.v.laisser-tomber", text: "laisser tomber", pos: "expression", ipa: "lɛ.se.tɔ̃.be", syllables: ["lai", "sser", "tom", "ber"], stress: 3, emoji: "🫳", examples: ["fr.s.laisse-tomber-c-est-pas-grave"]}
+- {id: "fr.v.piger", text: "piger", pos: "verb", ipa: "pi.ʒe", syllables: ["pi", "ger"], stress: 1, emoji: "💡", examples: ["fr.s.j-ai-rien-pige"]}
+- {id: "fr.v.bof", text: "bof", pos: "interjection", ipa: "bɔf", syllables: ["bof"], stress: 0, emoji: "😐", examples: ["fr.s.le-film-bof"]}
+- {id: "fr.v.avoir-la-dalle", text: "avoir la dalle", pos: "expression", ipa: "a.vwaʁ.la.dal", syllables: ["a", "voir", "la", "dalle"], stress: 3, emoji: "🍕", examples: ["fr.s.j-ai-trop-la-dalle-on-mange"]}

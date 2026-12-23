@@ -1924,6 +1924,58 @@ entries:
   fr.v.l-attention: {respelling: la-tahn-SYOHN}
   fr.v.conclure: {respelling: kohn-KLEWR}
   # end l60
+  # gen l61
+  fr.v.couter-les-yeux-de-la-tete: {respelling: koo-tay lay-ZYUH duh la TET}
+  fr.v.mettre-les-pieds-dans-le-plat: {respelling: metr lay PYAY dahn luh PLA}
+  fr.v.se-mettre-le-doigt-dans-l-oeil: {respelling: suh metr luh DWA dahn LUHY}
+  fr.v.avoir-le-coeur-sur-la-main: {respelling: a-vwar luh KUHR sewr la MAN}
+  fr.v.avoir-sa-langue-dans-sa-poche: {respelling: a-vwar sa LAHNG dahn sa POSH}
+  fr.v.avoir-la-tete-dans-les-nuages: {respelling: a-vwar la TET dahn lay NWAZH}
+  fr.v.poser-un-lapin: {respelling: po-zay uhn la-PAN}
+  fr.v.donner-sa-langue-au-chat: {respelling: do-nay sa LAHNG oh SHA}
+  fr.v.avoir-d-autres-chats-a-fouetter: {respelling: a-vwar DOHTR sha a fweh-TAY}
+  fr.v.avoir-une-faim-de-loup: {respelling: a-vwar ewn FAN duh LOO}
+  fr.v.avoir-la-chair-de-poule: {respelling: a-vwar la SHAIR duh POOL}
+  fr.v.quand-les-poules-auront-des-dents: {respelling: kahn lay POOL oh-rohn day DAHN}
+  fr.v.raconter-des-salades: {respelling: ra-kohn-tay day sa-LAD}
+  fr.v.ce-ne-sont-pas-mes-oignons: {respelling: suh nuh sohn pa may-zo-NYOHN}
+  fr.v.avoir-la-peche: {respelling: a-vwar la PESH}
+  fr.v.en-faire-tout-un-fromage: {respelling: ahn fair too-tuhn fro-MAZH}
+  fr.v.mettre-son-grain-de-sel: {respelling: metr sohn GRAN duh SEL}
+  fr.v.avoir-du-pain-sur-la-planche: {respelling: a-vwar dew PAN sewr la PLAHNSH}
+  fr.v.il-pleut-des-cordes: {respelling: eel pluh day KORD}
+  fr.v.avoir-le-cafard: {respelling: a-vwar luh ka-FAR}
+  fr.v.avoir-la-flemme: {respelling: a-vwar la FLEM}
+  fr.v.casser-les-pieds: {respelling: ka-say lay PYAY}
+  fr.v.prendre-la-mouche: {respelling: prahndr la MOOSH}
+  fr.v.faire-la-grasse-matinee: {respelling: fair la gras ma-tee-NAY}
+  # end l61
+  # gen l62
+  fr.v.le-pote: {respelling: luh POT}
+  fr.v.la-thune: {respelling: la TEWN}
+  fr.v.le-resto: {respelling: luh res-TOH}
+  fr.v.bouffer: {respelling: boo-FAY}
+  fr.v.le-truc: {respelling: luh TREWK}
+  fr.v.le-bouquin: {respelling: luh boo-KAN}
+  fr.v.ouf: {respelling: OOF}
+  fr.v.chelou: {respelling: shuh-LOO}
+  fr.v.relou: {respelling: ruh-LOO}
+  fr.v.la-teuf: {respelling: la TUHF}
+  fr.v.zarbi: {respelling: zar-BEE}
+  fr.v.venere: {respelling: vay-NAIR}
+  fr.v.kiffer: {respelling: kee-FAY}
+  fr.v.vachement: {respelling: vash-MAHN}
+  fr.v.carrement: {respelling: ka-ray-MAHN}
+  fr.v.galerer: {respelling: ga-lay-RAY}
+  fr.v.la-galere: {respelling: la ga-LAIR}
+  fr.v.ca-craint: {respelling: sa KRAN}
+  fr.v.t-inquiete: {respelling: tan-KYET}
+  fr.v.ca-roule: {respelling: sa ROOL}
+  fr.v.laisser-tomber: {respelling: leh-say tohm-BAY}
+  fr.v.piger: {respelling: pee-ZHAY}
+  fr.v.bof: {respelling: BOF}
+  fr.v.avoir-la-dalle: {respelling: a-vwar la DAL}
+  # end l62
 
 sounds:
   - id: nasal-an

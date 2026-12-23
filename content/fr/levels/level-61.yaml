@@ -1,0 +1,43 @@
+id: fr.l61
+ordinal: 61
+stage: 7
+cefr: C1.2
+units:
+  - id: fr.l61.u1
+    grammar: [fr.g.body-idioms]
+    lessons:
+      - {id: fr.l61.u1.k1, kind: learn, vocab: [fr.v.couter-les-yeux-de-la-tete, fr.v.mettre-les-pieds-dans-le-plat, fr.v.se-mettre-le-doigt-dans-l-oeil],
+         sentences: [fr.s.ce-sac-coute-les-yeux-de-la-tete, fr.s.j-ai-mis-les-pieds-dans-le-plat-devant-tout-le-monde, fr.s.tu-te-mets-le-doigt-dans-l-oeil]}
+      - {id: fr.l61.u1.k2, kind: learn, vocab: [fr.v.avoir-le-coeur-sur-la-main, fr.v.avoir-sa-langue-dans-sa-poche, fr.v.avoir-la-tete-dans-les-nuages],
+         sentences: [fr.s.ma-voisine-a-le-coeur-sur-la-main, fr.s.elle-n-a-pas-sa-langue-dans-sa-poche, fr.s.mon-fils-a-toujours-la-tete-dans-les-nuages]}
+      - {id: fr.l61.u1.k3, kind: listening}
+      - {id: fr.l61.u1.k4, kind: checkpoint}
+  - id: fr.l61.u2
+    grammar: [fr.g.animal-idioms]
+    lessons:
+      - {id: fr.l61.u2.k1, kind: learn, vocab: [fr.v.poser-un-lapin, fr.v.donner-sa-langue-au-chat, fr.v.avoir-d-autres-chats-a-fouetter],
+         sentences: [fr.s.il-m-a-pose-un-lapin-hier-soir, fr.s.je-donne-ma-langue-au-chat-c-est-quoi-la-reponse, fr.s.desole-j-ai-d-autres-chats-a-fouetter]}
+      - {id: fr.l61.u2.k2, kind: learn, vocab: [fr.v.avoir-une-faim-de-loup, fr.v.avoir-la-chair-de-poule, fr.v.quand-les-poules-auront-des-dents],
+         sentences: [fr.s.apres-le-match-j-ai-une-faim-de-loup, fr.s.cette-chanson-j-en-ai-la-chair-de-poule, fr.s.il-rangera-sa-chambre-quand-les-poules-auront-des-dents]}
+      - {id: fr.l61.u2.k3, kind: speaking, sentences: [fr.s.il-rangera-sa-chambre-quand-les-poules-auront-des-dents, fr.s.j-ai-mis-les-pieds-dans-le-plat-devant-tout-le-monde, fr.s.je-donne-ma-langue-au-chat-c-est-quoi-la-reponse, fr.s.mon-fils-a-toujours-la-tete-dans-les-nuages]}
+      - {id: fr.l61.u2.k4, kind: checkpoint}
+  - id: fr.l61.u3
+    grammar: [fr.g.food-idioms]
+    lessons:
+      - {id: fr.l61.u3.k1, kind: learn, vocab: [fr.v.raconter-des-salades, fr.v.ce-ne-sont-pas-mes-oignons, fr.v.avoir-la-peche],
+         sentences: [fr.s.arrete-de-raconter-des-salades, fr.s.ce-ne-sont-pas-mes-oignons-je-ne-m-en-mele-pas, fr.s.ce-matin-j-ai-la-peche]}
+      - {id: fr.l61.u3.k2, kind: learn, vocab: [fr.v.en-faire-tout-un-fromage, fr.v.mettre-son-grain-de-sel, fr.v.avoir-du-pain-sur-la-planche],
+         sentences: [fr.s.n-en-fais-pas-tout-un-fromage, fr.s.il-met-toujours-son-grain-de-sel, fr.s.on-a-du-pain-sur-la-planche-cette-semaine]}
+      - {id: fr.l61.u3.k3, kind: review}
+      - {id: fr.l61.u3.k4, kind: checkpoint}
+  - id: fr.l61.u4
+    grammar: [fr.g.mood-idioms]
+    lessons:
+      - {id: fr.l61.u4.k1, kind: learn, vocab: [fr.v.il-pleut-des-cordes, fr.v.avoir-le-cafard, fr.v.avoir-la-flemme],
+         sentences: [fr.s.prends-un-parapluie-il-pleut-des-cordes, fr.s.le-dimanche-soir-j-ai-le-cafard, fr.s.j-ai-la-flemme-de-faire-la-vaisselle]}
+      - {id: fr.l61.u4.k2, kind: learn, vocab: [fr.v.casser-les-pieds, fr.v.prendre-la-mouche, fr.v.faire-la-grasse-matinee],
+         sentences: [fr.s.il-me-casse-les-pieds-avec-ses-questions, fr.s.ne-prends-pas-la-mouche-je-plaisantais, fr.s.dimanche-je-vais-faire-la-grasse-matinee]}
+      - {id: fr.l61.u4.k3, kind: speaking, sentences: [fr.s.ce-ne-sont-pas-mes-oignons-je-ne-m-en-mele-pas, fr.s.on-a-du-pain-sur-la-planche-cette-semaine, fr.s.dimanche-je-vais-faire-la-grasse-matinee, fr.s.prends-un-parapluie-il-pleut-des-cordes]}
+      - {id: fr.l61.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

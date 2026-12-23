@@ -1,0 +1,46 @@
+# Level 61: Idioms. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.sac", text: "sac", ipa: "sak", review: "draft_ai"}
+- {id: "fr.w.yeux", text: "yeux", ipa: "jø", of: "œil", review: "draft_ai"}
+- {id: "fr.w.pieds", text: "pieds", ipa: "pje", of: "pied", review: "draft_ai"}
+- {id: "fr.w.doigt", text: "doigt", ipa: "dwa", review: "draft_ai"}
+- {id: "fr.w.l-oeil", text: "l'œil", ipa: "lœj", of: "le + œil", review: "draft_ai"}
+- {id: "fr.w.coeur", text: "cœur", ipa: "kœʁ", review: "draft_ai"}
+- {id: "fr.w.main", text: "main", ipa: "mɛ̃", review: "draft_ai"}
+- {id: "fr.w.voisine", text: "voisine", ipa: "vwa.zin", of: "voisin", review: "draft_ai"}
+- {id: "fr.w.langue", text: "langue", ipa: "lɑ̃ɡ", review: "draft_ai"}
+- {id: "fr.w.nuages", text: "nuages", ipa: "nɥaʒ", of: "nuage", review: "draft_ai"}
+- {id: "fr.w.fils", text: "fils", ipa: "fis", review: "draft_ai"}
+- {id: "fr.w.pose", text: "posé", ipa: "po.ze", of: "poser", review: "draft_ai"}
+- {id: "fr.w.lapin", text: "lapin", ipa: "la.pɛ̃", review: "draft_ai"}
+- {id: "fr.w.fouetter", text: "fouetter", ipa: "fwɛ.te", review: "draft_ai"}
+- {id: "fr.w.reponse", text: "réponse", ipa: "ʁe.pɔ̃s", review: "draft_ai"}
+- {id: "fr.w.loup", text: "loup", ipa: "lu", review: "draft_ai"}
+- {id: "fr.w.match", text: "match", ipa: "matʃ", review: "draft_ai"}
+- {id: "fr.w.chair", text: "chair", ipa: "ʃɛʁ", review: "draft_ai"}
+- {id: "fr.w.poule", text: "poule", ipa: "pul", review: "draft_ai"}
+- {id: "fr.w.poules", text: "poules", ipa: "pul", of: "poule", review: "draft_ai"}
+- {id: "fr.w.chanson", text: "chanson", ipa: "ʃɑ̃.sɔ̃", review: "draft_ai"}
+- {id: "fr.w.rangera", text: "rangera", ipa: "ʁɑ̃ʒ.ʁa", of: "ranger", review: "draft_ai"}
+- {id: "fr.w.auront", text: "auront", ipa: "o.ʁɔ̃", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.dents", text: "dents", ipa: "dɑ̃", of: "dent", review: "draft_ai"}
+- {id: "fr.w.raconter", text: "raconter", ipa: "ʁa.kɔ̃.te", review: "draft_ai"}
+- {id: "fr.w.salades", text: "salades", ipa: "sa.lad", of: "salade", review: "draft_ai"}
+- {id: "fr.w.oignons", text: "oignons", ipa: "ɔ.ɲɔ̃", of: "oignon", review: "draft_ai"}
+- {id: "fr.w.mele", text: "mêle", ipa: "mɛl", of: "mêler", review: "draft_ai"}
+- {id: "fr.w.peche", text: "pêche", ipa: "pɛʃ", review: "draft_ai"}
+- {id: "fr.w.fromage", text: "fromage", ipa: "fʁɔ.maʒ", review: "draft_ai"}
+- {id: "fr.w.grain", text: "grain", ipa: "ɡʁɛ̃", review: "draft_ai"}
+- {id: "fr.w.sel", text: "sel", ipa: "sɛl", review: "draft_ai"}
+- {id: "fr.w.pain", text: "pain", ipa: "pɛ̃", review: "draft_ai"}
+- {id: "fr.w.planche", text: "planche", ipa: "plɑ̃ʃ", review: "draft_ai"}
+- {id: "fr.w.cordes", text: "cordes", ipa: "kɔʁd", of: "corde", review: "draft_ai"}
+- {id: "fr.w.cafard", text: "cafard", ipa: "ka.faʁ", review: "draft_ai"}
+- {id: "fr.w.flemme", text: "flemme", ipa: "flɛm", review: "draft_ai"}
+- {id: "fr.w.vaisselle", text: "vaisselle", ipa: "vɛ.sɛl", review: "draft_ai"}
+- {id: "fr.w.casse", text: "casse", ipa: "kas", of: "casser", review: "draft_ai"}
+- {id: "fr.w.mouche", text: "mouche", ipa: "muʃ", review: "draft_ai"}
+- {id: "fr.w.plaisantais", text: "plaisantais", ipa: "plɛ.zɑ̃.tɛ", of: "plaisanter", review: "draft_ai"}
+- {id: "fr.w.grasse", text: "grasse", ipa: "ɡʁas", of: "gras", review: "draft_ai"}
+- {id: "fr.w.matinee", text: "matinée", ipa: "ma.ti.ne", review: "draft_ai"}
+- {id: "fr.w.dimanche", text: "dimanche", ipa: "di.mɑ̃ʃ", review: "draft_ai"}
+- {id: "fr.w.d-autres", text: "d'autres", ipa: "dotʁ", of: "de + autres", review: "draft_ai"}
