@@ -1,0 +1,27 @@
+# Level 46: Health and care. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.dos", text: "dos", ipa: "do", review: "draft_ai"}
+- {id: "fr.w.symptomes", text: "symptômes", ipa: "sɛ̃p.tom", of: "symptôme", review: "draft_ai"}
+- {id: "fr.w.aigue", text: "aiguë", ipa: "e.ɡy", of: "aigu", review: "draft_ai"}
+- {id: "fr.w.rhume", text: "rhume", ipa: "ʁym", review: "draft_ai"}
+- {id: "fr.w.gueri", text: "guéri", ipa: "ɡe.ʁi", of: "guérir", review: "draft_ai"}
+- {id: "fr.w.guerie", text: "guérie", ipa: "ɡe.ʁi", of: "guérir", review: "draft_ai"}
+- {id: "fr.w.operer", text: "opérer", ipa: "ɔ.pe.ʁe", review: "draft_ai"}
+- {id: "fr.w.remets", text: "remets", ipa: "ʁə.mɛ", of: "remettre", review: "draft_ai"}
+- {id: "fr.w.doucement", text: "doucement", ipa: "dus.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.operation", text: "opération", ipa: "ɔ.pe.ʁa.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.barre", text: "barre", ipa: "baʁ", review: "draft_ai"}
+- {id: "fr.w.rotules", text: "rotules", ipa: "ʁɔ.tyl", of: "rotule", review: "draft_ai"}
+- {id: "fr.w.grand-mere", text: "grand-mère", ipa: "ɡʁɑ̃.mɛʁ", review: "draft_ai"}
+- {id: "fr.w.sante", text: "santé", ipa: "sɑ̃.te", review: "draft_ai"}
+- {id: "fr.w.fer", text: "fer", ipa: "fɛʁ", review: "draft_ai"}
+- {id: "fr.w.zero", text: "zéro", ipa: "ze.ʁo", review: "draft_ai"}
+- {id: "fr.w.menage-toi", text: "ménage-toi", ipa: "me.naʒ.twa", of: "se ménager", review: "draft_ai"}
+- {id: "fr.w.securite", text: "sécurité", ipa: "se.ky.ʁi.te", review: "draft_ai"}
+- {id: "fr.w.sociale", text: "sociale", ipa: "sɔ.sjal", of: "social", review: "draft_ai"}
+- {id: "fr.w.remboursee", text: "remboursée", ipa: "ʁɑ̃.buʁ.se", of: "rembourser", review: "draft_ai"}
+- {id: "fr.w.arret", text: "arrêt", ipa: "a.ʁɛ", review: "draft_ai"}
+- {id: "fr.w.maladie", text: "maladie", ipa: "ma.la.di", review: "draft_ai"}
+- {id: "fr.w.emmene-2", text: "emmené", ipa: "ɑ̃m.ne", of: "emmener", review: "draft_ai"}
+- {id: "fr.w.urgences", text: "urgences", ipa: "yʁ.ʒɑ̃s", of: "urgence", review: "draft_ai"}
+- {id: "fr.w.l-a", text: "l'a", ipa: "la", of: "le + avoir", review: "draft_ai"}
+- {id: "fr.w.l-operation", text: "l'opération", ipa: "lɔ.pe.ʁa.sjɔ̃", of: "la + opération", review: "draft_ai"}

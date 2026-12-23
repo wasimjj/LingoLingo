@@ -1,0 +1,25 @@
+# Level 46: Health and care. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.la-douleur", text: "la douleur", pos: "noun", gender: "f", ipa: "la.du.lœʁ", syllables: ["la", "dou", "leur"], stress: 2, emoji: "🤕", examples: ["fr.s.j-ai-une-douleur-dans-le-dos-depuis-trois-jours"]}
+- {id: "fr.v.le-symptome", text: "le symptôme", pos: "noun", gender: "m", ipa: "lə.sɛ̃p.tom", syllables: ["le", "symp", "tôme"], stress: 2, emoji: "🌡️", examples: ["fr.s.quel-est-le-symptome-principal"]}
+- {id: "fr.v.aigu", text: "aigu", pos: "adjective", ipa: "e.ɡy", syllables: ["ai", "gu"], stress: 1, emoji: "📌", feminine: "aiguë", feminine_ipa: "e.ɡy", examples: ["fr.s.c-est-une-douleur-aigue-ici"]}
+- {id: "fr.v.l-ordonnance", text: "l'ordonnance", pos: "noun", gender: "f", ipa: "lɔʁ.dɔ.nɑ̃s", syllables: ["l'or", "do", "nnance"], stress: 2, emoji: "📝", examples: ["fr.s.le-medecin-m-a-donne-une-ordonnance"]}
+- {id: "fr.v.soigner", text: "soigner", pos: "verb", ipa: "swa.ɲe", syllables: ["soi", "gner"], stress: 1, emoji: "🩹", examples: ["fr.s.il-faut-soigner-ce-rhume"]}
+- {id: "fr.v.guerir", text: "guérir", pos: "verb", ipa: "ɡe.ʁiʁ", syllables: ["gué", "rir"], stress: 1, emoji: "💚", examples: ["fr.s.je-suis-completement-gueri"]}
+- {id: "fr.v.se-faire-operer", text: "se faire opérer", pos: "verb", ipa: "sə.fɛʁ.ɔ.pe.ʁe", syllables: ["se", "faire", "o", "pé", "rer"], stress: 4, emoji: "🏥", examples: ["fr.s.elle-se-fait-operer-du-genou-demain"]}
+- {id: "fr.v.le-genou", text: "le genou", pos: "noun", gender: "m", plural: "les genoux", ipa: "lə.ʒə.nu", syllables: ["le", "ge", "nou"], stress: 2, emoji: "🦵", examples: ["fr.s.elle-se-fait-operer-du-genou-demain"]}
+- {id: "fr.v.vacciner", text: "vacciner", pos: "verb", ipa: "vak.si.ne", syllables: ["va", "cci", "ner"], stress: 2, emoji: "💉", examples: ["fr.s.je-me-suis-fait-vacciner-hier"]}
+- {id: "fr.v.se-remettre", text: "se remettre", pos: "verb", ipa: "sə.ʁə.mɛtʁ", syllables: ["se", "re", "mettre"], stress: 2, emoji: "🌤️", examples: ["fr.s.je-me-remets-doucement-de-l-operation"]}
+- {id: "fr.v.le-traitement", text: "le traitement", pos: "noun", gender: "m", ipa: "lə.tʁɛt.mɑ̃", syllables: ["le", "trai", "te", "ment"], stress: 3, emoji: "💊", examples: ["fr.s.le-traitement-dure-deux-semaines"]}
+- {id: "fr.v.la-convalescence", text: "la convalescence", pos: "noun", gender: "f", ipa: "la.kɔ̃.va.le.sɑ̃s", syllables: ["la", "con", "va", "les", "cence"], stress: 4, emoji: "🛋️", examples: ["fr.s.il-est-en-convalescence-chez-ses-parents"]}
+- {id: "fr.v.le-coup-de-barre", text: "le coup de barre", pos: "noun", gender: "m", ipa: "lə.ku.də.baʁ", syllables: ["le", "coup", "de", "barre"], stress: 3, emoji: "🥱", examples: ["fr.s.apres-le-dejeuner-j-ai-toujours-un-coup-de-barre"]}
+- {id: "fr.v.etre-sur-les-rotules", text: "être sur les rotules", pos: "expression", ipa: "ɛtʁ.syʁ.le.ʁɔ.tyl", syllables: ["ê", "tre", "sur", "les", "ro", "tules"], stress: 5, emoji: "🦿", examples: ["fr.s.je-suis-sur-les-rotules-ce-soir"]}
+- {id: "fr.v.patraque", text: "patraque", pos: "adjective", ipa: "pa.tʁak", syllables: ["pa", "traque"], stress: 1, emoji: "🤒", examples: ["fr.s.je-me-sens-un-peu-patraque"]}
+- {id: "fr.v.une-sante-de-fer", text: "une santé de fer", pos: "expression", ipa: "yn.sɑ̃.te.də.fɛʁ", syllables: ["u", "ne", "san", "té", "de", "fer"], stress: 5, emoji: "🦾", examples: ["fr.s.ma-grand-mere-a-une-sante-de-fer"]}
+- {id: "fr.v.le-moral", text: "le moral", pos: "noun", gender: "m", ipa: "lə.mɔ.ʁal", syllables: ["le", "mo", "ral"], stress: 2, emoji: "🙂", examples: ["fr.s.j-ai-le-moral-a-zero-aujourd-hui"]}
+- {id: "fr.v.se-menager", text: "se ménager", pos: "verb", ipa: "sə.me.na.ʒe", syllables: ["se", "mé", "na", "ger"], stress: 3, emoji: "🛌", examples: ["fr.s.menage-toi-un-peu-tu-travailles-trop"]}
+- {id: "fr.v.la-mutuelle", text: "la mutuelle", pos: "noun", gender: "f", ipa: "la.my.tɥɛl", syllables: ["la", "mu", "tuelle"], stress: 2, emoji: "🛡️", examples: ["fr.s.la-mutuelle-rembourse-le-reste"]}
+- {id: "fr.v.la-securite-sociale", text: "la sécurité sociale", pos: "noun", gender: "f", ipa: "la.se.ky.ʁi.te.sɔ.sjal", syllables: ["la", "sé", "cu", "ri", "té", "so", "ciale"], stress: 6, emoji: "🏛️", examples: ["fr.s.avec-la-securite-sociale-une-partie-est-remboursee"]}
+- {id: "fr.v.l-arret-maladie", text: "l'arrêt maladie", pos: "noun", gender: "m", ipa: "la.ʁɛ.ma.la.di", syllables: ["l'a", "rrêt", "ma", "la", "die"], stress: 4, emoji: "🛏️", examples: ["fr.s.le-medecin-m-a-mis-en-arret-maladie"]}
+- {id: "fr.v.les-urgences", text: "les urgences", pos: "noun", gender: "f", ipa: "le.zyʁ.ʒɑ̃s", syllables: ["les", "zur", "gences"], stress: 2, emoji: "🚑", examples: ["fr.s.on-l-a-emmene-aux-urgences"]}
+- {id: "fr.v.le-depistage", text: "le dépistage", pos: "noun", gender: "m", ipa: "lə.de.pis.taʒ", syllables: ["le", "dé", "pis", "tage"], stress: 3, emoji: "🔬", examples: ["fr.s.le-depistage-est-gratuit-a-partir-de-cinquante-ans"]}
+- {id: "fr.v.la-prevention", text: "la prévention", pos: "noun", gender: "f", ipa: "la.pʁe.vɑ̃.sjɔ̃", syllables: ["la", "pré", "ven", "tion"], stress: 3, emoji: "🛟", examples: ["fr.s.la-prevention-coute-moins-cher-que-le-traitement"]}

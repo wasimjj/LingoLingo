@@ -1,0 +1,41 @@
+# English meanings for Level 47's small words. Drafted by AI: not yet reviewed.
+fr.w.porte-2: {gloss: ["filed", "carried"]}
+fr.w.plainte: {gloss: ["complaint"], note: "porter plainte = to file a complaint"}
+fr.w.commissariat: {gloss: ["police station"]}
+fr.w.nul: {gloss: ["nobody", "no one"]}
+fr.w.ignorer: {gloss: ["to not know", "to ignore"]}
+fr.w.licenciement: {gloss: ["dismissal"]}
+fr.w.affaire: {gloss: ["case", "matter"]}
+fr.w.tenu: {gloss: ["held"], note: "être tenu de = to be required to"}
+fr.w.loyer: {gloss: ["rent"]}
+fr.w.censes: {gloss: ["supposed"]}
+fr.w.cense: {gloss: ["supposed"]}
+fr.w.censee: {gloss: ["supposed"]}
+fr.w.refuser: {gloss: ["to refuse"]}
+fr.w.entree: {gloss: ["entry", "entrance"]}
+fr.w.defaut: {gloss: ["lack", "fault"], note: "à défaut de = in the absence of"}
+fr.w.relache: {gloss: ["released"]}
+fr.w.achat: {gloss: ["purchase"]}
+fr.w.abonnement: {gloss: ["subscription"]}
+fr.w.lisez: {gloss: ["read"]}
+fr.w.recupere: {gloss: ["got back"]}
+fr.w.appareil: {gloss: ["device"]}
+fr.w.exige: {gloss: ["demand"]}
+fr.w.complet: {gloss: ["full", "complete"]}
+fr.w.valoir: {gloss: ["to be worth"], note: "faire valoir = to assert"}
+fr.w.regle: {gloss: ["settled"]}
+fr.w.amiable: {gloss: ["amicable"], note: "à l'amiable = amicably"}
+fr.w.conformement: {gloss: ["in accordance"]}
+fr.w.livraison: {gloss: ["delivery"]}
+fr.w.gratuite: {gloss: ["free"]}
+fr.w.disposez: {gloss: ["have"]}
+fr.w.tarif: {gloss: ["rate", "price"]}
+fr.w.applique: {gloss: ["applies"]}
+fr.w.mars: {gloss: ["March"]}
+fr.w.droits: {gloss: ["rights"]}
+fr.w.j-exige: {gloss: ["I demand"]}
+fr.w.l-affaire: {gloss: ["the case"]}
+fr.w.d-achat: {gloss: ["of purchase"]}
+fr.w.l-amiable: {gloss: ["amicable"], note: "à l'amiable = amicably"}
+fr.w.l-entree: {gloss: ["the entry"]}
+fr.w.s-applique: {gloss: ["applies"]}

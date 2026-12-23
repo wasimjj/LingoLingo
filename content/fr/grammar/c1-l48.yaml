@@ -1,0 +1,5 @@
+# Level 48: Science and discovery. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.describing-research", cefr: "C1.1", examples: ["fr.s.une-etude-menee-sur-mille-personnes-montre-que-le-sommeil-est-essentiel", "fr.s.l-echantillon-est-trop-petit", "fr.s.qui-a-mene-cette-etude"]}
+- {id: "fr.g.hypothesis-subjunctive", cefr: "C1.1", examples: ["fr.s.a-supposer-que-la-theorie-soit-juste-tout-s-explique", "fr.s.en-admettant-que-tu-aies-raison-que-fait-on", "fr.s.cette-theorie-reste-a-prouver"]}
+- {id: "fr.g.presenting-results", cefr: "C1.1", examples: ["fr.s.il-s-avere-que-l-hypothese-etait-fausse", "fr.s.la-methode-s-est-averee-efficace", "fr.s.ce-traitement-est-tres-efficace"]}
+- {id: "fr.g.discoveries", cefr: "C1.1", examples: ["fr.s.cette-decouverte-a-ete-faite-par-hasard", "fr.s.c-est-une-percee-majeure-contre-le-cancer", "fr.s.il-y-a-un-probleme-majeur"]}

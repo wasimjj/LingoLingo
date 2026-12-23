@@ -1,0 +1,145 @@
+# English overlay for level 46. Drafted by AI: not yet reviewed.
+fr.l46:
+  title: "Health and care"
+  description: "Describe symptoms precisely, talk about treatment and find your way in the French health system."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe symptoms and pain precisely to a doctor"}
+    - {id: g2, review: draft_ai, text: "Say what treatment you are having with se faire + infinitive"}
+    - {id: g3, review: draft_ai, text: "Use everyday health idioms and understand the health system"}
+fr.l46.u1:
+  title: "At the doctor's"
+  description: "Describing what is wrong, precisely."
+  tip: "Une douleur aiguë = a sharp pain. Depuis quand ? = Since when? Say how long and how strong."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe a symptom and how long it has lasted"}
+    - {id: g2, review: draft_ai, text: "Understand what the doctor prescribes"}
+fr.l46.u1.k1: {title: "Where does it hurt?"}
+fr.l46.u1.k2: {title: "The prescription"}
+fr.l46.u1.k3: {title: "Listen: what's wrong?"}
+fr.l46.u1.k4: {title: "Checkpoint"}
+fr.l46.u2:
+  title: "I'm having an operation"
+  description: "Se faire + infinitive = to have something done to you."
+  tip: "Je me fais opérer = I'm having an operation. Je me suis fait vacciner = I got vaccinated."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what treatment you are having"}
+    - {id: g2, review: draft_ai, text: "Talk about recovery"}
+fr.l46.u2.k1: {title: "Knee surgery"}
+fr.l46.u2.k2: {title: "Getting better"}
+fr.l46.u2.k3: {title: "Tell the doctor"}
+fr.l46.u2.k4: {title: "Checkpoint"}
+fr.l46.u3:
+  title: "Feeling under the weather"
+  description: "Everyday health idioms."
+  tip: "Avoir un coup de barre = to suddenly feel tired. Être sur les rotules = to be exhausted."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how you feel with idioms"}
+    - {id: g2, review: draft_ai, text: "Advise someone to take it easy"}
+fr.l46.u3.k1: {title: "I hit a wall"}
+fr.l46.u3.k2: {title: "Take it easy"}
+fr.l46.u3.k3: {title: "Review"}
+fr.l46.u3.k4: {title: "Checkpoint"}
+fr.l46.u4:
+  title: "The health system"
+  description: "Insurance, sick leave and emergencies."
+  tip: "La Sécu = public health insurance. La mutuelle = top-up insurance. Un arrêt maladie = sick leave."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about health insurance and sick leave"}
+    - {id: g2, review: draft_ai, text: "Know where to go in an emergency"}
+fr.l46.u4.k1: {title: "Am I covered?"}
+fr.l46.u4.k2: {title: "Emergencies"}
+fr.l46.u4.k3: {title: "Explain the system"}
+fr.l46.u4.k4: {title: "Checkpoint"}
+
+fr.s.j-ai-une-douleur-dans-le-dos-depuis-trois-jours: {tr: "I've had a pain in my back for three days."}
+fr.s.quel-est-le-symptome-principal: {tr: "What is the main symptom?"}
+fr.s.c-est-une-douleur-aigue-ici: {tr: "It's a sharp pain, here."}
+fr.s.le-medecin-m-a-donne-une-ordonnance: {tr: "The doctor gave me a prescription."}
+fr.s.il-faut-soigner-ce-rhume: {tr: "You need to treat that cold."}
+fr.s.je-suis-completement-gueri: {tr: "I'm completely better.", alt: ["I've completely recovered."]}
+fr.s.elle-se-fait-operer-du-genou-demain: {tr: "She's having a knee operation tomorrow."}
+fr.s.je-me-suis-fait-vacciner-hier: {tr: "I got vaccinated yesterday."}
+fr.s.tu-devrais-te-faire-soigner: {tr: "You should get treated.", alt: ["You should see a doctor."]}
+fr.s.je-me-remets-doucement-de-l-operation: {tr: "I'm slowly recovering from the operation."}
+fr.s.le-traitement-dure-deux-semaines: {tr: "The treatment lasts two weeks."}
+fr.s.il-est-en-convalescence-chez-ses-parents: {tr: "He's recovering at his parents' house."}
+fr.s.apres-le-dejeuner-j-ai-toujours-un-coup-de-barre: {tr: "After lunch, I always hit a wall.", alt: ["After lunch I always feel sleepy."]}
+fr.s.je-suis-sur-les-rotules-ce-soir: {tr: "I'm worn out tonight.", alt: ["I'm exhausted this evening."]}
+fr.s.je-me-sens-un-peu-patraque: {tr: "I feel a bit under the weather."}
+fr.s.ma-grand-mere-a-une-sante-de-fer: {tr: "My grandmother is as fit as a fiddle.", alt: ["My grandmother has an iron constitution."]}
+fr.s.j-ai-le-moral-a-zero-aujourd-hui: {tr: "I feel really low today."}
+fr.s.menage-toi-un-peu-tu-travailles-trop: {tr: "Take it easy, you work too much."}
+fr.s.la-mutuelle-rembourse-le-reste: {tr: "The top-up insurance pays back the rest."}
+fr.s.avec-la-securite-sociale-une-partie-est-remboursee: {tr: "With public health insurance, part of it is reimbursed."}
+fr.s.le-medecin-m-a-mis-en-arret-maladie: {tr: "The doctor put me on sick leave."}
+fr.s.on-l-a-emmene-aux-urgences: {tr: "They took him to the emergency room.", alt: ["He was taken to A&E."]}
+fr.s.le-depistage-est-gratuit-a-partir-de-cinquante-ans: {tr: "Screening is free from the age of fifty."}
+fr.s.la-prevention-coute-moins-cher-que-le-traitement: {tr: "Prevention costs less than treatment."}
+fr.g.describing-symptoms:
+  title: "Describing symptoms"
+  summary: "J'ai une douleur dans le dos depuis trois jours. Le médecin m'a prescrit un traitement."
+  body: |
+    - **J'ai une douleur** (aiguë / sourde) **dans** … — I have a (sharp / dull) pain in…
+    - **depuis** + time — for / since: *depuis trois jours*
+    - **Ça me lance.** — It throbs.
+    - **le symptôme** — the symptom · **l'ordonnance** (f) — the prescription
+    - **prescrire** — to prescribe · **soigner** — to treat · **guérir** — to cure, to heal
+fr.v.la-douleur: {gloss: ["the pain"]}
+fr.v.le-symptome: {gloss: ["the symptom"]}
+fr.v.aigu: {gloss: ["sharp", "acute"]}
+fr.v.l-ordonnance: {gloss: ["the prescription"]}
+fr.v.soigner: {gloss: ["to treat", "to look after"]}
+fr.v.guerir: {gloss: ["to cure", "to heal", "to get better"]}
+fr.g.se-faire-treatment:
+  title: "Se faire + infinitive"
+  summary: "Elle se fait opérer du genou. Je me suis fait vacciner hier."
+  body: |
+    **se faire** + infinitive = to have something done (to yourself)
+
+    | | |
+    |---|---|
+    | *Elle **se fait opérer** du genou.* | She's having a knee operation. |
+    | *Je **me suis fait vacciner**.* | I got vaccinated. |
+    | *Tu devrais **te faire soigner**.* | You should get treated. |
+
+    The participle **fait** does not agree here: *Elle s'est **fait** opérer.*
+fr.v.se-faire-operer: {gloss: ["to have an operation"]}
+fr.v.le-genou: {gloss: ["the knee"]}
+fr.v.vacciner: {gloss: ["to vaccinate"]}
+fr.v.se-remettre: {gloss: ["to recover", "to get over"]}
+fr.v.le-traitement: {gloss: ["the treatment"]}
+fr.v.la-convalescence: {gloss: ["the recovery period"]}
+fr.g.health-idioms:
+  title: "Health idioms"
+  summary: "J'ai un coup de barre. Ménage-toi un peu !"
+  body: |
+    | Idiom | Meaning |
+    |---|---|
+    | **avoir un coup de barre** | to hit a wall (tiredness) |
+    | **être sur les rotules** | to be worn out |
+    | **être patraque** | to feel under the weather |
+    | **avoir une santé de fer** | to be as fit as a fiddle |
+    | **avoir le moral à zéro** | to feel really low |
+    | **se ménager** | to take it easy |
+fr.v.le-coup-de-barre: {gloss: ["the sudden tiredness"]}
+fr.v.etre-sur-les-rotules: {gloss: ["to be worn out"]}
+fr.v.patraque: {gloss: ["under the weather", "off colour"]}
+fr.v.une-sante-de-fer: {gloss: ["an iron constitution"]}
+fr.v.le-moral: {gloss: ["the spirits", "the morale"]}
+fr.v.se-menager: {gloss: ["to take it easy"]}
+fr.g.health-system:
+  title: "The French health system"
+  summary: "La mutuelle rembourse le reste. Le médecin m'a mis en arrêt maladie."
+  body: |
+    - **la Sécurité sociale / la Sécu** — public health insurance
+    - **la mutuelle** — top-up health insurance
+    - **être remboursé(e)** — to be reimbursed
+    - **un arrêt maladie** — sick leave (*être en arrêt maladie*)
+    - **les urgences** — A&E, the emergency room (call **le 15**)
+    - **le dépistage** — screening · **la prévention** — prevention
+fr.v.la-mutuelle: {gloss: ["the top-up health insurance"]}
+fr.v.la-securite-sociale: {gloss: ["the public health insurance"]}
+fr.v.l-arret-maladie: {gloss: ["the sick leave"]}
+fr.v.les-urgences: {gloss: ["the emergency room", "A&E"]}
+fr.v.le-depistage: {gloss: ["the screening"]}
+fr.v.la-prevention: {gloss: ["prevention"]}

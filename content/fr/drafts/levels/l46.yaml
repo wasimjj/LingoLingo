@@ -1,0 +1,182 @@
+# Level 46 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 46
+cefr: C1.1
+stage: 5
+title: Health and care
+description: Describe symptoms precisely, talk about treatment and find your way in the French health system.
+goals:
+  - Describe symptoms and pain precisely to a doctor
+  - Say what treatment you are having with se faire + infinitive
+  - Use everyday health idioms and understand the health system
+units:
+  - title: At the doctor's
+    description: Describing what is wrong, precisely.
+    tip: 'Une douleur aiguë = a sharp pain. Depuis quand ? = Since when? Say how long and how strong.'
+    goals: [Describe a symptom and how long it has lasted, Understand what the doctor prescribes]
+    grammar:
+      id: fr.g.describing-symptoms
+      title: "Describing symptoms"
+      summary: J'ai une douleur dans le dos depuis trois jours. Le médecin m'a prescrit un traitement.
+      body: |
+        - **J'ai une douleur** (aiguë / sourde) **dans** … — I have a (sharp / dull) pain in…
+        - **depuis** + time — for / since: *depuis trois jours*
+        - **Ça me lance.** — It throbs.
+        - **le symptôme** — the symptom · **l'ordonnance** (f) — the prescription
+        - **prescrire** — to prescribe · **soigner** — to treat · **guérir** — to cure, to heal
+    lessons:
+      - title: Where does it hurt?
+        vocab:
+          - [la douleur, noun, la.du.lœʁ, la-dou-leur, "🤕", [the pain], la doo-LUHR, {g: f}]
+          - [le symptôme, noun, lə.sɛ̃p.tom, le-symp-tôme, "🌡️", [the symptom], luh samp-TOHM, {g: m}]
+          - [aigu, adjective, e.ɡy, ai-gu, "📌", [sharp, acute], ay-GEW, {fem: aiguë, fem_ipa: e.ɡy}]
+        sentences:
+          - ["J'ai une douleur dans le dos depuis trois jours.", "I've had a pain in my back for three days.", []]
+          - ["Quel est le symptôme principal ?", "What is the main symptom?", []]
+          - ["C'est une douleur aiguë, ici.", "It's a sharp pain, here.", []]
+      - title: The prescription
+        vocab:
+          - [l'ordonnance, noun, lɔʁ.dɔ.nɑ̃s, l'or-do-nnance, "📝", [the prescription], lor-do-NAHNS, {g: f}]
+          - [soigner, verb, swa.ɲe, soi-gner, "🩹", [to treat, to look after], swa-NYAY]
+          - [guérir, verb, ɡe.ʁiʁ, gué-rir, "💚", [to cure, to heal, to get better], gay-REER, {ex: guéri}]
+        sentences:
+          - ["Le médecin m'a donné une ordonnance.", "The doctor gave me a prescription.", []]
+          - ["Il faut soigner ce rhume.", "You need to treat that cold.", []]
+          - ["Je suis complètement guéri.", "I'm completely better.", ["I've completely recovered."], ["Je suis complètement guérie."]]
+    third: "Listen: what's wrong?"
+  - title: I'm having an operation
+    description: Se faire + infinitive = to have something done to you.
+    tip: 'Je me fais opérer = I''m having an operation. Je me suis fait vacciner = I got vaccinated.'
+    goals: [Say what treatment you are having, Talk about recovery]
+    grammar:
+      id: fr.g.se-faire-treatment
+      title: "Se faire + infinitive"
+      summary: Elle se fait opérer du genou. Je me suis fait vacciner hier.
+      body: |
+        **se faire** + infinitive = to have something done (to yourself)
+
+        | | |
+        |---|---|
+        | *Elle **se fait opérer** du genou.* | She's having a knee operation. |
+        | *Je **me suis fait vacciner**.* | I got vaccinated. |
+        | *Tu devrais **te faire soigner**.* | You should get treated. |
+
+        The participle **fait** does not agree here: *Elle s'est **fait** opérer.*
+    lessons:
+      - title: Knee surgery
+        vocab:
+          - [se faire opérer, verb, sə.fɛʁ.ɔ.pe.ʁe, se-faire-o-pé-rer, "🏥", [to have an operation], suh fair o-pay-RAY, {ex: fait opérer}]
+          - [le genou, noun, lə.ʒə.nu, le-ge-nou, "🦵", [the knee], luh zhuh-NOO, {g: m, pl: les genoux}]
+          - [vacciner, verb, vak.si.ne, va-cci-ner, "💉", [to vaccinate], vak-see-NAY]
+        sentences:
+          - ["Elle se fait opérer du genou demain.", "She's having a knee operation tomorrow.", []]
+          - ["Je me suis fait vacciner hier.", "I got vaccinated yesterday.", [], ["Je me suis fait vacciner hier."]]
+          - ["Tu devrais te faire soigner.", "You should get treated.", ["You should see a doctor."]]
+      - title: Getting better
+        vocab:
+          - [se remettre, verb, sə.ʁə.mɛtʁ, se-re-mettre, "🌤️", [to recover, to get over], suh ruh-METR, {ex: remets}]
+          - [le traitement, noun, lə.tʁɛt.mɑ̃, le-trai-te-ment, "💊", [the treatment], luh tret-MAHN, {g: m}]
+          - [la convalescence, noun, la.kɔ̃.va.le.sɑ̃s, la-con-va-les-cence, "🛋️", [the recovery period], la kohn-va-leh-SAHNS, {g: f}]
+        sentences:
+          - ["Je me remets doucement de l'opération.", "I'm slowly recovering from the operation.", []]
+          - ["Le traitement dure deux semaines.", "The treatment lasts two weeks.", []]
+          - ["Il est en convalescence chez ses parents.", "He's recovering at his parents' house.", []]
+    third: Tell the doctor
+  - title: Feeling under the weather
+    description: Everyday health idioms.
+    tip: 'Avoir un coup de barre = to suddenly feel tired. Être sur les rotules = to be exhausted.'
+    goals: [Say how you feel with idioms, Advise someone to take it easy]
+    grammar:
+      id: fr.g.health-idioms
+      title: "Health idioms"
+      summary: J'ai un coup de barre. Ménage-toi un peu !
+      body: |
+        | Idiom | Meaning |
+        |---|---|
+        | **avoir un coup de barre** | to hit a wall (tiredness) |
+        | **être sur les rotules** | to be worn out |
+        | **être patraque** | to feel under the weather |
+        | **avoir une santé de fer** | to be as fit as a fiddle |
+        | **avoir le moral à zéro** | to feel really low |
+        | **se ménager** | to take it easy |
+    lessons:
+      - title: I hit a wall
+        vocab:
+          - [le coup de barre, noun, lə.ku.də.baʁ, le-coup-de-barre, "🥱", [the sudden tiredness], luh koo duh BAR, {g: m}]
+          - [être sur les rotules, expression, ɛtʁ.syʁ.le.ʁɔ.tyl, ê-tre-sur-les-ro-tules, "🦿", [to be worn out], etr sewr lay ro-TEWL, {ex: sur les rotules}]
+          - [patraque, adjective, pa.tʁak, pa-traque, "🤒", [under the weather, off colour], pa-TRAK]
+        sentences:
+          - ["Après le déjeuner, j'ai toujours un coup de barre.", "After lunch, I always hit a wall.", ["After lunch I always feel sleepy."]]
+          - ["Je suis sur les rotules ce soir.", "I'm worn out tonight.", ["I'm exhausted this evening."]]
+          - ["Je me sens un peu patraque.", "I feel a bit under the weather.", []]
+      - title: Take it easy
+        vocab:
+          - [une santé de fer, expression, yn.sɑ̃.te.də.fɛʁ, u-ne-san-té-de-fer, "🦾", [an iron constitution], ewn sahn-TAY duh FAIR]
+          - [le moral, noun, lə.mɔ.ʁal, le-mo-ral, "🙂", [the spirits, the morale], luh mo-RAL, {g: m}]
+          - [se ménager, verb, sə.me.na.ʒe, se-mé-na-ger, "🛌", [to take it easy], suh may-na-ZHAY, {ex: ménage-toi}]
+        sentences:
+          - ["Ma grand-mère a une santé de fer.", "My grandmother is as fit as a fiddle.", ["My grandmother has an iron constitution."]]
+          - ["J'ai le moral à zéro aujourd'hui.", "I feel really low today.", []]
+          - ["Ménage-toi un peu, tu travailles trop.", "Take it easy, you work too much.", []]
+    third: Review
+  - title: The health system
+    description: Insurance, sick leave and emergencies.
+    tip: 'La Sécu = public health insurance. La mutuelle = top-up insurance. Un arrêt maladie = sick leave.'
+    goals: [Talk about health insurance and sick leave, Know where to go in an emergency]
+    grammar:
+      id: fr.g.health-system
+      title: "The French health system"
+      summary: La mutuelle rembourse le reste. Le médecin m'a mis en arrêt maladie.
+      body: |
+        - **la Sécurité sociale / la Sécu** — public health insurance
+        - **la mutuelle** — top-up health insurance
+        - **être remboursé(e)** — to be reimbursed
+        - **un arrêt maladie** — sick leave (*être en arrêt maladie*)
+        - **les urgences** — A&E, the emergency room (call **le 15**)
+        - **le dépistage** — screening · **la prévention** — prevention
+    lessons:
+      - title: Am I covered?
+        vocab:
+          - [la mutuelle, noun, la.my.tɥɛl, la-mu-tuelle, "🛡️", [the top-up health insurance], la mew-TWEL, {g: f}]
+          - [la sécurité sociale, noun, la.se.ky.ʁi.te.sɔ.sjal, la-sé-cu-ri-té-so-ciale, "🏛️", [the public health insurance], la say-kew-ree-TAY so-SYAL, {g: f}]
+          - [l'arrêt maladie, noun, la.ʁɛ.ma.la.di, l'a-rrêt-ma-la-die, "🛏️", [the sick leave], la-reh ma-la-DEE, {g: m}]
+        sentences:
+          - ["La mutuelle rembourse le reste.", "The top-up insurance pays back the rest.", []]
+          - ["Avec la sécurité sociale, une partie est remboursée.", "With public health insurance, part of it is reimbursed.", []]
+          - ["Le médecin m'a mis en arrêt maladie.", "The doctor put me on sick leave.", []]
+      - title: Emergencies
+        vocab:
+          - [les urgences, noun, le.zyʁ.ʒɑ̃s, les-zur-gences, "🚑", [the emergency room, A&E], lay-zewr-ZHAHNS, {g: f}]
+          - [le dépistage, noun, lə.de.pis.taʒ, le-dé-pis-tage, "🔬", [the screening], luh day-pees-TAZH, {g: m}]
+          - [la prévention, noun, la.pʁe.vɑ̃.sjɔ̃, la-pré-ven-tion, "🛟", [prevention], la pray-vahn-SYOHN, {g: f}]
+        sentences:
+          - ["On l'a emmené aux urgences.", "They took him to the emergency room.", ["He was taken to A&E."]]
+          - ["Le dépistage est gratuit à partir de cinquante ans.", "Screening is free from the age of fifty.", []]
+          - ["La prévention coûte moins cher que le traitement.", "Prevention costs less than treatment.", []]
+    third: Explain the system
+glossary:
+  - [dos, do, "", [back]]
+  - [symptômes, sɛ̃p.tom, symptôme, [symptoms]]
+  - [aiguë, e.ɡy, aigu, [sharp]]
+  - [rhume, ʁym, "", [cold (illness)]]
+  - [guéri, ɡe.ʁi, guérir, [better, cured]]
+  - [guérie, ɡe.ʁi, guérir, [better, cured]]
+  - [opérer, ɔ.pe.ʁe, "", [to operate]]
+  - [remets, ʁə.mɛ, remettre, [recover], "se remettre = to recover"]
+  - [doucement, dus.mɑ̃, "", [slowly, gently]]
+  - [opération, ɔ.pe.ʁa.sjɔ̃, "", [operation]]
+  - [barre, baʁ, "", [bar], "un coup de barre = sudden tiredness"]
+  - [rotules, ʁɔ.tyl, rotule, [kneecaps], "sur les rotules = worn out"]
+  - [grand-mère, ɡʁɑ̃.mɛʁ, "", [grandmother]]
+  - [santé, sɑ̃.te, "", [health]]
+  - [fer, fɛʁ, "", [iron]]
+  - [zéro, ze.ʁo, "", [zero], "le moral à zéro = really low"]
+  - [ménage-toi, me.naʒ.twa, se ménager, [take it easy]]
+  - [sécurité, se.ky.ʁi.te, "", [security], "la sécurité sociale = public health insurance"]
+  - [sociale, sɔ.sjal, social, [social]]
+  - [remboursée, ʁɑ̃.buʁ.se, rembourser, [reimbursed]]
+  - [arrêt, a.ʁɛ, "", [stop], "un arrêt maladie = sick leave"]
+  - [maladie, ma.la.di, "", [illness]]
+  - [emmené, ɑ̃m.ne, emmener, [taken]]
+  - [urgences, yʁ.ʒɑ̃s, urgence, [emergencies]]
+  - ["l'a", la, le + avoir, [has … him]]
+  - ["l'opération", lɔ.pe.ʁa.sjɔ̃, la + opération, [the operation]]

@@ -1,0 +1,25 @@
+# Level 46: Health and care. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.j-ai-une-douleur-dans-le-dos-depuis-trois-jours", text: "J'ai une douleur dans le dos depuis trois jours."}
+- {id: "fr.s.quel-est-le-symptome-principal", text: "Quel est le symptôme principal ?"}
+- {id: "fr.s.c-est-une-douleur-aigue-ici", text: "C'est une douleur aiguë, ici."}
+- {id: "fr.s.le-medecin-m-a-donne-une-ordonnance", text: "Le médecin m'a donné une ordonnance."}
+- {id: "fr.s.il-faut-soigner-ce-rhume", text: "Il faut soigner ce rhume."}
+- {id: "fr.s.je-suis-completement-gueri", text: "Je suis complètement guéri.", alt: ["Je suis complètement guérie."]}
+- {id: "fr.s.elle-se-fait-operer-du-genou-demain", text: "Elle se fait opérer du genou demain."}
+- {id: "fr.s.je-me-suis-fait-vacciner-hier", text: "Je me suis fait vacciner hier.", alt: ["Je me suis fait vacciner hier."]}
+- {id: "fr.s.tu-devrais-te-faire-soigner", text: "Tu devrais te faire soigner."}
+- {id: "fr.s.je-me-remets-doucement-de-l-operation", text: "Je me remets doucement de l'opération."}
+- {id: "fr.s.le-traitement-dure-deux-semaines", text: "Le traitement dure deux semaines."}
+- {id: "fr.s.il-est-en-convalescence-chez-ses-parents", text: "Il est en convalescence chez ses parents."}
+- {id: "fr.s.apres-le-dejeuner-j-ai-toujours-un-coup-de-barre", text: "Après le déjeuner, j'ai toujours un coup de barre."}
+- {id: "fr.s.je-suis-sur-les-rotules-ce-soir", text: "Je suis sur les rotules ce soir."}
+- {id: "fr.s.je-me-sens-un-peu-patraque", text: "Je me sens un peu patraque."}
+- {id: "fr.s.ma-grand-mere-a-une-sante-de-fer", text: "Ma grand-mère a une santé de fer."}
+- {id: "fr.s.j-ai-le-moral-a-zero-aujourd-hui", text: "J'ai le moral à zéro aujourd'hui."}
+- {id: "fr.s.menage-toi-un-peu-tu-travailles-trop", text: "Ménage-toi un peu, tu travailles trop."}
+- {id: "fr.s.la-mutuelle-rembourse-le-reste", text: "La mutuelle rembourse le reste."}
+- {id: "fr.s.avec-la-securite-sociale-une-partie-est-remboursee", text: "Avec la sécurité sociale, une partie est remboursée."}
+- {id: "fr.s.le-medecin-m-a-mis-en-arret-maladie", text: "Le médecin m'a mis en arrêt maladie."}
+- {id: "fr.s.on-l-a-emmene-aux-urgences", text: "On l'a emmené aux urgences."}
+- {id: "fr.s.le-depistage-est-gratuit-a-partir-de-cinquante-ans", text: "Le dépistage est gratuit à partir de cinquante ans."}
+- {id: "fr.s.la-prevention-coute-moins-cher-que-le-traitement", text: "La prévention coûte moins cher que le traitement."}

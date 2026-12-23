@@ -1,0 +1,43 @@
+id: fr.l47
+ordinal: 47
+stage: 5
+cefr: C1.1
+units:
+  - id: fr.l47.u1
+    grammar: [fr.g.rights-and-courts]
+    lessons:
+      - {id: fr.l47.u1.k1, kind: learn, vocab: [fr.v.porter-plainte, fr.v.la-loi, fr.v.illegal],
+         sentences: [fr.s.j-ai-porte-plainte-au-commissariat, fr.s.nul-n-est-cense-ignorer-la-loi, fr.s.ce-licenciement-est-illegal]}
+      - {id: fr.l47.u1.k2, kind: learn, vocab: [fr.v.l-avocat, fr.v.le-tribunal, fr.v.le-juge],
+         sentences: [fr.s.il-faut-prendre-un-avocat, fr.s.l-affaire-passe-au-tribunal-le-mois-prochain, fr.s.le-juge-a-donne-raison-au-locataire]}
+      - {id: fr.l47.u1.k3, kind: listening}
+      - {id: fr.l47.u1.k4, kind: checkpoint}
+  - id: fr.l47.u2
+    grammar: [fr.g.formal-obligation]
+    lessons:
+      - {id: fr.l47.u2.k1, kind: learn, vocab: [fr.v.etre-tenu-de, fr.v.le-locataire, fr.v.etre-cense],
+         sentences: [fr.s.le-locataire-est-tenu-de-payer-le-loyer, fr.s.on-etait-censes-commencer-a-neuf-heures, fr.s.tu-n-es-pas-cense-le-savoir]}
+      - {id: fr.l47.u2.k2, kind: learn, vocab: [fr.v.se-voir-refuser, fr.v.a-defaut-de, fr.v.la-preuve],
+         sentences: [fr.s.il-s-est-vu-refuser-l-entree, fr.s.a-defaut-de-preuve-il-a-ete-relache, fr.s.avez-vous-une-preuve-d-achat]}
+      - {id: fr.l47.u2.k3, kind: speaking, sentences: [fr.s.l-affaire-passe-au-tribunal-le-mois-prochain, fr.s.le-locataire-est-tenu-de-payer-le-loyer, fr.s.on-etait-censes-commencer-a-neuf-heures, fr.s.a-defaut-de-preuve-il-a-ete-relache]}
+      - {id: fr.l47.u2.k4, kind: checkpoint}
+  - id: fr.l47.u3
+    grammar: [fr.g.contracts]
+    lessons:
+      - {id: fr.l47.u3.k1, kind: learn, vocab: [fr.v.resilier, fr.v.le-preavis, fr.v.la-clause],
+         sentences: [fr.s.je-voudrais-resilier-mon-abonnement, fr.s.le-preavis-est-d-un-mois, fr.s.lisez-bien-chaque-clause-avant-de-signer]}
+      - {id: fr.l47.u3.k2, kind: learn, vocab: [fr.v.la-caution, fr.v.le-proprietaire, fr.v.la-garantie],
+         sentences: [fr.s.le-proprietaire-garde-ma-caution, fr.s.je-n-ai-toujours-pas-recupere-ma-caution, fr.s.l-appareil-est-encore-sous-garantie]}
+      - {id: fr.l47.u3.k3, kind: review}
+      - {id: fr.l47.u3.k4, kind: checkpoint}
+  - id: fr.l47.u4
+    grammar: [fr.g.formal-demands]
+    lessons:
+      - {id: fr.l47.u4.k1, kind: learn, vocab: [fr.v.exiger, fr.v.faire-valoir, fr.v.le-litige],
+         sentences: [fr.s.j-exige-le-remboursement-complet, fr.s.il-faut-faire-valoir-vos-droits, fr.s.le-litige-a-ete-regle-a-l-amiable]}
+      - {id: fr.l47.u4.k2, kind: learn, vocab: [fr.v.conformement-a, fr.v.le-recours, fr.v.a-compter-de],
+         sentences: [fr.s.conformement-au-contrat-la-livraison-est-gratuite, fr.s.vous-disposez-d-un-recours, fr.s.le-nouveau-tarif-s-applique-a-compter-du-premier-mars]}
+      - {id: fr.l47.u4.k3, kind: speaking, sentences: [fr.s.le-nouveau-tarif-s-applique-a-compter-du-premier-mars, fr.s.conformement-au-contrat-la-livraison-est-gratuite, fr.s.lisez-bien-chaque-clause-avant-de-signer, fr.s.je-n-ai-toujours-pas-recupere-ma-caution]}
+      - {id: fr.l47.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

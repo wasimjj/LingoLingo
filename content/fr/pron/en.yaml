@@ -1534,6 +1534,84 @@ entries:
   fr.v.inoubliable: {respelling: ee-noo-blee-YABL}
   fr.v.jadis: {respelling: zha-DEES}
   # end l45
+  # gen l46
+  fr.v.la-douleur: {respelling: la doo-LUHR}
+  fr.v.le-symptome: {respelling: luh samp-TOHM}
+  fr.v.aigu: {respelling: ay-GEW}
+  fr.v.l-ordonnance: {respelling: lor-do-NAHNS}
+  fr.v.soigner: {respelling: swa-NYAY}
+  fr.v.guerir: {respelling: gay-REER}
+  fr.v.se-faire-operer: {respelling: suh fair o-pay-RAY}
+  fr.v.le-genou: {respelling: luh zhuh-NOO}
+  fr.v.vacciner: {respelling: vak-see-NAY}
+  fr.v.se-remettre: {respelling: suh ruh-METR}
+  fr.v.le-traitement: {respelling: luh tret-MAHN}
+  fr.v.la-convalescence: {respelling: la kohn-va-leh-SAHNS}
+  fr.v.le-coup-de-barre: {respelling: luh koo duh BAR}
+  fr.v.etre-sur-les-rotules: {respelling: etr sewr lay ro-TEWL}
+  fr.v.patraque: {respelling: pa-TRAK}
+  fr.v.une-sante-de-fer: {respelling: ewn sahn-TAY duh FAIR}
+  fr.v.le-moral: {respelling: luh mo-RAL}
+  fr.v.se-menager: {respelling: suh may-na-ZHAY}
+  fr.v.la-mutuelle: {respelling: la mew-TWEL}
+  fr.v.la-securite-sociale: {respelling: la say-kew-ree-TAY so-SYAL}
+  fr.v.l-arret-maladie: {respelling: la-reh ma-la-DEE}
+  fr.v.les-urgences: {respelling: lay-zewr-ZHAHNS}
+  fr.v.le-depistage: {respelling: luh day-pees-TAZH}
+  fr.v.la-prevention: {respelling: la pray-vahn-SYOHN}
+  # end l46
+  # gen l47
+  fr.v.porter-plainte: {respelling: por-tay PLANT}
+  fr.v.la-loi: {respelling: la LWA}
+  fr.v.illegal: {respelling: ee-lay-GAL}
+  fr.v.l-avocat: {respelling: la-vo-KA}
+  fr.v.le-tribunal: {respelling: luh tree-bew-NAL}
+  fr.v.le-juge: {respelling: luh ZHEWZH}
+  fr.v.etre-tenu-de: {respelling: etr tuh-NEW duh}
+  fr.v.le-locataire: {respelling: luh lo-ka-TAIR}
+  fr.v.etre-cense: {respelling: etr sahn-SAY}
+  fr.v.se-voir-refuser: {respelling: suh vwar ruh-few-ZAY}
+  fr.v.a-defaut-de: {respelling: a day-FOH duh}
+  fr.v.la-preuve: {respelling: la PRUHV}
+  fr.v.resilier: {respelling: ray-zee-LYAY}
+  fr.v.le-preavis: {respelling: luh pray-a-VEE}
+  fr.v.la-clause: {respelling: la KLOHZ}
+  fr.v.la-caution: {respelling: la koh-SYOHN}
+  fr.v.le-proprietaire: {respelling: luh pro-pree-yay-TAIR}
+  fr.v.la-garantie: {respelling: la ga-rahn-TEE}
+  fr.v.exiger: {respelling: eg-zee-ZHAY}
+  fr.v.faire-valoir: {respelling: fair va-LWAR}
+  fr.v.le-litige: {respelling: luh lee-TEEZH}
+  fr.v.conformement-a: {respelling: kohn-for-may-MAHN a}
+  fr.v.le-recours: {respelling: luh ruh-KOOR}
+  fr.v.a-compter-de: {respelling: a kohn-TAY duh}
+  # end l47
+  # gen l48
+  fr.v.l-etude: {respelling: lay-TEWD}
+  fr.v.mener: {respelling: muh-NAY}
+  fr.v.l-echantillon: {respelling: lay-shahn-tee-YOHN}
+  fr.v.mesurer: {respelling: muh-zew-RAY}
+  fr.v.en-moyenne: {respelling: ahn mwa-YEN}
+  fr.v.le-laboratoire: {respelling: luh la-bo-ra-TWAR}
+  fr.v.a-supposer-que: {respelling: a sew-po-ZAY kuh}
+  fr.v.la-theorie: {respelling: la tay-o-REE}
+  fr.v.en-admettant-que: {respelling: ahn-nad-meh-TAHN kuh}
+  fr.v.pour-peu-que: {respelling: poor PUH kuh}
+  fr.v.fiable: {respelling: FYABL}
+  fr.v.la-marge-d-erreur: {respelling: la MARZH deh-RUHR}
+  fr.v.il-s-avere-que: {respelling: eel sa-VAIR kuh}
+  fr.v.s-averer: {respelling: sa-vay-RAY}
+  fr.v.efficace: {respelling: ay-fee-KAS}
+  fr.v.infirmer: {respelling: an-feer-MAY}
+  fr.v.significatif: {respelling: see-nyee-fee-ka-TEEF}
+  fr.v.la-correlation: {respelling: la ko-ray-la-SYOHN}
+  fr.v.la-decouverte: {respelling: la day-koo-VAIRT}
+  fr.v.la-percee: {respelling: la pair-SAY}
+  fr.v.majeur: {respelling: ma-ZHUHR}
+  fr.v.le-cerveau: {respelling: luh sair-VOH}
+  fr.v.la-cellule: {respelling: la say-LEWL}
+  fr.v.revolutionnaire: {respelling: ray-vo-lew-syo-NAIR}
+  # end l48
 
 sounds:
   - id: nasal-an
