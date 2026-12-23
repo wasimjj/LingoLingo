@@ -1,0 +1,25 @@
+# Level 69: Elegant French. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.sitot", text: "sitôt", pos: "adverb", ipa: "si.to", syllables: ["si", "tôt"], stress: 1, emoji: "⚡", examples: ["fr.s.sitot-dit-sitot-fait"]}
+- {id: "fr.v.desormais", text: "désormais", pos: "adverb", ipa: "de.zɔʁ.mɛ", syllables: ["dé", "sor", "mais"], stress: 2, emoji: "⏩", examples: ["fr.s.desormais-les-reunions-auront-lieu-le-lundi"]}
+- {id: "fr.v.naguere", text: "naguère", pos: "adverb", ipa: "na.ɡɛʁ", syllables: ["na", "guère"], stress: 1, emoji: "🕰️", examples: ["fr.s.ce-village-naguere-si-calme-est-devenu-touristique"]}
+- {id: "fr.v.dorenavant", text: "dorénavant", pos: "adverb", ipa: "dɔ.ʁe.na.vɑ̃", syllables: ["do", "ré", "na", "vant"], stress: 3, emoji: "➡️", examples: ["fr.s.dorenavant-je-ferai-attention"]}
+- {id: "fr.v.repartir", text: "repartir", pos: "verb", ipa: "ʁə.paʁ.tiʁ", syllables: ["re", "par", "tir"], stress: 2, emoji: "🔙", examples: ["fr.s.a-peine-etait-il-arrive-qu-il-fallut-repartir"]}
+- {id: "fr.v.toujours-est-il-que", text: "toujours est-il que", pos: "expression", ipa: "tu.ʒuʁ.ɛ.til.kə", syllables: ["tou", "jours", "est", "il", "que"], stress: 4, emoji: "🤷", examples: ["fr.s.toujours-est-il-que-personne-n-a-rien-vu"]}
+- {id: "fr.v.fut-ce", text: "fût-ce", pos: "expression", ipa: "fys", syllables: ["fût", "ce"], stress: 1, emoji: "🔸", examples: ["fr.s.je-l-aurais-suivi-fut-ce-au-bout-du-monde"]}
+- {id: "fr.v.soutenu", text: "soutenu", pos: "adjective", ipa: "sut.ny", syllables: ["sou", "te", "nu"], stress: 2, emoji: "🎩", feminine: "soutenue", feminine_ipa: "sut.ny", examples: ["fr.s.c-est-du-francais-tres-soutenu"]}
+- {id: "fr.v.la-tournure", text: "la tournure", pos: "noun", gender: "f", ipa: "la.tuʁ.nyʁ", syllables: ["la", "tour", "nure"], stress: 2, emoji: "🔄", examples: ["fr.s.cette-tournure-est-un-peu-vieillie"]}
+- {id: "fr.v.l-elegance", text: "l'élégance", pos: "noun", gender: "f", ipa: "le.le.ɡɑ̃s", syllables: ["l'é", "lé", "gance"], stress: 2, emoji: "🦢", examples: ["fr.s.l-elegance-de-son-style-me-plait"]}
+- {id: "fr.v.recherche", text: "recherché", pos: "adjective", ipa: "ʁə.ʃɛʁ.ʃe", syllables: ["re", "cher", "ché"], stress: 2, emoji: "💠", feminine: "recherchée", feminine_ipa: "ʁə.ʃɛʁ.ʃe", examples: ["fr.s.ce-style-est-recherche-mais-clair"]}
+- {id: "fr.v.le-style", text: "le style", pos: "noun", gender: "m", ipa: "lə.stil", syllables: ["le", "style"], stress: 1, emoji: "🖋️", examples: ["fr.s.ce-style-est-recherche-mais-clair"]}
+- {id: "fr.v.ne-point", text: "ne… point", pos: "adverb", ipa: "nə.pwɛ̃", syllables: ["ne", "point"], stress: 1, emoji: "🚫", examples: ["fr.s.je-ne-sais-point-ce-qu-il-veut"]}
+- {id: "fr.v.nul", text: "nul", pos: "pronoun", ipa: "nyl", syllables: ["nul"], stress: 0, emoji: "∅", feminine: "nulle", feminine_ipa: "nyl", examples: ["fr.s.nul-ne-sait-ce-qui-va-arriver"]}
+- {id: "fr.v.cense", text: "censé", pos: "adjective", ipa: "sɑ̃.se", syllables: ["cen", "sé"], stress: 1, emoji: "📏", examples: ["fr.s.vous-n-etes-pas-cense-le-savoir"]}
+- {id: "fr.v.l-archaisme", text: "l'archaïsme", pos: "noun", gender: "m", ipa: "laʁ.ka.ism", syllables: ["l'ar", "cha", "ïsme"], stress: 2, emoji: "🏺", examples: ["fr.s.point-est-un-archaisme"]}
+- {id: "fr.v.le-registre", text: "le registre", pos: "noun", gender: "m", ipa: "lə.ʁə.ʒistʁ", syllables: ["le", "re", "gistre"], stress: 2, emoji: "🎚️", examples: ["fr.s.adapte-ton-registre-a-la-situation"]}
+- {id: "fr.v.l-ouvrage", text: "l'ouvrage", pos: "noun", gender: "m", ipa: "lu.vʁaʒ", syllables: ["l'ou", "vrage"], stress: 1, emoji: "📕", examples: ["fr.s.cet-ouvrage-est-ecrit-dans-une-langue-soutenue"]}
+- {id: "fr.v.solliciter", text: "solliciter", pos: "verb", ipa: "sɔ.li.si.te", syllables: ["so", "lli", "ci", "ter"], stress: 3, emoji: "🙏", examples: ["fr.s.j-ai-l-honneur-de-solliciter-un-rendez-vous"]}
+- {id: "fr.v.je-vous-prie-de", text: "je vous prie de", pos: "expression", ipa: "ʒə.vu.pʁi.də", syllables: ["je", "vous", "prie", "de"], stress: 3, emoji: "📨", examples: ["fr.s.je-vous-prie-de-bien-vouloir-me-repondre"]}
+- {id: "fr.v.la-requete", text: "la requête", pos: "noun", gender: "f", ipa: "la.ʁə.kɛt", syllables: ["la", "re", "quête"], stress: 2, emoji: "📩", examples: ["fr.s.votre-requete-a-bien-ete-recue"]}
+- {id: "fr.v.dans-l-attente-de", text: "dans l'attente de", pos: "preposition", ipa: "dɑ̃.la.tɑ̃t.də", syllables: ["dans", "l'at", "tente", "de"], stress: 3, emoji: "⏳", examples: ["fr.s.dans-l-attente-de-votre-reponse-je-vous-remercie"]}
+- {id: "fr.v.veuillez-agreer", text: "veuillez agréer", pos: "expression", ipa: "vœ.je.a.ɡʁe.e", syllables: ["veu", "illez", "a", "gré", "er"], stress: 4, emoji: "✉️", examples: ["fr.s.veuillez-agreer-madame-monsieur-l-expression-de-mes-salutations-distinguees"]}
+- {id: "fr.v.distingue", text: "distingué", pos: "adjective", ipa: "dis.tɛ̃.ɡe", syllables: ["dis", "tin", "gué"], stress: 2, emoji: "🎩", feminine: "distinguée", feminine_ipa: "dis.tɛ̃.ɡe", examples: ["fr.s.veuillez-agreer-madame-monsieur-l-expression-de-mes-salutations-distinguees"]}

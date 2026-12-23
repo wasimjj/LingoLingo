@@ -1,0 +1,43 @@
+id: fr.l69
+ordinal: 69
+stage: 7
+cefr: C1.2
+units:
+  - id: fr.l69.u1
+    grammar: [fr.g.a-peine-que]
+    lessons:
+      - {id: fr.l69.u1.k1, kind: learn, vocab: [fr.v.sitot, fr.v.desormais, fr.v.naguere],
+         sentences: [fr.s.sitot-dit-sitot-fait, fr.s.desormais-les-reunions-auront-lieu-le-lundi, fr.s.ce-village-naguere-si-calme-est-devenu-touristique]}
+      - {id: fr.l69.u1.k2, kind: learn, vocab: [fr.v.dorenavant, fr.v.repartir, fr.v.toujours-est-il-que],
+         sentences: [fr.s.a-peine-etait-il-arrive-qu-il-fallut-repartir, fr.s.dorenavant-je-ferai-attention, fr.s.toujours-est-il-que-personne-n-a-rien-vu]}
+      - {id: fr.l69.u1.k3, kind: listening}
+      - {id: fr.l69.u1.k4, kind: checkpoint}
+  - id: fr.l69.u2
+    grammar: [fr.g.imperfect-subjunctive]
+    lessons:
+      - {id: fr.l69.u2.k1, kind: learn, vocab: [fr.v.fut-ce, fr.v.soutenu, fr.v.la-tournure],
+         sentences: [fr.s.je-l-aurais-suivi-fut-ce-au-bout-du-monde, fr.s.c-est-du-francais-tres-soutenu, fr.s.cette-tournure-est-un-peu-vieillie]}
+      - {id: fr.l69.u2.k2, kind: learn, vocab: [fr.v.l-elegance, fr.v.recherche, fr.v.le-style],
+         sentences: [fr.s.il-fallait-qu-il-fut-la, fr.s.ce-style-est-recherche-mais-clair, fr.s.l-elegance-de-son-style-me-plait]}
+      - {id: fr.l69.u2.k3, kind: speaking, sentences: [fr.s.ce-village-naguere-si-calme-est-devenu-touristique, fr.s.a-peine-etait-il-arrive-qu-il-fallut-repartir, fr.s.desormais-les-reunions-auront-lieu-le-lundi, fr.s.je-l-aurais-suivi-fut-ce-au-bout-du-monde]}
+      - {id: fr.l69.u2.k4, kind: checkpoint}
+  - id: fr.l69.u3
+    grammar: [fr.g.literary-negation]
+    lessons:
+      - {id: fr.l69.u3.k1, kind: learn, vocab: [fr.v.ne-point, fr.v.nul, fr.v.cense],
+         sentences: [fr.s.je-ne-sais-point-ce-qu-il-veut, fr.s.nul-ne-sait-ce-qui-va-arriver, fr.s.vous-n-etes-pas-cense-le-savoir]}
+      - {id: fr.l69.u3.k2, kind: learn, vocab: [fr.v.l-archaisme, fr.v.le-registre, fr.v.l-ouvrage],
+         sentences: [fr.s.point-est-un-archaisme, fr.s.adapte-ton-registre-a-la-situation, fr.s.cet-ouvrage-est-ecrit-dans-une-langue-soutenue]}
+      - {id: fr.l69.u3.k3, kind: review}
+      - {id: fr.l69.u3.k4, kind: checkpoint}
+  - id: fr.l69.u4
+    grammar: [fr.g.formal-letter]
+    lessons:
+      - {id: fr.l69.u4.k1, kind: learn, vocab: [fr.v.solliciter, fr.v.je-vous-prie-de, fr.v.la-requete],
+         sentences: [fr.s.j-ai-l-honneur-de-solliciter-un-rendez-vous, fr.s.je-vous-prie-de-bien-vouloir-me-repondre, fr.s.votre-requete-a-bien-ete-recue]}
+      - {id: fr.l69.u4.k2, kind: learn, vocab: [fr.v.dans-l-attente-de, fr.v.veuillez-agreer, fr.v.distingue],
+         sentences: [fr.s.dans-l-attente-de-votre-reponse-je-vous-remercie, fr.s.veuillez-agreer-madame-monsieur-l-expression-de-mes-salutations-distinguees, fr.s.cette-dame-a-l-air-tres-distinguee]}
+      - {id: fr.l69.u4.k3, kind: speaking, sentences: [fr.s.veuillez-agreer-madame-monsieur-l-expression-de-mes-salutations-distinguees, fr.s.dans-l-attente-de-votre-reponse-je-vous-remercie, fr.s.cet-ouvrage-est-ecrit-dans-une-langue-soutenue, fr.s.j-ai-l-honneur-de-solliciter-un-rendez-vous]}
+      - {id: fr.l69.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

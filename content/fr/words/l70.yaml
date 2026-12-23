@@ -1,0 +1,33 @@
+# Level 70: Mastery. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.l-auteur", text: "l'auteur", ipa: "lo.tœʁ", of: "le + auteur", review: "draft_ai"}
+- {id: "fr.w.trois", text: "trois", ipa: "tʁwa", review: "draft_ai"}
+- {id: "fr.w.idees", text: "idées", ipa: "i.de", of: "idée", review: "draft_ai"}
+- {id: "fr.w.lignes", text: "lignes", ipa: "liɲ", of: "ligne", review: "draft_ai"}
+- {id: "fr.w.inoubliable", text: "inoubliable", ipa: "i.nu.bli.jabl", review: "draft_ai"}
+- {id: "fr.w.faisons", text: "faisons", ipa: "fə.zɔ̃", of: "faire", review: "draft_ai"}
+- {id: "fr.w.debat", text: "débat", ipa: "de.ba", review: "draft_ai"}
+- {id: "fr.w.france", text: "France", ipa: "fʁɑ̃s", review: "draft_ai"}
+- {id: "fr.w.ville", text: "ville", ipa: "vil", review: "draft_ai"}
+- {id: "fr.w.samedi", text: "samedi", ipa: "sam.di", review: "draft_ai"}
+- {id: "fr.w.abandonne-2", text: "abandonné", ipa: "a.bɑ̃.dɔ.ne", of: "abandonner", review: "draft_ai"}
+- {id: "fr.w.peux-tu", text: "peux-tu", ipa: "pø.ty", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.phrase", text: "phrase", ipa: "fʁaz", review: "draft_ai"}
+- {id: "fr.w.impressionnant", text: "impressionnant", ipa: "ɛ̃.pʁɛ.sjɔ.nɑ̃", review: "draft_ai"}
+- {id: "fr.w.chemin", text: "chemin", ipa: "ʃə.mɛ̃", review: "draft_ai"}
+- {id: "fr.w.niveau", text: "niveau", ipa: "ni.vo", review: "draft_ai"}
+- {id: "fr.w.remarquable", text: "remarquable", ipa: "ʁə.maʁ.kabl", review: "draft_ai"}
+- {id: "fr.w.maitrises", text: "maîtrises", ipa: "mɛ.tʁiz", of: "maîtriser", review: "draft_ai"}
+- {id: "fr.w.subjonctif", text: "subjonctif", ipa: "syb.ʒɔ̃k.tif", review: "draft_ai"}
+- {id: "fr.w.aisance", text: "aisance", ipa: "ɛ.zɑ̃s", review: "draft_ai"}
+- {id: "fr.w.franchi", text: "franchi", ipa: "fʁɑ̃.ʃi", of: "franchir", review: "draft_ai"}
+- {id: "fr.w.etape", text: "étape", ipa: "e.tap", review: "draft_ai"}
+- {id: "fr.w.lire", text: "lire", ipa: "liʁ", review: "draft_ai"}
+- {id: "fr.w.romans", text: "romans", ipa: "ʁɔ.mɑ̃", of: "roman", review: "draft_ai"}
+- {id: "fr.w.d-efforts", text: "d'efforts", ipa: "de.fɔʁ", of: "de + efforts", review: "draft_ai"}
+- {id: "fr.w.accent", text: "accent", ipa: "ak.sɑ̃", review: "draft_ai"}
+- {id: "fr.w.apprenant", text: "apprenant", ipa: "a.pʁə.nɑ̃", review: "draft_ai"}
+- {id: "fr.w.j-aurai", text: "j'aurai", ipa: "ʒo.ʁe", of: "je + avoir", review: "draft_ai"}
+- {id: "fr.w.lisant", text: "lisant", ipa: "li.zɑ̃", of: "lire", review: "draft_ai"}
+- {id: "fr.w.presse", text: "presse", ipa: "pʁɛs", review: "draft_ai"}
+- {id: "fr.w.livre-2", text: "livre", ipa: "livʁ", review: "draft_ai"}
+- {id: "fr.w.solitude", text: "solitude", ipa: "sɔ.li.tyd", review: "draft_ai"}

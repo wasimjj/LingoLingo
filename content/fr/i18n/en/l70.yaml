@@ -1,0 +1,137 @@
+# English overlay for level 70. Drafted by AI: not yet reviewed.
+fr.l70:
+  title: "Mastery"
+  description: "Summarise, rephrase and look back on how far you have come, then plan what comes next."
+  goals:
+    - {id: g1, review: draft_ai, text: "Summarise a text or a debate in a few sentences"}
+    - {id: g2, review: draft_ai, text: "Rephrase and clarify with c'est-à-dire, à savoir and en d'autres termes"}
+    - {id: g3, review: draft_ai, text: "Talk about your progress and your next goals in French"}
+fr.l70.u1:
+  title: "Summing up"
+  description: "Say the essential in a few words."
+  tip: "Bref = in short (spoken). En un mot = in a word. Synthétiser = to sum up several ideas."
+  goals:
+    - {id: g1, review: draft_ai, text: "Summarise a text"}
+    - {id: g2, review: draft_ai, text: "Sum up a debate"}
+fr.l70.u1.k1: {title: "To sum up"}
+fr.l70.u1.k2: {title: "In a word"}
+fr.l70.u1.k3: {title: "Listen: what's the gist?"}
+fr.l70.u1.k4: {title: "Checkpoint"}
+fr.l70.u2:
+  title: "In other words"
+  description: "Rephrase, clarify and specify."
+  tip: "À savoir = namely. Soit = that is, i.e. (in writing). En d'autres termes = in other words."
+  goals:
+    - {id: g1, review: draft_ai, text: "Rephrase an idea"}
+    - {id: g2, review: draft_ai, text: "Clarify exactly what you mean"}
+fr.l70.u2.k1: {title: "Namely"}
+fr.l70.u2.k2: {title: "Put another way"}
+fr.l70.u2.k3: {title: "Say it another way"}
+fr.l70.u2.k4: {title: "Checkpoint"}
+fr.l70.u3:
+  title: "Looking back"
+  description: "How far you have come."
+  tip: "Le chemin parcouru = the distance covered, how far you have come. Plus… plus = the more… the more."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about your progress"}
+    - {id: g2, review: draft_ai, text: "Describe how your French has changed"}
+fr.l70.u3.k1: {title: "How far you've come"}
+fr.l70.u3.k2: {title: "With ease"}
+fr.l70.u3.k3: {title: "Review"}
+fr.l70.u3.k4: {title: "Checkpoint"}
+fr.l70.u4:
+  title: "What comes next"
+  description: "Keep improving on your own."
+  tip: "Quand j'aurai fini… = When I have finished… (future perfect after quand)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Plan your next steps"}
+    - {id: g2, review: draft_ai, text: "Talk about learning on your own"}
+fr.l70.u4.k1: {title: "A milestone"}
+fr.l70.u4.k2: {title: "On your own"}
+fr.l70.u4.k3: {title: "Your French story"}
+fr.l70.u4.k4: {title: "Checkpoint"}
+
+fr.s.pour-resumer-l-auteur-defend-trois-idees: {tr: "To sum up, the author defends three ideas."}
+fr.s.fais-un-resume-de-dix-lignes: {tr: "Write a ten-line summary."}
+fr.s.bref-tout-le-monde-a-raison: {tr: "In short, everyone is right."}
+fr.s.en-un-mot-c-etait-inoubliable: {tr: "In a word, it was unforgettable."}
+fr.s.faisons-la-synthese-du-debat: {tr: "Let's sum up the debate."}
+fr.s.en-gros-le-livre-parle-de-la-solitude: {tr: "Basically, the book is about loneliness."}
+fr.s.trois-pays-a-savoir-la-france-la-belgique-et-la-suisse: {tr: "Three countries, namely France, Belgium and Switzerland."}
+fr.s.deux-mille-personnes-soit-vingt-pour-cent-de-la-ville: {tr: "Two thousand people, that is twenty per cent of the town."}
+fr.s.je-pars-demain-c-est-a-dire-samedi: {tr: "I'm leaving tomorrow, that is, Saturday."}
+fr.s.en-d-autres-termes-le-projet-est-abandonne: {tr: "In other words, the project has been dropped."}
+fr.s.peux-tu-paraphraser-cette-phrase: {tr: "Can you paraphrase this sentence?"}
+fr.s.son-avis-est-tres-nuance: {tr: "Her opinion is very balanced."}
+fr.s.ton-parcours-est-impressionnant: {tr: "Your journey is impressive."}
+fr.s.quel-chemin-parcouru-depuis-le-premier-niveau: {tr: "How far you've come since the first level!"}
+fr.s.ta-maitrise-du-francais-est-remarquable: {tr: "Your command of French is remarkable."}
+fr.s.tu-maitrises-maintenant-le-subjonctif: {tr: "You've now mastered the subjunctive."}
+fr.s.plus-je-parle-plus-je-gagne-en-aisance: {tr: "The more I speak, the more confident I get."}
+fr.s.la-fluidite-vient-avec-la-pratique: {tr: "Fluency comes with practice."}
+fr.s.tu-as-franchi-une-etape-importante: {tr: "You've reached an important milestone."}
+fr.s.la-prochaine-etape-c-est-de-lire-des-romans: {tr: "The next step is to read novels."}
+fr.s.ce-niveau-est-l-aboutissement-de-beaucoup-d-efforts: {tr: "This level is the culmination of a lot of effort."}
+fr.s.je-veux-perfectionner-mon-accent: {tr: "I want to polish my accent."}
+fr.s.tu-es-desormais-un-apprenant-autonome: {tr: "You are now an independent learner."}
+fr.s.quand-j-aurai-termine-ce-cours-je-vais-poursuivre-en-lisant-la-presse: {tr: "When I've finished this course, I'll carry on by reading the press."}
+fr.g.summarising:
+  title: "Summarising"
+  summary: "Pour résumer, l'auteur défend trois idées. Bref, tout le monde a raison."
+  body: |
+    - **Pour résumer,** … — To sum up, …
+    - **En un mot,** … — In a word, …
+    - **Bref,** … — In short, … (spoken)
+    - **L'auteur soutient que** … — The author argues that…
+    - **faire la synthèse de** — to bring together, to sum up
+fr.v.resumer: {gloss: ["to summarise"]}
+fr.v.le-resume: {gloss: ["the summary"]}
+fr.v.bref: {gloss: ["in short"]}
+fr.v.en-un-mot: {gloss: ["in a word"]}
+fr.v.la-synthese: {gloss: ["the synthesis", "the overview"]}
+fr.v.en-gros: {gloss: ["roughly", "basically"]}
+fr.g.clarifying:
+  title: "Clarifying and rephrasing"
+  summary: "Trois pays, à savoir la France, la Belgique et la Suisse. Soit 20 % de la population."
+  body: |
+    - **c'est-à-dire** — that is (to say)
+    - **à savoir** — namely
+    - **soit** — i.e., that is (with figures): *2 000 personnes, **soit** 20 %*
+    - **en d'autres termes** — in other words
+    - **paraphraser** — to paraphrase
+fr.v.a-savoir: {gloss: ["namely"]}
+fr.v.soit: {gloss: ["that is", "i.e. (with figures)"], note: "pronounced swat here"}
+fr.v.c-est-a-dire: {gloss: ["that is to say"]}
+fr.v.en-d-autres-termes: {gloss: ["in other words"]}
+fr.v.paraphraser: {gloss: ["to paraphrase"]}
+fr.v.nuance: {gloss: ["nuanced", "balanced"]}
+fr.g.looking-back-progress:
+  title: "Looking back"
+  summary: "Plus je parle, plus je suis à l'aise. Quel chemin parcouru !"
+  body: |
+    - **Plus** … **plus** … — The more… the more…
+    - **Moins** … **moins** … — The less… the less…
+    - **Quel chemin parcouru !** — How far you've come!
+    - **la maîtrise** — mastery, command · **maîtriser** — to master
+    - **l'aisance** (f) — ease · **la fluidité** — fluency
+fr.v.le-parcours: {gloss: ["the journey", "the path"]}
+fr.v.parcouru: {gloss: ["covered (distance)"]}
+fr.v.la-maitrise: {gloss: ["mastery", "command"]}
+fr.v.maitriser: {gloss: ["to master"]}
+fr.v.l-aisance: {gloss: ["ease", "confidence"]}
+fr.v.la-fluidite: {gloss: ["fluency", "flow"]}
+fr.g.next-steps:
+  title: "Planning next steps"
+  summary: "Quand j'aurai terminé ce cours, je lirai des romans en français."
+  body: |
+    After **quand / dès que / une fois que** about the future, French uses the **future** (or future perfect):
+    - *Quand j'**aurai terminé** ce cours, je **lirai** des romans.*
+    - **franchir une étape** — to reach a milestone
+    - **perfectionner** — to perfect, to polish
+    - **autonome** — independent, self-directed
+fr.v.franchir: {gloss: ["to cross", "to reach (a milestone)"]}
+fr.v.l-etape: {gloss: ["the stage", "the step"]}
+fr.v.l-aboutissement: {gloss: ["the culmination", "the result"]}
+fr.v.perfectionner: {gloss: ["to perfect", "to polish"]}
+fr.v.autonome: {gloss: ["independent", "self-directed"]}
+fr.v.poursuivre: {gloss: ["to carry on", "to pursue"]}

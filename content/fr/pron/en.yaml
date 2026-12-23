@@ -2132,6 +2132,58 @@ entries:
   fr.v.le-mecene: {respelling: luh may-SEN}
   fr.v.kitsch: {respelling: KEETCH}
   # end l68
+  # gen l69
+  fr.v.sitot: {respelling: see-TOH}
+  fr.v.desormais: {respelling: day-zor-MEH}
+  fr.v.naguere: {respelling: na-GAIR}
+  fr.v.dorenavant: {respelling: do-ray-na-VAHN}
+  fr.v.repartir: {respelling: ruh-par-TEER}
+  fr.v.toujours-est-il-que: {respelling: too-zhoor eh-TEEL kuh}
+  fr.v.fut-ce: {respelling: FEWS}
+  fr.v.soutenu: {respelling: soot-NEW}
+  fr.v.la-tournure: {respelling: la toor-NEWR}
+  fr.v.l-elegance: {respelling: lay-lay-GAHNS}
+  fr.v.recherche: {respelling: ruh-shair-SHAY}
+  fr.v.le-style: {respelling: luh STEEL}
+  fr.v.ne-point: {respelling: nuh PWAN}
+  fr.v.nul: {respelling: NEWL}
+  fr.v.cense: {respelling: sahn-SAY}
+  fr.v.l-archaisme: {respelling: lar-ka-EESM}
+  fr.v.le-registre: {respelling: luh ruh-ZHEESTR}
+  fr.v.l-ouvrage: {respelling: loo-VRAZH}
+  fr.v.solliciter: {respelling: so-lee-see-TAY}
+  fr.v.je-vous-prie-de: {respelling: zhuh voo PREE duh}
+  fr.v.la-requete: {respelling: la ruh-KET}
+  fr.v.dans-l-attente-de: {respelling: dahn la-TAHNT duh}
+  fr.v.veuillez-agreer: {respelling: vuh-YAY a-gray-AY}
+  fr.v.distingue: {respelling: dees-tan-GAY}
+  # end l69
+  # gen l70
+  fr.v.resumer: {respelling: ray-zew-MAY}
+  fr.v.le-resume: {respelling: luh ray-zew-MAY}
+  fr.v.bref: {respelling: BREF}
+  fr.v.en-un-mot: {respelling: ahn-nuhn MOH}
+  fr.v.la-synthese: {respelling: la san-TEZ}
+  fr.v.en-gros: {respelling: ahn GROH}
+  fr.v.a-savoir: {respelling: a sa-VWAR}
+  fr.v.soit: {respelling: SWAT}
+  fr.v.c-est-a-dire: {respelling: seh-ta-DEER}
+  fr.v.en-d-autres-termes: {respelling: ahn DOH-truh TAIRM}
+  fr.v.paraphraser: {respelling: pa-ra-fra-ZAY}
+  fr.v.nuance: {respelling: nwahn-SAY}
+  fr.v.le-parcours: {respelling: luh par-KOOR}
+  fr.v.parcouru: {respelling: par-koo-REW}
+  fr.v.la-maitrise: {respelling: la meh-TREEZ}
+  fr.v.maitriser: {respelling: meh-tree-ZAY}
+  fr.v.l-aisance: {respelling: leh-ZAHNS}
+  fr.v.la-fluidite: {respelling: la flwee-dee-TAY}
+  fr.v.franchir: {respelling: frahn-SHEER}
+  fr.v.l-etape: {respelling: lay-TAP}
+  fr.v.l-aboutissement: {respelling: la-boo-teess-MAHN}
+  fr.v.perfectionner: {respelling: pair-fek-syo-NAY}
+  fr.v.autonome: {respelling: oh-to-NOM}
+  fr.v.poursuivre: {respelling: poor-SWEEVR}
+  # end l70
 
 sounds:
   - id: nasal-an
