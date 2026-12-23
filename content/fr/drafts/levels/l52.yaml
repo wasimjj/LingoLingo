@@ -1,0 +1,179 @@
+# Level 52 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 52
+cefr: C1.1
+stage: 6
+title: Cinema and series
+description: Talk about films and series like a critic, and stress what matters with ce qui… c'est.
+goals:
+  - Stress what you liked with ce qui / ce que… c'est
+  - Talk about directing, filming and dubbing
+  - Give a sharp verdict on a film or series
+units:
+  - title: What I love is…
+    description: Putting the important part at the end with ce qui / ce que… c'est.
+    tip: 'Ce qui me plaît, c''est la musique. Ce que je préfère, c''est la fin. Ce dont j''ai besoin, c''est…'
+    goals: [Stress what you liked most, Use ce qui, ce que and ce dont]
+    grammar:
+      id: fr.g.emphasis-ce-qui-cest
+      title: "Ce qui… c'est / ce que… c'est"
+      summary: Ce qui me plaît, c'est la mise en scène. Ce que je retiens, c'est la fin.
+      body: |
+        | Subject | Object | After de |
+        |---|---|---|
+        | **ce qui** + verb, c'est… | **ce que** + subject + verb, c'est… | **ce dont** + subject + verb, c'est… |
+        | *Ce qui me plaît, c'est…* | *Ce que je retiens, c'est…* | *Ce dont je me souviens, c'est…* |
+
+        With a plural noun, formal French says **ce sont**: *Ce qui me gêne, ce sont les pubs.*
+    lessons:
+      - title: What I like
+        vocab:
+          - [la mise en scène, noun, la.mi.zɑ̃.sɛn, la-mi-zen-scène, "🎬", [the directing, the staging], la mee-zahn SEN, {g: f}]
+          - [le réalisateur, noun, lə.ʁe.a.li.za.tœʁ, le-ré-a-li-sa-teur, "🎥", [the film director], luh ray-a-lee-za-TUHR, {g: m, fem: la réalisatrice, fem_ipa: la.ʁe.a.li.za.tʁis}]
+          - [retenir, verb, ʁə.tə.niʁ, re-te-nir, "🧠", [to remember, to take away], ruh-tuh-NEER, {ex: retiens}]
+        sentences:
+          - ["Ce qui me plaît, c'est la mise en scène.", "What I like is the directing.", []]
+          - ["Ce que je retiens, c'est la fin.", "What stays with me is the ending.", ["What I take away is the ending."]]
+          - ["Le réalisateur a tout filmé en une nuit.", "The director filmed everything in one night.", []]
+      - title: What I remember
+        vocab:
+          - [les longueurs, noun, le.lɔ̃.ɡœʁ, les-lon-gueurs, "🐌", [the slow parts, the overlong passages], lay lohn-GUHR, {g: f}]
+          - [le scénario, noun, lə.se.na.ʁjo, le-scé-na-rio, "📝", [the screenplay, the script], luh say-na-RYOH, {g: m}]
+          - [gêner, verb, ʒɛ.ne, gê-ner, "😬", [to bother], zheh-NAY, {ex: gêne}]
+        sentences:
+          - ["Ce dont je me souviens, c'est la musique.", "What I remember is the music.", []]
+          - ["Ce qui me gêne, ce sont les longueurs.", "What bothers me are the slow parts.", []]
+          - ["Le scénario est très original.", "The screenplay is very original.", []]
+    third: "Listen: what did they like?"
+  - title: On set
+    description: Filming, trailers and special effects.
+    tip: 'Tourner un film = to shoot a film. Le tournage = the shoot. La bande-annonce = the trailer.'
+    goals: [Talk about how a film was made, Describe a trailer]
+    grammar:
+      id: fr.g.filmmaking
+      title: "Making a film"
+      summary: Le film a été tourné en Bretagne. La bande-annonce donne envie.
+      body: |
+        - **tourner** un film — to shoot a film · **le tournage** — the shoot
+        - **la bande-annonce** — the trailer
+        - **les effets spéciaux** — special effects
+        - **le jeu des acteurs** — the acting
+        - **donner envie** — to make you want to (see it)
+    lessons:
+      - title: The shoot
+        vocab:
+          - [tourner, verb, tuʁ.ne, tour-ner, "📹", [to shoot (a film), to turn], toor-NAY, {ex: tourné}]
+          - [le tournage, noun, lə.tuʁ.naʒ, le-tour-nage, "🎞️", [the shoot, the filming], luh toor-NAZH, {g: m}]
+          - [les effets spéciaux, noun, le.ze.fɛ.spe.sjo, les-ze-ffets-spé-ciaux, "✨", [special effects], lay-zeh-FEH spay-SYOH, {g: m}]
+        sentences:
+          - ["Le film a été tourné en Bretagne.", "The film was shot in Brittany.", []]
+          - ["Le tournage a duré six mois.", "The shoot lasted six months.", []]
+          - ["Les effets spéciaux sont impressionnants.", "The special effects are impressive.", []]
+      - title: The trailer
+        vocab:
+          - [la bande-annonce, noun, la.bɑ̃d.a.nɔ̃s, la-ban-da-nnonce, "📺", [the trailer], la bahn-da-NOHNS, {g: f}]
+          - [le jeu, noun, lə.ʒø, le-jeu, "🎭", [the acting, the game], luh ZHUH, {g: m, pl: les jeux}]
+          - [donner envie, expression, dɔ.ne.ɑ̃.vi, do-nner-en-vie, "😍", [to make you want to], do-nay ahn-VEE, {ex: donne envie}]
+        sentences:
+          - ["La bande-annonce donne envie.", "The trailer really makes you want to see it.", []]
+          - ["Le jeu des acteurs est juste.", "The acting is spot on.", []]
+          - ["Ça ne me donne pas envie.", "It doesn't make me want to.", ["It doesn't appeal to me."]]
+    third: Describe a film
+  - title: Original version
+    description: Subtitles, dubbing, episodes and seasons.
+    tip: 'En VO (version originale) = in the original language. Sous-titré = subtitled. Doublé = dubbed.'
+    goals: [Say how you prefer to watch, Talk about episodes and seasons]
+    grammar:
+      id: fr.g.watching
+      title: "Watching films and series"
+      summary: Je préfère voir les films en VO sous-titrée. La deuxième saison est sortie.
+      body: |
+        - **en VO / en version originale** — in the original language
+        - **sous-titré(e)** — subtitled · **doublé(e)** — dubbed
+        - **l'épisode** (m) · **la saison** (f)
+        - **regarder en boucle** — to watch on repeat
+        - **enchaîner les épisodes** — to binge-watch
+    lessons:
+      - title: Subtitled
+        vocab:
+          - [la version originale, noun, la.vɛʁ.sjɔ̃.ɔ.ʁi.ʒi.nal, la-ver-sion-o-ri-gi-nale, "🌐", [the original version], la vair-SYOHN o-ree-zhee-NAL, {g: f}]
+          - [sous-titré, adjective, su.ti.tʁe, sous-ti-tré, "💬", [subtitled], soo-tee-TRAY, {fem: sous-titrée, fem_ipa: su.ti.tʁe}]
+          - [doublé, adjective, du.ble, dou-blé, "🎙️", [dubbed], doo-BLAY, {fem: doublée, fem_ipa: du.ble}]
+        sentences:
+          - ["Je préfère voir les films en version originale.", "I prefer to watch films in the original version.", []]
+          - ["Il est sous-titré en français ?", "Is it subtitled in French?", []]
+          - ["Le film est doublé en anglais.", "The film is dubbed in English.", []]
+      - title: Season two
+        vocab:
+          - [l'épisode, noun, le.pi.zɔd, l'é-pi-sode, "▶️", [the episode], lay-pee-ZOD, {g: m}]
+          - [la saison, noun, la.sɛ.zɔ̃, la-sai-son, "🗓️", [the season], la seh-ZOHN, {g: f}]
+          - [enchaîner, verb, ɑ̃.ʃɛ.ne, en-chaî-ner, "⛓️", [to do one after another], ahn-sheh-NAY, {ex: enchaîné}]
+        sentences:
+          - ["La deuxième saison est sortie hier.", "The second season came out yesterday.", []]
+          - ["Hier soir, j'ai enchaîné cinq épisodes.", "Last night I watched five episodes in a row.", ["Last night I binge-watched five episodes."]]
+          - ["Ne me dis pas comment finit l'épisode !", "Don't tell me how the episode ends!", []]
+    third: Review
+  - title: The verdict
+    description: Giving a strong opinion on a film.
+    tip: 'Un navet = a flop, a terrible film (literally "a turnip"). Bluffant = amazing. Culte = cult.'
+    goals: [Give a strong verdict, Talk about success and failure]
+    grammar:
+      id: fr.g.film-verdict
+      title: "Verdicts"
+      summary: C'est un navet. La fin est à couper le souffle.
+      body: |
+        | Great | Bad |
+        |---|---|
+        | **bluffant(e)** — amazing | **un navet** — a terrible film |
+        | **à couper le souffle** — breathtaking | **raté(e)** — a failure |
+        | **un film culte** — a cult film | **un échec** — a flop |
+
+        **cartonner** (familiar) = to be a huge hit: *Le film cartonne au box-office.*
+    lessons:
+      - title: Breathtaking
+        vocab:
+          - [bluffant, adjective, blœ.fɑ̃, blu-ffant, "🤯", [amazing, mind-blowing], bluh-FAHN, {fem: bluffante, fem_ipa: blœ.fɑ̃t}]
+          - [à couper le souffle, expression, a.ku.pe.lə.sufl, à-cou-per-le-souffle, "😮", [breathtaking], a koo-pay luh SOOFL]
+          - [culte, adjective, kylt, culte, "🕯️", [cult], KEWLT]
+        sentences:
+          - ["Le résultat est bluffant.", "The result is amazing.", []]
+          - ["La fin est à couper le souffle.", "The ending is breathtaking.", []]
+          - ["C'est devenu un film culte.", "It has become a cult film.", []]
+      - title: A flop
+        vocab:
+          - [le navet, noun, lə.na.vɛ, le-na-vet, "🥔", [the terrible film, the turnip], luh na-VEH, {g: m}]
+          - [l'échec, noun, le.ʃɛk, l'é-chec, "📉", [the failure, the flop], lay-SHEK, {g: m}]
+          - [cartonner, verb, kaʁ.tɔ.ne, car-to-nner, "🚀", [to be a huge hit (familiar)], kar-to-NAY, {ex: cartonne}]
+        sentences:
+          - ["Franchement, c'est un navet.", "Honestly, it's a terrible film.", []]
+          - ["Le film a été un échec commercial.", "The film was a commercial flop.", []]
+          - ["Cette série cartonne en ce moment.", "This series is a huge hit right now.", []]
+    third: Give your verdict
+glossary:
+  - [scène, sɛn, "", [scene, stage]]
+  - [retiens, ʁə.tjɛ̃, retenir, [remember, take away]]
+  - [fin, fɛ̃, "", [end]]
+  - [filmé, fil.me, filmer, [filmed]]
+  - [longueurs, lɔ̃.ɡœʁ, longueur, [slow parts, lengths]]
+  - [original, ɔ.ʁi.ʒi.nal, "", [original]]
+  - [tourné, tuʁ.ne, tourner, [shot, filmed]]
+  - [Bretagne, bʁə.taɲ, "", [Brittany]]
+  - [effets, e.fɛ, effet, [effects]]
+  - [spéciaux, spe.sjo, spécial, [special]]
+  - [impressionnants, ɛ̃.pʁɛ.sjɔ.nɑ̃, impressionnant, [impressive]]
+  - [annonce, a.nɔ̃s, "", [announcement]]
+  - [envie, ɑ̃.vi, "", [desire], "donner envie = to make you want to"]
+  - [acteurs, ak.tœʁ, acteur, [actors]]
+  - [version, vɛʁ.sjɔ̃, "", [version]]
+  - [originale, ɔ.ʁi.ʒi.nal, original, [original]]
+  - [titré, ti.tʁe, titrer, [titled]]
+  - [doublés, du.ble, doublé, [dubbed]]
+  - [sortie, sɔʁ.ti, sortir, [come out, released]]
+  - [enchaîné, ɑ̃.ʃɛ.ne, enchaîner, [watched one after another]]
+  - [épisodes, e.pi.zɔd, épisode, [episodes]]
+  - [images, i.maʒ, image, [images, pictures]]
+  - [bluffantes, blœ.fɑ̃t, bluffant, [amazing]]
+  - [couper, ku.pe, "", [to cut]]
+  - [souffle, sufl, "", [breath]]
+  - [franchement, fʁɑ̃ʃ.mɑ̃, "", [honestly, frankly]]
+  - [commercial, kɔ.mɛʁ.sjal, "", [commercial]]
+  - [cartonne, kaʁ.tɔn, cartonner, [is a huge hit]]

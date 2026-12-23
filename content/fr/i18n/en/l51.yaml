@@ -1,0 +1,143 @@
+# English overlay for level 51. Drafted by AI: not yet reviewed.
+fr.l51:
+  title: "Books and stories"
+  description: "Read French literature, recognise the passé simple and talk about a book you loved."
+  goals:
+    - {id: g1, review: draft_ai, text: "Recognise the passé simple in written stories"}
+    - {id: g2, review: draft_ai, text: "Talk about characters, plot and style"}
+    - {id: g3, review: draft_ai, text: "Recommend a book and quote from it"}
+fr.l51.u1:
+  title: "Once upon a time"
+  description: "The passé simple is the past tense of written stories. You need to recognise it, not speak it."
+  tip: "Il fut = il a été. Elle eut = elle a eu. Ils partirent = ils sont partis. Recognise, don't use in speech."
+  goals:
+    - {id: g1, review: draft_ai, text: "Recognise the passé simple"}
+    - {id: g2, review: draft_ai, text: "Understand a short written story"}
+fr.l51.u1.k1: {title: "A tale"}
+fr.l51.u1.k2: {title: "She opened the door"}
+fr.l51.u1.k3: {title: "Listen: what happened in the story?"}
+fr.l51.u1.k4: {title: "Checkpoint"}
+fr.l51.u2:
+  title: "Characters and plot"
+  description: "Talking about a story."
+  tip: "L'intrigue = the plot. Le dénouement = the ending. Le narrateur = the narrator."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe the characters and the plot"}
+    - {id: g2, review: draft_ai, text: "Talk about the ending without spoiling it"}
+fr.l51.u2.k1: {title: "The plot"}
+fr.l51.u2.k2: {title: "The ending"}
+fr.l51.u2.k3: {title: "Tell the story"}
+fr.l51.u2.k4: {title: "Checkpoint"}
+fr.l51.u3:
+  title: "The author's style"
+  description: "Talking about writing and style."
+  tip: "L'écrivain / l'écrivaine = the writer. Une plume = a pen, also a writing style."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe a writer's style"}
+    - {id: g2, review: draft_ai, text: "Talk about the themes of a book"}
+fr.l51.u3.k1: {title: "A fine pen"}
+fr.l51.u3.k2: {title: "The themes"}
+fr.l51.u3.k3: {title: "Review"}
+fr.l51.u3.k4: {title: "Checkpoint"}
+fr.l51.u4:
+  title: "A book I loved"
+  description: "Recommending and quoting."
+  tip: "Dévorer un livre = to devour a book. Je te le conseille vivement = I highly recommend it."
+  goals:
+    - {id: g1, review: draft_ai, text: "Recommend a book"}
+    - {id: g2, review: draft_ai, text: "Quote a passage"}
+fr.l51.u4.k1: {title: "I devoured it"}
+fr.l51.u4.k2: {title: "As the author says"}
+fr.l51.u4.k3: {title: "Recommend a book"}
+fr.l51.u4.k4: {title: "Checkpoint"}
+
+fr.s.il-etait-une-fois-un-roi-qui-eut-trois-filles: {tr: "Once upon a time there was a king who had three daughters."}
+fr.s.ce-conte-est-connu-dans-le-monde-entier: {tr: "This tale is known all over the world."}
+fr.s.le-roi-fut-tres-surpris: {tr: "The king was very surprised."}
+fr.s.elle-ouvrit-la-porte-et-entra: {tr: "She opened the door and went in."}
+fr.s.enfin-s-ecria-t-il: {tr: "\"At last!\" he exclaimed."}
+fr.s.ils-partirent-le-lendemain-matin: {tr: "They left the next morning."}
+fr.s.l-intrigue-se-deroule-a-paris-en-mille-neuf-cent: {tr: "The plot takes place in Paris in 1900."}
+fr.s.le-personnage-principal-est-tres-attachant: {tr: "The main character is very endearing."}
+fr.s.je-n-ai-pas-compris-l-intrigue: {tr: "I didn't understand the plot."}
+fr.s.je-ne-te-dis-rien-sur-le-denouement: {tr: "I won't tell you anything about the ending."}
+fr.s.le-narrateur-est-un-enfant: {tr: "The narrator is a child."}
+fr.s.c-est-un-recit-captivant: {tr: "It's a gripping story."}
+fr.s.cette-ecrivaine-a-une-plume-tres-fine: {tr: "This writer has a very fine style.", alt: ["This writer writes beautifully."]}
+fr.s.son-style-est-sobre-et-precis: {tr: "Her style is plain and precise.", alt: ["His style is understated and precise."]}
+fr.s.c-est-le-premier-livre-de-cet-ecrivain: {tr: "It's this writer's first book."}
+fr.s.le-roman-aborde-le-theme-de-l-exil: {tr: "The novel deals with the theme of exile."}
+fr.s.j-ai-lu-ce-livre-d-une-traite: {tr: "I read this book in one go."}
+fr.s.quel-est-le-theme-principal: {tr: "What is the main theme?"}
+fr.s.j-ai-devore-ce-roman-en-deux-jours: {tr: "I devoured this novel in two days."}
+fr.s.je-te-le-conseille-vivement: {tr: "I highly recommend it.", alt: ["I strongly recommend it to you."]}
+fr.s.j-aime-feuilleter-les-livres-en-librairie: {tr: "I like leafing through books in bookshops."}
+fr.s.cette-citation-est-de-victor-hugo: {tr: "This quotation is by Victor Hugo."}
+fr.s.je-peux-te-citer-un-passage: {tr: "Can I quote you a passage?"}
+fr.s.ce-passage-m-a-beaucoup-touche: {tr: "This passage moved me a lot."}
+fr.g.passe-simple:
+  title: "The passé simple (recognise it)"
+  summary: "Il était une fois un roi qui eut trois filles. Elle ouvrit la porte et entra."
+  body: |
+    The **passé simple** = the past of written stories, tales and history books. In speech, use the passé composé.
+
+    | Passé simple | Passé composé |
+    |---|---|
+    | *il **parla*** | *il a parlé* |
+    | *elle **ouvrit*** | *elle a ouvert* |
+    | *il **fut*** | *il a été* |
+    | *ils **eurent*** | *ils ont eu* |
+    | *elle **vint*** | *elle est venue* |
+
+    Endings: **-a / -èrent** (-er verbs), **-it / -irent**, **-ut / -urent**.
+fr.v.il-etait-une-fois: {gloss: ["once upon a time"]}
+fr.v.le-conte: {gloss: ["the tale", "the story"]}
+fr.v.le-roi: {gloss: ["the king"]}
+fr.v.la-porte: {gloss: ["the door"]}
+fr.v.s-ecrier: {gloss: ["to exclaim", "to cry out"]}
+fr.v.entrer: {gloss: ["to come in", "to enter"]}
+fr.g.talking-about-stories:
+  title: "Talking about a story"
+  summary: "L'intrigue se déroule à Paris en 1900. Le personnage principal est attachant."
+  body: |
+    - **l'intrigue** (f) — the plot · **se dérouler** — to take place
+    - **le personnage principal** — the main character
+    - **le narrateur / la narratrice** — the narrator
+    - **le dénouement** — the ending, the resolution
+    - **attachant(e)** — endearing · **captivant(e)** — gripping
+fr.v.l-intrigue: {gloss: ["the plot"]}
+fr.v.se-derouler: {gloss: ["to take place", "to unfold"]}
+fr.v.le-personnage: {gloss: ["the character"]}
+fr.v.le-denouement: {gloss: ["the ending", "the resolution"]}
+fr.v.le-narrateur: {gloss: ["the narrator"]}
+fr.v.captivant: {gloss: ["gripping", "captivating"]}
+fr.g.style:
+  title: "Talking about style"
+  summary: "Elle a une plume très fine. Le roman aborde le thème de l'exil."
+  body: |
+    - **l'écrivain(e)** — the writer
+    - **avoir une belle plume** — to write beautifully
+    - **aborder un thème** — to deal with a theme
+    - **le style** est sobre / lyrique / dense — the style is plain / lyrical / dense
+    - **se lire d'une traite** — to be read in one go
+fr.v.l-ecrivain: {gloss: ["the writer"]}
+fr.v.la-plume: {gloss: ["the pen", "the feather", "the writing style"]}
+fr.v.sobre: {gloss: ["plain", "understated", "sober"]}
+fr.v.aborder: {gloss: ["to deal with", "to tackle"]}
+fr.v.le-theme: {gloss: ["the theme", "the subject"]}
+fr.v.d-une-traite: {gloss: ["in one go"]}
+fr.g.recommending-books:
+  title: "Recommending a book"
+  summary: "J'ai dévoré ce roman. Comme le dit l'auteur, « … »"
+  body: |
+    - **dévorer** un livre — to devour a book
+    - **Je te le conseille vivement.** — I highly recommend it.
+    - **Comme le dit l'auteur**, « … » — As the author says, "…"
+    - **la citation** — the quotation · **citer** — to quote
+    - **un passage** — a passage · **feuilleter** — to leaf through
+fr.v.devorer: {gloss: ["to devour"]}
+fr.v.vivement: {gloss: ["highly", "warmly", "keenly"]}
+fr.v.feuilleter: {gloss: ["to leaf through"]}
+fr.v.la-citation: {gloss: ["the quotation"]}
+fr.v.citer: {gloss: ["to quote"]}
+fr.v.le-passage: {gloss: ["the passage", "the extract"]}

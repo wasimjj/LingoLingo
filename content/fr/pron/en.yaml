@@ -1664,6 +1664,58 @@ entries:
   fr.v.chaleureux: {respelling: sha-luh-RUH}
   fr.v.se-sentir-chez-soi: {respelling: suh sahn-teer shay SWA}
   # end l50
+  # gen l51
+  fr.v.il-etait-une-fois: {respelling: eel ay-teh ewn FWA}
+  fr.v.le-conte: {respelling: luh KOHNT}
+  fr.v.le-roi: {respelling: luh RWA}
+  fr.v.la-porte: {respelling: la PORT}
+  fr.v.s-ecrier: {respelling: say-kree-YAY}
+  fr.v.entrer: {respelling: ahn-TRAY}
+  fr.v.l-intrigue: {respelling: lan-TREEG}
+  fr.v.se-derouler: {respelling: suh day-roo-LAY}
+  fr.v.le-personnage: {respelling: luh pair-so-NAZH}
+  fr.v.le-denouement: {respelling: luh day-noo-MAHN}
+  fr.v.le-narrateur: {respelling: luh na-ra-TUHR}
+  fr.v.captivant: {respelling: kap-tee-VAHN}
+  fr.v.l-ecrivain: {respelling: lay-kree-VAN}
+  fr.v.la-plume: {respelling: la PLEWM}
+  fr.v.sobre: {respelling: SOBR}
+  fr.v.aborder: {respelling: a-bor-DAY}
+  fr.v.le-theme: {respelling: luh TEM}
+  fr.v.d-une-traite: {respelling: dewn TRET}
+  fr.v.devorer: {respelling: day-vo-RAY}
+  fr.v.vivement: {respelling: veev-MAHN}
+  fr.v.feuilleter: {respelling: fuhy-TAY}
+  fr.v.la-citation: {respelling: la see-ta-SYOHN}
+  fr.v.citer: {respelling: see-TAY}
+  fr.v.le-passage: {respelling: luh pa-SAZH}
+  # end l51
+  # gen l52
+  fr.v.la-mise-en-scene: {respelling: la mee-zahn SEN}
+  fr.v.le-realisateur: {respelling: luh ray-a-lee-za-TUHR}
+  fr.v.retenir: {respelling: ruh-tuh-NEER}
+  fr.v.les-longueurs: {respelling: lay lohn-GUHR}
+  fr.v.le-scenario: {respelling: luh say-na-RYOH}
+  fr.v.gener: {respelling: zheh-NAY}
+  fr.v.tourner: {respelling: toor-NAY}
+  fr.v.le-tournage: {respelling: luh toor-NAZH}
+  fr.v.les-effets-speciaux: {respelling: lay-zeh-FEH spay-SYOH}
+  fr.v.la-bande-annonce: {respelling: la bahn-da-NOHNS}
+  fr.v.le-jeu: {respelling: luh ZHUH}
+  fr.v.donner-envie: {respelling: do-nay ahn-VEE}
+  fr.v.la-version-originale: {respelling: la vair-SYOHN o-ree-zhee-NAL}
+  fr.v.sous-titre: {respelling: soo-tee-TRAY}
+  fr.v.double: {respelling: doo-BLAY}
+  fr.v.l-episode: {respelling: lay-pee-ZOD}
+  fr.v.la-saison: {respelling: la seh-ZOHN}
+  fr.v.enchainer: {respelling: ahn-sheh-NAY}
+  fr.v.bluffant: {respelling: bluh-FAHN}
+  fr.v.a-couper-le-souffle: {respelling: a koo-pay luh SOOFL}
+  fr.v.culte: {respelling: KEWLT}
+  fr.v.le-navet: {respelling: luh na-VEH}
+  fr.v.l-echec: {respelling: lay-SHEK}
+  fr.v.cartonner: {respelling: kar-to-NAY}
+  # end l52
 
 sounds:
   - id: nasal-an

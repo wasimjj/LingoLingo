@@ -1,0 +1,43 @@
+id: fr.l52
+ordinal: 52
+stage: 6
+cefr: C1.1
+units:
+  - id: fr.l52.u1
+    grammar: [fr.g.emphasis-ce-qui-cest]
+    lessons:
+      - {id: fr.l52.u1.k1, kind: learn, vocab: [fr.v.la-mise-en-scene, fr.v.le-realisateur, fr.v.retenir],
+         sentences: [fr.s.ce-qui-me-plait-c-est-la-mise-en-scene, fr.s.ce-que-je-retiens-c-est-la-fin, fr.s.le-realisateur-a-tout-filme-en-une-nuit]}
+      - {id: fr.l52.u1.k2, kind: learn, vocab: [fr.v.les-longueurs, fr.v.le-scenario, fr.v.gener],
+         sentences: [fr.s.ce-dont-je-me-souviens-c-est-la-musique, fr.s.ce-qui-me-gene-ce-sont-les-longueurs, fr.s.le-scenario-est-tres-original]}
+      - {id: fr.l52.u1.k3, kind: listening}
+      - {id: fr.l52.u1.k4, kind: checkpoint}
+  - id: fr.l52.u2
+    grammar: [fr.g.filmmaking]
+    lessons:
+      - {id: fr.l52.u2.k1, kind: learn, vocab: [fr.v.tourner, fr.v.le-tournage, fr.v.les-effets-speciaux],
+         sentences: [fr.s.le-film-a-ete-tourne-en-bretagne, fr.s.le-tournage-a-dure-six-mois, fr.s.les-effets-speciaux-sont-impressionnants]}
+      - {id: fr.l52.u2.k2, kind: learn, vocab: [fr.v.la-bande-annonce, fr.v.le-jeu, fr.v.donner-envie],
+         sentences: [fr.s.la-bande-annonce-donne-envie, fr.s.le-jeu-des-acteurs-est-juste, fr.s.ca-ne-me-donne-pas-envie]}
+      - {id: fr.l52.u2.k3, kind: speaking, sentences: [fr.s.ce-dont-je-me-souviens-c-est-la-musique, fr.s.les-effets-speciaux-sont-impressionnants, fr.s.ce-qui-me-plait-c-est-la-mise-en-scene, fr.s.le-realisateur-a-tout-filme-en-une-nuit]}
+      - {id: fr.l52.u2.k4, kind: checkpoint}
+  - id: fr.l52.u3
+    grammar: [fr.g.watching]
+    lessons:
+      - {id: fr.l52.u3.k1, kind: learn, vocab: [fr.v.la-version-originale, fr.v.sous-titre, fr.v.double],
+         sentences: [fr.s.je-prefere-voir-les-films-en-version-originale, fr.s.il-est-sous-titre-en-francais, fr.s.le-film-est-double-en-anglais]}
+      - {id: fr.l52.u3.k2, kind: learn, vocab: [fr.v.l-episode, fr.v.la-saison, fr.v.enchainer],
+         sentences: [fr.s.la-deuxieme-saison-est-sortie-hier, fr.s.hier-soir-j-ai-enchaine-cinq-episodes, fr.s.ne-me-dis-pas-comment-finit-l-episode]}
+      - {id: fr.l52.u3.k3, kind: review}
+      - {id: fr.l52.u3.k4, kind: checkpoint}
+  - id: fr.l52.u4
+    grammar: [fr.g.film-verdict]
+    lessons:
+      - {id: fr.l52.u4.k1, kind: learn, vocab: [fr.v.bluffant, fr.v.a-couper-le-souffle, fr.v.culte],
+         sentences: [fr.s.le-resultat-est-bluffant, fr.s.la-fin-est-a-couper-le-souffle, fr.s.c-est-devenu-un-film-culte]}
+      - {id: fr.l52.u4.k2, kind: learn, vocab: [fr.v.le-navet, fr.v.l-echec, fr.v.cartonner],
+         sentences: [fr.s.franchement-c-est-un-navet, fr.s.le-film-a-ete-un-echec-commercial, fr.s.cette-serie-cartonne-en-ce-moment]}
+      - {id: fr.l52.u4.k3, kind: speaking, sentences: [fr.s.je-prefere-voir-les-films-en-version-originale, fr.s.hier-soir-j-ai-enchaine-cinq-episodes, fr.s.ne-me-dis-pas-comment-finit-l-episode, fr.s.la-deuxieme-saison-est-sortie-hier]}
+      - {id: fr.l52.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

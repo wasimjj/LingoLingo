@@ -1,0 +1,25 @@
+# Level 51: Books and stories. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.il-etait-une-fois", text: "il était une fois", pos: "expression", ipa: "il.e.tɛ.yn.fwa", syllables: ["il", "é", "tait", "u", "ne", "fois"], stress: 5, emoji: "🏰", examples: ["fr.s.il-etait-une-fois-un-roi-qui-eut-trois-filles"]}
+- {id: "fr.v.le-conte", text: "le conte", pos: "noun", gender: "m", ipa: "lə.kɔ̃t", syllables: ["le", "conte"], stress: 1, emoji: "📖", examples: ["fr.s.ce-conte-est-connu-dans-le-monde-entier"]}
+- {id: "fr.v.le-roi", text: "le roi", pos: "noun", gender: "m", ipa: "lə.ʁwa", syllables: ["le", "roi"], stress: 1, emoji: "🤴", examples: ["fr.s.il-etait-une-fois-un-roi-qui-eut-trois-filles"]}
+- {id: "fr.v.la-porte", text: "la porte", pos: "noun", gender: "f", ipa: "la.pɔʁt", syllables: ["la", "porte"], stress: 1, emoji: "🚪", examples: ["fr.s.elle-ouvrit-la-porte-et-entra"]}
+- {id: "fr.v.s-ecrier", text: "s'écrier", pos: "verb", ipa: "se.kʁi.je", syllables: ["s'é", "cri", "er"], stress: 2, emoji: "📢", examples: ["fr.s.enfin-s-ecria-t-il"]}
+- {id: "fr.v.entrer", text: "entrer", pos: "verb", ipa: "ɑ̃.tʁe", syllables: ["en", "trer"], stress: 1, emoji: "🚶", examples: ["fr.s.elle-ouvrit-la-porte-et-entra"]}
+- {id: "fr.v.l-intrigue", text: "l'intrigue", pos: "noun", gender: "f", ipa: "lɛ̃.tʁiɡ", syllables: ["l'in", "trigue"], stress: 1, emoji: "🕸️", examples: ["fr.s.l-intrigue-se-deroule-a-paris-en-mille-neuf-cent"]}
+- {id: "fr.v.se-derouler", text: "se dérouler", pos: "verb", ipa: "sə.de.ʁu.le", syllables: ["se", "dé", "rou", "ler"], stress: 3, emoji: "🎞️", examples: ["fr.s.l-intrigue-se-deroule-a-paris-en-mille-neuf-cent"]}
+- {id: "fr.v.le-personnage", text: "le personnage", pos: "noun", gender: "m", ipa: "lə.pɛʁ.sɔ.naʒ", syllables: ["le", "per", "so", "nnage"], stress: 3, emoji: "🧝", examples: ["fr.s.le-personnage-principal-est-tres-attachant"]}
+- {id: "fr.v.le-denouement", text: "le dénouement", pos: "noun", gender: "m", ipa: "lə.de.nu.mɑ̃", syllables: ["le", "dé", "noue", "ment"], stress: 3, emoji: "🎀", examples: ["fr.s.je-ne-te-dis-rien-sur-le-denouement"]}
+- {id: "fr.v.le-narrateur", text: "le narrateur", pos: "noun", gender: "m", ipa: "lə.na.ʁa.tœʁ", syllables: ["le", "na", "rra", "teur"], stress: 3, emoji: "🗣️", feminine: "la narratrice", feminine_ipa: "la.na.ʁa.tʁis", examples: ["fr.s.le-narrateur-est-un-enfant"]}
+- {id: "fr.v.captivant", text: "captivant", pos: "adjective", ipa: "kap.ti.vɑ̃", syllables: ["cap", "ti", "vant"], stress: 2, emoji: "🧲", feminine: "captivante", feminine_ipa: "kap.ti.vɑ̃t", examples: ["fr.s.c-est-un-recit-captivant"]}
+- {id: "fr.v.l-ecrivain", text: "l'écrivain", pos: "noun", gender: "m", ipa: "le.kʁi.vɛ̃", syllables: ["l'é", "cri", "vain"], stress: 2, emoji: "✍️", feminine: "l'écrivaine", feminine_ipa: "le.kʁi.vɛn", examples: ["fr.s.cette-ecrivaine-a-une-plume-tres-fine"]}
+- {id: "fr.v.la-plume", text: "la plume", pos: "noun", gender: "f", ipa: "la.plym", syllables: ["la", "plume"], stress: 1, emoji: "🪶", examples: ["fr.s.cette-ecrivaine-a-une-plume-tres-fine"]}
+- {id: "fr.v.sobre", text: "sobre", pos: "adjective", ipa: "sɔbʁ", syllables: ["so", "bre"], stress: 1, emoji: "⬜", examples: ["fr.s.son-style-est-sobre-et-precis"]}
+- {id: "fr.v.aborder", text: "aborder", pos: "verb", ipa: "a.bɔʁ.de", syllables: ["a", "bor", "der"], stress: 2, emoji: "🛶", examples: ["fr.s.le-roman-aborde-le-theme-de-l-exil"]}
+- {id: "fr.v.le-theme", text: "le thème", pos: "noun", gender: "m", ipa: "lə.tɛm", syllables: ["le", "thème"], stress: 1, emoji: "🎯", examples: ["fr.s.le-roman-aborde-le-theme-de-l-exil"]}
+- {id: "fr.v.d-une-traite", text: "d'une traite", pos: "adverb", ipa: "dyn.tʁɛt", syllables: ["d'u", "ne", "traite"], stress: 2, emoji: "📚", examples: ["fr.s.j-ai-lu-ce-livre-d-une-traite"]}
+- {id: "fr.v.devorer", text: "dévorer", pos: "verb", ipa: "de.vɔ.ʁe", syllables: ["dé", "vo", "rer"], stress: 2, emoji: "🍽️", examples: ["fr.s.j-ai-devore-ce-roman-en-deux-jours"]}
+- {id: "fr.v.vivement", text: "vivement", pos: "adverb", ipa: "viv.mɑ̃", syllables: ["vi", "ve", "ment"], stress: 2, emoji: "🔥", examples: ["fr.s.je-te-le-conseille-vivement"]}
+- {id: "fr.v.feuilleter", text: "feuilleter", pos: "verb", ipa: "fœj.te", syllables: ["feui", "lle", "ter"], stress: 2, emoji: "📖", examples: ["fr.s.j-aime-feuilleter-les-livres-en-librairie"]}
+- {id: "fr.v.la-citation", text: "la citation", pos: "noun", gender: "f", ipa: "la.si.ta.sjɔ̃", syllables: ["la", "ci", "ta", "tion"], stress: 3, emoji: "❝", examples: ["fr.s.cette-citation-est-de-victor-hugo"]}
+- {id: "fr.v.citer", text: "citer", pos: "verb", ipa: "si.te", syllables: ["ci", "ter"], stress: 1, emoji: "🗨️", examples: ["fr.s.cette-citation-est-de-victor-hugo"]}
+- {id: "fr.v.le-passage", text: "le passage", pos: "noun", gender: "m", ipa: "lə.pa.saʒ", syllables: ["le", "pa", "ssage"], stress: 2, emoji: "📄", examples: ["fr.s.je-peux-te-citer-un-passage"]}

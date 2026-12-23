@@ -1,0 +1,184 @@
+# Level 51 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 51
+cefr: C1.1
+stage: 6
+title: Books and stories
+description: Read French literature, recognise the passé simple and talk about a book you loved.
+goals:
+  - Recognise the passé simple in written stories
+  - Talk about characters, plot and style
+  - Recommend a book and quote from it
+units:
+  - title: Once upon a time
+    description: The passé simple is the past tense of written stories. You need to recognise it, not speak it.
+    tip: 'Il fut = il a été. Elle eut = elle a eu. Ils partirent = ils sont partis. Recognise, don''t use in speech.'
+    goals: [Recognise the passé simple, Understand a short written story]
+    grammar:
+      id: fr.g.passe-simple
+      title: "The passé simple (recognise it)"
+      summary: Il était une fois un roi qui eut trois filles. Elle ouvrit la porte et entra.
+      body: |
+        The **passé simple** = the past of written stories, tales and history books. In speech, use the passé composé.
+
+        | Passé simple | Passé composé |
+        |---|---|
+        | *il **parla*** | *il a parlé* |
+        | *elle **ouvrit*** | *elle a ouvert* |
+        | *il **fut*** | *il a été* |
+        | *ils **eurent*** | *ils ont eu* |
+        | *elle **vint*** | *elle est venue* |
+
+        Endings: **-a / -èrent** (-er verbs), **-it / -irent**, **-ut / -urent**.
+    lessons:
+      - title: A tale
+        vocab:
+          - [il était une fois, expression, il.e.tɛ.yn.fwa, il-é-tait-u-ne-fois, "🏰", [once upon a time], eel ay-teh ewn FWA, {ex: était une fois}]
+          - [le conte, noun, lə.kɔ̃t, le-conte, "📖", [the tale, the story], luh KOHNT, {g: m}]
+          - [le roi, noun, lə.ʁwa, le-roi, "🤴", [the king], luh RWA, {g: m}]
+        sentences:
+          - ["Il était une fois un roi qui eut trois filles.", "Once upon a time there was a king who had three daughters.", []]
+          - ["Ce conte est connu dans le monde entier.", "This tale is known all over the world.", []]
+          - ["Le roi fut très surpris.", "The king was very surprised.", []]
+      - title: She opened the door
+        vocab:
+          - [la porte, noun, la.pɔʁt, la-porte, "🚪", [the door], la PORT, {g: f}]
+          - [s'écrier, verb, se.kʁi.je, s'é-cri-er, "📢", [to exclaim, to cry out], say-kree-YAY, {ex: s'écria}]
+          - [entrer, verb, ɑ̃.tʁe, en-trer, "🚶", [to come in, to enter], ahn-TRAY, {ex: entra}]
+        sentences:
+          - ["Elle ouvrit la porte et entra.", "She opened the door and went in.", []]
+          - ["« Enfin ! » s'écria-t-il.", "\"At last!\" he exclaimed.", []]
+          - ["Ils partirent le lendemain matin.", "They left the next morning.", []]
+    third: "Listen: what happened in the story?"
+  - title: Characters and plot
+    description: Talking about a story.
+    tip: 'L''intrigue = the plot. Le dénouement = the ending. Le narrateur = the narrator.'
+    goals: [Describe the characters and the plot, Talk about the ending without spoiling it]
+    grammar:
+      id: fr.g.talking-about-stories
+      title: "Talking about a story"
+      summary: L'intrigue se déroule à Paris en 1900. Le personnage principal est attachant.
+      body: |
+        - **l'intrigue** (f) — the plot · **se dérouler** — to take place
+        - **le personnage principal** — the main character
+        - **le narrateur / la narratrice** — the narrator
+        - **le dénouement** — the ending, the resolution
+        - **attachant(e)** — endearing · **captivant(e)** — gripping
+    lessons:
+      - title: The plot
+        vocab:
+          - [l'intrigue, noun, lɛ̃.tʁiɡ, l'in-trigue, "🕸️", [the plot], lan-TREEG, {g: f}]
+          - [se dérouler, verb, sə.de.ʁu.le, se-dé-rou-ler, "🎞️", [to take place, to unfold], suh day-roo-LAY, {ex: déroule}]
+          - [le personnage, noun, lə.pɛʁ.sɔ.naʒ, le-per-so-nnage, "🧝", [the character], luh pair-so-NAZH, {g: m}]
+        sentences:
+          - ["L'intrigue se déroule à Paris en mille neuf cent.", "The plot takes place in Paris in 1900.", []]
+          - ["Le personnage principal est très attachant.", "The main character is very endearing.", []]
+          - ["Je n'ai pas compris l'intrigue.", "I didn't understand the plot.", []]
+      - title: The ending
+        vocab:
+          - [le dénouement, noun, lə.de.nu.mɑ̃, le-dé-noue-ment, "🎀", [the ending, the resolution], luh day-noo-MAHN, {g: m}]
+          - [le narrateur, noun, lə.na.ʁa.tœʁ, le-na-rra-teur, "🗣️", [the narrator], luh na-ra-TUHR, {g: m, fem: la narratrice, fem_ipa: la.na.ʁa.tʁis}]
+          - [captivant, adjective, kap.ti.vɑ̃, cap-ti-vant, "🧲", [gripping, captivating], kap-tee-VAHN, {fem: captivante, fem_ipa: kap.ti.vɑ̃t}]
+        sentences:
+          - ["Je ne te dis rien sur le dénouement.", "I won't tell you anything about the ending.", []]
+          - ["Le narrateur est un enfant.", "The narrator is a child.", []]
+          - ["C'est un récit captivant.", "It's a gripping story.", []]
+    third: Tell the story
+  - title: The author's style
+    description: Talking about writing and style.
+    tip: 'L''écrivain / l''écrivaine = the writer. Une plume = a pen, also a writing style.'
+    goals: [Describe a writer's style, Talk about the themes of a book]
+    grammar:
+      id: fr.g.style
+      title: "Talking about style"
+      summary: Elle a une plume très fine. Le roman aborde le thème de l'exil.
+      body: |
+        - **l'écrivain(e)** — the writer
+        - **avoir une belle plume** — to write beautifully
+        - **aborder un thème** — to deal with a theme
+        - **le style** est sobre / lyrique / dense — the style is plain / lyrical / dense
+        - **se lire d'une traite** — to be read in one go
+    lessons:
+      - title: A fine pen
+        vocab:
+          - [l'écrivain, noun, le.kʁi.vɛ̃, l'é-cri-vain, "✍️", [the writer], lay-kree-VAN, {g: m, fem: l'écrivaine, fem_ipa: le.kʁi.vɛn}]
+          - [la plume, noun, la.plym, la-plume, "🪶", [the pen, the feather, the writing style], la PLEWM, {g: f}]
+          - [sobre, adjective, sɔbʁ, so-bre, "⬜", [plain, understated, sober], SOBR]
+        sentences:
+          - ["Cette écrivaine a une plume très fine.", "This writer has a very fine style.", ["This writer writes beautifully."]]
+          - ["Son style est sobre et précis.", "Her style is plain and precise.", ["His style is understated and precise."]]
+          - ["C'est le premier livre de cet écrivain.", "It's this writer's first book.", []]
+      - title: The themes
+        vocab:
+          - [aborder, verb, a.bɔʁ.de, a-bor-der, "🛶", [to deal with, to tackle], a-bor-DAY, {ex: aborde}]
+          - [le thème, noun, lə.tɛm, le-thème, "🎯", [the theme, the subject], luh TEM, {g: m}]
+          - [d'une traite, adverb, dyn.tʁɛt, d'u-ne-traite, "📚", [in one go], dewn TRET]
+        sentences:
+          - ["Le roman aborde le thème de l'exil.", "The novel deals with the theme of exile.", []]
+          - ["J'ai lu ce livre d'une traite.", "I read this book in one go.", []]
+          - ["Quel est le thème principal ?", "What is the main theme?", []]
+    third: Review
+  - title: A book I loved
+    description: Recommending and quoting.
+    tip: 'Dévorer un livre = to devour a book. Je te le conseille vivement = I highly recommend it.'
+    goals: [Recommend a book, Quote a passage]
+    grammar:
+      id: fr.g.recommending-books
+      title: "Recommending a book"
+      summary: J'ai dévoré ce roman. Comme le dit l'auteur, « … »
+      body: |
+        - **dévorer** un livre — to devour a book
+        - **Je te le conseille vivement.** — I highly recommend it.
+        - **Comme le dit l'auteur**, « … » — As the author says, "…"
+        - **la citation** — the quotation · **citer** — to quote
+        - **un passage** — a passage · **feuilleter** — to leaf through
+    lessons:
+      - title: I devoured it
+        vocab:
+          - [dévorer, verb, de.vɔ.ʁe, dé-vo-rer, "🍽️", [to devour], day-vo-RAY, {ex: dévoré}]
+          - [vivement, adverb, viv.mɑ̃, vi-ve-ment, "🔥", [highly, warmly, keenly], veev-MAHN]
+          - [feuilleter, verb, fœj.te, feui-lle-ter, "📖", [to leaf through], fuhy-TAY]
+        sentences:
+          - ["J'ai dévoré ce roman en deux jours.", "I devoured this novel in two days.", []]
+          - ["Je te le conseille vivement.", "I highly recommend it.", ["I strongly recommend it to you."]]
+          - ["J'aime feuilleter les livres en librairie.", "I like leafing through books in bookshops.", []]
+      - title: As the author says
+        vocab:
+          - [la citation, noun, la.si.ta.sjɔ̃, la-ci-ta-tion, "❝", [the quotation], la see-ta-SYOHN, {g: f}]
+          - [citer, verb, si.te, ci-ter, "🗨️", [to quote], see-TAY]
+          - [le passage, noun, lə.pa.saʒ, le-pa-ssage, "📄", [the passage, the extract], luh pa-SAZH, {g: m}]
+        sentences:
+          - ["Cette citation est de Victor Hugo.", "This quotation is by Victor Hugo.", []]
+          - ["Je peux te citer un passage ?", "Can I quote you a passage?", []]
+          - ["Ce passage m'a beaucoup touché.", "This passage moved me a lot.", [], ["Ce passage m'a beaucoup touchée."]]
+    third: Recommend a book
+glossary:
+  - [eut, y, avoir, [had (passé simple)]]
+  - [filles, fij, fille, [daughters]]
+  - [connu, kɔ.ny, connaître, [known]]
+  - [entier, ɑ̃.tje, "", [whole, entire]]
+  - [fut, fy, être, [was (passé simple)]]
+  - [surpris, syʁ.pʁi, "", [surprised]]
+  - [ouvrit, u.vʁi, ouvrir, [opened (passé simple)]]
+  - [entra, ɑ̃.tʁa, entrer, [went in (passé simple)]]
+  - [enfin, ɑ̃.fɛ̃, "", [at last, finally]]
+  - [écria-t-il, e.kʁi.ja.til, s'écrier, [he exclaimed (passé simple)]]
+  - ["s'écria-t-il", se.kʁi.ja.til, s'écrier, [he exclaimed (passé simple)]]
+  - [partirent, paʁ.tiʁ, partir, [left (passé simple)]]
+  - [lendemain, lɑ̃d.mɛ̃, "", [next day]]
+  - [déroule, de.ʁul, se dérouler, [takes place]]
+  - [neuf, nœf, "", [nine]]
+  - [attachant, a.ta.ʃɑ̃, "", [endearing]]
+  - [récit, ʁe.si, "", [story, account]]
+  - [écrivaine, e.kʁi.vɛn, écrivain, [writer (woman)]]
+  - [fine, fin, fin, [fine, delicate]]
+  - [précis, pʁe.si, "", [precise]]
+  - [aborde, a.bɔʁd, aborder, [deals with]]
+  - ["l'exil", lɛɡ.zil, le + exil, [exile]]
+  - [traite, tʁɛt, "", [stretch], "d'une traite = in one go"]
+  - [dévoré, de.vɔ.ʁe, dévorer, [devoured]]
+  - [conseille, kɔ̃.sɛj, conseiller, [recommend]]
+  - [librairie, li.bʁɛ.ʁi, "", [bookshop]]
+  - [Victor, vik.tɔʁ, "", [Victor (name)]]
+  - [touché, tu.ʃe, toucher, [moved, touched]]
+  - [touchée, tu.ʃe, toucher, [moved, touched]]
+  - [style, stil, "", [style]]

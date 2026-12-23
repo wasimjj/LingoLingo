@@ -1,0 +1,43 @@
+id: fr.l51
+ordinal: 51
+stage: 6
+cefr: C1.1
+units:
+  - id: fr.l51.u1
+    grammar: [fr.g.passe-simple]
+    lessons:
+      - {id: fr.l51.u1.k1, kind: learn, vocab: [fr.v.il-etait-une-fois, fr.v.le-conte, fr.v.le-roi],
+         sentences: [fr.s.il-etait-une-fois-un-roi-qui-eut-trois-filles, fr.s.ce-conte-est-connu-dans-le-monde-entier, fr.s.le-roi-fut-tres-surpris]}
+      - {id: fr.l51.u1.k2, kind: learn, vocab: [fr.v.la-porte, fr.v.s-ecrier, fr.v.entrer],
+         sentences: [fr.s.elle-ouvrit-la-porte-et-entra, fr.s.enfin-s-ecria-t-il, fr.s.ils-partirent-le-lendemain-matin]}
+      - {id: fr.l51.u1.k3, kind: listening}
+      - {id: fr.l51.u1.k4, kind: checkpoint}
+  - id: fr.l51.u2
+    grammar: [fr.g.talking-about-stories]
+    lessons:
+      - {id: fr.l51.u2.k1, kind: learn, vocab: [fr.v.l-intrigue, fr.v.se-derouler, fr.v.le-personnage],
+         sentences: [fr.s.l-intrigue-se-deroule-a-paris-en-mille-neuf-cent, fr.s.le-personnage-principal-est-tres-attachant, fr.s.je-n-ai-pas-compris-l-intrigue]}
+      - {id: fr.l51.u2.k2, kind: learn, vocab: [fr.v.le-denouement, fr.v.le-narrateur, fr.v.captivant],
+         sentences: [fr.s.je-ne-te-dis-rien-sur-le-denouement, fr.s.le-narrateur-est-un-enfant, fr.s.c-est-un-recit-captivant]}
+      - {id: fr.l51.u2.k3, kind: speaking, sentences: [fr.s.l-intrigue-se-deroule-a-paris-en-mille-neuf-cent, fr.s.il-etait-une-fois-un-roi-qui-eut-trois-filles, fr.s.le-personnage-principal-est-tres-attachant, fr.s.ce-conte-est-connu-dans-le-monde-entier]}
+      - {id: fr.l51.u2.k4, kind: checkpoint}
+  - id: fr.l51.u3
+    grammar: [fr.g.style]
+    lessons:
+      - {id: fr.l51.u3.k1, kind: learn, vocab: [fr.v.l-ecrivain, fr.v.la-plume, fr.v.sobre],
+         sentences: [fr.s.cette-ecrivaine-a-une-plume-tres-fine, fr.s.son-style-est-sobre-et-precis, fr.s.c-est-le-premier-livre-de-cet-ecrivain]}
+      - {id: fr.l51.u3.k2, kind: learn, vocab: [fr.v.aborder, fr.v.le-theme, fr.v.d-une-traite],
+         sentences: [fr.s.le-roman-aborde-le-theme-de-l-exil, fr.s.j-ai-lu-ce-livre-d-une-traite, fr.s.quel-est-le-theme-principal]}
+      - {id: fr.l51.u3.k3, kind: review}
+      - {id: fr.l51.u3.k4, kind: checkpoint}
+  - id: fr.l51.u4
+    grammar: [fr.g.recommending-books]
+    lessons:
+      - {id: fr.l51.u4.k1, kind: learn, vocab: [fr.v.devorer, fr.v.vivement, fr.v.feuilleter],
+         sentences: [fr.s.j-ai-devore-ce-roman-en-deux-jours, fr.s.je-te-le-conseille-vivement, fr.s.j-aime-feuilleter-les-livres-en-librairie]}
+      - {id: fr.l51.u4.k2, kind: learn, vocab: [fr.v.la-citation, fr.v.citer, fr.v.le-passage],
+         sentences: [fr.s.cette-citation-est-de-victor-hugo, fr.s.je-peux-te-citer-un-passage, fr.s.ce-passage-m-a-beaucoup-touche]}
+      - {id: fr.l51.u4.k3, kind: speaking, sentences: [fr.s.j-aime-feuilleter-les-livres-en-librairie, fr.s.c-est-le-premier-livre-de-cet-ecrivain, fr.s.cette-ecrivaine-a-une-plume-tres-fine, fr.s.le-roman-aborde-le-theme-de-l-exil]}
+      - {id: fr.l51.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}
