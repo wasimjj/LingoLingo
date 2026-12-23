@@ -2028,6 +2028,58 @@ entries:
   fr.v.la-richesse: {respelling: la ree-SHESS}
   fr.v.le-metissage: {respelling: luh may-tee-SAZH}
   # end l64
+  # gen l65
+  fr.v.la-dissertation: {respelling: la dee-sair-ta-SYOHN}
+  fr.v.la-problematique: {respelling: la pro-blay-ma-TEEK}
+  fr.v.il-convient-de: {respelling: eel kohn-VYAN duh}
+  fr.v.il-s-agit-de: {respelling: eel sa-ZHEE duh}
+  fr.v.la-transition: {respelling: la trahn-zee-SYOHN}
+  fr.v.le-paragraphe: {respelling: luh pa-ra-GRAF}
+  fr.v.certes: {respelling: SAIRT}
+  fr.v.or: {respelling: OR}
+  fr.v.des-lors: {respelling: deh LOR}
+  fr.v.par-ailleurs: {respelling: par a-YUHR}
+  fr.v.de-surcroit: {respelling: duh sewr-KRWA}
+  fr.v.d-une-part: {respelling: dewn PAR}
+  fr.v.force-est-de-constater: {respelling: FORS eh duh kohns-ta-TAY}
+  fr.v.l-enjeu: {respelling: lahn-ZHUH}
+  fr.v.considerable: {respelling: kohn-see-day-RABL}
+  fr.v.soulever: {respelling: sool-VAY}
+  fr.v.la-notion: {respelling: la no-SYOHN}
+  fr.v.definir: {respelling: day-fee-NEER}
+  fr.v.autrement-dit: {respelling: oh-truh-mahn DEE}
+  fr.v.reformuler: {respelling: ruh-for-mew-LAY}
+  fr.v.le-plagiat: {respelling: luh pla-ZHYA}
+  fr.v.la-reference: {respelling: la ray-fay-RAHNS}
+  fr.v.la-bibliographie: {respelling: la bee-blee-yo-gra-FEE}
+  fr.v.la-note-de-bas-de-page: {respelling: la NOT duh ba duh PAZH}
+  # end l65
+  # gen l66
+  fr.v.la-negociation: {respelling: la nay-go-syah-SYOHN}
+  fr.v.la-concession: {respelling: la kohn-say-SYOHN}
+  fr.v.la-contrepartie: {respelling: la kohn-truh-par-TEE}
+  fr.v.la-marge-de-manoeuvre: {respelling: la MARZH duh ma-NUHVR}
+  fr.v.l-impasse: {respelling: lan-PASS}
+  fr.v.debloquer: {respelling: day-blo-KAY}
+  fr.v.sous-reserve-de: {respelling: soo ray-ZAIRV duh}
+  fr.v.le-cas-echeant: {respelling: luh KAH ay-shay-AHN}
+  fr.v.l-accord: {respelling: la-KOR}
+  fr.v.la-ligne-rouge: {respelling: la LEEN-yuh ROOZH}
+  fr.v.souple: {respelling: SOOPL}
+  fr.v.l-ultimatum: {respelling: lewl-tee-ma-TOM}
+  fr.v.la-diplomatie: {respelling: la dee-plo-ma-SEE}
+  fr.v.le-diplomate: {respelling: luh dee-plo-MAT}
+  fr.v.l-ambassade: {respelling: lahn-ba-SAD}
+  fr.v.le-sommet: {respelling: luh so-MEH}
+  fr.v.le-traite: {respelling: luh treh-TAY}
+  fr.v.ratifier: {respelling: ra-tee-FYAY}
+  fr.v.le-differend: {respelling: luh dee-fay-RAHN}
+  fr.v.la-mediation: {respelling: la may-dya-SYOHN}
+  fr.v.apaiser: {respelling: a-pay-ZAY}
+  fr.v.la-tension: {respelling: la tahn-SYOHN}
+  fr.v.le-statu-quo: {respelling: luh sta-tew KWO}
+  fr.v.le-porte-parole: {respelling: luh port-pa-ROL}
+  # end l66
 
 sounds:
   - id: nasal-an

@@ -1,0 +1,180 @@
+# Level 65 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 65
+cefr: C1.2
+stage: 7
+title: Academic French
+description: Write an essay the French way, from the problématique to the conclusion, with precise linking words.
+goals:
+  - Plan a French essay with a problématique and parts
+  - Link ideas precisely with or, certes, par ailleurs and dès lors
+  - Use sources honestly and reformulate ideas
+units:
+  - title: The French essay
+    description: La dissertation follows a strict plan.
+    tip: 'La problématique = the central question of the essay. Introduction → développement (2-3 parties) → conclusion.'
+    goals: [Plan an essay, Ask the central question]
+    grammar:
+      id: fr.g.dissertation
+      title: "The dissertation"
+      summary: Il convient d'abord de définir les termes. On peut se demander si…
+      body: |
+        1. **L'introduction** : amener le sujet, poser la **problématique**, annoncer le plan
+        2. **Le développement** : deux ou trois **parties**, liées par des **transitions**
+        3. **La conclusion** : répondre à la problématique, ouvrir le débat
+
+        - **Il convient de** + infinitive — it is appropriate to
+        - **Il s'agit de** + noun / infinitive — it is a matter of
+        - **On peut se demander si** … — One may wonder whether…
+    lessons:
+      - title: The central question
+        vocab:
+          - [la dissertation, noun, la.di.sɛʁ.ta.sjɔ̃, la-di-sser-ta-tion, "📝", [the essay], la dee-sair-ta-SYOHN, {g: f}]
+          - [la problématique, noun, la.pʁɔ.ble.ma.tik, la-pro-blé-ma-tique, "❔", [the central question, the issue], la pro-blay-ma-TEEK, {g: f}]
+          - [il convient de, expression, il.kɔ̃.vjɛ̃.də, il-con-vient-de, "📌", [it is appropriate to, one should], eel kohn-VYAN duh, {ex: il convient}]
+        sentences:
+          - ["La dissertation fait quatre pages.", "The essay is four pages long.", []]
+          - ["Quelle est la problématique de ton sujet ?", "What is the central question of your topic?", []]
+          - ["Il convient d'abord de définir les termes.", "First, the terms should be defined.", []]
+      - title: Two or three parts
+        vocab:
+          - [il s'agit de, expression, il.sa.ʒi.də, il-s'a-git-de, "🔍", [it is a matter of, it's about], eel sa-ZHEE duh, {ex: il s'agit}]
+          - [la transition, noun, la.tʁɑ̃.zi.sjɔ̃, la-tran-si-tion, "🌉", [the transition], la trahn-zee-SYOHN, {g: f}]
+          - [le paragraphe, noun, lə.pa.ʁa.ɡʁaf, le-pa-ra-graphe, "¶", [the paragraph], luh pa-ra-GRAF, {g: m}]
+        sentences:
+          - ["Il s'agit de comprendre les causes de la crise.", "It's a matter of understanding the causes of the crisis.", []]
+          - ["Soigne la transition entre les deux parties.", "Take care with the transition between the two parts.", []]
+          - ["Chaque paragraphe développe une idée.", "Each paragraph develops one idea.", []]
+    third: "Listen: what is the plan?"
+  - title: Linking ideas
+    description: Precise connectors for an argument.
+    tip: 'Or = yet, now (introduces a key fact). Certes… mais = admittedly… but. Dès lors = consequently, from then on.'
+    goals: [Link ideas with precise connectors, Concede a point before arguing]
+    grammar:
+      id: fr.g.academic-connectors
+      title: "Academic connectors"
+      summary: Certes, le projet coûte cher. Or, les fonds manquent. Dès lors, il faut choisir.
+      body: |
+        | Connector | Use |
+        |---|---|
+        | **certes… mais** | admittedly… but (concession) |
+        | **or** | now, yet (adds the key fact) |
+        | **dès lors** | consequently, from then on |
+        | **par ailleurs** | moreover, besides |
+        | **de surcroît** | what's more (formal) |
+        | **d'une part… d'autre part** | on the one hand… on the other |
+    lessons:
+      - title: Admittedly
+        vocab:
+          - [certes, adverb, sɛʁt, certes, "✔️", [admittedly, certainly], SAIRT]
+          - [or, conjunction, ɔʁ, or, "🔑", [now, yet (key fact)], OR, {note: "not 'or' (= ou)"}]
+          - [dès lors, adverb, dɛ.lɔʁ, dès-lors, "➡️", [consequently, from then on], deh LOR]
+        sentences:
+          - ["Certes, le projet coûte cher, mais il est utile.", "Admittedly, the project is expensive, but it is useful.", []]
+          - ["Or, les fonds manquent.", "Yet funds are lacking.", ["Now, there's a lack of funds."]]
+          - ["Dès lors, il faut faire un choix.", "Consequently, a choice must be made.", []]
+      - title: On the one hand
+        vocab:
+          - [par ailleurs, adverb, paʁ.a.jœʁ, par-a-illeurs, "➕", [moreover, besides], par a-YUHR]
+          - [de surcroît, adverb, də.syʁ.kʁwa, de-sur-croît, "⬆️", [what's more (formal)], duh sewr-KRWA]
+          - [d'une part, adverb, dyn.paʁ, d'u-ne-part, "👈", [on the one hand], dewn PAR]
+        sentences:
+          - ["Par ailleurs, cette solution est rapide.", "Moreover, this solution is quick.", []]
+          - ["De surcroît, elle ne coûte rien.", "What's more, it costs nothing.", []]
+          - ["D'une part, c'est pratique ; d'autre part, c'est écologique.", "On the one hand it's practical; on the other, it's ecological.", []]
+    third: Link your ideas
+  - title: It must be said
+    description: Formal, impersonal phrasing.
+    tip: 'Force est de constater que = one has to admit that. L''enjeu = what is at stake.'
+    goals: [Write in an impersonal academic style, Say what is at stake]
+    grammar:
+      id: fr.g.impersonal-style
+      title: "Impersonal academic style"
+      summary: Force est de constater que les résultats sont décevants. L'enjeu est considérable.
+      body: |
+        - **Force est de constater que** … — One has to admit that…
+        - **Il apparaît que** … — It appears that…
+        - **l'enjeu** (m) — what is at stake
+        - **soulever une question** — to raise a question
+        - **la notion** — the notion · **le concept** — the concept
+    lessons:
+      - title: One has to admit
+        vocab:
+          - [force est de constater, expression, fɔʁs.ɛ.də.kɔ̃s.ta.te, force-est-de-cons-ta-ter, "🧐", [one has to admit], FORS eh duh kohns-ta-TAY]
+          - [l'enjeu, noun, lɑ̃.ʒø, l'en-jeu, "🎲", [what is at stake, the issue], lahn-ZHUH, {g: m, pl: les enjeux}]
+          - [considérable, adjective, kɔ̃.si.de.ʁabl, con-si-dé-rable, "🏔️", [considerable], kohn-see-day-RABL]
+        sentences:
+          - ["Force est de constater que les résultats sont décevants.", "One has to admit the results are disappointing.", []]
+          - ["L'enjeu est considérable.", "What is at stake is considerable.", []]
+          - ["Quel est l'enjeu de ce débat ?", "What is at stake in this debate?", []]
+      - title: Raising a question
+        vocab:
+          - [soulever, verb, sul.ve, sou-le-ver, "🙋", [to raise (a question)], sool-VAY, {ex: soulève}]
+          - [la notion, noun, la.no.sjɔ̃, la-no-tion, "💭", [the notion, the concept], la no-SYOHN, {g: f}]
+          - [définir, verb, de.fi.niʁ, dé-fi-nir, "📖", [to define], day-fee-NEER]
+        sentences:
+          - ["Ce texte soulève une question importante.", "This text raises an important question.", []]
+          - ["La notion de liberté est complexe.", "The notion of freedom is complex.", []]
+          - ["Comment définir le bonheur ?", "How can happiness be defined?", []]
+    third: Review
+  - title: Sources and honesty
+    description: Citing, reformulating and avoiding plagiarism.
+    tip: 'Reformuler = to rephrase. Le plagiat = plagiarism. La bibliographie = the list of sources.'
+    goals: [Reformulate an idea in your own words, Cite sources correctly]
+    grammar:
+      id: fr.g.citing-sources
+      title: "Citing and reformulating"
+      summary: Autrement dit, … Selon l'auteur (2020, p. 12), … Le plagiat est sanctionné.
+      body: |
+        - **Autrement dit**, … — In other words, …
+        - **reformuler** — to rephrase · **paraphraser** — to paraphrase
+        - **la référence** — the reference · **la bibliographie** — the bibliography
+        - **la note de bas de page** — the footnote
+        - **le plagiat** — plagiarism
+    lessons:
+      - title: In other words
+        vocab:
+          - [autrement dit, adverb, o.tʁə.mɑ̃.di, au-tre-ment-dit, "🔁", [in other words], oh-truh-mahn DEE]
+          - [reformuler, verb, ʁə.fɔʁ.my.le, re-for-mu-ler, "✍️", [to rephrase, to reformulate], ruh-for-mew-LAY]
+          - [le plagiat, noun, lə.pla.ʒja, le-pla-giat, "🚫", [plagiarism], luh pla-ZHYA, {g: m}]
+        sentences:
+          - ["Autrement dit, la réforme a échoué.", "In other words, the reform failed.", []]
+          - ["Essaie de reformuler avec tes propres mots.", "Try to rephrase it in your own words.", []]
+          - ["Le plagiat est sévèrement sanctionné.", "Plagiarism is severely punished.", []]
+      - title: The footnote
+        vocab:
+          - [la référence, noun, la.ʁe.fe.ʁɑ̃s, la-ré-fé-rence, "🔖", [the reference], la ray-fay-RAHNS, {g: f}]
+          - [la bibliographie, noun, la.bi.bli.jɔ.ɡʁa.fi, la-bi-bli-o-gra-phie, "📚", [the bibliography], la bee-blee-yo-gra-FEE, {g: f}]
+          - [la note de bas de page, noun, la.nɔt.də.ba.də.paʒ, la-no-te-de-bas-de-page, "👇", [the footnote], la NOT duh ba duh PAZH, {g: f}]
+        sentences:
+          - ["Il manque une référence ici.", "A reference is missing here.", []]
+          - ["La bibliographie est à la fin.", "The bibliography is at the end.", []]
+          - ["Ajoute une note de bas de page.", "Add a footnote.", []]
+    third: Write a paragraph
+glossary:
+  - [pages, paʒ, page, [pages]]
+  - [convient, kɔ̃.vjɛ̃, convenir, [is appropriate]]
+  - [termes, tɛʁm, terme, [terms]]
+  - ["s'agit", sa.ʒi, s'agir, [is about], "il s'agit de = it's a matter of"]
+  - [causes, koz, cause, [causes]]
+  - [soigne, swaɲ, soigner, [take care with]]
+  - [parties, paʁ.ti, partie, [parts]]
+  - [utile, y.til, "", [useful]]
+  - [fonds, fɔ̃, "", [funds]]
+  - [manquent, mɑ̃k, manquer, [are lacking]]
+  - [ailleurs, a.jœʁ, "", [elsewhere], "par ailleurs = moreover"]
+  - [solution, sɔ.ly.sjɔ̃, "", [solution]]
+  - [surcroît, syʁ.kʁwa, "", [addition], "de surcroît = what's more"]
+  - [pratique, pʁa.tik, "", [practical]]
+  - [écologique, e.kɔ.lɔ.ʒik, "", [ecological]]
+  - [constater, kɔ̃s.ta.te, "", [to note, to observe]]
+  - [décevants, de.sə.vɑ̃, décevant, [disappointing]]
+  - [soulève, su.lɛv, soulever, [raises]]
+  - [complexe, kɔ̃.plɛks, "", [complex]]
+  - [propres, pʁɔpʁ, propre, [own]]
+  - [sévèrement, se.vɛʁ.mɑ̃, "", [severely]]
+  - [sanctionné, sɑ̃k.sjɔ.ne, sanctionner, [punished]]
+  - [page, paʒ, "", [page]]
+  - [ajoute, a.ʒut, ajouter, [add]]
+  - [développe, de.vlɔp, développer, [develops]]
+  - [comprendre, kɔ̃.pʁɑ̃dʁ, "", [to understand]]
+  - ["d'autre", dotʁ, autre, [other], "d'autre part = on the other hand"]

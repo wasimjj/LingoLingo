@@ -1,0 +1,137 @@
+# English overlay for level 66. Drafted by AI: not yet reviewed.
+fr.l66:
+  title: "Negotiation and diplomacy"
+  description: "Bargain, set conditions and calm tensions in the careful language of diplomacy."
+  goals:
+    - {id: g1, review: draft_ai, text: "Make concessions and ask for something in return"}
+    - {id: g2, review: draft_ai, text: "Set formal conditions with sous réserve de and le cas échéant"}
+    - {id: g3, review: draft_ai, text: "Talk about diplomacy, summits and treaties"}
+fr.l66.u1:
+  title: "At the table"
+  description: "Give and take in a negotiation."
+  tip: "En contrepartie = in return. Faire une concession = to give ground."
+  goals:
+    - {id: g1, review: draft_ai, text: "Offer a concession"}
+    - {id: g2, review: draft_ai, text: "Ask for something in return"}
+fr.l66.u1.k1: {title: "A concession"}
+fr.l66.u1.k2: {title: "Deadlock"}
+fr.l66.u1.k3: {title: "Listen: who gives ground?"}
+fr.l66.u1.k4: {title: "Checkpoint"}
+fr.l66.u2:
+  title: "Conditions"
+  description: "Formal conditions and red lines."
+  tip: "Sous réserve de = subject to. Le cas échéant = if need be, where applicable."
+  goals:
+    - {id: g1, review: draft_ai, text: "Set formal conditions"}
+    - {id: g2, review: draft_ai, text: "Say what is not negotiable"}
+fr.l66.u2.k1: {title: "Subject to"}
+fr.l66.u2.k2: {title: "Red lines"}
+fr.l66.u2.k3: {title: "Set your conditions"}
+fr.l66.u2.k4: {title: "Checkpoint"}
+fr.l66.u3:
+  title: "Diplomacy"
+  description: "Embassies, summits and treaties."
+  tip: "Le sommet = the summit. Ratifier un traité = to ratify a treaty."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about diplomats and embassies"}
+    - {id: g2, review: draft_ai, text: "Talk about summits and treaties"}
+fr.l66.u3.k1: {title: "The embassy"}
+fr.l66.u3.k2: {title: "The summit"}
+fr.l66.u3.k3: {title: "Review"}
+fr.l66.u3.k4: {title: "Checkpoint"}
+fr.l66.u4:
+  title: "Calming tensions"
+  description: "Mediation and disputes."
+  tip: "Apaiser les tensions = to ease tensions. Un différend = a dispute (not « différent »!)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about disputes and mediation"}
+    - {id: g2, review: draft_ai, text: "Speak in a calming"}
+    - {id: g3, review: draft_ai, text: "careful way"}
+fr.l66.u4.k1: {title: "The dispute"}
+fr.l66.u4.k2: {title: "The spokesperson"}
+fr.l66.u4.k3: {title: "Find a way out"}
+fr.l66.u4.k4: {title: "Checkpoint"}
+
+fr.s.la-negociation-a-dure-toute-la-nuit: {tr: "The negotiation lasted all night."}
+fr.s.nous-sommes-prets-a-faire-une-concession: {tr: "We are ready to make a concession."}
+fr.s.qu-est-ce-que-vous-offrez-en-contrepartie: {tr: "What are you offering in return?"}
+fr.s.notre-marge-de-manoeuvre-est-faible: {tr: "Our room for manoeuvre is small."}
+fr.s.les-discussions-sont-dans-l-impasse: {tr: "The talks are deadlocked."}
+fr.s.il-faut-debloquer-la-situation: {tr: "The situation must be unblocked."}
+fr.s.nous-signerons-sous-reserve-de-votre-accord: {tr: "We will sign subject to your agreement."}
+fr.s.le-cas-echeant-nous-reviendrons-a-la-table: {tr: "If need be, we will return to the table."}
+fr.s.un-accord-a-enfin-ete-trouve: {tr: "An agreement has finally been reached."}
+fr.s.c-est-notre-ligne-rouge: {tr: "That is our red line."}
+fr.s.il-faut-rester-souple: {tr: "You have to stay flexible."}
+fr.s.ils-ont-lance-un-ultimatum: {tr: "They issued an ultimatum."}
+fr.s.la-diplomatie-demande-de-la-patience: {tr: "Diplomacy takes patience."}
+fr.s.ce-diplomate-parle-six-langues: {tr: "This diplomat speaks six languages."}
+fr.s.adressez-vous-a-l-ambassade: {tr: "Contact the embassy."}
+fr.s.le-sommet-reunit-vingt-chefs-d-etat: {tr: "The summit brings together twenty heads of state."}
+fr.s.ce-traite-a-change-l-europe: {tr: "This treaty changed Europe."}
+fr.s.le-traite-doit-etre-ratifie-par-le-parlement: {tr: "The treaty must be ratified by Parliament."}
+fr.s.le-differend-porte-sur-la-frontiere: {tr: "The dispute concerns the border."}
+fr.s.la-suisse-propose-sa-mediation: {tr: "Switzerland is offering to mediate."}
+fr.s.il-faut-apaiser-les-tensions: {tr: "Tensions must be eased."}
+fr.s.la-tension-monte-entre-les-deux-pays: {tr: "Tension is rising between the two countries."}
+fr.s.personne-ne-veut-garder-le-statu-quo: {tr: "Nobody wants to keep the status quo."}
+fr.s.le-porte-parole-n-a-fait-aucun-commentaire: {tr: "The spokesperson made no comment."}
+fr.g.give-and-take:
+  title: "Give and take"
+  summary: "Nous ferons une concession, en contrepartie de quoi vous baisserez vos prix."
+  body: |
+    - **faire une concession** — to make a concession
+    - **en contrepartie** (de) — in return (for)
+    - **en échange de** — in exchange for
+    - **la marge de manœuvre** — the room for manoeuvre
+    - **être dans l'impasse** — to be deadlocked · **débloquer** — to unblock
+fr.v.la-negociation: {gloss: ["the negotiation"]}
+fr.v.la-concession: {gloss: ["the concession"]}
+fr.v.la-contrepartie: {gloss: ["the return", "the counterpart"], note: "en contrepartie = in return"}
+fr.v.la-marge-de-manoeuvre: {gloss: ["the room for manoeuvre"]}
+fr.v.l-impasse: {gloss: ["the deadlock", "the dead end"]}
+fr.v.debloquer: {gloss: ["to unblock"]}
+fr.g.formal-conditions:
+  title: "Formal conditions"
+  summary: "Sous réserve de votre accord, nous signerons demain. Le cas échéant, nous reviendrons."
+  body: |
+    - **sous réserve de** + noun — subject to: *sous réserve de l'accord du directeur*
+    - **le cas échéant** — if need be, where applicable
+    - **la ligne rouge** — the red line
+    - **ferme** — firm · **souple** — flexible
+    - **l'ultimatum** (m) — the ultimatum
+fr.v.sous-reserve-de: {gloss: ["subject to"]}
+fr.v.le-cas-echeant: {gloss: ["if need be", "where applicable"]}
+fr.v.l-accord: {gloss: ["the agreement", "the consent"]}
+fr.v.la-ligne-rouge: {gloss: ["the red line"]}
+fr.v.souple: {gloss: ["flexible"]}
+fr.v.l-ultimatum: {gloss: ["the ultimatum"]}
+fr.g.diplomacy:
+  title: "Diplomacy"
+  summary: "Le sommet réunit vingt chefs d'État. Le traité doit être ratifié."
+  body: |
+    - **la diplomatie** — diplomacy · **le / la diplomate** — the diplomat
+    - **l'ambassade** (f) — the embassy · **l'ambassadeur / l'ambassadrice**
+    - **le sommet** — the summit · **le chef d'État** — the head of state
+    - **le traité** — the treaty · **ratifier** — to ratify
+fr.v.la-diplomatie: {gloss: ["diplomacy"]}
+fr.v.le-diplomate: {gloss: ["the diplomat"]}
+fr.v.l-ambassade: {gloss: ["the embassy"]}
+fr.v.le-sommet: {gloss: ["the summit"]}
+fr.v.le-traite: {gloss: ["the treaty"]}
+fr.v.ratifier: {gloss: ["to ratify"]}
+fr.g.mediation:
+  title: "Mediation"
+  summary: "Le médiateur tente d'apaiser les tensions. Le différend porte sur la frontière."
+  body: |
+    - **le différend** — the dispute · *porter sur* — to concern
+    - **la médiation** — mediation · **le médiateur** — the mediator
+    - **apaiser** — to calm, to ease
+    - **le statu quo** — the status quo
+    - **le porte-parole** — the spokesperson
+fr.v.le-differend: {gloss: ["the dispute", "the disagreement"]}
+fr.v.la-mediation: {gloss: ["mediation"]}
+fr.v.apaiser: {gloss: ["to calm", "to ease"]}
+fr.v.la-tension: {gloss: ["the tension"]}
+fr.v.le-statu-quo: {gloss: ["the status quo"]}
+fr.v.le-porte-parole: {gloss: ["the spokesperson"]}

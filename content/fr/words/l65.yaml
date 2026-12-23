@@ -1,0 +1,28 @@
+# Level 65: Academic French. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.pages", text: "pages", ipa: "paʒ", of: "page", review: "draft_ai"}
+- {id: "fr.w.convient", text: "convient", ipa: "kɔ̃.vjɛ̃", of: "convenir", review: "draft_ai"}
+- {id: "fr.w.termes", text: "termes", ipa: "tɛʁm", of: "terme", review: "draft_ai"}
+- {id: "fr.w.s-agit", text: "s'agit", ipa: "sa.ʒi", of: "s'agir", review: "draft_ai"}
+- {id: "fr.w.causes", text: "causes", ipa: "koz", of: "cause", review: "draft_ai"}
+- {id: "fr.w.soigne", text: "soigne", ipa: "swaɲ", of: "soigner", review: "draft_ai"}
+- {id: "fr.w.parties", text: "parties", ipa: "paʁ.ti", of: "partie", review: "draft_ai"}
+- {id: "fr.w.utile", text: "utile", ipa: "y.til", review: "draft_ai"}
+- {id: "fr.w.fonds", text: "fonds", ipa: "fɔ̃", review: "draft_ai"}
+- {id: "fr.w.manquent", text: "manquent", ipa: "mɑ̃k", of: "manquer", review: "draft_ai"}
+- {id: "fr.w.ailleurs", text: "ailleurs", ipa: "a.jœʁ", review: "draft_ai"}
+- {id: "fr.w.solution", text: "solution", ipa: "sɔ.ly.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.surcroit", text: "surcroît", ipa: "syʁ.kʁwa", review: "draft_ai"}
+- {id: "fr.w.pratique", text: "pratique", ipa: "pʁa.tik", review: "draft_ai"}
+- {id: "fr.w.ecologique", text: "écologique", ipa: "e.kɔ.lɔ.ʒik", review: "draft_ai"}
+- {id: "fr.w.constater", text: "constater", ipa: "kɔ̃s.ta.te", review: "draft_ai"}
+- {id: "fr.w.decevants", text: "décevants", ipa: "de.sə.vɑ̃", of: "décevant", review: "draft_ai"}
+- {id: "fr.w.souleve", text: "soulève", ipa: "su.lɛv", of: "soulever", review: "draft_ai"}
+- {id: "fr.w.complexe", text: "complexe", ipa: "kɔ̃.plɛks", review: "draft_ai"}
+- {id: "fr.w.propres", text: "propres", ipa: "pʁɔpʁ", of: "propre", review: "draft_ai"}
+- {id: "fr.w.severement", text: "sévèrement", ipa: "se.vɛʁ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.sanctionne", text: "sanctionné", ipa: "sɑ̃k.sjɔ.ne", of: "sanctionner", review: "draft_ai"}
+- {id: "fr.w.page", text: "page", ipa: "paʒ", review: "draft_ai"}
+- {id: "fr.w.ajoute", text: "ajoute", ipa: "a.ʒut", of: "ajouter", review: "draft_ai"}
+- {id: "fr.w.developpe", text: "développe", ipa: "de.vlɔp", of: "développer", review: "draft_ai"}
+- {id: "fr.w.comprendre", text: "comprendre", ipa: "kɔ̃.pʁɑ̃dʁ", review: "draft_ai"}
+- {id: "fr.w.d-autre", text: "d'autre", ipa: "dotʁ", of: "autre", review: "draft_ai"}

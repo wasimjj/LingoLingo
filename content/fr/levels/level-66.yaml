@@ -1,0 +1,43 @@
+id: fr.l66
+ordinal: 66
+stage: 7
+cefr: C1.2
+units:
+  - id: fr.l66.u1
+    grammar: [fr.g.give-and-take]
+    lessons:
+      - {id: fr.l66.u1.k1, kind: learn, vocab: [fr.v.la-negociation, fr.v.la-concession, fr.v.la-contrepartie],
+         sentences: [fr.s.la-negociation-a-dure-toute-la-nuit, fr.s.nous-sommes-prets-a-faire-une-concession, fr.s.qu-est-ce-que-vous-offrez-en-contrepartie]}
+      - {id: fr.l66.u1.k2, kind: learn, vocab: [fr.v.la-marge-de-manoeuvre, fr.v.l-impasse, fr.v.debloquer],
+         sentences: [fr.s.notre-marge-de-manoeuvre-est-faible, fr.s.les-discussions-sont-dans-l-impasse, fr.s.il-faut-debloquer-la-situation]}
+      - {id: fr.l66.u1.k3, kind: listening}
+      - {id: fr.l66.u1.k4, kind: checkpoint}
+  - id: fr.l66.u2
+    grammar: [fr.g.formal-conditions]
+    lessons:
+      - {id: fr.l66.u2.k1, kind: learn, vocab: [fr.v.sous-reserve-de, fr.v.le-cas-echeant, fr.v.l-accord],
+         sentences: [fr.s.nous-signerons-sous-reserve-de-votre-accord, fr.s.le-cas-echeant-nous-reviendrons-a-la-table, fr.s.un-accord-a-enfin-ete-trouve]}
+      - {id: fr.l66.u2.k2, kind: learn, vocab: [fr.v.la-ligne-rouge, fr.v.souple, fr.v.l-ultimatum],
+         sentences: [fr.s.c-est-notre-ligne-rouge, fr.s.il-faut-rester-souple, fr.s.ils-ont-lance-un-ultimatum]}
+      - {id: fr.l66.u2.k3, kind: speaking, sentences: [fr.s.nous-signerons-sous-reserve-de-votre-accord, fr.s.le-cas-echeant-nous-reviendrons-a-la-table, fr.s.qu-est-ce-que-vous-offrez-en-contrepartie, fr.s.nous-sommes-prets-a-faire-une-concession]}
+      - {id: fr.l66.u2.k4, kind: checkpoint}
+  - id: fr.l66.u3
+    grammar: [fr.g.diplomacy]
+    lessons:
+      - {id: fr.l66.u3.k1, kind: learn, vocab: [fr.v.la-diplomatie, fr.v.le-diplomate, fr.v.l-ambassade],
+         sentences: [fr.s.la-diplomatie-demande-de-la-patience, fr.s.ce-diplomate-parle-six-langues, fr.s.adressez-vous-a-l-ambassade]}
+      - {id: fr.l66.u3.k2, kind: learn, vocab: [fr.v.le-sommet, fr.v.le-traite, fr.v.ratifier],
+         sentences: [fr.s.le-sommet-reunit-vingt-chefs-d-etat, fr.s.ce-traite-a-change-l-europe, fr.s.le-traite-doit-etre-ratifie-par-le-parlement]}
+      - {id: fr.l66.u3.k3, kind: review}
+      - {id: fr.l66.u3.k4, kind: checkpoint}
+  - id: fr.l66.u4
+    grammar: [fr.g.mediation]
+    lessons:
+      - {id: fr.l66.u4.k1, kind: learn, vocab: [fr.v.le-differend, fr.v.la-mediation, fr.v.apaiser],
+         sentences: [fr.s.le-differend-porte-sur-la-frontiere, fr.s.la-suisse-propose-sa-mediation, fr.s.il-faut-apaiser-les-tensions]}
+      - {id: fr.l66.u4.k2, kind: learn, vocab: [fr.v.la-tension, fr.v.le-statu-quo, fr.v.le-porte-parole],
+         sentences: [fr.s.la-tension-monte-entre-les-deux-pays, fr.s.personne-ne-veut-garder-le-statu-quo, fr.s.le-porte-parole-n-a-fait-aucun-commentaire]}
+      - {id: fr.l66.u4.k3, kind: speaking, sentences: [fr.s.le-traite-doit-etre-ratifie-par-le-parlement, fr.s.le-porte-parole-n-a-fait-aucun-commentaire, fr.s.la-diplomatie-demande-de-la-patience, fr.s.la-tension-monte-entre-les-deux-pays]}
+      - {id: fr.l66.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}
