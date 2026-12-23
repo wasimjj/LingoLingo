@@ -1,0 +1,25 @@
+# Level 49: Media and truth. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.demissionner", text: "démissionner", pos: "verb", ipa: "de.mi.sjɔ.ne", syllables: ["dé", "mi", "ssio", "nner"], stress: 3, emoji: "🚪", examples: ["fr.s.le-ministre-aurait-demissionne-ce-matin"]}
+- {id: "fr.v.l-incendie", text: "l'incendie", pos: "noun", gender: "m", ipa: "lɛ̃.sɑ̃.di", syllables: ["l'in", "cen", "die"], stress: 2, emoji: "🔥", examples: ["fr.s.l-incendie-serait-d-origine-criminelle"]}
+- {id: "fr.v.criminel", text: "criminel", pos: "adjective", ipa: "kʁi.mi.nɛl", syllables: ["cri", "mi", "nel"], stress: 2, emoji: "🕵️", feminine: "criminelle", feminine_ipa: "kʁi.mi.nɛl", examples: ["fr.s.l-incendie-serait-d-origine-criminelle"]}
+- {id: "fr.v.presume", text: "présumé", pos: "adjective", ipa: "pʁe.zy.me", syllables: ["pré", "su", "mé"], stress: 2, emoji: "❓", feminine: "présumée", feminine_ipa: "pʁe.zy.me", examples: ["fr.s.le-presume-coupable-a-ete-arrete"]}
+- {id: "fr.v.coupable", text: "coupable", pos: "adjective", ipa: "ku.pabl", syllables: ["cou", "pable"], stress: 1, emoji: "👉", examples: ["fr.s.le-presume-coupable-a-ete-arrete"]}
+- {id: "fr.v.l-accuse", text: "l'accusé", pos: "noun", gender: "m", ipa: "la.ky.ze", syllables: ["l'a", "ccu", "sé"], stress: 2, emoji: "🕶️", feminine: "l'accusée", feminine_ipa: "la.ky.ze", examples: ["fr.s.l-accuse-aurait-quitte-le-pays"]}
+- {id: "fr.v.dementir", text: "démentir", pos: "verb", ipa: "de.mɑ̃.tiʁ", syllables: ["dé", "men", "tir"], stress: 2, emoji: "🙅", examples: ["fr.s.le-gouvernement-a-dementi-l-information"]}
+- {id: "fr.v.l-infox", text: "l'infox", pos: "noun", gender: "f", ipa: "lɛ̃.fɔks", syllables: ["l'in", "fox"], stress: 1, emoji: "🦊", examples: ["fr.s.mefie-toi-c-est-surement-une-infox"]}
+- {id: "fr.v.la-desinformation", text: "la désinformation", pos: "noun", gender: "f", ipa: "la.de.zɛ̃.fɔʁ.ma.sjɔ̃", syllables: ["la", "dé", "sin", "for", "ma", "tion"], stress: 5, emoji: "🌀", examples: ["fr.s.la-desinformation-circule-tres-vite"]}
+- {id: "fr.v.relayer", text: "relayer", pos: "verb", ipa: "ʁə.le.je", syllables: ["re", "la", "yer"], stress: 2, emoji: "📣", examples: ["fr.s.beaucoup-de-medias-ont-relaye-la-rumeur"]}
+- {id: "fr.v.viral", text: "viral", pos: "adjective", ipa: "vi.ʁal", syllables: ["vi", "ral"], stress: 1, emoji: "🦠", feminine: "virale", feminine_ipa: "vi.ʁal", examples: ["fr.s.la-video-est-devenue-virale-en-une-nuit"]}
+- {id: "fr.v.le-fait", text: "le fait", pos: "noun", gender: "m", ipa: "lə.fɛ", syllables: ["le", "fait"], stress: 1, emoji: "📌", examples: ["fr.s.le-fait-est-que-personne-ne-sait"]}
+- {id: "fr.v.partial", text: "partial", pos: "adjective", ipa: "paʁ.sjal", syllables: ["par", "tial"], stress: 1, emoji: "↗️", feminine: "partiale", feminine_ipa: "paʁ.sjal", examples: ["fr.s.cet-article-est-partial"]}
+- {id: "fr.v.le-parti-pris", text: "le parti pris", pos: "noun", gender: "m", ipa: "lə.paʁ.ti.pʁi", syllables: ["le", "par", "ti", "pris"], stress: 3, emoji: "🎭", examples: ["fr.s.le-journaliste-a-un-parti-pris-evident"]}
+- {id: "fr.v.neutre", text: "neutre", pos: "adjective", ipa: "nøtʁ", syllables: ["neutre"], stress: 0, emoji: "⚪", examples: ["fr.s.il-essaie-de-rester-neutre"]}
+- {id: "fr.v.objectif", text: "objectif", pos: "adjective", ipa: "ɔb.ʒɛk.tif", syllables: ["ob", "jec", "tif"], stress: 2, emoji: "🎯", feminine: "objective", feminine_ipa: "ɔb.ʒɛk.tiv", examples: ["fr.s.ce-reportage-est-assez-objectif"]}
+- {id: "fr.v.le-gros-titre", text: "le gros titre", pos: "noun", gender: "m", ipa: "lə.ɡʁo.titʁ", syllables: ["le", "gros", "titre"], stress: 2, emoji: "📰", examples: ["fr.s.le-gros-titre-est-trompeur"]}
+- {id: "fr.v.l-editorial", text: "l'éditorial", pos: "noun", gender: "m", ipa: "le.di.tɔ.ʁjal", syllables: ["l'é", "di", "to", "rial"], stress: 3, emoji: "🖋️", examples: ["fr.s.l-editorial-defend-une-position-claire"]}
+- {id: "fr.v.l-algorithme", text: "l'algorithme", pos: "noun", gender: "m", ipa: "lal.ɡɔ.ʁitm", syllables: ["l'al", "go", "rithme"], stress: 2, emoji: "🤖", examples: ["fr.s.l-algorithme-choisit-ce-que-tu-vois"]}
+- {id: "fr.v.la-bulle", text: "la bulle", pos: "noun", gender: "f", ipa: "la.byl", syllables: ["la", "bulle"], stress: 1, emoji: "🫧", examples: ["fr.s.les-algorithmes-nous-enferment-dans-une-bulle"]}
+- {id: "fr.v.enfermer", text: "enfermer", pos: "verb", ipa: "ɑ̃.fɛʁ.me", syllables: ["en", "fer", "mer"], stress: 2, emoji: "🔒", examples: ["fr.s.les-algorithmes-nous-enferment-dans-une-bulle"]}
+- {id: "fr.v.la-censure", text: "la censure", pos: "noun", gender: "f", ipa: "la.sɑ̃.syʁ", syllables: ["la", "cen", "sure"], stress: 2, emoji: "⬛", examples: ["fr.s.certains-parlent-de-censure"]}
+- {id: "fr.v.la-liberte-d-expression", text: "la liberté d'expression", pos: "noun", gender: "f", ipa: "la.li.bɛʁ.te.dɛks.pʁɛ.sjɔ̃", syllables: ["la", "li", "ber", "té", "d'ex", "pre", "ssion"], stress: 6, emoji: "🗽", examples: ["fr.s.la-liberte-d-expression-a-des-limites"]}
+- {id: "fr.v.manipuler", text: "manipuler", pos: "verb", ipa: "ma.ni.py.le", syllables: ["ma", "ni", "pu", "ler"], stress: 3, emoji: "🎎", examples: ["fr.s.on-peut-facilement-manipuler-une-image"]}

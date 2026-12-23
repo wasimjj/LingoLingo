@@ -1612,6 +1612,58 @@ entries:
   fr.v.la-cellule: {respelling: la say-LEWL}
   fr.v.revolutionnaire: {respelling: ray-vo-lew-syo-NAIR}
   # end l48
+  # gen l49
+  fr.v.demissionner: {respelling: day-mee-syo-NAY}
+  fr.v.l-incendie: {respelling: lan-sahn-DEE}
+  fr.v.criminel: {respelling: kree-mee-NEL}
+  fr.v.presume: {respelling: pray-zew-MAY}
+  fr.v.coupable: {respelling: koo-PABL}
+  fr.v.l-accuse: {respelling: la-kew-ZAY}
+  fr.v.dementir: {respelling: day-mahn-TEER}
+  fr.v.l-infox: {respelling: lan-FOKS}
+  fr.v.la-desinformation: {respelling: la day-zan-for-ma-SYOHN}
+  fr.v.relayer: {respelling: ruh-lay-YAY}
+  fr.v.viral: {respelling: vee-RAL}
+  fr.v.le-fait: {respelling: luh FEH}
+  fr.v.partial: {respelling: par-SYAL}
+  fr.v.le-parti-pris: {respelling: luh par-tee PREE}
+  fr.v.neutre: {respelling: NUHTR}
+  fr.v.objectif: {respelling: ob-zhek-TEEF}
+  fr.v.le-gros-titre: {respelling: luh groh TEETR}
+  fr.v.l-editorial: {respelling: lay-dee-to-RYAL}
+  fr.v.l-algorithme: {respelling: lal-go-REETM}
+  fr.v.la-bulle: {respelling: la BEWL}
+  fr.v.enfermer: {respelling: ahn-fair-MAY}
+  fr.v.la-censure: {respelling: la sahn-SEWR}
+  fr.v.la-liberte-d-expression: {respelling: la lee-bair-TAY dex-preh-SYOHN}
+  fr.v.manipuler: {respelling: ma-nee-pew-LAY}
+  # end l49
+  # gen l50
+  fr.v.s-expatrier: {respelling: sex-pa-tree-YAY}
+  fr.v.s-adapter: {respelling: sa-dap-TAY}
+  fr.v.le-choc-culturel: {respelling: luh shok kewl-tew-REL}
+  fr.v.le-mal-du-pays: {respelling: luh mal dew pay-EE}
+  fr.v.le-depaysement: {respelling: luh day-pay-eez-MAHN}
+  fr.v.s-integrer: {respelling: san-tay-GRAY}
+  fr.v.contrairement-a: {respelling: kohn-trair-MAHN a}
+  fr.v.a-l-inverse: {respelling: a lan-VAIRS}
+  fr.v.differer: {respelling: dee-fay-RAY}
+  fr.v.autant-autant: {respelling: oh-TAHN oh-TAHN}
+  fr.v.le-cliche: {respelling: luh klee-SHAY}
+  fr.v.generaliser: {respelling: zhay-nay-ra-lee-ZAY}
+  fr.v.le-titre-de-sejour: {respelling: luh TEETR duh say-ZHOOR}
+  fr.v.la-prefecture: {respelling: la pray-fek-TEWR}
+  fr.v.renouveler: {respelling: ruh-noo-VLAY}
+  fr.v.les-demarches: {respelling: lay day-MARSH}
+  fr.v.la-paperasse: {respelling: la pa-PRAS}
+  fr.v.interminable: {respelling: an-tair-mee-NABL}
+  fr.v.la-bise: {respelling: la BEEZ}
+  fr.v.tutoyer: {respelling: tew-twa-YAY}
+  fr.v.vouvoyer: {respelling: voo-vwa-YAY}
+  fr.v.le-savoir-vivre: {respelling: luh sa-vwar-VEEVR}
+  fr.v.chaleureux: {respelling: sha-luh-RUH}
+  fr.v.se-sentir-chez-soi: {respelling: suh sahn-teer shay SWA}
+  # end l50
 
 sounds:
   - id: nasal-an

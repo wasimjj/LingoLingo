@@ -1,0 +1,33 @@
+# Level 49: Media and truth. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.ministre", text: "ministre", ipa: "mi.nistʁ", review: "draft_ai"}
+- {id: "fr.w.demissionne", text: "démissionné", ipa: "de.mi.sjɔ.ne", of: "démissionner", review: "draft_ai"}
+- {id: "fr.w.d-origine", text: "d'origine", ipa: "dɔ.ʁi.ʒin", of: "de + origine", review: "draft_ai"}
+- {id: "fr.w.criminelle", text: "criminelle", ipa: "kʁi.mi.nɛl", of: "criminel", review: "draft_ai"}
+- {id: "fr.w.pompiers", text: "pompiers", ipa: "pɔ̃.pje", of: "pompier", review: "draft_ai"}
+- {id: "fr.w.maitrise", text: "maîtrisé", ipa: "mɛ.tʁi.ze", of: "maîtriser", review: "draft_ai"}
+- {id: "fr.w.l-incendie", text: "l'incendie", ipa: "lɛ̃.sɑ̃.di", of: "le + incendie", review: "draft_ai"}
+- {id: "fr.w.quitte-2", text: "quitté", ipa: "ki.te", of: "quitter", review: "draft_ai"}
+- {id: "fr.w.dementi", text: "démenti", ipa: "de.mɑ̃.ti", of: "démentir", review: "draft_ai"}
+- {id: "fr.w.surement", text: "sûrement", ipa: "syʁ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.circule", text: "circule", ipa: "siʁ.kyl", of: "circuler", review: "draft_ai"}
+- {id: "fr.w.relaye", text: "relayé", ipa: "ʁə.le.je", of: "relayer", review: "draft_ai"}
+- {id: "fr.w.medias", text: "médias", ipa: "me.dja", of: "média", review: "draft_ai"}
+- {id: "fr.w.devenue", text: "devenue", ipa: "də.və.ny", of: "devenir", review: "draft_ai"}
+- {id: "fr.w.virale", text: "virale", ipa: "vi.ʁal", of: "viral", review: "draft_ai"}
+- {id: "fr.w.faits", text: "faits", ipa: "fɛ", of: "fait", review: "draft_ai"}
+- {id: "fr.w.evident", text: "évident", ipa: "e.vi.dɑ̃", review: "draft_ai"}
+- {id: "fr.w.essaie", text: "essaie", ipa: "e.sɛ", of: "essayer", review: "draft_ai"}
+- {id: "fr.w.reportage", text: "reportage", ipa: "ʁə.pɔʁ.taʒ", review: "draft_ai"}
+- {id: "fr.w.titre", text: "titre", ipa: "titʁ", review: "draft_ai"}
+- {id: "fr.w.trompeur", text: "trompeur", ipa: "tʁɔ̃.pœʁ", review: "draft_ai"}
+- {id: "fr.w.defend", text: "défend", ipa: "de.fɑ̃", of: "défendre", review: "draft_ai"}
+- {id: "fr.w.position", text: "position", ipa: "po.zi.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.claire", text: "claire", ipa: "klɛʁ", of: "clair", review: "draft_ai"}
+- {id: "fr.w.algorithmes", text: "algorithmes", ipa: "al.ɡɔ.ʁitm", of: "algorithme", review: "draft_ai"}
+- {id: "fr.w.enferment", text: "enferment", ipa: "ɑ̃.fɛʁm", of: "enfermer", review: "draft_ai"}
+- {id: "fr.w.choisit", text: "choisit", ipa: "ʃwa.zi", of: "choisir", review: "draft_ai"}
+- {id: "fr.w.limites", text: "limites", ipa: "li.mit", of: "limite", review: "draft_ai"}
+- {id: "fr.w.image", text: "image", ipa: "i.maʒ", review: "draft_ai"}
+- {id: "fr.w.liberte", text: "liberté", ipa: "li.bɛʁ.te", review: "draft_ai"}
+- {id: "fr.w.d-expression", text: "d'expression", ipa: "dɛks.pʁɛ.sjɔ̃", of: "de + expression", review: "draft_ai"}
+- {id: "fr.w.gouvernement", text: "gouvernement", ipa: "ɡu.vɛʁ.nə.mɑ̃", review: "draft_ai"}
