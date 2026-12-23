@@ -1872,6 +1872,58 @@ entries:
   fr.v.crever-l-abces: {respelling: kruh-VAY lap-SEH}
   fr.v.le-malentendu: {respelling: luh ma-lahn-tahn-DEW}
   # end l58
+  # gen l59
+  fr.v.la-banlieue: {respelling: la bahn-LYUH}
+  fr.v.le-centre-ville: {respelling: luh sahn-truh-VEEL}
+  fr.v.la-metropole: {respelling: la may-tro-POL}
+  fr.v.le-logement: {respelling: luh lozh-MAHN}
+  fr.v.s-aggraver: {respelling: sa-gra-VAY}
+  fr.v.la-gentrification: {respelling: la zhahn-tree-fee-ka-SYOHN}
+  fr.v.l-embouteillage: {respelling: lahn-boo-teh-YAZH}
+  fr.v.les-transports-en-commun: {respelling: lay trahns-POR ahn ko-MUHN}
+  fr.v.sature: {respelling: sa-tew-RAY}
+  fr.v.la-piste-cyclable: {respelling: la peest see-KLABL}
+  fr.v.la-zone-pietonne: {respelling: la zohn pyay-TON}
+  fr.v.amenager: {respelling: a-may-na-ZHAY}
+  fr.v.les-inegalites: {respelling: lay-zee-nay-ga-lee-TAY}
+  fr.v.la-precarite: {respelling: la pray-ka-ree-TAY}
+  fr.v.le-sans-abri: {respelling: luh sahn-za-BREE}
+  fr.v.la-solidarite: {respelling: la so-lee-da-ree-TAY}
+  fr.v.le-benevolat: {respelling: luh bay-nay-vo-LA}
+  fr.v.le-lien-social: {respelling: luh lyan so-SYAL}
+  fr.v.a-condition-que: {respelling: a kohn-dee-SYOHN kuh}
+  fr.v.abordable: {respelling: a-bor-DABL}
+  fr.v.la-mixite: {respelling: la meek-see-TAY}
+  fr.v.pourvu-que: {respelling: poor-VEW kuh}
+  fr.v.mettre-en-place: {respelling: metr ahn PLAS}
+  fr.v.rehabiliter: {respelling: ray-a-bee-lee-TAY}
+  # end l59
+  # gen l60
+  fr.v.le-discours: {respelling: luh dees-KOOR}
+  fr.v.prendre-la-parole: {respelling: prahndr la pa-ROL}
+  fr.v.l-honneur: {respelling: lo-NUHR}
+  fr.v.le-trac: {respelling: luh TRAK}
+  fr.v.l-auditoire: {respelling: loh-dee-TWAR}
+  fr.v.le-public: {respelling: luh pew-BLEEK}
+  fr.v.en-premier-lieu: {respelling: ahn pruh-myay LYUH}
+  fr.v.souligner: {respelling: soo-lee-NYAY}
+  fr.v.le-contexte: {respelling: luh kohn-TEKST}
+  fr.v.le-fil-conducteur: {respelling: luh feel kohn-dewk-TUHR}
+  fr.v.l-anecdote: {respelling: la-nek-DOT}
+  fr.v.la-diapositive: {respelling: la dya-po-zee-TEEV}
+  fr.v.articuler: {respelling: ar-tee-kew-LAY}
+  fr.v.le-debit: {respelling: luh day-BEE}
+  fr.v.le-regard: {respelling: luh ruh-GAR}
+  fr.v.le-geste: {respelling: luh ZHEST}
+  fr.v.improviser: {respelling: an-pro-vee-ZAY}
+  fr.v.percutant: {respelling: pair-kew-TAHN}
+  fr.v.interrompre: {respelling: an-tay-ROHNPR}
+  fr.v.pertinent: {respelling: pair-tee-NAHN}
+  fr.v.permettre: {respelling: pair-METR}
+  fr.v.ceder-la-parole: {respelling: say-DAY la pa-ROL}
+  fr.v.l-attention: {respelling: la-tahn-SYOHN}
+  fr.v.conclure: {respelling: kohn-KLEWR}
+  # end l60
 
 sounds:
   - id: nasal-an

@@ -1,0 +1,25 @@
+# Level 60: Speaking in public. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.le-discours", text: "le discours", pos: "noun", gender: "m", ipa: "lə.dis.kuʁ", syllables: ["le", "dis", "cours"], stress: 2, emoji: "🎤", examples: ["fr.s.son-discours-a-dure-vingt-minutes"]}
+- {id: "fr.v.prendre-la-parole", text: "prendre la parole", pos: "expression", ipa: "pʁɑ̃dʁ.la.pa.ʁɔl", syllables: ["pren", "dre", "la", "pa", "role"], stress: 4, emoji: "🙋", examples: ["fr.s.c-est-un-honneur-pour-moi-de-prendre-la-parole"]}
+- {id: "fr.v.l-honneur", text: "l'honneur", pos: "noun", gender: "m", ipa: "lɔ.nœʁ", syllables: ["l'ho", "nneur"], stress: 1, emoji: "🏅", examples: ["fr.s.c-est-un-honneur-pour-moi-de-prendre-la-parole"]}
+- {id: "fr.v.le-trac", text: "le trac", pos: "noun", gender: "m", ipa: "lə.tʁak", syllables: ["le", "trac"], stress: 1, emoji: "😬", examples: ["fr.s.j-ai-toujours-le-trac-avant-de-parler"]}
+- {id: "fr.v.l-auditoire", text: "l'auditoire", pos: "noun", gender: "m", ipa: "lo.di.twaʁ", syllables: ["l'au", "di", "toire"], stress: 2, emoji: "👥", examples: ["fr.s.l-auditoire-etait-tres-attentif"]}
+- {id: "fr.v.le-public", text: "le public", pos: "noun", gender: "m", ipa: "lə.py.blik", syllables: ["le", "pu", "blic"], stress: 2, emoji: "🎭", examples: ["fr.s.le-public-a-applaudi-longtemps"]}
+- {id: "fr.v.en-premier-lieu", text: "en premier lieu", pos: "adverb", ipa: "ɑ̃.pʁə.mje.ljø", syllables: ["en", "pre", "mier", "lieu"], stress: 3, emoji: "1️⃣", examples: ["fr.s.en-premier-lieu-je-presenterai-le-contexte"]}
+- {id: "fr.v.souligner", text: "souligner", pos: "verb", ipa: "su.li.ɲe", syllables: ["sou", "li", "gner"], stress: 2, emoji: "🖍️", examples: ["fr.s.je-voudrais-souligner-un-point-important"]}
+- {id: "fr.v.le-contexte", text: "le contexte", pos: "noun", gender: "m", ipa: "lə.kɔ̃.tɛkst", syllables: ["le", "con", "texte"], stress: 2, emoji: "🗺️", examples: ["fr.s.en-premier-lieu-je-presenterai-le-contexte"]}
+- {id: "fr.v.le-fil-conducteur", text: "le fil conducteur", pos: "noun", gender: "m", ipa: "lə.fil.kɔ̃.dyk.tœʁ", syllables: ["le", "fil", "con", "duc", "teur"], stress: 4, emoji: "🧵", examples: ["fr.s.quel-est-le-fil-conducteur-de-ton-expose"]}
+- {id: "fr.v.l-anecdote", text: "l'anecdote", pos: "noun", gender: "f", ipa: "la.nɛk.dɔt", syllables: ["l'a", "nec", "dote"], stress: 2, emoji: "📖", examples: ["fr.s.commence-par-une-anecdote"]}
+- {id: "fr.v.la-diapositive", text: "la diapositive", pos: "noun", gender: "f", ipa: "la.dja.pɔ.zi.tiv", syllables: ["la", "dia", "po", "si", "tive"], stress: 4, emoji: "🖼️", examples: ["fr.s.passons-a-la-diapositive-suivante"]}
+- {id: "fr.v.articuler", text: "articuler", pos: "verb", ipa: "aʁ.ti.ky.le", syllables: ["ar", "ti", "cu", "ler"], stress: 3, emoji: "👄", examples: ["fr.s.articule-et-ralentis-ton-debit"]}
+- {id: "fr.v.le-debit", text: "le débit", pos: "noun", gender: "m", ipa: "lə.de.bi", syllables: ["le", "dé", "bit"], stress: 2, emoji: "⏱️", examples: ["fr.s.articule-et-ralentis-ton-debit"]}
+- {id: "fr.v.le-regard", text: "le regard", pos: "noun", gender: "m", ipa: "lə.ʁə.ɡaʁ", syllables: ["le", "re", "gard"], stress: 2, emoji: "👁️", examples: ["fr.s.cherche-le-regard-du-public"]}
+- {id: "fr.v.le-geste", text: "le geste", pos: "noun", gender: "m", ipa: "lə.ʒɛst", syllables: ["le", "geste"], stress: 1, emoji: "👐", examples: ["fr.s.chaque-geste-doit-avoir-un-sens"]}
+- {id: "fr.v.improviser", text: "improviser", pos: "verb", ipa: "ɛ̃.pʁɔ.vi.ze", syllables: ["im", "pro", "vi", "ser"], stress: 3, emoji: "🎷", examples: ["fr.s.j-ai-du-improviser-la-fin"]}
+- {id: "fr.v.percutant", text: "percutant", pos: "adjective", ipa: "pɛʁ.ky.tɑ̃", syllables: ["per", "cu", "tant"], stress: 2, emoji: "🥊", feminine: "percutante", feminine_ipa: "pɛʁ.ky.tɑ̃t", examples: ["fr.s.ton-introduction-est-tres-percutante"]}
+- {id: "fr.v.interrompre", text: "interrompre", pos: "verb", ipa: "ɛ̃.te.ʁɔ̃pʁ", syllables: ["in", "te", "rrom", "pre"], stress: 3, emoji: "✋", examples: ["fr.s.permettez-moi-de-vous-interrompre"]}
+- {id: "fr.v.pertinent", text: "pertinent", pos: "adjective", ipa: "pɛʁ.ti.nɑ̃", syllables: ["per", "ti", "nent"], stress: 2, emoji: "🎯", feminine: "pertinente", feminine_ipa: "pɛʁ.ti.nɑ̃t", examples: ["fr.s.c-est-une-question-tres-pertinente"]}
+- {id: "fr.v.permettre", text: "permettre", pos: "verb", ipa: "pɛʁ.mɛtʁ", syllables: ["per", "mettre"], stress: 1, emoji: "🙏", examples: ["fr.s.permettez-moi-de-vous-interrompre"]}
+- {id: "fr.v.ceder-la-parole", text: "céder la parole", pos: "expression", ipa: "se.de.la.pa.ʁɔl", syllables: ["cé", "der", "la", "pa", "role"], stress: 4, emoji: "🎙️", examples: ["fr.s.je-cede-la-parole-a-ma-collegue"]}
+- {id: "fr.v.l-attention", text: "l'attention", pos: "noun", gender: "f", ipa: "la.tɑ̃.sjɔ̃", syllables: ["l'a", "tten", "tion"], stress: 2, emoji: "👂", examples: ["fr.s.je-vous-remercie-de-votre-attention"]}
+- {id: "fr.v.conclure", text: "conclure", pos: "verb", ipa: "kɔ̃.klyʁ", syllables: ["con", "clure"], stress: 1, emoji: "🏁", examples: ["fr.s.pour-conclure-je-dirais-que-tout-reste-possible"]}

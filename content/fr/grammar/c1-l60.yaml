@@ -1,0 +1,5 @@
+# Level 60: Speaking in public. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.opening-a-speech", cefr: "C1.2", examples: ["fr.s.mesdames-et-messieurs-je-tiens-d-abord-a-vous-remercier-d-etre-venus", "fr.s.c-est-un-honneur-pour-moi-de-prendre-la-parole", "fr.s.son-discours-a-dure-vingt-minutes"]}
+- {id: "fr.g.structuring-a-talk", cefr: "C1.2", examples: ["fr.s.en-premier-lieu-je-presenterai-le-contexte", "fr.s.je-voudrais-souligner-un-point-important", "fr.s.sans-le-contexte-on-ne-comprend-rien"]}
+- {id: "fr.g.delivery", cefr: "C1.2", examples: ["fr.s.articule-et-ralentis-ton-debit", "fr.s.son-debit-est-beaucoup-trop-rapide", "fr.s.cherche-le-regard-du-public"]}
+- {id: "fr.g.closing-a-speech", cefr: "C1.2", examples: ["fr.s.c-est-une-question-tres-pertinente", "fr.s.permettez-moi-de-vous-interrompre", "fr.s.desole-je-ne-voulais-pas-t-interrompre"]}

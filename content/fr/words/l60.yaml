@@ -1,0 +1,25 @@
+# Level 60: Speaking in public. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.mesdames", text: "mesdames", ipa: "me.dam", of: "madame", review: "draft_ai"}
+- {id: "fr.w.messieurs", text: "messieurs", ipa: "me.sjø", of: "monsieur", review: "draft_ai"}
+- {id: "fr.w.d-abord", text: "d'abord", ipa: "da.bɔʁ", review: "draft_ai"}
+- {id: "fr.w.honneur", text: "honneur", ipa: "ɔ.nœʁ", review: "draft_ai"}
+- {id: "fr.w.parole", text: "parole", ipa: "pa.ʁɔl", review: "draft_ai"}
+- {id: "fr.w.attentif", text: "attentif", ipa: "a.tɑ̃.tif", review: "draft_ai"}
+- {id: "fr.w.presenterai", text: "présenterai", ipa: "pʁe.zɑ̃t.ʁe", of: "présenter", review: "draft_ai"}
+- {id: "fr.w.fil", text: "fil", ipa: "fil", review: "draft_ai"}
+- {id: "fr.w.conducteur", text: "conducteur", ipa: "kɔ̃.dyk.tœʁ", review: "draft_ai"}
+- {id: "fr.w.expose", text: "exposé", ipa: "ɛks.po.ze", review: "draft_ai"}
+- {id: "fr.w.passons", text: "passons", ipa: "pa.sɔ̃", of: "passer", review: "draft_ai"}
+- {id: "fr.w.suivante", text: "suivante", ipa: "sɥi.vɑ̃t", of: "suivant", review: "draft_ai"}
+- {id: "fr.w.articule", text: "articule", ipa: "aʁ.ti.kyl", of: "articuler", review: "draft_ai"}
+- {id: "fr.w.ralentis", text: "ralentis", ipa: "ʁa.lɑ̃.ti", of: "ralentir", review: "draft_ai"}
+- {id: "fr.w.rapide", text: "rapide", ipa: "ʁa.pid", review: "draft_ai"}
+- {id: "fr.w.introduction", text: "introduction", ipa: "ɛ̃.tʁɔ.dyk.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.percutante", text: "percutante", ipa: "pɛʁ.ky.tɑ̃t", of: "percutant", review: "draft_ai"}
+- {id: "fr.w.permettez-moi", text: "permettez-moi", ipa: "pɛʁ.mɛ.te.mwa", of: "permettre", review: "draft_ai"}
+- {id: "fr.w.t-interrompre", text: "t'interrompre", ipa: "tɛ̃.te.ʁɔ̃pʁ", of: "te + interrompre", review: "draft_ai"}
+- {id: "fr.w.cede", text: "cède", ipa: "sɛd", of: "céder", review: "draft_ai"}
+- {id: "fr.w.dirais", text: "dirais", ipa: "di.ʁɛ", of: "dire", review: "draft_ai"}
+- {id: "fr.w.pertinente", text: "pertinente", ipa: "pɛʁ.ti.nɑ̃t", of: "pertinent", review: "draft_ai"}
+- {id: "fr.w.question", text: "question", ipa: "kɛs.tjɔ̃", review: "draft_ai"}
+- {id: "fr.w.remercie", text: "remercie", ipa: "ʁə.mɛʁ.si", of: "remercier", review: "draft_ai"}

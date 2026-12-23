@@ -1,0 +1,142 @@
+# English overlay for level 59. Drafted by AI: not yet reviewed.
+fr.l59:
+  title: "City life"
+  description: "Talk about housing, transport and inequality in cities, and make proposals with conditions."
+  goals:
+    - {id: g1, review: draft_ai, text: "Discuss housing, suburbs and the housing crisis"}
+    - {id: g2, review: draft_ai, text: "Talk about transport and urban planning"}
+    - {id: g3, review: draft_ai, text: "Make proposals for your town with pourvu que and à condition que"}
+fr.l59.u1:
+  title: "City and suburbs"
+  description: "Housing and the shape of the city."
+  tip: "La banlieue = the suburbs (often the outskirts of big cities). Le logement = housing."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe where people live in a city"}
+    - {id: g2, review: draft_ai, text: "Talk about the housing crisis"}
+fr.l59.u1.k1: {title: "Moving out"}
+fr.l59.u1.k2: {title: "The housing crisis"}
+fr.l59.u1.k3: {title: "Listen: where do they live?"}
+fr.l59.u1.k4: {title: "Checkpoint"}
+fr.l59.u2:
+  title: "Getting around"
+  description: "Traffic, public transport and urban planning."
+  tip: "Les transports en commun = public transport. Aménager = to develop, to lay out (a space)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about traffic and public transport"}
+    - {id: g2, review: draft_ai, text: "Describe how a city is laid out"}
+fr.l59.u2.k1: {title: "Traffic jams"}
+fr.l59.u2.k2: {title: "Cycle lanes"}
+fr.l59.u2.k3: {title: "Describe your town"}
+fr.l59.u2.k4: {title: "Checkpoint"}
+fr.l59.u3:
+  title: "Living together"
+  description: "Inequality, insecurity and solidarity."
+  tip: "La précarité = insecurity (jobs, housing). Le bénévolat = volunteering. Le lien social = social ties."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about inequality and exclusion"}
+    - {id: g2, review: draft_ai, text: "Talk about solidarity and volunteering"}
+fr.l59.u3.k1: {title: "Inequality"}
+fr.l59.u3.k2: {title: "Volunteering"}
+fr.l59.u3.k3: {title: "Review"}
+fr.l59.u3.k4: {title: "Checkpoint"}
+fr.l59.u4:
+  title: "My proposal"
+  description: "Making proposals with conditions."
+  tip: "Pourvu que + subjunctive = provided that (also: let's hope that). À condition que + subjunctive = on condition that."
+  goals:
+    - {id: g1, review: draft_ai, text: "Propose a change for your town"}
+    - {id: g2, review: draft_ai, text: "Set conditions on a proposal"}
+fr.l59.u4.k1: {title: "On condition that"}
+fr.l59.u4.k2: {title: "Let's hope it works"}
+fr.l59.u4.k3: {title: "Propose a change"}
+fr.l59.u4.k4: {title: "Checkpoint"}
+
+fr.s.beaucoup-de-jeunes-quittent-le-centre-ville-pour-la-banlieue: {tr: "Many young people leave the town centre for the suburbs."}
+fr.s.j-habite-en-banlieue-a-vingt-minutes-de-paris: {tr: "I live in the suburbs, twenty minutes from Paris."}
+fr.s.lyon-est-une-grande-metropole: {tr: "Lyon is a big city."}
+fr.s.la-crise-du-logement-s-aggrave: {tr: "The housing crisis is getting worse."}
+fr.s.trouver-un-logement-ici-est-tres-difficile: {tr: "Finding accommodation here is very hard."}
+fr.s.la-gentrification-fait-monter-les-prix: {tr: "Gentrification drives prices up."}
+fr.s.il-y-a-un-embouteillage-sur-le-peripherique: {tr: "There's a traffic jam on the ring road."}
+fr.s.je-prends-les-transports-en-commun-tous-les-jours: {tr: "I take public transport every day."}
+fr.s.le-reseau-est-sature-aux-heures-de-pointe: {tr: "The network is overloaded at rush hour."}
+fr.s.la-ville-a-amenage-une-nouvelle-piste-cyclable: {tr: "The city has built a new cycle lane."}
+fr.s.le-centre-est-devenu-une-zone-pietonne: {tr: "The centre has become a pedestrian area."}
+fr.s.on-va-amenager-un-parc-ici: {tr: "They're going to build a park here."}
+fr.s.les-inegalites-se-creusent-dans-les-grandes-villes: {tr: "Inequality is widening in big cities."}
+fr.s.la-precarite-touche-de-plus-en-plus-d-etudiants: {tr: "More and more students face insecurity."}
+fr.s.un-sans-abri-dort-devant-la-gare: {tr: "A homeless man sleeps in front of the station."}
+fr.s.la-solidarite-entre-voisins-est-essentielle: {tr: "Solidarity between neighbours is essential."}
+fr.s.je-fais-du-benevolat-le-samedi: {tr: "I do voluntary work on Saturdays."}
+fr.s.ce-cafe-recree-du-lien-social: {tr: "This café rebuilds social ties."}
+fr.s.je-suis-pour-a-condition-que-les-loyers-restent-abordables: {tr: "I'm in favour, provided rents stay affordable."}
+fr.s.le-quartier-a-besoin-de-mixite: {tr: "The neighbourhood needs a social mix."}
+fr.s.ce-logement-est-enfin-abordable: {tr: "This home is finally affordable."}
+fr.s.pourvu-que-ca-marche: {tr: "Let's hope it works!"}
+fr.s.il-faut-mettre-en-place-des-aides: {tr: "We need to set up financial help."}
+fr.s.la-mairie-veut-rehabiliter-les-vieux-immeubles: {tr: "The town hall wants to renovate the old buildings."}
+fr.g.housing:
+  title: "Housing and the city"
+  summary: "Beaucoup de jeunes quittent le centre-ville pour la banlieue. La crise du logement s'aggrave."
+  body: |
+    - **le centre-ville** — the town centre · **la banlieue** — the suburbs
+    - **la métropole** — the big city, the metropolis
+    - **le logement** — housing, accommodation · **le logement social** — social housing
+    - **la crise du logement** — the housing crisis
+    - **la gentrification** — gentrification
+fr.v.la-banlieue: {gloss: ["the suburbs", "the outskirts"]}
+fr.v.le-centre-ville: {gloss: ["the town centre", "downtown"]}
+fr.v.la-metropole: {gloss: ["the big city", "the metropolis"]}
+fr.v.le-logement: {gloss: ["housing", "accommodation"]}
+fr.v.s-aggraver: {gloss: ["to get worse"]}
+fr.v.la-gentrification: {gloss: ["gentrification"]}
+fr.g.urban-planning:
+  title: "Transport and planning"
+  summary: "Les transports en commun sont saturés. La ville a aménagé des pistes cyclables."
+  body: |
+    - **l'embouteillage** (m) — the traffic jam
+    - **les transports en commun** — public transport
+    - **la piste cyclable** — the cycle lane
+    - **la zone piétonne** — the pedestrian area
+    - **l'espace vert** (m) — the green space
+    - **aménager** — to develop, to lay out
+fr.v.l-embouteillage: {gloss: ["the traffic jam"]}
+fr.v.les-transports-en-commun: {gloss: ["public transport"]}
+fr.v.sature: {gloss: ["saturated", "overloaded"]}
+fr.v.la-piste-cyclable: {gloss: ["the cycle lane"]}
+fr.v.la-zone-pietonne: {gloss: ["the pedestrian area"]}
+fr.v.amenager: {gloss: ["to develop", "to lay out"]}
+fr.g.solidarity:
+  title: "Inequality and solidarity"
+  summary: "Les inégalités se creusent. Le bénévolat recrée du lien social."
+  body: |
+    - **les inégalités** (f) — inequality · **se creuser** — to widen
+    - **la précarité** — insecurity, precariousness · **précaire** — precarious
+    - **le / la sans-abri** — the homeless person
+    - **la solidarité** — solidarity · **le bénévolat** — volunteering
+    - **le lien social** — social ties
+fr.v.les-inegalites: {gloss: ["inequality", "inequalities"]}
+fr.v.la-precarite: {gloss: ["insecurity", "precariousness"]}
+fr.v.le-sans-abri: {gloss: ["the homeless person"]}
+fr.v.la-solidarite: {gloss: ["solidarity"]}
+fr.v.le-benevolat: {gloss: ["volunteering", "voluntary work"]}
+fr.v.le-lien-social: {gloss: ["social ties"]}
+fr.g.provided-that:
+  title: "Pourvu que, à condition que"
+  summary: "Je suis pour, à condition que les loyers restent abordables. Pourvu que ça marche !"
+  body: |
+    All + subjunctive:
+
+    | | |
+    |---|---|
+    | **à condition que** | on condition that: *…à condition que les loyers **restent** abordables.* |
+    | **pourvu que** | provided that: *…pourvu qu'on **ait** le budget.* |
+    | **Pourvu que…!** (alone) | let's hope that…!: *Pourvu que ça **marche** !* |
+
+    **mettre en place** — to set up, to put in place
+fr.v.a-condition-que: {gloss: ["on condition that", "provided that"]}
+fr.v.abordable: {gloss: ["affordable"]}
+fr.v.la-mixite: {gloss: ["social mix", "diversity"]}
+fr.v.pourvu-que: {gloss: ["provided that", "let's hope that"]}
+fr.v.mettre-en-place: {gloss: ["to set up", "to put in place"]}
+fr.v.rehabiliter: {gloss: ["to renovate", "to restore"]}

@@ -1,0 +1,182 @@
+# Level 59 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 59
+cefr: C1.2
+stage: 6
+title: City life
+description: Talk about housing, transport and inequality in cities, and make proposals with conditions.
+goals:
+  - Discuss housing, suburbs and the housing crisis
+  - Talk about transport and urban planning
+  - Make proposals for your town with pourvu que and à condition que
+units:
+  - title: City and suburbs
+    description: Housing and the shape of the city.
+    tip: 'La banlieue = the suburbs (often the outskirts of big cities). Le logement = housing.'
+    goals: [Describe where people live in a city, Talk about the housing crisis]
+    grammar:
+      id: fr.g.housing
+      title: "Housing and the city"
+      summary: Beaucoup de jeunes quittent le centre-ville pour la banlieue. La crise du logement s'aggrave.
+      body: |
+        - **le centre-ville** — the town centre · **la banlieue** — the suburbs
+        - **la métropole** — the big city, the metropolis
+        - **le logement** — housing, accommodation · **le logement social** — social housing
+        - **la crise du logement** — the housing crisis
+        - **la gentrification** — gentrification
+    lessons:
+      - title: Moving out
+        vocab:
+          - [la banlieue, noun, la.bɑ̃.ljø, la-ban-lieue, "🏘️", [the suburbs, the outskirts], la bahn-LYUH, {g: f}]
+          - [le centre-ville, noun, lə.sɑ̃.tʁə.vil, le-cen-tre-ville, "🏙️", [the town centre, downtown], luh sahn-truh-VEEL, {g: m}]
+          - [la métropole, noun, la.me.tʁɔ.pɔl, la-mé-tro-pole, "🌆", [the big city, the metropolis], la may-tro-POL, {g: f}]
+        sentences:
+          - ["Beaucoup de jeunes quittent le centre-ville pour la banlieue.", "Many young people leave the town centre for the suburbs.", []]
+          - ["J'habite en banlieue, à vingt minutes de Paris.", "I live in the suburbs, twenty minutes from Paris.", []]
+          - ["Lyon est une grande métropole.", "Lyon is a big city.", []]
+      - title: The housing crisis
+        vocab:
+          - [le logement, noun, lə.lɔʒ.mɑ̃, le-lo-ge-ment, "🏢", [housing, accommodation], luh lozh-MAHN, {g: m}]
+          - [s'aggraver, verb, sa.ɡʁa.ve, s'a-ggra-ver, "📉", [to get worse], sa-gra-VAY, {ex: s'aggrave}]
+          - [la gentrification, noun, la.ʒɑ̃.tʁi.fi.ka.sjɔ̃, la-gen-tri-fi-ca-tion, "☕", [gentrification], la zhahn-tree-fee-ka-SYOHN, {g: f}]
+        sentences:
+          - ["La crise du logement s'aggrave.", "The housing crisis is getting worse.", []]
+          - ["Trouver un logement ici est très difficile.", "Finding accommodation here is very hard.", []]
+          - ["La gentrification fait monter les prix.", "Gentrification drives prices up.", []]
+    third: "Listen: where do they live?"
+  - title: Getting around
+    description: Traffic, public transport and urban planning.
+    tip: 'Les transports en commun = public transport. Aménager = to develop, to lay out (a space).'
+    goals: [Talk about traffic and public transport, Describe how a city is laid out]
+    grammar:
+      id: fr.g.urban-planning
+      title: "Transport and planning"
+      summary: Les transports en commun sont saturés. La ville a aménagé des pistes cyclables.
+      body: |
+        - **l'embouteillage** (m) — the traffic jam
+        - **les transports en commun** — public transport
+        - **la piste cyclable** — the cycle lane
+        - **la zone piétonne** — the pedestrian area
+        - **l'espace vert** (m) — the green space
+        - **aménager** — to develop, to lay out
+    lessons:
+      - title: Traffic jams
+        vocab:
+          - [l'embouteillage, noun, lɑ̃.bu.tɛ.jaʒ, l'em-bou-tei-llage, "🚗", [the traffic jam], lahn-boo-teh-YAZH, {g: m}]
+          - [les transports en commun, noun, le.tʁɑ̃s.pɔʁ.ɑ̃.kɔ.mœ̃, les-trans-ports-en-co-mmun, "🚇", [public transport], lay trahns-POR ahn ko-MUHN, {g: m}]
+          - [saturé, adjective, sa.ty.ʁe, sa-tu-ré, "🫠", [saturated, overloaded], sa-tew-RAY, {fem: saturée, fem_ipa: sa.ty.ʁe}]
+        sentences:
+          - ["Il y a un embouteillage sur le périphérique.", "There's a traffic jam on the ring road.", []]
+          - ["Je prends les transports en commun tous les jours.", "I take public transport every day.", []]
+          - ["Le réseau est saturé aux heures de pointe.", "The network is overloaded at rush hour.", []]
+      - title: Cycle lanes
+        vocab:
+          - [la piste cyclable, noun, la.pist.si.klabl, la-piste-cy-clable, "🚲", [the cycle lane], la peest see-KLABL, {g: f}]
+          - [la zone piétonne, noun, la.zon.pje.tɔn, la-zone-pié-tonne, "🚶", [the pedestrian area], la zohn pyay-TON, {g: f}]
+          - [aménager, verb, a.me.na.ʒe, a-mé-na-ger, "🏗️", [to develop, to lay out], a-may-na-ZHAY, {ex: aménagé}]
+        sentences:
+          - ["La ville a aménagé une nouvelle piste cyclable.", "The city has built a new cycle lane.", []]
+          - ["Le centre est devenu une zone piétonne.", "The centre has become a pedestrian area.", []]
+          - ["On va aménager un parc ici.", "They're going to build a park here.", []]
+    third: Describe your town
+  - title: Living together
+    description: Inequality, insecurity and solidarity.
+    tip: 'La précarité = insecurity (jobs, housing). Le bénévolat = volunteering. Le lien social = social ties.'
+    goals: [Talk about inequality and exclusion, Talk about solidarity and volunteering]
+    grammar:
+      id: fr.g.solidarity
+      title: "Inequality and solidarity"
+      summary: Les inégalités se creusent. Le bénévolat recrée du lien social.
+      body: |
+        - **les inégalités** (f) — inequality · **se creuser** — to widen
+        - **la précarité** — insecurity, precariousness · **précaire** — precarious
+        - **le / la sans-abri** — the homeless person
+        - **la solidarité** — solidarity · **le bénévolat** — volunteering
+        - **le lien social** — social ties
+    lessons:
+      - title: Inequality
+        vocab:
+          - [les inégalités, noun, le.zi.ne.ɡa.li.te, les-zi-né-ga-li-tés, "⚖️", [inequality, inequalities], lay-zee-nay-ga-lee-TAY, {g: f}]
+          - [la précarité, noun, la.pʁe.ka.ʁi.te, la-pré-ca-ri-té, "🥶", [insecurity, precariousness], la pray-ka-ree-TAY, {g: f}]
+          - [le sans-abri, noun, lə.sɑ̃.za.bʁi, le-san-za-bri, "⛺", [the homeless person], luh sahn-za-BREE, {g: m, pl: les sans-abri}]
+        sentences:
+          - ["Les inégalités se creusent dans les grandes villes.", "Inequality is widening in big cities.", []]
+          - ["La précarité touche de plus en plus d'étudiants.", "More and more students face insecurity.", []]
+          - ["Un sans-abri dort devant la gare.", "A homeless man sleeps in front of the station.", []]
+      - title: Volunteering
+        vocab:
+          - [la solidarité, noun, la.sɔ.li.da.ʁi.te, la-so-li-da-ri-té, "🤝", [solidarity], la so-lee-da-ree-TAY, {g: f}]
+          - [le bénévolat, noun, lə.be.ne.vɔ.la, le-bé-né-vo-lat, "🙋", [volunteering, voluntary work], luh bay-nay-vo-LA, {g: m}]
+          - [le lien social, noun, lə.ljɛ̃.sɔ.sjal, le-lien-so-cial, "🔗", [social ties], luh lyan so-SYAL, {g: m}]
+        sentences:
+          - ["La solidarité entre voisins est essentielle.", "Solidarity between neighbours is essential.", []]
+          - ["Je fais du bénévolat le samedi.", "I do voluntary work on Saturdays.", []]
+          - ["Ce café recrée du lien social.", "This café rebuilds social ties.", []]
+    third: Review
+  - title: My proposal
+    description: Making proposals with conditions.
+    tip: 'Pourvu que + subjunctive = provided that (also: let''s hope that). À condition que + subjunctive = on condition that.'
+    goals: [Propose a change for your town, Set conditions on a proposal]
+    grammar:
+      id: fr.g.provided-that
+      title: "Pourvu que, à condition que"
+      summary: Je suis pour, à condition que les loyers restent abordables. Pourvu que ça marche !
+      body: |
+        All + subjunctive:
+
+        | | |
+        |---|---|
+        | **à condition que** | on condition that: *…à condition que les loyers **restent** abordables.* |
+        | **pourvu que** | provided that: *…pourvu qu'on **ait** le budget.* |
+        | **Pourvu que…!** (alone) | let's hope that…!: *Pourvu que ça **marche** !* |
+
+        **mettre en place** — to set up, to put in place
+    lessons:
+      - title: On condition that
+        vocab:
+          - [à condition que, conjunction, a.kɔ̃.di.sjɔ̃.kə, à-con-di-tion-que, "📝", [on condition that, provided that], a kohn-dee-SYOHN kuh]
+          - [abordable, adjective, a.bɔʁ.dabl, a-bor-dable, "🏷️", [affordable], a-bor-DABL]
+          - [la mixité, noun, la.mik.si.te, la-mi-xi-té, "🌈", [social mix, diversity], la meek-see-TAY, {g: f}]
+        sentences:
+          - ["Je suis pour, à condition que les loyers restent abordables.", "I'm in favour, provided rents stay affordable.", []]
+          - ["Le quartier a besoin de mixité.", "The neighbourhood needs a social mix.", []]
+          - ["Ce logement est enfin abordable.", "This home is finally affordable.", []]
+      - title: Let's hope it works
+        vocab:
+          - [pourvu que, conjunction, puʁ.vy.kə, pour-vu-que, "🤞", [provided that, let's hope that], poor-VEW kuh]
+          - [mettre en place, expression, mɛtʁ.ɑ̃.plas, mettre-en-place, "🧱", [to set up, to put in place], metr ahn PLAS, {ex: mettre en place}]
+          - [réhabiliter, verb, ʁe.a.bi.li.te, ré-ha-bi-li-ter, "🔨", [to renovate, to restore], ray-a-bee-lee-TAY]
+        sentences:
+          - ["Pourvu que ça marche !", "Let's hope it works!", []]
+          - ["Il faut mettre en place des aides.", "We need to set up financial help.", []]
+          - ["La mairie veut réhabiliter les vieux immeubles.", "The town hall wants to renovate the old buildings.", []]
+    third: Propose a change
+glossary:
+  - [quittent, kit, quitter, [leave]]
+  - ["s'aggrave", sa.ɡʁav, s'aggraver, [is getting worse]]
+  - [monter, mɔ̃.te, "", [to go up], "faire monter = to drive up"]
+  - [périphérique, pe.ʁi.fe.ʁik, "", [ring road]]
+  - [transports, tʁɑ̃s.pɔʁ, transport, [transport]]
+  - [réseau, ʁe.zo, "", [network]]
+  - [pointe, pwɛ̃t, "", [peak], "les heures de pointe = rush hour"]
+  - [cyclable, si.klabl, "", [for bikes]]
+  - [aménagé, a.me.na.ʒe, aménager, [built, laid out]]
+  - [zone, zon, "", [area, zone]]
+  - [piétonne, pje.tɔn, piéton, [pedestrian]]
+  - [inégalités, i.ne.ɡa.li.te, inégalité, [inequalities]]
+  - [creusent, kʁøz, se creuser, [widen]]
+  - ["d'étudiants", de.ty.djɑ̃, de + étudiants, [of students]]
+  - [sans-abri, sɑ̃.za.bʁi, "", [homeless person]]
+  - [voisins, vwa.zɛ̃, voisin, [neighbours]]
+  - [essentielle, e.sɑ̃.sjɛl, essentiel, [essential]]
+  - [recrée, ʁə.kʁe, recréer, [rebuilds, recreates]]
+  - [lien, ljɛ̃, "", [tie, link]]
+  - [loyers, lwa.je, loyer, [rents]]
+  - [logements, lɔʒ.mɑ̃, logement, [homes]]
+  - [aides, ɛd, aide, [financial help, aid]]
+  - [vieux, vjø, "", [old]]
+  - [immeubles, i.mœbl, immeuble, [buildings]]
+  - [abordables, a.bɔʁ.dabl, abordable, [affordable]]
+  - [centre, sɑ̃tʁ, "", [centre]]
+  - [pourvu, puʁ.vy, "", [provided], "pourvu que = provided that, let's hope"]
+  - [mettre, mɛtʁ, "", [to put]]
+  - [social, sɔ.sjal, "", [social]]

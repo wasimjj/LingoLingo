@@ -1,0 +1,5 @@
+# Level 59: City life. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.housing", cefr: "C1.2", examples: ["fr.s.beaucoup-de-jeunes-quittent-le-centre-ville-pour-la-banlieue", "fr.s.j-habite-en-banlieue-a-vingt-minutes-de-paris", "fr.s.lyon-est-une-grande-metropole"]}
+- {id: "fr.g.urban-planning", cefr: "C1.2", examples: ["fr.s.il-y-a-un-embouteillage-sur-le-peripherique", "fr.s.je-prends-les-transports-en-commun-tous-les-jours", "fr.s.le-reseau-est-sature-aux-heures-de-pointe"]}
+- {id: "fr.g.solidarity", cefr: "C1.2", examples: ["fr.s.les-inegalites-se-creusent-dans-les-grandes-villes", "fr.s.la-precarite-touche-de-plus-en-plus-d-etudiants", "fr.s.un-sans-abri-dort-devant-la-gare"]}
+- {id: "fr.g.provided-that", cefr: "C1.2", examples: ["fr.s.je-suis-pour-a-condition-que-les-loyers-restent-abordables", "fr.s.le-quartier-a-besoin-de-mixite", "fr.s.ce-logement-est-enfin-abordable"]}

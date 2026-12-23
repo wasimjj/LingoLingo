@@ -1,0 +1,137 @@
+# English overlay for level 60. Drafted by AI: not yet reviewed.
+fr.l60:
+  title: "Speaking in public"
+  description: "Give a speech or presentation in French, from the first words to the questions at the end."
+  goals:
+    - {id: g1, review: draft_ai, text: "Open and close a speech with the right formulas"}
+    - {id: g2, review: draft_ai, text: "Structure a presentation and stress key points"}
+    - {id: g3, review: draft_ai, text: "Handle your voice, nerves and the questions from the audience"}
+fr.l60.u1:
+  title: "Taking the floor"
+  description: "Opening a speech."
+  tip: "Prendre la parole = to take the floor. Avoir le trac = to have stage fright."
+  goals:
+    - {id: g1, review: draft_ai, text: "Open a speech politely"}
+    - {id: g2, review: draft_ai, text: "Talk about stage fright"}
+fr.l60.u1.k1: {title: "Ladies and gentlemen"}
+fr.l60.u1.k2: {title: "Stage fright"}
+fr.l60.u1.k3: {title: "Listen: how does the speech start?"}
+fr.l60.u1.k4: {title: "Checkpoint"}
+fr.l60.u2:
+  title: "The common thread"
+  description: "Structuring a presentation."
+  tip: "En premier lieu / en second lieu = firstly / secondly. Le fil conducteur = the common thread."
+  goals:
+    - {id: g1, review: draft_ai, text: "Structure a presentation"}
+    - {id: g2, review: draft_ai, text: "Stress the key points"}
+fr.l60.u2.k1: {title: "Firstly"}
+fr.l60.u2.k2: {title: "The thread"}
+fr.l60.u2.k3: {title: "Plan a talk"}
+fr.l60.u2.k4: {title: "Checkpoint"}
+fr.l60.u3:
+  title: "Voice and body"
+  description: "Delivery means voice, pace, eye contact and gestures."
+  tip: "Articuler = to speak clearly. Le débit = the pace of speech. Percutant = punchy, striking."
+  goals:
+    - {id: g1, review: draft_ai, text: "Give advice on delivery"}
+    - {id: g2, review: draft_ai, text: "Describe a convincing speaker"}
+fr.l60.u3.k1: {title: "Speak clearly"}
+fr.l60.u3.k2: {title: "Punchy"}
+fr.l60.u3.k3: {title: "Review"}
+fr.l60.u3.k4: {title: "Checkpoint"}
+fr.l60.u4:
+  title: "Any questions?"
+  description: "Q&A and closing."
+  tip: "Céder la parole = to hand over the floor. Je vous remercie de votre attention = thank you for listening."
+  goals:
+    - {id: g1, review: draft_ai, text: "Handle questions from the audience"}
+    - {id: g2, review: draft_ai, text: "Close a speech"}
+fr.l60.u4.k1: {title: "A good question"}
+fr.l60.u4.k2: {title: "Thank you for listening"}
+fr.l60.u4.k3: {title: "Give your speech"}
+fr.l60.u4.k4: {title: "Checkpoint"}
+
+fr.s.mesdames-et-messieurs-je-tiens-d-abord-a-vous-remercier-d-etre-venus: {tr: "Ladies and gentlemen, first I'd like to thank you for coming."}
+fr.s.c-est-un-honneur-pour-moi-de-prendre-la-parole: {tr: "It's an honour for me to speak."}
+fr.s.son-discours-a-dure-vingt-minutes: {tr: "Her speech lasted twenty minutes.", alt: ["His speech lasted twenty minutes."]}
+fr.s.j-ai-toujours-le-trac-avant-de-parler: {tr: "I always get nervous before speaking."}
+fr.s.l-auditoire-etait-tres-attentif: {tr: "The audience was very attentive."}
+fr.s.le-public-a-applaudi-longtemps: {tr: "The audience applauded for a long time."}
+fr.s.en-premier-lieu-je-presenterai-le-contexte: {tr: "Firstly, I'll present the background."}
+fr.s.je-voudrais-souligner-un-point-important: {tr: "I'd like to stress an important point."}
+fr.s.sans-le-contexte-on-ne-comprend-rien: {tr: "Without the context, you understand nothing."}
+fr.s.quel-est-le-fil-conducteur-de-ton-expose: {tr: "What is the common thread of your talk?"}
+fr.s.commence-par-une-anecdote: {tr: "Start with an anecdote."}
+fr.s.passons-a-la-diapositive-suivante: {tr: "Let's move on to the next slide."}
+fr.s.articule-et-ralentis-ton-debit: {tr: "Speak clearly and slow down your pace."}
+fr.s.son-debit-est-beaucoup-trop-rapide: {tr: "Her pace is far too fast.", alt: ["He speaks far too fast."]}
+fr.s.cherche-le-regard-du-public: {tr: "Make eye contact with the audience."}
+fr.s.chaque-geste-doit-avoir-un-sens: {tr: "Every gesture must have a purpose."}
+fr.s.j-ai-du-improviser-la-fin: {tr: "I had to improvise the ending."}
+fr.s.ton-introduction-est-tres-percutante: {tr: "Your introduction is very punchy."}
+fr.s.c-est-une-question-tres-pertinente: {tr: "That's a very relevant question."}
+fr.s.permettez-moi-de-vous-interrompre: {tr: "Allow me to interrupt you."}
+fr.s.desole-je-ne-voulais-pas-t-interrompre: {tr: "Sorry, I didn't mean to interrupt you."}
+fr.s.je-cede-la-parole-a-ma-collegue: {tr: "I'll hand over to my colleague."}
+fr.s.je-vous-remercie-de-votre-attention: {tr: "Thank you for your attention."}
+fr.s.pour-conclure-je-dirais-que-tout-reste-possible: {tr: "To conclude, I would say that everything is still possible."}
+fr.g.opening-a-speech:
+  title: "Opening a speech"
+  summary: "Mesdames et Messieurs, je tiens d'abord à vous remercier d'être venus."
+  body: |
+    - **Mesdames et Messieurs**, … — Ladies and gentlemen, …
+    - **Chers collègues**, … — Dear colleagues, …
+    - **Je tiens d'abord à remercier** … — First I'd like to thank…
+    - **C'est un honneur pour moi de** … — It's an honour for me to…
+    - **prendre la parole** — to take the floor · **le discours** — the speech
+fr.v.le-discours: {gloss: ["the speech"]}
+fr.v.prendre-la-parole: {gloss: ["to take the floor", "to speak"]}
+fr.v.l-honneur: {gloss: ["the honour"]}
+fr.v.le-trac: {gloss: ["stage fright", "nerves"]}
+fr.v.l-auditoire: {gloss: ["the audience"]}
+fr.v.le-public: {gloss: ["the audience", "the public"]}
+fr.g.structuring-a-talk:
+  title: "Structuring a talk"
+  summary: "En premier lieu, je présenterai le contexte. Je voudrais souligner un point."
+  body: |
+    - **En premier lieu / En second lieu**, … — Firstly / Secondly
+    - **Je voudrais souligner que** … — I'd like to stress that…
+    - **le fil conducteur** — the common thread
+    - **une anecdote** — an anecdote
+    - **la diapositive** (la diapo) — the slide
+fr.v.en-premier-lieu: {gloss: ["firstly", "in the first place"]}
+fr.v.souligner: {gloss: ["to stress", "to underline"]}
+fr.v.le-contexte: {gloss: ["the context", "the background"]}
+fr.v.le-fil-conducteur: {gloss: ["the common thread"]}
+fr.v.l-anecdote: {gloss: ["the anecdote"]}
+fr.v.la-diapositive: {gloss: ["the slide"]}
+fr.g.delivery:
+  title: "Delivery"
+  summary: "Articule et ralentis ton débit. Son intervention était percutante."
+  body: |
+    - **articuler** — to speak clearly · **le débit** — the pace of speech
+    - **le regard** — eye contact, the gaze
+    - **le geste** — the gesture
+    - **improviser** — to improvise
+    - **percutant(e)** — punchy · **convaincant(e)** — convincing
+fr.v.articuler: {gloss: ["to speak clearly", "to articulate"]}
+fr.v.le-debit: {gloss: ["the pace (of speech)", "the flow"]}
+fr.v.le-regard: {gloss: ["the gaze", "eye contact"]}
+fr.v.le-geste: {gloss: ["the gesture"]}
+fr.v.improviser: {gloss: ["to improvise"]}
+fr.v.percutant: {gloss: ["punchy", "striking"]}
+fr.g.closing-a-speech:
+  title: "Questions and closing"
+  summary: "Je vous remercie de votre attention. Je cède la parole à ma collègue."
+  body: |
+    - **Avez-vous des questions ?** — Do you have any questions?
+    - **C'est une excellente question.** — That's an excellent question.
+    - **Permettez-moi de vous interrompre.** — Allow me to interrupt you.
+    - **céder la parole à** — to hand over the floor to
+    - **Je vous remercie de votre attention.** — Thank you for your attention.
+fr.v.interrompre: {gloss: ["to interrupt"]}
+fr.v.pertinent: {gloss: ["relevant", "apt"]}
+fr.v.permettre: {gloss: ["to allow"]}
+fr.v.ceder-la-parole: {gloss: ["to hand over the floor"]}
+fr.v.l-attention: {gloss: ["the attention"]}
+fr.v.conclure: {gloss: ["to conclude"]}

@@ -1,0 +1,43 @@
+id: fr.l60
+ordinal: 60
+stage: 6
+cefr: C1.2
+units:
+  - id: fr.l60.u1
+    grammar: [fr.g.opening-a-speech]
+    lessons:
+      - {id: fr.l60.u1.k1, kind: learn, vocab: [fr.v.le-discours, fr.v.prendre-la-parole, fr.v.l-honneur],
+         sentences: [fr.s.mesdames-et-messieurs-je-tiens-d-abord-a-vous-remercier-d-etre-venus, fr.s.c-est-un-honneur-pour-moi-de-prendre-la-parole, fr.s.son-discours-a-dure-vingt-minutes]}
+      - {id: fr.l60.u1.k2, kind: learn, vocab: [fr.v.le-trac, fr.v.l-auditoire, fr.v.le-public],
+         sentences: [fr.s.j-ai-toujours-le-trac-avant-de-parler, fr.s.l-auditoire-etait-tres-attentif, fr.s.le-public-a-applaudi-longtemps]}
+      - {id: fr.l60.u1.k3, kind: listening}
+      - {id: fr.l60.u1.k4, kind: checkpoint}
+  - id: fr.l60.u2
+    grammar: [fr.g.structuring-a-talk]
+    lessons:
+      - {id: fr.l60.u2.k1, kind: learn, vocab: [fr.v.en-premier-lieu, fr.v.souligner, fr.v.le-contexte],
+         sentences: [fr.s.en-premier-lieu-je-presenterai-le-contexte, fr.s.je-voudrais-souligner-un-point-important, fr.s.sans-le-contexte-on-ne-comprend-rien]}
+      - {id: fr.l60.u2.k2, kind: learn, vocab: [fr.v.le-fil-conducteur, fr.v.l-anecdote, fr.v.la-diapositive],
+         sentences: [fr.s.quel-est-le-fil-conducteur-de-ton-expose, fr.s.commence-par-une-anecdote, fr.s.passons-a-la-diapositive-suivante]}
+      - {id: fr.l60.u2.k3, kind: speaking, sentences: [fr.s.mesdames-et-messieurs-je-tiens-d-abord-a-vous-remercier-d-etre-venus, fr.s.c-est-un-honneur-pour-moi-de-prendre-la-parole, fr.s.en-premier-lieu-je-presenterai-le-contexte, fr.s.quel-est-le-fil-conducteur-de-ton-expose]}
+      - {id: fr.l60.u2.k4, kind: checkpoint}
+  - id: fr.l60.u3
+    grammar: [fr.g.delivery]
+    lessons:
+      - {id: fr.l60.u3.k1, kind: learn, vocab: [fr.v.articuler, fr.v.le-debit, fr.v.le-regard],
+         sentences: [fr.s.articule-et-ralentis-ton-debit, fr.s.son-debit-est-beaucoup-trop-rapide, fr.s.cherche-le-regard-du-public]}
+      - {id: fr.l60.u3.k2, kind: learn, vocab: [fr.v.le-geste, fr.v.improviser, fr.v.percutant],
+         sentences: [fr.s.chaque-geste-doit-avoir-un-sens, fr.s.j-ai-du-improviser-la-fin, fr.s.ton-introduction-est-tres-percutante]}
+      - {id: fr.l60.u3.k3, kind: review}
+      - {id: fr.l60.u3.k4, kind: checkpoint}
+  - id: fr.l60.u4
+    grammar: [fr.g.closing-a-speech]
+    lessons:
+      - {id: fr.l60.u4.k1, kind: learn, vocab: [fr.v.interrompre, fr.v.pertinent, fr.v.permettre],
+         sentences: [fr.s.c-est-une-question-tres-pertinente, fr.s.permettez-moi-de-vous-interrompre, fr.s.desole-je-ne-voulais-pas-t-interrompre]}
+      - {id: fr.l60.u4.k2, kind: learn, vocab: [fr.v.ceder-la-parole, fr.v.l-attention, fr.v.conclure],
+         sentences: [fr.s.je-cede-la-parole-a-ma-collegue, fr.s.je-vous-remercie-de-votre-attention, fr.s.pour-conclure-je-dirais-que-tout-reste-possible]}
+      - {id: fr.l60.u4.k3, kind: speaking, sentences: [fr.s.pour-conclure-je-dirais-que-tout-reste-possible, fr.s.desole-je-ne-voulais-pas-t-interrompre, fr.s.ton-introduction-est-tres-percutante, fr.s.je-vous-remercie-de-votre-attention]}
+      - {id: fr.l60.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}
