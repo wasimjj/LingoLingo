@@ -1,0 +1,43 @@
+# Level 67: Environment and policy. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.imperatif", text: "impératif", ipa: "ɛ̃.pe.ʁa.tif", review: "draft_ai"}
+- {id: "fr.w.reduisions", text: "réduisions", ipa: "ʁe.dɥi.zjɔ̃", of: "réduire", review: "draft_ai"}
+- {id: "fr.w.emissions", text: "émissions", ipa: "e.mi.sjɔ̃", of: "émission", review: "draft_ai"}
+- {id: "fr.w.urgent", text: "urgent", ipa: "yʁ.ʒɑ̃", review: "draft_ai"}
+- {id: "fr.w.mesures", text: "mesures", ipa: "mə.zyʁ", of: "mesure", review: "draft_ai"}
+- {id: "fr.w.reclament", text: "réclament", ipa: "ʁe.klam", of: "réclamer", review: "draft_ai"}
+- {id: "fr.w.l-etat", text: "l'État", ipa: "le.ta", of: "le + État", review: "draft_ai"}
+- {id: "fr.w.agisse", text: "agisse", ipa: "a.ʒis", of: "agir", review: "draft_ai"}
+- {id: "fr.w.bat", text: "bat", ipa: "ba", of: "battre", review: "draft_ai"}
+- {id: "fr.w.recueilli", text: "recueilli", ipa: "ʁə.kœ.ji", of: "recueillir", review: "draft_ai"}
+- {id: "fr.w.million", text: "million", ipa: "mi.ljɔ̃", review: "draft_ai"}
+- {id: "fr.w.signatures", text: "signatures", ipa: "si.ɲa.tyʁ", of: "signature", review: "draft_ai"}
+- {id: "fr.w.l-energie", text: "l'énergie", ipa: "le.nɛʁ.ʒi", of: "la + énergie", review: "draft_ai"}
+- {id: "fr.w.renouvelable", text: "renouvelable", ipa: "ʁə.nu.vlabl", review: "draft_ai"}
+- {id: "fr.w.l-eau", text: "l'eau", ipa: "lo", of: "la + eau", review: "draft_ai"}
+- {id: "fr.w.d-alerte", text: "d'alerte", ipa: "da.lɛʁt", of: "de + alerte", review: "draft_ai"}
+- {id: "fr.w.depasse", text: "dépassé", ipa: "de.pa.se", of: "dépasser", review: "draft_ai"}
+- {id: "fr.w.diminue", text: "diminué", ipa: "di.mi.nɥe", of: "diminuer", review: "draft_ai"}
+- {id: "fr.w.moitie", text: "moitié", ipa: "mwa.tje", review: "draft_ai"}
+- {id: "fr.w.recoltes", text: "récoltes", ipa: "ʁe.kɔlt", of: "récolte", review: "draft_ai"}
+- {id: "fr.w.frais", text: "frais", ipa: "fʁɛ", review: "draft_ai"}
+- {id: "fr.w.detruit", text: "détruit", ipa: "de.tʁɥi", of: "détruire", review: "draft_ai"}
+- {id: "fr.w.centaines", text: "centaines", ipa: "sɑ̃.tɛn", of: "centaine", review: "draft_ai"}
+- {id: "fr.w.maisons", text: "maisons", ipa: "mɛ.zɔ̃", of: "maison", review: "draft_ai"}
+- {id: "fr.w.proteger", text: "protéger", ipa: "pʁɔ.te.ʒe", review: "draft_ai"}
+- {id: "fr.w.disparu", text: "disparu", ipa: "dis.pa.ʁy", of: "disparaître", review: "draft_ai"}
+- {id: "fr.w.huit", text: "huit", ipa: "ɥit", review: "draft_ai"}
+- {id: "fr.w.menacee", text: "menacée", ipa: "mə.na.se", of: "menacé", review: "draft_ai"}
+- {id: "fr.w.eoliennes", text: "éoliennes", ipa: "e.ɔ.ljɛn", of: "éolienne", review: "draft_ai"}
+- {id: "fr.w.produisent", text: "produisent", ipa: "pʁɔ.dɥiz", of: "produire", review: "draft_ai"}
+- {id: "fr.w.l-electricite", text: "l'électricité", ipa: "le.lɛk.tʁi.si.te", of: "la + électricité", review: "draft_ai"}
+- {id: "fr.w.premiere", text: "première", ipa: "pʁə.mjɛʁ", of: "premier", review: "draft_ai"}
+- {id: "fr.w.luttons", text: "luttons", ipa: "ly.tɔ̃", of: "lutter", review: "draft_ai"}
+- {id: "fr.w.interdit", text: "interdit", ipa: "ɛ̃.tɛʁ.di", of: "interdire", review: "draft_ai"}
+- {id: "fr.w.jeter", text: "jeter", ipa: "ʒə.te", review: "draft_ai"}
+- {id: "fr.w.nourriture", text: "nourriture", ipa: "nu.ʁi.tyʁ", review: "draft_ai"}
+- {id: "fr.w.devient", text: "devient", ipa: "də.vjɛ̃", of: "devenir", review: "draft_ai"}
+- {id: "fr.w.stricte", text: "stricte", ipa: "stʁikt", of: "strict", review: "draft_ai"}
+- {id: "fr.w.calcule", text: "calcule", ipa: "kal.kyl", of: "calculer", review: "draft_ai"}
+- {id: "fr.w.empreinte", text: "empreinte", ipa: "ɑ̃.pʁɛ̃t", review: "draft_ai"}
+- {id: "fr.w.carbone", text: "carbone", ipa: "kaʁ.bɔn", review: "draft_ai"}
+- {id: "fr.w.produit", text: "produit", ipa: "pʁɔ.dɥi", of: "produire", review: "draft_ai"}

@@ -2080,6 +2080,58 @@ entries:
   fr.v.le-statu-quo: {respelling: luh sta-tew KWO}
   fr.v.le-porte-parole: {respelling: luh port-pa-ROL}
   # end l66
+  # gen l67
+  fr.v.il-est-imperatif-que: {respelling: ee-leh an-pay-ra-TEEF kuh}
+  fr.v.il-est-urgent-que: {respelling: ee-leh-tewr-ZHAHN kuh}
+  fr.v.les-emissions: {respelling: lay-zay-mee-SYOHN}
+  fr.v.reclamer: {respelling: ray-kla-MAY}
+  fr.v.le-militant: {respelling: luh mee-lee-TAHN}
+  fr.v.la-petition: {respelling: la pay-tee-SYOHN}
+  fr.v.le-pourcentage: {respelling: luh poor-sahn-TAZH}
+  fr.v.la-moyenne: {respelling: la mwa-YEN}
+  fr.v.doubler: {respelling: doo-BLAY}
+  fr.v.le-seuil: {respelling: luh SUHY}
+  fr.v.depasser: {respelling: day-pa-SAY}
+  fr.v.diminuer: {respelling: dee-mee-NWAY}
+  fr.v.la-secheresse: {respelling: la say-SHRESS}
+  fr.v.la-canicule: {respelling: la ka-nee-KEWL}
+  fr.v.l-inondation: {respelling: lee-nohn-da-SYOHN}
+  fr.v.la-biodiversite: {respelling: la byo-dee-vair-see-TAY}
+  fr.v.l-espece: {respelling: less-PESS}
+  fr.v.menace: {respelling: muh-na-SAY}
+  fr.v.l-eolienne: {respelling: lay-o-LYEN}
+  fr.v.la-sobriete: {respelling: la so-bree-yay-TAY}
+  fr.v.le-gaspillage: {respelling: luh gas-pee-YAZH}
+  fr.v.interdire: {respelling: an-tair-DEER}
+  fr.v.la-reglementation: {respelling: la ray-gluh-mahn-ta-SYOHN}
+  fr.v.l-empreinte-carbone: {respelling: lahn-PRANT kar-BON}
+  # end l67
+  # gen l68
+  fr.v.la-toile: {respelling: la TWAL}
+  fr.v.le-portrait: {respelling: luh por-TREH}
+  fr.v.la-sculpture: {respelling: la skewl-TEWR}
+  fr.v.la-nature-morte: {respelling: la na-TEWR MORT}
+  fr.v.abstrait: {respelling: ab-STREH}
+  fr.v.la-perspective: {respelling: la pair-spek-TEEV}
+  fr.v.pauvre: {respelling: POHVR}
+  fr.v.curieux: {respelling: kew-RYUH}
+  fr.v.brave: {respelling: BRAV}
+  fr.v.le-collectionneur: {respelling: luh ko-lek-syo-NUHR}
+  fr.v.le-meuble: {respelling: luh MUHBL}
+  fr.v.le-soldat: {respelling: luh sol-DA}
+  fr.v.meme: {respelling: MEM}
+  fr.v.unique: {respelling: ew-NEEK}
+  fr.v.pur: {respelling: PEWR}
+  fr.v.vrai: {respelling: VREH}
+  fr.v.la-coincidence: {respelling: la ko-an-see-DAHNS}
+  fr.v.le-vernissage: {respelling: luh vair-nee-SAZH}
+  fr.v.la-beaute: {respelling: la bo-TAY}
+  fr.v.la-laideur: {respelling: la leh-DUHR}
+  fr.v.audacieux: {respelling: oh-da-SYUH}
+  fr.v.la-galerie: {respelling: la gal-REE}
+  fr.v.le-mecene: {respelling: luh may-SEN}
+  fr.v.kitsch: {respelling: KEETCH}
+  # end l68
 
 sounds:
   - id: nasal-an

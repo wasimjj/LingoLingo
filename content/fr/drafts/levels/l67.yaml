@@ -1,0 +1,193 @@
+# Level 67 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 67
+cefr: C1.2
+stage: 7
+title: Environment and policy
+description: Demand change with the subjunctive, quote figures precisely and debate climate policy.
+goals:
+  - Make demands with the subjunctive (il est impératif que, réclamer que)
+  - Quote statistics precisely (percentages, averages, thresholds)
+  - Debate climate risks and solutions
+units:
+  - title: Demands
+    description: Activists and what they demand.
+    tip: 'After demands and urgency, use the subjunctive: Il est urgent que l''État agisse.'
+    goals: [Make a demand with the subjunctive, Talk about activists and petitions]
+    grammar:
+      id: fr.g.subjunctive-demands
+      title: "Subjunctive in demands"
+      summary: Il est impératif que nous réduisions nos émissions. Ils réclament que l'État agisse.
+      body: |
+        These all take the **subjunctive**:
+        - **Il est impératif que** … — It is imperative that…
+        - **Il est urgent que** … — It is urgent that…
+        - **réclamer que** … — to demand that…
+        - **exiger que** … — to require that…
+
+        *Il est urgent que le gouvernement **prenne** des mesures.*
+    lessons:
+      - title: It is imperative
+        vocab:
+          - [il est impératif que, expression, i.lɛ.ɛ̃.pe.ʁa.tif.kə, il-est-im-pé-ra-tif-que, "❗", [it is imperative that], ee-leh an-pay-ra-TEEF kuh]
+          - [il est urgent que, expression, i.lɛ.tyʁ.ʒɑ̃.kə, il-est-ur-gent-que, "🚨", [it is urgent that], ee-leh-tewr-ZHAHN kuh]
+          - [les émissions, noun, le.ze.mi.sjɔ̃, les-é-mi-ssions, "💨", [the emissions], lay-zay-mee-SYOHN, {g: f}]
+        sentences:
+          - ["Il est impératif que nous réduisions nos émissions.", "It is imperative that we cut our emissions.", []]
+          - ["Il est urgent que le gouvernement prenne des mesures.", "It is urgent that the government takes action.", []]
+          - ["Les émissions ont baissé de dix pour cent.", "Emissions have fallen by ten per cent.", []]
+      - title: The activists
+        vocab:
+          - [réclamer, verb, ʁe.kla.me, ré-cla-mer, "📢", [to demand, to call for], ray-kla-MAY, {ex: réclament}]
+          - [le militant, noun, lə.mi.li.tɑ̃, le-mi-li-tant, "✊", [the activist], luh mee-lee-TAHN, {g: m, fem: la militante}]
+          - [la pétition, noun, la.pe.ti.sjɔ̃, la-pé-ti-tion, "🖊️", [the petition], la pay-tee-SYOHN, {g: f}]
+        sentences:
+          - ["Les jeunes réclament que l'État agisse.", "Young people are demanding that the State act.", []]
+          - ["Ce militant se bat depuis vingt ans.", "This activist has been fighting for twenty years.", []]
+          - ["La pétition a recueilli un million de signatures.", "The petition has gathered a million signatures.", []]
+    third: "Listen: what do they demand?"
+  - title: Figures
+    description: Percentages, averages and thresholds.
+    tip: 'Augmenter DE 20 % = to rise BY 20%. Passer À 20 % = to reach 20%. En moyenne = on average.'
+    goals: [Quote figures precisely, Compare with averages and thresholds]
+    grammar:
+      id: fr.g.statistics
+      title: "Talking about figures"
+      summary: Les températures ont augmenté de deux degrés. Le seuil a été dépassé.
+      body: |
+        - **augmenter / diminuer de** 20 % — to rise / fall **by** 20%
+        - **passer de** 10 **à** 20 % — to go **from** 10 **to** 20%
+        - **doubler** — to double · **deux fois plus** — twice as much
+        - **en moyenne** — on average
+        - **dépasser le seuil** — to cross the threshold
+    lessons:
+      - title: On average
+        vocab:
+          - [le pourcentage, noun, lə.puʁ.sɑ̃.taʒ, le-pour-cen-tage, "%", [the percentage], luh poor-sahn-TAZH, {g: m}]
+          - [la moyenne, noun, la.mwa.jɛn, la-mo-yenne, "📊", [the average], la mwa-YEN, {g: f, note: "en moyenne = on average"}]
+          - [doubler, verb, du.ble, dou-bler, "✖️", [to double], doo-BLAY, {ex: doublé}]
+        sentences:
+          - ["Quel pourcentage de l'énergie est renouvelable ?", "What percentage of the energy is renewable?", []]
+          - ["En moyenne, il pleut moins qu'avant.", "On average, it rains less than before.", []]
+          - ["Le prix de l'eau a doublé.", "The price of water has doubled.", []]
+      - title: The threshold
+        vocab:
+          - [le seuil, noun, lə.sœj, le-seuil, "📏", [the threshold], luh SUHY, {g: m}]
+          - [dépasser, verb, de.pa.se, dé-pa-sser, "⏫", [to exceed, to cross], day-pa-SAY, {ex: dépassé}]
+          - [diminuer, verb, di.mi.nɥe, di-mi-nuer, "📉", [to decrease, to reduce], dee-mee-NWAY, {ex: diminué}]
+        sentences:
+          - ["Le seuil d'alerte a été dépassé.", "The alert threshold has been exceeded.", []]
+          - ["La consommation a diminué de moitié.", "Consumption has been cut by half.", []]
+          - ["Il ne faut pas dépasser ce seuil.", "This threshold must not be crossed.", []]
+    third: Read the chart
+  - title: Extreme weather
+    description: Droughts, heatwaves, floods and species at risk.
+    tip: 'La canicule = the heatwave. Une espèce menacée = an endangered species.'
+    goals: [Talk about extreme weather, Talk about biodiversity]
+    grammar:
+      id: fr.g.climate-risks
+      title: "Climate risks"
+      summary: La sécheresse menace les récoltes. Une espèce sur huit est menacée.
+      body: |
+        - **la sécheresse** — the drought · **la canicule** — the heatwave
+        - **l'inondation** (f) — the flood
+        - **la biodiversité** — biodiversity
+        - **l'espèce** (f) — the species · **menacé(e)** — endangered, threatened
+        - **une … sur huit** — one … in eight
+    lessons:
+      - title: The heatwave
+        vocab:
+          - [la sécheresse, noun, la.se.ʃʁɛs, la-sé-che-resse, "🏜️", [the drought], la say-SHRESS, {g: f}]
+          - [la canicule, noun, la.ka.ni.kyl, la-ca-ni-cule, "🥵", [the heatwave], la ka-nee-KEWL, {g: f}]
+          - [l'inondation, noun, li.nɔ̃.da.sjɔ̃, l'i-non-da-tion, "🌊", [the flood], lee-nohn-da-SYOHN, {g: f}]
+        sentences:
+          - ["La sécheresse menace les récoltes.", "The drought is threatening the harvests.", []]
+          - ["Pendant la canicule, restez au frais.", "During the heatwave, stay somewhere cool.", []]
+          - ["L'inondation a détruit des centaines de maisons.", "The flood destroyed hundreds of houses.", []]
+      - title: Species at risk
+        vocab:
+          - [la biodiversité, noun, la.bjo.di.vɛʁ.si.te, la-bio-di-ver-si-té, "🦋", [biodiversity], la byo-dee-vair-see-TAY, {g: f}]
+          - [l'espèce, noun, lɛs.pɛs, l'es-pèce, "🐼", [the species], less-PESS, {g: f}]
+          - [menacé, adjective, mə.na.se, me-na-cé, "⚠️", [endangered, threatened], muh-na-SAY, {fem: menacée, fem_ipa: mə.na.se, ex: menacée}]
+        sentences:
+          - ["Il faut protéger la biodiversité.", "Biodiversity must be protected.", []]
+          - ["Cette espèce a presque disparu.", "This species has almost disappeared.", []]
+          - ["Une espèce sur huit est menacée.", "One species in eight is endangered.", []]
+    third: Review
+  - title: Solutions
+    description: Energy, waste and regulation.
+    tip: 'La sobriété = using less. Le gaspillage = waste. Interdire de + infinitive.'
+    goals: [Discuss solutions, Talk about rules and bans]
+    grammar:
+      id: fr.g.climate-solutions
+      title: "Solutions and rules"
+      summary: La sobriété est la première solution. La loi interdit de jeter la nourriture.
+      body: |
+        - **l'éolienne** (f) — the wind turbine
+        - **la sobriété** — using less, restraint
+        - **le gaspillage** — waste
+        - **interdire de** + infinitive — to ban from
+        - **la réglementation** — the regulations
+        - **l'empreinte carbone** (f) — the carbon footprint
+    lessons:
+      - title: Using less
+        vocab:
+          - [l'éolienne, noun, le.ɔ.ljɛn, l'é-o-lienne, "🌬️", [the wind turbine], lay-o-LYEN, {g: f}]
+          - [la sobriété, noun, la.sɔ.bʁi.je.te, la-so-bri-é-té, "🌱", [using less, restraint], la so-bree-yay-TAY, {g: f}]
+          - [le gaspillage, noun, lə.ɡas.pi.jaʒ, le-gas-pi-llage, "🗑️", [waste], luh gas-pee-YAZH, {g: m}]
+        sentences:
+          - ["Une éolienne produit de l'électricité.", "A wind turbine produces electricity.", []]
+          - ["La sobriété est la première solution.", "Using less is the first solution.", []]
+          - ["Luttons contre le gaspillage.", "Let's fight waste.", []]
+      - title: The rules
+        vocab:
+          - [interdire, verb, ɛ̃.tɛʁ.diʁ, in-ter-dire, "⛔", [to ban, to forbid], an-tair-DEER, {ex: interdit}]
+          - [la réglementation, noun, la.ʁɛ.ɡlə.mɑ̃.ta.sjɔ̃, la-ré-gle-men-ta-tion, "📘", [the regulations], la ray-gluh-mahn-ta-SYOHN, {g: f}]
+          - [l'empreinte carbone, noun, lɑ̃.pʁɛ̃t.kaʁ.bɔn, l'em-preinte-car-bone, "👣", [the carbon footprint], lahn-PRANT kar-BON, {g: f}]
+        sentences:
+          - ["La loi interdit de jeter la nourriture.", "The law bans throwing food away.", []]
+          - ["La réglementation devient plus stricte.", "The regulations are getting stricter.", []]
+          - ["Calcule ton empreinte carbone.", "Calculate your carbon footprint.", []]
+    third: Propose a policy
+glossary:
+  - [impératif, ɛ̃.pe.ʁa.tif, "", [imperative]]
+  - [réduisions, ʁe.dɥi.zjɔ̃, réduire, [cut, reduce], "subjunctive"]
+  - [émissions, e.mi.sjɔ̃, émission, [emissions]]
+  - [urgent, yʁ.ʒɑ̃, "", [urgent]]
+  - [mesures, mə.zyʁ, mesure, [measures, action]]
+  - [réclament, ʁe.klam, réclamer, [demand]]
+  - ["l'État", le.ta, le + État, [the State]]
+  - [agisse, a.ʒis, agir, [act], "subjunctive"]
+  - [bat, ba, battre, [fights], "se battre = to fight"]
+  - [recueilli, ʁə.kœ.ji, recueillir, [gathered]]
+  - [million, mi.ljɔ̃, "", [million]]
+  - [signatures, si.ɲa.tyʁ, signature, [signatures]]
+  - ["l'énergie", le.nɛʁ.ʒi, la + énergie, [the energy]]
+  - [renouvelable, ʁə.nu.vlabl, "", [renewable]]
+  - ["l'eau", lo, la + eau, [the water]]
+  - ["d'alerte", da.lɛʁt, de + alerte, [alert]]
+  - [dépassé, de.pa.se, dépasser, [exceeded]]
+  - [diminué, di.mi.nɥe, diminuer, [decreased]]
+  - [moitié, mwa.tje, "", [half]]
+  - [récoltes, ʁe.kɔlt, récolte, [harvests]]
+  - [frais, fʁɛ, "", [cool], "au frais = somewhere cool"]
+  - [détruit, de.tʁɥi, détruire, [destroyed]]
+  - [centaines, sɑ̃.tɛn, centaine, [hundreds]]
+  - [maisons, mɛ.zɔ̃, maison, [houses]]
+  - [protéger, pʁɔ.te.ʒe, "", [to protect]]
+  - [disparu, dis.pa.ʁy, disparaître, [disappeared]]
+  - [huit, ɥit, "", [eight]]
+  - [menacée, mə.na.se, menacé, [endangered]]
+  - [éoliennes, e.ɔ.ljɛn, éolienne, [wind turbines]]
+  - [produisent, pʁɔ.dɥiz, produire, [produce]]
+  - ["l'électricité", le.lɛk.tʁi.si.te, la + électricité, [electricity]]
+  - [première, pʁə.mjɛʁ, premier, [first]]
+  - [luttons, ly.tɔ̃, lutter, ["let's fight"]]
+  - [interdit, ɛ̃.tɛʁ.di, interdire, [bans]]
+  - [jeter, ʒə.te, "", [to throw away]]
+  - [nourriture, nu.ʁi.tyʁ, "", [food]]
+  - [devient, də.vjɛ̃, devenir, [is getting, becomes]]
+  - [stricte, stʁikt, strict, [strict]]
+  - [calcule, kal.kyl, calculer, [calculate]]
+  - [empreinte, ɑ̃.pʁɛ̃t, "", [footprint]]
+  - [carbone, kaʁ.bɔn, "", [carbon]]
+  - [produit, pʁɔ.dɥi, produire, [produces]]

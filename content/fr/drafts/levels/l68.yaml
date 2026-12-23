@@ -1,0 +1,168 @@
+# Level 68 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 68
+cefr: C1.2
+stage: 7
+title: Art and aesthetics
+description: Describe and judge works of art, and learn adjectives whose meaning changes with their place.
+goals:
+  - Describe paintings and sculptures precisely
+  - Use adjectives whose meaning changes before or after the noun
+  - Talk about taste, beauty and the art world
+units:
+  - title: Looking at a painting
+    description: Canvases, portraits and still lifes.
+    tip: 'Une toile = a canvas, a painting. Une nature morte = a still life.'
+    goals: [Describe a painting, Talk about abstract and figurative art]
+    grammar:
+      id: fr.g.describing-art
+      title: "Describing a work of art"
+      summary: Au premier plan, on voit une femme. À l'arrière-plan, la mer.
+      body: |
+        - **au premier plan** — in the foreground
+        - **à l'arrière-plan** — in the background
+        - **la perspective** — perspective
+        - **abstrait** / **figuratif** — abstract / figurative
+        - **le portrait** · **la nature morte** · **la sculpture**
+    lessons:
+      - title: The canvas
+        vocab:
+          - [la toile, noun, la.twal, la-toile, "🖼️", [the canvas, the painting], la TWAL, {g: f}]
+          - [le portrait, noun, lə.pɔʁ.tʁɛ, le-por-trait, "👩‍🎨", [the portrait], luh por-TREH, {g: m}]
+          - [la sculpture, noun, la.skyl.tyʁ, la-sculp-ture, "🗿", [the sculpture], la skewl-TEWR, {g: f}]
+        sentences:
+          - ["Cette toile vaut des millions.", "This canvas is worth millions.", []]
+          - ["Au premier plan, on voit le portrait d'une femme.", "In the foreground, you see the portrait of a woman.", []]
+          - ["La sculpture est en marbre.", "The sculpture is made of marble.", []]
+      - title: Abstract art
+        vocab:
+          - [la nature morte, noun, la.na.tyʁ.mɔʁt, la-na-ture-morte, "🍎", [the still life], la na-TEWR MORT, {g: f}]
+          - [abstrait, adjective, ap.stʁɛ, abs-trait, "🌀", [abstract], ab-STREH, {fem: abstraite, fem_ipa: ap.stʁɛt}]
+          - [la perspective, noun, la.pɛʁ.spɛk.tiv, la-pers-pec-tive, "📐", [perspective], la pair-spek-TEEV, {g: f}]
+        sentences:
+          - ["Cézanne a peint cette nature morte.", "Cézanne painted this still life.", []]
+          - ["Je ne comprends pas l'art abstrait.", "I don't understand abstract art.", []]
+          - ["La perspective est fausse, et c'est voulu.", "The perspective is wrong, and it's deliberate.", []]
+    third: "Listen: describe the picture"
+  - title: Before or after? (1)
+    description: Adjectives that change meaning with their position.
+    tip: 'Before the noun = figurative meaning. After = literal meaning. Un pauvre homme (pitiful) ≠ un homme pauvre (poor).'
+    goals: [Tell the two meanings apart, Use the right position]
+    grammar:
+      id: fr.g.adjective-position-meaning
+      title: "Adjectives that change meaning"
+      summary: Un pauvre homme ≠ un homme pauvre. Mon ancien professeur ≠ un meuble ancien.
+      body: |
+        | Before (figurative) | After (literal) |
+        |---|---|
+        | un **pauvre** homme — pitiful | un homme **pauvre** — poor, not rich |
+        | mon **ancien** professeur — former | un meuble **ancien** — antique |
+        | un **cher** ami — dear | un hôtel **cher** — expensive |
+        | ma **propre** chambre — own | une chambre **propre** — clean |
+        | un **curieux** personnage — strange | un enfant **curieux** — inquisitive |
+        | un **brave** homme — decent | un soldat **brave** — brave |
+    lessons:
+      - title: Poor man
+        vocab:
+          - [pauvre, adjective, povʁ, pau-vre, "🥺", [poor, pitiful (before the noun)], POHVR]
+          - [curieux, adjective, ky.ʁjø, cu-rieux, "🧐", [curious, strange (before the noun)], kew-RYUH, {fem: curieuse, fem_ipa: ky.ʁjøz}]
+          - [brave, adjective, bʁav, brave, "🫡", [decent (before), brave (after)], BRAV]
+        sentences:
+          - ["Le pauvre homme a tout perdu.", "The poor man has lost everything.", []]
+          - ["C'est un curieux personnage.", "He's a strange character.", []]
+          - ["Mon voisin est un brave homme.", "My neighbour is a decent man.", []]
+      - title: My former teacher
+        vocab:
+          - [le collectionneur, noun, lə.kɔ.lɛk.sjɔ.nœʁ, le-co-llec-tio-nneur, "🗃️", [the collector], luh ko-lek-syo-NUHR, {g: m, fem: la collectionneuse}]
+          - [le meuble, noun, lə.mœbl, le-meu-ble, "🪑", [the piece of furniture], luh MUHBL, {g: m}]
+          - [le soldat, noun, lə.sɔl.da, le-sol-dat, "💂", [the soldier], luh sol-DA, {g: m}]
+        sentences:
+          - ["Mon ancien professeur est devenu collectionneur.", "My former teacher became a collector.", []]
+          - ["Ce meuble ancien date du dix-huitième siècle.", "This antique piece of furniture dates from the eighteenth century.", []]
+          - ["Le soldat brave n'a pas reculé.", "The brave soldier did not back down.", []]
+    third: Spot the meaning
+  - title: Before or after? (2)
+    description: Same, only, pure, real.
+    tip: 'Le même jour = the same day. Le jour même = that very day. Une pure coïncidence = a mere coincidence.'
+    goals: [Use même, seul, unique and pur in both positions]
+    grammar:
+      id: fr.g.adjective-position-meaning-2
+      title: "More adjectives that change meaning"
+      summary: Le même jour ≠ le jour même. Son unique tableau ≠ un tableau unique.
+      body: |
+        | Before | After |
+        |---|---|
+        | le **même** jour — the same day | le jour **même** — that very day |
+        | le **seul** artiste — the only artist | un artiste **seul** — an artist alone |
+        | son **unique** tableau — his only painting | un tableau **unique** — a unique painting |
+        | une **pure** coïncidence — sheer | l'air **pur** — clean, pure |
+        | un **vrai** artiste — a true artist | une histoire **vraie** — a true story |
+    lessons:
+      - title: That very day
+        vocab:
+          - [même, adjective, mɛm, même, "🟰", [same (before), very (after)], MEM]
+          - [unique, adjective, y.nik, u-nique, "💎", [only (before), unique (after)], ew-NEEK]
+          - [pur, adjective, pyʁ, pur, "💧", [sheer (before), pure (after)], PEWR, {fem: pure, fem_ipa: pyʁ, ex: pure}]
+        sentences:
+          - ["Il est arrivé le jour même du vernissage.", "He arrived on the very day of the opening.", []]
+          - ["C'est son unique tableau.", "It's his only painting.", []]
+          - ["Notre rencontre était une pure coïncidence.", "Our meeting was sheer coincidence.", []]
+      - title: A true artist
+        vocab:
+          - [vrai, adjective, vʁɛ, vrai, "✔️", [real, "true"], VREH, {fem: vraie, fem_ipa: vʁɛ}]
+          - [la coïncidence, noun, la.kɔ.ɛ̃.si.dɑ̃s, la-co-ïn-ci-dence, "🎯", [the coincidence], la ko-an-see-DAHNS, {g: f}]
+          - [le vernissage, noun, lə.vɛʁ.ni.saʒ, le-ver-ni-ssage, "🥂", [the private view, the opening], luh vair-nee-SAZH, {g: m}]
+        sentences:
+          - ["C'est un vrai artiste.", "He's a true artist.", []]
+          - ["Quelle coïncidence !", "What a coincidence!", []]
+          - ["Tu viens au vernissage ce soir ?", "Are you coming to the opening tonight?", []]
+    third: Review
+  - title: Taste
+    description: Beauty, boldness and the art world.
+    tip: 'Des goûts et des couleurs, on ne discute pas = there is no accounting for taste.'
+    goals: [Judge a work of art, Talk about galleries and patrons]
+    grammar:
+      id: fr.g.judging-art
+      title: "Judging art"
+      summary: C'est d'une beauté saisissante. Le choix des couleurs est audacieux.
+      body: |
+        - **C'est d'une beauté** + adjective — It's (strikingly) beautiful
+        - **audacieux** — bold · **kitsch** — kitsch
+        - **la laideur** — ugliness
+        - **la galerie** — the gallery · **le mécène** — the patron
+    lessons:
+      - title: Beauty
+        vocab:
+          - [la beauté, noun, la.bo.te, la-beau-té, "🌹", [beauty], la bo-TAY, {g: f}]
+          - [la laideur, noun, la.lɛ.dœʁ, la-lai-deur, "👺", [ugliness], la leh-DUHR, {g: f}]
+          - [audacieux, adjective, o.da.sjø, au-da-cieux, "🔥", [bold, daring], oh-da-SYUH, {fem: audacieuse, fem_ipa: o.da.sjøz}]
+        sentences:
+          - ["Ce paysage est d'une beauté saisissante.", "This landscape is strikingly beautiful.", []]
+          - ["Il y a une beauté dans la laideur.", "There is beauty in ugliness.", []]
+          - ["Le choix des couleurs est audacieux.", "The choice of colours is bold.", []]
+      - title: The gallery
+        vocab:
+          - [la galerie, noun, la.ɡal.ʁi, la-ga-le-rie, "🏛️", [the gallery], la gal-REE, {g: f}]
+          - [le mécène, noun, lə.me.sɛn, le-mé-cène, "💰", [the patron (of the arts)], luh may-SEN, {g: m}]
+          - [kitsch, adjective, kitʃ, kitsch, "🦩", [kitsch, tacky], KEETCH]
+        sentences:
+          - ["La galerie expose de jeunes artistes.", "The gallery shows young artists.", []]
+          - ["Un riche mécène a financé le musée.", "A rich patron funded the museum.", []]
+          - ["Je trouve ça un peu kitsch.", "I find it a bit tacky.", []]
+    third: Give your verdict
+glossary:
+  - [plan, plɑ̃, "", [ground, level], "au premier plan = in the foreground"]
+  - [femme, fam, "", [woman]]
+  - [marbre, maʁbʁ, "", [marble]]
+  - [Cézanne, se.zan, "", [Cézanne]]
+  - ["l'art", laʁ, le + art, [art]]
+  - [professeur, pʁɔ.fɛ.sœʁ, "", [teacher]]
+  - [siècle, sjɛkl, "", [century]]
+  - [reculé, ʁə.ky.le, reculer, [backed down]]
+  - [pure, pyʁ, pur, [sheer, pure]]
+  - [rencontre, ʁɑ̃.kɔ̃tʁ, "", [meeting]]
+  - [saisissante, se.zi.sɑ̃t, saisissant, [striking]]
+  - [couleurs, ku.lœʁ, couleur, [colours]]
+  - [expose, ɛks.poz, exposer, [shows, exhibits]]
+  - [artistes, aʁ.tist, artiste, [artists]]
+  - [financé, fi.nɑ̃.se, financer, [funded]]
+  - [morte, mɔʁt, mort, [dead], "la nature morte = the still life"]

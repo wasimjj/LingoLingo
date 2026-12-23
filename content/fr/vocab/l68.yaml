@@ -1,0 +1,25 @@
+# Level 68: Art and aesthetics. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.la-toile", text: "la toile", pos: "noun", gender: "f", ipa: "la.twal", syllables: ["la", "toile"], stress: 1, emoji: "🖼️", examples: ["fr.s.cette-toile-vaut-des-millions"]}
+- {id: "fr.v.le-portrait", text: "le portrait", pos: "noun", gender: "m", ipa: "lə.pɔʁ.tʁɛ", syllables: ["le", "por", "trait"], stress: 2, emoji: "👩‍🎨", examples: ["fr.s.au-premier-plan-on-voit-le-portrait-d-une-femme"]}
+- {id: "fr.v.la-sculpture", text: "la sculpture", pos: "noun", gender: "f", ipa: "la.skyl.tyʁ", syllables: ["la", "sculp", "ture"], stress: 2, emoji: "🗿", examples: ["fr.s.la-sculpture-est-en-marbre"]}
+- {id: "fr.v.la-nature-morte", text: "la nature morte", pos: "noun", gender: "f", ipa: "la.na.tyʁ.mɔʁt", syllables: ["la", "na", "ture", "morte"], stress: 3, emoji: "🍎", examples: ["fr.s.cezanne-a-peint-cette-nature-morte"]}
+- {id: "fr.v.abstrait", text: "abstrait", pos: "adjective", ipa: "ap.stʁɛ", syllables: ["abs", "trait"], stress: 1, emoji: "🌀", feminine: "abstraite", feminine_ipa: "ap.stʁɛt", examples: ["fr.s.je-ne-comprends-pas-l-art-abstrait"]}
+- {id: "fr.v.la-perspective", text: "la perspective", pos: "noun", gender: "f", ipa: "la.pɛʁ.spɛk.tiv", syllables: ["la", "pers", "pec", "tive"], stress: 3, emoji: "📐", examples: ["fr.s.la-perspective-est-fausse-et-c-est-voulu"]}
+- {id: "fr.v.pauvre", text: "pauvre", pos: "adjective", ipa: "povʁ", syllables: ["pau", "vre"], stress: 1, emoji: "🥺", examples: ["fr.s.le-pauvre-homme-a-tout-perdu"]}
+- {id: "fr.v.curieux", text: "curieux", pos: "adjective", ipa: "ky.ʁjø", syllables: ["cu", "rieux"], stress: 1, emoji: "🧐", feminine: "curieuse", feminine_ipa: "ky.ʁjøz", examples: ["fr.s.c-est-un-curieux-personnage"]}
+- {id: "fr.v.brave", text: "brave", pos: "adjective", ipa: "bʁav", syllables: ["brave"], stress: 0, emoji: "🫡", examples: ["fr.s.mon-voisin-est-un-brave-homme"]}
+- {id: "fr.v.le-collectionneur", text: "le collectionneur", pos: "noun", gender: "m", ipa: "lə.kɔ.lɛk.sjɔ.nœʁ", syllables: ["le", "co", "llec", "tio", "nneur"], stress: 4, emoji: "🗃️", feminine: "la collectionneuse", examples: ["fr.s.mon-ancien-professeur-est-devenu-collectionneur"]}
+- {id: "fr.v.le-meuble", text: "le meuble", pos: "noun", gender: "m", ipa: "lə.mœbl", syllables: ["le", "meu", "ble"], stress: 2, emoji: "🪑", examples: ["fr.s.ce-meuble-ancien-date-du-dix-huitieme-siecle"]}
+- {id: "fr.v.le-soldat", text: "le soldat", pos: "noun", gender: "m", ipa: "lə.sɔl.da", syllables: ["le", "sol", "dat"], stress: 2, emoji: "💂", examples: ["fr.s.le-soldat-brave-n-a-pas-recule"]}
+- {id: "fr.v.meme", text: "même", pos: "adjective", ipa: "mɛm", syllables: ["même"], stress: 0, emoji: "🟰", examples: ["fr.s.il-est-arrive-le-jour-meme-du-vernissage"]}
+- {id: "fr.v.unique", text: "unique", pos: "adjective", ipa: "y.nik", syllables: ["u", "nique"], stress: 1, emoji: "💎", examples: ["fr.s.c-est-son-unique-tableau"]}
+- {id: "fr.v.pur", text: "pur", pos: "adjective", ipa: "pyʁ", syllables: ["pur"], stress: 0, emoji: "💧", feminine: "pure", feminine_ipa: "pyʁ", examples: ["fr.s.notre-rencontre-etait-une-pure-coincidence"]}
+- {id: "fr.v.vrai", text: "vrai", pos: "adjective", ipa: "vʁɛ", syllables: ["vrai"], stress: 0, emoji: "✔️", feminine: "vraie", feminine_ipa: "vʁɛ", examples: ["fr.s.c-est-un-vrai-artiste"]}
+- {id: "fr.v.la-coincidence", text: "la coïncidence", pos: "noun", gender: "f", ipa: "la.kɔ.ɛ̃.si.dɑ̃s", syllables: ["la", "co", "ïn", "ci", "dence"], stress: 4, emoji: "🎯", examples: ["fr.s.notre-rencontre-etait-une-pure-coincidence"]}
+- {id: "fr.v.le-vernissage", text: "le vernissage", pos: "noun", gender: "m", ipa: "lə.vɛʁ.ni.saʒ", syllables: ["le", "ver", "ni", "ssage"], stress: 3, emoji: "🥂", examples: ["fr.s.il-est-arrive-le-jour-meme-du-vernissage"]}
+- {id: "fr.v.la-beaute", text: "la beauté", pos: "noun", gender: "f", ipa: "la.bo.te", syllables: ["la", "beau", "té"], stress: 2, emoji: "🌹", examples: ["fr.s.ce-paysage-est-d-une-beaute-saisissante"]}
+- {id: "fr.v.la-laideur", text: "la laideur", pos: "noun", gender: "f", ipa: "la.lɛ.dœʁ", syllables: ["la", "lai", "deur"], stress: 2, emoji: "👺", examples: ["fr.s.il-y-a-une-beaute-dans-la-laideur"]}
+- {id: "fr.v.audacieux", text: "audacieux", pos: "adjective", ipa: "o.da.sjø", syllables: ["au", "da", "cieux"], stress: 2, emoji: "🔥", feminine: "audacieuse", feminine_ipa: "o.da.sjøz", examples: ["fr.s.le-choix-des-couleurs-est-audacieux"]}
+- {id: "fr.v.la-galerie", text: "la galerie", pos: "noun", gender: "f", ipa: "la.ɡal.ʁi", syllables: ["la", "ga", "le", "rie"], stress: 3, emoji: "🏛️", examples: ["fr.s.la-galerie-expose-de-jeunes-artistes"]}
+- {id: "fr.v.le-mecene", text: "le mécène", pos: "noun", gender: "m", ipa: "lə.me.sɛn", syllables: ["le", "mé", "cène"], stress: 2, emoji: "💰", examples: ["fr.s.un-riche-mecene-a-finance-le-musee"]}
+- {id: "fr.v.kitsch", text: "kitsch", pos: "adjective", ipa: "kitʃ", syllables: ["kitsch"], stress: 0, emoji: "🦩", examples: ["fr.s.je-trouve-ca-un-peu-kitsch"]}
