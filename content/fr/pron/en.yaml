@@ -1716,6 +1716,58 @@ entries:
   fr.v.l-echec: {respelling: lay-SHEK}
   fr.v.cartonner: {respelling: kar-to-NAY}
   # end l52
+  # gen l53
+  fr.v.le-siecle: {respelling: luh SYEKL}
+  fr.v.la-monarchie: {respelling: la mo-nar-SHEE}
+  fr.v.les-lumieres: {respelling: lay lew-MYAIR}
+  fr.v.le-moyen-age: {respelling: luh mwa-yeh-NAZH}
+  fr.v.l-antiquite: {respelling: lahn-tee-kee-TAY}
+  fr.v.regner: {respelling: ray-NYAY}
+  fr.v.la-revolution: {respelling: la ray-vo-lew-SYOHN}
+  fr.v.eclater: {respelling: ay-kla-TAY}
+  fr.v.declencher: {respelling: day-klahn-SHAY}
+  fr.v.la-guerre: {respelling: la GAIR}
+  fr.v.la-victoire: {respelling: la veek-TWAR}
+  fr.v.la-defaite: {respelling: la day-FET}
+  fr.v.l-empire: {respelling: lahn-PEER}
+  fr.v.l-apogee: {respelling: la-po-ZHAY}
+  fr.v.s-effondrer: {respelling: say-fohn-DRAY}
+  fr.v.l-independance: {respelling: lan-day-pahn-DAHNS}
+  fr.v.abolir: {respelling: a-bo-LEER}
+  fr.v.l-esclavage: {respelling: les-kla-VAZH}
+  fr.v.commemorer: {respelling: ko-may-mo-RAY}
+  fr.v.le-devoir-de-memoire: {respelling: luh duh-VWAR duh may-MWAR}
+  fr.v.l-armistice: {respelling: lar-mees-TEES}
+  fr.v.tirer-les-lecons: {respelling: tee-ray lay luh-SOHN}
+  fr.v.se-repeter: {respelling: suh ray-pay-TAY}
+  fr.v.la-paix: {respelling: la PEH}
+  # end l53
+  # gen l54
+  fr.v.l-inflation: {respelling: lan-fla-SYOHN}
+  fr.v.le-pouvoir-d-achat: {respelling: luh poo-VWAR da-SHA}
+  fr.v.ronger: {respelling: rohn-ZHAY}
+  fr.v.la-croissance: {respelling: la krwa-SAHNS}
+  fr.v.ralentir: {respelling: ra-lahn-TEER}
+  fr.v.le-taux: {respelling: luh TOH}
+  fr.v.le-pret: {respelling: luh PREH}
+  fr.v.la-dette: {respelling: la DET}
+  fr.v.s-endetter: {respelling: sahn-day-TAY}
+  fr.v.joindre-les-deux-bouts: {respelling: zhwandr lay duh BOO}
+  fr.v.le-decouvert: {respelling: luh day-koo-VAIR}
+  fr.v.fauche: {respelling: foh-SHAY}
+  fr.v.epargner: {respelling: ay-par-NYAY}
+  fr.v.l-epargne: {respelling: lay-PARNY}
+  fr.v.investir: {respelling: an-ves-TEER}
+  fr.v.la-bourse: {respelling: la BOORS}
+  fr.v.rentable: {respelling: rahn-TABL}
+  fr.v.la-perte: {respelling: la PAIRT}
+  fr.v.tant-que: {respelling: tahn KUH}
+  fr.v.du-moment-que: {respelling: dew mo-mahn KUH}
+  fr.v.bas: {respelling: BAH}
+  fr.v.des-lors-que: {respelling: deh LOR kuh}
+  fr.v.l-impot: {respelling: lan-POH}
+  fr.v.la-taxe: {respelling: la TAKS}
+  # end l54
 
 sounds:
   - id: nasal-an

@@ -1,0 +1,25 @@
+# Level 54: Money and the economy. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.l-inflation", text: "l'inflation", pos: "noun", gender: "f", ipa: "lɛ̃.fla.sjɔ̃", syllables: ["l'in", "fla", "tion"], stress: 2, emoji: "🎈", examples: ["fr.s.l-inflation-ronge-le-pouvoir-d-achat"]}
+- {id: "fr.v.le-pouvoir-d-achat", text: "le pouvoir d'achat", pos: "noun", gender: "m", ipa: "lə.pu.vwaʁ.da.ʃa", syllables: ["le", "pou", "voir", "d'a", "chat"], stress: 4, emoji: "🛒", examples: ["fr.s.l-inflation-ronge-le-pouvoir-d-achat"]}
+- {id: "fr.v.ronger", text: "ronger", pos: "verb", ipa: "ʁɔ̃.ʒe", syllables: ["ron", "ger"], stress: 1, emoji: "🐭", examples: ["fr.s.l-inflation-ronge-le-pouvoir-d-achat"]}
+- {id: "fr.v.la-croissance", text: "la croissance", pos: "noun", gender: "f", ipa: "la.kʁwa.sɑ̃s", syllables: ["la", "croi", "ssance"], stress: 2, emoji: "🌱", examples: ["fr.s.la-croissance-ralentit-depuis-un-an"]}
+- {id: "fr.v.ralentir", text: "ralentir", pos: "verb", ipa: "ʁa.lɑ̃.tiʁ", syllables: ["ra", "len", "tir"], stress: 2, emoji: "🐌", examples: ["fr.s.la-croissance-ralentit-depuis-un-an"]}
+- {id: "fr.v.le-taux", text: "le taux", pos: "noun", gender: "m", ipa: "lə.to", syllables: ["le", "taux"], stress: 1, emoji: "📊", examples: ["fr.s.le-taux-de-chomage-est-en-baisse"]}
+- {id: "fr.v.le-pret", text: "le prêt", pos: "noun", gender: "m", ipa: "lə.pʁɛ", syllables: ["le", "prêt"], stress: 1, emoji: "🏦", examples: ["fr.s.on-a-fait-un-pret-sur-vingt-ans"]}
+- {id: "fr.v.la-dette", text: "la dette", pos: "noun", gender: "f", ipa: "la.dɛt", syllables: ["la", "dette"], stress: 1, emoji: "🧾", examples: ["fr.s.cette-dette-pese-sur-l-entreprise"]}
+- {id: "fr.v.s-endetter", text: "s'endetter", pos: "verb", ipa: "sɑ̃.de.te", syllables: ["s'en", "de", "tter"], stress: 2, emoji: "⛓️", examples: ["fr.s.ils-se-sont-endettes-pour-acheter-la-maison"]}
+- {id: "fr.v.joindre-les-deux-bouts", text: "joindre les deux bouts", pos: "expression", ipa: "ʒwɛ̃dʁ.le.dø.bu", syllables: ["join", "dre", "les", "deux", "bouts"], stress: 4, emoji: "🔗", examples: ["fr.s.on-a-du-mal-a-joindre-les-deux-bouts"]}
+- {id: "fr.v.le-decouvert", text: "le découvert", pos: "noun", gender: "m", ipa: "lə.de.ku.vɛʁ", syllables: ["le", "dé", "cou", "vert"], stress: 3, emoji: "🔻", examples: ["fr.s.je-suis-a-decouvert-depuis-le-dix"]}
+- {id: "fr.v.fauche", text: "fauché", pos: "adjective", ipa: "fo.ʃe", syllables: ["fau", "ché"], stress: 1, emoji: "🪹", feminine: "fauchée", feminine_ipa: "fo.ʃe", examples: ["fr.s.je-suis-fauche-jusqu-a-la-fin-du-mois"]}
+- {id: "fr.v.epargner", text: "épargner", pos: "verb", ipa: "e.paʁ.ɲe", syllables: ["é", "par", "gner"], stress: 2, emoji: "🐷", examples: ["fr.s.j-epargne-un-peu-chaque-mois"]}
+- {id: "fr.v.l-epargne", text: "l'épargne", pos: "noun", gender: "f", ipa: "le.paʁɲ", syllables: ["l'é", "pargne"], stress: 1, emoji: "💰", examples: ["fr.s.toute-mon-epargne-est-sur-ce-compte"]}
+- {id: "fr.v.investir", text: "investir", pos: "verb", ipa: "ɛ̃.vɛs.tiʁ", syllables: ["in", "ves", "tir"], stress: 2, emoji: "📈", examples: ["fr.s.elle-a-investi-dans-l-immobilier"]}
+- {id: "fr.v.la-bourse", text: "la Bourse", pos: "noun", gender: "f", ipa: "la.buʁs", syllables: ["la", "bourse"], stress: 1, emoji: "🏛️", examples: ["fr.s.la-bourse-a-chute-hier"]}
+- {id: "fr.v.rentable", text: "rentable", pos: "adjective", ipa: "ʁɑ̃.tabl", syllables: ["ren", "table"], stress: 1, emoji: "💹", examples: ["fr.s.ce-placement-n-est-pas-tres-rentable"]}
+- {id: "fr.v.la-perte", text: "la perte", pos: "noun", gender: "f", ipa: "la.pɛʁt", syllables: ["la", "perte"], stress: 1, emoji: "🕳️", examples: ["fr.s.l-entreprise-a-subi-une-perte-importante"]}
+- {id: "fr.v.tant-que", text: "tant que", pos: "conjunction", ipa: "tɑ̃.kə", syllables: ["tant", "que"], stress: 1, emoji: "⏳", examples: ["fr.s.tant-que-les-taux-restent-bas-on-emprunte"]}
+- {id: "fr.v.du-moment-que", text: "du moment que", pos: "conjunction", ipa: "dy.mɔ.mɑ̃.kə", syllables: ["du", "mo", "ment", "que"], stress: 3, emoji: "✔️", examples: ["fr.s.du-moment-que-tu-rembourses-ca-va"]}
+- {id: "fr.v.bas", text: "bas", pos: "adjective", ipa: "bɑ", syllables: ["bas"], stress: 0, emoji: "⬇️", feminine: "basse", feminine_ipa: "bɑs", examples: ["fr.s.tant-que-les-taux-restent-bas-on-emprunte"]}
+- {id: "fr.v.des-lors-que", text: "dès lors que", pos: "conjunction", ipa: "dɛ.lɔʁ.kə", syllables: ["dès", "lors", "que"], stress: 2, emoji: "🔓", examples: ["fr.s.des-lors-que-le-contrat-est-signe-il-faut-payer"]}
+- {id: "fr.v.l-impot", text: "l'impôt", pos: "noun", gender: "m", ipa: "lɛ̃.po", syllables: ["l'im", "pôt"], stress: 1, emoji: "🧾", examples: ["fr.s.l-impot-sur-le-revenu-augmente-l-an-prochain"]}
+- {id: "fr.v.la-taxe", text: "la taxe", pos: "noun", gender: "f", ipa: "la.taks", syllables: ["la", "taxe"], stress: 1, emoji: "🏷️", examples: ["fr.s.le-prix-comprend-la-taxe"]}

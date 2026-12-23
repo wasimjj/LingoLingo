@@ -1,0 +1,137 @@
+# English overlay for level 53. Drafted by AI: not yet reviewed.
+fr.l53:
+  title: "History"
+  description: "Talk about the past of a country, its wars, revolutions and turning points, and why we remember them."
+  goals:
+    - {id: g1, review: draft_ai, text: "Place events in history by century and period"}
+    - {id: g2, review: draft_ai, text: "Explain the causes and outcomes of a historical event"}
+    - {id: g3, review: draft_ai, text: "Talk about remembrance and what history teaches us"}
+fr.l53.u1:
+  title: "Through the centuries"
+  description: "Periods, centuries and dates."
+  tip: "Au XVIIIe siècle = in the 18th century (dix-huitième). Roman numerals are common for centuries."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say when something happened"}
+    - {id: g2, review: draft_ai, text: "Name the great periods of history"}
+fr.l53.u1.k1: {title: "The eighteenth century"}
+fr.l53.u1.k2: {title: "The Middle Ages"}
+fr.l53.u1.k3: {title: "Listen: when did it happen?"}
+fr.l53.u1.k4: {title: "Checkpoint"}
+fr.l53.u2:
+  title: "Revolution and war"
+  description: "Great events and their causes."
+  tip: "Éclater = to break out (a war, a revolution). Déclencher = to trigger."
+  goals:
+    - {id: g1, review: draft_ai, text: "Tell how a revolution or war started"}
+    - {id: g2, review: draft_ai, text: "Say who won and who lost"}
+fr.l53.u2.k1: {title: "It broke out"}
+fr.l53.u2.k2: {title: "Victory and defeat"}
+fr.l53.u2.k3: {title: "Tell what happened"}
+fr.l53.u2.k4: {title: "Checkpoint"}
+fr.l53.u3:
+  title: "Rise and fall"
+  description: "Empires, independence and collapse."
+  tip: "L'apogée = the peak. Le déclin = the decline. S'effondrer = to collapse."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe the rise and fall of an empire"}
+    - {id: g2, review: draft_ai, text: "Talk about independence"}
+fr.l53.u3.k1: {title: "The peak"}
+fr.l53.u3.k2: {title: "Independence"}
+fr.l53.u3.k3: {title: "Review"}
+fr.l53.u3.k4: {title: "Checkpoint"}
+fr.l53.u4:
+  title: "Never forget"
+  description: "Remembrance and the lessons of history."
+  tip: "Le devoir de mémoire = the duty to remember. Commémorer = to commemorate."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about remembrance"}
+    - {id: g2, review: draft_ai, text: "Say what history teaches us"}
+fr.l53.u4.k1: {title: "Commemorating"}
+fr.l53.u4.k2: {title: "Lessons of history"}
+fr.l53.u4.k3: {title: "Why remember?"}
+fr.l53.u4.k4: {title: "Checkpoint"}
+
+fr.s.au-dix-huitieme-siecle-la-france-etait-une-monarchie: {tr: "In the eighteenth century, France was a monarchy."}
+fr.s.les-lumieres-ont-change-la-facon-de-penser: {tr: "The Enlightenment changed the way people thought."}
+fr.s.ce-chateau-date-du-seizieme-siecle: {tr: "This castle dates from the sixteenth century."}
+fr.s.au-moyen-age-la-vie-etait-dure: {tr: "In the Middle Ages, life was hard."}
+fr.s.ces-ruines-datent-de-l-antiquite: {tr: "These ruins date from Antiquity."}
+fr.s.louis-xiv-regna-pendant-soixante-douze-ans: {tr: "Louis XIV reigned for seventy-two years."}
+fr.s.la-revolution-eclata-en-mille-sept-cent-quatre-vingt-neuf: {tr: "The Revolution broke out in 1789."}
+fr.s.un-simple-incident-a-declenche-la-crise: {tr: "A simple incident sparked the crisis."}
+fr.s.la-revolution-a-mis-fin-a-la-monarchie: {tr: "The revolution ended the monarchy."}
+fr.s.la-guerre-a-dure-quatre-ans: {tr: "The war lasted four years."}
+fr.s.cette-victoire-a-change-l-histoire: {tr: "This victory changed history."}
+fr.s.apres-la-defaite-le-pays-s-est-reconstruit: {tr: "After the defeat, the country rebuilt itself."}
+fr.s.l-empire-atteint-son-apogee-au-deuxieme-siecle: {tr: "The empire reaches its peak in the second century."}
+fr.s.puis-tout-s-effondre-tres-vite: {tr: "Then everything collapses very quickly."}
+fr.s.l-empire-s-etendait-jusqu-a-la-mer: {tr: "The empire stretched as far as the sea."}
+fr.s.le-pays-a-obtenu-son-independance-en-mille-neuf-cent-soixante: {tr: "The country gained independence in 1960."}
+fr.s.l-esclavage-a-ete-aboli-en-mille-huit-cent-quarante-huit: {tr: "Slavery was abolished in 1848."}
+fr.s.ils-ont-lutte-pour-leur-independance: {tr: "They fought for their independence."}
+fr.s.on-commemore-l-armistice-le-onze-novembre: {tr: "We commemorate the armistice on the eleventh of November."}
+fr.s.le-devoir-de-memoire-concerne-tout-le-monde: {tr: "The duty to remember concerns everyone."}
+fr.s.l-armistice-a-ete-signe-en-mille-neuf-cent-dix-huit: {tr: "The armistice was signed in 1918."}
+fr.s.il-faut-tirer-les-lecons-du-passe: {tr: "We must learn the lessons of the past."}
+fr.s.on-dit-que-l-histoire-se-repete: {tr: "They say history repeats itself."}
+fr.s.la-paix-n-est-jamais-acquise: {tr: "Peace is never guaranteed.", alt: ["Peace can never be taken for granted."]}
+fr.g.historical-time:
+  title: "Historical time"
+  summary: "Au dix-huitième siècle, la France était une monarchie. Au Moyen Âge, …"
+  body: |
+    - **au** + ordinal + **siècle** — in the … century: *au XVIIIe (dix-huitième) siècle*
+    - **le Moyen Âge** — the Middle Ages · **la Renaissance** · **les Lumières** — the Enlightenment
+    - **à la fin du** / **au début du** … siècle — at the end / beginning of the … century
+    - **l'Antiquité** (f) — Antiquity
+    - In history books, the passé simple and the present (*présent historique*) are both used.
+fr.v.le-siecle: {gloss: ["the century"]}
+fr.v.la-monarchie: {gloss: ["the monarchy"]}
+fr.v.les-lumieres: {gloss: ["the Enlightenment"]}
+fr.v.le-moyen-age: {gloss: ["the Middle Ages"]}
+fr.v.l-antiquite: {gloss: ["Antiquity"]}
+fr.v.regner: {gloss: ["to reign"]}
+fr.g.historical-events:
+  title: "Great events"
+  summary: "La Révolution éclata en 1789. La guerre a déclenché une crise."
+  body: |
+    - **éclater** — to break out: *La guerre éclata en 1914.*
+    - **déclencher** — to trigger, to spark
+    - **la victoire** ≠ **la défaite** — victory ≠ defeat
+    - **vaincre** — to defeat · **le traité** — the treaty
+    - **s'effondrer** — to collapse · **la chute** — the fall
+fr.v.la-revolution: {gloss: ["the revolution"]}
+fr.v.eclater: {gloss: ["to break out", "to burst"]}
+fr.v.declencher: {gloss: ["to trigger", "to spark"]}
+fr.v.la-guerre: {gloss: ["the war"]}
+fr.v.la-victoire: {gloss: ["the victory"]}
+fr.v.la-defaite: {gloss: ["the defeat"]}
+fr.g.rise-and-fall:
+  title: "Rise and fall"
+  summary: "L'empire atteint son apogée au deuxième siècle, puis s'effondre."
+  body: |
+    - **atteindre son apogée** — to reach its peak
+    - **le déclin** — the decline · **la chute** — the fall
+    - **s'effondrer** — to collapse
+    - **obtenir son indépendance** — to gain independence
+    - **fonder** — to found · **abolir** — to abolish
+fr.v.l-empire: {gloss: ["the empire"]}
+fr.v.l-apogee: {gloss: ["the peak", "the height"]}
+fr.v.s-effondrer: {gloss: ["to collapse"]}
+fr.v.l-independance: {gloss: ["independence"]}
+fr.v.abolir: {gloss: ["to abolish"]}
+fr.v.l-esclavage: {gloss: ["slavery"]}
+fr.g.remembrance:
+  title: "Remembrance"
+  summary: "On commémore l'armistice le 11 novembre. L'histoire nous apprend à …"
+  body: |
+    - **commémorer** — to commemorate · **la commémoration**
+    - **le devoir de mémoire** — the duty to remember
+    - **l'armistice** (m) — the armistice
+    - **tirer les leçons de** — to learn the lessons of
+    - **l'histoire se répète** — history repeats itself
+fr.v.commemorer: {gloss: ["to commemorate"]}
+fr.v.le-devoir-de-memoire: {gloss: ["the duty to remember"]}
+fr.v.l-armistice: {gloss: ["the armistice"]}
+fr.v.tirer-les-lecons: {gloss: ["to learn the lessons"]}
+fr.v.se-repeter: {gloss: ["to repeat itself"]}
+fr.v.la-paix: {gloss: ["peace"]}

@@ -1,0 +1,25 @@
+# Level 53: History. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.le-siecle", text: "le siècle", pos: "noun", gender: "m", ipa: "lə.sjɛkl", syllables: ["le", "siècle"], stress: 1, emoji: "💯", examples: ["fr.s.au-dix-huitieme-siecle-la-france-etait-une-monarchie"]}
+- {id: "fr.v.la-monarchie", text: "la monarchie", pos: "noun", gender: "f", ipa: "la.mɔ.naʁ.ʃi", syllables: ["la", "mo", "nar", "chie"], stress: 3, emoji: "👑", examples: ["fr.s.au-dix-huitieme-siecle-la-france-etait-une-monarchie"]}
+- {id: "fr.v.les-lumieres", text: "les Lumières", pos: "noun", gender: "f", ipa: "le.ly.mjɛʁ", syllables: ["les", "lu", "mières"], stress: 2, emoji: "🕯️", examples: ["fr.s.les-lumieres-ont-change-la-facon-de-penser"]}
+- {id: "fr.v.le-moyen-age", text: "le Moyen Âge", pos: "noun", gender: "m", ipa: "lə.mwa.jɛ.naʒ", syllables: ["le", "mo", "ye", "nâge"], stress: 3, emoji: "🏰", examples: ["fr.s.au-moyen-age-la-vie-etait-dure"]}
+- {id: "fr.v.l-antiquite", text: "l'Antiquité", pos: "noun", gender: "f", ipa: "lɑ̃.ti.ki.te", syllables: ["l'an", "ti", "qui", "té"], stress: 3, emoji: "🏛️", examples: ["fr.s.ces-ruines-datent-de-l-antiquite"]}
+- {id: "fr.v.regner", text: "régner", pos: "verb", ipa: "ʁe.ɲe", syllables: ["ré", "gner"], stress: 1, emoji: "🤴", examples: ["fr.s.louis-xiv-regna-pendant-soixante-douze-ans"]}
+- {id: "fr.v.la-revolution", text: "la révolution", pos: "noun", gender: "f", ipa: "la.ʁe.vɔ.ly.sjɔ̃", syllables: ["la", "ré", "vo", "lu", "tion"], stress: 4, emoji: "✊", examples: ["fr.s.la-revolution-eclata-en-mille-sept-cent-quatre-vingt-neuf"]}
+- {id: "fr.v.eclater", text: "éclater", pos: "verb", ipa: "e.kla.te", syllables: ["é", "cla", "ter"], stress: 2, emoji: "💥", examples: ["fr.s.la-revolution-eclata-en-mille-sept-cent-quatre-vingt-neuf"]}
+- {id: "fr.v.declencher", text: "déclencher", pos: "verb", ipa: "de.klɑ̃.ʃe", syllables: ["dé", "clen", "cher"], stress: 2, emoji: "🔫", examples: ["fr.s.un-simple-incident-a-declenche-la-crise"]}
+- {id: "fr.v.la-guerre", text: "la guerre", pos: "noun", gender: "f", ipa: "la.ɡɛʁ", syllables: ["la", "guerre"], stress: 1, emoji: "⚔️", examples: ["fr.s.la-guerre-a-dure-quatre-ans"]}
+- {id: "fr.v.la-victoire", text: "la victoire", pos: "noun", gender: "f", ipa: "la.vik.twaʁ", syllables: ["la", "vic", "toire"], stress: 2, emoji: "🏅", examples: ["fr.s.cette-victoire-a-change-l-histoire"]}
+- {id: "fr.v.la-defaite", text: "la défaite", pos: "noun", gender: "f", ipa: "la.de.fɛt", syllables: ["la", "dé", "faite"], stress: 2, emoji: "🏳️", examples: ["fr.s.apres-la-defaite-le-pays-s-est-reconstruit"]}
+- {id: "fr.v.l-empire", text: "l'empire", pos: "noun", gender: "m", ipa: "lɑ̃.piʁ", syllables: ["l'em", "pire"], stress: 1, emoji: "🗺️", examples: ["fr.s.l-empire-atteint-son-apogee-au-deuxieme-siecle"]}
+- {id: "fr.v.l-apogee", text: "l'apogée", pos: "noun", gender: "m", ipa: "la.pɔ.ʒe", syllables: ["l'a", "po", "gée"], stress: 2, emoji: "⛰️", examples: ["fr.s.l-empire-atteint-son-apogee-au-deuxieme-siecle"]}
+- {id: "fr.v.s-effondrer", text: "s'effondrer", pos: "verb", ipa: "se.fɔ̃.dʁe", syllables: ["s'e", "ffon", "drer"], stress: 2, emoji: "🏚️", examples: ["fr.s.puis-tout-s-effondre-tres-vite"]}
+- {id: "fr.v.l-independance", text: "l'indépendance", pos: "noun", gender: "f", ipa: "lɛ̃.de.pɑ̃.dɑ̃s", syllables: ["l'in", "dé", "pen", "dance"], stress: 3, emoji: "🕊️", examples: ["fr.s.le-pays-a-obtenu-son-independance-en-mille-neuf-cent-soixante"]}
+- {id: "fr.v.abolir", text: "abolir", pos: "verb", ipa: "a.bɔ.liʁ", syllables: ["a", "bo", "lir"], stress: 2, emoji: "⛓️‍💥", examples: ["fr.s.l-esclavage-a-ete-aboli-en-mille-huit-cent-quarante-huit"]}
+- {id: "fr.v.l-esclavage", text: "l'esclavage", pos: "noun", gender: "m", ipa: "lɛs.kla.vaʒ", syllables: ["l'es", "cla", "vage"], stress: 2, emoji: "⛓️", examples: ["fr.s.l-esclavage-a-ete-aboli-en-mille-huit-cent-quarante-huit"]}
+- {id: "fr.v.commemorer", text: "commémorer", pos: "verb", ipa: "kɔ.me.mɔ.ʁe", syllables: ["co", "mmé", "mo", "rer"], stress: 3, emoji: "🎗️", examples: ["fr.s.on-commemore-l-armistice-le-onze-novembre"]}
+- {id: "fr.v.le-devoir-de-memoire", text: "le devoir de mémoire", pos: "noun", gender: "m", ipa: "lə.də.vwaʁ.də.me.mwaʁ", syllables: ["le", "de", "voir", "de", "mé", "moire"], stress: 5, emoji: "🕯️", examples: ["fr.s.le-devoir-de-memoire-concerne-tout-le-monde"]}
+- {id: "fr.v.l-armistice", text: "l'armistice", pos: "noun", gender: "m", ipa: "laʁ.mis.tis", syllables: ["l'ar", "mis", "tice"], stress: 2, emoji: "🕊️", examples: ["fr.s.on-commemore-l-armistice-le-onze-novembre"]}
+- {id: "fr.v.tirer-les-lecons", text: "tirer les leçons", pos: "expression", ipa: "ti.ʁe.le.lə.sɔ̃", syllables: ["ti", "rer", "les", "le", "çons"], stress: 4, emoji: "📘", examples: ["fr.s.il-faut-tirer-les-lecons-du-passe"]}
+- {id: "fr.v.se-repeter", text: "se répéter", pos: "verb", ipa: "sə.ʁe.pe.te", syllables: ["se", "ré", "pé", "ter"], stress: 3, emoji: "🔁", examples: ["fr.s.on-dit-que-l-histoire-se-repete"]}
+- {id: "fr.v.la-paix", text: "la paix", pos: "noun", gender: "f", ipa: "la.pɛ", syllables: ["la", "paix"], stress: 1, emoji: "☮️", examples: ["fr.s.la-paix-n-est-jamais-acquise"]}
