@@ -1,0 +1,43 @@
+id: fr.l44
+ordinal: 44
+stage: 5
+cefr: C1.1
+units:
+  - id: fr.l44.u1
+    grammar: [fr.g.ne-expletif-fear]
+    lessons:
+      - {id: fr.l44.u1.k1, kind: learn, vocab: [fr.v.de-peur-que, fr.v.de-crainte-que, fr.v.bonde],
+         sentences: [fr.s.je-pars-tot-de-peur-que-le-train-ne-soit-bonde, fr.s.il-parle-bas-de-crainte-qu-on-ne-l-entende, fr.s.le-metro-etait-bonde-ce-matin]}
+      - {id: fr.l44.u1.k2, kind: learn, vocab: [fr.v.craindre, fr.v.se-taire, fr.v.la-betise],
+         sentences: [fr.s.je-crains-qu-il-ne-soit-trop-tard, fr.s.il-se-tait-de-peur-de-dire-une-betise, fr.s.ne-fais-pas-de-betise]}
+      - {id: fr.l44.u1.k3, kind: listening}
+      - {id: fr.l44.u1.k4, kind: checkpoint}
+  - id: fr.l44.u2
+    grammar: [fr.g.unless-before-without]
+    lessons:
+      - {id: fr.l44.u2.k1, kind: learn, vocab: [fr.v.a-moins-que, fr.v.avant-que, fr.v.neiger],
+         sentences: [fr.s.on-part-a-huit-heures-a-moins-que-le-temps-ne-change, fr.s.pars-avant-qu-il-ne-soit-trop-tard, fr.s.il-a-neige-toute-la-nuit]}
+      - {id: fr.l44.u2.k2, kind: learn, vocab: [fr.v.sans-que, fr.v.s-en-aller, fr.v.discretement],
+         sentences: [fr.s.il-est-parti-sans-que-je-le-sache, fr.s.elle-s-en-va-toujours-discretement, fr.s.je-vais-m-en-aller-avant-que-tu-ne-te-reveilles]}
+      - {id: fr.l44.u2.k3, kind: speaking, sentences: [fr.s.on-part-a-huit-heures-a-moins-que-le-temps-ne-change, fr.s.je-vais-m-en-aller-avant-que-tu-ne-te-reveilles, fr.s.je-pars-tot-de-peur-que-le-train-ne-soit-bonde, fr.s.il-parle-bas-de-crainte-qu-on-ne-l-entende]}
+      - {id: fr.l44.u2.k4, kind: checkpoint}
+  - id: fr.l44.u3
+    grammar: [fr.g.warnings]
+    lessons:
+      - {id: fr.l44.u3.k1, kind: learn, vocab: [fr.v.se-mefier-de, fr.v.l-arnaque, fr.v.le-piege],
+         sentences: [fr.s.mefie-toi-de-ce-genre-d-offre, fr.s.c-est-une-arnaque-ne-reponds-pas, fr.s.je-suis-tombe-dans-le-piege]}
+      - {id: fr.l44.u3.k2, kind: learn, vocab: [fr.v.mettre-en-garde, fr.v.se-faire-avoir, fr.v.faire-gaffe],
+         sentences: [fr.s.je-te-mets-en-garde-contre-ce-site, fr.s.je-me-suis-fait-avoir-comme-un-debutant, fr.s.fais-gaffe-la-route-est-glissante]}
+      - {id: fr.l44.u3.k3, kind: review}
+      - {id: fr.l44.u3.k4, kind: checkpoint}
+  - id: fr.l44.u4
+    grammar: [fr.g.reassuring]
+    lessons:
+      - {id: fr.l44.u4.k1, kind: learn, vocab: [fr.v.pirater, fr.v.vigilant, fr.v.la-fraude],
+         sentences: [fr.s.mon-compte-a-ete-pirate-hier-soir, fr.s.reste-vigilant-avec-tes-messages, fr.s.la-banque-a-detecte-une-fraude]}
+      - {id: fr.l44.u4.k2, kind: learn, vocab: [fr.v.rassurer, fr.v.la-menace, fr.v.sous-controle],
+         sentences: [fr.s.rassure-toi-tout-est-sous-controle, fr.s.cette-menace-est-prise-tres-au-serieux, fr.s.il-n-y-a-pas-de-quoi-s-inquieter]}
+      - {id: fr.l44.u4.k3, kind: speaking, sentences: [fr.s.je-me-suis-fait-avoir-comme-un-debutant, fr.s.cette-menace-est-prise-tres-au-serieux, fr.s.rassure-toi-tout-est-sous-controle, fr.s.je-te-mets-en-garde-contre-ce-site]}
+      - {id: fr.l44.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

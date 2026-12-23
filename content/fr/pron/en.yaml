@@ -1482,6 +1482,58 @@ entries:
   fr.v.aggraver: {respelling: a-gra-VAY}
   fr.v.l-impact: {respelling: lan-PAKT}
   # end l43
+  # gen l44
+  fr.v.de-peur-que: {respelling: duh PUHR kuh}
+  fr.v.de-crainte-que: {respelling: duh KRANT kuh}
+  fr.v.bonde: {respelling: bohn-DAY}
+  fr.v.craindre: {respelling: KRANDR}
+  fr.v.se-taire: {respelling: suh TAIR}
+  fr.v.la-betise: {respelling: la bay-TEEZ}
+  fr.v.a-moins-que: {respelling: a mwan KUH}
+  fr.v.avant-que: {respelling: a-vahn KUH}
+  fr.v.neiger: {respelling: neh-ZHAY}
+  fr.v.sans-que: {respelling: sahn KUH}
+  fr.v.s-en-aller: {respelling: sahn-na-LAY}
+  fr.v.discretement: {respelling: dees-kret-MAHN}
+  fr.v.se-mefier-de: {respelling: suh may-FYAY duh}
+  fr.v.l-arnaque: {respelling: lar-NAK}
+  fr.v.le-piege: {respelling: luh PYEZH}
+  fr.v.mettre-en-garde: {respelling: metr ahn GARD}
+  fr.v.se-faire-avoir: {respelling: suh fair a-VWAR}
+  fr.v.faire-gaffe: {respelling: fair GAF}
+  fr.v.pirater: {respelling: pee-ra-TAY}
+  fr.v.vigilant: {respelling: vee-zhee-LAHN}
+  fr.v.la-fraude: {respelling: la FROHD}
+  fr.v.rassurer: {respelling: ra-sew-RAY}
+  fr.v.la-menace: {respelling: la muh-NAS}
+  fr.v.sous-controle: {respelling: soo kohn-TROHL}
+  # end l44
+  # gen l45
+  fr.v.ravi: {respelling: ra-VEE}
+  fr.v.soulage: {respelling: soo-la-ZHAY}
+  fr.v.de-justesse: {respelling: duh zhews-TESS}
+  fr.v.quoique: {respelling: KWA-kuh}
+  fr.v.navre: {respelling: na-VRAY}
+  fr.v.louper: {respelling: loo-PAY}
+  fr.v.ayant: {respelling: eh-YAHN}
+  fr.v.une-fois: {respelling: ewn FWA}
+  fr.v.le-compte-rendu: {respelling: luh kohnt rahn-DEW}
+  fr.v.aussitot: {respelling: oh-see-TOH}
+  fr.v.le-diplome-en-poche: {respelling: luh dee-PLOHM ahn POSH}
+  fr.v.se-lancer-dans: {respelling: suh lahn-SAY dahn}
+  fr.v.se-douter: {respelling: suh doo-TAY}
+  fr.v.se-rendre-compte: {respelling: suh rahndr KOHNT}
+  fr.v.s-en-sortir: {respelling: sahn sor-TEER}
+  fr.v.le-pressentiment: {respelling: luh preh-sahn-tee-MAHN}
+  fr.v.auparavant: {respelling: oh-pa-ra-VAHN}
+  fr.v.predire: {respelling: pray-DEER}
+  fr.v.a-l-epoque: {respelling: a lay-POK}
+  fr.v.grandir: {respelling: grahn-DEER}
+  fr.v.l-enfance: {respelling: lahn-FAHNS}
+  fr.v.le-tournant: {respelling: luh toor-NAHN}
+  fr.v.inoubliable: {respelling: ee-noo-blee-YABL}
+  fr.v.jadis: {respelling: zha-DEES}
+  # end l45
 
 sounds:
   - id: nasal-an

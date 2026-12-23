@@ -1,0 +1,26 @@
+# Level 45: Looking back. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.heureusement", text: "heureusement", ipa: "œ.ʁøz.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.aies", text: "aies", ipa: "ɛ", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.signe", text: "signé", ipa: "si.ɲe", of: "signer", review: "draft_ai"}
+- {id: "fr.w.dine", text: "dîné", ipa: "di.ne", of: "dîner", review: "draft_ai"}
+- {id: "fr.w.seuls", text: "seuls", ipa: "sœl", of: "seul", review: "draft_ai"}
+- {id: "fr.w.diplome", text: "diplôme", ipa: "di.plom", review: "draft_ai"}
+- {id: "fr.w.poche", text: "poche", ipa: "pɔʃ", review: "draft_ai"}
+- {id: "fr.w.lancee", text: "lancée", ipa: "lɑ̃.se", of: "se lancer", review: "draft_ai"}
+- {id: "fr.w.aventure", text: "aventure", ipa: "a.vɑ̃.tyʁ", review: "draft_ai"}
+- {id: "fr.w.savais", text: "savais", ipa: "sa.vɛ", of: "savoir", review: "draft_ai"}
+- {id: "fr.w.doutais", text: "doutais", ipa: "du.tɛ", of: "se douter", review: "draft_ai"}
+- {id: "fr.w.rendu", text: "rendu", ipa: "ʁɑ̃.dy", of: "rendre", review: "draft_ai"}
+- {id: "fr.w.rendue", text: "rendue", ipa: "ʁɑ̃.dy", of: "rendre", review: "draft_ai"}
+- {id: "fr.w.promis", text: "promis", ipa: "pʁɔ.mi", of: "promettre", review: "draft_ai"}
+- {id: "fr.w.predit", text: "prédit", ipa: "pʁe.di", of: "prédire", review: "draft_ai"}
+- {id: "fr.w.vivait", text: "vivait", ipa: "vi.vɛ", of: "vivre", review: "draft_ai"}
+- {id: "fr.w.grandi", text: "grandi", ipa: "ɡʁɑ̃.di", of: "grandir", review: "draft_ai"}
+- {id: "fr.w.marque", text: "marqué", ipa: "maʁ.ke", of: "marquer", review: "draft_ai"}
+- {id: "fr.w.anime", text: "animé", ipa: "a.ni.me", review: "draft_ai"}
+- {id: "fr.w.justesse", text: "justesse", ipa: "ʒys.tɛs", review: "draft_ai"}
+- {id: "fr.w.ete", text: "été", ipa: "e.te", of: "être", review: "draft_ai"}
+- {id: "fr.w.loupe", text: "loupé", ipa: "lu.pe", of: "louper", review: "draft_ai"}
+- {id: "fr.w.sortirait", text: "sortirait", ipa: "sɔʁ.ti.ʁɛ", of: "sortir", review: "draft_ai"}
+- {id: "fr.w.mauvais", text: "mauvais", ipa: "mo.vɛ", review: "draft_ai"}
+- {id: "fr.w.l-epoque", text: "l'époque", ipa: "le.pɔk", of: "la + époque", review: "draft_ai"}

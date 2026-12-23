@@ -1,0 +1,26 @@
+# Level 44: Fears and precautions. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.crainte", text: "crainte", ipa: "kʁɛ̃t", review: "draft_ai"}
+- {id: "fr.w.bas", text: "bas", ipa: "bɑ", review: "draft_ai"}
+- {id: "fr.w.l-entende", text: "l'entende", ipa: "lɑ̃.tɑ̃d", of: "le + entendre", review: "draft_ai"}
+- {id: "fr.w.crains", text: "crains", ipa: "kʁɛ̃", of: "craindre", review: "draft_ai"}
+- {id: "fr.w.tait", text: "tait", ipa: "tɛ", of: "se taire", review: "draft_ai"}
+- {id: "fr.w.sache", text: "sache", ipa: "saʃ", of: "savoir", review: "draft_ai"}
+- {id: "fr.w.reveilles", text: "réveilles", ipa: "ʁe.vɛj", of: "se réveiller", review: "draft_ai"}
+- {id: "fr.w.mefie-toi", text: "méfie-toi", ipa: "me.fi.twa", of: "se méfier", review: "draft_ai"}
+- {id: "fr.w.genre", text: "genre", ipa: "ʒɑ̃ʁ", review: "draft_ai"}
+- {id: "fr.w.offre", text: "offre", ipa: "ɔfʁ", review: "draft_ai"}
+- {id: "fr.w.garde", text: "garde", ipa: "ɡaʁd", review: "draft_ai"}
+- {id: "fr.w.debutant", text: "débutant", ipa: "de.by.tɑ̃", review: "draft_ai"}
+- {id: "fr.w.gaffe", text: "gaffe", ipa: "ɡaf", review: "draft_ai"}
+- {id: "fr.w.glissante", text: "glissante", ipa: "ɡli.sɑ̃t", of: "glissant", review: "draft_ai"}
+- {id: "fr.w.pirate", text: "piraté", ipa: "pi.ʁa.te", of: "pirater", review: "draft_ai"}
+- {id: "fr.w.detecte", text: "détecté", ipa: "de.tɛk.te", of: "détecter", review: "draft_ai"}
+- {id: "fr.w.rassure-toi", text: "rassure-toi", ipa: "ʁa.syʁ.twa", of: "rassurer", review: "draft_ai"}
+- {id: "fr.w.controle", text: "contrôle", ipa: "kɔ̃.tʁol", review: "draft_ai"}
+- {id: "fr.w.prise", text: "prise", ipa: "pʁiz", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.serieux", text: "sérieux", ipa: "se.ʁjø", review: "draft_ai"}
+- {id: "fr.w.inquieter", text: "inquiéter", ipa: "ɛ̃.kje.te", review: "draft_ai"}
+- {id: "fr.w.s-inquieter", text: "s'inquiéter", ipa: "sɛ̃.kje.te", review: "draft_ai"}
+- {id: "fr.w.tombee", text: "tombée", ipa: "tɔ̃.be", of: "tomber", review: "draft_ai"}
+- {id: "fr.w.d-offre", text: "d'offre", ipa: "dɔfʁ", of: "de + offre", review: "draft_ai"}
+- {id: "fr.w.s-en", text: "s'en", ipa: "sɑ̃", of: "se + en", review: "draft_ai"}

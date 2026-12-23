@@ -1,0 +1,25 @@
+# Level 45: Looking back. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.ravi", text: "ravi", pos: "adjective", ipa: "ʁa.vi", syllables: ["ra", "vi"], stress: 1, emoji: "😄", feminine: "ravie", feminine_ipa: "ʁa.vi", examples: ["fr.s.je-suis-ravi-que-tu-sois-venu"]}
+- {id: "fr.v.soulage", text: "soulagé", pos: "adjective", ipa: "su.la.ʒe", syllables: ["sou", "la", "gé"], stress: 2, emoji: "😮‍💨", feminine: "soulagée", feminine_ipa: "su.la.ʒe", examples: ["fr.s.je-suis-soulage-qu-il-ait-trouve-un-travail"]}
+- {id: "fr.v.de-justesse", text: "de justesse", pos: "adverb", ipa: "də.ʒys.tɛs", syllables: ["de", "jus", "tesse"], stress: 2, emoji: "😅", examples: ["fr.s.heureusement-on-a-eu-le-train-de-justesse"]}
+- {id: "fr.v.quoique", text: "quoique", pos: "conjunction", ipa: "kwa.kə", syllables: ["quoi", "que"], stress: 1, emoji: "🌦️", examples: ["fr.s.quoique-le-temps-ait-ete-mauvais-on-est-sortis"]}
+- {id: "fr.v.navre", text: "navré", pos: "adjective", ipa: "na.vʁe", syllables: ["na", "vré"], stress: 1, emoji: "😔", feminine: "navrée", feminine_ipa: "na.vʁe", examples: ["fr.s.je-suis-navre-que-tu-aies-rate-la-fete"]}
+- {id: "fr.v.louper", text: "louper", pos: "verb", ipa: "lu.pe", syllables: ["lou", "per"], stress: 1, emoji: "🙃", examples: ["fr.s.j-ai-loupe-mon-train-de-deux-minutes"]}
+- {id: "fr.v.ayant", text: "ayant", pos: "verb", ipa: "ɛ.jɑ̃", syllables: ["a", "yant"], stress: 1, emoji: "✅", examples: ["fr.s.ayant-termine-son-compte-rendu-elle-est-rentree"]}
+- {id: "fr.v.une-fois", text: "une fois", pos: "conjunction", ipa: "yn.fwa", syllables: ["une", "fois"], stress: 1, emoji: "1️⃣", examples: ["fr.s.une-fois-le-contrat-signe-on-commence"]}
+- {id: "fr.v.le-compte-rendu", text: "le compte rendu", pos: "noun", gender: "m", ipa: "lə.kɔ̃t.ʁɑ̃.dy", syllables: ["le", "compte", "ren", "du"], stress: 3, emoji: "📑", examples: ["fr.s.ayant-termine-son-compte-rendu-elle-est-rentree"]}
+- {id: "fr.v.aussitot", text: "aussitôt", pos: "adverb", ipa: "o.si.to", syllables: ["au", "ssi", "tôt"], stress: 2, emoji: "⚡", examples: ["fr.s.aussitot-arrivee-elle-m-a-appele"]}
+- {id: "fr.v.le-diplome-en-poche", text: "le diplôme en poche", pos: "expression", ipa: "lə.di.plom.ɑ̃.pɔʃ", syllables: ["le", "di", "plôme", "en", "poche"], stress: 4, emoji: "🎓", examples: ["fr.s.diplome-en-poche-elle-s-est-lancee-dans-l-aventure"]}
+- {id: "fr.v.se-lancer-dans", text: "se lancer dans", pos: "verb", ipa: "sə.lɑ̃.se.dɑ̃", syllables: ["se", "lan", "cer", "dans"], stress: 3, emoji: "🚀", examples: ["fr.s.diplome-en-poche-elle-s-est-lancee-dans-l-aventure"]}
+- {id: "fr.v.se-douter", text: "se douter", pos: "verb", ipa: "sə.du.te", syllables: ["se", "dou", "ter"], stress: 2, emoji: "🤨", examples: ["fr.s.je-me-doutais-que-ce-serait-difficile"]}
+- {id: "fr.v.se-rendre-compte", text: "se rendre compte", pos: "verb", ipa: "sə.ʁɑ̃dʁ.kɔ̃t", syllables: ["se", "ren", "dre", "compte"], stress: 3, emoji: "💡", examples: ["fr.s.ayant-termine-son-compte-rendu-elle-est-rentree"]}
+- {id: "fr.v.s-en-sortir", text: "s'en sortir", pos: "verb", ipa: "sɑ̃.sɔʁ.tiʁ", syllables: ["s'en", "sor", "tir"], stress: 2, emoji: "🏆", examples: ["fr.s.quoique-le-temps-ait-ete-mauvais-on-est-sortis"]}
+- {id: "fr.v.le-pressentiment", text: "le pressentiment", pos: "noun", gender: "m", ipa: "lə.pʁɛ.sɑ̃.ti.mɑ̃", syllables: ["le", "pre", "ssen", "ti", "ment"], stress: 4, emoji: "🔮", examples: ["fr.s.j-avais-le-pressentiment-qu-il-viendrait"]}
+- {id: "fr.v.auparavant", text: "auparavant", pos: "adverb", ipa: "o.pa.ʁa.vɑ̃", syllables: ["au", "pa", "ra", "vant"], stress: 3, emoji: "⏪", examples: ["fr.s.auparavant-personne-n-avait-predit-l-orage"]}
+- {id: "fr.v.predire", text: "prédire", pos: "verb", ipa: "pʁe.diʁ", syllables: ["pré", "dire"], stress: 1, emoji: "🧙", examples: ["fr.s.auparavant-personne-n-avait-predit-l-orage"]}
+- {id: "fr.v.a-l-epoque", text: "à l'époque", pos: "adverb", ipa: "a.le.pɔk", syllables: ["à", "l'é", "poque"], stress: 2, emoji: "📻", examples: ["fr.s.a-l-epoque-on-vivait-a-la-campagne"]}
+- {id: "fr.v.grandir", text: "grandir", pos: "verb", ipa: "ɡʁɑ̃.diʁ", syllables: ["gran", "dir"], stress: 1, emoji: "🌱", examples: ["fr.s.j-ai-grandi-pres-de-la-mer"]}
+- {id: "fr.v.l-enfance", text: "l'enfance", pos: "noun", gender: "f", ipa: "lɑ̃.fɑ̃s", syllables: ["l'en", "fance"], stress: 1, emoji: "🧸", examples: ["fr.s.ca-me-rappelle-mon-enfance"]}
+- {id: "fr.v.le-tournant", text: "le tournant", pos: "noun", gender: "m", ipa: "lə.tuʁ.nɑ̃", syllables: ["le", "tour", "nant"], stress: 2, emoji: "↪️", examples: ["fr.s.ce-voyage-a-marque-un-tournant-dans-ma-vie"]}
+- {id: "fr.v.inoubliable", text: "inoubliable", pos: "adjective", ipa: "i.nu.bli.jabl", syllables: ["i", "nou", "bli", "able"], stress: 3, emoji: "🌟", examples: ["fr.s.c-etait-un-ete-inoubliable"]}
+- {id: "fr.v.jadis", text: "jadis", pos: "adverb", ipa: "ʒa.dis", syllables: ["ja", "dis"], stress: 1, emoji: "🏰", examples: ["fr.s.jadis-ce-village-etait-tres-anime"]}
