@@ -1,0 +1,5 @@
+# Level 43: Causes and consequences. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.formal-cause", cefr: "C1.1", examples: ["fr.s.etant-donne-que-le-train-est-en-panne-la-reunion-commence-plus-tard", "fr.s.vu-que-tu-es-la-aide-moi-un-peu", "fr.s.l-ascenseur-est-encore-en-panne"]}
+- {id: "fr.g.result-clauses", cefr: "C1.1", examples: ["fr.s.il-a-beaucoup-plu-si-bien-que-la-route-est-fermee", "fr.s.il-parle-fort-de-sorte-que-tout-le-monde-l-entend", "fr.s.la-route-est-coupee-a-cause-de-la-neige"]}
+- {id: "fr.g.dautant-plus-que", cefr: "C1.1", examples: ["fr.s.je-suis-content-d-autant-plus-que-c-etait-inattendu", "fr.s.c-est-cher-d-autant-plus-que-la-qualite-est-moyenne", "fr.s.le-resultat-est-plutot-moyen"]}
+- {id: "fr.g.cause-effect-verbs", cefr: "C1.1", examples: ["fr.s.la-hausse-des-prix-entraine-une-baisse-de-la-consommation", "fr.s.l-orage-a-provoque-des-coupures-de-courant", "fr.s.on-observe-une-hausse-du-chomage"]}

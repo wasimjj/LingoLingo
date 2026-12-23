@@ -1,0 +1,25 @@
+# Level 41: Speaking with nuance. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.il-semblerait-que-le-train-ait-du-retard", text: "Il semblerait que le train ait du retard."}
+- {id: "fr.s.visiblement-la-reunion-est-reportee", text: "Visiblement, la réunion est reportée."}
+- {id: "fr.s.a-priori-il-n-y-a-pas-de-probleme", text: "A priori, il n'y a pas de problème."}
+- {id: "fr.s.vous-auriez-un-moment-eventuellement", text: "Vous auriez un moment, éventuellement ?"}
+- {id: "fr.s.c-est-une-piste-interessante", text: "C'est une piste intéressante."}
+- {id: "fr.s.ce-serait-plutot-une-hypothese", text: "Ce serait plutôt une hypothèse."}
+- {id: "fr.s.le-budget-suffit-tout-juste", text: "Le budget suffit tout juste."}
+- {id: "fr.s.il-ne-sort-guere-depuis-l-hiver", text: "Il ne sort guère depuis l'hiver."}
+- {id: "fr.s.la-soiree-etait-plutot-reussie", text: "La soirée était plutôt réussie."}
+- {id: "fr.s.je-n-ai-qu-une-heure-ce-matin", text: "Je n'ai qu'une heure ce matin."}
+- {id: "fr.s.sois-un-tant-soit-peu-prudent", text: "Sois un tant soit peu prudent.", alt: ["Sois un tant soit peu prudente."]}
+- {id: "fr.s.il-ne-reste-que-deux-places", text: "Il ne reste que deux places."}
+- {id: "fr.s.je-ne-suis-pas-sur-que-ce-soit-la-meilleure-idee", text: "Je ne suis pas sûr que ce soit la meilleure idée.", alt: ["Je ne suis pas sûre que ce soit la meilleure idée."]}
+- {id: "fr.s.tu-n-as-pas-tort-toutefois-il-faut-reflechir", text: "Tu n'as pas tort, toutefois il faut réfléchir."}
+- {id: "fr.s.je-vois-ce-que-tu-veux-dire-mais-c-est-risque", text: "Je vois ce que tu veux dire, mais c'est risqué."}
+- {id: "fr.s.sans-vouloir-te-contredire-je-pense-autrement", text: "Sans vouloir te contredire, je pense autrement."}
+- {id: "fr.s.je-me-permets-de-faire-une-remarque", text: "Je me permets de faire une remarque."}
+- {id: "fr.s.ta-remarque-est-juste-mais-incomplete", text: "Ta remarque est juste, mais incomplète."}
+- {id: "fr.s.on-est-d-accord-sur-l-essentiel", text: "On est d'accord sur l'essentiel."}
+- {id: "fr.s.cherchons-un-terrain-d-entente", text: "Cherchons un terrain d'entente."}
+- {id: "fr.s.tout-est-dans-la-nuance", text: "Tout est dans la nuance."}
+- {id: "fr.s.sur-ce-point-je-te-rejoins", text: "Sur ce point, je te rejoins."}
+- {id: "fr.s.restons-en-la-pour-aujourd-hui", text: "Restons-en là pour aujourd'hui."}
+- {id: "fr.s.ce-n-etait-pas-une-vraie-dispute", text: "Ce n'était pas une vraie dispute."}

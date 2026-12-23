@@ -1,0 +1,5 @@
+# Level 42: Under pressure. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.avoir-beau", cefr: "C1.1", examples: ["fr.s.j-ai-beau-insister-il-refuse", "fr.s.elle-a-eu-beau-chercher-en-vain", "fr.s.tu-as-beau-dire-c-est-difficile"]}
+- {id: "fr.g.quitte-a", cefr: "C1.1", examples: ["fr.s.je-finis-ce-soir-quitte-a-rester-tard", "fr.s.au-risque-de-te-decevoir-c-est-non", "fr.s.quitte-a-partir-autant-partir-tot"]}
+- {id: "fr.g.faute-de-a-force-de", cefr: "C1.1", examples: ["fr.s.faute-de-temps-on-a-annule-le-projet", "fr.s.le-manque-de-moyens-est-un-vrai-probleme", "fr.s.il-aurait-fallu-anticiper"]}
+- {id: "fr.g.workload", cefr: "C1.1", examples: ["fr.s.je-suis-completement-deborde-cette-semaine", "fr.s.la-charge-de-travail-a-double", "fr.s.l-echeance-approche"]}

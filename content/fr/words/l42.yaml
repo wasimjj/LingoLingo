@@ -1,0 +1,25 @@
+# Level 42: Under pressure. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.beau", text: "beau", ipa: "bo", review: "draft_ai"}
+- {id: "fr.w.refuse", text: "refuse", ipa: "ʁə.fyz", of: "refuser", review: "draft_ai"}
+- {id: "fr.w.vain", text: "vain", ipa: "vɛ̃", review: "draft_ai"}
+- {id: "fr.w.acharne", text: "acharne", ipa: "a.ʃaʁn", of: "s'acharner", review: "draft_ai"}
+- {id: "fr.w.finit", text: "finit", ipa: "fi.ni", of: "finir", review: "draft_ai"}
+- {id: "fr.w.payer", text: "payer", ipa: "pe.je", review: "draft_ai"}
+- {id: "fr.w.quitte", text: "quitte", ipa: "kit", review: "draft_ai"}
+- {id: "fr.w.risque-2", text: "risque", ipa: "ʁisk", review: "draft_ai"}
+- {id: "fr.w.faute", text: "faute", ipa: "fot", review: "draft_ai"}
+- {id: "fr.w.moyens", text: "moyens", ipa: "mwa.jɛ̃", of: "moyen", review: "draft_ai"}
+- {id: "fr.w.force", text: "force", ipa: "fɔʁs", review: "draft_ai"}
+- {id: "fr.w.double-2", text: "doublé", ipa: "du.ble", of: "doubler", review: "draft_ai"}
+- {id: "fr.w.approche", text: "approche", ipa: "a.pʁɔʃ", of: "approcher", review: "draft_ai"}
+- {id: "fr.w.certaines", text: "certaines", ipa: "sɛʁ.tɛn", of: "certain", review: "draft_ai"}
+- {id: "fr.w.taches", text: "tâches", ipa: "tɑʃ", of: "tâche", review: "draft_ai"}
+- {id: "fr.w.planning", text: "planning", ipa: "pla.niŋ", review: "draft_ai"}
+- {id: "fr.w.lance-toi", text: "lance-toi", ipa: "lɑ̃s.twa", of: "se lancer", review: "draft_ai"}
+- {id: "fr.w.perdre", text: "perdre", ipa: "pɛʁdʁ", review: "draft_ai"}
+- {id: "fr.w.fallu", text: "fallu", ipa: "fa.ly", of: "falloir", review: "draft_ai"}
+- {id: "fr.w.chercher", text: "chercher", ipa: "ʃɛʁ.ʃe", review: "draft_ai"}
+- {id: "fr.w.completement", text: "complètement", ipa: "kɔ̃.plɛt.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.charge", text: "charge", ipa: "ʃaʁʒ", review: "draft_ai"}
+- {id: "fr.w.pis", text: "pis", ipa: "pi", review: "draft_ai"}
+- {id: "fr.w.s-acharne", text: "s'acharne", ipa: "sa.ʃaʁn", of: "s'acharner", review: "draft_ai"}

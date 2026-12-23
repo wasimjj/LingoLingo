@@ -1404,6 +1404,84 @@ entries:
   fr.v.le-defi: {respelling: luh day-FEE}
   fr.v.la-suite: {respelling: la SWEET}
   # end l40
+  # gen l41
+  fr.v.il-semblerait-que: {respelling: eel sahn-bluh-REH kuh}
+  fr.v.visiblement: {respelling: vee-zee-bluh-MAHN}
+  fr.v.a-priori: {respelling: a pree-yo-REE}
+  fr.v.eventuellement: {respelling: ay-vahn-twel-MAHN}
+  fr.v.la-piste: {respelling: la PEEST}
+  fr.v.l-hypothese: {respelling: lee-po-TEZ}
+  fr.v.tout-juste: {respelling: too ZHEWST}
+  fr.v.ne-guere: {respelling: nuh GAIR}
+  fr.v.reussi: {respelling: ray-ew-SEE}
+  fr.v.ne-que: {respelling: nuh KUH}
+  fr.v.un-tant-soit-peu: {respelling: uhn tahn swa PUH}
+  fr.v.prudent: {respelling: prew-DAHN}
+  fr.v.toutefois: {respelling: toot-FWA}
+  fr.v.avoir-tort: {respelling: a-vwar TOR}
+  fr.v.la-meilleure-idee: {respelling: la meh-yuh-ree-DAY}
+  fr.v.contredire: {respelling: kohn-truh-DEER}
+  fr.v.se-permettre-de: {respelling: suh pair-METR duh}
+  fr.v.la-remarque: {respelling: la ruh-MARK}
+  fr.v.l-essentiel: {respelling: leh-sahn-SYEL}
+  fr.v.le-terrain-d-entente: {respelling: luh teh-RAN dahn-TAHNT}
+  fr.v.la-nuance: {respelling: la NWAHNS}
+  fr.v.rejoindre: {respelling: ruh-ZHWANDR}
+  fr.v.en-rester-la: {respelling: ahn res-tay LA}
+  fr.v.la-dispute: {respelling: la dees-PEWT}
+  # end l41
+  # gen l42
+  fr.v.avoir-beau: {respelling: a-vwar BOH}
+  fr.v.insister: {respelling: an-sees-TAY}
+  fr.v.en-vain: {respelling: ahn VAN}
+  fr.v.s-acharner: {respelling: sa-shar-NAY}
+  fr.v.recommencer: {respelling: ruh-ko-mahn-SAY}
+  fr.v.la-perseverance: {respelling: la pair-say-vay-RAHNS}
+  fr.v.quitte-a: {respelling: keet A}
+  fr.v.au-risque-de: {respelling: oh REESK duh}
+  fr.v.decevoir: {respelling: day-suh-VWAR}
+  fr.v.tant-pis-si: {respelling: tahn pee SEE}
+  fr.v.le-pari: {respelling: luh pa-REE}
+  fr.v.se-lancer: {respelling: suh lahn-SAY}
+  fr.v.faute-de: {respelling: FOHT duh}
+  fr.v.le-manque: {respelling: luh MAHNK}
+  fr.v.anticiper: {respelling: ahn-tee-see-PAY}
+  fr.v.a-force-de: {respelling: a FORS duh}
+  fr.v.la-patience: {respelling: la pa-SYAHNS}
+  fr.v.y-arriver: {respelling: ee a-ree-VAY}
+  fr.v.deborde: {respelling: day-bor-DAY}
+  fr.v.la-charge-de-travail: {respelling: la SHARZH duh tra-VAI}
+  fr.v.l-echeance: {respelling: lay-shay-AHNS}
+  fr.v.boucler: {respelling: boo-KLAY}
+  fr.v.deleguer: {respelling: day-lay-GAY}
+  fr.v.prendre-du-retard: {respelling: prahndr dew ruh-TAR}
+  # end l42
+  # gen l43
+  fr.v.etant-donne-que: {respelling: ay-tahn do-nay KUH}
+  fr.v.vu-que: {respelling: vew KUH}
+  fr.v.la-panne: {respelling: la PAN}
+  fr.v.en-raison-de: {respelling: ahn reh-ZOHN duh}
+  fr.v.dans-la-mesure-ou: {respelling: dahn la muh-ZEWR oo}
+  fr.v.supprimer: {respelling: sew-pree-MAY}
+  fr.v.si-bien-que: {respelling: see byan KUH}
+  fr.v.de-sorte-que: {respelling: duh SORT kuh}
+  fr.v.la-route: {respelling: la ROOT}
+  fr.v.au-point-que: {respelling: oh pwan KUH}
+  fr.v.epuise: {respelling: ay-pwee-ZAY}
+  fr.v.la-penurie: {respelling: la pay-new-REE}
+  fr.v.d-autant-plus-que: {respelling: doh-tahn plew KUH}
+  fr.v.inattendu: {respelling: ee-na-tahn-DEW}
+  fr.v.moyen: {respelling: mwa-YAN}
+  fr.v.sans-compter-que: {respelling: sahn kohn-tay KUH}
+  fr.v.serein: {respelling: suh-RAN}
+  fr.v.le-trajet: {respelling: luh tra-ZHEH}
+  fr.v.entrainer: {respelling: ahn-treh-NAY}
+  fr.v.la-hausse: {respelling: la OHS}
+  fr.v.provoquer: {respelling: pro-vo-KAY}
+  fr.v.decouler-de: {respelling: day-koo-LAY duh}
+  fr.v.aggraver: {respelling: a-gra-VAY}
+  fr.v.l-impact: {respelling: lan-PAKT}
+  # end l43
 
 sounds:
   - id: nasal-an

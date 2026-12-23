@@ -1,0 +1,172 @@
+# Level 43 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 43
+cefr: C1.1
+stage: 5
+title: Causes and consequences
+description: Explain why things happen and what they lead to, in speech and in writing.
+goals:
+  - Give a cause with étant donné que, vu que and dans la mesure où
+  - Give a result with si bien que and de sorte que
+  - Explain a chain of causes and effects in the news
+units:
+  - title: Given that…
+    description: Formal ways to give a cause.
+    tip: 'Étant donné que / vu que + indicative = given that. En raison de + noun = due to.'
+    goals: [Give a cause formally, Say what something is due to]
+    grammar:
+      id: fr.g.formal-cause
+      title: "Formal causes"
+      summary: Étant donné que le train est en panne, la réunion commence plus tard.
+      body: |
+        | + clause (indicative) | + noun |
+        |---|---|
+        | **étant donné que** | **en raison de** |
+        | **vu que** | **vu** (+ noun) |
+        | **dans la mesure où** (= insofar as) | **du fait de** |
+
+        *En raison d'une panne, le train est supprimé.*
+    lessons:
+      - title: Given that
+        vocab:
+          - [étant donné que, conjunction, e.tɑ̃.dɔ.ne.kə, é-tant-do-nné-que, "🧷", [given that, since], ay-tahn do-nay KUH, {ex: étant donné}]
+          - [vu que, conjunction, vy.kə, vu-que, "👁️", [seeing that, since], vew KUH]
+          - [la panne, noun, la.pan, la-panne, "🛠️", [the breakdown, the failure], la PAN, {g: f}]
+        sentences:
+          - ["Étant donné que le train est en panne, la réunion commence plus tard.", "Given that the train has broken down, the meeting starts later.", []]
+          - ["Vu que tu es là, aide-moi un peu.", "Seeing that you're here, help me a bit.", ["Since you're here, give me a hand."]]
+          - ["L'ascenseur est encore en panne.", "The lift has broken down again.", ["The elevator is out of order again."]]
+      - title: Due to
+        vocab:
+          - [en raison de, expression, ɑ̃.ʁɛ.zɔ̃.də, en-rai-son-de, "📢", [due to, because of], ahn reh-ZOHN duh, {ex: raison}]
+          - [dans la mesure où, conjunction, dɑ̃.la.mə.zy.ʁu, dans-la-me-sure-où, "📏", [insofar as, to the extent that], dahn la muh-ZEWR oo, {ex: mesure}]
+          - [supprimer, verb, sy.pʁi.me, su-ppri-mer, "✂️", [to cancel, to remove], sew-pree-MAY, {ex: supprimé}]
+        sentences:
+          - ["En raison d'une grève, le vol est supprimé.", "Due to a strike, the flight is cancelled.", []]
+          - ["Dans la mesure où c'est possible, on vous rembourse.", "Insofar as it's possible, we'll refund you.", ["As far as possible, we will refund you."]]
+          - ["Ce service a été supprimé.", "This service has been removed.", ["This service was discontinued."]]
+    third: "Listen: why did it happen?"
+  - title: So much so that…
+    description: Giving a result with a clause.
+    tip: 'Si bien que / de sorte que + indicative = so that, with the result that.'
+    goals: [Give a result, Link cause and result in one sentence]
+    grammar:
+      id: fr.g.result-clauses
+      title: "Si bien que, de sorte que"
+      summary: Il a beaucoup plu, si bien que la route est fermée.
+      body: |
+        - **si bien que** + indicative — so (with the result that): *Il a plu, **si bien que** la route est fermée.*
+        - **de sorte que** + indicative — so that (result): *Il parle fort, **de sorte que** tout le monde l'entend.*
+        - **de sorte que** + subjunctive — so that (aim): *Parle fort, **de sorte qu'**on t'entende.*
+        - **au point que** — to the point that
+    lessons:
+      - title: With the result that
+        vocab:
+          - [si bien que, conjunction, si.bjɛ̃.kə, si-bien-que, "➡️", [so, with the result that], see byan KUH]
+          - [de sorte que, conjunction, də.sɔʁt.kə, de-sorte-que, "🎯", [so that], duh SORT kuh, {ex: sorte}]
+          - [la route, noun, la.ʁut, la-route, "🛣️", [the road], la ROOT, {g: f}]
+        sentences:
+          - ["Il a beaucoup plu, si bien que la route est fermée.", "It rained a lot, so the road is closed.", ["It rained a lot, with the result that the road is closed."]]
+          - ["Il parle fort, de sorte que tout le monde l'entend.", "He speaks loudly, so everyone hears him.", []]
+          - ["La route est coupée à cause de la neige.", "The road is blocked because of the snow.", ["The road is closed because of the snow."]]
+      - title: To the point that
+        vocab:
+          - [au point que, conjunction, o.pwɛ̃.kə, au-point-que, "📍", [to the point that, so much that], oh pwan KUH]
+          - [épuisé, adjective, e.pɥi.ze, é-pui-sé, "🪫", [exhausted], ay-pwee-ZAY, {fem: épuisée, fem_ipa: e.pɥi.ze}]
+          - [la pénurie, noun, la.pe.ny.ʁi, la-pé-nu-rie, "🫙", [the shortage], la pay-new-REE, {g: f}]
+        sentences:
+          - ["Elle était épuisée, au point que tout l'énervait.", "She was exhausted, to the point that everything annoyed her.", ["She was so exhausted that everything got on her nerves."]]
+          - ["Il y a une pénurie de médecins.", "There is a shortage of doctors.", []]
+          - ["La pénurie a duré, de sorte que les prix ont augmenté.", "The shortage lasted, so prices went up.", []]
+    third: Cause and result
+  - title: All the more because…
+    description: Adding weight to a reason.
+    tip: 'D''autant plus que = all the more because. D''autant moins que = all the less because.'
+    goals: [Add weight to a reason, Compare two reasons]
+    grammar:
+      id: fr.g.dautant-plus-que
+      title: "D'autant plus que"
+      summary: Je suis content, d'autant plus que c'était inattendu.
+      body: |
+        - **d'autant plus que** + indicative — all the more because: *C'est cher, **d'autant plus que** la qualité est moyenne.*
+        - **d'autant moins que** — all the less because: *Je suis **d'autant moins** inquiet **que** j'ai le temps.*
+        - **sans compter que** — not to mention that
+    lessons:
+      - title: All the more
+        vocab:
+          - [d'autant plus que, conjunction, do.tɑ̃.ply.kə, d'au-tant-plus-que, "➕", [all the more because, especially as], doh-tahn plew KUH]
+          - [inattendu, adjective, i.na.tɑ̃.dy, i-na-tten-du, "🎁", [unexpected], ee-na-tahn-DEW, {fem: inattendue, fem_ipa: i.na.tɑ̃.dy}]
+          - [moyen, adjective, mwa.jɛ̃, mo-yen, "➖", [average, mediocre], mwa-YAN, {fem: moyenne, fem_ipa: mwa.jɛn}]
+        sentences:
+          - ["Je suis content, d'autant plus que c'était inattendu.", "I'm happy, all the more because it was unexpected.", [], ["Je suis contente, d'autant plus que c'était inattendu."]]
+          - ["C'est cher, d'autant plus que la qualité est moyenne.", "It's expensive, especially as the quality is average.", []]
+          - ["Le résultat est plutôt moyen.", "The result is rather mediocre.", ["The result is fairly average."]]
+      - title: Not to mention
+        vocab:
+          - [sans compter que, conjunction, sɑ̃.kɔ̃.te.kə, sans-comp-ter-que, "🧮", [not to mention that, besides], sahn kohn-tay KUH]
+          - [serein, adjective, sə.ʁɛ̃, se-rein, "😌", [calm, relaxed, serene], suh-RAN, {fem: sereine, fem_ipa: sə.ʁɛn}]
+          - [le trajet, noun, lə.tʁa.ʒɛ, le-tra-jet, "🚌", [the journey, the commute], luh tra-ZHEH, {g: m}]
+        sentences:
+          - ["Le trajet est long, sans compter que les trains sont pleins.", "The journey is long, not to mention that the trains are full.", []]
+          - ["Je suis d'autant plus serein que j'ai le temps.", "I'm all the calmer because I have time.", ["I'm all the more relaxed because I have time."], ["Je suis d'autant plus sereine que j'ai le temps."]]
+          - ["Mon trajet dure une heure.", "My commute takes an hour.", ["My journey lasts an hour."]]
+    third: Review
+  - title: A chain reaction
+    description: Explaining what leads to what.
+    tip: 'Entraîner / provoquer = to cause. Découler de = to result from.'
+    goals: [Explain a chain of causes and effects, Talk about impact]
+    grammar:
+      id: fr.g.cause-effect-verbs
+      title: "Verbs of cause and effect"
+      summary: La hausse des prix entraîne une baisse de la consommation.
+      body: |
+        | Cause → effect | Effect ← cause |
+        |---|---|
+        | **entraîner** | **découler de** |
+        | **provoquer** | **résulter de** |
+        | **aggraver** (to make worse) | **être dû à** (to be due to) |
+
+        *Ce problème **découle d'**une mauvaise décision.*
+    lessons:
+      - title: What it leads to
+        vocab:
+          - [entraîner, verb, ɑ̃.tʁɛ.ne, en-traî-ner, "⛓️", [to lead to, to cause], ahn-treh-NAY, {ex: entraîne}]
+          - [la hausse, noun, la.os, la-hausse, "📈", [the rise, the increase], la OHS, {g: f}]
+          - [provoquer, verb, pʁɔ.vɔ.ke, pro-vo-quer, "💥", [to cause, to provoke], pro-vo-KAY, {ex: provoqué}]
+        sentences:
+          - ["La hausse des prix entraîne une baisse de la consommation.", "The rise in prices leads to a drop in consumption.", []]
+          - ["L'orage a provoqué des coupures de courant.", "The storm caused power cuts.", []]
+          - ["On observe une hausse du chômage.", "We're seeing a rise in unemployment.", ["Unemployment is rising."]]
+      - title: Where it comes from
+        vocab:
+          - [découler de, verb, de.ku.le.də, dé-cou-ler-de, "🌊", [to result from, to follow from], day-koo-LAY duh, {ex: découle}]
+          - [aggraver, verb, a.ɡʁa.ve, a-ggra-ver, "📉", [to make worse], a-gra-VAY, {ex: aggravé}]
+          - [l'impact, noun, lɛ̃.pakt, l'im-pact, "🎯", [the impact, the effect], lan-PAKT, {g: m}]
+        sentences:
+          - ["Ce problème découle d'une mauvaise décision.", "This problem results from a bad decision.", []]
+          - ["La crise a aggravé la situation.", "The crisis has made the situation worse.", []]
+          - ["Quel sera l'impact sur les familles ?", "What will the impact on families be?", []]
+    third: Explain the chain
+glossary:
+  - [étant, e.tɑ̃, être, [being], "étant donné que = given that"]
+  - [ascenseur, a.sɑ̃.sœʁ, "", [lift, elevator]]
+  - [mesure, mə.zyʁ, "", [measure, extent], "dans la mesure où = insofar as"]
+  - [rembourse, ʁɑ̃.buʁs, rembourser, [refund]]
+  - [supprimé, sy.pʁi.me, supprimer, [cancelled, removed]]
+  - [sorte, sɔʁt, "", [kind, sort], "de sorte que = so that"]
+  - [entend, ɑ̃.tɑ̃, entendre, [hears]]
+  - [coupée, ku.pe, couper, [cut off, blocked]]
+  - [énervait, e.nɛʁ.vɛ, énerver, [annoyed]]
+  - ["l'énervait", le.nɛʁ.vɛ, la + énerver, [annoyed her]]
+  - [compter, kɔ̃.te, "", [to count], "sans compter que = not to mention"]
+  - [pleins, plɛ̃, plein, [full]]
+  - [consommation, kɔ̃.sɔ.ma.sjɔ̃, "", [consumption]]
+  - [orage, ɔ.ʁaʒ, "", [storm]]
+  - [provoqué, pʁɔ.vɔ.ke, provoquer, [caused]]
+  - [coupures, ku.pyʁ, coupure, [cuts]]
+  - [courant, ku.ʁɑ̃, "", [current, power]]
+  - [observe, ɔp.sɛʁv, observer, [observe, see]]
+  - [découle, de.kul, découler, [results from]]
+  - [aggravé, a.ɡʁa.ve, aggraver, [made worse]]
+  - [mauvaise, mo.vɛz, mauvais, [bad, wrong]]
+  - ["d'autant", do.tɑ̃, de + autant, [all the], "d'autant plus que = all the more because"]
+  - ["l'entend", lɑ̃.tɑ̃, le + entendre, [hears him]]

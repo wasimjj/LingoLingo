@@ -1,0 +1,171 @@
+# Level 41 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 41
+cefr: C1.1
+stage: 5
+title: Speaking with nuance
+description: Soften what you say, say how much, and disagree without hurting anyone.
+goals:
+  - Soften a statement with the conditional and careful words
+  - Say exactly how much with words like plutôt, tout juste and guère
+  - Disagree politely and keep the conversation friendly
+units:
+  - title: It would seem that…
+    description: The conditional makes a statement softer and less certain.
+    tip: 'Il semblerait que… = It would seem that… The conditional says: I am not 100% sure.'
+    goals: [Give information you are not sure of, Make a request sound softer]
+    grammar:
+      id: fr.g.softening-conditional
+      title: "Softening with the conditional"
+      summary: Il semblerait que le train ait du retard. Vous auriez un moment ?
+      body: |
+        | Direct | Softer |
+        |---|---|
+        | Le train a du retard. | **Il semblerait que** le train ait du retard. |
+        | Vous avez un moment ? | Vous **auriez** un moment ? |
+        | C'est une erreur. | Ce **serait** plutôt une erreur. |
+
+        *Il semblerait que* takes the subjunctive. **A priori** = at first sight, in principle.
+    lessons:
+      - title: It would seem
+        vocab:
+          - [il semblerait que, expression, il.sɑ̃.blə.ʁɛ.kə, il-sem-ble-rait-que, "🌫️", ["it would seem that"], eel sahn-bluh-REH kuh, {stress: 3, ex: il semblerait}]
+          - [visiblement, adverb, vi.zi.blə.mɑ̃, vi-si-ble-ment, "👀", [apparently, clearly, visibly], vee-zee-bluh-MAHN]
+          - [a priori, adverb, a.pʁi.jɔ.ʁi, a-pri-o-ri, "🔍", [at first sight, in principle], a pree-yo-REE]
+        sentences:
+          - ["Il semblerait que le train ait du retard.", "It would seem the train is late.", ["It seems the train is delayed."]]
+          - ["Visiblement, la réunion est reportée.", "Apparently, the meeting has been postponed.", ["Apparently the meeting is postponed.", "Clearly, the meeting has been postponed."]]
+          - ["A priori, il n'y a pas de problème.", "In principle, there's no problem.", ["At first sight, there's no problem."]]
+      - title: Would you have a moment?
+        vocab:
+          - [éventuellement, adverb, e.vɑ̃.tɥɛl.mɑ̃, é-ven-tuel-lement, "🤔", [possibly, if need be], ay-vahn-twel-MAHN, {note: "not 'eventually' (= finalement)"}]
+          - [la piste, noun, la.pist, la-piste, "🧵", [the lead, the avenue, the track], la PEEST, {g: f}]
+          - [l'hypothèse, noun, li.pɔ.tɛz, l'hy-po-thèse, "🧪", [the hypothesis, the possibility], lee-po-TEZ, {g: f}]
+        sentences:
+          - ["Vous auriez un moment, éventuellement ?", "Would you possibly have a moment?", ["Would you have a moment, possibly?"]]
+          - ["C'est une piste intéressante.", "It's an interesting lead.", ["That's an interesting avenue."]]
+          - ["Ce serait plutôt une hypothèse.", "It would be more of a hypothesis.", ["It's more of a hypothesis."]]
+    third: "Listen: how sure are they?"
+  - title: Rather, hardly, barely
+    description: Words that say exactly how much.
+    tip: 'Ne… guère = hardly (formal). Tout juste = only just. Plutôt = rather.'
+    goals: [Say how much with precise adverbs, Use ne… guère and ne… que]
+    grammar:
+      id: fr.g.degree-adverbs
+      title: "How much: plutôt, tout juste, guère"
+      summary: C'est plutôt bien. Ça suffit tout juste. Il ne parle guère.
+      body: |
+        | Word | Meaning | Example |
+        |---|---|---|
+        | **plutôt** | rather, quite | *C'est plutôt réussi.* |
+        | **tout juste** | only just | *Ça suffit tout juste.* |
+        | **ne… guère** | hardly (formal) | *Il **ne** sort **guère**.* |
+        | **ne… que** | only | *Je **n'**ai **qu'**une heure.* |
+        | **un tant soit peu** | even slightly | *s'il était un tant soit peu prudent* |
+    lessons:
+      - title: Barely
+        vocab:
+          - [tout juste, adverb, tu.ʒyst, tout-juste, "🤏", [only just, barely], too ZHEWST]
+          - [ne… guère, adverb, nə.ɡɛʁ, ne-guère, "🫗", [hardly, scarcely], nuh GAIR, {ex: guère}]
+          - [réussi, adjective, ʁe.y.si, ré-u-ssi, "🎉", [successful, well done], ray-ew-SEE, {fem: réussie, fem_ipa: ʁe.y.si}]
+        sentences:
+          - ["Le budget suffit tout juste.", "The budget is only just enough.", ["The budget is barely enough."]]
+          - ["Il ne sort guère depuis l'hiver.", "He hardly goes out since the winter.", ["He has hardly gone out since winter."]]
+          - ["La soirée était plutôt réussie.", "The party was rather successful.", ["The evening went rather well."]]
+      - title: Only
+        vocab:
+          - [ne… que, adverb, nə.kə, ne-que, "☝️", [only], nuh KUH, {ex: que}]
+          - [un tant soit peu, adverb, œ̃.tɑ̃.swa.pø, un-tant-soit-peu, "🤌", [even slightly, the least bit], uhn tahn swa PUH]
+          - [prudent, adjective, pʁy.dɑ̃, pru-dent, "🦺", [careful, cautious], prew-DAHN, {fem: prudente, fem_ipa: pʁy.dɑ̃t}]
+        sentences:
+          - ["Je n'ai qu'une heure ce matin.", "I only have one hour this morning.", ["I've only got an hour this morning."]]
+          - ["Sois un tant soit peu prudent.", "Be even slightly careful.", ["Be the least bit careful."], ["Sois un tant soit peu prudente."]]
+          - ["Il ne reste que deux places.", "There are only two seats left.", ["Only two seats are left."]]
+    third: Say how much
+  - title: I'm not sure I agree
+    description: Disagreeing without hurting anyone.
+    tip: 'Je ne suis pas sûr que + subjunctive. Je comprends, mais… keeps the tone friendly.'
+    goals: [Disagree politely, Recognise the other person's point]
+    grammar:
+      id: fr.g.polite-disagreement
+      title: "Disagreeing politely"
+      summary: Je ne suis pas sûr que ce soit la meilleure idée. Je vois ce que tu veux dire, mais…
+      body: |
+        - **Je ne suis pas sûr que** + subjunctive — I'm not sure that…
+        - **Je vois ce que tu veux dire, mais** … — I see what you mean, but…
+        - **Tu n'as pas tort, toutefois** … — You're not wrong, however…
+        - **Je me permets de** + infinitive — Allow me to…
+        - **Sans vouloir te contredire**, … — Without wanting to contradict you…
+    lessons:
+      - title: I see what you mean
+        vocab:
+          - [toutefois, adverb, tut.fwa, tou-te-fois, "↩️", [however, nevertheless], toot-FWA]
+          - [avoir tort, expression, a.vwaʁ.tɔʁ, a-voir-tort, "❌", [to be wrong], a-vwar TOR, {ex: tort}]
+          - [la meilleure idée, expression, la.mɛ.jœ.ʁi.de, la-mei-lleu-ri-dée, "💡", [the best idea], la meh-yuh-ree-DAY]
+        sentences:
+          - ["Je ne suis pas sûr que ce soit la meilleure idée.", "I'm not sure it's the best idea.", [], ["Je ne suis pas sûre que ce soit la meilleure idée."]]
+          - ["Tu n'as pas tort, toutefois il faut réfléchir.", "You're not wrong, however we need to think.", ["You're not wrong, but we have to think about it."]]
+          - ["Je vois ce que tu veux dire, mais c'est risqué.", "I see what you mean, but it's risky.", []]
+      - title: Without contradicting you
+        vocab:
+          - [contredire, verb, kɔ̃.tʁə.diʁ, con-tre-dire, "🙅", [to contradict], kohn-truh-DEER]
+          - [se permettre de, verb, sə.pɛʁ.mɛtʁ.də, se-per-mettre-de, "🙋", [to allow oneself to, to take the liberty of], suh pair-METR duh, {ex: permets}]
+          - [la remarque, noun, la.ʁə.maʁk, la-re-marque, "💬", [the comment, the remark], la ruh-MARK, {g: f}]
+        sentences:
+          - ["Sans vouloir te contredire, je pense autrement.", "Without wanting to contradict you, I think differently.", []]
+          - ["Je me permets de faire une remarque.", "Allow me to make a comment.", ["May I make a remark?"]]
+          - ["Ta remarque est juste, mais incomplète.", "Your comment is fair, but incomplete.", ["Your remark is right, but incomplete."]]
+    third: Review
+  - title: Keeping it friendly
+    description: Finding common ground after a disagreement.
+    tip: 'On est d''accord sur l''essentiel = We agree on the main thing. Trouver un terrain d''entente = find common ground.'
+    goals: [Find common ground, End a disagreement on a good note]
+    grammar:
+      id: fr.g.common-ground
+      title: "Finding common ground"
+      summary: On est d'accord sur l'essentiel. Cherchons un terrain d'entente.
+      body: |
+        - **On est d'accord sur l'essentiel.** — We agree on the main thing.
+        - **Cherchons un terrain d'entente.** — Let's look for common ground.
+        - **Tout est dans la nuance.** — It's all in the nuance.
+        - **Restons-en là.** — Let's leave it there.
+        - **Sur ce point, je te rejoins.** — On that point, I'm with you.
+    lessons:
+      - title: The main thing
+        vocab:
+          - [l'essentiel, noun, le.sɑ̃.sjɛl, l'e-ssen-tiel, "🎯", [the main thing, the essentials], leh-sahn-SYEL, {g: m}]
+          - [le terrain d'entente, noun, lə.tɛ.ʁɛ̃.dɑ̃.tɑ̃t, le-te-rrain-d'en-tente, "🤝", [the common ground], luh teh-RAN dahn-TAHNT, {g: m}]
+          - [la nuance, noun, la.nɥɑ̃s, la-nuance, "🎚️", [the nuance, the shade], la NWAHNS, {g: f}]
+        sentences:
+          - ["On est d'accord sur l'essentiel.", "We agree on the main thing.", ["We agree on the essentials."]]
+          - ["Cherchons un terrain d'entente.", "Let's look for common ground.", ["Let's find common ground."]]
+          - ["Tout est dans la nuance.", "It's all in the nuance.", ["Everything is in the nuance."]]
+      - title: Let's leave it there
+        vocab:
+          - [rejoindre, verb, ʁə.ʒwɛ̃dʁ, re-joindre, "🤝", [to agree with, to join], ruh-ZHWANDR, {ex: rejoins}]
+          - [en rester là, expression, ɑ̃.ʁɛs.te.la, en-res-ter-là, "🛑", [to leave it there], ahn res-tay LA, {ex: restons-en là}]
+          - [la dispute, noun, la.dis.pyt, la-dis-pute, "⚡", [the argument, the quarrel], la dees-PEWT, {g: f}]
+        sentences:
+          - ["Sur ce point, je te rejoins.", "On that point, I'm with you.", ["On that point, I agree with you."]]
+          - ["Restons-en là pour aujourd'hui.", "Let's leave it there for today.", []]
+          - ["Ce n'était pas une vraie dispute.", "It wasn't a real argument.", ["It wasn't a real quarrel."]]
+    third: Keep it friendly
+glossary:
+  - [semblerait, sɑ̃.blə.ʁɛ, sembler, [would seem]]
+  - [auriez, o.ʁje, avoir, [would have]]
+  - [guère, ɡɛʁ, "", [hardly], "ne… guère = hardly"]
+  - [tant, tɑ̃, "", [so much]]
+  - [tort, tɔʁ, "", [wrong], "avoir tort = to be wrong"]
+  - [risqué, ʁis.ke, "", [risky]]
+  - [incomplète, ɛ̃.kɔ̃.plɛt, "", [incomplete]]
+  - [cherchons, ʃɛʁ.ʃɔ̃, chercher, ["let's look for"]]
+  - [rejoins, ʁə.ʒwɛ̃, rejoindre, [agree with, join]]
+  - [restons, ʁɛs.tɔ̃, rester, ["let's stay"], "restons-en là = let's leave it there"]
+  - [autrement, o.tʁə.mɑ̃, "", [differently, otherwise]]
+  - [budget, by.dʒɛ, "", [budget]]
+  - [sort, sɔʁ, sortir, [goes out]]
+  - [vouloir, vu.lwaʁ, "", [to want]]
+  - [vraie, vʁɛ, vrai, [real, "true"]]
+  - [terrain, tɛ.ʁɛ̃, "", [ground, land], "un terrain d'entente = common ground"]
+  - ["d'entente", dɑ̃.tɑ̃t, de + entente, [of agreement], "un terrain d'entente = common ground"]
+  - [priori, pʁi.jɔ.ʁi, "", [first sight], "a priori = in principle"]
+  - [restons-en, ʁɛs.tɔ̃.zɑ̃, rester + en, ["let's leave it"], "restons-en là = let's leave it there"]

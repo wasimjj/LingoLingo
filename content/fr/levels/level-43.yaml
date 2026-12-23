@@ -1,0 +1,43 @@
+id: fr.l43
+ordinal: 43
+stage: 5
+cefr: C1.1
+units:
+  - id: fr.l43.u1
+    grammar: [fr.g.formal-cause]
+    lessons:
+      - {id: fr.l43.u1.k1, kind: learn, vocab: [fr.v.etant-donne-que, fr.v.vu-que, fr.v.la-panne],
+         sentences: [fr.s.etant-donne-que-le-train-est-en-panne-la-reunion-commence-plus-tard, fr.s.vu-que-tu-es-la-aide-moi-un-peu, fr.s.l-ascenseur-est-encore-en-panne]}
+      - {id: fr.l43.u1.k2, kind: learn, vocab: [fr.v.en-raison-de, fr.v.dans-la-mesure-ou, fr.v.supprimer],
+         sentences: [fr.s.en-raison-d-une-greve-le-vol-est-supprime, fr.s.dans-la-mesure-ou-c-est-possible-on-vous-rembourse, fr.s.ce-service-a-ete-supprime]}
+      - {id: fr.l43.u1.k3, kind: listening}
+      - {id: fr.l43.u1.k4, kind: checkpoint}
+  - id: fr.l43.u2
+    grammar: [fr.g.result-clauses]
+    lessons:
+      - {id: fr.l43.u2.k1, kind: learn, vocab: [fr.v.si-bien-que, fr.v.de-sorte-que, fr.v.la-route],
+         sentences: [fr.s.il-a-beaucoup-plu-si-bien-que-la-route-est-fermee, fr.s.il-parle-fort-de-sorte-que-tout-le-monde-l-entend, fr.s.la-route-est-coupee-a-cause-de-la-neige]}
+      - {id: fr.l43.u2.k2, kind: learn, vocab: [fr.v.au-point-que, fr.v.epuise, fr.v.la-penurie],
+         sentences: [fr.s.elle-etait-epuisee-au-point-que-tout-l-enervait, fr.s.il-y-a-une-penurie-de-medecins, fr.s.la-penurie-a-dure-de-sorte-que-les-prix-ont-augmente]}
+      - {id: fr.l43.u2.k3, kind: speaking, sentences: [fr.s.etant-donne-que-le-train-est-en-panne-la-reunion-commence-plus-tard, fr.s.la-penurie-a-dure-de-sorte-que-les-prix-ont-augmente, fr.s.dans-la-mesure-ou-c-est-possible-on-vous-rembourse, fr.s.il-a-beaucoup-plu-si-bien-que-la-route-est-fermee]}
+      - {id: fr.l43.u2.k4, kind: checkpoint}
+  - id: fr.l43.u3
+    grammar: [fr.g.dautant-plus-que]
+    lessons:
+      - {id: fr.l43.u3.k1, kind: learn, vocab: [fr.v.d-autant-plus-que, fr.v.inattendu, fr.v.moyen],
+         sentences: [fr.s.je-suis-content-d-autant-plus-que-c-etait-inattendu, fr.s.c-est-cher-d-autant-plus-que-la-qualite-est-moyenne, fr.s.le-resultat-est-plutot-moyen]}
+      - {id: fr.l43.u3.k2, kind: learn, vocab: [fr.v.sans-compter-que, fr.v.serein, fr.v.le-trajet],
+         sentences: [fr.s.le-trajet-est-long-sans-compter-que-les-trains-sont-pleins, fr.s.je-suis-d-autant-plus-serein-que-j-ai-le-temps, fr.s.mon-trajet-dure-une-heure]}
+      - {id: fr.l43.u3.k3, kind: review}
+      - {id: fr.l43.u3.k4, kind: checkpoint}
+  - id: fr.l43.u4
+    grammar: [fr.g.cause-effect-verbs]
+    lessons:
+      - {id: fr.l43.u4.k1, kind: learn, vocab: [fr.v.entrainer, fr.v.la-hausse, fr.v.provoquer],
+         sentences: [fr.s.la-hausse-des-prix-entraine-une-baisse-de-la-consommation, fr.s.l-orage-a-provoque-des-coupures-de-courant, fr.s.on-observe-une-hausse-du-chomage]}
+      - {id: fr.l43.u4.k2, kind: learn, vocab: [fr.v.decouler-de, fr.v.aggraver, fr.v.l-impact],
+         sentences: [fr.s.ce-probleme-decoule-d-une-mauvaise-decision, fr.s.la-crise-a-aggrave-la-situation, fr.s.quel-sera-l-impact-sur-les-familles]}
+      - {id: fr.l43.u4.k3, kind: speaking, sentences: [fr.s.le-trajet-est-long-sans-compter-que-les-trains-sont-pleins, fr.s.la-hausse-des-prix-entraine-une-baisse-de-la-consommation, fr.s.je-suis-content-d-autant-plus-que-c-etait-inattendu, fr.s.c-est-cher-d-autant-plus-que-la-qualite-est-moyenne]}
+      - {id: fr.l43.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}
