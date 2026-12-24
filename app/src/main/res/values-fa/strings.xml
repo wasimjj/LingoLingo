@@ -695,6 +695,7 @@
     <string name="account_password_hint">دست‌کم ۱۰ نویسه</string>
     <string name="account_explanations_in">توضیح‌ها به زبان</string>
     <string name="onb_pitch">زبانی را یاد بگیرید که مردم واقعاً حرف می‌زنند: درس‌های کوتاه، گفت‌وگوهای واقعی و یک معلم هوشمند صبور.</string>
+    <string name="onb_pitch_offline">زبانی را یاد بگیرید که مردم واقعاً حرف می‌زنند، با درس‌های کوتاه و گفت‌وگوهای واقعی.</string>
     <string name="onb_learn_title">چه چیزی می‌خواهید یاد بگیرید؟</string>
     <plurals name="onb_levels">
         <item quantity="one">%1$s، %2$d سطح</item>

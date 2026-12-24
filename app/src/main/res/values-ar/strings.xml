@@ -795,6 +795,7 @@
     <string name="account_password_hint">10 أحرف على الأقل</string>
     <string name="account_explanations_in">الشروح بـ</string>
     <string name="onb_pitch">تعلّم اللغة التي يتحدثها الناس فعلًا: دروس قصيرة، ومحادثات من الحياة الواقعية، ومعلّم ذكي صبور.</string>
+    <string name="onb_pitch_offline">تعلّم اللغة التي يتحدثها الناس فعلًا من خلال دروس قصيرة ومحادثات من الحياة الواقعية.</string>
     <string name="onb_learn_title">ماذا تريد أن تتعلّم؟</string>
     <plurals name="onb_levels">
         <item quantity="zero">%1$s، %2$d مستويات</item>

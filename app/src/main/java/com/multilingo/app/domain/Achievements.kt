@@ -1,5 +1,7 @@
 package com.multilingo.app.domain
 
+import com.multilingo.app.BuildConfig
+
 /** Totals the achievement rules look at. Built from progress records. */
 data class LearnerStats(
     val lessonsCompleted: Int = 0,
@@ -48,7 +50,7 @@ object Achievements {
         Achievement("scenario_10", AchievementTier.SILVER, 10) { it.scenariosCompleted },
         Achievement("tutor_1", AchievementTier.BRONZE, 1) { it.tutorConversations },
         Achievement("speaker_20", AchievementTier.SILVER, 20) { it.speakingExercises },
-    )
+    ).filter { it.id != "tutor_1" || BuildConfig.API_BASE_URL.isNotBlank() } // no server, no tutor to talk to
 
     fun state(a: Achievement, stats: LearnerStats, unlocked: Set<String>, new: Collection<String>): AchievementState = when {
         a.id in unlocked -> if (a.id in new) AchievementState.NEW else AchievementState.UNLOCKED

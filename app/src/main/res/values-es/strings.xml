@@ -720,6 +720,7 @@
     <string name="account_password_hint">Al menos 10 caracteres</string>
     <string name="account_explanations_in">Explicaciones en</string>
     <string name="onb_pitch">Aprende el idioma que la gente habla de verdad: lecciones cortas, conversaciones de la vida real y un tutor de IA paciente.</string>
+    <string name="onb_pitch_offline">Aprende el idioma que la gente habla de verdad, con lecciones cortas y conversaciones de la vida real.</string>
     <string name="onb_learn_title">¿Qué quieres aprender?</string>
     <plurals name="onb_levels">
         <item quantity="one">%1$s · %2$d nivel</item>

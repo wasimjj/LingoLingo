@@ -202,7 +202,7 @@ private fun Before(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onMode: (Boo
         }
         SoftCard(gap = Spacing.s) {
             SoftHeading(stringResource(R.string.scenario_how_to_play))
-            SoftSegments(listOf(stringResource(R.string.scenario_scripted), stringResource(R.string.scenario_ai)), if (ai) 1 else 0, { onMode(it == 1) })
+            if (vm.account.configured) SoftSegments(listOf(stringResource(R.string.scenario_scripted), stringResource(R.string.scenario_ai)), if (ai) 1 else 0, { onMode(it == 1) })
             Muted(stringResource(if (ai) R.string.scenario_ai_body else R.string.scenario_scripted_body))
         }
         WarmUp(vm, sc)

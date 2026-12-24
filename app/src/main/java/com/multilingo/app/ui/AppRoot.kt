@@ -97,7 +97,7 @@ object Routes {
 
 private data class Tab(val route: String, val label: Int, val icon: Int)
 
-private val tabs = listOf(
+private val allTabs = listOf(
     Tab(Routes.HOME, R.string.tab_home, R.drawable.ic_flame),
     Tab(Routes.PATH, R.string.tab_learn, R.drawable.ic_book),
     Tab(Routes.PRACTICE, R.string.tab_practice, R.drawable.ic_bolt),
@@ -121,6 +121,7 @@ private fun MainNav(vm: AppViewModel) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val current = entry?.destination?.route
+    val tabs = if (vm.account.configured) allTabs else allTabs.filter { it.route != Routes.TUTOR } // the tutor needs the server
     val showBar = tabs.any { it.route == current }
     LaunchedEffect(current) { current?.let { vm.screenChanged(inSession = it == Routes.SESSION) } }
     val reduce = LocalReduceMotion.current

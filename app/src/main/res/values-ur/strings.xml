@@ -716,6 +716,7 @@
     <string name="account_explanations_in">وضاحتیں اس زبان میں</string>
 
     <string name="onb_pitch">وہ زبان سیکھیں جو لوگ واقعی بولتے ہیں: مختصر اسباق، حقیقی زندگی کی گفتگو اور ایک صابر AI ٹیوٹر۔</string>
+    <string name="onb_pitch_offline">مختصر اسباق اور حقیقی زندگی کی گفتگو کے ساتھ وہ زبان سیکھیں جو لوگ واقعی بولتے ہیں۔</string>
     <string name="onb_learn_title">آپ کیا سیکھنا چاہتے ہیں؟</string>
     <plurals name="onb_levels">
         <item quantity="one">%1$s · %2$d لیول</item>

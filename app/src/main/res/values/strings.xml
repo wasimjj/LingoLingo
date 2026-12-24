@@ -740,6 +740,7 @@
 
     <!-- Onboarding -->
     <string name="onb_pitch">Learn the language people really speak: short lessons, real-life conversations and a patient AI tutor.</string>
+    <string name="onb_pitch_offline">Learn the language people really speak, with short lessons and real-life conversations.</string>
     <string name="onb_learn_title">What do you want to learn?</string>
     <plurals name="onb_levels">
         <item quantity="one">%1$s · %2$d level</item>

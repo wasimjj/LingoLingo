@@ -695,6 +695,7 @@
     <string name="account_password_hint">Mindestens 10 Zeichen</string>
     <string name="account_explanations_in">Erklärungen auf</string>
     <string name="onb_pitch">Lerne die Sprache, die Menschen wirklich sprechen: kurze Lektionen, Gespräche aus dem echten Leben und ein geduldiger KI-Tutor.</string>
+    <string name="onb_pitch_offline">Lerne die Sprache, die Menschen wirklich sprechen, mit kurzen Lektionen und Gesprächen aus dem echten Leben.</string>
     <string name="onb_learn_title">Was möchtest du lernen?</string>
     <plurals name="onb_levels">
         <item quantity="one">%1$s · %2$d Level</item>

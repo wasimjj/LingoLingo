@@ -68,6 +68,9 @@ policy, which brings stricter rules (for example, an AI chat may need extra safe
 **13+**, with child profiles managed by a parent. **Owner decision.**
 
 ## Store listing text (draft, English)
+**For the offline beta** (built without `-PapiBaseUrl`: no tutor, accounts or Kami News) use the listing, pictures, video and form
+answers in `D:\MultiLingo-Social\store` (`LISTING.md`). The text below is for a release with the server online and the news in it.
+
 - **Name:** MultiLingo: Learn French
 - **Short description (80 characters max):** French from your first word to B1, with stories, conversations and an AI tutor.
 - **Full description:**
