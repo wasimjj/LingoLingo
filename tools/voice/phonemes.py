@@ -13,13 +13,13 @@ REPO, REV = "facebook/wav2vec2-lv-60-espeak-cv-ft", "ae45363bf3413b374fecd9dc8bc
 
 
 def plain(text):
-    """Spellings espeak-ng reads wrong in French: "œ" (sœur as "s ɛ yʁ"), a lone "y" (the letter name "i grec"), and the English "wifi", "maths"."""
-    for a, b in (("œ", "oe"), ("Œ", "Oe"), (r"(?i)(^|-)y\b", r"\1i"), (r"(?i)\bwifi\b", "wi-fi"), (r"(?i)\bmaths\b", "mat")):
+    """Spellings espeak-ng reads wrong in French: "œ" (sœur as "s ɛ yʁ"), a lone "y" (the letter name "i grec"), and the English "wifi", "maths", "thune"."""
+    for a, b in (("œ", "oe"), ("Œ", "Oe"), (r"(?i)(^|-)y\b", r"\1i"), (r"(?i)\bwifi\b", "wi-fi"), (r"(?i)\bmaths\b", "mat"), (r"(?i)\bthunes?\b", "tune")):
         text = re.sub(a, b, text)
     return text
 
 
-assert plain("Vas-y, des œufs, le wifi, les maths") == "Vas-i, des oeufs, le wi-fi, les mat" and plain("y") == "i" and plain("Il y a") == "Il y a"
+assert plain("Vas-y, des œufs, le wifi, les maths") == "Vas-i, des oeufs, le wi-fi, les mat" and plain("y") == "i" and plain("Il y a") == "Il y a" and plain("la thune") == "la tune"
 
 
 def expected(text, voice="fr-fr"):

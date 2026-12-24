@@ -56422,15 +56422,13 @@
     "ɛ>e"
    ],
    "sounds": 0.044,
-   "per": 0.2,
+   "per": 0.0,
    "same": 0.78,
    "closest": "sarah",
    "voiced": 0.69,
    "f0": 199,
    "audio_s": 4.0,
-   "rejected": [
-    "words"
-   ]
+   "rejected": []
   },
   {
    "character": "sarah",
@@ -57978,15 +57976,13 @@
    "heard_ipa": "səʃatodatdysɛzjɛmsjɛkl",
    "wrong": [],
    "sounds": 0.0,
-   "per": 0.273,
+   "per": 0.0,
    "same": 0.69,
    "closest": "sarah",
    "voiced": 0.69,
    "f0": 217,
    "audio_s": 3.36,
-   "rejected": [
-    "words"
-   ]
+   "rejected": []
   },
   {
    "character": "sarah",
@@ -58185,15 +58181,13 @@
     "s>t"
    ],
    "sounds": 0.069,
-   "per": 0.226,
+   "per": 0.0,
    "same": 0.7,
    "closest": "sarah",
    "voiced": 0.8,
    "f0": 188,
    "audio_s": 2.26,
-   "rejected": [
-    "words"
-   ]
+   "rejected": []
   },
   {
    "character": "sarah",
@@ -63808,20 +63802,17 @@
    "heard": "J'ai plus de thunes.",
    "heard_ipa": "ʒeplydətyn",
    "wrong": [
-    "θ>-",
-    "j>t",
+    "j>-",
     "u>y"
    ],
-   "sounds": 0.273,
-   "per": 0.091,
+   "sounds": 0.182,
+   "per": 0.0,
    "same": 0.74,
    "closest": "sarah",
    "voiced": 0.73,
    "f0": 173,
    "audio_s": 1.0,
-   "rejected": [
-    "words"
-   ]
+   "rejected": []
   },
   {
    "character": "sarah",
@@ -66979,15 +66970,13 @@
     "ø>ə"
    ],
    "sounds": 0.018,
-   "per": 0.161,
+   "per": 0.0,
    "same": 0.78,
    "closest": "sarah",
    "voiced": 0.75,
    "f0": 207,
    "audio_s": 3.2,
-   "rejected": [
-    "words"
-   ]
+   "rejected": []
   },
   {
    "character": "sarah",
@@ -77291,15 +77280,13 @@
     "ø>ə"
    ],
    "sounds": 0.038,
-   "per": 0.714,
+   "per": 0.0,
    "same": 0.77,
    "closest": "sarah",
    "voiced": 0.91,
    "f0": 241,
    "audio_s": 1.6,
-   "rejected": [
-    "words"
-   ]
+   "rejected": []
   },
   {
    "character": "sarah",
@@ -102423,20 +102410,17 @@
    "heard": "Thune",
    "heard_ipa": "tin",
    "wrong": [
-    "θ>t",
     "j>i",
     "u>-"
    ],
-   "sounds": 0.625,
+   "sounds": 0.375,
    "per": 0.0,
    "same": 0.37,
    "closest": "sarah",
    "voiced": 0.67,
    "f0": 152,
    "audio_s": 0.5,
-   "rejected": [
-    "sounds"
-   ]
+   "rejected": []
   },
   {
    "character": "sarah",

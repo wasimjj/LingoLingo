@@ -60,7 +60,7 @@ Each level keeps the pattern of Levels 1–40:
 | Android unit tests | 286 of 286 pass |
 | Word meanings | 0 words and 0 answer tiles without a meaning (`lookup_check.py`, run after every level) |
 | Vocabulary overlap | Each new word was checked against Levels 1–40 first. No word is taught twice |
-| Audio | Recorded locally, for free, and packed on 2026-12-23. 11 lines still use the phone's voice. Nobody has listened to the new clips yet |
+| Audio | Recorded locally, for free, and packed on 2026-12-23, six more sentences on 2026-12-24. Five very short words still use the phone's voice when said alone: *eu, bu, œufs, taux, quo*. The voice engine says them wrong on their own (*taux* comes out as "tout"). Nobody has listened to the new clips yet |
 | Phone (QA app) | Done 2026-12-24: 90 of 90 sessions passed, see "Phone pass Levels 41–70" |
 | Native review | Not done (needs a native French speaker at C1 level) |
 
@@ -110,7 +110,7 @@ Also checked:
 - **Crashes:** none in the app. Android's exit history shows only app updates. The crash lines in the phone log come from Android's screen-reading tool, which the script uses.
 - **Short freezes:** 12 in about 1 hour 40 minutes of play, each 0.2–0.3 s, in this slower debug build. They were not measured on a release build.
 - **Voices:** the first night ran on an app built before the new clips were packed. 185 texts used the phone's voice there, and 183 of them have a clip now. In the 21 lessons played on the new build, only one line used it.
-- **Lines seen without a clip:** *J'ai plus de thune.* (Level 62), *Ce meuble ancien date du dix-huitième siècle.* (Level 68) and the single word *taux*.
+- **Lines seen without a clip:** *J'ai plus de thune.* (Level 62), *Ce meuble ancien date du dix-huitième siècle.* (Level 68) and the single word *taux*. The two sentences got their clips after the pass.
 
 No app bug was found, so there is nothing new for you to decide from this pass.
 
@@ -125,4 +125,4 @@ No app bug was found, so there is nothing new for you to decide from this pass.
 ## Next steps, unless you say otherwise
 
 1. Generate a native-review document like [LEVELS_21_40_REVIEW.md](LEVELS_21_40_REVIEW.md).
-2. Listen to a sample of the new clips, and record the 11 missing lines again.
+2. Listen to a sample of the new clips.

@@ -135,7 +135,13 @@ def name(c, text):
     return hashlib.sha1(f"{VOICES[c]['id']}|{LANG}|{text}".encode()).hexdigest()[:12]
 
 
+# How speech recognition writes centuries.
+CENTURY = {"IIe": "deuxième", "XVIe": "seizième", "XVIIIe": "dix-huitième"}
+
+
 def phones(text):
+    text = re.sub(r"\b[IVX]+e\b", lambda m: CENTURY.get(m[0], m[0]), text)
+    text = text.replace("nonante", "90")  # recognition writes the number; whether "nonante" was said is for the phoneme check
     # How speech recognition writes prices, times and weights.
     for a, b in ((r"(\d+)[,.](\d\d)\s*(?:€|euros?)", r"\1 euros \2"), (r"(\d+)\s*€", r"\1 euros"), (r"(\d+)\s*h\s*(\d\d)", r"\1 heures \2"), (r"(\d+)\s*h\b", r"\1 heures"),
                  (r"\b1\s*kg\b", "un kilo"), (r"(\d+)\s*kg\b", r"\1 kilos")):
