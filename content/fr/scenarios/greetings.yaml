@@ -26,8 +26,16 @@
         - id: name
           objective: name
           next: t3
-          accept: ["Je m'appelle *.", "Enchanté, je m'appelle *.", "Enchantée, je m'appelle *.", "Moi, c'est *.", "Je suis *."]
-          keywords: [[appelle, suis, "c'est"]]
+          accept: ["Je m'appelle *.", "Enchanté, je m'appelle *.", "Enchantée, je m'appelle *.", "Moi, c'est *."]
+          keywords: [[appelle, "c'est"]]
+        - id: i_am
+          objective: name
+          next: t3
+          accept: ["Je suis *.", "* je suis *."]
+          unless: &not_names [un, une, le, la, les, l, mon, ma, votre, ton, de, d, du, dans, en, à, au, chez, ici, là, pas, très, trop, bien, aussi, né, née,
+            serveur, serveuse, professeur, prof, étudiant, étudiante, élève, médecin, infirmier, infirmière, ingénieur, cuisinier, cuisinière, vendeur, vendeuse, chauffeur, avocat, avocate, acteur, actrice, secrétaire, journaliste,
+            fatigué, fatiguée, content, contente, malade, triste, heureux, heureuse, prêt, prête, désolé, désolée, perdu, perdue, marié, mariée, célibataire, nouveau, nouvelle, voisin, voisine,
+            français, française, anglais, anglaise, américain, américaine, espagnol, espagnole, allemand, allemande, italien, italienne, marocain, marocaine, algérien, algérienne, tunisien, tunisienne, pakistanais, pakistanaise, indien, indienne, canadien, canadienne, belge, suisse]
     - id: t3
       by: claire
       say: "Très bien. Ça va ? Le déménagement n'est pas trop fatigant ?"
@@ -80,8 +88,13 @@
         - id: name
           objective: name
           next: t2
-          accept: ["Bonjour, je m'appelle *.", "Je m'appelle *.", "Bonjour monsieur, je m'appelle *.", "Je suis *."]
-          keywords: [[appelle, suis]]
+          accept: ["Bonjour, je m'appelle *.", "Je m'appelle *.", "Bonjour monsieur, je m'appelle *."]
+          keywords: [[appelle]]
+        - id: i_am
+          objective: name
+          next: t2
+          accept: ["Je suis *.", "* je suis *."]
+          unless: *not_names
     - id: t2
       by: teacher
       say: "Enchanté ! Vous parlez anglais ?"

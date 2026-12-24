@@ -160,7 +160,9 @@ data class ScenarioPack(
 data class ScenarioCharacter(val id: String, val voice: String?, val name: String?)
 data class ScenarioObjective(val id: String, val text: String?)
 data class ScenarioTurn(val id: String, val by: String, val say: String, val tr: String?, val hint: String?, val end: Boolean, val replies: List<ScenarioReply>)
-data class ScenarioReply(val id: String, val next: String, val objective: String?, val accept: List<String>, val keywords: List<List<String>>)
+data class ScenarioReply(val id: String, val next: String, val objective: String?, val accept: List<String>, val keywords: List<List<String>>,
+    /** Words the free part (`*`) may not start with: "Je suis serveur." does not say a name. */
+    val unless: List<String> = emptyList())
 
 /**
  * A Kami Newsroom episode (docs/NEWSROOM_PROPOSAL.md): two presenters read a short funny story made of words the level has taught
@@ -312,6 +314,7 @@ object PackParser {
                         id = r.getString("id"), next = r.getString("next"), objective = r.str("objective"),
                         accept = r.optJSONArray("accept").strings(),
                         keywords = r.optJSONArray("keywords")?.let { g -> (0 until g.length()).map { g.optJSONArray(it).strings() } }.orEmpty(),
+                        unless = r.optJSONArray("unless").strings(),
                     )
                 },
             )

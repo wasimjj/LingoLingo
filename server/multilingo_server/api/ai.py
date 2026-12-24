@@ -125,7 +125,7 @@ async def tutor_chat(body: TutorChatIn, account: Account = Depends(current_accou
 
     def payload(result: ChatResult) -> dict:
         parsed = parse_reply(result.text, trusted)
-        ai_only = new_ai_corrections(parsed.corrections, verified)
+        ai_only = new_ai_corrections(parsed.corrections, verified, body.messages[-1].content)
         return {"reply": parsed.text, "corrections": verified + ai_only, "new_words": parsed.new_words,
                 "source": "ai", "provider": result.provider, "model": result.model,
                 "usage": {"input": result.input_tokens, "cached": result.cached_input_tokens, "output": result.output_tokens},

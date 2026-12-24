@@ -27,6 +27,7 @@ Source shape (content/<course>/scenarios/*.yaml):
               next: t2                # next turn id
               accept: ["Un café, s'il vous plaît.", "Je voudrais un café."]   # * = any word(s)
               keywords: [[café]]      # optional: every group needs one word, for free-text answers
+              unless: [serveur]       # optional: words a * may not start with ("Je suis serveur" is no name)
         - {id: t2, by: waiter, say: "Voilà !", end: true}
 
 Overlay (i18n/<lang>/scenarios*.yaml), keyed by scenario id:
@@ -112,6 +113,11 @@ def validate_scenario(course, sid: str, sc: dict) -> None:
             for grp in r.get("keywords") or []:
                 if not isinstance(grp, list) or not grp or not all(isinstance(k, str) and k for k in grp):
                     rep.err(rw, "keywords must be a list of non-empty word lists")
+            unless = r.get("unless") or []
+            if not isinstance(unless, list) or not all(isinstance(k, str) and k for k in unless):
+                rep.err(rw, "unless must be a list of words")
+            elif unless and not any("*" in a for a in r.get("accept") or []):
+                rep.err(rw, "unless needs an accepted answer with a *")
     for o in objectives:
         if o not in met:
             rep.err(w, f"objective '{o}' can never be met (no reply sets it)")
@@ -170,6 +176,6 @@ def scenario_out(course, sid: str, sc: dict, t) -> dict:
             "id": tu["id"], "by": tu["by"], "say": tu["say"], "tr": ov_turns.get(tu["id"]), "hint": hints.get(tu["id"]),
             "end": bool(tu.get("end")),
             "replies": [{"id": r["id"], "next": r["next"], "objective": r.get("objective"), "accept": r["accept"],
-                         "keywords": r.get("keywords", [])} for r in tu.get("replies") or []],
+                         "keywords": r.get("keywords", []), **({"unless": r["unless"]} if r.get("unless") else {})} for r in tu.get("replies") or []],
         } for tu in sc["turns"]],
     }

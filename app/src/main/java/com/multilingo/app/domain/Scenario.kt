@@ -22,7 +22,7 @@ object ScenarioMatcher {
         for (reply in turn.replies) {
             for (pattern in reply.accept) {
                 if ('*' in pattern) {
-                    if (wildcard(pattern).matches(said)) return ReplyMatch(reply, MatchQuality.EXACT, null, null)
+                    if (free(pattern, reply.unless, said)) return ReplyMatch(reply, MatchQuality.EXACT, null, null)
                     continue
                 }
                 val g = AnswerChecker.check(input, listOf(pattern))
@@ -47,6 +47,13 @@ object ScenarioMatcher {
     private fun keywordIn(keyword: String, tokens: Set<String>, said: String): Boolean {
         val k = AnswerChecker.stripDiacritics(AnswerChecker.normalize(keyword))
         return if (' ' in k) AnswerChecker.stripDiacritics(said).contains(k) else k in tokens
+    }
+
+    /** [said] fits [pattern], and no free part starts with one of the [unless] words. */
+    private fun free(pattern: String, unless: List<String>, said: String): Boolean {
+        val m = wildcard(pattern).matchEntire(said) ?: return false
+        val not = unless.map(AnswerChecker::stripDiacritics)
+        return m.groupValues.drop(1).none { AnswerChecker.stripDiacritics(it).split(' ', '\'', ',').first() in not }
     }
 
     private fun wildcard(pattern: String): Regex {

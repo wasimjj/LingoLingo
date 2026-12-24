@@ -70,6 +70,13 @@ def _wildcard(pattern: str) -> re.Pattern:
     return re.compile(rf"^\s*{body}\s*$")
 
 
+def _free(pattern: str, unless: list[str], said: str) -> bool:
+    """`said` fits the pattern, and no free part (*) starts with one of the `unless` words ("Je suis serveur." is no name)."""
+    m = _wildcard(pattern).match(said)
+    words = {strip_diacritics(w) for w in unless}
+    return bool(m) and not any(re.split(r"[ ',]", strip_diacritics(g))[0] in words for g in m.groups())
+
+
 def _tokens(s: str) -> set[str]:
     return {strip_diacritics(t.strip(".,!?¿¡;:\"“”«»()…")) for t in s.split() if t.strip()}
 
@@ -91,7 +98,7 @@ def match_reply(turn: dict, text: str) -> ReplyMatch | None:
     for r in turn.get("replies", []):
         for p in r["accept"]:
             if "*" in p:
-                if _wildcard(p).match(said):
+                if _free(p, r.get("unless") or [], said):
                     return ReplyMatch(turn["id"], r["id"], r.get("objective"), "exact", None)
                 continue
             c = check(text, [p])

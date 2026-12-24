@@ -157,15 +157,19 @@ def parse_reply(raw: str, trusted: bool) -> ParsedReply:
 
 
 def _bare(text: str) -> str:
-    return " ".join(re.findall(r"[\w'-]+", text.lower()))
+    return " ".join(re.findall(r"[\w'-]+", re.sub("[\u2010\u2011]", "-", text.replace("\u2019", "'")).lower()))
 
 
-def new_ai_corrections(ai: list[dict], verified: list[dict]) -> list[dict]:
-    """The model's corrections that teach something the checked ones don't: drops repeats of a checked fix
+def new_ai_corrections(ai: list[dict], verified: list[dict], message: str) -> list[dict]:
+    """The model's corrections that teach something the checked ones don't: drops fixes of words the learner did not write
+    in [message] (a model may correct its own reply, and the app says "You wrote"), repeats of a checked fix
     ("le cafe → le café" next to "cafe → café") and capital-letter or punctuation-only fixes."""
     out = []
+    wrote = f" {_bare(message)} "
     for c in ai:
         said = _bare(c["said"])
+        if not said or f" {said} " not in wrote:
+            continue
         for v in verified:
             said = re.sub(rf"(?<![\w-]){re.escape(_bare(v['said']))}(?![\w-])", _bare(v["better"]), said)
         if said != _bare(c["better"]):

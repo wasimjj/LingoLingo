@@ -54,6 +54,16 @@ class ScenarioTest {
         }
     }
 
+    @Test fun aJobIsNotAName() {
+        for (id in listOf("fr.sc.first-class", "fr.sc.meet-neighbour")) {
+            val turn = pack.scenarios.getValue(id).turns.values.first { t -> t.replies.any { it.objective == "name" } }
+            for (said in listOf("Je suis Paul.", "Bonjour, je suis Paul", "Je m'appelle Paul, je suis serveur.", "Je suis Paul, je suis serveur."))
+                assertEquals("$id: $said", "name", ScenarioMatcher.match(turn, said).reply?.objective)
+            for (said in listOf("Je suis serveur.", "Bonjour, je suis serveur dans un restaurant.", "Je suis étudiante", "je suis tres fatigue", "Je suis à l'école."))
+                assertEquals("$id: $said", null, ScenarioMatcher.match(turn, said).reply)
+        }
+    }
+
     @Test fun misunderstandingsGetARetryLineAndAHint() {
         val sc = pack.scenarios.getValue("fr.sc.meet-neighbour")
         val s = ScenarioSession(sc)
