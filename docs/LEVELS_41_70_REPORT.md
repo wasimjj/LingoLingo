@@ -60,9 +60,59 @@ Each level keeps the pattern of Levels 1–40:
 | Android unit tests | 286 of 286 pass |
 | Word meanings | 0 words and 0 answer tiles without a meaning (`lookup_check.py`, run after every level) |
 | Vocabulary overlap | Each new word was checked against Levels 1–40 first. No word is taught twice |
-| Audio | Recording for Levels 41–70 is running locally, for free, on this PC's GPU. Its result goes in an update below |
-| Phone (QA app) | Not done yet |
+| Audio | Recorded locally, for free, and packed on 2026-12-23. 11 lines still use the phone's voice. Nobody has listened to the new clips yet |
+| Phone (QA app) | Done 2026-12-24: 90 of 90 sessions passed, see "Phone pass Levels 41–70" |
 | Native review | Not done (needs a native French speaker at C1 level) |
+
+## Phone pass Levels 41–70 (2026-12-23 and 24, QA app on the Doogee N55 Pro)
+
+A script played the lessons on the phone and answered from the course files. Speaking used the debug build's typed-in speech, not a real microphone. The phone was locked to portrait for the second night. QA data was backed up first and restored afterwards (database checksum identical). The real app was not touched.
+
+Per level: one listening, speaking or review lesson (rotating), one checkpoint (rotating unit) and the level test. That is 90 sessions, and every one was completed. Learn lessons were not part of this pass.
+
+| Level | 3rd lesson | Checkpoint | Level test |
+|---|---|---|---|
+| 41 | Speaking 100% | Unit 4 100% | 100% |
+| 42 | Review 100% | Unit 1 100% | 100% |
+| 43 | Speaking 100% | Unit 2 100% | 100% |
+| 44 | Listening 100% | Unit 3 100% | 100% |
+| 45 | Speaking 100% | Unit 4 100% | 100% |
+| 46 | Review 100% | Unit 1 100% | 100% |
+| 47 | Speaking 100% | Unit 2 100% | 100% |
+| 48 | Listening 100% | Unit 3 100% | 100% |
+| 49 | Speaking 100% | Unit 4 100% | 100% |
+| 50 | Review 100% | Unit 1 100%* | 100% |
+| 51 | Speaking 100% | Unit 2 100% | 100% |
+| 52 | Listening 100% | Unit 3 100% | 100% |
+| 53 | Speaking 100% | Unit 4 100% | 100% |
+| 54 | Review 100% | Unit 1 100% | 100% |
+| 55 | Speaking 100% | Unit 2 100% | 100% |
+| 56 | Listening 100% | Unit 3 100% | 100% |
+| 57 | Speaking 100% | Unit 4 100% | 100% |
+| 58 | Review 100% | Unit 1 100% | 100% |
+| 59 | Speaking 100% | Unit 2 100% | 100% |
+| 60 | Listening 100% | Unit 3 100% | 100% |
+| 61 | Speaking 100% | Unit 4 100% | 100% |
+| 62 | Review 100% | Unit 1 100% | 100% |
+| 63 | Speaking 100% | Unit 2 100% | 100% |
+| 64 | Listening 100% | Unit 3 100% | 100% |
+| 65 | Speaking 100% | Unit 4 100%* | 100% |
+| 66 | Review 100% | Unit 1 100% | 100% |
+| 67 | Speaking 100% | Unit 2 100% | 100% |
+| 68 | Listening 100% | Unit 3 100% | 100% |
+| 69 | Speaking 100% | Unit 4 100% | 100% |
+| 70 | Review 100% | Unit 1 100% | 100% |
+
+\* First try 93% (Level 50) and 94% (Level 65), one crossword mistake each. Both were the script's: when two words fit a clue ("nevertheless" is *toutefois* or *néanmoins*), the app shows a letter that tells them apart, and the script ignored it. Replayed after the script was fixed: 100%.
+
+Also checked:
+- **Grading:** no right answer was marked wrong.
+- **Crashes:** none in the app. Android's exit history shows only app updates. The crash lines in the phone log come from Android's screen-reading tool, which the script uses.
+- **Short freezes:** 12 in about 1 hour 40 minutes of play, each 0.2–0.3 s, in this slower debug build. They were not measured on a release build.
+- **Voices:** the first night ran on an app built before the new clips were packed. 185 texts used the phone's voice there, and 183 of them have a clip now. In the 21 lessons played on the new build, only one line used it.
+- **Lines seen without a clip:** *J'ai plus de thune.* (Level 62), *Ce meuble ancien date du dix-huitième siècle.* (Level 68) and the single word *taux*.
+
+No app bug was found, so there is nothing new for you to decide from this pass.
 
 ## Questions for you
 
@@ -74,6 +124,5 @@ Each level keeps the pattern of Levels 1–40:
 
 ## Next steps, unless you say otherwise
 
-1. Finish the voice recording and pack the clips. Then list the texts that still use the phone's voice.
-2. Phone pass on the QA app for Levels 41–70: one third lesson, one checkpoint and the level test per level, as for Levels 20–40.
-3. Generate a native-review document like [LEVELS_21_40_REVIEW.md](LEVELS_21_40_REVIEW.md).
+1. Generate a native-review document like [LEVELS_21_40_REVIEW.md](LEVELS_21_40_REVIEW.md).
+2. Listen to a sample of the new clips, and record the 11 missing lines again.
