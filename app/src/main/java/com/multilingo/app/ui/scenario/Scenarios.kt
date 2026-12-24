@@ -334,7 +334,7 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
                 if (!ai && (sc.cefr.startsWith("Pre") || sc.cefr.startsWith("A1"))) FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     s.suggestions().forEach { sug -> AssistChip(onClick = { input = sug }, label = { Text(sug, style = SoftType.small, color = c.text) }) }
                 }
-                ChatInput(input, { input = it }, stringResource(R.string.scenario_answer_in, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), 300, !vm.aiBusy, send) {
+                ChatInput(input, { input = it }, stringResource(R.string.scenario_answer_in, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), a.target, 300, !vm.aiBusy, send) {
                     if (!ai) QuietButton(stringResource(R.string.scenario_hint), { hint = vm.scenarioHint() })
                 }
                 if (ai) QuietButton(stringResource(R.string.scenario_finish), { vm.finishAiScenario(); onBack() }, Modifier.fillMaxWidth())

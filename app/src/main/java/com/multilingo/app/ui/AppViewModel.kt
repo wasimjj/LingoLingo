@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.multilingo.app.MultiLingoApp
@@ -1005,8 +1006,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // --- AI tutor -----------------------------------------------------------------------------------
 
-    val tutorLines = mutableStateListOf<ChatLine>()
     var tutorMode by mutableStateOf("learning")
+    private val tutorChats = HashMap<String, SnapshotStateList<ChatLine>>()
+    /** The chat of the chosen mode: each mode has its own, so nobody answers for someone else. */
+    val tutorLines: SnapshotStateList<ChatLine> get() = tutorChats.getOrPut(tutorMode) { mutableStateListOf() }
     /** The cast member's name in the chosen mode (the tutor screen sets it), so the AI keeps that name. */
     var tutorPersona: String? = null
 
@@ -1014,11 +1017,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun sendTutor(text: String, lessonId: String? = null, spoken: Boolean = false) {
         val a = active ?: return
         if (text.isBlank() || aiBusy) return
-        if (tutorLines.isEmpty()) c.repo.bumpCounter("tutor", "conversations")
-        tutorLines += ChatLine(true, text)
+        val lines = tutorLines // the reply goes to this chat, even if the learner changes the mode meanwhile
+        if (lines.isEmpty()) c.repo.bumpCounter("tutor", "conversations")
+        lines += ChatLine(true, text)
         aiBusy = true
         val history = JSONArray()
-        tutorLines.filter { !it.error }.takeLast(20).forEach { history.put(JSONObject().put("role", if (it.fromLearner) "user" else "assistant").put("content", it.text)) }
+        lines.filter { !it.error }.takeLast(20).forEach { history.put(JSONObject().put("role", if (it.fromLearner) "user" else "assistant").put("content", it.text)) }
         val level = progression?.next(courseState()).let { s -> (s as? NextStep.Lesson)?.levelOrdinal ?: 1 }
         val cefr = a.levels.firstOrNull { it.ordinal == level }?.cefr?.take(2)?.let { if (it == "Pr") "A1" else it } ?: "A1"
         val body = JSONObject().put("course_id", a.course.id).put("native_lang", profile.languages.native.takeIf { it != a.target } ?: "en")
@@ -1034,10 +1038,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         .map { Correction(it.optString("said"), it.optString("better"), it.optString("why").takeIf { w -> w.isNotBlank() && w != "null" }, it.optBoolean("verified")) }
                     val words = d.optJSONArray("new_words")?.let { arr -> (0 until arr.length()).map { arr.getJSONObject(it) } }.orEmpty()
                         .map { it.optString("text") to it.optString("meaning") }
-                    tutorLines += ChatLine(false, d.optString("reply"), corr, words, d.optString("model"))
+                    lines += ChatLine(false, d.optString("reply"), corr, words, d.optString("model"))
                 }
-                is ApiResult.Failure -> tutorLines += ChatLine(false, "", error = true, notice = if (r.status == 401) UiText.res(R.string.tutor_sign_in_needed) else r.message)
-                is ApiResult.Offline -> tutorLines += ChatLine(false, "", error = true, notice = r.message)
+                is ApiResult.Failure -> lines += ChatLine(false, "", error = true, notice = if (r.status == 401) UiText.res(R.string.tutor_sign_in_needed) else r.message)
+                is ApiResult.Offline -> lines += ChatLine(false, "", error = true, notice = r.message)
             }
             aiBusy = false
         }

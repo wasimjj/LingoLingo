@@ -35,7 +35,7 @@ class WordLookupTest {
         assertEquals(null, info.ipa)
     }
 
-    @Test fun everyStageIsChecked() = assertEquals(4, all.size)
+    @Test fun everyStageIsChecked() = assertEquals(7, all.size)
 
     @Test fun englishAndNamesStayPlain() = assertEquals(emptyList<String>(), taps("Karim, Lyon").map { it.first })
 

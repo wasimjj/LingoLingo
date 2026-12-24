@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.ui.components.OptionCard
@@ -59,9 +60,9 @@ fun KeepNewestInView(list: LazyListState) = LaunchedEffect(list) {
     }
 }
 
-/** Where the learner writes. Nothing is sent, and nothing is lost, while [enabled] is false. */
+/** Where the learner writes, in [language] (a hint for the keyboard). Nothing is sent, and nothing is lost, while [enabled] is false. */
 @Composable
-fun ChatInput(text: String, onText: (String) -> Unit, hint: String, max: Int, enabled: Boolean, onSend: () -> Unit, writable: Boolean = true, between: @Composable () -> Unit = {}) {
+fun ChatInput(text: String, onText: (String) -> Unit, hint: String, language: String, max: Int, enabled: Boolean, onSend: () -> Unit, writable: Boolean = true, between: @Composable () -> Unit = {}) {
     val c = LocalSoft.current
     val ready = enabled && text.isNotBlank()
     SoftRow(gap = Spacing.s) {
@@ -69,7 +70,7 @@ fun ChatInput(text: String, onText: (String) -> Unit, hint: String, max: Int, en
             if (text.isEmpty()) Text(hint, style = SoftType.body, color = c.muted)
             BasicTextField(text, { onText(it.take(max)) }, Modifier.fillMaxWidth().semantics { contentDescription = hint }, writable, maxLines = 4,
                 textStyle = SoftType.body.copy(color = c.text), cursorBrush = SolidColor(c.accent),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send), keyboardActions = KeyboardActions(onSend = { if (ready) onSend() }))
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send, hintLocales = LocaleList(language)), keyboardActions = KeyboardActions(onSend = { if (ready) onSend() }))
         }
         between()
         SoftIconButton(rememberVectorPainter(Icons.AutoMirrored.Filled.Send), stringResource(R.string.action_send), onSend, size = 52.dp, filled = ready, enabled = ready)
