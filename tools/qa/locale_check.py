@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "qa-evidence" / "m3-wp9a"
-PKG = "com.multilingo.app"
+PKG = "com.dgs.learn.languages"
 TAG = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("en-XA", "ar-XB") else "en-XA"
 
 
@@ -73,7 +73,7 @@ def texts():
 
 
 def launch():
-    adb("shell", "am", "start", "-n", f"{PKG}/.MainActivity")
+    adb("shell", "am", "start", "-n", f"{PKG}/com.multilingo.app.MainActivity")
     time.sleep(3)
 
 

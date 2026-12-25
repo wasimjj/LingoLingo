@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Spanish interface strings. Drafted by AI, not yet reviewed by a native speaker. Generated: keep names and placeholders as in values/strings.xml. -->
-    <string name="app_name">MultiLingo</string>
+    <string name="app_name">Kamilo</string>
     <plurals name="a11y_stars">
         <item quantity="one">%1$d de %2$d estrella</item>
         <item quantity="many">%1$d de %2$d estrellas</item>
@@ -69,7 +69,7 @@
     <string name="net_unexpected_response">Respuesta inesperada del servidor</string>
     <string name="net_not_configured">Las funciones en línea no están configuradas en esta versión.</string>
     <string name="net_timeout">El servidor tardó demasiado en responder.</string>
-    <string name="net_unreachable">No se puede conectar con el servidor de MultiLingo.</string>
+    <string name="net_unreachable">No se puede conectar con el servidor de Kamilo.</string>
     <string name="net_rate_limited">Demasiados intentos. Vuelve a intentarlo en un minuto.</string>
     <string name="net_server_error">El servidor tuvo un problema. Inténtalo más tarde.</string>
     <string name="net_request_failed">La solicitud falló (%1$d).</string>
@@ -323,9 +323,9 @@
     <string name="speak_dialog_failed_title">El teléfono no pudo escuchar</string>
     <string name="speak_dialog_failed_body">El servicio de voz de tu teléfono no devolvió ninguna palabra. Puede que el %1$s no esté instalado para él: mira en los Ajustes de Android, en Idiomas, Voz o Entrada de voz. No se marcó nada como incorrecto.</string>
     <string name="speak_mic_title">Para hablar se necesita el micrófono</string>
-    <string name="speak_mic_body">MultiLingo solo escucha mientras dices una respuesta. Tu voz se queda en este teléfono y nunca se sube.</string>
+    <string name="speak_mic_body">Kamilo solo escucha mientras dices una respuesta. Tu voz se queda en este teléfono y nunca se sube.</string>
     <string name="speak_mic_allow">Permitir el micrófono</string>
-    <string name="speak_mic_off_title">El micrófono está desactivado para MultiLingo</string>
+    <string name="speak_mic_off_title">El micrófono está desactivado para Kamilo</string>
     <string name="speak_mic_off_body">Para decir tus respuestas, abre Ajustes, luego Permisos, luego Micrófono, y elige «Permitir solo mientras se usa la app». O toca «No puedo hablar ahora» para saltar sin error.</string>
     <string name="speak_open_settings">Abrir ajustes</string>
     <string name="speak_get_ready">Prepárate…</string>
@@ -584,7 +584,7 @@
     <string name="tutor_mode_immersion">Inmersión</string>
     <string name="tutor_mode_interview">Entrevista</string>
     <string name="tutor_sign_in_title">Inicia sesión para chatear con el tutor</string>
-    <string name="tutor_sign_in_body">El tutor funciona en el servidor de MultiLingo, así que necesita una cuenta gratuita. Tus lecciones funcionan sin ella.</string>
+    <string name="tutor_sign_in_body">El tutor funciona en el servidor de Kamilo, así que necesita una cuenta gratuita. Tus lecciones funcionan sin ella.</string>
     <string name="tutor_account_settings">Ajustes de la cuenta</string>
     <string name="tutor_ask_anything">Pregunta lo que quieras</string>
     <string name="tutor_intro">El tutor es una IA. Conoce tu lección actual y las palabras en las que sueles equivocarte.</string>
@@ -623,7 +623,7 @@
         <item quantity="other">%1$s · %2$d/%3$d niveles</item>
     </plurals>
     <string name="progress_cefr_unavailable">La cobertura MCER no está disponible para este curso.</string>
-    <string name="progress_cefr_note">Los niveles corresponden a los niveles del MCER como se describe en cada nivel; MultiLingo no es un examen oficial del MCER.</string>
+    <string name="progress_cefr_note">Los niveles corresponden a los niveles del MCER como se describe en cada nivel; Kamilo no es un examen oficial del MCER.</string>
     <string name="progress_achievements">Logros · %1$d/%2$d</string>
     <string name="profile_title">Perfil</string>
     <string name="profile_you">Tú</string>

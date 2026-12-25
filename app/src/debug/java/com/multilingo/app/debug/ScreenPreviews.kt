@@ -131,7 +131,7 @@ private fun Home() {
     val app = LocalAppColors.current
     val s = MaterialTheme.colorScheme
     Column {
-        TopBar("MultiLingo", lead = { KamiAvatar(size = 32.dp) }, trailing = {
+        TopBar("Kamilo", lead = { KamiAvatar(size = 32.dp) }, trailing = {
             StatChip(R.drawable.ic_flame, "12", app.streak, "12 day streak"); StatChip(R.drawable.ic_bolt, "340", app.xp, "340 XP")
         })
         Body {

@@ -16,7 +16,7 @@ $ErrorActionPreference = "Stop"
 $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { Join-Path $env:LOCALAPPDATA "Android\Sdk" }
 $adb = Join-Path $sdk "platform-tools\adb.exe"
 $emulator = Join-Path $sdk "emulator\emulator.exe"
-$pkg = "com.multilingo.app"
+$pkg = "com.dgs.learn.languages"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
 $devices = & $adb devices | Select-String "`tdevice$"
@@ -32,7 +32,7 @@ if (-not $devices) {
 if ($LASTEXITCODE -ne 0) { throw "Build or install failed." }
 
 if ($Fresh) { & $adb shell pm clear $pkg | Out-Null }
-& $adb shell am start -n "$pkg/.MainActivity" | Out-Null
+& $adb shell am start -n "$pkg/com.multilingo.app.MainActivity" | Out-Null
 Write-Host "Launched $pkg."
 
 if ($Logcat) {

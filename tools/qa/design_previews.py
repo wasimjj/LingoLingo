@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "qa-evidence" / "m3-design"
 OUT = ROOT / "docs" / "design-preview"
-ACTIVITY = "com.multilingo.app/.debug.DesignGalleryActivity"
+ACTIVITY = "com.dgs.learn.languages/com.multilingo.app.debug.DesignGalleryActivity"
 ALL = ["gallery", "characters", "home", "map", "lesson", "vocab", "conversation", "tutor", "profile"]
 TALL = {"characters": 3, "gallery": 2}  # screens captured as several scrolled pages
 

@@ -24,7 +24,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "qa-evidence" / "m3-anim"
-ACTIVITY = "com.multilingo.app/.debug.DesignGalleryActivity"
+ACTIVITY = "com.dgs.learn.languages/com.multilingo.app.debug.DesignGalleryActivity"
 FRAMES, SPAN = 24, 2.4  # 2.4 s = two walk/wave/cheer cycles; idle loops are 3.6 s (2/3 shown)
 
 
@@ -84,7 +84,7 @@ def main():
         time.sleep(1.5)
         w, h = (img := shot()).size
         img.crop((0, 130, w, h - 90)).resize((int(w * 0.4), int((h - 220) * 0.4)), Image.LANCZOS).save(OUT / f"{a.name}-{a.theme}.png")
-        adb("shell", "am", "force-stop", "com.multilingo.app")
+        adb("shell", "am", "force-stop", "com.dgs.learn.languages")
         print("saved", a.name, "(video)")
         return
     frames = []

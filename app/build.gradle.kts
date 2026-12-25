@@ -24,7 +24,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.multilingo.app"
+        // -PqaApp: a separate app with its own data, for tools/qa/stability.py. The store id is permanent once published.
+        applicationId = if (project.hasProperty("qaApp")) "com.multilingo.app.qa" else "com.dgs.learn.languages"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -39,15 +40,12 @@ android {
         debug {
             // en-XA / ar-XB pseudo-locales: prove no interface text is hardcoded (see AppLocale).
             isPseudoLocalesEnabled = true
-            // -PqaApp: a separate app ("com.multilingo.app.qa") with its own data, for tools/qa/stability.py.
-            if (project.hasProperty("qaApp")) applicationIdSuffix = ".qa"
             // The emulator reaches the PC's localhost at 10.0.2.2. For a USB device run
             // `adb reverse tcp:8000 tcp:8000` and build with -PapiBaseUrl=http://127.0.0.1:8000
             val url = (project.findProperty("apiBaseUrl") as String?) ?: "http://10.0.2.2:8000"
             buildConfigField("String", "API_BASE_URL", "\"$url\"")
         }
         release {
-            if (project.hasProperty("qaApp")) applicationIdSuffix = ".qa" // the same build, testable without touching the real app's data
             // -PapiBaseUrl=https://<ip-with-dashes>.sslip.io turns online features on (deploy/deploy.sh prints it).
             val url = (project.findProperty("apiBaseUrl") as String?) ?: ""
             buildConfigField("String", "API_BASE_URL", "\"$url\"")

@@ -3,7 +3,7 @@
       Urdu interface strings. Drafted by AI, not yet reviewed by a native speaker.
       Keep names and placeholders (%1$s, %2$d…) identical to values/strings.xml (tools/i18n check below the tests).
     -->
-    <string name="app_name">MultiLingo</string>
+    <string name="app_name">Kamilo</string>
 
     <plurals name="a11y_stars">
         <item quantity="one">%2$d میں سے %1$d ستارہ</item>
@@ -72,7 +72,7 @@
     <string name="net_unexpected_response">سرور کا غیر متوقع جواب</string>
     <string name="net_not_configured">اس ورژن میں آن لائن سہولتیں سیٹ نہیں ہیں۔</string>
     <string name="net_timeout">سرور نے جواب دینے میں بہت دیر کر دی۔</string>
-    <string name="net_unreachable">‏MultiLingo سرور تک رسائی نہیں ہو رہی۔</string>
+    <string name="net_unreachable">‏Kamilo سرور تک رسائی نہیں ہو رہی۔</string>
     <string name="net_rate_limited">بہت زیادہ کوششیں۔ ایک منٹ بعد دوبارہ کوشش کریں۔</string>
     <string name="net_server_error">سرور میں مسئلہ ہوا۔ بعد میں دوبارہ کوشش کریں۔</string>
     <string name="net_request_failed">درخواست ناکام ہوئی (%1$d)۔</string>
@@ -315,9 +315,9 @@
     <string name="speak_dialog_failed_title">فون سن نہیں سکا</string>
     <string name="speak_dialog_failed_body">آپ کے فون کی اسپیچ سروس نے کوئی لفظ نہیں لوٹایا۔ شاید اس کے لیے %1$s انسٹال نہیں: Android کی ترتیبات میں زبانیں، اسپیچ یا وائس اِن پُٹ دیکھیں۔ کچھ بھی غلط نہیں گنا گیا۔</string>
     <string name="speak_mic_title">بولنے کے لیے مائیکروفون چاہیے</string>
-    <string name="speak_mic_body">‏MultiLingo صرف تب سنتی ہے جب آپ جواب بول رہے ہوں۔ آپ کی آواز اسی فون پر رہتی ہے اور کبھی اپ لوڈ نہیں ہوتی۔</string>
+    <string name="speak_mic_body">‏Kamilo صرف تب سنتی ہے جب آپ جواب بول رہے ہوں۔ آپ کی آواز اسی فون پر رہتی ہے اور کبھی اپ لوڈ نہیں ہوتی۔</string>
     <string name="speak_mic_allow">مائیکروفون کی اجازت دیں</string>
-    <string name="speak_mic_off_title">‏MultiLingo کے لیے مائیکروفون بند ہے</string>
+    <string name="speak_mic_off_title">‏Kamilo کے لیے مائیکروفون بند ہے</string>
     <string name="speak_mic_off_body">جواب بولنے کے لیے ترتیبات، پھر اجازتیں، پھر مائیکروفون کھولیں اور “صرف ایپ استعمال کرتے وقت اجازت دیں” چنیں۔ یا بغیر غلطی کے چھوڑنے کے لیے “ابھی بولنا ممکن نہیں” پر ٹیپ کریں۔</string>
     <string name="speak_open_settings">ترتیبات کھولیں</string>
     <string name="speak_get_ready">تیار ہو جائیں…</string>
@@ -576,7 +576,7 @@
     <string name="tutor_mode_immersion">ڈوب کر</string>
     <string name="tutor_mode_interview">انٹرویو</string>
     <string name="tutor_sign_in_title">ٹیوٹر سے بات کرنے کے لیے سائن اِن کریں</string>
-    <string name="tutor_sign_in_body">ٹیوٹر MultiLingo سرور پر چلتا ہے، اس لیے مفت اکاؤنٹ چاہیے۔ آپ کے اسباق اس کے بغیر چلتے ہیں۔</string>
+    <string name="tutor_sign_in_body">ٹیوٹر Kamilo سرور پر چلتا ہے، اس لیے مفت اکاؤنٹ چاہیے۔ آپ کے اسباق اس کے بغیر چلتے ہیں۔</string>
     <string name="tutor_account_settings">اکاؤنٹ کی ترتیبات</string>
     <string name="tutor_ask_anything">کچھ بھی پوچھیں</string>
     <string name="tutor_intro">ٹیوٹر ایک AI ہے۔ یہ آپ کا موجودہ سبق اور وہ الفاظ جانتا ہے جن میں آپ اکثر غلطی کرتے ہیں۔</string>
@@ -615,7 +615,7 @@
         <item quantity="other">%1$s · %2$d/%3$d لیول</item>
     </plurals>
     <string name="progress_cefr_unavailable">اس کورس کے لیے CEFR کوریج دستیاب نہیں۔</string>
-    <string name="progress_cefr_note">لیول ہر لیول میں بتائے گئے طریقے سے CEFR درجوں سے ملتے ہیں؛ MultiLingo کوئی سرکاری CEFR امتحان نہیں۔</string>
+    <string name="progress_cefr_note">لیول ہر لیول میں بتائے گئے طریقے سے CEFR درجوں سے ملتے ہیں؛ Kamilo کوئی سرکاری CEFR امتحان نہیں۔</string>
     <string name="progress_achievements">کامیابیاں · %1$d/%2$d</string>
     <string name="profile_title">پروفائل</string>
     <string name="profile_you">آپ</string>

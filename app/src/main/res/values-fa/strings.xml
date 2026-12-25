@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Persian interface strings. Drafted by AI, not yet reviewed by a native speaker. Keep names and placeholders as in values/strings.xml. -->
-    <string name="app_name">MultiLingo</string>
+    <string name="app_name">Kamilo</string>
     <plurals name="a11y_stars">
         <item quantity="one">%1$d از %2$d ستاره</item>
         <item quantity="other">%1$d از %2$d ستاره</item>
@@ -65,7 +65,7 @@
     <string name="net_unexpected_response">پاسخ غیرمنتظره از سرور</string>
     <string name="net_not_configured">امکانات آنلاین در این نسخه تنظیم نشده است.</string>
     <string name="net_timeout">سرور خیلی دیر پاسخ داد.</string>
-    <string name="net_unreachable">دسترسی به سرور MultiLingo ممکن نیست.</string>
+    <string name="net_unreachable">دسترسی به سرور Kamilo ممکن نیست.</string>
     <string name="net_rate_limited">تلاش‌های زیادی شد. یک دقیقه دیگر امتحان کنید.</string>
     <string name="net_server_error">سرور مشکل داشت. بعداً امتحان کنید.</string>
     <string name="net_request_failed">درخواست ناموفق بود (%1$d).</string>
@@ -304,9 +304,9 @@
     <string name="speak_dialog_failed_title">گوشی نتوانست بشنود</string>
     <string name="speak_dialog_failed_body">سرویس گفتار گوشی شما هیچ کلمه‌ای برنگرداند. شاید %1$s برای آن نصب نیست: در تنظیمات اندروید زیر زبان‌ها، گفتار یا ورودی صوتی را ببینید. چیزی اشتباه حساب نشد.</string>
     <string name="speak_mic_title">صحبت کردن به میکروفون نیاز دارد</string>
-    <string name="speak_mic_body">‏MultiLingo فقط وقتی پاسخی را می‌گویید گوش می‌دهد. صدای شما روی همین گوشی می‌ماند و هرگز آپلود نمی‌شود.</string>
+    <string name="speak_mic_body">‏Kamilo فقط وقتی پاسخی را می‌گویید گوش می‌دهد. صدای شما روی همین گوشی می‌ماند و هرگز آپلود نمی‌شود.</string>
     <string name="speak_mic_allow">اجازه میکروفون</string>
-    <string name="speak_mic_off_title">میکروفون برای MultiLingo خاموش است</string>
+    <string name="speak_mic_off_title">میکروفون برای Kamilo خاموش است</string>
     <string name="speak_mic_off_body">برای گفتن پاسخ‌ها، تنظیمات، سپس مجوزها، سپس میکروفون را باز کنید و «فقط هنگام استفاده از برنامه» را انتخاب کنید. یا برای رد شدن بدون اشتباه «الان نمی‌توانم حرف بزنم» را لمس کنید.</string>
     <string name="speak_open_settings">باز کردن تنظیمات</string>
     <string name="speak_get_ready">آماده شوید…</string>
@@ -560,7 +560,7 @@
     <string name="tutor_mode_immersion">غوطه‌وری</string>
     <string name="tutor_mode_interview">مصاحبه</string>
     <string name="tutor_sign_in_title">برای گفت‌وگو با معلم وارد شوید</string>
-    <string name="tutor_sign_in_body">معلم روی سرور MultiLingo کار می‌کند، پس یک حساب رایگان لازم دارد. درس‌هایتان بدون آن کار می‌کنند.</string>
+    <string name="tutor_sign_in_body">معلم روی سرور Kamilo کار می‌کند، پس یک حساب رایگان لازم دارد. درس‌هایتان بدون آن کار می‌کنند.</string>
     <string name="tutor_account_settings">تنظیمات حساب</string>
     <string name="tutor_ask_anything">هر چیزی بپرسید</string>
     <string name="tutor_intro">معلم یک هوش مصنوعی است. درس فعلی شما و کلمه‌هایی که اغلب اشتباه می‌کنید را می‌داند.</string>
@@ -598,7 +598,7 @@
         <item quantity="other">%1$s، %2$d/%3$d سطح</item>
     </plurals>
     <string name="progress_cefr_unavailable">پوشش CEFR برای این دوره در دسترس نیست.</string>
-    <string name="progress_cefr_note">سطح‌ها همان‌طور که در هر سطح آمده با درجه‌های CEFR تطبیق داده شده‌اند؛ MultiLingo آزمون رسمی CEFR نیست.</string>
+    <string name="progress_cefr_note">سطح‌ها همان‌طور که در هر سطح آمده با درجه‌های CEFR تطبیق داده شده‌اند؛ Kamilo آزمون رسمی CEFR نیست.</string>
     <string name="progress_achievements">دستاوردها، %1$d/%2$d</string>
     <string name="profile_title">نمایه</string>
     <string name="profile_you">شما</string>
