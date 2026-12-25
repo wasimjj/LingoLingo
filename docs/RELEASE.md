@@ -71,7 +71,7 @@ policy, which brings stricter rules (for example, an AI chat may need extra safe
 **For the offline beta** (built without `-PapiBaseUrl`: no tutor, accounts or Kami News) use the listing, pictures, video and form
 answers in `D:\MultiLingo-Social\store` (`LISTING.md`). The text below is for a release with the server online and the news in it.
 
-- **Name:** Kamilo: Learn Languages (package `com.dgs.learn.languages`)
+- **Name:** Speako: Learn Languages (package `com.dgs.learn.languages`)
 - **Short description (80 characters max):** French from your first word to B1, with stories, conversations and an AI tutor.
 - **Full description:**
   > Learn French step by step, from your very first words to confident everyday conversations.

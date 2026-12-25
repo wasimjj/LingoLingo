@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Arabic interface strings. Drafted by AI, not yet reviewed by a native speaker. Generated: keep names and placeholders as in values/strings.xml. -->
-    <string name="app_name">Kamilo</string>
+    <string name="app_name">Speako</string>
     <plurals name="a11y_stars">
         <item quantity="zero">%1$d من %2$d نجوم</item>
         <item quantity="one">%1$d من %2$d نجمة</item>
@@ -81,7 +81,7 @@
     <string name="net_unexpected_response">ردّ غير متوقع من الخادم</string>
     <string name="net_not_configured">الميزات عبر الإنترنت غير مُعدّة في هذا الإصدار.</string>
     <string name="net_timeout">تأخّر الخادم كثيرًا في الرد.</string>
-    <string name="net_unreachable">تعذّر الوصول إلى خادم Kamilo.</string>
+    <string name="net_unreachable">تعذّر الوصول إلى خادم Speako.</string>
     <string name="net_rate_limited">محاولات كثيرة جدًا. حاول بعد دقيقة.</string>
     <string name="net_server_error">حدثت مشكلة في الخادم. حاول لاحقًا.</string>
     <string name="net_request_failed">فشل الطلب (%1$d).</string>
@@ -380,9 +380,9 @@
     <string name="speak_dialog_failed_title">لم يتمكن الهاتف من الاستماع</string>
     <string name="speak_dialog_failed_body">لم تُرجع خدمة الكلام في هاتفك أي كلمات. ربما %1$s غير مثبّتة لها: ابحث في إعدادات أندرويد تحت اللغات أو الكلام أو الإدخال الصوتي. لم يُحتسب أي خطأ.</string>
     <string name="speak_mic_title">التحدث يحتاج إلى الميكروفون</string>
-    <string name="speak_mic_body">يستمع Kamilo فقط أثناء نطقك للإجابة. يبقى صوتك على هذا الهاتف ولا يُرفع أبدًا.</string>
+    <string name="speak_mic_body">يستمع Speako فقط أثناء نطقك للإجابة. يبقى صوتك على هذا الهاتف ولا يُرفع أبدًا.</string>
     <string name="speak_mic_allow">السماح بالميكروفون</string>
-    <string name="speak_mic_off_title">الميكروفون مغلق لـ Kamilo</string>
+    <string name="speak_mic_off_title">الميكروفون مغلق لـ Speako</string>
     <string name="speak_mic_off_body">لتنطق إجاباتك، افتح الإعدادات ثم الأذونات ثم الميكروفون، واختر “السماح أثناء استخدام التطبيق فقط”. أو اضغط “لا يمكنني التحدث الآن” للتخطي دون خطأ.</string>
     <string name="speak_open_settings">فتح الإعدادات</string>
     <string name="speak_get_ready">استعد…</string>
@@ -656,7 +656,7 @@
     <string name="tutor_mode_immersion">انغماس</string>
     <string name="tutor_mode_interview">مقابلة</string>
     <string name="tutor_sign_in_title">سجّل الدخول للدردشة مع المعلّم</string>
-    <string name="tutor_sign_in_body">يعمل المعلّم على خادم Kamilo، لذا يحتاج إلى حساب مجاني. دروسك تعمل من دونه.</string>
+    <string name="tutor_sign_in_body">يعمل المعلّم على خادم Speako، لذا يحتاج إلى حساب مجاني. دروسك تعمل من دونه.</string>
     <string name="tutor_account_settings">إعدادات الحساب</string>
     <string name="tutor_ask_anything">اسأل أي شيء</string>
     <string name="tutor_intro">المعلّم ذكاء اصطناعي. يعرف درسك الحالي والكلمات التي تخطئ فيها غالبًا.</string>
@@ -698,7 +698,7 @@
         <item quantity="other">%1$s، %2$d/%3$d مستوى</item>
     </plurals>
     <string name="progress_cefr_unavailable">تغطية CEFR غير متاحة لهذه الدورة.</string>
-    <string name="progress_cefr_note">ترتبط المستويات بدرجات CEFR كما هو موضح في كل مستوى؛ Kamilo ليس اختبار CEFR رسميًا.</string>
+    <string name="progress_cefr_note">ترتبط المستويات بدرجات CEFR كما هو موضح في كل مستوى؛ Speako ليس اختبار CEFR رسميًا.</string>
     <string name="progress_achievements">الإنجازات، %1$d/%2$d</string>
     <string name="profile_title">الملف الشخصي</string>
     <string name="profile_you">أنت</string>

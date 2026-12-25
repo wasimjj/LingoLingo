@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- French interface strings. Drafted by AI, not yet reviewed by a native speaker. Generated: keep names and placeholders as in values/strings.xml. -->
-    <string name="app_name">Kamilo</string>
+    <string name="app_name">Speako</string>
     <plurals name="a11y_stars">
         <item quantity="one">%1$d étoile sur %2$d</item>
         <item quantity="many">%1$d étoiles sur %2$d</item>
@@ -69,7 +69,7 @@
     <string name="net_unexpected_response">Réponse inattendue du serveur</string>
     <string name="net_not_configured">Les fonctions en ligne ne sont pas configurées dans cette version.</string>
     <string name="net_timeout">Le serveur a mis trop de temps à répondre.</string>
-    <string name="net_unreachable">Impossible de joindre le serveur Kamilo.</string>
+    <string name="net_unreachable">Impossible de joindre le serveur Speako.</string>
     <string name="net_rate_limited">Trop de tentatives. Réessayez dans une minute.</string>
     <string name="net_server_error">Le serveur a rencontré un problème. Réessayez plus tard.</string>
     <string name="net_request_failed">La requête a échoué (%1$d).</string>
@@ -323,9 +323,9 @@
     <string name="speak_dialog_failed_title">Le téléphone n\'a pas pu écouter</string>
     <string name="speak_dialog_failed_body">Le service vocal de votre téléphone n\'a renvoyé aucun mot. Le %1$s n\'y est peut-être pas installé : regardez dans les paramètres Android, sous Langues, Voix ou Saisie vocale. Rien n\'a été compté comme faux.</string>
     <string name="speak_mic_title">Parler nécessite le micro</string>
-    <string name="speak_mic_body">Kamilo écoute seulement pendant que vous dites une réponse. Votre voix reste sur ce téléphone et n\'est jamais envoyée.</string>
+    <string name="speak_mic_body">Speako écoute seulement pendant que vous dites une réponse. Votre voix reste sur ce téléphone et n\'est jamais envoyée.</string>
     <string name="speak_mic_allow">Autoriser le micro</string>
-    <string name="speak_mic_off_title">Le micro est désactivé pour Kamilo</string>
+    <string name="speak_mic_off_title">Le micro est désactivé pour Speako</string>
     <string name="speak_mic_off_body">Pour dire vos réponses, ouvrez Paramètres, puis Autorisations, puis Micro, et choisissez « Autoriser seulement si l\'appli est en cours d\'utilisation ». Ou touchez « Je ne peux pas parler » pour passer sans erreur.</string>
     <string name="speak_open_settings">Ouvrir les paramètres</string>
     <string name="speak_get_ready">Préparez-vous…</string>
@@ -584,7 +584,7 @@
     <string name="tutor_mode_immersion">Immersion</string>
     <string name="tutor_mode_interview">Entretien</string>
     <string name="tutor_sign_in_title">Connectez-vous pour discuter avec le tuteur</string>
-    <string name="tutor_sign_in_body">Le tuteur fonctionne sur le serveur Kamilo : il faut un compte gratuit. Vos leçons marchent sans.</string>
+    <string name="tutor_sign_in_body">Le tuteur fonctionne sur le serveur Speako : il faut un compte gratuit. Vos leçons marchent sans.</string>
     <string name="tutor_account_settings">Paramètres du compte</string>
     <string name="tutor_ask_anything">Posez n\'importe quelle question</string>
     <string name="tutor_intro">Le tuteur est une IA. Il connaît votre leçon actuelle et les mots sur lesquels vous vous trompez souvent.</string>
@@ -623,7 +623,7 @@
         <item quantity="other">%1$s · %2$d/%3$d niveaux</item>
     </plurals>
     <string name="progress_cefr_unavailable">La couverture CECR n\'est pas disponible pour ce cours.</string>
-    <string name="progress_cefr_note">Les niveaux correspondent aux niveaux du CECR comme indiqué dans chaque niveau ; Kamilo n\'est pas un examen officiel du CECR.</string>
+    <string name="progress_cefr_note">Les niveaux correspondent aux niveaux du CECR comme indiqué dans chaque niveau ; Speako n\'est pas un examen officiel du CECR.</string>
     <string name="progress_achievements">Succès · %1$d/%2$d</string>
     <string name="profile_title">Profil</string>
     <string name="profile_you">Vous</string>

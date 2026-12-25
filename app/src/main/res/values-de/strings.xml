@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- German interface strings. Drafted by AI, not yet reviewed by a native speaker. Generated: keep names and placeholders as in values/strings.xml. -->
-    <string name="app_name">Kamilo</string>
+    <string name="app_name">Speako</string>
     <plurals name="a11y_stars">
         <item quantity="one">%1$d von %2$d Stern</item>
         <item quantity="other">%1$d von %2$d Sternen</item>
@@ -65,7 +65,7 @@
     <string name="net_unexpected_response">Unerwartete Serverantwort</string>
     <string name="net_not_configured">Online-Funktionen sind in dieser Version nicht eingerichtet.</string>
     <string name="net_timeout">Der Server hat zu lange gebraucht.</string>
-    <string name="net_unreachable">Der Kamilo-Server ist nicht erreichbar.</string>
+    <string name="net_unreachable">Der Speako-Server ist nicht erreichbar.</string>
     <string name="net_rate_limited">Zu viele Versuche. Versuch es in einer Minute noch einmal.</string>
     <string name="net_server_error">Der Server hatte ein Problem. Versuch es später noch einmal.</string>
     <string name="net_request_failed">Anfrage fehlgeschlagen (%1$d).</string>
@@ -304,9 +304,9 @@
     <string name="speak_dialog_failed_title">Das Handy konnte nicht zuhören</string>
     <string name="speak_dialog_failed_body">Der Sprachdienst deines Handys hat keine Wörter geliefert. Vielleicht ist %1$s dafür nicht installiert: Schau in den Android-Einstellungen unter Sprachen, Sprache oder Spracheingabe. Nichts wurde als falsch gewertet.</string>
     <string name="speak_mic_title">Zum Sprechen braucht es das Mikrofon</string>
-    <string name="speak_mic_body">Kamilo hört nur zu, während du eine Antwort sprichst. Deine Stimme bleibt auf diesem Handy und wird nie hochgeladen.</string>
+    <string name="speak_mic_body">Speako hört nur zu, während du eine Antwort sprichst. Deine Stimme bleibt auf diesem Handy und wird nie hochgeladen.</string>
     <string name="speak_mic_allow">Mikrofon erlauben</string>
-    <string name="speak_mic_off_title">Das Mikrofon ist für Kamilo ausgeschaltet</string>
+    <string name="speak_mic_off_title">Das Mikrofon ist für Speako ausgeschaltet</string>
     <string name="speak_mic_off_body">Um deine Antworten zu sprechen, öffne Einstellungen, dann Berechtigungen, dann Mikrofon, und wähle „Nur während der Nutzung der App zulassen“. Oder tippe auf „Kann gerade nicht sprechen“, um ohne Fehler zu überspringen.</string>
     <string name="speak_open_settings">Einstellungen öffnen</string>
     <string name="speak_get_ready">Mach dich bereit…</string>
@@ -560,7 +560,7 @@
     <string name="tutor_mode_immersion">Eintauchen</string>
     <string name="tutor_mode_interview">Vorstellungsgespräch</string>
     <string name="tutor_sign_in_title">Melde dich an, um mit dem Tutor zu chatten</string>
-    <string name="tutor_sign_in_body">Der Tutor läuft auf dem Kamilo-Server und braucht deshalb ein kostenloses Konto. Deine Lektionen funktionieren auch ohne.</string>
+    <string name="tutor_sign_in_body">Der Tutor läuft auf dem Speako-Server und braucht deshalb ein kostenloses Konto. Deine Lektionen funktionieren auch ohne.</string>
     <string name="tutor_account_settings">Kontoeinstellungen</string>
     <string name="tutor_ask_anything">Frag, was du willst</string>
     <string name="tutor_intro">Der Tutor ist eine KI. Er kennt deine aktuelle Lektion und die Wörter, bei denen du oft Fehler machst.</string>
@@ -598,7 +598,7 @@
         <item quantity="other">%1$s · %2$d/%3$d Levels</item>
     </plurals>
     <string name="progress_cefr_unavailable">Für diesen Kurs ist keine GER-Zuordnung verfügbar.</string>
-    <string name="progress_cefr_note">Die Levels sind den GER-Stufen zugeordnet, wie bei jedem Level beschrieben; Kamilo ist keine offizielle GER-Prüfung.</string>
+    <string name="progress_cefr_note">Die Levels sind den GER-Stufen zugeordnet, wie bei jedem Level beschrieben; Speako ist keine offizielle GER-Prüfung.</string>
     <string name="progress_achievements">Erfolge · %1$d/%2$d</string>
     <string name="profile_title">Profil</string>
     <string name="profile_you">Du</string>
