@@ -50,10 +50,10 @@ import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 
-private enum class Step { WELCOME, LEARN, NATIVE, LEVEL, GOAL }
+private enum class Step { WELCOME, LEARN, NATIVE, WHY, LEVEL, GOAL }
 
 /**
- * Welcome → learning language → native language → starting level → daily goal.
+ * Welcome → learning language → native language → why → starting level → daily goal.
  * Every course/explanation-language combination comes from the content index, so new languages
  * appear here without code changes.
  */
@@ -62,6 +62,7 @@ fun OnboardingFlow(vm: AppViewModel) {
     var step by rememberSaveable { mutableStateOf(Step.WELCOME) }
     var courseId by rememberSaveable { mutableStateOf(vm.courses.firstOrNull { it.id == "fr" }?.id ?: vm.courses.first().id) }
     var native by rememberSaveable { mutableStateOf(vm.profile.languages.native) }
+    var why by rememberSaveable { mutableStateOf(vm.profile.why) }
     var startLevel by rememberSaveable { mutableIntStateOf(1) }
     var goal by rememberSaveable { mutableIntStateOf(10) } // minutes a day
     var name by rememberSaveable { mutableStateOf(vm.profile.name) }
@@ -103,6 +104,11 @@ fun OnboardingFlow(vm: AppViewModel) {
                             ChoiceRow(lang.nativeName, stringResource(if (explained) R.string.onb_explained else R.string.onb_later, lang.displayName(vm.profile.languages.ui)), lang.code == native, { native = lang.code })
                         }
                     }
+                    Step.WHY -> {
+                        Heading(stringResource(R.string.why_title))
+                        Muted(stringResource(R.string.why_body))
+                        com.multilingo.app.ui.home.ReasonChoices(why) { why = it }
+                    }
                     Step.LEVEL -> {
                         Heading(stringResource(R.string.onb_level_title))
                         Muted(stringResource(R.string.onb_level_body))
@@ -124,7 +130,7 @@ fun OnboardingFlow(vm: AppViewModel) {
             SoftButton(
                 stringResource(when (step) { Step.WELCOME -> R.string.onb_get_started; Step.GOAL -> R.string.onb_start_learning; else -> R.string.action_continue }),
                 onClick = {
-                    if (step == Step.GOAL) vm.completeOnboarding(courseId, native, startLevel, goal, name)
+                    if (step == Step.GOAL) vm.completeOnboarding(courseId, native, startLevel, goal, name, why)
                     else step = Step.entries[step.ordinal + 1]
                 },
                 modifier = Modifier.fillMaxWidth().padding(16.dp),

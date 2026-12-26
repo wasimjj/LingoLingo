@@ -124,6 +124,13 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
         item(key = "head") { Head(l) }
         news?.let { item(key = "news") { NewsNote(it) } }
         item(key = "progress") { Progress(l) }
+        if (l.status == StepStatus.NEXT || l.status == StepStatus.LOCKED) item(key = "jump") {
+            SoftCard {
+                SoftHeading(stringResource(R.string.level_jump_title))
+                Muted(stringResource(R.string.level_jump_body, n - 1))
+                SoftButton(stringResource(R.string.jump_take, n - 1), { vm.startLevelTest(n - 1, startSession) }, Modifier.fillMaxWidth())
+            }
+        }
         // The newsroom episode sits after Unit 2, once its words are taught (or after the only unit).
         val after = minOf(1, l.units.lastIndex)
         l.units.forEachIndexed { i, u ->
@@ -337,21 +344,18 @@ internal fun EpisodeCard(vm: AppViewModel, ep: com.multilingo.app.data.EpisodePa
 @Composable
 private fun TestCard(vm: AppViewModel, l: LevelView, startSession: (Boolean) -> Unit) {
     val c = LocalSoft.current
-    val here = l.status == StepStatus.CURRENT && l.currentUnit == null && l.test == NodeState.AVAILABLE
+    val here = l.status == StepStatus.CURRENT && l.currentUnit == null && !l.testPassed
     StepCard(here) {
         SoftRow(Modifier.semantics(mergeDescendants = true) {}) {
-            (when (l.test) { NodeState.COMPLETED -> StepStatus.DONE; NodeState.AVAILABLE -> StepStatus.OPEN; NodeState.LOCKED -> StepStatus.LOCKED }).Marker(l.units.size + 1, 0f)
+            (if (l.testPassed) StepStatus.DONE else StepStatus.OPEN).Marker(l.units.size + 1, 0f)
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.level_test), style = SoftType.strong, color = if (l.test == NodeState.LOCKED) c.muted else c.text)
-                Muted(when (l.test) {
-                    NodeState.COMPLETED -> stringResource(R.string.level_test_passed)
-                    NodeState.AVAILABLE -> stringResource(R.string.level_test_available, l.level.test.passMark)
-                    NodeState.LOCKED -> stringResource(R.string.level_test_locked)
-                })
+                Text(stringResource(R.string.level_test), style = SoftType.strong, color = c.text)
+                Muted(if (l.testPassed) stringResource(R.string.level_test_passed) else stringResource(R.string.level_test_available, l.level.test.passMark))
+                if (!l.testPassed && l.lessonsLeft > 0) Muted(stringResource(R.string.level_test_skip))
             }
         }
         // When the test is the next step, the main button at the bottom starts it.
-        if (l.test != NodeState.LOCKED && !here) QuietButton(stringResource(if (l.test == NodeState.COMPLETED) R.string.level_test_retake else R.string.home_take_test),
+        if (!here) QuietButton(stringResource(if (l.testPassed) R.string.level_test_retake else R.string.home_take_test),
             { vm.startLevelTest(l.number, startSession) }, Modifier.fillMaxWidth())
     }
 }

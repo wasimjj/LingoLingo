@@ -1,0 +1,88 @@
+package com.multilingo.app.ui.home
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.multilingo.app.R
+import com.multilingo.app.domain.Reason
+import com.multilingo.app.ui.AppViewModel
+import com.multilingo.app.ui.Routes
+import com.multilingo.app.ui.soft.ChoiceRow
+import com.multilingo.app.ui.soft.LinkRow
+import com.multilingo.app.ui.soft.QuietButton
+import com.multilingo.app.ui.soft.SoftButton
+import com.multilingo.app.ui.soft.SoftCard
+import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftType
+import com.multilingo.app.ui.theme.Spacing
+
+internal fun reasonText(r: Reason) = when (r) {
+    Reason.TRAVEL -> R.string.why_travel
+    Reason.LIVING -> R.string.why_living
+    Reason.WORK -> R.string.why_work
+    Reason.PEOPLE -> R.string.why_people
+    Reason.STUDIES -> R.string.why_studies
+    Reason.FUN -> R.string.why_fun
+}
+
+@Composable
+internal fun ReasonChoices(chosen: String, onPick: (String) -> Unit) =
+    Reason.entries.forEach { r -> ChoiceRow(stringResource(reasonText(r)), null, r.id == chosen, { onPick(r.id) }) }
+
+@Composable
+internal fun ReasonDialog(vm: AppViewModel, onClose: () -> Unit) = AlertDialog(
+    onDismissRequest = onClose,
+    title = { Text(stringResource(R.string.why_title)) },
+    text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.s)) { ReasonChoices(vm.profile.why) { vm.setWhy(it); onClose() } } },
+    confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.action_cancel)) } },
+)
+
+/** For someone who finds it easy: a level further on, reached by passing the test before it. Their choice; "no" is remembered for this level. */
+@Composable
+internal fun JumpCard(vm: AppViewModel, startSession: (Boolean) -> Unit) {
+    val to = vm.jumpSuggestion() ?: return
+    val title = vm.active?.levels?.firstOrNull { it.ordinal == to }?.title ?: return
+    val c = LocalSoft.current
+    SoftCard(color = c.accentSoft) {
+        Text(stringResource(R.string.jump_title), style = SoftType.heading, color = c.onAccentSoft)
+        Text(stringResource(R.string.jump_body, to, title), style = SoftType.body, color = c.onAccentSoft)
+        SoftButton(stringResource(R.string.jump_take, to - 1), { vm.jumpAnswered(); vm.startLevelTest(to - 1, startSession) }, Modifier.fillMaxWidth())
+        QuietButton(stringResource(R.string.jump_stay), { vm.jumpAnswered() }, Modifier.fillMaxWidth())
+    }
+}
+
+/** The next conversations that fit why this person learns; before they have said why, the question. A locked one opens its level, where its test is. */
+@Composable
+internal fun TalksCard(vm: AppViewModel, go: (String) -> Unit) {
+    val a = vm.active ?: return
+    var asking by remember { mutableStateOf(false) }
+    if (asking) ReasonDialog(vm) { asking = false }
+    val reason = Reason.of(vm.profile.why)
+    if (reason == null) {
+        SoftCard(gap = Spacing.xs) { LinkRow(stringResource(R.string.why_title), stringResource(R.string.why_body), { asking = true }) }
+        return
+    }
+    val played = vm.scenarioRecords().keys
+    val level = vm.position?.levelNumber ?: return
+    val talks = remember(a, reason, played, level) { reason.next(a.scenarios.values, played, level) }
+    if (talks.isEmpty()) return
+    SoftCard(gap = Spacing.xs) {
+        Text(stringResource(R.string.talks_for_you), style = SoftType.label, color = LocalSoft.current.accent)
+        talks.forEach { sc ->
+            val open = vm.scenarioUnlocked(sc)
+            LinkRow(sc.title, if (open) sc.description else stringResource(R.string.scenario_unlocks_at, sc.unlockLevel), { go(if (open) Routes.scenario(sc.id) else Routes.level(sc.unlockLevel)) })
+        }
+    }
+}

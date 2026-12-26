@@ -205,7 +205,6 @@
     <string name="level_test">لیول ٹیسٹ</string>
     <string name="level_test_passed">پاس۔ مشق کے لیے جب چاہیں دوبارہ دیں۔</string>
     <string name="level_test_available">پاس ہونے کے لیے %1$d%%۔ اس میں اس لیول کا سب کچھ ملا جلا ہے۔</string>
-    <string name="level_test_locked">ٹیسٹ دینے کے لیے اس لیول کے سب اسباق مکمل کریں۔</string>
     <string name="level_test_retake">ٹیسٹ دوبارہ دیں</string>
     <string name="level_conversations">حقیقی زندگی کی گفتگو</string>
     <string name="level_vocab">اس لیول کے الفاظ</string>
@@ -555,7 +554,7 @@
     <string name="scenario_scripted">لکھی ہوئی (آف لائن)</string>
     <string name="scenario_ai">‏AI کردار</string>
     <string name="scenario_ai_body">ایک AI کردار ادا کرتا ہے اور آپ کی کسی بھی بات کا جواب دے سکتا ہے۔ AI غلطی کر سکتا ہے؛ آپ کے ہدف جانچے ہوئے جوابوں سے پرکھے جاتے ہیں۔ سائن اِن اور سرور ضروری ہیں۔</string>
-    <string name="scenario_scripted_body">کئی ممکنہ راستوں والی لکھی ہوئی گفتگو۔ جواب لکھیں یا ٹیپ کریں؛ یہ آف لائن چلتی ہے۔</string>
+    <string name="scenario_scripted_body">کئی ممکنہ راستوں والی لکھی ہوئی گفتگو۔ جواب بولیں، لکھیں یا ٹیپ کریں؛ یہ آف لائن چلتی ہے۔</string>
     <string name="scenario_start">گفتگو شروع کریں</string>
     <string name="scenario_hide_translation">ترجمہ چھپائیں</string>
     <string name="scenario_translate">ترجمہ</string>
@@ -815,4 +814,22 @@
     <string name="call_subtitles_hide">سب ٹائٹل چھپائیں</string>
     <string name="call_subtitles_show">سب ٹائٹل دکھائیں</string>
     <string name="call_end">کال ختم کریں</string>
+    <string name="level_test_skip">آپ آگے بڑھنے کے لیے اسباق کے بغیر ابھی بھی ٹیسٹ دے سکتے ہیں۔</string>
+    <string name="path_skip_ahead">آگے بڑھیں</string>
+    <string name="level_jump_title">کیا آپ یہ پہلے سے جانتے ہیں؟</string>
+    <string name="level_jump_body" tools:ignore="PluralsCandidate">یہاں سے شروع کرنے کے لیے لیول %1$d کا ٹیسٹ پاس کریں۔ پاس نہ ہوں تو کچھ نہیں بدلے گا۔</string>
+    <string name="jump_title">آپ بہت اچھا کر رہے ہیں! 🎉</string>
+    <string name="jump_body" tools:ignore="PluralsCandidate">ہمارے خیال میں آپ لیول %1$d کے لیے تیار ہیں: %2$s۔ کوشش کریں گے؟ ٹیسٹ پاس نہ ہو تو کچھ نہیں بدلے گا۔</string>
+    <string name="jump_take" tools:ignore="PluralsCandidate">لیول %1$d کا ٹیسٹ دیں</string>
+    <string name="jump_stay">اپنے لیول پر رہیں</string>
+    <string name="talk_mic_off_body">بول کر جواب دینے کے لیے سیٹنگز، پھر اجازتیں، پھر مائیکروفون کھولیں اور “صرف ایپ استعمال کرتے وقت” چنیں۔ آپ لکھنا بھی جاری رکھ سکتے ہیں۔</string>
+    <string name="talks_for_you">آپ کے لیے گفتگو</string>
+    <string name="why_title">آپ کیوں سیکھ رہے ہیں؟</string>
+    <string name="why_body">ہم آپ کے لیے موزوں گفتگو تجویز کریں گے۔ آپ اسے کبھی بھی بدل سکتے ہیں۔</string>
+    <string name="why_travel">✈️ سفر</string>
+    <string name="why_living">🏡 بیرونِ ملک رہائش</string>
+    <string name="why_work">💼 کام</string>
+    <string name="why_people">❤️ خاندان اور دوست</string>
+    <string name="why_studies">🎓 تعلیم</string>
+    <string name="why_fun">🎈 صرف شوق کے لیے</string>
 </resources>

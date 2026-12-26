@@ -196,7 +196,6 @@
     <string name="level_test">Level-Test</string>
     <string name="level_test_passed">Bestanden. Du kannst ihn jederzeit zum Üben wiederholen.</string>
     <string name="level_test_available">%1$d %% zum Bestehen. Er mischt alles aus diesem Level.</string>
-    <string name="level_test_locked">Schließ alle Lektionen dieses Levels ab, um den Test zu machen.</string>
     <string name="level_test_retake">Test wiederholen</string>
     <string name="level_conversations">Gespräche aus dem echten Leben</string>
     <string name="level_vocab">Wortschatz in diesem Level</string>
@@ -540,7 +539,7 @@
     <string name="scenario_scripted">Vorgegeben (offline)</string>
     <string name="scenario_ai">KI-Figur</string>
     <string name="scenario_ai_body">Eine KI spielt die Figur und kann auf alles reagieren, was du sagst. KI kann Fehler machen; deine Ziele werden mit geprüften Antworten verglichen. Braucht Anmeldung und den Server.</string>
-    <string name="scenario_scripted_body">Ein geschriebenes Gespräch mit mehreren möglichen Verläufen. Tippe oder schreib deine Antworten; es funktioniert offline.</string>
+    <string name="scenario_scripted_body">Ein geschriebenes Gespräch mit mehreren möglichen Verläufen. Sprich, schreib oder tippe deine Antworten an; es funktioniert offline.</string>
     <string name="scenario_start">Gespräch starten</string>
     <string name="scenario_hide_translation">Übersetzung ausblenden</string>
     <string name="scenario_translate">Übersetzen</string>
@@ -793,4 +792,22 @@
     <string name="call_subtitles_hide">Untertitel ausblenden</string>
     <string name="call_subtitles_show">Untertitel einblenden</string>
     <string name="call_end">Auflegen</string>
+    <string name="level_test_skip">Du kannst ihn auch jetzt ohne die Lektionen machen, um weiterzuspringen.</string>
+    <string name="path_skip_ahead">Weiterspringen</string>
+    <string name="level_jump_title">Kannst du das schon?</string>
+    <string name="level_jump_body" tools:ignore="PluralsCandidate">Besteh den Test für Level %1$d, um hier anzufangen. Wenn du nicht bestehst, ändert sich nichts.</string>
+    <string name="jump_title">Du machst das großartig! 🎉</string>
+    <string name="jump_body" tools:ignore="PluralsCandidate">Wir glauben, du bist bereit für Level %1$d: %2$s. Möchtest du es versuchen? Wenn du den Test nicht bestehst, ändert sich nichts.</string>
+    <string name="jump_take" tools:ignore="PluralsCandidate">Test für Level %1$d machen</string>
+    <string name="jump_stay">Auf meinem Level bleiben</string>
+    <string name="talk_mic_off_body">Um deine Antworten zu sprechen, öffne Einstellungen, dann Berechtigungen, dann Mikrofon und wähle „Zugriff nur während der Nutzung der App zulassen“. Du kannst auch weiter tippen.</string>
+    <string name="talks_for_you">Gespräche für dich</string>
+    <string name="why_title">Warum lernst du?</string>
+    <string name="why_body">Wir schlagen dir passende Gespräche vor. Du kannst das jederzeit ändern.</string>
+    <string name="why_travel">✈️ Reisen</string>
+    <string name="why_living">🏡 Leben im Ausland</string>
+    <string name="why_work">💼 Arbeit</string>
+    <string name="why_people">❤️ Familie und Freunde</string>
+    <string name="why_studies">🎓 Studium</string>
+    <string name="why_fun">🎈 Einfach zum Spaß</string>
 </resources>

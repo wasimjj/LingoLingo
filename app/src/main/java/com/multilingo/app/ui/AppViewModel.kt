@@ -63,6 +63,7 @@ import com.multilingo.app.domain.LessonSession
 import com.multilingo.app.domain.LessonPart
 import com.multilingo.app.domain.LessonParts
 import com.multilingo.app.domain.PartScore
+import com.multilingo.app.domain.JumpAdvice
 import com.multilingo.app.domain.LevelTests
 import com.multilingo.app.domain.NextStep
 import com.multilingo.app.domain.ProgressSnapshot
@@ -309,7 +310,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             l.optString("translation", "").ifBlank { null }, l.optString("pronunciation", "").ifBlank { null },
         )
         return UserProfile(onboarded = p?.optBoolean("onboarded") ?: legacy.onboarded, name = p?.optString("name") ?: legacy.name,
-            settings = settings, languages = langs)
+            settings = settings, languages = langs, why = c.repo.pref("why")?.optString("id").orEmpty())
     }
 
     private fun writeProfile() {
@@ -354,13 +355,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // --- onboarding and settings --------------------------------------------------------------------
 
-    fun completeOnboarding(courseId: String, nativeLang: String, startLevel: Int, goalMinutes: Int, name: String) {
+    fun completeOnboarding(courseId: String, nativeLang: String, startLevel: Int, goalMinutes: Int, name: String, why: String = "") {
         val info = courses.first { it.id == courseId }
         val langs = profile.languages.copy(native = nativeLang)
         val explain = langs.explainLangFor(info.explainLangs, info.target) ?: "en"
         profile = profile.copy(onboarded = true, name = name.trim().take(40), languages = langs)
         c.repo.saveGoalPlan(GoalPlan().choose(goalMinutes.coerceIn(GoalPlan.CUSTOM_MIN, GoalPlan.CUSTOM_MAX), today))
         c.repo.enroll(courseId, explain, startLevel)
+        if (why.isNotBlank()) setWhy(why)
         c.repo.setPref("profile", JSONObject().put("name", profile.name).put("onboarded", true).put("active_course", courseId))
         writeProfileLater(courseId)
         openCourse(courseId)
@@ -403,6 +405,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setName(name: String) {
         profile = profile.copy(name = name.take(40))
         writeProfile()
+    }
+
+    /** A record of its own, so it syncs without touching the rest of the profile. */
+    fun setWhy(id: String) {
+        profile = profile.copy(why = id)
+        c.repo.setPref("why", JSONObject().put("id", id))
     }
 
     fun resetProgress() {
@@ -455,6 +463,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     val goal: DailyGoal get() = progress.let { DailyGoal(profile.settings.dailyGoalXp, it.todayXp, it.todayActivities, it.todayLessons, it.todayItems) }
     val position: CoursePosition? get() = active?.let { a -> progression?.let { CoursePosition.of(a.levels, it, progress.courseState) } }
+    private var jumpTick by mutableIntStateOf(0)
+    private fun jumpTip(at: Int) = "jump|${active?.course?.id}|$at"
+
+    /** The level this learner seems to be at, when that is further on. Offered once at each level, never forced. */
+    fun jumpSuggestion(): Int? = jumpTick.let {
+        val a = active ?: return null
+        val at = position?.takeIf { it.lesson != null }?.levelNumber ?: return null
+        if (c.profiles.tipSeen(jumpTip(at))) return null
+        val s = progress.courseState
+        val strong = a.levels.count { l -> (progress.testBests[l.ordinal] ?: 0) >= JumpAdvice.GREAT && l.units.any { u -> u.lessons.any { it.id !in s.completedLessons } } }
+        JumpAdvice.level(at, a.levels.maxOf { it.ordinal }, progress.firsts, strong)
+    }
+    fun jumpAnswered() { position?.let { c.profiles.markTip(jumpTip(it.levelNumber)) }; jumpTick++ }
+
     /** What the path screens last showed, to mention a unit or level finished since. Memory only. */
     val seen = HashMap<String, CourseState>()
     fun nextStep(): NextStep? = progression?.next(courseState())

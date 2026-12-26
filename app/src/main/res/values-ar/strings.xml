@@ -256,7 +256,6 @@
     <string name="level_test">اختبار المستوى</string>
     <string name="level_test_passed">نجحت. يمكنك إعادته متى شئت للتدرّب.</string>
     <string name="level_test_available">تحتاج %1$d%% للنجاح. يجمع كل ما في هذا المستوى.</string>
-    <string name="level_test_locked">أنهِ كل دروس هذا المستوى لتأخذ الاختبار.</string>
     <string name="level_test_retake">أعِد الاختبار</string>
     <string name="level_conversations">محادثات من الحياة الواقعية</string>
     <string name="level_vocab">مفردات هذا المستوى</string>
@@ -636,7 +635,7 @@
     <string name="scenario_scripted">مكتوبة مسبقًا (دون إنترنت)</string>
     <string name="scenario_ai">شخصية بالذكاء الاصطناعي</string>
     <string name="scenario_ai_body">يؤدي الذكاء الاصطناعي دور الشخصية ويمكنه الرد على أي شيء تقوله. قد يخطئ الذكاء الاصطناعي؛ تُقيَّم أهدافك وفق إجابات مُراجَعة. يحتاج إلى تسجيل الدخول والخادم.</string>
-    <string name="scenario_scripted_body">محادثة مكتوبة بعدة مسارات ممكنة. اكتب إجاباتك أو اضغط عليها؛ تعمل دون إنترنت.</string>
+    <string name="scenario_scripted_body">محادثة مكتوبة بعدة مسارات ممكنة. قل إجاباتك أو اكتبها أو اضغط عليها؛ تعمل دون إنترنت.</string>
     <string name="scenario_start">ابدأ المحادثة</string>
     <string name="scenario_hide_translation">إخفاء الترجمة</string>
     <string name="scenario_translate">ترجمة</string>
@@ -913,4 +912,22 @@
     <string name="call_subtitles_hide">إخفاء الترجمة</string>
     <string name="call_subtitles_show">إظهار الترجمة</string>
     <string name="call_end">إنهاء المكالمة</string>
+    <string name="level_test_skip">يمكنك أيضًا أخذه الآن، دون الدروس، لتتقدّم.</string>
+    <string name="path_skip_ahead">تقدّم</string>
+    <string name="level_jump_title">هل تعرف هذا من قبل؟</string>
+    <string name="level_jump_body" tools:ignore="PluralsCandidate">انجح في اختبار المستوى %1$d لتبدأ من هنا. إن لم تنجح فلن يتغيّر شيء.</string>
+    <string name="jump_title">أداؤك رائع! 🎉</string>
+    <string name="jump_body" tools:ignore="PluralsCandidate">نظن أنك مستعد للمستوى %1$d: %2$s. هل تريد أن تجرّب؟ إن لم تنجح في الاختبار فلن يتغيّر شيء.</string>
+    <string name="jump_take" tools:ignore="PluralsCandidate">خذ اختبار المستوى %1$d</string>
+    <string name="jump_stay">ابقَ في مستواي</string>
+    <string name="talk_mic_off_body">لتجيب بصوتك، افتح الإعدادات، ثم الأذونات، ثم الميكروفون، واختر «السماح أثناء استخدام التطبيق فقط». ويمكنك أيضًا متابعة الكتابة.</string>
+    <string name="talks_for_you">محادثات لك</string>
+    <string name="why_title">لماذا تتعلّم؟</string>
+    <string name="why_body">سنقترح عليك محادثات تناسبك. يمكنك تغيير ذلك في أي وقت.</string>
+    <string name="why_travel">✈️ السفر</string>
+    <string name="why_living">🏡 العيش في الخارج</string>
+    <string name="why_work">💼 العمل</string>
+    <string name="why_people">❤️ العائلة والأصدقاء</string>
+    <string name="why_studies">🎓 الدراسة</string>
+    <string name="why_fun">🎈 للمتعة فقط</string>
 </resources>

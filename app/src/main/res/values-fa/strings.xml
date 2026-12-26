@@ -196,7 +196,6 @@
     <string name="level_test">آزمون سطح</string>
     <string name="level_test_passed">قبول شدید. هر وقت خواستید برای تمرین دوباره بدهید.</string>
     <string name="level_test_available">%1$d%% برای قبولی. همه چیز این سطح را با هم دارد.</string>
-    <string name="level_test_locked">برای آزمون، همه درس‌های این سطح را تمام کنید.</string>
     <string name="level_test_retake">آزمون دوباره</string>
     <string name="level_conversations">گفت‌وگوهای واقعی</string>
     <string name="level_vocab">واژه‌های این سطح</string>
@@ -540,7 +539,7 @@
     <string name="scenario_scripted">از پیش نوشته‌شده (آفلاین)</string>
     <string name="scenario_ai">شخصیت هوش مصنوعی</string>
     <string name="scenario_ai_body">یک هوش مصنوعی نقش شخصیت را بازی می‌کند و به هر چیزی که بگویید واکنش نشان می‌دهد. هوش مصنوعی ممکن است اشتباه کند؛ هدف‌های شما با پاسخ‌های بررسی‌شده سنجیده می‌شوند. ورود و سرور لازم است.</string>
-    <string name="scenario_scripted_body">گفت‌وگویی نوشته‌شده با چند مسیر ممکن. پاسخ‌ها را بنویسید یا لمس کنید؛ آفلاین کار می‌کند.</string>
+    <string name="scenario_scripted_body">گفت‌وگویی نوشته‌شده با چند مسیر ممکن. پاسخ‌ها را بگویید، بنویسید یا لمس کنید؛ آفلاین کار می‌کند.</string>
     <string name="scenario_start">شروع گفت‌وگو</string>
     <string name="scenario_hide_translation">پنهان کردن ترجمه</string>
     <string name="scenario_translate">ترجمه</string>
@@ -793,4 +792,22 @@
     <string name="call_subtitles_hide">پنهان کردن زیرنویس</string>
     <string name="call_subtitles_show">نمایش زیرنویس</string>
     <string name="call_end">پایان تماس</string>
+    <string name="level_test_skip">می‌توانید همین حالا هم، بدون درس‌ها، آن را بدهید و جلو بروید.</string>
+    <string name="path_skip_ahead">جلو رفتن</string>
+    <string name="level_jump_title">این‌ها را از قبل بلدید؟</string>
+    <string name="level_jump_body" tools:ignore="PluralsCandidate">برای شروع از اینجا در آزمون سطح %1$d قبول شوید. اگر قبول نشوید، چیزی عوض نمی‌شود.</string>
+    <string name="jump_title">کارتان عالی است! 🎉</string>
+    <string name="jump_body" tools:ignore="PluralsCandidate">فکر می‌کنیم برای سطح %1$d آماده‌اید: %2$s. می‌خواهید امتحان کنید؟ اگر در آزمون قبول نشوید، چیزی عوض نمی‌شود.</string>
+    <string name="jump_take" tools:ignore="PluralsCandidate">آزمون سطح %1$d را بدهید</string>
+    <string name="jump_stay">در سطح خودم می‌مانم</string>
+    <string name="talk_mic_off_body">برای پاسخ دادن با صدا، تنظیمات، سپس مجوزها، سپس میکروفون را باز کنید و «فقط هنگام استفاده از برنامه» را انتخاب کنید. می‌توانید به نوشتن هم ادامه دهید.</string>
+    <string name="talks_for_you">گفت‌وگوهایی برای شما</string>
+    <string name="why_title">چرا یاد می‌گیرید؟</string>
+    <string name="why_body">گفت‌وگوهای مناسب شما را پیشنهاد می‌کنیم. هر وقت خواستید می‌توانید آن را عوض کنید.</string>
+    <string name="why_travel">✈️ سفر</string>
+    <string name="why_living">🏡 زندگی در خارج</string>
+    <string name="why_work">💼 کار</string>
+    <string name="why_people">❤️ خانواده و دوستان</string>
+    <string name="why_studies">🎓 تحصیل</string>
+    <string name="why_fun">🎈 فقط برای تفریح</string>
 </resources>

@@ -174,8 +174,8 @@ class ProgressRepo(
     } ?: GoalPlan()
     fun saveGoalPlan(g: GoalPlan) = setPref("goal_time", JSONObject().put("min", g.minutes).put("next", g.next).put("from", g.nextFrom?.toString() ?: ""))
 
-    /** Accuracy of each first lesson completion, oldest first. Completions saved before this was recorded are not counted. */
-    fun firstCompletions(): List<Int> = store.all("xp").filter { it.key.startsWith("lesson|") && it.data.has("acc") }
+    /** Accuracy of each first lesson completion ([courseId]: of one course), oldest first. Completions saved before this was recorded are not counted. */
+    fun firstCompletions(courseId: String? = null): List<Int> = store.all("xp").filter { it.key.startsWith(if (courseId == null) "lesson|" else "lesson|$courseId|") && it.data.has("acc") }
         .sortedBy { it.ts }.map { it.data.optInt("acc") }
 
     fun recordMistake(courseId: String, itemId: String, skill: String) {
@@ -240,6 +240,10 @@ class ProgressRepo(
             .mapNotNull { it.key.substringAfter('|').toIntOrNull() }.toSet(),
         startLevel = enrollments().firstOrNull { it.courseId == courseId }?.startLevel ?: 1,
     )
+
+    /** Best accuracy of each passed level test. */
+    fun testBests(courseId: String): Map<Int, Int> = store.all("level_test").filter { it.key.startsWith("$courseId|") && it.data.optBoolean("passed") }
+        .mapNotNull { r -> r.key.substringAfter('|').toIntOrNull()?.let { it to r.data.optInt("best") } }.toMap()
 
     fun lessonBests(courseId: String): Map<String, Int> = store.all("lesson", includeDeleted = true)
         .filter { it.key.startsWith("$courseId|") }.associate { it.key.substringAfter('|') to it.data.optInt("best") }

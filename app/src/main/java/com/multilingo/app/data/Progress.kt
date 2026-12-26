@@ -44,6 +44,8 @@ data class UserProfile(
     val settings: Settings = Settings(),
     /** Native / interface / translation / pronunciation languages (independent roles). */
     val languages: LanguagePrefs = LanguagePrefs(),
+    /** Why they learn ([com.multilingo.app.domain.Reason] id); blank until answered. */
+    val why: String = "",
 ) {
     fun progressFor(courseId: String) = courses[courseId] ?: CourseProgress()
     fun xpOn(day: LocalDate) = xpByDay[day] ?: 0

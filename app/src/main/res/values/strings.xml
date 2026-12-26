@@ -214,7 +214,6 @@
     <string name="level_test">Level test</string>
     <string name="level_test_passed">Passed. You can retake it any time for practice.</string>
     <string name="level_test_available">%1$d%% to pass. It mixes everything from this level.</string>
-    <string name="level_test_locked">Finish all lessons of this level to take the test.</string>
     <string name="level_test_retake">Retake test</string>
     <string name="level_conversations">Real-life conversations</string>
     <string name="level_vocab">Vocabulary in this level</string>
@@ -572,7 +571,7 @@
     <string name="scenario_scripted">Scripted (offline)</string>
     <string name="scenario_ai">AI character</string>
     <string name="scenario_ai_body">An AI plays the character and can react to anything you say. AI can make mistakes; your goals are checked against reviewed answers. Needs sign-in and the server.</string>
-    <string name="scenario_scripted_body">A written conversation with several possible paths. Type or tap your answers; it works offline.</string>
+    <string name="scenario_scripted_body">A written conversation with several possible paths. Speak, type or tap your answers; it works offline.</string>
     <string name="scenario_start">Start conversation</string>
     <string name="scenario_hide_translation">Hide translation</string>
     <string name="scenario_translate">Translate</string>
@@ -840,4 +839,22 @@
     <string name="call_subtitles_hide">Hide subtitles</string>
     <string name="call_subtitles_show">Show subtitles</string>
     <string name="call_end">End call</string>
+    <string name="level_test_skip">You can also take it now, without the lessons, to skip ahead.</string>
+    <string name="path_skip_ahead">Skip ahead</string>
+    <string name="level_jump_title">Do you know this already?</string>
+    <string name="level_jump_body" tools:ignore="PluralsCandidate">Pass the level %1$d test to start here. If you don\'t pass, nothing changes.</string>
+    <string name="jump_title">You\'re doing great! 🎉</string>
+    <string name="jump_body" tools:ignore="PluralsCandidate">We think you\'re ready for level %1$d: %2$s. Want to try? If you don\'t pass the test, nothing changes.</string>
+    <string name="jump_take" tools:ignore="PluralsCandidate">Take the level %1$d test</string>
+    <string name="jump_stay">Stay at my level</string>
+    <string name="talk_mic_off_body">To speak your answers, open Settings, then Permissions, then Microphone, and choose “Allow only while using the app”. You can also keep typing.</string>
+    <string name="talks_for_you">Conversations for you</string>
+    <string name="why_title">Why are you learning?</string>
+    <string name="why_body">We\'ll suggest conversations that fit. You can change this any time.</string>
+    <string name="why_travel">✈️ Travel</string>
+    <string name="why_living">🏡 Living abroad</string>
+    <string name="why_work">💼 Work</string>
+    <string name="why_people">❤️ Family and friends</string>
+    <string name="why_studies">🎓 Studies</string>
+    <string name="why_fun">🎈 Just for fun</string>
 </resources>
