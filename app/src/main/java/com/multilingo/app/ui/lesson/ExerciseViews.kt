@@ -772,7 +772,7 @@ internal fun problemText(p: SpeechProblem) = when (p) {
 
 /** Why speaking can't happen yet, and what to do: a title, one or two sentences, then the actions. */
 @Composable
-private fun SpeakNote(title: String, body: String, actions: @Composable () -> Unit) = SoftCard(gap = Spacing.s) {
+internal fun SpeakNote(title: String, body: String, actions: @Composable () -> Unit) = SoftCard(gap = Spacing.s) {
     Text(title, style = SoftType.strong, color = LocalSoft.current.text)
     Text(body, style = SoftType.body, color = LocalSoft.current.text)
     actions()

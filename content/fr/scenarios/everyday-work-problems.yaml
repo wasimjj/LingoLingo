@@ -310,7 +310,7 @@
           objective: conflict
           next: t2
           accept: ["Mardi matin, je ne peux pas, j'ai une réunion.", "Désolé, mardi matin je suis pris.", "Désolée, mardi matin je suis prise.", "Non, mardi matin ce n'est pas possible."]
-          keywords: [[peux pas, pris, prise, possible, reunion]]
+          keywords: [[peux pas, non, pas libre, pris, prise, possible, reunion]]
         - id: free
           objective: propose
           next: t3

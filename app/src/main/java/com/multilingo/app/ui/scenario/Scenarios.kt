@@ -331,11 +331,13 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
                 SoftButton(stringResource(R.string.action_done), onBack, Modifier.fillMaxWidth())
             } else {
                 (hint ?: if (!ai && s.shouldOfferHint) stringResource(R.string.scenario_offer_hint) else null)?.let { GuideNote(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, stringResource(R.string.scenario_hint)) { Buddy(Modifier.size(40.dp), BuddyMood.CURIOUS) } }
-                if (!ai && (sc.cefr.startsWith("Pre") || sc.cefr.startsWith("A1"))) FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    s.suggestions().forEach { sug -> AssistChip(onClick = { input = sug }, label = { Text(sug, style = SoftType.small, color = c.text) }) }
+                if (!ai) FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    if (sc.cefr.startsWith("Pre") || sc.cefr.startsWith("A1")) s.suggestions().forEach { sug -> AssistChip(onClick = { input = sug }, label = { Text(sug, style = SoftType.small, color = c.text) }) }
+                    QuietButton(stringResource(R.string.scenario_hint), { hint = vm.scenarioHint() })
                 }
-                ChatInput(input, { input = it }, stringResource(R.string.scenario_answer_in, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), a.target, 300, !vm.aiBusy, send) {
-                    if (!ai) QuietButton(stringResource(R.string.scenario_hint), { hint = vm.scenarioHint() })
+                SpokenAnswer(vm, { input = it.take(300) }, enabled = !vm.aiBusy) { mic, listening ->
+                    ChatInput(input, { input = it }, listening ?: stringResource(R.string.scenario_answer_in, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), a.target, 300,
+                        !vm.aiBusy && listening == null, send, writable = listening == null, mic = mic)
                 }
                 if (ai) QuietButton(stringResource(R.string.scenario_finish), { vm.finishAiScenario(); onBack() }, Modifier.fillMaxWidth())
             }

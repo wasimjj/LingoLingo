@@ -54,6 +54,13 @@ class ScenarioTest {
         }
     }
 
+    @Test fun notFreeIsNotFree() {
+        val stage2 = PackParser.parse(File("../content-packs/build/fr-en-s02.json").readText())
+        val turn = stage2.scenarios.getValue("fr.sc.schedule-meeting").turns.getValue("t1")
+        for (said in listOf("Non mardi matin je ne suis pas libre", "Je ne suis pas libre", "Non, désolé")) assertEquals(said, "busy", ScenarioMatcher.match(turn, said).reply?.id)
+        assertEquals("free", ScenarioMatcher.match(turn, "oui je suis libre mardi").reply?.id)
+    }
+
     @Test fun aJobIsNotAName() {
         for (id in listOf("fr.sc.first-class", "fr.sc.meet-neighbour")) {
             val turn = pack.scenarios.getValue(id).turns.values.first { t -> t.replies.any { it.objective == "name" } }

@@ -60,9 +60,9 @@ fun KeepNewestInView(list: LazyListState) = LaunchedEffect(list) {
     }
 }
 
-/** Where the learner writes, in [language] (a hint for the keyboard). Nothing is sent, and nothing is lost, while [enabled] is false. */
+/** Where the learner writes, in [language] (a hint for the keyboard). With a [mic], Send appears once there is something to send. Nothing is sent, and nothing is lost, while [enabled] is false. */
 @Composable
-fun ChatInput(text: String, onText: (String) -> Unit, hint: String, language: String, max: Int, enabled: Boolean, onSend: () -> Unit, writable: Boolean = true, between: @Composable () -> Unit = {}) {
+fun ChatInput(text: String, onText: (String) -> Unit, hint: String, language: String, max: Int, enabled: Boolean, onSend: () -> Unit, writable: Boolean = true, mic: (@Composable () -> Unit)? = null) {
     val c = LocalSoft.current
     val ready = enabled && text.isNotBlank()
     SoftRow(gap = Spacing.s) {
@@ -72,8 +72,8 @@ fun ChatInput(text: String, onText: (String) -> Unit, hint: String, language: St
                 textStyle = SoftType.body.copy(color = c.text), cursorBrush = SolidColor(c.accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send, hintLocales = LocaleList(language)), keyboardActions = KeyboardActions(onSend = { if (ready) onSend() }))
         }
-        between()
-        SoftIconButton(rememberVectorPainter(Icons.AutoMirrored.Filled.Send), stringResource(R.string.action_send), onSend, size = 52.dp, filled = ready, enabled = ready)
+        mic?.invoke()
+        if (mic == null || ready) SoftIconButton(rememberVectorPainter(Icons.AutoMirrored.Filled.Send), stringResource(R.string.action_send), onSend, size = 52.dp, filled = ready, enabled = ready)
     }
 }
 

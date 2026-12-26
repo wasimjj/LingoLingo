@@ -62,7 +62,7 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
-    testOptions { unitTests.isReturnDefaultValues = true }
+    testOptions { unitTests { isReturnDefaultValues = true; all { it.maxParallelForks = 4 } } }
 }
 
 // Bundles compiled content packs (tools/content/compile.py) so every lesson works offline.
