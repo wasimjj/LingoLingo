@@ -862,4 +862,7 @@
     <string name="usage_yes">Yes, share statistics</string>
     <string name="usage_no">No, don\'t share</string>
     <string name="usage_switch">Share usage statistics</string>
+    <string name="update_title">Update Speako to continue</string>
+    <string name="update_body">A new version is ready. Your progress is kept.</string>
+    <string name="update_action">Update now</string>
 </resources>

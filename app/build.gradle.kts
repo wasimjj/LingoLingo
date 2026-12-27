@@ -137,6 +137,8 @@ dependencies {
     // Usage statistics, off until the learner says yes. Free plan.
     implementation(platform("com.google.firebase:firebase-bom:34.13.0"))
     implementation("com.google.firebase:firebase-analytics")
+    // Forced updates: asks Google Play for a newer version. Free, no server.
+    implementation("com.google.android.play:app-update:2.1.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")

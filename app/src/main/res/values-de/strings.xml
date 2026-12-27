@@ -815,4 +815,7 @@
     <string name="usage_yes">Ja, Statistiken teilen</string>
     <string name="usage_no">Nein, nicht teilen</string>
     <string name="usage_switch">Nutzungsstatistiken teilen</string>
+    <string name="update_title">Aktualisiere Speako, um weiterzumachen</string>
+    <string name="update_body">Eine neue Version ist da. Dein Fortschritt bleibt erhalten.</string>
+    <string name="update_action">Jetzt aktualisieren</string>
 </resources>

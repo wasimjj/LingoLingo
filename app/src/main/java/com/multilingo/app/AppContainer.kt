@@ -5,6 +5,7 @@ import com.multilingo.app.data.Analytics
 import com.multilingo.app.data.PackRepository
 import com.multilingo.app.data.PrefsTokenStore
 import com.multilingo.app.data.ProfileStore
+import com.multilingo.app.data.Updates
 import com.multilingo.app.data.records.CachedRecordStore
 import com.multilingo.app.data.records.ProgressRepo
 import com.multilingo.app.data.records.RecordSync
@@ -21,6 +22,7 @@ class AppContainer(app: Application) {
     val tokens = PrefsTokenStore(app)
     val api = ApiClient(BuildConfig.API_BASE_URL, tokens)
     val analytics = Analytics(app)
+    val updates = Updates(app)
     val recordSync = RecordSync(api, records)
 }
 

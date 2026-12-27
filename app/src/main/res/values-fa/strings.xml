@@ -815,4 +815,7 @@
     <string name="usage_yes">بله، آمار را بفرست</string>
     <string name="usage_no">نه، نفرست</string>
     <string name="usage_switch">ارسال آمار استفاده</string>
+    <string name="update_title">برای ادامه، Speako را به‌روز کنید</string>
+    <string name="update_body">نسخهٔ تازه آماده است. پیشرفت شما حفظ می‌شود.</string>
+    <string name="update_action">به‌روزرسانی</string>
 </resources>

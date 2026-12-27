@@ -935,4 +935,7 @@
     <string name="usage_yes">نعم، شارك الإحصاءات</string>
     <string name="usage_no">لا، لا تشارك</string>
     <string name="usage_switch">مشاركة إحصاءات الاستخدام</string>
+    <string name="update_title">حدّث Speako للمتابعة</string>
+    <string name="update_body">يتوفر إصدار جديد. سيبقى تقدمك محفوظًا.</string>
+    <string name="update_action">التحديث الآن</string>
 </resources>

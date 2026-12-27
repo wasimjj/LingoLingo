@@ -845,4 +845,7 @@
     <string name="usage_yes">Oui, partager les statistiques</string>
     <string name="usage_no">Non, ne pas partager</string>
     <string name="usage_switch">Partager les statistiques d\'utilisation</string>
+    <string name="update_title">Mettez Speako à jour pour continuer</string>
+    <string name="update_body">Une nouvelle version est prête. Votre progression est conservée.</string>
+    <string name="update_action">Mettre à jour</string>
 </resources>

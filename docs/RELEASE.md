@@ -71,6 +71,12 @@ upload.
 3. Events: `session_done`, `lesson_completed`, `session_quit`, `level_test_passed`, `level_test_failed`, `missed_again`
    (an item missed twice or more since it was last mastered). Built in `ui/Usage.kt`.
 
+### Forced updates
+Every release on Google Play is a forced one: when Play has a newer `versionCode`, the app shows "Update Speako to continue" and
+nothing else until it is installed (`data/Updates.kt`). It asks at the start and after 30 minutes away. Offline, or when the app was
+not installed from Play, it opens as usual. Versions released before this was added can't be forced. Test the real update with two
+versions on the internal testing track; in a debug build an empty file `files/qa_update` pretends there is one.
+
 ### Children
 Child profiles exist. If the store listing targets children under 13, the app falls under Google Play's Families
 policy, which brings stricter rules (for example, an AI chat may need extra safeguards). The simplest start is

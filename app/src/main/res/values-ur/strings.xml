@@ -837,4 +837,7 @@
     <string name="usage_yes">ہاں، اعداد و شمار شیئر کریں</string>
     <string name="usage_no">نہیں، شیئر نہ کریں</string>
     <string name="usage_switch">استعمال کے اعداد و شمار شیئر کریں</string>
+    <string name="update_title">جاری رکھنے کے لیے Speako کو اپ ڈیٹ کریں</string>
+    <string name="update_body">نیا ورژن تیار ہے۔ آپ کی پیش رفت محفوظ رہے گی۔</string>
+    <string name="update_action">ابھی اپ ڈیٹ کریں</string>
 </resources>
