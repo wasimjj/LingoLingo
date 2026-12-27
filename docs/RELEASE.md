@@ -59,6 +59,9 @@ then fetches the other released levels' recordings by itself (asset pack `voices
 voice reads those lines. Recordings of unreleased levels are left out. `tools/voice/split.py` divides them during the build.
 
 - Only a bundle contains the pack. An APK of the store app (`assembleRelease` without `-PqaApp`) has the first level's recordings only.
+- Local testing with bundletool simulates the delivery and skips the unpacking: 1.1.0 passed there, yet on a phone the recordings were
+  downloaded and never unpacked. After each upload, install from Play and start the app twice: the second start must not log
+  `startDownload([voices])` (`adb logcat | grep PlayCore`).
 - The library adds the permission `FOREGROUND_SERVICE_DATA_SYNC`. Play Console may ask about it (App content, foreground services): it is
   Google's own Play Asset Delivery library, which unpacks the downloaded recordings.
 
