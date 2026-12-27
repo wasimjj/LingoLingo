@@ -77,3 +77,4 @@ keystore.properties
 
 # Firebase project file: the repository is public. Copy it into app/ by hand (docs/RELEASE.md).
 app/google-services.json
+deploy/.firebase/

@@ -7,7 +7,7 @@ See [deploy/README.md](../deploy/README.md). `deploy/deploy.sh <ip>` prints the 
 `https://<ip-with-dashes>.sslip.io`.
 - Privacy policy: `https://<ip-with-dashes>.sslip.io/privacy`, served from
   [deploy/site/privacy.html](../deploy/site/privacy.html).
-- Until there is a server, the same page is on Firebase Hosting (free): `cd deploy && firebase deploy --only hosting` puts it at
+- Until there is a server, the same page is on Firebase Hosting (free, online since 2026-12-27): `cd deploy && firebase deploy --only hosting` puts it at
   `https://speako-380b5.web.app/privacy`.
 - **Owner:** read the policy and replace `[CONTACT EMAIL]` with a support address (a new Gmail address is fine). Then
   redeploy.
