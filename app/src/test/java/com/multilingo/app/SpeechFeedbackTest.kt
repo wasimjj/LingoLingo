@@ -39,6 +39,11 @@ class SpeechFeedbackTest {
         assertEquals(listOf(true, true, false, false), m.map { it.heard })
     }
 
+    @Test fun oneWordHeardOnAnyTryIsEnoughEvenIfTheLastTryWasSilent() {
+        assertEquals(true, SpeechFeedback.anyHeard("C'est la série que je regarde.", listOf("la", "euh", "")))
+        assertEquals(false, SpeechFeedback.anyHeard("C'est la série que je regarde.", listOf("bonjour", "", "")))
+    }
+
     @Test fun nothingHeardMarksEverything() = assertEquals(listOf("Merci", "beaucoup"), missed("Merci beaucoup.", ""))
 
     @Test fun aWrongAttemptShowsTheSentenceAskedNotAVariant() {

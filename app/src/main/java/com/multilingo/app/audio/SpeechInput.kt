@@ -53,6 +53,8 @@ class SpeechInput(private val context: Context) {
         .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, SILENCE_MS)
 
     fun check(locale: String, done: (SpeechSupport) -> Unit) {
+        // QA: scripted speech needs no recognizer, so the speaking screen also works on an emulator.
+        if (BuildConfig.DEBUG && java.io.File(context.filesDir, "qa_speech").exists()) return done(SpeechSupport.READY)
         if (Build.VERSION.SDK_INT < 33 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) return done(SpeechSupport.DIALOG)
         check33(locale, done)
     }
