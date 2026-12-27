@@ -7,6 +7,8 @@ See [deploy/README.md](../deploy/README.md). `deploy/deploy.sh <ip>` prints the 
 `https://<ip-with-dashes>.sslip.io`.
 - Privacy policy: `https://<ip-with-dashes>.sslip.io/privacy`, served from
   [deploy/site/privacy.html](../deploy/site/privacy.html).
+- Until there is a server, the same page is on Firebase Hosting (free): `cd deploy && firebase deploy --only hosting` puts it at
+  `https://speako-380b5.web.app/privacy`.
 - **Owner:** read the policy and replace `[CONTACT EMAIL]` with a support address (a new Gmail address is fine). Then
   redeploy.
 
@@ -79,6 +81,8 @@ versions on the internal testing track; in a debug build an empty file `files/qa
 
 ### Google sign-in
 Off until a client ID exists. It needs the server: the store build without one has no accounts.
+Made on 2026-12-27, in test mode (only listed test users): web client `111109870707-8r5hpkfd1jm6c8jr3rv17trvoq34ceub.apps.googleusercontent.com`
+and an Android client for the QA app with the debug key. Missing: the Android client for the store app, and publishing the consent screen.
 1. Google Cloud (the Firebase project): set up the OAuth consent screen, then make a **web** client and one **Android** client per
    package and signing key (SHA-1). The store app needs the SHA-1 of Google Play's own signing key (Play Console → App integrity).
 2. Put the web client's ID in `GOOGLE_CLIENT_ID` (server `.env`) and build the app with `-PgoogleClientId=<same ID>`.
