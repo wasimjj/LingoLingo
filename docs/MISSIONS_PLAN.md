@@ -1,6 +1,6 @@
 # Story missions: plan and first story (proposal, 2026-12-27)
 
-Status: **waiting for the owner's approval.** Nothing is built. All French below is an AI draft and needs a native check.
+Status: **scene 1 approved as a sample (2026-12-27)** and built for the test app only, from Level 5 (`content/fr/scenarios/story-who-is-m.yaml`). Scenes 2–4 wait until the owner has played it. The store app leaves the scene out until its `review` says reviewed. All French below is an AI draft and needs a native check.
 
 A mission is a short story played through several conversations. The learner finishes it to find out what happens, not for XP.
 

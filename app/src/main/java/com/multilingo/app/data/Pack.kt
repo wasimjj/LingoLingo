@@ -150,6 +150,8 @@ data class ScenarioPack(
     val description: String?,
     val context: String?,
     val reviewNote: String?,
+    /** A scene of a story mission: its goals and lines are not shown beforehand, and it is only played as written. */
+    val story: Boolean,
     val characters: List<ScenarioCharacter>,
     val objectives: List<ScenarioObjective>,
     val retry: List<String>,
@@ -300,7 +302,7 @@ object PackParser {
     private fun scenario(id: String, s: JSONObject) = ScenarioPack(
         id = id, category = s.optString("category"), cefr = s.optString("cefr"), unlockLevel = s.optInt("unlock_level", 1),
         setting = s.str("setting"), vocab = s.optJSONArray("vocab").strings(), grammar = s.optJSONArray("grammar").strings(),
-        title = s.str("title") ?: id, description = s.str("description"), context = s.str("context"), reviewNote = s.str("review_note"),
+        title = s.str("title") ?: id, description = s.str("description"), context = s.str("context"), reviewNote = s.str("review_note"), story = s.optBoolean("story"),
         characters = s.optJSONArray("characters")?.objects().orEmpty().map { ScenarioCharacter(it.getString("id"), it.str("voice"), it.str("name")) },
         objectives = s.optJSONArray("objectives")?.objects().orEmpty().map { ScenarioObjective(it.getString("id"), it.str("text")) },
         retry = s.optJSONArray("retry").strings(),

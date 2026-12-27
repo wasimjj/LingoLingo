@@ -15,6 +15,8 @@ Source shape (content/<course>/scenarios/*.yaml):
       vocab: [fr.v.le-cafe]          # review vocabulary (vocab ids)
       grammar: [fr.g.je-voudrais]    # optional grammar ids
       objectives: [greet, order]     # ids; text in the overlay
+      story: true                    # optional: a scene of a story mission; nothing may give its twist away beforehand
+      review: draft_ai               # story scenes only: not in the store app until reviewed or published
       retry: ["Pardon ?"]            # optional: what characters say when they don't understand
       start: t1
       turns:
@@ -171,7 +173,7 @@ def scenario_out(course, sid: str, sc: dict, t) -> dict:
                        for c in sc["characters"]],
         "objectives": [{"id": o, "text": (t(sid, "objectives", {}) or {}).get(o)} for o in sc["objectives"]],
         "retry": sc.get("retry") or course.meta.get("scenario_retry", []),
-        "start": sc["start"],
+        "start": sc["start"], **({"story": True} if sc.get("story") else {}),
         "turns": [{
             "id": tu["id"], "by": tu["by"], "say": tu["say"], "tr": ov_turns.get(tu["id"]), "hint": hints.get(tu["id"]),
             "end": bool(tu.get("end")),

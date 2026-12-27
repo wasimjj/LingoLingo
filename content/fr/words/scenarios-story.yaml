@@ -1,0 +1,9 @@
+# Words of the story missions (scenarios/story-*.yaml) that no lesson teaches. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.boulanger", text: "boulanger", ipa: "bu.lɑ̃.ʒe", review: "draft_ai"}
+- {id: "fr.w.bravo", text: "bravo", ipa: "bʁa.vo", review: "draft_ai"}
+- {id: "fr.w.demandez", text: "demandez", ipa: "də.mɑ̃.de", of: "demander", review: "draft_ai"}
+- {id: "fr.w.dites", text: "dites", ipa: "dit", of: "dire", review: "draft_ai"}
+- {id: "fr.w.impossible", text: "impossible", ipa: "ɛ̃.pɔ.sibl", review: "draft_ai"}
+- {id: "fr.w.lune", text: "lune", ipa: "lyn", review: "draft_ai"}
+- {id: "fr.w.sourit", text: "sourit", ipa: "su.ʁi", of: "sourire", review: "draft_ai"}
+- {id: "fr.w.tablier", text: "tablier", ipa: "ta.bli.je", review: "draft_ai"}

@@ -200,6 +200,19 @@ def test_scenarios_validate_and_pack(content, tmp_path):
     assert pack["levels"][0]["scenarios"] == ["fr.sc.t"]  # attached to its unlock level automatically
 
 
+def test_unapproved_story_scenes_stay_out_of_the_store_app(content, tmp_path):
+    d = make_course(content, "fr", "fr", ["en"], {"en": {**full_overlay("fr", "en"), **_scenario_overlay()}})
+
+    def shipped(name, review, **how):
+        dump(d / "scenarios" / "s.yaml", [_scenario(story=True, review=review)])
+        cc.compile_all(content, tmp_path / name, cc.Report(), **how)
+        return json.loads((tmp_path / name / "fr-en-s01.json").read_text(encoding="utf-8"))["scenarios"]
+    assert shipped("debug", "draft_ai")["fr.sc.t"]["story"] is True
+    assert "fr.sc.t" in shipped("qa", "draft_ai", release=True, all_levels=True)
+    assert shipped("store", "draft_ai", release=True) == {}
+    assert "fr.sc.t" in shipped("approved", "reviewed", release=True)
+
+
 def test_scenario_structure_errors(content):
     bad = _scenario(objectives=["order", "pay"], turns=[
         {"id": "t1", "by": "ghost", "say": "?", "replies": [

@@ -46,7 +46,7 @@ class CastRolesTest {
     @Test fun everyConversationHasItsApprovedFace() {
         val (episodes, convs) = roles.entries.partition { ".nw." in it.first }
         assertEquals(scenarios.keys, convs.map { it.first }.toSet())
-        assertEquals(40, convs.size) // 30 approved + 6 drafted for Levels 15-20 + 4 for Levels 21-30
+        assertEquals(41, convs.size) // 30 approved + 6 drafted for Levels 15-20 + 4 for Levels 21-30 + 1 story scene (sample)
         // Newsroom casts (drafts): every episode has its anchor and reporter; guests are checked by the content compiler.
         episodes.groupBy { it.first }.values.forEach { e -> assertTrue(e.map { it.second }.containsAll(listOf("anchor", "reporter"))) }
         assertTrue(convs.none { it.third == "lucas" })

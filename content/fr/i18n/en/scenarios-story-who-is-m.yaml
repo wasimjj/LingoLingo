@@ -1,0 +1,47 @@
+fr.sc.who-is-m-1:
+  title: "Who is M.? Part 1"
+  description: You land in Paris, where you know nobody. Somebody is expecting you.
+  context: "You've just arrived in Paris. You don't know anyone here. Your phone lights up: \"Table pour deux, 19 h, Café de la Lune. Ne soyez pas en retard ! M.\" (Table for two, 7 p.m. Don't be late! M.) Then the battery dies. It's 4:10 p.m. and you're hungry. You walk into a bakery."
+  characters: {baker: "Madame Roux, the baker"}
+  objectives: {explain: "Clear up the misunderstanding", theo: "Help her find Théo", order: "Get something to eat", message: "Tell her about the message", directions: "Find out where the café is", decide: "Decide: will you go?"}
+  turns:
+    t1: "Finally! You're late! Here's your apron."
+    t2: "The bread is there, the croissants are there. And you're Théo, right?"
+    t2b: "Very good, Théo! Now, an easy question: how much is a croissant?"
+    t2c: "What? No! Théo knows the prices. You're not Théo!"
+    t3: "You're not Théo? But then, where is Théo? And him, behind you, who's that?"
+    t3b: "Me neither! He waits, he smiles, he says nothing. Ask him his name!"
+    t4: "It's him! Ten minutes behind you, and he doesn't say a word! Right. And you, what would you like?"
+    t4b: "Nothing? In Paris? Impossible! Here's a croissant, it's free. But… is there a problem?"
+    t5: "Here you go, it's free! You talk, and I love that! But… is there a problem?"
+    t5b: "The Café de la Lune? Very good café! Who are you meeting?"
+    t5c: "Oh no! You're looking at your phone, and it's completely black. Who's writing to you?"
+    t6: "M.? I know Marc, Marie and Michel. Michel is my husband. It's not him, I hope!"
+    t6b: "Michel? At 7 p.m. he's asleep! A baker starts at three in the morning."
+    t7: "Go straight on, then left. A table for two, in Paris, with M.! Are you going?"
+    end_go: "Well done! And tomorrow you come back here and tell me everything. Théo! The apron is for you!"
+    end_unsure: "Oh no! I want to know! Go, and tomorrow you tell me everything. Théo! The apron is for you!"
+  hints:
+    t1: "Say you don't work here: \"Je ne travaille pas ici.\" Or play along…"
+    t2: "Tell her you're not Théo: \"Non, je ne suis pas Théo.\" Or are you?"
+    t2b: "Give up (\"Je ne sais pas\") or guess a price: \"Deux euros.\""
+    t2c: "Admit it: \"Non, c'est une erreur.\""
+    t3: "Ask the man behind you: \"Vous êtes Théo ?\""
+    t3b: "Ask his name: \"Vous vous appelez comment ?\""
+    t4: "Order something: \"Un croissant, s'il vous plaît.\""
+    t4b: "Tell her about the message: \"J'ai un message de M.\""
+    t5: "Tell her about the message: \"J'ai un message de M.\""
+    t5b: "You don't know who it is: \"Avec M. Mais qui est M. ?\""
+    t5c: "Tell her: \"J'ai un message bizarre.\""
+    t6: "Ask the way: \"Où est le Café de la Lune ?\" Or tease her about Michel."
+    t6b: "Ask the way: \"Où est le Café de la Lune ?\""
+    t7: "Say yes (\"Oui, j'y vais !\") or say it's strange (\"C'est bizarre !\")."
+  review_note: "At seven o'clock, a table for two is waiting for you. Who will be sitting there? Part 2 is still being written."
+fr.w.boulanger: {gloss: ["baker"]}
+fr.w.bravo: {gloss: ["well done"]}
+fr.w.demandez: {gloss: ["ask"]}
+fr.w.dites: {gloss: ["tell", "say"]}
+fr.w.impossible: {gloss: ["impossible"]}
+fr.w.lune: {gloss: ["moon"]}
+fr.w.sourit: {gloss: ["smiles"]}
+fr.w.tablier: {gloss: ["apron"]}

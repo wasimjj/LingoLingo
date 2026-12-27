@@ -71,6 +71,32 @@ class ScenarioTest {
         }
     }
 
+    @Test fun theBakeryStoryUnderstandsPeopleAndEveryPathEnds() {
+        val sc = pack.scenarios.getValue("fr.sc.who-is-m-1")
+        assertTrue(sc.story)
+        for ((turn, said, reply) in listOf(
+            Triple("t1", "euh non madame je suis touriste", "mistake"), Triple("t1", "mais je ne suis pas en retard", "mistake"), Triple("t1", "oh pardon", "play_along"),
+            Triple("t2", "oui oui c'est moi", "be_theo"), Triple("t2b", "je ne sais pas madame", "confess"), Triple("t2b", "trois euros je pense", "guess"),
+            Triple("t3", "je sais pas", "unknown"), Triple("t3", "bonjour, vous êtes théo", "ask_him"), Triple("t4", "bonjour je voudrais deux croissants", "order"),
+            Triple("t5", "oui j'ai un message mais je ne connais pas M", "message"), Triple("t5", "non je cherche le café de la lune", "cafe"), Triple("t5", "non merci", "fine"),
+            Triple("t6", "et où est le café", "where"), Triple("t6", "ah c'est votre mari", "tease"), Triple("t7", "je n'y vais pas", "unsure"), Triple("t7", "oui je vais au café", "go"),
+        )) assertEquals("$turn: $said", reply, ScenarioMatcher.match(sc.turns.getValue(turn), said).reply?.id)
+        // Every way through, played with the first accepted answer: it ends, and nobody is asked the same thing twice.
+        val endings = HashSet<String>()
+        fun walk(answers: List<String>) {
+            val s = ScenarioSession(sc)
+            answers.forEach { s.answer(it) }
+            if (s.isFinished) {
+                endings += s.current.id
+                val said = s.lines.filterIsInstance<ScenarioLine.Character>().map { it.text }
+                assertEquals(said.distinct(), said)
+                assertTrue("$answers", s.score().percent >= 80)
+            } else s.current.replies.forEach { walk(answers + it.accept.first { a -> '*' !in a }) }
+        }
+        walk(emptyList())
+        assertEquals(setOf("end_go", "end_unsure"), endings)
+    }
+
     @Test fun misunderstandingsGetARetryLineAndAHint() {
         val sc = pack.scenarios.getValue("fr.sc.meet-neighbour")
         val s = ScenarioSession(sc)

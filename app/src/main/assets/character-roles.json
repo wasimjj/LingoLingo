@@ -9,6 +9,7 @@
     "fr.sc.restaurant-order": {"waiter": "james"},
     "fr.sc.restaurant-bill": {"waiter": "james"},
     "fr.sc.bakery": {"baker": "sarah"},
+    "fr.sc.who-is-m-1": {"baker": "sarah"},
     "fr.sc.market-fruit": {"seller": "david"},
     "fr.sc.supermarket-help": {"employee": "tina"},
     "fr.sc.clothes-size": {"assistant": "tina"},
