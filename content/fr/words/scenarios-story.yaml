@@ -7,3 +7,70 @@
 - {id: "fr.w.lune", text: "lune", ipa: "lyn", review: "draft_ai"}
 - {id: "fr.w.sourit", text: "sourit", ipa: "su.ʁi", of: "sourire", review: "draft_ai"}
 - {id: "fr.w.tablier", text: "tablier", ipa: "ta.bli.je", review: "draft_ai"}
+- {id: "fr.w.aie", text: "aïe", ipa: "a.j", review: "draft_ai"}
+- {id: "fr.w.chers", text: "chers", ipa: "ʃɛʁ", of: "cher", review: "draft_ai"}
+- {id: "fr.w.euh", text: "euh", ipa: "ø", review: "draft_ai"}
+- {id: "fr.w.surprise", text: "surprise", ipa: "syʁ.pʁiz", review: "draft_ai"}
+- {id: "fr.w.adorable", text: "adorable", ipa: "a.dɔ.ʁabl", review: "draft_ai"}
+- {id: "fr.w.aidez", text: "aidez", ipa: "e.de", of: "aider", review: "draft_ai"}
+- {id: "fr.w.aient", text: "aient", ipa: "ɛ", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.apprenez", text: "apprenez", ipa: "a.pʁə.ne", of: "apprendre", review: "draft_ai"}
+- {id: "fr.w.attendent", text: "attendent", ipa: "a.tɑ̃d", of: "attendre", review: "draft_ai"}
+- {id: "fr.w.auditeurs", text: "auditeurs", ipa: "o.di.tœʁ", of: "l'auditeur", review: "draft_ai"}
+- {id: "fr.w.banc", text: "banc", ipa: "bɑ̃", review: "draft_ai"}
+- {id: "fr.w.blanc", text: "blanc", ipa: "blɑ̃", review: "draft_ai"}
+- {id: "fr.w.celui", text: "celui", ipa: "sə.lɥi", review: "draft_ai"}
+- {id: "fr.w.chaussettes", text: "chaussettes", ipa: "ʃo.sɛt", of: "la chaussette", review: "draft_ai"}
+- {id: "fr.w.comprenez", text: "comprenez", ipa: "kɔ̃.pʁə.ne", of: "comprendre", review: "draft_ai"}
+- {id: "fr.w.connaissent", text: "connaissent", ipa: "kɔ.nɛs", of: "connaître", review: "draft_ai"}
+- {id: "fr.w.connaissez", text: "connaissez", ipa: "kɔ.ne.se", of: "connaître", review: "draft_ai"}
+- {id: "fr.w.demandent", text: "demandent", ipa: "də.mɑ̃d", of: "demander", review: "draft_ai"}
+- {id: "fr.w.direct", text: "direct", ipa: "di.ʁɛkt", review: "draft_ai"}
+- {id: "fr.w.dors", text: "dors", ipa: "dɔʁ", of: "dormir", review: "draft_ai"}
+- {id: "fr.w.detestes", text: "détestes", ipa: "de.tɛst", of: "détester", review: "draft_ai"}
+- {id: "fr.w.entends", text: "entends", ipa: "ɑ̃.tɑ̃", of: "entendre", review: "draft_ai"}
+- {id: "fr.w.entrant", text: "entrant", ipa: "ɑ̃.tʁɑ̃", of: "entrer", review: "draft_ai"}
+- {id: "fr.w.entres", text: "entres", ipa: "ɑ̃tʁ", of: "entrer", review: "draft_ai"}
+- {id: "fr.w.entre-story", text: "entré", ipa: "ɑ̃.tʁe", of: "entrer", review: "draft_ai"}
+- {id: "fr.w.envoyee", text: "envoyée", ipa: "ɑ̃.vwa.je", of: "envoyer", review: "draft_ai"}
+- {id: "fr.w.expliquez", text: "expliquez", ipa: "ɛks.pli.ke", of: "expliquer", review: "draft_ai"}
+- {id: "fr.w.filmee", text: "filmée", ipa: "fil.me", of: "filmer", review: "draft_ai"}
+- {id: "fr.w.horrible", text: "horrible", ipa: "ɔ.ʁibl", review: "draft_ai"}
+- {id: "fr.w.instant", text: "instant", ipa: "ɛ̃s.tɑ̃", review: "draft_ai"}
+- {id: "fr.w.lion", text: "lion", ipa: "ljɔ̃", review: "draft_ai"}
+- {id: "fr.w.lunettes", text: "lunettes", ipa: "ly.nɛt", review: "draft_ai"}
+- {id: "fr.w.manges", text: "mangés", ipa: "mɑ̃.ʒe", of: "manger", review: "draft_ai"}
+- {id: "fr.w.marchant", text: "marchant", ipa: "maʁ.ʃɑ̃", of: "marcher", review: "draft_ai"}
+- {id: "fr.w.orange", text: "orange", ipa: "ɔ.ʁɑ̃ʒ", review: "draft_ai"}
+- {id: "fr.w.oublie-story", text: "oublie", ipa: "u.bli", of: "oublier", review: "draft_ai"}
+- {id: "fr.w.partent", text: "partent", ipa: "paʁt", of: "partir", review: "draft_ai"}
+- {id: "fr.w.perdent", text: "perdent", ipa: "pɛʁd", of: "perdre", review: "draft_ai"}
+- {id: "fr.w.pierre", text: "pierre", ipa: "pjɛʁ", review: "draft_ai"}
+- {id: "fr.w.plantes", text: "plantes", ipa: "plɑ̃t", of: "la plante", review: "draft_ai"}
+- {id: "fr.w.portes", text: "portes", ipa: "pɔʁt", of: "la porte", review: "draft_ai"}
+- {id: "fr.w.prenant", text: "prenant", ipa: "pʁə.nɑ̃", of: "prendre", review: "draft_ai"}
+- {id: "fr.w.promenade", text: "promenade", ipa: "pʁɔm.nad", review: "draft_ai"}
+- {id: "fr.w.pyjama", text: "pyjama", ipa: "pi.ʒa.ma", review: "draft_ai"}
+- {id: "fr.w.raconte-story", text: "raconté", ipa: "ʁa.kɔ̃.te", of: "raconter", review: "draft_ai"}
+- {id: "fr.w.regardes", text: "regardes", ipa: "ʁə.ɡaʁd", of: "regarder", review: "draft_ai"}
+- {id: "fr.w.remarques", text: "remarques", ipa: "ʁə.maʁk", of: "remarquer", review: "draft_ai"}
+- {id: "fr.w.repose", text: "repose", ipa: "ʁə.poz", of: "reposer", review: "draft_ai"}
+- {id: "fr.w.restes-story", text: "restes", ipa: "ʁɛst", of: "rester", review: "draft_ai"}
+- {id: "fr.w.revoila", text: "revoilà", ipa: "ʁə.vwa.la", review: "draft_ai"}
+- {id: "fr.w.rit", text: "rit", ipa: "ʁi", of: "rire", review: "draft_ai"}
+- {id: "fr.w.regle-story", text: "règle", ipa: "ʁɛɡl", review: "draft_ai"}
+- {id: "fr.w.reussissez", text: "réussissez", ipa: "ʁe.y.si.se", of: "réussir", review: "draft_ai"}
+- {id: "fr.w.savez", text: "savez", ipa: "sa.ve", of: "savoir", review: "draft_ai"}
+- {id: "fr.w.sentait", text: "sentait", ipa: "sɑ̃.tɛ", of: "sentir", review: "draft_ai"}
+- {id: "fr.w.timides", text: "timides", ipa: "ti.mid", of: "timide", review: "draft_ai"}
+- {id: "fr.w.toilettes", text: "toilettes", ipa: "twa.lɛt", review: "draft_ai"}
+- {id: "fr.w.tombe-story", text: "tombe", ipa: "tɔ̃b", of: "tomber", review: "draft_ai"}
+- {id: "fr.w.touristes", text: "touristes", ipa: "tu.ʁist", of: "le touriste", review: "draft_ai"}
+- {id: "fr.w.tranquilles", text: "tranquilles", ipa: "tʁɑ̃.kil", of: "tranquille", review: "draft_ai"}
+- {id: "fr.w.vouliez", text: "vouliez", ipa: "vu.lje", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.vrais", text: "vrais", ipa: "vʁɛ", of: "vrai", review: "draft_ai"}
+- {id: "fr.w.verifie", text: "vérifie", ipa: "ve.ʁi.fi", of: "vérifier", review: "draft_ai"}
+- {id: "fr.w.yaourts", text: "yaourts", ipa: "ja.uʁt", of: "le yaourt", review: "draft_ai"}
+- {id: "fr.w.enorme", text: "énorme", ipa: "e.nɔʁm", review: "draft_ai"}
+- {id: "fr.w.etrange", text: "étrange", ipa: "e.tʁɑ̃ʒ", review: "draft_ai"}
+- {id: "fr.w.etudiants", text: "étudiants", ipa: "e.ty.djɑ̃", of: "l'étudiant", review: "draft_ai"}

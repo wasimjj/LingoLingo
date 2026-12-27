@@ -305,9 +305,10 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
                 when (line) {
                     is ScenarioLine.Character -> Said(castOf(line.characterId), names[line.characterId], line.text, if (showTr) line.translation else null, vm) { vm.speakLine(sc.id, line.characterId, line.text) }
                     is ScenarioLine.Learner -> Mine(line.text, when (line.quality) {
+                        // Isolated: French inside an Urdu, Arabic or Persian sentence keeps its own direction, "!" included.
                         MatchQuality.EXACT -> null
-                        MatchQuality.CLOSE -> gradeNoteText(line.note, line.suggestion.orEmpty())
-                        MatchQuality.LOOSE -> stringResource(R.string.scenario_loose, line.suggestion.orEmpty())
+                        MatchQuality.CLOSE -> gradeNoteText(line.note, "\u2068${line.suggestion.orEmpty()}\u2069")
+                        MatchQuality.LOOSE -> stringResource(R.string.scenario_loose, "\u2068${line.suggestion.orEmpty()}\u2069")
                         MatchQuality.NONE -> stringResource(R.string.scenario_none)
                     }, line.quality != MatchQuality.NONE, line.goal?.let(goals::get))
                 }

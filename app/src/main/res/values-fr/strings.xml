@@ -35,8 +35,8 @@
     </plurals>
     <string name="kami_name">Kami</string>
     <string name="tab_home">Accueil</string>
-    <string name="tab_learn">Apprendre</string>
-    <string name="tab_practice">S\'entraîner</string>
+    <string name="tab_learn">Leçons</string>
+    <string name="tab_practice">Pratique</string>
     <string name="tab_tutor">Tuteur</string>
     <string name="tab_me">Moi</string>
     <string name="action_back">Retour</string>

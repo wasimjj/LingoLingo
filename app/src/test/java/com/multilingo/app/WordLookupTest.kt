@@ -14,7 +14,7 @@ class WordLookupTest {
         .map { PackParser.parse(it.readText()) }
     private val look = WordLookup(all.flatMap { it.vocab.values }, all.flatMap { it.words.values })
 
-    private val names = setOf("Ali", "Claire", "David", "Diallo", "Durand", "France", "Hugo", "Inès", "Info", "James", "Kami", "Karim", "Léa", "Lyon", "M", "Marc", "Marie", "Marseille", "Martin", "Michel", "Paris", "Paul", "Sam", "Sarah", "Théo", "Tina", "h")
+    private val names = setOf("Ali", "Claire", "David", "Diallo", "Durand", "France", "Hugo", "Inès", "Info", "James", "Kami", "Karim", "Léa", "Lyon", "M", "Marc", "Marie", "Marseille", "Martin", "Michel", "Napoléon", "Paris", "Paul", "Sam", "Sarah", "Théo", "Tina", "h")
 
     private fun taps(text: String) = look.spans(text).map { text.substring(it.start, it.end) to it.info.text }
 

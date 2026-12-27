@@ -1,0 +1,243 @@
+fr.sc.who-ate-the-cheese:
+  title: Who ate the cheese?
+  description: Somebody empties the fridge at night. Only two people live here.
+  context: "Sunday, 8 a.m. You share a flat with Nico, who loves two things: rules and cheese. Something has been emptying your fridge at night, so yesterday you left your phone filming in the kitchen. You haven't watched the video yet. Nico is standing in front of the open fridge. He turns round and looks at you."
+  characters: {flatmate: "Nico, your flatmate"}
+  objectives: {answer: "Answer Nico", night: "Talk about last night", video: "Show him the video", truth: "Tell him the truth", rule: "Agree on a new rule"}
+  turns:
+    t1: "My cheese has disappeared. Again! That's the third time this week. Did you eat it?"
+    t1b: "Oh yes? So what colour was it? Blue, white or orange?"
+    t1c: "Wrong! It was green, and it smelled very strong. You didn't eat it. Why are you saying that?"
+    t2: "Then who is it? There are only two of us here! And look, everything's clean. Did you do the vacuuming last night?"
+    t2b: "You too? I never hear anything: I sleep like a log!"
+    t3: "A thief who eats my cheese, does the housework and takes out the rubbish? We have to find him! Any ideas?"
+    t3b: "Stay in the kitchen all night? I'm already so tired in the morning, I don't know why. Anything else?"
+    t4: "A video? Show me! Wait… It's three o'clock. The door opens. I know those pyjamas…"
+    t4b: "The neighbour, in my pyjamas and my socks? Tell me the truth!"
+    t5: "It's me? I'm asleep… and I eat, I tidy up, I vacuum? I'm the thief!"
+    t6: "Very funny! And in the morning I wonder why I'm tired. Right, we need a new rule."
+    t6b: "Thank you. And sorry about earlier! Right, we need a new rule."
+    end_lock: "OK, I'll give you the kitchen key. But tonight, if I ask you for it… don't give it to me!"
+    end_deal: "OK! I eat, I tidy up, and everybody's happy. And your yoghurts… I think I ate them too."
+  hints:
+    t1: "Say it wasn't you: \"Non, je ne l'ai pas mangé !\" Or say it was: \"Oui, c'est moi.\""
+    t1b: "Guess a colour, or give up: \"Je ne sais pas.\""
+    t1c: "Explain yourself: \"Je ne veux pas de problème.\""
+    t2: "You were asleep: \"Non, je dormais !\" Or you heard it: \"Non, mais je l'ai entendu.\""
+    t2b: "React: \"C'est bizarre.\""
+    t3: "Your phone was filming: \"J'ai une vidéo sur mon téléphone.\""
+    t3b: "Tell him about your phone: \"Mon téléphone a filmé la cuisine.\""
+    t4: "Tell him who it is: \"C'est toi !\" Or pretend: \"Je ne vois pas bien.\""
+    t4b: "Tell him: \"La vérité ? C'est toi !\""
+    t5: "Joke (\"Tu travailles mieux la nuit !\") or be kind (\"Ce n'est pas grave.\")."
+    t6: "Forbid it (\"Il est interdit d'ouvrir le frigo la nuit.\") or allow it (\"Tu as le droit de manger, mais tu fais le ménage !\")."
+    t6b: "Forbid it (\"Il est interdit d'ouvrir le frigo la nuit.\") or allow it (\"Tu as le droit de manger, mais tu fais le ménage !\")."
+  review_note: "Your flat has never been so clean. This story has another ending: play it again."
+fr.sc.lion-in-town:
+  title: A lion in town
+  description: The whole town has seen the video. You are live on the radio.
+  context: "Since last night, everybody has been sharing the same blurry video: a lion is walking through your quiet little town. This morning a radio journalist runs up to you with her microphone. You know something she doesn't: that lion looks a lot like Napoléon, your neighbour's enormous ginger cat."
+  characters: {journalist: "The radio journalist"}
+  objectives: {witness: "Answer the journalist", source: "Question the video", react: "React to the news", decide: "Decide what she should do"}
+  turns:
+    t1: "Hello! This is Radio Soleil, we're live. According to a witness, a lion has escaped. Have you seen it?"
+    t1b: "A witness at last! Stay at home, dear listeners! And what was it doing, this lion?"
+    t1c: "That's strange, for a lion. You know, the police have closed the school. Is your story really true?"
+    t2: "And yet it seems the whole town has seen it on social media. So the video is fake?"
+    t2b: "A cat? That big? But dogs are afraid of it! Do you know it?"
+    t2c: "Careful, there it is! It's enormous! It's… it's coming towards you. Why does it know you?"
+    t3: "One moment, I'm checking where this video comes from. Apparently it comes from… Radio Soleil. That's us!"
+    t4: "Er… I'd filmed it the day before, from very far away, without my glasses. I'd written: \"Is it a lion?\""
+    end_secret: "Thank you, you're adorable! Nobody will… Hello? What? We're still live?"
+    end_truth: "Dear listeners, the lion's name is Napoléon. He weighs nine kilos and he likes fish. And I… am going to buy some glasses."
+  hints:
+    t1: "Stay calm (\"Non, je n'ai pas vu de lion.\") or make a story of it (\"Oui, il était énorme !\")."
+    t1b: "Say what it was doing: \"Il dormait sur une voiture.\""
+    t1c: "Take it back (\"En fait, c'était un chat.\") or insist (\"Oui, c'est vrai !\")."
+    t2: "Say it's a cat (\"C'est le chat de mon voisin.\") or ask about the source (\"Qui a filmé la vidéo ?\")."
+    t2b: "Tell her his name: \"Oui, il s'appelle Napoléon.\""
+    t2c: "Admit it: \"C'est le chat de mon voisin.\""
+    t3: "Ask who filmed it: \"C'est vous qui l'avez filmée ?\""
+    t4: "Keep it quiet (\"C'est notre secret.\") or not (\"Il faut dire la vérité.\")."
+  review_note: "Napoléon now has forty thousand followers. Play again and give her a different answer."
+fr.sc.leave-the-light-on:
+  title: Leave the light on!
+  description: You want to save energy. Your colleague really doesn't want you to.
+  context: "Friday, 6:30 p.m. The office is empty and you're the last to leave, or so you think. As always, you go round and turn everything off. There's still light under the door of the big meeting room. Your colleague Clara is standing right in front of it. She has never smiled so much."
+  characters: {colleague: "Clara, your colleague"}
+  objectives: {light: "Talk about the light", plants: "React to her explanation", noise: "Ask about the noise", cups: "React to the glasses", decide: "Decide what to do"}
+  turns:
+    t1: "Ah! You're still here? Er… you mustn't go into this room!"
+    t1b: "No, don't go! Well… yes, but not right now. You have to stay another five minutes."
+    t1c: "Why? Because… the lift is having a rest. Everything's fine! You haven't noticed anything, I hope?"
+    t2: "The light? It's for the plants! They need to have light on Friday evenings."
+    t2b: "No! They're very shy. It's better to talk to them from behind the door."
+    t3: "That noise? It's nothing, it's a plant. It's ill. I have to close the window."
+    t4: "All right, fine. But you mustn't look at the glasses. They're plastic, and I know you hate that."
+    t5: "Thirty glasses, thirty people and a cake. They're waiting for you in the room. So, what are you going to do?"
+    end_dark: "Ouch! My foot! Who stepped on the cake? Well… surprise anyway! You've been working with us for a year!"
+    end_open: "Surprise! You've been working with us for a year! And next year, I promise, we'll buy real glasses."
+    end_home: "No, it's a party for you! You've been here for a year, and you leave without any cake? Come back!"
+  hints:
+    t1: "Point out the light: \"Mais la lumière est allumée !\" Or ask \"Pourquoi ?\", or go home: \"D'accord, à lundi !\""
+    t1b: "Ask \"Pourquoi ?\" or mention the light: \"Alors, il faut éteindre la lumière.\""
+    t1c: "Tell her what you've noticed: \"Si, la lumière est allumée !\""
+    t2: "Doubt it (\"Quelles plantes ?\") or play along (\"Je peux les voir ?\")."
+    t2b: "Greet them (\"Bonjour, les plantes !\") or doubt it (\"Tu plaisantes ?\")."
+    t3: "Say what you think: \"Il y a quelqu'un dans la salle !\" or \"Dis-moi la vérité !\""
+    t4: "Think of the planet (\"Il faut les recycler !\") or ask \"Quels verres ?\""
+    t5: "Three choices: \"J'ouvre la porte !\", \"J'éteins la lumière !\" or \"Je rentre chez moi.\""
+  review_note: "The plants had a lovely evening too. There are three endings to find."
+fr.sc.wrong-address:
+  title: The wrong address
+  description: Your job application was perfect. The address wasn't.
+  context: "Last night you wrote the best job application of your life, for another company. This morning you check your messages: you sent it to your own boss. Now she wants to see you in her office. She closes the door."
+  characters: {boss: "Madame Lambert, your boss"}
+  objectives: {explain: "Explain yourself", reason: "Say why you want to leave", job: "Talk about the new job", react: "React to her news", decide: "Decide what happens next"}
+  turns:
+    t1: "Have a seat. I received your application last night. \"Please find attached my letter.\" Can you explain?"
+    t1b: "Really? I read: \"I wish to leave because my boss talks too much.\" Who is this boss?"
+    t2: "It's a pity you want to leave. Your letter is excellent! Tell me, what's wrong here?"
+    t2b: "Ah, the salary… I think about it too, on the twentieth of every month. And is that all?"
+    t3: "I understand. And this new job, it's the one in the advert with the big office and the sea view, isn't it?"
+    t4: "Because I sent my application yesterday too. And I sent it… to the whole company."
+    t5: "A hundred and twenty people know my weaknesses! Right. There are two of us, and only one job. What do we do?"
+    end_both: "You're right! We stay, we ask for a better salary… and we check the address before sending."
+    end_stay: "If I leave, my job is free. Please send me your application. This time it'll be the right address!"
+    end_compete: "Very well! See you at the interview, then. And if you get it… let me come and look at the sea."
+  hints:
+    t1: "Admit it (\"C'est une erreur, je regrette.\") or invent something (\"C'était un exercice.\")."
+    t1b: "Be honest (\"Euh… c'est vous.\") or not (\"C'est une autre chef.\")."
+    t2: "Give a reason: \"Je voudrais évoluer.\" or \"Je voudrais un meilleur salaire.\""
+    t2b: "That's all (\"Oui, c'est tout.\") or there's more (\"Je voudrais une promotion.\")."
+    t3: "Say yes (\"Oui, c'est ça.\") or ask \"Comment vous le savez ?\""
+    t4: "React: \"À toute l'entreprise ?\" or be kind: \"Ce n'est pas grave.\""
+    t5: "Three choices: \"Je veux ce poste !\", \"Je préfère rester ici.\" or \"On reste tous les deux !\""
+  review_note: "At lunch, a hundred and twenty people are very, very quiet. There are three endings to find."
+fr.sc.nervous-on-the-train:
+  title: Nervous on the train
+  description: The man opposite you is terrified. You can help him.
+  context: "You're on the train to the university. Your first French class is at 2 p.m., in room 12. The man opposite you is reading his notes, dropping them, picking them up and talking to himself. He looks up at you."
+  characters: {passenger: "The man opposite you"}
+  objectives: {comfort: "Calm him down", method: "Say how you learn", advice: "Give him some advice", discover: "Find out why he's nervous", reveal: "Tell him who you are", decide: "Decide about his secret"}
+  turns:
+    t1: "Excuse me… Have you ever been really scared before a class? I studied all night and I've forgotten everything!"
+    t2: "Thank you. I study while walking, while eating, even while having a shower! And you, how do you learn?"
+    t3: "Good idea, I'm writing it down! And just before going into the room, what should you do?"
+    t3b: "You're brave! I'm writing it down. And just before going into the room, what should you do?"
+    t4: "OK. And after going in, I mustn't fall over. Thirty people are going to look at me, you understand?"
+    t4b: "Oh, the students have nothing to worry about! For me, it's more serious."
+    t5: "I'm not a student, I'm the teacher! It's my first class: French, at 2 p.m., room 12."
+    t5b: "Thanks! I hope my students will be as nice as you. And you, where are you going?"
+    t6: "You? In my class? Oh no… I've told you everything! You won't say anything to the others?"
+    end_deal: "You learn fast! OK, no homework today. But if I fall over as I walk in, nobody laughs!"
+    end_promise: "Thank you! See you in a bit, then. And if I forget a word, help me: you're the teacher now!"
+  hints:
+    t1: "Calm him down (\"Ne vous inquiétez pas.\") or offer to help (\"On peut réviser ensemble.\")."
+    t2: "Use en + -ant: \"En écoutant des podcasts.\" or \"En parlant avec les gens.\""
+    t3: "Give advice: \"Il faut respirer.\" or \"Il faut relire ses notes.\""
+    t3b: "Give advice: \"Il faut respirer.\" or \"Il faut relire ses notes.\""
+    t4: "Thirty people? Ask: \"Mais c'est quel examen ?\" Or say you understand."
+    t4b: "Ask him: \"Pourquoi c'est plus grave ?\""
+    t5: "Tell him: \"C'est mon cours !\" Or keep it to yourself: \"Bonne chance !\""
+    t5b: "Tell him now: \"Salle douze, comme vous.\""
+    t6: "Promise (\"Je ne dirai rien.\") or ask for something (\"Ça dépend de ma note !\")."
+  review_note: "At two o'clock the door of room 12 opens. He's smiling, he's breathing, he doesn't fall over. Play again and answer him differently."
+fr.sc.nothing-to-see-here:
+  title: Nothing to see here
+  description: A famous castle, no signs, and one man who says there's nothing to see.
+  context: "You're on holiday in a quiet little village. According to your guidebook, its castle has the most beautiful view in France. But there isn't a single sign. On the square, an old man is sitting on a bench in the sun. He's holding a very big, very old key."
+  characters: {man: "The man on the bench"}
+  objectives: {ask: "Ask about the castle", insist: "Don't give up", circle: "See through his directions", why: "Say why you came", guess: "Guess his secret", decide: "Decide what to do"}
+  turns:
+    t1: "Hello! Are you looking for something? There's nothing to see here. Nothing at all."
+    t2: "The castle? It's small, it's cold, and the view your guidebook talks about is horrible."
+    t2b: "You'd be better off seeing the supermarket car park. It's the quietest place in the region!"
+    t3: "Fine. Take the first street on the left, then left, left again, and left again."
+    t3b: "Ah, here you are again! It was a lovely walk, wasn't it?"
+    t4: "I'm sorry. Usually the tourists get lost and leave. Why do you want to see this castle so much?"
+    t5: "That's what I dream of too! But there are two hundred tourists a day, and they ask me where the toilets are."
+    t5b: "Photos, like yesterday's two hundred tourists! And they all ask me where the toilets are."
+    t5c: "My job? Sort of. I close the doors, I look after the garden… It's the house where I was born."
+    t6: "Not so loud! Yes, it's been in my family for four hundred years. But I prefer this bench. So, what shall we do?"
+    end_bench: "Sit down, it's the best spot in the village! Look, a tourist bus… Quick, tell them it's on the left!"
+    end_inside: "Come on, we'll go through the garden. It's the most beautiful view in France! And the toilets are on the right. I'd rather tell you straight away."
+  hints:
+    t1: "Ask for the castle: \"Je cherche le château.\""
+    t2: "Insist (\"Je voudrais le voir quand même.\") or ask for advice (\"Qu'est-ce que vous me conseillez ?\")."
+    t2b: "Insist: \"Je préfère le château.\""
+    t3: "Four times left? Think about it: \"Je reviens ici !\" Or trust him: \"Merci, monsieur !\""
+    t3b: "Tell him what you think: \"Vous vous moquez de moi !\""
+    t4: "Say why: \"J'aime les endroits tranquilles.\" or \"Je veux prendre des photos.\""
+    t5: "Look at the key in his hand: \"C'est votre château ?\""
+    t5b: "Look at the key in his hand: \"C'est votre château ?\""
+    t5c: "He was born there: \"Alors, c'est votre château !\""
+    t6: "Two choices: \"Vous pouvez me montrer la vue ?\" or \"Je peux rester ici avec vous ?\""
+  review_note: "Your guidebook forgot to mention the best thing in the village. This story has another ending: play it again."
+fr.w.aie: {gloss: ["ouch"]}
+fr.w.chers: {gloss: ["dear"]}
+fr.w.euh: {gloss: ["er", "um"]}
+fr.w.surprise: {gloss: ["surprise"]}
+fr.w.adorable: {gloss: ["adorable", "sweet"]}
+fr.w.aidez: {gloss: ["help"]}
+fr.w.aient: {gloss: ["have"]}
+fr.w.apprenez: {gloss: ["learn"]}
+fr.w.attendent: {gloss: ["wait"]}
+fr.w.auditeurs: {gloss: ["listeners"]}
+fr.w.banc: {gloss: ["bench"]}
+fr.w.blanc: {gloss: ["white"]}
+fr.w.celui: {gloss: ["the one"]}
+fr.w.chaussettes: {gloss: ["socks"]}
+fr.w.comprenez: {gloss: ["understand"]}
+fr.w.connaissent: {gloss: ["know"]}
+fr.w.connaissez: {gloss: ["know"]}
+fr.w.demandent: {gloss: ["ask"]}
+fr.w.direct: {gloss: ["live"], note: "en direct = live (on the radio or TV)"}
+fr.w.dors: {gloss: ["sleep"]}
+fr.w.detestes: {gloss: ["hate"]}
+fr.w.entends: {gloss: ["hear"]}
+fr.w.entrant: {gloss: ["going in"]}
+fr.w.entres: {gloss: ["go in"]}
+fr.w.entre-story: {gloss: ["gone in"]}
+fr.w.envoyee: {gloss: ["sent"]}
+fr.w.expliquez: {gloss: ["explain"]}
+fr.w.filmee: {gloss: ["filmed"]}
+fr.w.horrible: {gloss: ["horrible"]}
+fr.w.instant: {gloss: ["moment"]}
+fr.w.lion: {gloss: ["lion"]}
+fr.w.lunettes: {gloss: ["glasses"]}
+fr.w.manges: {gloss: ["eaten"]}
+fr.w.marchant: {gloss: ["walking"]}
+fr.w.orange: {gloss: ["orange"]}
+fr.w.oublie-story: {gloss: ["forget"]}
+fr.w.partent: {gloss: ["leave"]}
+fr.w.perdent: {gloss: ["lose"], note: "se perdre = to get lost"}
+fr.w.pierre: {gloss: ["stone"]}
+fr.w.plantes: {gloss: ["plants"]}
+fr.w.portes: {gloss: ["doors"]}
+fr.w.prenant: {gloss: ["taking"]}
+fr.w.promenade: {gloss: ["walk"]}
+fr.w.pyjama: {gloss: ["pyjamas"]}
+fr.w.raconte-story: {gloss: ["told"]}
+fr.w.regardes: {gloss: ["look at"]}
+fr.w.remarques: {gloss: ["notice"]}
+fr.w.repose: {gloss: ["rests"], note: "se reposer = to rest"}
+fr.w.restes-story: {gloss: ["stay"]}
+fr.w.revoila: {gloss: ["here … again"]}
+fr.w.rit: {gloss: ["laughs"]}
+fr.w.regle-story: {gloss: ["rule"]}
+fr.w.reussissez: {gloss: ["succeed"]}
+fr.w.savez: {gloss: ["know"]}
+fr.w.sentait: {gloss: ["smelled"]}
+fr.w.timides: {gloss: ["shy"]}
+fr.w.toilettes: {gloss: ["toilets"]}
+fr.w.tombe-story: {gloss: ["fall"]}
+fr.w.touristes: {gloss: ["tourists"]}
+fr.w.tranquilles: {gloss: ["quiet", "calm"]}
+fr.w.vouliez: {gloss: ["want"]}
+fr.w.vrais: {gloss: ["real"]}
+fr.w.verifie: {gloss: ["check"]}
+fr.w.yaourts: {gloss: ["yoghurts"]}
+fr.w.enorme: {gloss: ["enormous"]}
+fr.w.etrange: {gloss: ["strange"]}
+fr.w.etudiants: {gloss: ["students"]}

@@ -2,6 +2,8 @@
 
 Status: **scene 1 approved as a sample (2026-12-27)** and built for the test app only, from Level 5 (`content/fr/scenarios/story-who-is-m.yaml`). Scenes 2–4 wait until the owner has played it. The store app leaves the scene out until its `review` says reviewed. All French below is an AI draft and needs a native check.
 
+Also approved and built for the test app (2026-12-27): six one-scene stories in the same style, in `content/fr/scenarios/story-b12.yaml`: Who Ate the Cheese (Level 23), A Lion in Town (25), Leave the Light On (26), The Wrong Address (27), Nervous on the Train (28) and Nothing to See Here (29). All seven stories have recorded voices and are translated into Urdu, Arabic and Persian. French and translations are AI drafts and need a native check.
+
 A mission is a short story played through several conversations. The learner finishes it to find out what happens, not for XP.
 
 ## Story rules (from the owner)

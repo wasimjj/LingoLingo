@@ -35,7 +35,8 @@ object ScenarioMatcher {
             }
         }
         best?.let { return it }
-        val tokens = AnswerChecker.tokenize(said).map { AnswerChecker.stripDiacritics(it) }.toSet()
+        // "d'argent" is also "argent".
+        val tokens = AnswerChecker.tokenize(said).map { AnswerChecker.stripDiacritics(it) }.flatMap { listOf(it, it.substringAfter('\'')) }.toSet()
         for (reply in turn.replies) {
             if (reply.keywords.isNotEmpty() && reply.keywords.all { group -> group.any { kw -> keywordIn(kw, tokens, said) } }) {
                 return ReplyMatch(reply, MatchQuality.LOOSE, reply.accept.firstOrNull { '*' !in it } ?: reply.accept.first(), null)

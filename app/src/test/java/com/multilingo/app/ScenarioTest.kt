@@ -25,7 +25,7 @@ class ScenarioTest {
     private fun fill(pattern: String) = pattern.replace("*", "Sam")
 
     @Test fun everyAcceptedAnswerLeadsToItsOwnBranch() {
-        for (sc in pack.scenarios.values) for (turn in sc.turns.values) for (reply in turn.replies) for (pattern in reply.accept) {
+        for (sc in everywhere) for (turn in sc.turns.values) for (reply in turn.replies) for (pattern in reply.accept) {
             val m = ScenarioMatcher.match(turn, fill(pattern))
             assertEquals("${sc.id}/${turn.id}: \"$pattern\" matched ${m.reply?.id}", reply.id, m.reply?.id)
             assertTrue(m.quality == MatchQuality.EXACT || m.quality == MatchQuality.CLOSE)
@@ -34,7 +34,7 @@ class ScenarioTest {
 
     @Test fun everyBranchCanBePlayedToTheEndWithFullDetailInEnglish() {
         assertTrue("expected scenarios in the pack", pack.scenarios.isNotEmpty())
-        for (sc in pack.scenarios.values) {
+        for (sc in everywhere) {
             assertNotNull(sc.title); assertNotNull(sc.context)
             assertTrue(sc.objectives.all { it.text != null })
             assertTrue(sc.characters.all { it.name != null })
@@ -71,7 +71,7 @@ class ScenarioTest {
         }
     }
 
-    @Test fun theBakeryStoryUnderstandsPeopleAndEveryPathEnds() {
+    @Test fun theBakeryStoryUnderstandsPeople() {
         val sc = pack.scenarios.getValue("fr.sc.who-is-m-1")
         assertTrue(sc.story)
         for ((turn, said, reply) in listOf(
@@ -81,20 +81,60 @@ class ScenarioTest {
             Triple("t5", "oui j'ai un message mais je ne connais pas M", "message"), Triple("t5", "non je cherche le café de la lune", "cafe"), Triple("t5", "non merci", "fine"),
             Triple("t6", "et où est le café", "where"), Triple("t6", "ah c'est votre mari", "tease"), Triple("t7", "je n'y vais pas", "unsure"), Triple("t7", "oui je vais au café", "go"),
         )) assertEquals("$turn: $said", reply, ScenarioMatcher.match(sc.turns.getValue(turn), said).reply?.id)
-        // Every way through, played with the first accepted answer: it ends, and nobody is asked the same thing twice.
-        val endings = HashSet<String>()
-        fun walk(answers: List<String>) {
-            val s = ScenarioSession(sc)
-            answers.forEach { s.answer(it) }
-            if (s.isFinished) {
-                endings += s.current.id
-                val said = s.lines.filterIsInstance<ScenarioLine.Character>().map { it.text }
-                assertEquals(said.distinct(), said)
-                assertTrue("$answers", s.score().percent >= 80)
-            } else s.current.replies.forEach { walk(answers + it.accept.first { a -> '*' !in a }) }
+    }
+
+    private val everywhere by lazy { File("../content-packs/build").listFiles { f -> f.name.matches(Regex("fr-en-s[0-9]+[.]json")) }!!.sorted()
+        .flatMap { PackParser.parse(it.readText()).scenarios.values } }
+
+    /** Every way through every story, played with the first accepted answer: all endings are reached, nobody says the same thing twice. */
+    @Test fun everyPathOfEveryStoryEndsWell() {
+        val stories = everywhere.filter { it.story }
+        assertEquals(7, stories.size)
+        for (sc in stories) {
+            val endings = HashSet<String>()
+            fun walk(answers: List<String>) {
+                val s = ScenarioSession(sc)
+                answers.forEach { assertNotNull("${sc.id} $answers", s.answer(it).reply) }
+                if (s.isFinished) {
+                    endings += s.current.id
+                    val said = s.lines.filterIsInstance<ScenarioLine.Character>().map { it.text }
+                    assertEquals(said.distinct(), said)
+                    assertTrue("${sc.id} $answers", s.score().percent >= 80)
+                } else s.current.replies.forEach { walk(answers + it.accept.first { a -> '*' !in a }) }
+            }
+            walk(emptyList())
+            assertEquals(sc.id, sc.turns.values.filter { it.end }.map { it.id }.toSet(), endings)
+            assertTrue(sc.id, endings.size >= 2)
         }
-        walk(emptyList())
-        assertEquals(setOf("end_go", "end_unsure"), endings)
+    }
+
+    @Test fun theStoriesUnderstandPeopleWhoSayItTheirOwnWay() {
+        for (line in """
+            who-ate-the-cheese t1 deny|euh non j'ai pas touché ton fromage
+            who-ate-the-cheese t2 heard|j'ai entendu un bruit bizarre
+            who-ate-the-cheese t4 you|mais nico c'est toi sur la vidéo
+            who-ate-the-cheese t6 deal|tu as le droit mais tu ranges après
+            lion-in-town t1 calm|je n'ai rien vu, pas de lion ici
+            lion-in-town t1 drama|oui je l'ai vu hier
+            lion-in-town t2 cat|c'est juste un gros chat roux
+            lion-in-town t4 truth|vous devez dire la vérité aux gens
+            leave-the-light-on t1 light|il y a encore de la lumière
+            leave-the-light-on t2 doubt|je n'ai jamais vu de plantes ici
+            leave-the-light-on t3 people|il y a des gens dans la salle
+            leave-the-light-on t5 open|j'ouvre
+            wrong-address t1 admit|oh là là je suis vraiment désolée madame
+            wrong-address t2 money|je veux plus d'argent
+            wrong-address t5 stay|moi je reste ici
+            nervous-on-the-train t2 practise|je parle avec des amis
+            nervous-on-the-train t5 mine|mais c'est mon cours
+            nervous-on-the-train t6 promise|non non c'est promis
+            nothing-to-see-here t2 insist|je voudrais quand même le voir
+            nothing-to-see-here t3 notice|mais je reviens ici alors
+            nothing-to-see-here t5 owner|c'est votre maison
+        """.trimIndent().lines()) {
+            val (where, said) = line.split('|'); val (id, turn, reply) = where.split(' ')
+            assertEquals(line, reply, ScenarioMatcher.match(everywhere.first { it.id == "fr.sc.$id" }.turns.getValue(turn), said).reply?.id)
+        }
     }
 
     @Test fun misunderstandingsGetARetryLineAndAHint() {

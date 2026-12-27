@@ -951,7 +951,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var aiBusy by mutableStateOf(false)
         private set
 
-    fun scenarioUnlocked(sc: ScenarioPack): Boolean = progression?.scenarioOpen(sc.unlockLevel, sc.id in progress.scenarios, courseState()) ?: false
+    /** The QA app opens every story, so that the owner can judge it without reaching its level. */
+    fun scenarioUnlocked(sc: ScenarioPack): Boolean = (com.multilingo.app.BuildConfig.QA && sc.story) || progression?.scenarioOpen(sc.unlockLevel, sc.id in progress.scenarios, courseState()) ?: false
 
     /** Practice time in a conversation: each gap between replies counts at most a minute. */
     private var scenarioLast = 0L
