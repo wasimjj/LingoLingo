@@ -89,7 +89,7 @@ voice reads those lines. Recordings of unreleased levels are left out. `tools/vo
 ### Forced updates
 Every release on Google Play is a forced one: when Play has a newer `versionCode`, the app shows "Update Speako to continue" and
 nothing else until it is installed (`data/Updates.kt`). It asks at the start and after 30 minutes away. Offline, or when the app was
-not installed from Play, it opens as usual. Versions released before this was added can't be forced. Test the real update with two
+not installed from Play, it opens as usual. Versions released before this was added can't be forced. Checked with a real update from Play on 2026-12-27 (1.1.0 to 1.1.1). Test the real update with two
 versions on the internal testing track; in a debug build an empty file `files/qa_update` pretends there is one.
 
 ### Google sign-in
