@@ -65,7 +65,7 @@ upload.
 
 ### Usage statistics (Firebase, free Spark plan)
 1. Owner: create a Firebase project with Google Analytics, add the Android app `com.dgs.learn.languages` (and `com.multilingo.app.qa` to
-   test), download `google-services.json` into `app/`. Without it the app builds, never asks and sends nothing.
+   test), download `google-services.json` into `app/` (git-ignored: the repository is public). Without it the app builds, never asks and sends nothing.
 2. Google Analytics → Admin → Custom definitions: add the event parameters `activity`, `content_id` and `level` as dimensions, and
    `score`, `seconds`, `answered` and `times` as metrics. They appear in reports only from then on.
 3. Events: `session_done`, `lesson_completed`, `session_quit`, `level_test_passed`, `level_test_failed`, `missed_again`
