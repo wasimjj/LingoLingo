@@ -699,6 +699,8 @@
     <string name="account_ai_offline_reason">Servidor conectado · tutor de IA sin conexión: %1$s</string>
     <string name="account_pitch">Crea una cuenta gratuita para guardar tu progreso y usarlo en otros dispositivos. Es opcional.</string>
     <string name="account_sign_in">Iniciar sesión</string>
+    <string name="account_google">Continuar con Google</string>
+    <string name="account_google_failed">No se pudo iniciar sesión con Google. Inténtalo de nuevo.</string>
     <string name="account_create">Crear cuenta</string>
     <string name="account_create_confirm">Crear</string>
     <string name="account_signed_in_as">Sesión iniciada como %1$s</string>

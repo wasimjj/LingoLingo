@@ -54,7 +54,7 @@ upload.
 | Question | Answer |
 |---|---|
 | Collects data | Yes, only for users who create the optional account, use the tutor or agree to usage statistics |
-| Personal info | Email address, name (display name): account management |
+| Personal info | Email address, name (display name), user IDs (Google account number, with Google sign-in): account management |
 | App activity | In-app progress (synced): app functionality |
 | Messages | Tutor chats: sent to an AI service to answer; not stored by us |
 | App activity, app info and performance, device or other IDs, approximate location | Usage statistics (Google Analytics for Firebase), optional, only after the learner says yes: analytics. No advertising ID. Applies to every build made with `google-services.json`, also the offline beta |
@@ -76,6 +76,13 @@ Every release on Google Play is a forced one: when Play has a newer `versionCode
 nothing else until it is installed (`data/Updates.kt`). It asks at the start and after 30 minutes away. Offline, or when the app was
 not installed from Play, it opens as usual. Versions released before this was added can't be forced. Test the real update with two
 versions on the internal testing track; in a debug build an empty file `files/qa_update` pretends there is one.
+
+### Google sign-in
+Off until a client ID exists. It needs the server: the store build without one has no accounts.
+1. Google Cloud (the Firebase project): set up the OAuth consent screen, then make a **web** client and one **Android** client per
+   package and signing key (SHA-1). The store app needs the SHA-1 of Google Play's own signing key (Play Console → App integrity).
+2. Put the web client's ID in `GOOGLE_CLIENT_ID` (server `.env`) and build the app with `-PgoogleClientId=<same ID>`.
+3. Run `alembic upgrade head` on the server (new column `account.google_sub`).
 
 ### Children
 Child profiles exist. If the store listing targets children under 13, the app falls under Google Play's Families

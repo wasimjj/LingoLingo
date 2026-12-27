@@ -774,6 +774,8 @@
     <string name="account_ai_offline_reason">متصل بالخادم، المعلّم الذكي غير متاح: %1$s</string>
     <string name="account_pitch">أنشئ حسابًا مجانيًا لحفظ تقدّمك واستخدامه على أجهزة أخرى. إنه اختياري.</string>
     <string name="account_sign_in">تسجيل الدخول</string>
+    <string name="account_google">المتابعة باستخدام Google</string>
+    <string name="account_google_failed">تعذّر تسجيل الدخول باستخدام Google. حاول مرة أخرى.</string>
     <string name="account_create">إنشاء حساب</string>
     <string name="account_create_confirm">إنشاء</string>
     <string name="account_signed_in_as">مسجّل الدخول باسم %1$s</string>

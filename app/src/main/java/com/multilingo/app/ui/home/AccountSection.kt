@@ -22,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.multilingo.app.R
 import com.multilingo.app.i18n.resolve
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.multilingo.app.net.GoogleSignIn
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.soft.Muted
 import com.multilingo.app.ui.soft.QuietButton
@@ -65,6 +67,10 @@ fun AccountSection(vm: AppViewModel) {
 
     if (a.email == null) {
         Text(stringResource(R.string.account_pitch))
+        if (GoogleSignIn.available) {
+            val activity = LocalContext.current
+            SoftButton(stringResource(R.string.account_google), { vm.signInWithGoogle(activity) }, Modifier.fillMaxWidth(), enabled = !a.busy)
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SoftButton(stringResource(R.string.account_create), { dialog = AuthMode.CREATE }, Modifier.weight(1f), enabled = !a.busy)
             QuietButton(stringResource(R.string.account_sign_in), { if (!a.busy) dialog = AuthMode.SIGN_IN })

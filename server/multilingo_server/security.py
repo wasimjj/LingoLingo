@@ -38,6 +38,17 @@ def decode_access_token(token: str, secret: str) -> dict:
     return payload
 
 
+GOOGLE_ISSUERS = ["accounts.google.com", "https://accounts.google.com"]
+_google_keys = jwt.PyJWKClient("https://www.googleapis.com/oauth2/v3/certs", timeout=10)
+
+
+def decode_google_token(token: str, client_id: str) -> dict:
+    """The person Google signed in. Raises jwt.PyJWTError for a token that is forged, expired or made for another app."""
+    key = _google_keys.get_signing_key_from_jwt(token).key
+    return jwt.decode(token, key, algorithms=["RS256"], audience=client_id, issuer=GOOGLE_ISSUERS,
+                      options={"require": ["exp", "sub", "aud", "iss"]})
+
+
 def new_refresh_token() -> tuple[str, str]:
     """Returns (token for the client, sha256 hash to store)."""
     token = secrets.token_urlsafe(48)

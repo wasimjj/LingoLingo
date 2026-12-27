@@ -699,6 +699,8 @@
     <string name="account_ai_offline_reason">Serveur connecté · tuteur IA hors ligne : %1$s</string>
     <string name="account_pitch">Créez un compte gratuit pour sauvegarder vos progrès et les retrouver sur d\'autres appareils. C\'est facultatif.</string>
     <string name="account_sign_in">Se connecter</string>
+    <string name="account_google">Continuer avec Google</string>
+    <string name="account_google_failed">La connexion avec Google n\'a pas fonctionné. Réessayez.</string>
     <string name="account_create">Créer un compte</string>
     <string name="account_create_confirm">Créer</string>
     <string name="account_signed_in_as">Connecté en tant que %1$s</string>

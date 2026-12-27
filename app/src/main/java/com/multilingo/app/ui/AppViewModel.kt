@@ -1099,12 +1099,25 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { account = account.copy(server = c.api.status()) }
     }
 
-    fun signIn(email: String, password: String, createName: String?, nativeLang: String = profile.languages.native) {
+    fun signIn(email: String, password: String, createName: String?, nativeLang: String = profile.languages.native) = signInWith {
+        if (createName != null) c.api.register(email.trim(), password, createName.trim(), nativeLang) else c.api.login(email.trim(), password)
+    }
+
+    fun signInWithGoogle(activity: android.content.Context) = signInWith {
+        when (val proof = com.multilingo.app.net.GoogleSignIn.idToken(activity)) {
+            is ApiResult.Ok -> proof.value?.let { c.api.google(it, profile.languages.native) }
+            is ApiResult.Failure -> proof
+            is ApiResult.Offline -> proof
+        }
+    }
+
+    /** [ask] returns null when the learner changed their mind. */
+    private fun signInWith(ask: suspend () -> ApiResult<com.multilingo.app.net.Session>?) {
         if (account.busy) return
         account = account.copy(busy = true, message = null)
         viewModelScope.launch {
-            val r = if (createName != null) c.api.register(email.trim(), password, createName.trim(), nativeLang) else c.api.login(email.trim(), password)
-            account = when (r) {
+            account = when (val r = ask()) {
+                null -> account.copy(busy = false)
                 is ApiResult.Ok -> account.copy(busy = false, email = r.value.email, message = null).also { syncNow(quiet = false) }
                 is ApiResult.Failure -> account.copy(busy = false, message = r.message)
                 is ApiResult.Offline -> account.copy(busy = false, message = r.message)

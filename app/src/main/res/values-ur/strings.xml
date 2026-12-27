@@ -694,6 +694,8 @@
     <string name="account_ai_offline_reason">سرور سے جڑ گئے · AI ٹیوٹر آف لائن: %1$s</string>
     <string name="account_pitch">اپنی ترقی محفوظ کرنے اور دوسرے آلات پر استعمال کرنے کے لیے مفت اکاؤنٹ بنائیں۔ یہ اختیاری ہے۔</string>
     <string name="account_sign_in">سائن اِن</string>
+    <string name="account_google">Google کے ساتھ جاری رکھیں</string>
+    <string name="account_google_failed">Google سے سائن اِن نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
     <string name="account_create">اکاؤنٹ بنائیں</string>
     <string name="account_create_confirm">بنائیں</string>
     <string name="account_signed_in_as">بطور %1$s سائن اِن</string>

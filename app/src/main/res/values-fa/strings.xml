@@ -674,6 +674,8 @@
     <string name="account_ai_offline_reason">به سرور وصل است، معلم هوشمند آفلاین است: %1$s</string>
     <string name="account_pitch">یک حساب رایگان بسازید تا پیشرفتتان ذخیره شود و روی دستگاه‌های دیگر هم داشته باشید. اختیاری است.</string>
     <string name="account_sign_in">ورود</string>
+    <string name="account_google">ادامه با Google</string>
+    <string name="account_google_failed">ورود با Google انجام نشد. دوباره امتحان کنید.</string>
     <string name="account_create">ساخت حساب</string>
     <string name="account_create_confirm">ساخت</string>
     <string name="account_signed_in_as">وارد شده با %1$s</string>

@@ -38,6 +38,8 @@ android {
         versionName = "1.1.0"
         // Release builds ship with online features switched off until a production URL exists.
         buildConfigField("String", "API_BASE_URL", "\"\"")
+        // Google sign-in: the OAuth "web client" ID, the same value as GOOGLE_CLIENT_ID on the server. Empty hides the button.
+        buildConfigField("String", "GOOGLE_CLIENT_ID", "\"${project.findProperty("googleClientId") ?: ""}\"")
         // The QA menu (Me → QA menu): only in the separate QA app, debug or release.
         buildConfigField("boolean", "QA", project.hasProperty("qaApp").toString())
     }
@@ -139,6 +141,10 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics")
     // Forced updates: asks Google Play for a newer version. Free, no server.
     implementation("com.google.android.play:app-update:2.1.0")
+    // "Continue with Google": the phone's own account chooser. Free.
+    implementation("androidx.credentials:credentials:1.6.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")

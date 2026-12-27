@@ -72,6 +72,9 @@ class ApiClient(
     suspend fun login(email: String, password: String): ApiResult<Session> =
         authCall("/v1/auth/login", JSONObject().put("email", email).put("password", password))
 
+    suspend fun google(idToken: String, nativeLang: String): ApiResult<Session> =
+        authCall("/v1/auth/google", JSONObject().put("id_token", idToken).put("native_lang", nativeLang))
+
     suspend fun logout() {
         val s = session ?: return
         setSession(null)

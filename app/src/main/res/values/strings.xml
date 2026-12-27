@@ -717,6 +717,8 @@
     <string name="account_ai_offline_reason">Server connected · AI tutor offline: %1$s</string>
     <string name="account_pitch">Create a free account to back up your progress and use it on other devices. It\'s optional.</string>
     <string name="account_sign_in">Sign in</string>
+    <string name="account_google">Continue with Google</string>
+    <string name="account_google_failed">Google sign-in didn\'t work. Try again.</string>
     <string name="account_create">Create account</string>
     <string name="account_create_confirm">Create</string>
     <string name="account_signed_in_as">Signed in as %1$s</string>

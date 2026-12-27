@@ -27,8 +27,8 @@ if ! $SSH test -f multilingo/.env; then
     echo "JWT_SECRET=$(rand)"
     echo "POSTGRES_PASSWORD=$(rand)"
     echo "CORS_ORIGINS="
-    # Only the AI settings travel; nothing else from the PC's .env.
-    grep -E '^(OPENAI_BASE_URL|OPENAI_API_KEY|OPENAI_MODELS|GEMINI_API_KEY|GEMINI_MODELS|OPENROUTER_API_KEY|OPENROUTER_MODELS|CEREBRAS_API_KEY|CHATGPT_API_KEY|CHATGPT_MODELS|AI_DAILY_TOKEN_BUDGET)=' .env || true
+    # Only the AI settings and the public Google client ID travel; nothing else from the PC's .env.
+    grep -E '^(GOOGLE_CLIENT_ID|OPENAI_BASE_URL|OPENAI_API_KEY|OPENAI_MODELS|GEMINI_API_KEY|GEMINI_MODELS|OPENROUTER_API_KEY|OPENROUTER_MODELS|CEREBRAS_API_KEY|CHATGPT_API_KEY|CHATGPT_MODELS|AI_DAILY_TOKEN_BUDGET)=' .env || true
   } > "$STAGE/multilingo/.env"
 fi
 

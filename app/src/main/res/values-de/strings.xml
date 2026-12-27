@@ -674,6 +674,8 @@
     <string name="account_ai_offline_reason">Server verbunden · KI-Tutor offline: %1$s</string>
     <string name="account_pitch">Erstelle ein kostenloses Konto, um deinen Fortschritt zu sichern und auf anderen Geräten zu nutzen. Es ist optional.</string>
     <string name="account_sign_in">Anmelden</string>
+    <string name="account_google">Mit Google fortfahren</string>
+    <string name="account_google_failed">Die Anmeldung mit Google hat nicht geklappt. Versuche es noch einmal.</string>
     <string name="account_create">Konto erstellen</string>
     <string name="account_create_confirm">Erstellen</string>
     <string name="account_signed_in_as">Angemeldet als %1$s</string>

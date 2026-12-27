@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
 
+import jwt
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select, update
@@ -10,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from ..deps import Services, current_account, db_session, rate_limit, require_language, services
 from ..models import Account, Profile, RefreshToken
-from ..security import create_access_token, hash_password, hash_refresh_token, new_refresh_token, verify_password
+from ..security import create_access_token, decode_google_token, hash_password, hash_refresh_token, new_refresh_token, verify_password
 from .schemas import AccountOut, LANG_PATTERN, account_out
 
 router = APIRouter(prefix="/v1", tags=["auth"])
@@ -26,6 +28,11 @@ class RegisterIn(BaseModel):
 class LoginIn(BaseModel):
     email: EmailStr
     password: str = Field(max_length=200)
+
+
+class GoogleIn(BaseModel):
+    id_token: str = Field(min_length=20, max_length=8000)
+    native_lang: str = Field(default="en", pattern=LANG_PATTERN)
 
 
 class RefreshIn(BaseModel):
@@ -72,6 +79,45 @@ def login(body: LoginIn, db: Session = Depends(db_session), svc: Services = Depe
     # Same error for unknown email and wrong password.
     if account is None or account.deleted_at is not None or not verify_password(account.password_hash, body.password):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Email or password is incorrect")
+    return _issue(db, svc, account)
+
+
+@router.post("/auth/google", response_model=TokensOut,
+             dependencies=[Depends(rate_limit("auth", "auth_rate_limit_per_minute"))])
+def google(body: GoogleIn, db: Session = Depends(db_session), svc: Services = Depends(services)):
+    """Signs in with the ID token Google gave the app; the first time, it creates the account."""
+    if not svc.settings.google_client_id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Google sign-in is not set up")
+    require_language(svc, body.native_lang, "native_lang")
+    try:
+        who = decode_google_token(body.id_token, svc.settings.google_client_id)
+    except jwt.PyJWKClientConnectionError:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Google could not be reached. Try again later") from None
+    except jwt.PyJWTError:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Google sign-in failed") from None
+    account = db.scalar(select(Account).where(Account.google_sub == who["sub"]))
+    if account is None:
+        email = str(who.get("email", "")).lower()
+        if not email or who.get("email_verified") is not True:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Google sign-in failed")
+        account = db.scalar(select(Account).where(Account.email == email))
+        if account is None:
+            account = Account(email=email, password_hash=hash_password(secrets.token_urlsafe(32)))
+            name = str(who.get("name") or email.split("@")[0]).strip()[:60]
+            account.profiles.append(Profile(display_name=name, native_lang=body.native_lang))
+            db.add(account)
+        elif account.google_sub or not (email.endswith("@gmail.com") or who.get("hd")):
+            # Google only vouches for who owns an address today when it runs that mailbox.
+            raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
+        else:
+            # We never checked who made the password account, so its password and sessions end here.
+            account.password_hash = hash_password(secrets.token_urlsafe(32))
+            db.execute(update(RefreshToken).where(RefreshToken.account_id == account.id, RefreshToken.revoked_at.is_(None))
+                       .values(revoked_at=datetime.now(timezone.utc)))
+        account.google_sub = who["sub"]
+        db.flush()
+    if account.deleted_at is not None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Google sign-in failed")
     return _issue(db, svc, account)
 
 
