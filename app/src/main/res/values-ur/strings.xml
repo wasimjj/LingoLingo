@@ -832,4 +832,9 @@
     <string name="why_people">❤️ خاندان اور دوست</string>
     <string name="why_studies">🎓 تعلیم</string>
     <string name="why_fun">🎈 صرف شوق کے لیے</string>
+    <string name="usage_title">Speako کو بہتر بنانے میں مدد کریں گے؟</string>
+    <string name="usage_body">کیا ہم اسباق کے بارے میں اعداد و شمار جمع کر سکتے ہیں؟ ان میں صرف کیا گیا وقت، اسکور، ادھورے اسباق، بار بار غلط ہونے والے الفاظ اور فون کا ماڈل اور ملک جیسی بنیادی معلومات شامل ہیں۔ آپ کا نام، ای میل، آواز یا لکھی ہوئی کوئی بات کبھی نہیں۔ Google Analytics انہیں ہمارے لیے پروسیس کرتا ہے۔ صرف تب ہاں کہیں جب آپ کی عمر 16 سال یا زیادہ ہو۔ آپ اسے ترتیبات میں بدل سکتے ہیں۔</string>
+    <string name="usage_yes">ہاں، اعداد و شمار شیئر کریں</string>
+    <string name="usage_no">نہیں، شیئر نہ کریں</string>
+    <string name="usage_switch">استعمال کے اعداد و شمار شیئر کریں</string>
 </resources>

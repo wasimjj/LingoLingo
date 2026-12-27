@@ -146,7 +146,7 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                         UnitLine(u)
                         u.unit.lessons.forEachIndexed { i, k ->
                             LessonRow(vm, k, i + 1, l.number, current, startSession, pulse = pulse == k.id)
-                            if (k.id == current) JumpCard(vm, startSession) // beside the current lesson: Home opens there
+                            if (k.id == current) { JumpCard(vm, startSession); UsageCard(vm) } // beside the current lesson: Home opens there
                         }
                         if (ui == l.units.lastIndex) LevelTestRow(vm, l, startSession)
                         if (u.status == StepStatus.CURRENT || (current == null && l.status == StepStatus.CURRENT && ui == l.units.lastIndex)) TalksCard(vm, go)

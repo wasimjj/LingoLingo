@@ -10,6 +10,12 @@ plugins {
 val signing = rootProject.file("keystore.properties").takeIf { it.exists() }
     ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
 
+// The store id is permanent once published. -PqaApp: a separate app with its own data, for tools/qa/stability.py.
+val appId = if (project.hasProperty("qaApp")) "com.multilingo.app.qa" else "com.dgs.learn.languages"
+// Usage statistics need the Firebase project's file, and only for the app ids it lists. Without it the app builds and never asks.
+val firebase = file("google-services.json").takeIf { it.exists() }?.readText()?.contains("\"$appId\"") == true
+if (firebase) apply(plugin = "com.google.gms.google-services")
+
 android {
     namespace = "com.multilingo.app"
     compileSdk = 36
@@ -24,8 +30,8 @@ android {
     }
 
     defaultConfig {
-        // -PqaApp: a separate app with its own data, for tools/qa/stability.py. The store id is permanent once published.
-        applicationId = if (project.hasProperty("qaApp")) "com.multilingo.app.qa" else "com.dgs.learn.languages"
+        applicationId = appId
+        buildConfigField("boolean", "ANALYTICS", firebase.toString())
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -128,6 +134,9 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.8.4")
     // Reward offers: schedules the phone's own checks, also after a restart. Free, local; no push service.
     implementation("androidx.work:work-runtime-ktx:2.10.0")
+    // Usage statistics, off until the learner says yes. Free plan.
+    implementation(platform("com.google.firebase:firebase-bom:34.13.0"))
+    implementation("com.google.firebase:firebase-analytics")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")

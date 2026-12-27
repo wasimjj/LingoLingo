@@ -840,4 +840,9 @@
     <string name="why_people">❤️ Familia y amigos</string>
     <string name="why_studies">🎓 Estudios</string>
     <string name="why_fun">🎈 Solo por diversión</string>
+    <string name="usage_title">¿Ayudas a mejorar Speako?</string>
+    <string name="usage_body">¿Podemos recoger estadísticas sobre cómo van las lecciones? Incluyen el tiempo dedicado, las puntuaciones, las lecciones sin terminar, las palabras que más se fallan y datos básicos como el modelo del teléfono y el país. Nunca tu nombre, tu correo, tu voz ni lo que escribes. Google Analytics las procesa para nosotros. Di que sí solo si tienes 16 años o más. Puedes cambiarlo en los ajustes.</string>
+    <string name="usage_yes">Sí, compartir estadísticas</string>
+    <string name="usage_no">No, no compartir</string>
+    <string name="usage_switch">Compartir estadísticas de uso</string>
 </resources>

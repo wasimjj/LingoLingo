@@ -53,14 +53,23 @@ upload.
 ### Data safety answers (matches the privacy policy)
 | Question | Answer |
 |---|---|
-| Collects data | Yes, only for users who create the optional account or use the tutor |
+| Collects data | Yes, only for users who create the optional account, use the tutor or agree to usage statistics |
 | Personal info | Email address, name (display name): account management |
 | App activity | In-app progress (synced): app functionality |
 | Messages | Tutor chats: sent to an AI service to answer; not stored by us |
+| App activity, app info and performance, device or other IDs, approximate location | Usage statistics (Google Analytics for Firebase), optional, only after the learner says yes: analytics. No advertising ID. Applies to every build made with `google-services.json`, also the offline beta |
 | Audio | No. Speech recognition runs on the device; self-recordings stay on the phone |
 | Shared with third parties | Tutor text goes to the AI services that process it (Groq, Google, OpenRouter); not shared for ads or marketing |
 | Encrypted in transit | Yes (HTTPS) |
 | Users can ask for deletion | Yes: in the app and by email |
+
+### Usage statistics (Firebase, free Spark plan)
+1. Owner: create a Firebase project with Google Analytics, add the Android app `com.dgs.learn.languages` (and `com.multilingo.app.qa` to
+   test), download `google-services.json` into `app/`. Without it the app builds, never asks and sends nothing.
+2. Google Analytics → Admin → Custom definitions: add the event parameters `activity`, `content_id` and `level` as dimensions, and
+   `score`, `seconds`, `answered` and `times` as metrics. They appear in reports only from then on.
+3. Events: `session_done`, `lesson_completed`, `session_quit`, `level_test_passed`, `level_test_failed`, `missed_again`
+   (an item missed twice or more since it was last mastered). Built in `ui/Usage.kt`.
 
 ### Children
 Child profiles exist. If the store listing targets children under 13, the app falls under Google Play's Families

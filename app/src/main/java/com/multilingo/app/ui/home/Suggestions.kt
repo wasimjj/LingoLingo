@@ -63,6 +63,18 @@ internal fun JumpCard(vm: AppViewModel, startSession: (Boolean) -> Unit) {
     }
 }
 
+/** Asks once whether usage statistics may be sent. Both answers look the same, and nothing is collected before "yes". */
+@Composable
+internal fun UsageCard(vm: AppViewModel) {
+    if (!vm.usageAvailable || vm.profile.shareUsage != null) return
+    SoftCard {
+        Text(stringResource(R.string.usage_title), style = SoftType.heading, color = LocalSoft.current.text)
+        Text(stringResource(R.string.usage_body), style = SoftType.body, color = LocalSoft.current.muted)
+        SoftButton(stringResource(R.string.usage_yes), { vm.setShareUsage(true) }, Modifier.fillMaxWidth())
+        SoftButton(stringResource(R.string.usage_no), { vm.setShareUsage(false) }, Modifier.fillMaxWidth())
+    }
+}
+
 /** The next conversations that fit why this person learns; before they have said why, the question. A locked one opens its level, where its test is. */
 @Composable
 internal fun TalksCard(vm: AppViewModel, go: (String) -> Unit) {

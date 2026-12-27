@@ -810,4 +810,9 @@
     <string name="why_people">❤️ Familie und Freunde</string>
     <string name="why_studies">🎓 Studium</string>
     <string name="why_fun">🎈 Einfach zum Spaß</string>
+    <string name="usage_title">Speako verbessern helfen?</string>
+    <string name="usage_body">Dürfen wir Statistiken darüber sammeln, wie die Lektionen laufen? Das umfasst Lernzeit, Ergebnisse, abgebrochene Lektionen, oft verfehlte Wörter und Grunddaten wie Handymodell und Land. Nie deinen Namen, deine E-Mail, deine Stimme oder was du schreibst. Google Analytics verarbeitet sie für uns. Sag nur Ja, wenn du mindestens 16 bist. Du kannst das in den Einstellungen ändern.</string>
+    <string name="usage_yes">Ja, Statistiken teilen</string>
+    <string name="usage_no">Nein, nicht teilen</string>
+    <string name="usage_switch">Nutzungsstatistiken teilen</string>
 </resources>

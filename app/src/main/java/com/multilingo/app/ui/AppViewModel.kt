@@ -310,7 +310,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             l.optString("translation", "").ifBlank { null }, l.optString("pronunciation", "").ifBlank { null },
         )
         return UserProfile(onboarded = p?.optBoolean("onboarded") ?: legacy.onboarded, name = p?.optString("name") ?: legacy.name,
-            settings = settings, languages = langs, why = c.repo.pref("why")?.optString("id").orEmpty())
+            settings = settings, languages = langs, why = c.repo.pref("why")?.optString("id").orEmpty(),
+            shareUsage = c.repo.pref("share_usage")?.optBoolean("on")).also { c.analytics.allow(it.shareUsage == true) }
     }
 
     private fun writeProfile() {
@@ -413,11 +414,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         c.repo.setPref("why", JSONObject().put("id", id))
     }
 
+    /** Whether to show the question about usage statistics, and its switch in Settings. */
+    val usageAvailable get() = c.analytics.available
+
+    fun setShareUsage(on: Boolean) {
+        profile = profile.copy(shareUsage = on)
+        c.repo.setPref("share_usage", JSONObject().put("on", on))
+        c.analytics.allow(on)
+    }
+
+    private fun usage(event: Pair<String, Map<String, Any>>) = c.analytics.send(event.first, event.second)
+
     fun resetProgress() {
         if (c.api.session != null) signOut()
         c.repo.clearAll()
         c.profiles.clear()
         profile = UserProfile()
+        c.analytics.allow(false)
         active = null
         session = null
         refresh()
@@ -736,6 +749,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun quitSession() {
+        val s = session; val act = activity
+        if (s != null && act != null && !s.isFinished) s.result().let { usage(usageEvent(act, it.accuracy, it.activeMillis / 1000, answered = it.firstTryTotal)) }
         session = null
         activity = null
     }
@@ -839,7 +854,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Mistakes and spaced repetition, by stable content id.
         val missed = r.missed.mapNotNull(index::id).toSet()
         val mastered = r.mastered.mapNotNull(index::id).toSet()
-        for (id in missed) c.repo.recordMistake(course, id, if (id.contains(".s.")) "sentences" else "vocabulary")
+        for (id in missed) {
+            val times = c.repo.recordMistake(course, id, if (id.contains(".s.")) "sentences" else "vocabulary")
+            if (times > 1) usage("missed_again" to mapOf("content_id" to id, "times" to times))
+        }
         for (id in mastered - missed) c.repo.clearMistake(course, id)
         // A matching exercise may repeat words of earlier parts; those were scheduled then, and are not scheduled twice in one lesson.
         val own = (act as? Activity.Lesson)?.let { l -> l.part.items(l.lessonId).mapNotNull(index::id).toSet() }
@@ -890,6 +908,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             is Activity.Bonus -> (if (bonusRunsBefore < Sparks.BONUS_RUNS_PER_DAY) Xp.bonus(r.firstTryCorrect) * mult else 0).also { boosted = it > 0 }
             Activity.MistakePractice -> error("practice records nothing")
         }
+        usage(usageEvent(act, r.accuracy, r.activeMillis / 1000, passed, complete = lessonDone != null))
         if (act !is Activity.Lesson) c.repo.addXp(course, xp, act.source, base = if (boosted) xp / mult else xp, mult = if (boosted) mult else 1) // a lesson awards its own, once
         val streakAfter = c.repo.streak()
         // A lesson part that is not the last earns no Sparks: achievements reached meanwhile unlock, and pay, with the whole lesson.
@@ -973,7 +992,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     val now = steadyNow(save = true)
                     val millisBefore = c.repo.timeOn(today)
                     val before = c.repo.courseState(a.course.id)
-                    c.repo.addTime(scenarioMillis.also { scenarioMillis = 0L }, Activity.SCENARIO)
+                    val millis = scenarioMillis.also { scenarioMillis = 0L }
+                    c.repo.addTime(millis, Activity.SCENARIO)
+                    usage("session_done" to mapOf("activity" to Activity.SCENARIO, "content_id" to sc.id, "level" to sc.unlockLevel, "score" to percent, "seconds" to millis / 1000))
                     c.repo.saveScenario(a.course.id, sc.id, percent, stars)
                     // First and improved results are boosted; replays are not.
                     val base = Rewards.scenarioXp(previous, percent, stars)

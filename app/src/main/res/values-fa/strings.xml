@@ -810,4 +810,9 @@
     <string name="why_people">❤️ خانواده و دوستان</string>
     <string name="why_studies">🎓 تحصیل</string>
     <string name="why_fun">🎈 فقط برای تفریح</string>
+    <string name="usage_title">به بهتر شدن Speako کمک می‌کنید؟</string>
+    <string name="usage_body">آیا می‌توانیم آمار روند درس‌ها را جمع کنیم؟ این آمار شامل زمان صرف‌شده، امتیازها، درس‌های ناتمام، واژه‌هایی که زیاد اشتباه می‌شوند و اطلاعات پایه مانند مدل گوشی و کشور است. هرگز نام، ایمیل، صدا یا نوشته‌های شما را جمع نمی‌کنیم. Google Analytics آن‌ها را برای ما پردازش می‌کند. فقط اگر ۱۶ سال یا بیشتر دارید بله بگویید. می‌توانید این را در تنظیمات تغییر دهید.</string>
+    <string name="usage_yes">بله، آمار را بفرست</string>
+    <string name="usage_no">نه، نفرست</string>
+    <string name="usage_switch">ارسال آمار استفاده</string>
 </resources>

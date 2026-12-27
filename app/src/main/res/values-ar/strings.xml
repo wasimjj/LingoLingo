@@ -930,4 +930,9 @@
     <string name="why_people">❤️ العائلة والأصدقاء</string>
     <string name="why_studies">🎓 الدراسة</string>
     <string name="why_fun">🎈 للمتعة فقط</string>
+    <string name="usage_title">هل تساعد في تحسين Speako؟</string>
+    <string name="usage_body">هل يمكننا جمع إحصاءات عن سير الدروس؟ تشمل الوقت المستغرق والنتائج والدروس غير المكتملة والكلمات التي يتكرر الخطأ فيها ومعلومات أساسية مثل طراز الهاتف والبلد. لا نجمع أبدًا اسمك أو بريدك الإلكتروني أو صوتك أو ما تكتبه. تعالجها Google Analytics لصالحنا. وافق فقط إذا كان عمرك 16 عامًا أو أكثر. يمكنك تغيير ذلك في الإعدادات.</string>
+    <string name="usage_yes">نعم، شارك الإحصاءات</string>
+    <string name="usage_no">لا، لا تشارك</string>
+    <string name="usage_switch">مشاركة إحصاءات الاستخدام</string>
 </resources>

@@ -178,10 +178,13 @@ class ProgressRepo(
     fun firstCompletions(courseId: String? = null): List<Int> = store.all("xp").filter { it.key.startsWith(if (courseId == null) "lesson|" else "lesson|$courseId|") && it.data.has("acc") }
         .sortedBy { it.ts }.map { it.data.optInt("acc") }
 
-    fun recordMistake(courseId: String, itemId: String, skill: String) {
+    /** Returns how often the item has been missed since it was last mastered. */
+    fun recordMistake(courseId: String, itemId: String, skill: String): Int {
         val key = "$courseId|$itemId"
         val old = store.get("mistake", key)?.takeIf { !it.deleted }?.data
-        write("mistake", key, JSONObject().put("count", (old?.optInt("count") ?: 0) + 1).put("last", today().toString()).put("skill", skill))
+        val count = (old?.optInt("count") ?: 0) + 1
+        write("mistake", key, JSONObject().put("count", count).put("last", today().toString()).put("skill", skill))
+        return count
     }
 
     /** Removing a mistake writes a tombstone, so the deletion reaches every device. */

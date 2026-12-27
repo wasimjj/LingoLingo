@@ -857,4 +857,9 @@
     <string name="why_people">❤️ Family and friends</string>
     <string name="why_studies">🎓 Studies</string>
     <string name="why_fun">🎈 Just for fun</string>
+    <string name="usage_title">Help improve Speako?</string>
+    <string name="usage_body">May we collect statistics about how lessons go? This covers time spent, scores, lessons left unfinished, words often missed, and basic details such as phone model and country. Never your name, email, voice or anything you type. Google Analytics processes them for us. Say yes only if you are 16 or older. You can change this in Settings.</string>
+    <string name="usage_yes">Yes, share statistics</string>
+    <string name="usage_no">No, don\'t share</string>
+    <string name="usage_switch">Share usage statistics</string>
 </resources>
