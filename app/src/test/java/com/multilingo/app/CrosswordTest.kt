@@ -8,6 +8,7 @@ import com.multilingo.app.data.PackParser
 import com.multilingo.app.domain.CrossEntry
 import com.multilingo.app.domain.Crosswords
 import com.multilingo.app.domain.Exercise
+import com.multilingo.app.domain.CourseTexts
 import com.multilingo.app.domain.ExerciseGenerator
 import com.multilingo.app.domain.GeneratorOptions
 import com.multilingo.app.domain.Grader
@@ -25,6 +26,7 @@ import kotlin.random.Random
 class CrosswordTest {
     private val pack = PackParser.parse(File("../content-packs/build/fr-en-s01.json").readText())
     private val course = PackAdapter.toCourse(listOf(pack, PackParser.parse(File("../content-packs/build/fr-en-s02.json").readText()))) // every French stage
+    private val texts = CourseTexts(course) // shared, as in the app: working it out for every lesson took minutes
 
     /** Every word crosses another, no two words touch except where they cross, and crossing letters agree. */
     private fun assertValid(entries: List<CrossEntry>) {
@@ -82,7 +84,7 @@ class CrosswordTest {
         for (lesson in lessons) for (level in 1..5) for (seed in 1..3) {
             val parts = LessonParts.of(lesson, level)
             for (at in parts.indices) {
-                val ex = ExerciseGenerator(course, Random(seed)).forLesson(lesson, GeneratorOptions(level = level), parts, at)
+                val ex = ExerciseGenerator(course, Random(seed), texts).forLesson(lesson, GeneratorOptions(level = level), parts, at)
                 val cw = ex.filterIsInstance<Exercise.Crossword>()
                 if (LessonParts.matchWords(parts, at).isEmpty() && parts.size > 1) continue
                 cw.forEach { c ->
@@ -104,7 +106,7 @@ class CrosswordTest {
         var withOne = 0
         for (lesson in course.lessons) for (level in 1..8) for (seed in 1..3) {
             val parts = LessonParts.of(lesson, level)
-            val all = parts.indices.map { ExerciseGenerator(course, Random(seed)).forLesson(lesson, GeneratorOptions(level = level), parts, it) }
+            val all = parts.indices.map { ExerciseGenerator(course, Random(seed), texts).forLesson(lesson, GeneratorOptions(level = level), parts, it) }
             val n = all.sumOf { ex -> ex.count { it is Exercise.Crossword } }
             assertTrue("${lesson.id} level $level seed $seed: $n crosswords", n <= 1)
             if (n == 1) withOne++
@@ -114,7 +116,7 @@ class CrosswordTest {
         }
         assertTrue("crosswords are still in the course ($withOne)", withOne > 0)
         // Reviews of mixed items: one at most too.
-        for (seed in 1..20) assertTrue(ExerciseGenerator(course, Random(seed)).forItems(course.lessons.take(6).flatMap { l -> l.words.indices.map { ItemRef(l.id, ItemKind.WORD, it) } })
+        for (seed in 1..20) assertTrue(ExerciseGenerator(course, Random(seed), texts).forItems(course.lessons.take(6).flatMap { l -> l.words.indices.map { ItemRef(l.id, ItemKind.WORD, it) } })
             .count { it is Exercise.Crossword } <= 1)
     }
 

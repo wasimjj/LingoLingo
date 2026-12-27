@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "MultiLingo"
 include(":app")
+include(":voices")

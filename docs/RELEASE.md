@@ -52,6 +52,16 @@ upload.
 - **Testing first:** Google requires new personal developer accounts to run a closed test with at least 12 testers
   for 14 days before production. Check the current rule in the Console.
 
+### Download size
+
+A learner's first download is 5.6 MB (it was 37.8 MB; measured with bundletool on 2026-12-27). It has the first level's recordings. Google Play
+then fetches the other released levels' recordings by itself (asset pack `voices`, fast-follow, about 14 MB); until they arrive the phone's
+voice reads those lines. Recordings of unreleased levels are left out. `tools/voice/split.py` divides them during the build.
+
+- Only a bundle contains the pack. An APK of the store app (`assembleRelease` without `-PqaApp`) has the first level's recordings only.
+- The library adds the permission `FOREGROUND_SERVICE_DATA_SYNC`. Play Console may ask about it (App content, foreground services): it is
+  Google's own Play Asset Delivery library, which unpacks the downloaded recordings.
+
 ### Data safety answers (matches the privacy policy)
 | Question | Answer |
 |---|---|

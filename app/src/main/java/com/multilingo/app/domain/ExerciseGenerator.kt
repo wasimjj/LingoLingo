@@ -238,8 +238,7 @@ class ExerciseGenerator(private val course: Course, private val random: Random =
         val n = Crosswords.size(level)
         val pool = words.distinctBy { it.first.key }.mapNotNull { (ref, w) -> Crosswords.term(w.target)?.let { Triple(ref, w, it) } }
             .distinctBy { Crosswords.letters(it.third.first) }
-            .fold(emptyList<Triple<ItemRef, Word, Pair<String, String?>>>()) { kept, t -> if (kept.any { texts.rivals(it.second, t.second) || same(it.second.native, t.second.native) }) kept else kept + t }
-            .take(12)
+            .fold(emptyList<Triple<ItemRef, Word, Pair<String, String?>>>()) { kept, t -> if (kept.size == 12 || kept.any { texts.rivals(it.second, t.second) || same(it.second.native, t.second.native) }) kept else kept + t }
         val spots = Crosswords.layout(pool.map { Crosswords.letters(it.third.first)!! }, n, random) ?: return null
         val entries = pool.zip(spots).mapNotNull { (t, s) ->
             val letters = Crosswords.letters(t.third.first)!!

@@ -19,6 +19,7 @@ Listen: [what the app plays](character-voices-app.html) · [first proposal](char
 
 ## In the app
 
+- In the store app most recordings are a separate download by Google Play: see "Download size" in [RELEASE.md](RELEASE.md).
 - `assets/voices/voices.json`: cast member → voice id (tina.v1, sarah.v1, james.v1, **david.v2**, lucas.v1, kami.v1), and who reads the tutor and the lessons
   (`"device"`: the phone). `assets/voices/fr.json`: cast member + text → file. Another learning language is one more json and folder.
 - `audio/CharacterVoices.kt`: `CharacterVoices` decides (recording of exactly this text by exactly this cast member, else the phone; never another character),

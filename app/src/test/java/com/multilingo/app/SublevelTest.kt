@@ -9,6 +9,7 @@ import com.multilingo.app.data.records.ProgressRepo
 import com.multilingo.app.domain.CourseMap
 import com.multilingo.app.domain.CoursePosition
 import com.multilingo.app.domain.Exercise
+import com.multilingo.app.domain.CourseTexts
 import com.multilingo.app.domain.ExerciseGenerator
 import com.multilingo.app.domain.GeneratorOptions
 import com.multilingo.app.domain.InOrder
@@ -64,14 +65,15 @@ class SublevelTest {
     @Test fun partsKeepEveryQuestionAndEveryKindOfExercise() {
         for (p in packs) {
             val course = PackAdapter.toCourse(listOf(p))
+            val texts = CourseTexts(course)
             for (lv in p.levels) for (u in lv.units) for (k in u.lessons) {
                 val l = course.lesson(k.id)!!
                 val parts = LessonParts.of(l, lv.ordinal)
                 assertEquals(parts, LessonParts.of(l, lv.ordinal))
                 assertEquals(k.id, l.words.indices.toList(), parts.flatMap { it.words }.sorted())
                 assertEquals(k.id, l.sentences.indices.toList(), parts.flatMap { it.sentences }.sorted())
-                val whole = ExerciseGenerator(course, Random(1)).forLesson(l)
-                val split = parts.indices.map { ExerciseGenerator(course, Random(1)).forLesson(l, GeneratorOptions(), parts, it) }
+                val whole = ExerciseGenerator(course, Random(1), texts).forLesson(l)
+                val split = parts.indices.map { ExerciseGenerator(course, Random(1), texts).forLesson(l, GeneratorOptions(), parts, it) }
                 split.forEachIndexed { i, ex ->
                     assertEquals("${k.id} part $i", LessonParts.count(l, parts, i), ex.size)
                     assertTrue("${k.id} part $i: ${ex.size}", ex.size in 1..18)

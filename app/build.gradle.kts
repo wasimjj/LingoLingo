@@ -58,6 +58,7 @@ android {
             val url = (project.findProperty("apiBaseUrl") as String?) ?: ""
             buildConfigField("String", "API_BASE_URL", "\"$url\"")
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // The upload key when keystore.properties exists; otherwise the debug key, so `assembleRelease` still
             // produces an installable APK locally.
@@ -70,6 +71,8 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
+    // The recordings of later levels: a separate download. Only in bundles; an APK never contains it (so only the QA app has all in one file).
+    if (!project.hasProperty("qaApp")) assetPacks += ":voices"
     testOptions { unitTests { isReturnDefaultValues = true; all { it.maxParallelForks = 4 } } }
 }
 
@@ -117,11 +120,26 @@ val verifyReleasePacks by tasks.registering(Exec::class) {
 }
 android.sourceSets["release"].assets.srcDir(releasePacksDir)
 
+// The store app holds only the first level's recordings; Google Play brings the rest right after the install (tools/voice/split.py).
+val storeAssetsDir = layout.buildDirectory.dir("generated/store-assets")
+val splitVoices by tasks.registering(Exec::class) {
+    dependsOn(verifyReleasePacks)
+    workingDir = rootProject.projectDir
+    commandLine(python, rootProject.file("tools/voice/split.py").path, releasePacksDir.get().dir("packs").asFile.path,
+        storeAssetsDir.get().asFile.path, rootProject.file("voices/src/main/assets").path)
+}
+if (!project.hasProperty("qaApp")) {
+    android.sourceSets["main"].assets.setSrcDirs(emptyList<File>())
+    android.sourceSets["debug"].assets.srcDir("src/main/assets")
+    android.sourceSets["release"].assets.srcDir(storeAssetsDir)
+}
+
 tasks.configureEach {
     when (name) {
         "preDebugBuild" -> dependsOn(bundleContentPacks)
-        "preReleaseBuild" -> dependsOn(verifyReleasePacks)
+        "preReleaseBuild" -> dependsOn(if (project.hasProperty("qaApp")) verifyReleasePacks else splitVoices)
     }
+    if (name.startsWith("assetPack")) dependsOn(splitVoices)
 }
 
 dependencies {
@@ -141,6 +159,8 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics")
     // Forced updates: asks Google Play for a newer version. Free, no server.
     implementation("com.google.android.play:app-update:2.1.0")
+    // The recordings of later levels, downloaded by Google Play after the install. Free, no server.
+    implementation("com.google.android.play:asset-delivery:2.3.0")
     // "Continue with Google": the phone's own account chooser. Free.
     implementation("androidx.credentials:credentials:1.6.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.6.0")

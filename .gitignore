@@ -78,3 +78,6 @@ keystore.properties
 # Firebase project file: the repository is public. Copy it into app/ by hand (docs/RELEASE.md).
 app/google-services.json
 deploy/.firebase/
+
+# Made by tools/voice/split.py for store builds
+voices/src/
