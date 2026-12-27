@@ -10,6 +10,7 @@ import android.os.HandlerThread
 import android.os.SystemClock
 import android.util.Log
 import com.google.android.play.core.assetpacks.AssetPackManagerFactory
+import com.google.android.play.core.assetpacks.AssetPackStateUpdateListener
 import com.multilingo.app.BuildConfig
 import org.json.JSONObject
 import java.io.File
@@ -93,8 +94,11 @@ class ClipPlayer(private val context: Context) {
     private var player: MediaPlayer? = null
     private val packs = AssetPackManagerFactory.getInstance(context)
 
+    // Looks unused, but Google Play reports a finished download only to a registered listener, and that report is what unpacks the voices.
+    private val unpack = AssetPackStateUpdateListener { }
+
     // Google Play fetches the pack by itself after an install; this asks again if that failed. Not installed from Play: nothing happens.
-    init { handler.post { runCatching { if (packs.getPackLocation(PACK) == null) packs.fetch(listOf(PACK)) } } }
+    init { handler.post { runCatching { if (packs.getPackLocation(PACK) == null) { packs.registerListener(unpack); packs.fetch(listOf(PACK)) } } } }
 
     private fun open(p: MediaPlayer, asset: String) = try {
         context.assets.openFd(asset).use { p.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
@@ -147,7 +151,7 @@ class ClipPlayer(private val context: Context) {
 
     fun shutdown() {
         turn++
-        handler.post { release(); thread.quitSafely() }
+        handler.post { release(); packs.unregisterListener(unpack); thread.quitSafely() }
     }
 
     private companion object { const val PACK = "voices" }
