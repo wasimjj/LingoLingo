@@ -56,29 +56,32 @@ class RecordSync(private val api: ApiClient, private val store: RecordStore) {
         return RecordSyncResult.Done(pushed, pulled)
     }
 
-    /** Returns true if the remote change was stored. */
-    fun applyRemote(c: JSONObject): Boolean {
-        val kind = c.getString("kind")
-        val key = c.getString("key")
-        val ts = c.getLong("ts")
-        val local = store.get(kind, key)
-        val remoteData = c.optJSONObject("data") ?: JSONObject()
-        if (local != null && !local.deleted && !c.optBoolean("deleted") && RecordMerge.isMerged(kind)) {
-            val merged = if (ts >= local.ts) RecordMerge.merge(kind, local.data, remoteData) else RecordMerge.merge(kind, remoteData, local.data)
-            if (RecordMerge.same(merged, local.data)) {
-                // Nothing new for us; if we hold better values than the server, make sure they get pushed.
-                if (!RecordMerge.same(merged, remoteData) && !local.dirty) store.put(local.copy(dirty = true))
-                return false
-            }
-            store.put(Record(kind, key, merged, false, maxOf(local.ts, ts), dirty = !RecordMerge.same(merged, remoteData)))
-            return true
+    fun applyRemote(c: JSONObject): Boolean = store.applyRemote(c)
+}
+
+/** One change from elsewhere, by the rules of [RecordSync]. Returns true if it was stored. */
+internal fun RecordStore.applyRemote(c: JSONObject): Boolean {
+    val store = this
+    val kind = c.getString("kind")
+    val key = c.getString("key")
+    val ts = c.getLong("ts")
+    val local = store.get(kind, key)
+    val remoteData = c.optJSONObject("data") ?: JSONObject()
+    if (local != null && !local.deleted && !c.optBoolean("deleted") && RecordMerge.isMerged(kind)) {
+        val merged = if (ts >= local.ts) RecordMerge.merge(kind, local.data, remoteData) else RecordMerge.merge(kind, remoteData, local.data)
+        if (RecordMerge.same(merged, local.data)) {
+            // Nothing new for us; if we hold better values than the server, make sure they get pushed.
+            if (!RecordMerge.same(merged, remoteData) && !local.dirty) store.put(local.copy(dirty = true))
+            return false
         }
-        if (local != null) {
-            if (kind == "xp") return false // append-only
-            if (local.ts > ts) return false // our newer change will be pushed
-            if (local.ts == ts && !local.dirty) return false // already have it
-        }
-        store.put(Record(kind, key, c.optJSONObject("data") ?: JSONObject(), c.optBoolean("deleted"), ts, dirty = false))
+        store.put(Record(kind, key, merged, false, maxOf(local.ts, ts), dirty = !RecordMerge.same(merged, remoteData)))
         return true
     }
+    if (local != null) {
+        if (kind == "xp") return false // append-only
+        if (local.ts > ts) return false // our newer change will be pushed
+        if (local.ts == ts && !local.dirty) return false // already have it
+    }
+    store.put(Record(kind, key, c.optJSONObject("data") ?: JSONObject(), c.optBoolean("deleted"), ts, dirty = false))
+    return true
 }

@@ -34,8 +34,8 @@ android {
         buildConfigField("boolean", "ANALYTICS", firebase.toString())
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.2"
+        versionCode = 4
+        versionName = "1.1.3"
         // Release builds ship with online features switched off until a production URL exists.
         buildConfigField("String", "API_BASE_URL", "\"\"")
         // Google sign-in: the OAuth "web client" ID, the same value as GOOGLE_CLIENT_ID on the server. Empty hides the button.
@@ -49,13 +49,13 @@ android {
             // en-XA / ar-XB pseudo-locales: prove no interface text is hardcoded (see AppLocale).
             isPseudoLocalesEnabled = true
             // The emulator reaches the PC's localhost at 10.0.2.2. For a USB device run
-            // `adb reverse tcp:8000 tcp:8000` and build with -PapiBaseUrl=http://127.0.0.1:8000
+            // `adb reverse tcp:8000 tcp:8000` and build with -PapiBaseUrl=http://127.0.0.1:8000; -PapiBaseUrl=firebase uses the accounts on Firebase
             val url = (project.findProperty("apiBaseUrl") as String?) ?: "http://10.0.2.2:8000"
             buildConfigField("String", "API_BASE_URL", "\"$url\"")
         }
         release {
-            // -PapiBaseUrl=https://<ip-with-dashes>.sslip.io turns online features on (deploy/deploy.sh prints it).
-            val url = (project.findProperty("apiBaseUrl") as String?) ?: ""
+            // Accounts are on Firebase (net/CloudTransport.kt); -PapiBaseUrl=https://<ip-with-dashes>.sslip.io uses our own server (deploy/deploy.sh prints it).
+            val url = (project.findProperty("apiBaseUrl") as String?) ?: if (firebase) "firebase" else ""
             buildConfigField("String", "API_BASE_URL", "\"$url\"")
             isMinifyEnabled = true
             isShrinkResources = true

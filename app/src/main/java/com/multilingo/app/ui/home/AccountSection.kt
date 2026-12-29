@@ -63,7 +63,7 @@ fun AccountSection(vm: AppViewModel) {
         server.aiAvailable -> stringResource(R.string.account_ai_ready, server.aiProvider)
         else -> server.aiReason?.let { stringResource(R.string.account_ai_offline_reason, it) } ?: stringResource(R.string.account_ai_offline)
     }
-    Muted(serverText)
+    if (a.ownServer) Muted(serverText)
 
     if (a.email == null) {
         Text(stringResource(R.string.account_pitch))
@@ -138,7 +138,8 @@ private fun AuthDialog(mode: AuthMode, vm: AppViewModel, onDismiss: () -> Unit) 
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
                     supportingText = if (create) ({ Text(stringResource(R.string.account_password_hint)) }) else null,
                     modifier = Modifier.fillMaxWidth())
-                if (create) {
+                if (!create && !a.ownServer) TextButton({ vm.forgotPassword(email) }, enabled = emailOk && !a.busy) { Text(stringResource(R.string.account_forgot)) }
+                if (create && a.ownServer) {
                     Text(stringResource(R.string.account_explanations_in), style = MaterialTheme.typography.titleSmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(nativeLang == "en", { nativeLang = "en" }, label = { Text(vm.registry["en"]?.nativeName ?: "English") })

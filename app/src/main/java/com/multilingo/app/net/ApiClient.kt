@@ -47,6 +47,8 @@ class ApiClient(
     private val transport: Transport = HttpTransport(),
 ) {
     val isConfigured: Boolean get() = baseUrl.isNotBlank()
+    /** Our own server, which also has the tutor and the leaderboard; accounts on Firebase have neither. */
+    val ownServer: Boolean get() = isConfigured && baseUrl != CloudTransport.BASE
     private val refreshLock = Mutex()
 
     @Volatile var session: Session? = tokens.load()
@@ -74,6 +76,9 @@ class ApiClient(
 
     suspend fun google(idToken: String, nativeLang: String): ApiResult<Session> =
         authCall("/v1/auth/google", JSONObject().put("id_token", idToken).put("native_lang", nativeLang))
+
+    /** Sends an email with a link to choose a new password. Only accounts on Firebase have it. */
+    suspend fun forgot(email: String): ApiResult<JSONObject> = call("POST", "/v1/auth/forgot", JSONObject().put("email", email))
 
     suspend fun logout() {
         val s = session ?: return

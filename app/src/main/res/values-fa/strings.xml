@@ -678,6 +678,8 @@
     <string name="account_google_failed">ورود با Google انجام نشد. دوباره امتحان کنید.</string>
     <string name="account_create">ساخت حساب</string>
     <string name="account_create_confirm">ساخت</string>
+    <string name="account_forgot">رمز عبور را فراموش کرده‌اید؟</string>
+    <string name="account_forgot_sent">اگر این ایمیل حسابی داشته باشد، پیوندی برای انتخاب رمز عبور جدید فرستاده می‌شود. پوشهٔ هرزنامه را هم ببینید.</string>
     <string name="account_signed_in_as">وارد شده با %1$s</string>
     <string name="account_not_synced">هنوز همگام نشده</string>
     <string name="account_last_synced">آخرین همگام‌سازی %1$s</string>

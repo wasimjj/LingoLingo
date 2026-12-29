@@ -86,7 +86,7 @@ fun OnboardingFlow(vm: AppViewModel) {
                         Buddy(Modifier.align(Alignment.CenterHorizontally).padding(top = Spacing.xl).size(168.dp), BuddyMood.HAPPY, BuddyAnim.WAVE, openingMotion())
                         Text(stringResource(R.string.app_name), style = SoftType.learn,
                             modifier = Modifier.align(Alignment.CenterHorizontally).semantics { heading() })
-                        Text(stringResource(if (vm.account.configured) R.string.onb_pitch else R.string.onb_pitch_offline),
+                        Text(stringResource(if (vm.account.ownServer) R.string.onb_pitch else R.string.onb_pitch_offline),
                             Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = SoftType.body, color = LocalSoft.current.muted)
                     }
                     Step.LEARN -> {

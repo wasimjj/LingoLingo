@@ -678,6 +678,8 @@
     <string name="account_google_failed">Die Anmeldung mit Google hat nicht geklappt. Versuche es noch einmal.</string>
     <string name="account_create">Konto erstellen</string>
     <string name="account_create_confirm">Erstellen</string>
+    <string name="account_forgot">Passwort vergessen?</string>
+    <string name="account_forgot_sent">Falls es zu dieser E-Mail ein Konto gibt, ist ein Link für ein neues Passwort unterwegs. Sieh auch im Spam-Ordner nach.</string>
     <string name="account_signed_in_as">Angemeldet als %1$s</string>
     <string name="account_not_synced">Noch nicht synchronisiert</string>
     <string name="account_last_synced">Zuletzt synchronisiert %1$s</string>

@@ -104,7 +104,7 @@ fun LeaderboardScreen(vm: AppViewModel, onBack: () -> Unit, go: (String) -> Unit
     ScreenScaffold(stringResource(R.string.board_title), onBack = onBack) {
         val error = vm.boardError
         when {
-            !vm.account.configured -> Muted(stringResource(R.string.net_not_configured))
+            !vm.account.ownServer -> Muted(stringResource(R.string.net_not_configured))
             vm.account.email == null -> SoftCard {
                 Text(stringResource(R.string.board_sign_in), style = SoftType.body)
                 SoftButton(stringResource(R.string.account_sign_in), { go(Routes.PROFILE) }, Modifier.fillMaxWidth())

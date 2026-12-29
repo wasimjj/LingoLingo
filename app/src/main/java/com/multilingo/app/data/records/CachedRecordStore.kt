@@ -50,6 +50,9 @@ class CachedRecordStore(
         }
     }
 
+    /** After signing in: this account may lack what an earlier one already had, so everything is offered again. */
+    fun offerAll() = batch { for (r in everything()) if (!r.dirty) put(r.copy(dirty = true)); setCursor(0) }
+
     fun flush() { writer.submit(Callable { }).get() }
 
     @Synchronized override fun get(kind: String, key: String): Record? { load(); return rows[kind]?.get(key) }

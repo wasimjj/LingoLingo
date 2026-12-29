@@ -698,6 +698,8 @@
     <string name="account_google_failed">Google سے سائن اِن نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
     <string name="account_create">اکاؤنٹ بنائیں</string>
     <string name="account_create_confirm">بنائیں</string>
+    <string name="account_forgot">پاس ورڈ بھول گئے؟</string>
+    <string name="account_forgot_sent">اگر اس ای میل کا اکاؤنٹ ہے تو نیا پاس ورڈ چننے کا لنک بھیجا جا رہا ہے۔ اسپیم فولڈر بھی دیکھیں۔</string>
     <string name="account_signed_in_as">بطور %1$s سائن اِن</string>
     <string name="account_not_synced">ابھی ہم آہنگ نہیں ہوا</string>
     <string name="account_last_synced">آخری ہم آہنگی %1$s</string>

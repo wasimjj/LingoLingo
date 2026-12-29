@@ -10,7 +10,7 @@ export class Stats {
     this.answer = yes ? 'yes' : 'no'; this.disk.setItem(KEY, this.answer);
     globalThis[`ga-disable-${this.id}`] = !yes;
     if (yes) return this.load();
-    for (const c of document.cookie.split('; ')) { const name = c.split('=')[0]; if (name.startsWith('_ga')) document.cookie = `${name}=; path=/; max-age=0`; } // forget this browser's number too
+    for (const c of document.cookie.split('; ')) { const name = c.split('=')[0]; if (name.startsWith('_ga')) for (const domain of ['', `; domain=${location.hostname}`]) document.cookie = `${name}=; path=/; max-age=0${domain}`; } // forget this browser's number too; on a real address Google sets it for the domain
   }
   load() {
     if (this.loaded) return;

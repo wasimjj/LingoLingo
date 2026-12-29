@@ -121,7 +121,7 @@ private fun MainNav(vm: AppViewModel) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val current = entry?.destination?.route
-    val tabs = if (vm.account.configured) allTabs else allTabs.filter { it.route != Routes.TUTOR } // the tutor needs the server
+    val tabs = if (vm.account.ownServer) allTabs else allTabs.filter { it.route != Routes.TUTOR } // the tutor needs the server
     val showBar = tabs.any { it.route == current }
     LaunchedEffect(current) { current?.let { vm.screenChanged(inSession = it == Routes.SESSION) } }
     val reduce = LocalReduceMotion.current

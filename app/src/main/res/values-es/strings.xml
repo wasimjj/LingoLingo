@@ -703,6 +703,8 @@
     <string name="account_google_failed">No se pudo iniciar sesión con Google. Inténtalo de nuevo.</string>
     <string name="account_create">Crear cuenta</string>
     <string name="account_create_confirm">Crear</string>
+    <string name="account_forgot">¿Olvidaste la contraseña?</string>
+    <string name="account_forgot_sent">Si hay una cuenta con este correo, te llegará un enlace para elegir una contraseña nueva. Mira también en spam.</string>
     <string name="account_signed_in_as">Sesión iniciada como %1$s</string>
     <string name="account_not_synced">Aún sin sincronizar</string>
     <string name="account_last_synced">Última sincronización %1$s</string>

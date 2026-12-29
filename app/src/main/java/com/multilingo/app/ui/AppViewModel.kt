@@ -101,6 +101,8 @@ sealed interface LoadState {
 /** Account and sync state shown in Profile → Account & sync. */
 data class AccountUi(
     val configured: Boolean,
+    /** False when accounts are on Firebase: then there is no tutor and no leaderboard. */
+    val ownServer: Boolean,
     val email: String? = null,
     val busy: Boolean = false,
     val message: UiText? = null,
@@ -235,7 +237,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** True while a lesson, test or review is being prepared; further taps are ignored. */
     var starting by mutableStateOf(false)
         private set
-    var account by mutableStateOf(AccountUi(c.api.isConfigured, c.api.session?.email, lastSyncedAt = c.tokens.lastSyncedAt))
+    var account by mutableStateOf(AccountUi(c.api.isConfigured, c.api.ownServer, c.api.session?.email, lastSyncedAt = c.tokens.lastSyncedAt))
         private set
 
     val activeLocale: String get() = active?.packs?.first()?.ttsLocale ?: "en-US"
@@ -1119,7 +1121,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     // --- account and sync ---------------------------------------------------------------------------
 
     fun refreshServerStatus() {
-        if (!c.api.isConfigured) return
+        if (!c.api.ownServer) return
         viewModelScope.launch { account = account.copy(server = c.api.status()) }
     }
 
@@ -1142,10 +1144,25 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             account = when (val r = ask()) {
                 null -> account.copy(busy = false)
-                is ApiResult.Ok -> account.copy(busy = false, email = r.value.email, message = null).also { syncNow(quiet = false) }
+                is ApiResult.Ok -> {
+                    withContext(Dispatchers.IO) { c.records.offerAll() }
+                    account.copy(busy = false, email = r.value.email, message = null).also { syncNow(quiet = false) }
+                }
                 is ApiResult.Failure -> account.copy(busy = false, message = r.message)
                 is ApiResult.Offline -> account.copy(busy = false, message = r.message)
             }
+        }
+    }
+
+    fun forgotPassword(email: String) {
+        if (account.busy) return
+        account = account.copy(busy = true, message = null)
+        viewModelScope.launch {
+            account = account.copy(busy = false, message = when (val r = c.api.forgot(email.trim())) {
+                is ApiResult.Ok -> UiText.res(R.string.account_forgot_sent)
+                is ApiResult.Failure -> r.message
+                is ApiResult.Offline -> r.message
+            })
         }
     }
 

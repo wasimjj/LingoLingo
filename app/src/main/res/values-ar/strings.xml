@@ -778,6 +778,8 @@
     <string name="account_google_failed">تعذّر تسجيل الدخول باستخدام Google. حاول مرة أخرى.</string>
     <string name="account_create">إنشاء حساب</string>
     <string name="account_create_confirm">إنشاء</string>
+    <string name="account_forgot">هل نسيت كلمة المرور؟</string>
+    <string name="account_forgot_sent">إذا كان لهذا البريد حساب، فسيصلك رابط لاختيار كلمة مرور جديدة. تحقق أيضًا من مجلد الرسائل غير المرغوب فيها.</string>
     <string name="account_signed_in_as">مسجّل الدخول باسم %1$s</string>
     <string name="account_not_synced">لم تتم المزامنة بعد</string>
     <string name="account_last_synced">آخر مزامنة %1$s</string>

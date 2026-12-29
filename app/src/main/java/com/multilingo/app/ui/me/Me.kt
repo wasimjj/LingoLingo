@@ -119,7 +119,7 @@ fun MeScreen(vm: AppViewModel, go: (String) -> Unit) {
         SoftCard(gap = 0.dp, padding = Spacing.m) {
             LinkRow(stringResource(R.string.me_progress), stringResource(R.string.me_progress_body), { go(Routes.PROGRESS) })
             // Needs a server: without one there are no other learners to show, and none are invented.
-            if (vm.account.configured) {
+            if (vm.account.ownServer) {
                 HorizontalDivider(color = c.line)
                 LinkRow(stringResource(R.string.board_title), stringResource(R.string.board_body), { go(Routes.LEADERBOARD) })
             }

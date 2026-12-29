@@ -68,21 +68,22 @@ voice reads those lines. Recordings of unreleased levels are left out. `tools/vo
 ### Data safety answers (matches the privacy policy)
 | Question | Answer |
 |---|---|
-| Collects data | Yes, only for users who create the optional account, use the tutor or agree to usage statistics |
+| Collects data | Yes, only for users who create the optional account (from 1.1.3), use the tutor (not in the store version yet) or agree to usage statistics |
 | Personal info | Email address, name (display name), user IDs (Google account number, with Google sign-in): account management |
 | App activity | In-app progress (synced): app functionality |
 | Messages | Tutor chats: sent to an AI service to answer; not stored by us |
 | App activity, app info and performance (**crash logs and diagnostics from 1.1.2**), device or other IDs, approximate location | Usage statistics and crash reports (Google Analytics for Firebase, Crashlytics), optional, only after the learner says yes: analytics. No advertising ID. Applies to every build made with `google-services.json`, also the offline beta |
 | Audio | No. Speech recognition runs on the device; self-recordings stay on the phone |
 | Shared with third parties | Tutor text goes to the AI services that process it (Groq, Google, OpenRouter); not shared for ads or marketing |
+| Where accounts live | Google Firebase (login; progress in Europe), acting for us: that is processing, not "sharing" in the form |
 | Encrypted in transit | Yes (HTTPS) |
-| Users can ask for deletion | Yes: in the app and by email |
+| Users can ask for deletion | Yes: in the app, on the website and by email. Account deletion URL: `https://speakoapp.web.app/privacy` |
 
 ### Usage statistics (Firebase, free Spark plan)
 1. Owner: create a Firebase project with Google Analytics, add the Android app `com.dgs.learn.languages` (and `com.multilingo.app.qa` to
    test), download `google-services.json` into `app/` (git-ignored: the repository is public). Without it the app builds, never asks and sends nothing.
-2. Google Analytics → Admin → Custom definitions: add the event parameters `activity`, `content_id`, `level` and `question` as dimensions, and
-   `score`, `seconds`, `answered`, `times` and `answer` as metrics. They appear in reports only from then on.
+2. Google Analytics → Admin → Custom definitions: add the event parameters `activity`, `content_id`, `level`, `question` and `answer` as dimensions, and
+   `score`, `seconds`, `answered` and `times` as metrics (all made in the console by 2026-12-29). They appear in reports only from then on.
 3. Events: `session_done`, `lesson_completed`, `session_quit`, `level_test_passed`, `level_test_failed`, `missed_again`
    (an item missed twice or more since it was last mastered), built in `ui/Usage.kt`; `survey_answer` (`level`, `question` = like, difficulty or
    recommend, `answer` 1 to 5), asked after a level's first unit, for three levels at most (`domain/Survey.kt`).
@@ -98,7 +99,9 @@ versions on the internal testing track; in a debug build an empty file `files/qa
 `server/.venv/Scripts/python tools/web/build.py --firebase` writes `web/build/site`; `--api https://<server>` uses our own server instead (list the site in
 its `CORS_ORIGINS`); `--youtube` writes `web/build/youtube`. Without any of them there is no account and progress stays in the browser.
 
-**Accounts on Firebase** (free Spark plan, since 2026-12-29): email login and a Firestore database in Europe (`eur3`, can't be changed), closed by
+**Accounts on Firebase** (free Spark plan, since 2026-12-29), for the website and, from 1.1.3, the Android app (`net/CloudTransport.kt`; a release build uses them by
+itself, a test build with `-PapiBaseUrl=firebase`; no tutor and no leaderboard then). `node web/test/together.mjs` proves on the real Firebase that both share an account. Live site:
+`https://speakoapp.web.app`. Setup: email login and a Firestore database in Europe (`eur3`, can't be changed), closed by
 `deploy/firestore.rules`. Settings for the build: `firebase apps:sdkconfig WEB` into `web/firebase-config.json` (git-ignored; `apiKey`, `projectId`, and `googleClientId`, the web client below). Each sync adds
 one entry with the changed records in our server's own format, so moving later means sending every log to `/v1/profiles/{id}/sync` in order of `at`; the logins can stay
 on Firebase or be exported with `firebase auth:export`. Free limits: 50,000 reads and 20,000 writes a day, 1 GB; the site itself 360 MB of traffic a day. Changed rules take

@@ -703,6 +703,8 @@
     <string name="account_google_failed">La connexion avec Google n\'a pas fonctionné. Réessayez.</string>
     <string name="account_create">Créer un compte</string>
     <string name="account_create_confirm">Créer</string>
+    <string name="account_forgot">Mot de passe oublié ?</string>
+    <string name="account_forgot_sent">Si un compte existe pour cet e-mail, un lien pour choisir un nouveau mot de passe arrive. Vérifiez aussi vos spams.</string>
     <string name="account_signed_in_as">Connecté en tant que %1$s</string>
     <string name="account_not_synced">Pas encore synchronisé</string>
     <string name="account_last_synced">Dernière synchronisation %1$s</string>
