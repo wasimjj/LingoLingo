@@ -10,13 +10,16 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.multilingo.app.R
 import com.multilingo.app.domain.Reason
+import com.multilingo.app.domain.Survey
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.Routes
 import com.multilingo.app.ui.soft.ChoiceRow
@@ -72,6 +75,31 @@ internal fun UsageCard(vm: AppViewModel) {
         Text(stringResource(R.string.usage_body), style = SoftType.body, color = LocalSoft.current.muted)
         SoftButton(stringResource(R.string.usage_yes), { vm.setShareUsage(true) }, Modifier.fillMaxWidth())
         SoftButton(stringResource(R.string.usage_no), { vm.setShareUsage(false) }, Modifier.fillMaxWidth())
+    }
+}
+
+private val surveyTexts = listOf(
+    R.string.survey_like to listOf(R.string.survey_like_1, R.string.survey_like_2, R.string.survey_like_3, R.string.survey_like_4, R.string.survey_like_5),
+    R.string.survey_hard to listOf(R.string.survey_hard_1, R.string.survey_hard_2, R.string.survey_hard_3, R.string.survey_hard_4, R.string.survey_hard_5),
+    R.string.survey_tell to listOf(R.string.survey_tell_1, R.string.survey_tell_2, R.string.survey_tell_3, R.string.survey_tell_4, R.string.survey_tell_5),
+)
+
+/** Three questions about the level, one at a time. Each answer is sent at once, so stopping halfway keeps the first ones. */
+@Composable
+internal fun SurveyCard(vm: AppViewModel) {
+    val level = vm.surveyLevel() ?: return
+    var at by rememberSaveable(level) { mutableIntStateOf(0) }
+    val (question, answers) = surveyTexts[at]
+    SoftCard {
+        Text(stringResource(R.string.survey_step, at + 1, surveyTexts.size), style = SoftType.label, color = LocalSoft.current.accent)
+        Text(stringResource(question, level), style = SoftType.heading, color = LocalSoft.current.text)
+        answers.forEachIndexed { i, text ->
+            ChoiceRow(stringResource(text), null, false, {
+                vm.surveyAnswer(level, Survey.QUESTIONS[at], i + 1)
+                if (at < surveyTexts.lastIndex) at++ else vm.surveyDone(level)
+            })
+        }
+        QuietButton(stringResource(R.string.offer_no), { vm.surveyDone(level) }, Modifier.fillMaxWidth())
     }
 }
 

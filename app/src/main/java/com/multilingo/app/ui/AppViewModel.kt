@@ -76,6 +76,7 @@ import com.multilingo.app.domain.SessionResult
 import com.multilingo.app.domain.Srs
 import com.multilingo.app.domain.StreakCalculator
 import com.multilingo.app.domain.StreakState
+import com.multilingo.app.domain.Survey
 import com.multilingo.app.domain.UserAnswer
 import com.multilingo.app.net.ApiResult
 import com.multilingo.app.net.ServerStatus
@@ -311,7 +312,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         )
         return UserProfile(onboarded = p?.optBoolean("onboarded") ?: legacy.onboarded, name = p?.optString("name") ?: legacy.name,
             settings = settings, languages = langs, why = c.repo.pref("why")?.optString("id").orEmpty(),
-            shareUsage = c.repo.pref("share_usage")?.optBoolean("on")).also { c.analytics.allow(it.shareUsage == true) }
+            shareUsage = c.repo.pref("share_usage")?.optBoolean("on")).also { c.analytics.allow(it.shareUsage == true, c.repo.pref("share_usage")?.optBoolean("crash") == true) }
     }
 
     private fun writeProfile() {
@@ -419,7 +420,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setShareUsage(on: Boolean) {
         profile = profile.copy(shareUsage = on)
-        c.repo.setPref("share_usage", JSONObject().put("on", on))
+        c.repo.setPref("share_usage", JSONObject().put("on", on).put("crash", on))
         c.analytics.allow(on)
     }
 
@@ -490,6 +491,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
     fun jumpAnswered() { position?.let { c.profiles.markTip(jumpTip(it.levelNumber)) }; jumpTick++ }
 
+    private var surveyTick by mutableIntStateOf(0)
+    private fun surveyTip(level: Int) = "survey|${active?.course?.id}|$level"
+    /** The level to ask about now ([Survey]). Only with statistics on: without them the answers would go nowhere. */
+    fun surveyLevel(): Int? = surveyTick.let {
+        val a = active ?: return null
+        val level = a.levels.firstOrNull { it.ordinal == position?.levelNumber } ?: return null
+        if (!usageAvailable || profile.shareUsage != true) return null
+        level.ordinal.takeIf { Survey.due(level.units.first().lessons.map { l -> l.id }, progress.courseState.completedLessons,
+            c.profiles.tipSeen(surveyTip(it)), a.levels.count { l -> c.profiles.tipSeen(surveyTip(l.ordinal)) }) }
+    }
+    fun surveyAnswer(level: Int, question: String, answer: Int) = usage("survey_answer" to mapOf("level" to level, "question" to question, "answer" to answer))
+    fun surveyDone(level: Int) { c.profiles.markTip(surveyTip(level)); surveyTick++ }
+
     /** What the path screens last showed, to mention a unit or level finished since. Memory only. */
     val seen = HashMap<String, CourseState>()
     fun nextStep(): NextStep? = progression?.next(courseState())
@@ -545,8 +559,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val offersAsked: Boolean get() = c.profiles.tipSeen("offers")
     fun setOffers(on: Boolean) {
         c.profiles.offersOn = on; offersOn = on; c.profiles.markTip("offers")
-        com.multilingo.app.notify.OfferWorker.schedule(getApplication(), on)
+        com.multilingo.app.notify.OfferWorker.schedule(getApplication(), on || remindersOn)
         offersTick++
+    }
+    /** Streak reminders by notification (this phone only). Asked once, when today's lesson is done; also a switch in Settings. */
+    var remindersOn by mutableStateOf(c.profiles.remindersOn)
+        private set
+    var remindersAsked by mutableStateOf(c.profiles.tipSeen("reminders"))
+        private set
+    fun setReminders(on: Boolean) {
+        c.profiles.remindersOn = on; remindersOn = on; c.profiles.markTip("reminders"); remindersAsked = true
+        com.multilingo.app.notify.OfferWorker.schedule(getApplication(), on || offersOn)
     }
     private var offersTick by mutableIntStateOf(0)
     fun pendingOffer(now: Long = System.currentTimeMillis()): Offer? = offersTick.let { Offers.pending(c.profiles.offers(), now) }

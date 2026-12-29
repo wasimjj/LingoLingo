@@ -14,7 +14,7 @@ val signing = rootProject.file("keystore.properties").takeIf { it.exists() }
 val appId = if (project.hasProperty("qaApp")) "com.multilingo.app.qa" else "com.dgs.learn.languages"
 // Usage statistics need the Firebase project's file, and only for the app ids it lists. Without it the app builds and never asks.
 val firebase = file("google-services.json").takeIf { it.exists() }?.readText()?.contains("\"$appId\"") == true
-if (firebase) apply(plugin = "com.google.gms.google-services")
+if (firebase) { apply(plugin = "com.google.gms.google-services"); apply(plugin = "com.google.firebase.crashlytics") }
 
 android {
     namespace = "com.multilingo.app"
@@ -34,8 +34,8 @@ android {
         buildConfigField("boolean", "ANALYTICS", firebase.toString())
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.1"
+        versionCode = 3
+        versionName = "1.1.2"
         // Release builds ship with online features switched off until a production URL exists.
         buildConfigField("String", "API_BASE_URL", "\"\"")
         // Google sign-in: the OAuth "web client" ID, the same value as GOOGLE_CLIENT_ID on the server. Empty hides the button.
@@ -154,9 +154,10 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.8.4")
     // Reward offers: schedules the phone's own checks, also after a restart. Free, local; no push service.
     implementation("androidx.work:work-runtime-ktx:2.10.0")
-    // Usage statistics, off until the learner says yes. Free plan.
+    // Usage statistics and crash reports, off until the learner says yes. Free plan.
     implementation(platform("com.google.firebase:firebase-bom:34.13.0"))
     implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-crashlytics")
     // Forced updates: asks Google Play for a newer version. Free, no server.
     implementation("com.google.android.play:app-update:2.1.0")
     // The recordings of later levels, downloaded by Google Play after the install. Free, no server.

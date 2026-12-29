@@ -1,5 +1,6 @@
 package com.multilingo.app
 
+import com.multilingo.app.domain.Reminders
 import com.multilingo.app.domain.StreakCalculator
 import com.multilingo.app.domain.StreakState
 import org.junit.Assert.assertEquals
@@ -55,5 +56,17 @@ class StreakCalculatorTest {
         assertEquals(4, StreakCalculator.displayed(s, d0.plusDays(1)))
         assertEquals(0, StreakCalculator.displayed(s, d0.plusDays(2)))
         assertEquals(4, StreakCalculator.displayed(s.copy(freezes = 1), d0.plusDays(2)))
+    }
+
+    @Test fun remindsOnceInTheEveningWhileThereIsAStreakToKeep() {
+        val d = java.time.LocalDate.of(2026, 12, 29)
+        val s = StreakState(5, 5, d.minusDays(1), 0)
+        assertEquals(5, Reminders.due(s, d.atTime(18, 0), null))
+        assertEquals(null, Reminders.due(s, d.atTime(16, 59), null))
+        assertEquals(null, Reminders.due(s, d.atTime(21, 0), null))
+        assertEquals("already reminded", null, Reminders.due(s, d.atTime(20, 0), d))
+        assertEquals("lesson done", null, Reminders.due(s.copy(lastActive = d), d.atTime(18, 0), null))
+        assertEquals("streak lost", null, Reminders.due(s.copy(lastActive = d.minusDays(2)), d.atTime(18, 0), null))
+        assertEquals("a freeze still covers it", 5, Reminders.due(s.copy(lastActive = d.minusDays(2), freezes = 1), d.atTime(18, 0), null))
     }
 }

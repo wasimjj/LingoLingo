@@ -269,8 +269,17 @@ fun OfferCards(vm: AppViewModel) {
             SoftButton(stringResource(R.string.offer_claim), { vm.claimOffer() }, Modifier.fillMaxWidth())
         }
     }
-    if (!vm.offersAsked && vm.timeGoal.reached) {
-        val ask = offersPermission(vm)
+    if (!vm.remindersAsked) {
+        if (vm.streakState.lastActive == java.time.LocalDate.now()) SoftCard(color = c.warmSoft) {
+            Text(stringResource(R.string.remind_ask_title), style = SoftType.strong, color = c.onWarmSoft)
+            Text(stringResource(R.string.remind_rules), style = SoftType.small, color = c.onWarmSoft)
+            SoftRow {
+                QuietButton(stringResource(R.string.offer_no), { vm.setReminders(false) }, Modifier.weight(1f))
+                SoftButton(stringResource(R.string.offer_yes), notifyPermission(vm::setReminders), Modifier.weight(1f))
+            }
+        }
+    } else if (!vm.offersAsked && vm.timeGoal.reached) {
+        val ask = notifyPermission(vm::setOffers)
         SoftCard(color = c.accentSoft) {
             Text(stringResource(R.string.offer_ask_title), style = SoftType.strong, color = c.onAccentSoft)
             Text(stringResource(R.string.offer_rules), style = SoftType.small, color = c.onAccentSoft)
@@ -282,13 +291,13 @@ fun OfferCards(vm: AppViewModel) {
     }
 }
 
-/** Turns offers on, asking Android for permission to notify first where it needs it. Off if refused. */
+/** Turns offers or reminders on ([set]), asking Android for permission to notify first where it needs it. Off if refused. */
 @Composable
-fun offersPermission(vm: AppViewModel): () -> Unit {
-    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { vm.setOffers(it) }
+fun notifyPermission(set: (Boolean) -> Unit): () -> Unit {
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { set(it) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
     return {
-        if (com.multilingo.app.notify.OfferWorker.allowed(ctx)) vm.setOffers(true)
+        if (com.multilingo.app.notify.OfferWorker.allowed(ctx)) set(true)
         else launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
     }
 }

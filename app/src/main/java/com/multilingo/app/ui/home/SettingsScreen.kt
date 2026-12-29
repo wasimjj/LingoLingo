@@ -67,7 +67,9 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             Section(stringResource(R.string.settings_goal)) {
                 GoalChooser(vm.goalPlan.next.takeIf { it > 0 } ?: vm.goalPlan.minutes) { vm.chooseGoal(it) }
                 if (vm.goalPlan.next > 0) Muted(stringResource(R.string.goal_from_tomorrow, vm.goalPlan.next))
-                val askOffers = offersPermission(vm)
+                val askReminders = notifyPermission(vm::setReminders)
+                ToggleRow(stringResource(R.string.remind_setting), stringResource(R.string.remind_rules), vm.remindersOn) { on -> if (on) askReminders() else vm.setReminders(false) }
+                val askOffers = notifyPermission(vm::setOffers)
                 ToggleRow(stringResource(R.string.offer_setting), stringResource(R.string.offer_rules), vm.offersOn) { on -> if (on) askOffers() else vm.setOffers(false) }
             }
 

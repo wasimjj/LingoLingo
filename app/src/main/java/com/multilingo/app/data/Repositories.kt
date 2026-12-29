@@ -33,6 +33,14 @@ class ProfileStore(context: Context) {
         get() = prefs.getBoolean("offers_on", false)
         set(v) = prefs.edit { putBoolean("offers_on", v) }
 
+    var remindersOn: Boolean
+        get() = prefs.getBoolean("reminders_on", false)
+        set(v) = prefs.edit { putBoolean("reminders_on", v) }
+    /** The day of the last streak reminder, so there is one a day at most. */
+    var reminded: String?
+        get() = prefs.getString("reminded", null)
+        set(v) = prefs.edit { putString("reminded", v) }
+
     /** One-time tips: kept on this device only, never synced. */
     fun tipSeen(tip: String) = prefs.getBoolean("tip_$tip", false)
     fun markTip(tip: String) = prefs.edit { putBoolean("tip_$tip", true) }

@@ -20,8 +20,11 @@ import com.multilingo.app.MainActivity
 import com.multilingo.app.MultiLingoApp
 import com.multilingo.app.R
 import com.multilingo.app.domain.Offers
+import com.multilingo.app.domain.Reminders
+import com.multilingo.app.i18n.AppLocale
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -29,13 +32,23 @@ import java.util.concurrent.TimeUnit
 import kotlin.random.Random
 
 /**
- * Every few hours the phone looks whether a boost offer is allowed ([Offers]) and, if so, shows it. Nothing leaves the phone.
+ * Every few hours the phone looks whether a streak reminder ([Reminders]) or a boost offer ([Offers]) is allowed and, if so, shows it. Nothing leaves the phone.
  * The boost starts only when the learner claims it in the app.
  */
 class OfferWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val c = (applicationContext as MultiLingoApp).container
-        if (!c.profiles.offersOn || !allowed(applicationContext)) return Result.success()
+        if (!allowed(applicationContext)) return Result.success()
+        if (c.profiles.remindersOn) {
+            val now = LocalDateTime.now()
+            val last = c.profiles.reminded?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            Reminders.due(c.records.batch { c.repo.streak() }, now, last)?.let { days ->
+                c.profiles.reminded = now.toLocalDate().toString()
+                remind(applicationContext, days)
+                return Result.success() // one message at a time
+            }
+        }
+        if (!c.profiles.offersOn) return Result.success()
         val now = System.currentTimeMillis()
         val practised = c.records.batch { c.repo.activitiesOn(LocalDate.now()) > 0 }
         val sent = c.profiles.offers()
@@ -59,18 +72,26 @@ class OfferWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
             else wm.cancelUniqueWork(WORK)
         }
 
-        private fun show(ctx: Context, mult: Int, minutes: Int, until: Long) {
+        private fun remind(app: Context, days: Int) = AppLocale.wrap(app).let { ctx ->
+            post(ctx, 2, "streak", ctx.getString(R.string.remind_channel), ctx.getString(R.string.remind_title, days), ctx.getString(R.string.remind_body))
+        }
+
+        private fun show(app: Context, mult: Int, minutes: Int, until: Long) {
+            val ctx = AppLocale.wrap(app)
+            val end = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).format(Instant.ofEpochMilli(until).atZone(ZoneId.systemDefault()))
+            post(ctx, 1, CHANNEL, ctx.getString(R.string.offer_channel), ctx.getString(R.string.offer_title, mult, minutes), ctx.getString(R.string.offer_body, end))
+        }
+
+        private fun post(ctx: Context, id: Int, channel: String, channelName: String, title: String, body: String) {
             val nm = ctx.getSystemService(NotificationManager::class.java)
-            nm.createNotificationChannel(NotificationChannel(CHANNEL, ctx.getString(R.string.offer_channel), NotificationManager.IMPORTANCE_DEFAULT))
+            nm.createNotificationChannel(NotificationChannel(channel, channelName, NotificationManager.IMPORTANCE_DEFAULT))
             val open = PendingIntent.getActivity(ctx, 0, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-            val end = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).format(Instant.ofEpochMilli(until).atZone(ZoneId.systemDefault()))
-            val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_flame)
-                .setContentTitle(ctx.getString(R.string.offer_title, mult, minutes))
-                .setContentText(ctx.getString(R.string.offer_body, end))
+            val n = NotificationCompat.Builder(ctx, channel).setSmallIcon(R.drawable.ic_flame)
+                .setContentTitle(title).setContentText(body)
                 .setContentIntent(open).setAutoCancel(true).build()
             if (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
-                runCatching { NotificationManagerCompat.from(ctx).notify(1, n) }
+                runCatching { NotificationManagerCompat.from(ctx).notify(id, n) }
         }
     }
 }
