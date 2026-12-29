@@ -17,7 +17,10 @@ const show = (...kids) => { root.replaceChildren(...kids.flat(9).filter(Boolean)
 const say = text => { $('#live').textContent = text; };
 const button = (text, onclick, cls = 'main', more) => h('button', { type: 'button', cls, onclick, ...more }, text);
 
-const phoneApps = () => !P.onYouTube && h('div', { cls: 'center' }, h('a', { style: 'display:inline-block;padding:.8rem 1rem', href: 'https://play.google.com/store/apps/details?id=com.dgs.learn.languages', target: '_blank', rel: 'noopener' }, '📱 Get the Android app'), h('p', { cls: 'muted small' }, 'iPhone app coming soon'));
+const storeText = (icon, small, big) => [h('img', { src: `icons/${icon}.svg`, alt: '', width: '28', height: '28' }), h('span', null, h('small', null, small), ' ', h('b', null, big))];
+const phoneApps = () => !P.onYouTube && h('div', { cls: 'row wrap stores' },
+  h('a', { cls: 'store', href: 'https://play.google.com/store/apps/details?id=com.dgs.learn.languages', target: '_blank', rel: 'noopener' }, storeText('play', 'Get the app for', 'Android')),
+  h('div', { cls: 'store soon' }, storeText('phone', 'Coming soon for', 'iPhone')));
 
 let course, voices, store, account, stats;
 
