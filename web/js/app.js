@@ -1,6 +1,7 @@
 import * as E from './engine.js';
 import { Store } from './store.js';
 import { Account } from './account.js';
+import { CloudAccount } from './cloud.js';
 import * as P from './platform.js';
 
 const $ = s => document.querySelector(s), root = $('#app');
@@ -211,16 +212,27 @@ function accountForm(done) {
   const problem = h('p', { cls: 'error', role: 'alert' });
   const busy = f => async e => { e?.preventDefault?.(); problem.textContent = ''; try { await f(); done(); } catch (x) { problem.textContent = x.message; } };
   if (account.session) return h('div', { cls: 'stack' }, h('h3', null, 'Account'), h('p', null, account.session.email), button('Sync now', busy(() => account.sync()), 'choice'),
+    button('Delete account', busy(async () => { if (confirm('Delete your account and the progress stored for it? This cannot be undone. The progress in this browser stays.')) await account.remove(); }), 'quiet'),
     button('Sign out', busy(async () => { if (confirm('Sign out? Your progress stays in your account and is removed from this browser.')) await account.leave(); }), 'quiet'), problem);
   const f = h('form', { cls: 'stack' }, h('input', { name: 'email', type: 'email', placeholder: 'Email', 'aria-label': 'Email', autocomplete: 'username', required: true }), h('input', { name: 'password', type: 'password', placeholder: 'Password (10 characters or more)', 'aria-label': 'Password', autocomplete: 'current-password', minlength: '10', required: true }));
   const send = kind => busy(async () => {
     if (!f.reportValidity()) throw new Error('Enter your email and password.');
     const body = { email: f.elements.email.value, password: f.elements.password.value };
-    await account.enter(kind, kind === 'register' ? { ...body, display_name: body.email.split('@')[0].slice(0, 60), native_lang: 'en' } : body, () => confirm('This browser holds the progress of another account. Remove it here and continue?'));
+    await account.enter(kind, kind === 'register' ? { ...body, display_name: body.email.split('@')[0].slice(0, 60), native_lang: 'en' } : body, replace);
   });
+  const google = account.config?.google && h('div', { cls: 'center' });
+  if (google) googleButton(google, credential => busy(() => account.enter('google', { credential }, replace))());
   f.addEventListener('submit', send('login'));
-  f.append(h('button', { cls: 'main' }, 'Sign in'), button('Create an account', send('register'), 'quiet'));
-  return h('div', { cls: 'stack' }, h('h3', null, 'Your progress on every device'), h('p', { cls: 'muted small' }, 'Sign in with your Speako account. Progress made here is added to it.'), f, problem);
+  f.append(h('button', { cls: 'main' }, 'Sign in'), button('Create an account', send('register'), 'quiet'),
+    account.forgot && button('Forgot password?', async () => { try { if (!f.elements.email.reportValidity()) return; await account.forgot(f.elements.email.value); problem.textContent = 'If this email has an account, a link to choose a new password is on its way.'; } catch (x) { problem.textContent = x.message; } }, 'quiet'));
+  return h('div', { cls: 'stack' }, h('h3', null, 'Your progress on every device'), h('p', { cls: 'muted small' }, 'With a free account you continue on any device. Progress made here is added to it.'), google, f, problem);
+}
+const replace = () => confirm('This browser holds the progress of another account. Remove it here and continue?');
+/** Google's own button. Its script loads only when someone opens the sign-in form; without it, email still works. */
+function googleButton(place, done) {
+  const draw = () => { const { google } = globalThis; google.accounts.id.initialize({ client_id: account.config.google, callback: r => done(r.credential) }); google.accounts.id.renderButton(place, { theme: 'outline', size: 'large', text: 'continue_with', locale: 'en' }); };
+  if (globalThis.google?.accounts) return draw();
+  document.head.append(h('script', { src: 'https://accounts.google.com/gsi/client', async: true, onload: draw }));
 }
 const started = () => !!store.data('enrollment', store.course);
 /** In the background; a problem shows in Settings when the learner syncs by hand. */
@@ -235,7 +247,7 @@ async function main() {
     const [v, ...packs] = await Promise.all([json('content/voices.json'), ...list.packs.map(p => json(`content/${p}`))]);
     voices = v; course = E.makeCourse(packs);
     store = await new Store(P.disk).open();
-    account = new Account(list.api, store, list.api ? localStorage : null);
+    account = list.firebase ? new CloudAccount(list.firebase, store, localStorage) : new Account(list.api, store, list.api ? localStorage : null);
   } catch (e) {
     console.error(e);
     return show(h('div', { cls: 'card' }, h('h1', null, "Speako couldn't start"), h('p', null, 'Check your connection and try again. Your progress is not affected.'), button('Try again', () => location.reload())));

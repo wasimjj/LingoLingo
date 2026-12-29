@@ -16,7 +16,7 @@ test('two devices share one account', { skip: !api }, async () => {
   await a.account.enter('register', { ...who, display_name: 'Web test', native_lang: 'en' }, never);
   b.store.put('lesson', 'fr|x', { n: 1, best: 95, last: '2026-12-19' }); b.store.put('lesson', 'fr|y', { n: 1, best: 60, last: '2026-12-21' });
   await b.account.enter('login', who, never);
-  a.account.session.access = 'expired'; // renewed on its own
+  a.account.keep({ ...a.account.session, access: 'expired' }); // renewed on its own
   await a.account.sync();
   for (const d of [a, b]) { assert.deepEqual([...d.store.state().lessons].sort(), ['x', 'y']); assert.equal(d.store.data('lesson', 'fr|x').best, 95); }
   await a.account.authed('GET', '/v1/me');
@@ -25,5 +25,8 @@ test('two devices share one account', { skip: !api }, async () => {
   a.store.owner = 'someone-else';
   await a.account.enter('login', who, () => false); // refused: nothing changes
   assert.equal(a.store.owner, 'someone-else'); assert.equal(a.store.state().lessons.size, 2);
-  await a.account.authed('DELETE', '/v1/me');
+  a.store.owner = a.account.session.account;
+  await a.account.remove();
+  assert.equal(a.store.state().lessons.size, 2); // stays in this browser
+  await assert.rejects(b.account.enter('login', who, never));
 });

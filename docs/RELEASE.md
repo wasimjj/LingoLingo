@@ -7,7 +7,7 @@ See [deploy/README.md](../deploy/README.md). `deploy/deploy.sh <ip>` prints the 
 `https://<ip-with-dashes>.sslip.io`.
 - Privacy policy: `https://<ip-with-dashes>.sslip.io/privacy`, served from
   [deploy/site/privacy.html](../deploy/site/privacy.html).
-- Until there is a server, the same page is on Firebase Hosting (free, online since 2026-12-27): `cd deploy && firebase deploy --only hosting` puts it at
+- Until there is a server, the same page is on Firebase Hosting (free, online since 2026-12-27): build the website (below), then `firebase deploy --only hosting` in the main folder puts both at
   `https://speako-380b5.web.app/privacy`.
 - **Owner:** read the policy and replace `[CONTACT EMAIL]` with a support address (a new Gmail address is fine). Then
   redeploy.
@@ -95,10 +95,16 @@ not installed from Play, it opens as usual. Versions released before this was ad
 versions on the internal testing track; in a debug build an empty file `files/qa_update` pretends there is one.
 
 ### Web version and other stores
-`server/.venv/Scripts/python tools/web/build.py [--api https://<server>] [--youtube]` writes `web/build/site` or `web/build/youtube`. Without `--api`
-there is no account and progress stays in the browser. The server must list the site in `CORS_ORIGINS`.
+`server/.venv/Scripts/python tools/web/build.py --firebase` writes `web/build/site`; `--api https://<server>` uses our own server instead (list the site in
+its `CORS_ORIGINS`); `--youtube` writes `web/build/youtube`. Without any of them there is no account and progress stays in the browser.
+
+**Accounts on Firebase** (free Spark plan, since 2026-12-29): email login and a Firestore database in Europe (`eur3`, can't be changed), closed by
+`deploy/firestore.rules`. Settings for the build: `firebase apps:sdkconfig WEB` into `web/firebase-config.json` (git-ignored; `apiKey`, `projectId`, and `googleClientId`, the web client below). Each sync adds
+one entry with the changed records in our server's own format, so moving later means sending every log to `/v1/profiles/{id}/sync` in order of `at`; the logins can stay
+on Firebase or be exported with `firebase auth:export`. Free limits: 50,000 reads and 20,000 writes a day, 1 GB; the site itself 360 MB of traffic a day. Changed rules take
+up to 10 minutes to reach every Google server; until then some requests are still judged by the old ones.
 Tests: `node --test web/test/engine.test.js` (after a site build); `SPEAKO_API=<throwaway server> node --test web/test/sync.test.js` makes accounts, so never
-point it at the real server. The lesson rules in `web/js/engine.js` are a port of the Kotlin ones: change both.
+point it at the real server. `SPEAKO_FIREBASE=1 node --test web/test/cloud.test.js` checks login, sync and the access rules on Firebase and deletes its test accounts. The lesson rules in `web/js/engine.js` are a port of the Kotlin ones: change both.
 
 Not in the web version: conversations, Kami News, speaking, crosswords, the Sparks shop, the tutor, statistics, Google sign-in, explanations in other languages.
 

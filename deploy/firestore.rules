@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A learner's progress: one entry per sync, only ever added (web/js/cloud.js). Nothing else is open.
+    match /u/{uid}/log/{entry} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['at', 'c'])
+        && request.resource.data.at == request.time
+        && request.resource.data.c is string && request.resource.data.c.size() <= 200000;
+    }
+  }
+}

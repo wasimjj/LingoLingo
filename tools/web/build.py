@@ -1,8 +1,9 @@
 """Builds the web version from the released levels.
 
-    python tools/web/build.py [--api https://server] [--youtube]
+    python tools/web/build.py [--firebase | --api https://server | --youtube]
 
-web/build/site: for any web host. Without --api there is no account and progress stays in the browser.
+web/build/site: for any web host, with the privacy page. Accounts are on Firebase (web/firebase-config.json) or on our own server;
+without either, progress stays in the browser.
 web/build/youtube: with --youtube, for YouTube Playables: no account (YouTube allows no other server) and YouTube's own save.
 """
 import argparse
@@ -37,12 +38,18 @@ def trim(p):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--api", default="")
-    ap.add_argument("--youtube", action="store_true")
+    kind = ap.add_mutually_exclusive_group()
+    kind.add_argument("--api", default="")
+    kind.add_argument("--firebase", action="store_true")
+    kind.add_argument("--youtube", action="store_true")
     a = ap.parse_args()
-    if a.youtube and a.api:
-        sys.exit("The YouTube version can't use a server")
-    api = a.api.rstrip("/")
+    api, servers, firebase = a.api.rstrip("/"), a.api.rstrip("/"), None
+    gsi = ""
+    if a.firebase:
+        c = json.loads((WEB / "firebase-config.json").read_text(encoding="utf-8"))
+        firebase = {"key": c["apiKey"], "project": c["projectId"], "google": c.get("googleClientId")}
+        servers = "https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://accounts.google.com/gsi/"
+        gsi = "img-src 'self' data:; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; "
     packs_dir, out = WEB / "build" / "packs", WEB / "build" / ("youtube" if a.youtube else "site")
     subprocess.run([sys.executable, "-X", "utf8", ROOT / "tools/content/compile.py", "--release", "--quiet", "--out", packs_dir], check=True)
     packs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(packs_dir.glob("fr-en-s*.json"))]
@@ -51,11 +58,11 @@ def main():
         sys.exit("No released levels")
 
     shutil.rmtree(out, ignore_errors=True)
-    shutil.copytree(WEB, out, ignore=lambda d, names: {"build", "test", "package.json"} & set(names) if Path(d) == WEB else [])
+    shutil.copytree(WEB, out, ignore=lambda d, names: {"build", "test", "package.json", "firebase-config.json"} & set(names) if Path(d) == WEB else [])
     write = lambda name, data: ((out / name).parent.mkdir(parents=True, exist_ok=True), (out / name).write_text(data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n"))
     for i, p in enumerate(packs, 1):
         write(f"content/s{i:02}.json", p)
-    write("content/index.json", {"api": api, "packs": [f"s{i:02}.json" for i in range(1, len(packs) + 1)]})
+    write("content/index.json", {"api": api, "firebase": firebase, "packs": [f"s{i:02}.json" for i in range(1, len(packs) + 1)]})
 
     v = json.loads((ASSETS / "fr.json").read_text(encoding="utf-8"))
     needed = sayable({x for p in packs for k in ("vocab", "sentences") for e in p[k].values() for x in [e["text"], e.get("from", ""), *e.get("alt", [])]})
@@ -71,13 +78,14 @@ def main():
         (out / "sw.js").unlink()
         (out / "manifest.webmanifest").unlink()
     else:
-        head = (f'<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; connect-src \'self\' {api}; style-src \'self\' \'unsafe-inline\'; object-src \'none\'; base-uri \'none\'">\n'
+        head = (f'<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; connect-src \'self\' {servers}; {gsi}style-src \'self\' \'unsafe-inline\'{" https://accounts.google.com/gsi/style" if gsi else ""}; object-src \'none\'; base-uri \'none\'">\n'
                 '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/icon-192.png">')
     write("index.html", html.replace("<!--HEAD-->", head))
     if not a.youtube:
         shell = sorted(f for f in out.rglob("*") if f.is_file() and "voices" not in f.relative_to(out).parts[:1] and f.name != "sw.js")
         version = hashlib.sha256(b"".join(f.read_bytes() for f in shell)).hexdigest()[:12]
         files = ["./"] + [f.relative_to(out).as_posix() for f in shell]
+        shutil.copyfile(ROOT / "deploy/site/privacy.html", out / "privacy.html")  # after the list: always read fresh
         write("sw.js", (out / "sw.js").read_text(encoding="utf-8").replace("VERSION", version).replace("/*FILES*/", ", ".join(map(json.dumps, files))))
 
     all_files = [f for f in out.rglob("*") if f.is_file()]

@@ -1,6 +1,7 @@
 // Optional account: the same server and rules as the Android app (net/ApiClient.kt, data/records/RecordSync.kt).
 export class Account {
-  constructor(base, store, disk) { Object.assign(this, { base, store, disk, session: base ? JSON.parse(disk.getItem('speako_session') ?? 'null') : null, busy: null }); }
+  constructor(base, store, disk) { Object.assign(this, { base, store, disk, session: null, busy: null }); if (base) this.load(); }
+  load() { this.session = JSON.parse(this.disk.getItem('speako_session') ?? 'null'); }
 
   async call(method, path, body, bearer) {
     let r;
@@ -12,8 +13,15 @@ export class Account {
     const d = typeof o.detail === 'string' ? o.detail : o.detail?.[0]?.msg?.replace('Value error, ', '');
     throw Object.assign(new Error(d ?? (r.status === 429 ? 'Too many attempts. Wait a minute and try again.' : 'Something went wrong. Try again later.')), { status: r.status });
   }
-  keep(o) {
-    this.session = o && { account: o.account.id, email: o.account.email, profile: o.account.profiles[0].id, access: o.access_token, refresh: o.refresh_token };
+  // What depends on the server; cloud.js has its own.
+  toSession(o) { return { account: o.account.id, email: o.account.email, profile: o.account.profiles[0].id, access: o.access_token, refresh: o.refresh_token }; }
+  async auth(kind, body) { return this.toSession(await this.call('POST', '/v1/auth/' + kind, body)); }
+  async renew(refresh) { return this.toSession(await this.call('POST', '/v1/auth/refresh', { refresh_token: refresh })); }
+  release(refresh) { this.call('POST', '/v1/auth/logout', { refresh_token: refresh }).catch(() => {}); }
+  erase() { return this.authed('DELETE', '/v1/me'); }
+
+  keep(session) {
+    this.session = session;
     this.session ? this.disk.setItem('speako_session', JSON.stringify(this.session)) : this.disk.removeItem('speako_session');
   }
   async authed(method, path, body) {
@@ -23,7 +31,7 @@ export class Account {
       const used = this.session.access, renew = async () => {
         const now = JSON.parse(this.disk.getItem('speako_session') ?? 'null');
         if (now && now.access !== used) { this.session = now; return; }
-        try { this.keep(await this.call('POST', '/v1/auth/refresh', { refresh_token: this.session.refresh })); }
+        try { this.keep(await this.renew(this.session.refresh)); }
         catch (x) { if (x.status === 401) { this.keep(null); throw new Error('Please sign in again. Your progress is safe in this browser.'); } throw x; }
       };
       await (navigator.locks ? navigator.locks.request('speako_refresh', renew) : renew());
@@ -32,19 +40,23 @@ export class Account {
   }
   /** Signs in or registers. Progress made here before joins the account. [replace]: asked when this browser holds someone else's. */
   async enter(kind, body, replace) {
-    const o = await this.call('POST', '/v1/auth/' + kind, body);
-    if (this.store.owner && this.store.owner !== o.account.id) {
-      if (!replace()) { this.call('POST', '/v1/auth/logout', { refresh_token: o.refresh_token }).catch(() => {}); return; }
+    const s = await this.auth(kind, body);
+    if (this.store.owner && this.store.owner !== s.account) {
+      if (!replace()) { this.release(s.refresh); return; }
       this.store.records.clear();
     }
-    this.keep(o);
-    this.store.owner = o.account.id; this.store.cursor = 0;
+    this.keep(s);
+    this.store.owner = s.account; this.store.cursor = 0;
     for (const r of this.store.records.values()) r.dirty = true;
     await this.store.flush();
     await this.sync();
   }
   /** Sends what changed here, takes what changed elsewhere. One at a time. */
-  sync() { return this.busy ??= this.run().finally(() => { this.busy = null; }); }
+  sync() {
+    this.load(); // another tab may have signed out or in
+    if (!this.session || this.store.owner !== this.session.account) return Promise.resolve();
+    return this.busy ??= this.run().finally(() => { this.busy = null; });
+  }
   async run() {
     for (let round = 0; round < 20 && this.session; round++) {
       const out = [...this.store.records.values()].filter(r => r.dirty).slice(0, 500), sent = out.map(r => r.ts);
@@ -63,6 +75,13 @@ export class Account {
     this.keep(null);
     this.store.records.clear(); this.store.cursor = 0; this.store.owner = null;
     await this.store.flush();
-    if (refresh) this.call('POST', '/v1/auth/logout', { refresh_token: refresh }).catch(() => {});
+    if (refresh) this.release(refresh);
+  }
+  /** Deletes the account and everything stored for it. The progress in this browser stays. */
+  async remove() {
+    await this.erase();
+    this.keep(null);
+    this.store.owner = null; this.store.cursor = 0;
+    await this.store.flush();
   }
 }

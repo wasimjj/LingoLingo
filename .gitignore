@@ -81,3 +81,7 @@ deploy/.firebase/
 
 # Made by tools/voice/split.py for store builds
 voices/src/
+
+# Firebase web app settings, made with: firebase apps:sdkconfig WEB
+web/firebase-config.json
+.firebase/
