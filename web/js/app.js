@@ -17,10 +17,10 @@ const show = (...kids) => { root.replaceChildren(...kids.flat(9).filter(Boolean)
 const say = text => { $('#live').textContent = text; };
 const button = (text, onclick, cls = 'main', more) => h('button', { type: 'button', cls, onclick, ...more }, text);
 
-const storeText = (icon, small, big) => [h('img', { src: `icons/${icon}.svg`, alt: '', width: '28', height: '28' }), h('span', null, h('small', null, small), ' ', h('b', null, big))];
+/** Google's own badge, unchanged: its picture holds the free space Google asks for, and no other store button may be larger. */
 const phoneApps = () => !P.onYouTube && h('div', { cls: 'row wrap stores' },
-  h('a', { cls: 'store', href: 'https://play.google.com/store/apps/details?id=com.dgs.learn.languages', target: '_blank', rel: 'noopener' }, storeText('play', 'Get the app for', 'Android')),
-  h('div', { cls: 'store soon' }, storeText('phone', 'Coming soon for', 'iPhone')));
+  h('a', { href: 'https://play.google.com/store/apps/details?id=com.dgs.learn.languages', target: '_blank', rel: 'noopener' }, h('img', { src: 'icons/google-play-badge.png', alt: 'Get it on Google Play', width: '186', height: '72' })),
+  h('div', { cls: 'store' }, h('img', { src: 'icons/phone.svg', alt: '', width: '28', height: '28' }), h('span', null, h('small', null, 'Coming soon for'), ' ', h('b', null, 'iPhone'))));
 
 let course, voices, store, account, stats;
 
@@ -224,7 +224,8 @@ function settings() {
     phoneApps(),
     P.onYouTube && h('p', { cls: 'muted small' }, 'YouTube keeps this progress. It is separate from the Speako app.'),
     h('p', { cls: 'muted small' }, 'Lessons are written with the help of AI and are still being checked by people. The voices are AI voices.'),
-    !P.onYouTube && h('p', { cls: 'small' }, h('a', { href: 'https://speakoapp.web.app/privacy', target: '_blank', rel: 'noopener' }, 'Privacy policy')));
+    !P.onYouTube && h('p', { cls: 'small' }, h('a', { href: 'https://speakoapp.web.app/privacy', target: '_blank', rel: 'noopener' }, 'Privacy policy')),
+    !P.onYouTube && h('p', { cls: 'muted small' }, 'Google Play and the Google Play logo are trademarks of Google LLC.'));
 }
 function accountForm(done) {
   const problem = h('p', { cls: 'error', role: 'alert' });
