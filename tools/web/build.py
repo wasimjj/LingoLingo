@@ -47,9 +47,9 @@ def main():
     gsi = ""
     if a.firebase:
         c = json.loads((WEB / "firebase-config.json").read_text(encoding="utf-8"))
-        firebase = {"key": c["apiKey"], "project": c["projectId"], "google": c.get("googleClientId")}
-        servers = "https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://accounts.google.com/gsi/"
-        gsi = "img-src 'self' data:; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; "
+        firebase = {"key": c["apiKey"], "project": c["projectId"], "google": c.get("googleClientId"), "stats": c.get("measurementId")}
+        servers = "https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://accounts.google.com/gsi/ https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com"
+        gsi = "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; script-src 'self' https://accounts.google.com/gsi/client https://www.googletagmanager.com; frame-src https://accounts.google.com/gsi/; "
     packs_dir, out = WEB / "build" / "packs", WEB / "build" / ("youtube" if a.youtube else "site")
     subprocess.run([sys.executable, "-X", "utf8", ROOT / "tools/content/compile.py", "--release", "--quiet", "--out", packs_dir], check=True)
     packs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(packs_dir.glob("fr-en-s*.json"))]

@@ -2,6 +2,7 @@ import * as E from './engine.js';
 import { Store } from './store.js';
 import { Account } from './account.js';
 import { CloudAccount } from './cloud.js';
+import { Stats, sessionEvent } from './stats.js';
 import * as P from './platform.js';
 
 const $ = s => document.querySelector(s), root = $('#app');
@@ -16,7 +17,7 @@ const show = (...kids) => { root.replaceChildren(...kids.flat(9).filter(Boolean)
 const say = text => { $('#live').textContent = text; };
 const button = (text, onclick, cls = 'main', more) => h('button', { type: 'button', cls, onclick, ...more }, text);
 
-let course, voices, store, account;
+let course, voices, store, account, stats;
 
 // --- sound: the app's recordings; the browser's own voice where there is none ---
 const player = new Audio();
@@ -44,7 +45,7 @@ function home() {
       button('⚙', settings, 'icon', { 'aria-label': 'Settings and account' })),
     h('section', { cls: 'card' }, h('div', { cls: 'row' }, h('span', { cls: 'grow' }, `Today: ${min} of ${goal} min`), min >= goal && '✓'), bar(min / goal, 'Daily goal'),
       h('p', { cls: 'muted small' }, st.last === today ? "Today's streak is done." : days ? `One whole lesson today keeps your ${days}-day streak.` : 'Finish one whole lesson to start a streak.')),
-    survey(s, next),
+    stats.open ? askStats() : survey(s, next),
     (due > 0 || wrong > 0) && h('section', { cls: 'card' }, h('h2', null, 'Practise'), due > 0 && button(`Review ${due} due word${due > 1 ? 's' : ''} and sentences`, () => practise('review', store.due()), 'choice'),
       wrong > 0 && button(`Go over your mistakes (${wrong})`, () => practise('mistakes', store.mistakes().slice(0, 12)), 'choice')),
     course.levels.map(l => level(l, s, next)),
@@ -77,15 +78,22 @@ function dialog(title, ...body) {
   document.body.append(d); d.showModal(); return d;
 }
 
-// --- three questions about the level (domain/Survey.kt). Kept with the progress; the web version has no statistics yet. ---
+/** Asked once, on Home; the switch is in Settings. */
+const askStats = () => h('section', { cls: 'card' }, h('h2', null, 'Help improve Speako?'), h('p', { cls: 'small' }, 'May we collect statistics about how lessons go? This covers time spent, scores, lessons left unfinished, words often missed, survey answers, and basic details such as browser and country. Never your email or anything you type. Google (Firebase) processes them for us and stores a random number in this browser. Say yes only if you are 16 or older.'),
+  button('Yes, share statistics', () => { stats.allow(true); home(); }, 'choice'), button("No, don't share", () => { stats.allow(false); home(); }, 'choice'));
+
+// --- three questions about the level (domain/Survey.kt). Only with statistics on: without them the answers would go nowhere. ---
 const QUESTIONS = [['like', n => `Do you like Level ${n}?`, ['Not at all', 'Not much', "It's okay", 'I like it', 'I love it']],
   ['difficulty', n => `How hard is Level ${n}?`, ['Much too easy', 'A bit easy', 'Just right', 'A bit hard', 'Much too hard']],
   ['recommend', () => 'Would you tell a friend about Speako?', ['Definitely not', 'Probably not', 'Maybe', 'Probably', 'Definitely']]];
 function survey(s, next) {
   const l = course.levels.find(x => x.ordinal === next?.level), asked = store.all('pref').filter(r => r.key.startsWith('survey|')), key = `survey|${store.course}|${l?.ordinal}`, mine = store.data('pref', key) ?? {};
-  if (!l || mine.done || (asked.length >= 3 && !store.data('pref', key)) || !l.units[0].lessons.every(k => s.lessons.has(k.id))) return null;
+  if (!stats.on || !l || mine.done || (asked.length >= 3 && !store.data('pref', key)) || !l.units[0].lessons.every(k => s.lessons.has(k.id))) return null;
   const at = QUESTIONS.findIndex(q => !(q[0] in mine)), [id, text, answers] = QUESTIONS[at];
-  const keep = more => { store.put('pref', key, { ...mine, ...more }); store.flush(); home(); };
+  const keep = more => {
+    if (more[id]) stats.send('survey_answer', { level: l.ordinal, question: id, answer: more[id] });
+    store.put('pref', key, { ...mine, ...more }); store.flush(); home();
+  };
   return h('section', { cls: 'card' }, h('p', { cls: 'small muted' }, `Question ${at + 1} of ${QUESTIONS.length}`), h('h2', null, text(l.ordinal)),
     answers.map((a, i) => button(a, () => keep({ [id]: i + 1, done: at === QUESTIONS.length - 1 }), 'choice')), button('No, thanks', () => keep({ done: true }), 'quiet'));
 }
@@ -133,7 +141,7 @@ function exercise(act, s, step) {
     onward.focus();
   }
   show(
-    h('header', { cls: 'row' }, button('✕', () => { hush(); if (s.total === 0 || confirm('Leave this session? Its answers will be lost.')) home(); }, 'icon', { 'aria-label': 'Leave' }), bar(s.progress, 'Progress')),
+    h('header', { cls: 'row' }, button('✕', () => { hush(); if (s.total === 0 || confirm('Leave this session? Its answers will be lost.')) { stats.send(...sessionEvent(act, s)); home(); } }, 'icon', { 'aria-label': 'Leave' }), bar(s.progress, 'Progress')),
     h('h1', null, heading),
     ex.type === 'listen' ? h('div', { cls: 'row' }, speaker(ex.prompt), speaker(ex.prompt, true), button("Can't listen now", () => { s.skip(); s.advance(); step(); }, 'quiet'))
       : ex.prompt && h('div', { cls: 'row' }, french && speaker(ex.prompt), h('p', { cls: 'learn', ...(french && fr) }, ex.prompt)),
@@ -178,6 +186,8 @@ function tilesView(ex, pick) {
 
 async function finish(act, s) {
   const r = store.finish(act, s, course);
+  r.again.forEach(([content_id, times]) => stats.send('missed_again', { content_id, times }));
+  stats.send(...sessionEvent(act, s, r));
   try { await store.flush(); } catch { alert("This browser can't save your progress. Its storage may be full or switched off."); }
   P.score(store.xp());
   sync();
@@ -204,9 +214,10 @@ function settings() {
   const goals = h('div', { cls: 'row wrap' }, [5, 10, 15, 20, 30].map(m => button(`${m} min`, () => { store.setGoal(m); store.flush(); sync(); d.close(); again(); }, 'choice', { style: 'width:auto', 'aria-pressed': String((store.data('pref', 'goal_time')?.next || store.goal()) === m) })));
   const again = () => started() ? home() : welcome();
   const d = dialog('Settings', started() && [h('h3', null, 'Daily goal'), goals, h('p', { cls: 'muted small' }, 'A new goal counts from tomorrow.')], account.base && accountForm(() => { d.close(); again(); }),
+    stats.id && h('label', { cls: 'row' }, h('input', { type: 'checkbox', checked: stats.on, onchange: e => stats.allow(e.target.checked) }), 'Share usage statistics'),
     P.onYouTube && h('p', { cls: 'muted small' }, 'YouTube keeps this progress. It is separate from the Speako app.'),
     h('p', { cls: 'muted small' }, 'Lessons are written with the help of AI and are still being checked by people. The voices are AI voices.'),
-    !P.onYouTube && h('p', { cls: 'small' }, h('a', { href: 'https://speako-380b5.web.app/privacy', target: '_blank', rel: 'noopener' }, 'Privacy policy')));
+    !P.onYouTube && h('p', { cls: 'small' }, h('a', { href: 'https://speakoapp.web.app/privacy', target: '_blank', rel: 'noopener' }, 'Privacy policy')));
 }
 function accountForm(done) {
   const problem = h('p', { cls: 'error', role: 'alert' });
@@ -247,6 +258,7 @@ async function main() {
     const [v, ...packs] = await Promise.all([json('content/voices.json'), ...list.packs.map(p => json(`content/${p}`))]);
     voices = v; course = E.makeCourse(packs);
     store = await new Store(P.disk).open();
+    stats = new Stats(list.firebase?.stats, list.firebase ? localStorage : null);
     account = list.firebase ? new CloudAccount(list.firebase, store, localStorage) : new Account(list.api, store, list.api ? localStorage : null);
   } catch (e) {
     console.error(e);

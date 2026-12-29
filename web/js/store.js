@@ -90,10 +90,12 @@ export class Store {
 
   // --- writes ---
   start(level, minutes) {
+    const real = this.clock; this.clock = () => 1; // defaults, not choices: anything the account already has is newer and wins
     this.put('enrollment', this.course, { explain: 'en', start: level, active: true });
     if (!this.data('pref', 'goal_time')) this.put('pref', 'goal_time', { min: minutes, next: 0, from: '' });
     const p = this.data('pref', 'profile') ?? {};
     this.put('pref', 'profile', { name: '', ...p, onboarded: true, active_course: this.course });
+    this.clock = real;
   }
   setGoal(minutes) { // a change counts from tomorrow, as in the app
     const now = this.goal(), t = this.today();
@@ -108,13 +110,18 @@ export class Store {
     const source = sources[act.kind];
     if (session.millis > 0) this.put('time', uuid(), { ms: session.millis, day, source });
     const own = act.kind === 'lesson' && new Set([...act.part.words.map(i => act.lesson.words[i].id), ...act.part.sentences.map(i => act.lesson.sentences[i].id)]);
+    const out = { xp: 0, partial: false, again: [] };
     for (const id of new Set([...session.missed, ...session.good])) {
       const key = `${c}|${id}`, missed = session.missed.has(id);
-      if (missed) this.put('mistake', key, { count: (this.data('mistake', key)?.count ?? 0) + 1, last: day, skill: id.includes('.s.') ? 'sentences' : 'vocabulary' });
+      if (missed) {
+        const count = (this.data('mistake', key)?.count ?? 0) + 1;
+        this.put('mistake', key, { count, last: day, skill: id.includes('.s.') ? 'sentences' : 'vocabulary' });
+        if (count > 1) out.again.push([id, count]);
+      }
       else if (this.data('mistake', key)) this.put('mistake', key, {}, true);
       if (!own || own.has(id)) this.put('srs', key, review(this.data('srs', key), !missed, session.good.has(id), day));
     }
-    const out = { accuracy: session.accuracy, xp: 0, partial: false };
+    out.accuracy = session.accuracy;
     let sparks = 0;
     const earn = (key, n, reason) => { if (this.once('spark', key, { n, reason, day })) sparks += n; };
     const event = (key, xp, extra) => this.put('xp', key, { xp, day, source, course: c, ...extra });

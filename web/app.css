@@ -40,3 +40,4 @@ details { background: var(--surface); border-radius: 20px; box-shadow: var(--sha
 dialog { border: 0; border-radius: 20px; background: var(--ground); color: var(--text); width: min(92vw, 28rem); padding: 1.25rem; } dialog::backdrop { background: #0008; }
 @media (prefers-reduced-motion: no-preference) { .pop { animation: pop .35s ease-out; } @keyframes pop { from { transform: scale(.85); opacity: 0; } } }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+input[type=checkbox] { width: 24px; min-height: 24px; accent-color: var(--accent); }

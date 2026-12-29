@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import * as E from '../js/engine.js';
 import { Store } from '../js/store.js';
+import { Stats, sessionEvent } from '../js/stats.js';
 
 const dir = new URL('../build/site/content/', import.meta.url), read = f => JSON.parse(readFileSync(new URL(f, dir)));
 const course = E.makeCourse(readdirSync(dir).filter(f => /^s\d/.test(f)).sort().map(read));
@@ -81,4 +82,28 @@ test('merging never loses progress, and events are never replaced', () => {
   assert.equal(s.xp(), 30);
   s.put('mistake', 'fr|m', { count: 1 }); s.apply({ kind: 'mistake', key: 'fr|m', data: {}, deleted: true, ts: 900 });
   assert.equal(s.mistakes().length, 0);
+});
+
+test('defaults from a first start never beat what an account already has', () => {
+  const s = new Store(memory(), 'fr', () => 5000);
+  s.start(1, 10);
+  s.apply({ kind: 'pref', key: 'goal_time', data: { min: 30, next: 0, from: '' }, ts: 200 });
+  s.apply({ kind: 'enrollment', key: 'fr', data: { explain: 'ur', start: 5, active: true }, ts: 200 });
+  assert.equal(s.goal(), 30); assert.equal(s.data('enrollment', 'fr').explain, 'ur'); assert.equal(s.data('enrollment', 'fr').start, 5);
+  s.setGoal(15); assert.ok(s.get('pref', 'goal_time').ts >= 5000); // a real choice counts
+});
+
+test('statistics: the same events as the app, and nothing without a yes', () => {
+  const k = course.lessons[0], act = { kind: 'lesson', lesson: k, at: 1 }, s = { millis: 61_500, accuracy: 80, total: 7 };
+  const base = { activity: 'Lesson', seconds: 61, level: 1, content_id: k.id, part: 2 };
+  assert.deepEqual(sessionEvent(act, s, { partial: false }), ['lesson_completed', { ...base, score: 80 }]);
+  assert.equal(sessionEvent(act, s, { partial: true })[0], 'session_done');
+  assert.deepEqual(sessionEvent(act, s), ['session_quit', { ...base, answered: 7 }]);
+  assert.deepEqual(sessionEvent({ kind: 'test', level: course.levels[1] }, s, { passed: false }), ['level_test_failed', { activity: 'LevelTest', seconds: 61, score: 80, level: 2 }]);
+  const kept = new Map(), disk = { getItem: x => kept.get(x) ?? null, setItem: (x, v) => kept.set(x, v) }, stats = new Stats('G-TEST', disk);
+  globalThis.gtag = () => assert.fail('sent without a yes');
+  assert.equal(stats.open, true); stats.send('x', {});
+  globalThis.document = { cookie: '' };
+  stats.allow(false); stats.send('x', {}); assert.equal(stats.open, false); assert.equal(new Stats('G-TEST', disk).on, false);
+  assert.equal(new Stats(undefined, null).open, false);
 });
