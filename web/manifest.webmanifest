@@ -1,0 +1,16 @@
+{
+  "id": "speako",
+  "name": "Speako: Learn French",
+  "short_name": "Speako",
+  "description": "Learn French step by step: short lessons, spoken aloud, from your first word to B1.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDF0F5",
+  "theme_color": "#EDF0F5",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
