@@ -72,7 +72,7 @@ voice reads those lines. Recordings of unreleased levels are left out. `tools/vo
 | Personal info | Email address, name (display name), user IDs (Google account number, with Google sign-in): account management |
 | App activity | In-app progress (synced): app functionality |
 | Messages | Tutor chats: sent to an AI service to answer; not stored by us |
-| App activity, app info and performance, device or other IDs, approximate location | Usage statistics (Google Analytics for Firebase), optional, only after the learner says yes: analytics. No advertising ID. Applies to every build made with `google-services.json`, also the offline beta |
+| App activity, app info and performance (**crash logs and diagnostics from 1.1.2**), device or other IDs, approximate location | Usage statistics and crash reports (Google Analytics for Firebase, Crashlytics), optional, only after the learner says yes: analytics. No advertising ID. Applies to every build made with `google-services.json`, also the offline beta |
 | Audio | No. Speech recognition runs on the device; self-recordings stay on the phone |
 | Shared with third parties | Tutor text goes to the AI services that process it (Groq, Google, OpenRouter); not shared for ads or marketing |
 | Encrypted in transit | Yes (HTTPS) |
@@ -81,16 +81,35 @@ voice reads those lines. Recordings of unreleased levels are left out. `tools/vo
 ### Usage statistics (Firebase, free Spark plan)
 1. Owner: create a Firebase project with Google Analytics, add the Android app `com.dgs.learn.languages` (and `com.multilingo.app.qa` to
    test), download `google-services.json` into `app/` (git-ignored: the repository is public). Without it the app builds, never asks and sends nothing.
-2. Google Analytics → Admin → Custom definitions: add the event parameters `activity`, `content_id` and `level` as dimensions, and
-   `score`, `seconds`, `answered` and `times` as metrics. They appear in reports only from then on.
+2. Google Analytics → Admin → Custom definitions: add the event parameters `activity`, `content_id`, `level` and `question` as dimensions, and
+   `score`, `seconds`, `answered`, `times` and `answer` as metrics. They appear in reports only from then on.
 3. Events: `session_done`, `lesson_completed`, `session_quit`, `level_test_passed`, `level_test_failed`, `missed_again`
-   (an item missed twice or more since it was last mastered). Built in `ui/Usage.kt`.
+   (an item missed twice or more since it was last mastered), built in `ui/Usage.kt`; `survey_answer` (`level`, `question` = like, difficulty or
+   recommend, `answer` 1 to 5), asked after a level's first unit, for three levels at most (`domain/Survey.kt`).
+4. Crash reports (Crashlytics, free) follow the same consent. A yes given before 1.1.2 doesn't cover them: the setting must be switched off and on.
 
 ### Forced updates
 Every release on Google Play is a forced one: when Play has a newer `versionCode`, the app shows "Update Speako to continue" and
 nothing else until it is installed (`data/Updates.kt`). It asks at the start and after 30 minutes away. Offline, or when the app was
 not installed from Play, it opens as usual. Versions released before this was added can't be forced. Checked with a real update from Play on 2026-12-27 (1.1.0 to 1.1.1). Test the real update with two
 versions on the internal testing track; in a debug build an empty file `files/qa_update` pretends there is one.
+
+### Web version and other stores
+`server/.venv/Scripts/python tools/web/build.py [--api https://<server>] [--youtube]` writes `web/build/site` or `web/build/youtube`. Without `--api`
+there is no account and progress stays in the browser. The server must list the site in `CORS_ORIGINS`.
+Tests: `node --test web/test/engine.test.js` (after a site build); `SPEAKO_API=<throwaway server> node --test web/test/sync.test.js` makes accounts, so never
+point it at the real server. The lesson rules in `web/js/engine.js` are a port of the Kotlin ones: change both.
+
+Not in the web version: conversations, Kami News, speaking, crosswords, the Sparks shop, the tutor, statistics, Google sign-in, explanations in other languages.
+
+| Where | How | Limits (checked 2026-12-29) |
+|---|---|---|
+| Windows, Mac, iPhone, any browser | the website, "Install" or "Add to Home Screen" | needs hosting; shared progress needs the server |
+| Microsoft Store | the website as a PWA | free individual registration; needs the public address first |
+| YouTube Playables | `web/build/youtube` | early access by request form; no other servers allowed, so its progress can't join the account; educational apps not confirmed |
+| Samsung Galaxy Store | the Android app | seller account; possibly a business registration |
+| Amazon Appstore | the Android app without Google services | Fire tablets and TV only since 2025-08-20; needs its own build |
+| Apple App Store | an iOS app | US$99 a year and a Mac |
 
 ### Google sign-in
 Off until a client ID exists. It needs the server: the store build without one has no accounts.
