@@ -17,6 +17,8 @@ const show = (...kids) => { root.replaceChildren(...kids.flat(9).filter(Boolean)
 const say = text => { $('#live').textContent = text; };
 const button = (text, onclick, cls = 'main', more) => h('button', { type: 'button', cls, onclick, ...more }, text);
 
+const phoneApps = () => !P.onYouTube && h('div', { cls: 'center' }, h('a', { style: 'display:inline-block;padding:.8rem 1rem', href: 'https://play.google.com/store/apps/details?id=com.dgs.learn.languages', target: '_blank', rel: 'noopener' }, '📱 Get the Android app'), h('p', { cls: 'muted small' }, 'iPhone app coming soon'));
+
 let course, voices, store, account, stats;
 
 // --- sound: the app's recordings; the browser's own voice where there is none ---
@@ -45,6 +47,7 @@ function home() {
       button('⚙', settings, 'icon', { 'aria-label': 'Settings and account' })),
     h('section', { cls: 'card' }, h('div', { cls: 'row' }, h('span', { cls: 'grow' }, `Today: ${min} of ${goal} min`), min >= goal && '✓'), bar(min / goal, 'Daily goal'),
       h('p', { cls: 'muted small' }, st.last === today ? "Today's streak is done." : days ? `One whole lesson today keeps your ${days}-day streak.` : 'Finish one whole lesson to start a streak.')),
+    phoneApps(),
     stats.open ? askStats() : survey(s, next),
     (due > 0 || wrong > 0) && h('section', { cls: 'card' }, h('h2', null, 'Practise'), due > 0 && button(`Review ${due} due word${due > 1 ? 's' : ''} and sentences`, () => practise('review', store.due()), 'choice'),
       wrong > 0 && button(`Go over your mistakes (${wrong})`, () => practise('mistakes', store.mistakes().slice(0, 12)), 'choice')),
@@ -207,7 +210,7 @@ function welcome() {
   const starts = [[1, "I'm new to French"], [5, 'I know some basics (Level 5)'], [9, 'I can have simple conversations (Level 9)']].filter(([v]) => course.levels.some(l => l.ordinal === v));
   show(h('div', { cls: 'center stack' }, h('img', { src: 'icons/icon-192.png', alt: '', width: '96', height: '96', style: 'margin:auto;border-radius:22px' }), h('h1', null, 'Learn French with Speako'), h('p', { cls: 'muted' }, 'Short lessons, spoken aloud. Free.')),
     group('Where do you start?', starts, 1, v => { from = v; }), group('How long each day?', [5, 10, 15, 20, 30].map(m => [m, `${m} minutes`]), 10, v => { minutes = v; }),
-    button('Start', async () => { store.start(from, minutes); await store.flush(); home(); }), account.base && button('I already have an account', settings, 'quiet'));
+    button('Start', async () => { store.start(from, minutes); await store.flush(); home(); }), account.base && button('I already have an account', settings, 'quiet'), phoneApps());
 }
 
 function settings() {
@@ -215,6 +218,7 @@ function settings() {
   const again = () => started() ? home() : welcome();
   const d = dialog('Settings', started() && [h('h3', null, 'Daily goal'), goals, h('p', { cls: 'muted small' }, 'A new goal counts from tomorrow.')], account.base && accountForm(() => { d.close(); again(); }),
     stats.id && h('label', { cls: 'row' }, h('input', { type: 'checkbox', checked: stats.on, onchange: e => stats.allow(e.target.checked) }), 'Share usage statistics'),
+    phoneApps(),
     P.onYouTube && h('p', { cls: 'muted small' }, 'YouTube keeps this progress. It is separate from the Speako app.'),
     h('p', { cls: 'muted small' }, 'Lessons are written with the help of AI and are still being checked by people. The voices are AI voices.'),
     !P.onYouTube && h('p', { cls: 'small' }, h('a', { href: 'https://speakoapp.web.app/privacy', target: '_blank', rel: 'noopener' }, 'Privacy policy')));
