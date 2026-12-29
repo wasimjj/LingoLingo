@@ -49,6 +49,9 @@ data class ProgressSnapshot(
     val bonusRunsToday: Int = 0,
     /** Levels whose bonus theme was bought. */
     val themes: Set<Int> = emptySet(),
+    /** Accuracy of first lesson completions in this course, oldest first, and of passed level tests (see [JumpAdvice]). */
+    val firsts: List<Int> = emptyList(),
+    val testBests: Map<Int, Int> = emptyMap(),
 ) {
     companion object {
         fun of(repo: ProgressRepo, courseId: String?, today: LocalDate): ProgressSnapshot {
@@ -66,7 +69,7 @@ data class ProgressSnapshot(
                 courseState = repo.courseState(courseId), mistakes = repo.mistakes(courseId),
                 dueCount = Srs.dueQueue(cards, today).size, scenarios = repo.scenarios(courseId),
                 cards = cards.associateBy { it.itemId }, lessonBest = repo.lessonBests(courseId), openParts = repo.openParts(courseId),
-                themes = repo.themes(courseId),
+                themes = repo.themes(courseId), firsts = repo.firstCompletions(courseId), testBests = repo.testBests(courseId),
             )
         }
     }

@@ -84,8 +84,9 @@ fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit, onCall: () -> Unit) {
     val persona = mode.host?.let(Cast::byId)?.name ?: stringResource(R.string.kami_name)
     androidx.compose.runtime.SideEffect { vm.tutorPersona = persona }
     val small = largeText() || LocalConfiguration.current.screenHeightDp < 640
-    val rows = vm.tutorLines.size + (if (small) 1 else 0) + (if (vm.aiBusy) 1 else 0)
-    LaunchedEffect(rows) { if (vm.tutorLines.isNotEmpty()) state.animateScrollToItem(rows - 1) }
+    val writing = vm.aiBusy && vm.tutorLines.lastOrNull()?.fromLearner == true // not when the reply is for another mode
+    val rows = vm.tutorLines.size + (if (small) 1 else 0) + (if (writing) 1 else 0)
+    LaunchedEffect(mode, rows) { if (vm.tutorLines.isNotEmpty()) state.animateScrollToItem(rows - 1) }
     KeepNewestInView(state)
 
     ScreenScaffold(stringResource(R.string.tutor_title), onBack = null, scroll = false, actions = {
@@ -105,7 +106,7 @@ fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit, onCall: () -> Unit) {
                 }
             } else if (vm.tutorLines.isEmpty()) item { Starters(vm) }
             items(vm.tutorLines) { l -> Line(vm, l, mode) }
-            if (vm.aiBusy) item {
+            if (writing) item {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                         TypingDots(LocalSoft.current.muted)
                         Muted(stringResource(R.string.ai_writing), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
@@ -113,7 +114,7 @@ fun TutorScreen(vm: AppViewModel, onAccount: () -> Unit, onCall: () -> Unit) {
                 }
         }
         Box(Modifier.imePadding().padding(bottom = Spacing.s)) {
-            ChatInput(input, { input = it }, stringResource(R.string.tutor_placeholder, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), 1000,
+            ChatInput(input, { input = it }, stringResource(R.string.tutor_placeholder, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), a.target, 1000,
                 signedIn && !vm.aiBusy, { vm.sendTutor(input); input = "" }, writable = signedIn)
         }
     }

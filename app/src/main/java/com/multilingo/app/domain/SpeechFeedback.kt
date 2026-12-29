@@ -47,6 +47,9 @@ object SpeechFeedback {
         return last.mapIndexed { n, w -> if (all.any { it[n].heard }) w.copy(state = State.HEARD) else w }
     }
 
+    /** At least one word was heard over the tries: enough to pass after the last one (the owner's rule). */
+    fun anyHeard(expected: String, tries: List<String>): Boolean = merged(expected, tries).any { it.heard }
+
     /**
      * While the learner is still speaking: the tries so far, plus the words of [partial] that are already right. A partial word
      * is never shown as wrong ("lé" on its way to "Léa"); only the finished result can mark a word heard differently.

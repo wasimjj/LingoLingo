@@ -1,0 +1,36 @@
+# Level 66: Negotiation and diplomacy. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.nuit", text: "nuit", ipa: "nɥi", review: "draft_ai"}
+- {id: "fr.w.prets", text: "prêts", ipa: "pʁɛ", of: "prêt", review: "draft_ai"}
+- {id: "fr.w.offrez", text: "offrez", ipa: "ɔ.fʁe", of: "offrir", review: "draft_ai"}
+- {id: "fr.w.contrepartie", text: "contrepartie", ipa: "kɔ̃.tʁə.paʁ.ti", review: "draft_ai"}
+- {id: "fr.w.faible", text: "faible", ipa: "fɛbl", review: "draft_ai"}
+- {id: "fr.w.discussions", text: "discussions", ipa: "dis.ky.sjɔ̃", of: "discussion", review: "draft_ai"}
+- {id: "fr.w.situation", text: "situation", ipa: "si.tɥa.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.signerons", text: "signerons", ipa: "si.ɲə.ʁɔ̃", of: "signer", review: "draft_ai"}
+- {id: "fr.w.reserve-2", text: "réserve", ipa: "ʁe.zɛʁv", review: "draft_ai"}
+- {id: "fr.w.reviendrons", text: "reviendrons", ipa: "ʁə.vjɛ̃.dʁɔ̃", of: "revenir", review: "draft_ai"}
+- {id: "fr.w.table", text: "table", ipa: "tabl", review: "draft_ai"}
+- {id: "fr.w.souples", text: "souples", ipa: "supl", of: "souple", review: "draft_ai"}
+- {id: "fr.w.lance", text: "lancé", ipa: "lɑ̃.se", of: "lancer", review: "draft_ai"}
+- {id: "fr.w.ultimatum", text: "ultimatum", ipa: "yl.ti.ma.tɔm", review: "draft_ai"}
+- {id: "fr.w.patience", text: "patience", ipa: "pa.sjɑ̃s", review: "draft_ai"}
+- {id: "fr.w.six", text: "six", ipa: "sis", review: "draft_ai"}
+- {id: "fr.w.adressez-vous", text: "adressez-vous", ipa: "a.dʁɛ.se.vu", of: "s'adresser", review: "draft_ai"}
+- {id: "fr.w.vingt", text: "vingt", ipa: "vɛ̃", review: "draft_ai"}
+- {id: "fr.w.chefs", text: "chefs", ipa: "ʃɛf", of: "chef", review: "draft_ai"}
+- {id: "fr.w.d-etat", text: "d'État", ipa: "de.ta", of: "de + État", review: "draft_ai"}
+- {id: "fr.w.l-europe", text: "l'Europe", ipa: "lø.ʁɔp", of: "la + Europe", review: "draft_ai"}
+- {id: "fr.w.ratifie", text: "ratifié", ipa: "ʁa.ti.fje", of: "ratifier", review: "draft_ai"}
+- {id: "fr.w.parlement", text: "Parlement", ipa: "paʁ.lə.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.frontiere", text: "frontière", ipa: "fʁɔ̃.tjɛʁ", review: "draft_ai"}
+- {id: "fr.w.suisse", text: "Suisse", ipa: "sɥis", review: "draft_ai"}
+- {id: "fr.w.tensions", text: "tensions", ipa: "tɑ̃.sjɔ̃", of: "tension", review: "draft_ai"}
+- {id: "fr.w.pays", text: "pays", ipa: "pe.i", review: "draft_ai"}
+- {id: "fr.w.garder", text: "garder", ipa: "ɡaʁ.de", review: "draft_ai"}
+- {id: "fr.w.statu", text: "statu", ipa: "sta.ty", review: "draft_ai"}
+- {id: "fr.w.quo", text: "quo", ipa: "kwo", review: "draft_ai"}
+- {id: "fr.w.aucun", text: "aucun", ipa: "o.kœ̃", review: "draft_ai"}
+- {id: "fr.w.commentaire", text: "commentaire", ipa: "kɔ.mɑ̃.tɛʁ", review: "draft_ai"}
+- {id: "fr.w.rester", text: "rester", ipa: "ʁɛs.te", review: "draft_ai"}
+- {id: "fr.w.manoeuvre", text: "manœuvre", ipa: "ma.nœvʁ", review: "draft_ai"}
+- {id: "fr.w.echeant", text: "échéant", ipa: "e.ʃe.ɑ̃", of: "échoir", review: "draft_ai"}

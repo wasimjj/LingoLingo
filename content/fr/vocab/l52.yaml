@@ -1,0 +1,25 @@
+# Level 52: Cinema and series. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.la-mise-en-scene", text: "la mise en scène", pos: "noun", gender: "f", ipa: "la.mi.zɑ̃.sɛn", syllables: ["la", "mi", "zen", "scène"], stress: 3, emoji: "🎬", examples: ["fr.s.ce-qui-me-plait-c-est-la-mise-en-scene"]}
+- {id: "fr.v.le-realisateur", text: "le réalisateur", pos: "noun", gender: "m", ipa: "lə.ʁe.a.li.za.tœʁ", syllables: ["le", "ré", "a", "li", "sa", "teur"], stress: 5, emoji: "🎥", feminine: "la réalisatrice", feminine_ipa: "la.ʁe.a.li.za.tʁis", examples: ["fr.s.le-realisateur-a-tout-filme-en-une-nuit"]}
+- {id: "fr.v.retenir", text: "retenir", pos: "verb", ipa: "ʁə.tə.niʁ", syllables: ["re", "te", "nir"], stress: 2, emoji: "🧠", examples: ["fr.s.ce-que-je-retiens-c-est-la-fin"]}
+- {id: "fr.v.les-longueurs", text: "les longueurs", pos: "noun", gender: "f", ipa: "le.lɔ̃.ɡœʁ", syllables: ["les", "lon", "gueurs"], stress: 2, emoji: "🐌", examples: ["fr.s.ce-qui-me-gene-ce-sont-les-longueurs"]}
+- {id: "fr.v.le-scenario", text: "le scénario", pos: "noun", gender: "m", ipa: "lə.se.na.ʁjo", syllables: ["le", "scé", "na", "rio"], stress: 3, emoji: "📝", examples: ["fr.s.le-scenario-est-tres-original"]}
+- {id: "fr.v.gener", text: "gêner", pos: "verb", ipa: "ʒɛ.ne", syllables: ["gê", "ner"], stress: 1, emoji: "😬", examples: ["fr.s.ce-qui-me-gene-ce-sont-les-longueurs"]}
+- {id: "fr.v.tourner", text: "tourner", pos: "verb", ipa: "tuʁ.ne", syllables: ["tour", "ner"], stress: 1, emoji: "📹", examples: ["fr.s.le-film-a-ete-tourne-en-bretagne"]}
+- {id: "fr.v.le-tournage", text: "le tournage", pos: "noun", gender: "m", ipa: "lə.tuʁ.naʒ", syllables: ["le", "tour", "nage"], stress: 2, emoji: "🎞️", examples: ["fr.s.le-tournage-a-dure-six-mois"]}
+- {id: "fr.v.les-effets-speciaux", text: "les effets spéciaux", pos: "noun", gender: "m", ipa: "le.ze.fɛ.spe.sjo", syllables: ["les", "ze", "ffets", "spé", "ciaux"], stress: 4, emoji: "✨", examples: ["fr.s.les-effets-speciaux-sont-impressionnants"]}
+- {id: "fr.v.la-bande-annonce", text: "la bande-annonce", pos: "noun", gender: "f", ipa: "la.bɑ̃d.a.nɔ̃s", syllables: ["la", "ban", "da", "nnonce"], stress: 3, emoji: "📺", examples: ["fr.s.la-bande-annonce-donne-envie"]}
+- {id: "fr.v.le-jeu", text: "le jeu", pos: "noun", gender: "m", plural: "les jeux", ipa: "lə.ʒø", syllables: ["le", "jeu"], stress: 1, emoji: "🎭", examples: ["fr.s.le-jeu-des-acteurs-est-juste"]}
+- {id: "fr.v.donner-envie", text: "donner envie", pos: "expression", ipa: "dɔ.ne.ɑ̃.vi", syllables: ["do", "nner", "en", "vie"], stress: 3, emoji: "😍", examples: ["fr.s.la-bande-annonce-donne-envie"]}
+- {id: "fr.v.la-version-originale", text: "la version originale", pos: "noun", gender: "f", ipa: "la.vɛʁ.sjɔ̃.ɔ.ʁi.ʒi.nal", syllables: ["la", "ver", "sion", "o", "ri", "gi", "nale"], stress: 6, emoji: "🌐", examples: ["fr.s.je-prefere-voir-les-films-en-version-originale"]}
+- {id: "fr.v.sous-titre", text: "sous-titré", pos: "adjective", ipa: "su.ti.tʁe", syllables: ["sous", "ti", "tré"], stress: 2, emoji: "💬", feminine: "sous-titrée", feminine_ipa: "su.ti.tʁe", examples: ["fr.s.il-est-sous-titre-en-francais"]}
+- {id: "fr.v.double", text: "doublé", pos: "adjective", ipa: "du.ble", syllables: ["dou", "blé"], stress: 1, emoji: "🎙️", feminine: "doublée", feminine_ipa: "du.ble", examples: ["fr.s.le-film-est-double-en-anglais"]}
+- {id: "fr.v.l-episode", text: "l'épisode", pos: "noun", gender: "m", ipa: "le.pi.zɔd", syllables: ["l'é", "pi", "sode"], stress: 2, emoji: "▶️", examples: ["fr.s.ne-me-dis-pas-comment-finit-l-episode"]}
+- {id: "fr.v.la-saison", text: "la saison", pos: "noun", gender: "f", ipa: "la.sɛ.zɔ̃", syllables: ["la", "sai", "son"], stress: 2, emoji: "🗓️", examples: ["fr.s.la-deuxieme-saison-est-sortie-hier"]}
+- {id: "fr.v.enchainer", text: "enchaîner", pos: "verb", ipa: "ɑ̃.ʃɛ.ne", syllables: ["en", "chaî", "ner"], stress: 2, emoji: "⛓️", examples: ["fr.s.hier-soir-j-ai-enchaine-cinq-episodes"]}
+- {id: "fr.v.bluffant", text: "bluffant", pos: "adjective", ipa: "blœ.fɑ̃", syllables: ["blu", "ffant"], stress: 1, emoji: "🤯", feminine: "bluffante", feminine_ipa: "blœ.fɑ̃t", examples: ["fr.s.le-resultat-est-bluffant"]}
+- {id: "fr.v.a-couper-le-souffle", text: "à couper le souffle", pos: "expression", ipa: "a.ku.pe.lə.sufl", syllables: ["à", "cou", "per", "le", "souffle"], stress: 4, emoji: "😮", examples: ["fr.s.la-fin-est-a-couper-le-souffle"]}
+- {id: "fr.v.culte", text: "culte", pos: "adjective", ipa: "kylt", syllables: ["culte"], stress: 0, emoji: "🕯️", examples: ["fr.s.c-est-devenu-un-film-culte"]}
+- {id: "fr.v.le-navet", text: "le navet", pos: "noun", gender: "m", ipa: "lə.na.vɛ", syllables: ["le", "na", "vet"], stress: 2, emoji: "🥔", examples: ["fr.s.franchement-c-est-un-navet"]}
+- {id: "fr.v.l-echec", text: "l'échec", pos: "noun", gender: "m", ipa: "le.ʃɛk", syllables: ["l'é", "chec"], stress: 1, emoji: "📉", examples: ["fr.s.le-film-a-ete-un-echec-commercial"]}
+- {id: "fr.v.cartonner", text: "cartonner", pos: "verb", ipa: "kaʁ.tɔ.ne", syllables: ["car", "to", "nner"], stress: 2, emoji: "🚀", examples: ["fr.s.cette-serie-cartonne-en-ce-moment"]}

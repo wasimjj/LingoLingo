@@ -1,0 +1,177 @@
+# Level 45 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 45
+cefr: C1.1
+stage: 5
+title: Looking back
+description: Place events in the past precisely, react to what has happened and share memories.
+goals:
+  - React to a past event with the past subjunctive
+  - Say what happened once something was done, with ayant and étant
+  - Say what you knew would happen, and share memories
+units:
+  - title: I'm glad you came
+    description: The past subjunctive reacts to something that has already happened.
+    tip: 'Past subjunctive = avoir / être in the subjunctive + past participle: que tu sois venu, qu''il ait fini.'
+    goals: [React to something that has already happened, Use quoique with a past event]
+    grammar:
+      id: fr.g.past-subjunctive
+      title: "The past subjunctive"
+      summary: Je suis ravi que tu sois venu. Quoique le temps ait été mauvais, on est sortis.
+      body: |
+        | Present subjunctive (now / later) | Past subjunctive (already done) |
+        |---|---|
+        | *Je suis ravi que tu **viennes**.* | *Je suis ravi que tu **sois venu**.* |
+        | *Quoique le temps **soit** mauvais…* | *Quoique le temps **ait été** mauvais…* |
+
+        Form: **que j'aie / que tu aies / qu'il ait…** or **que je sois / que tu sois / qu'il soit…** + past participle.
+    lessons:
+      - title: Delighted you came
+        vocab:
+          - [ravi, adjective, ʁa.vi, ra-vi, "😄", [delighted], ra-VEE, {fem: ravie, fem_ipa: ʁa.vi}]
+          - [soulagé, adjective, su.la.ʒe, sou-la-gé, "😮‍💨", [relieved], soo-la-ZHAY, {fem: soulagée, fem_ipa: su.la.ʒe}]
+          - [de justesse, adverb, də.ʒys.tɛs, de-jus-tesse, "😅", [only just, narrowly], duh zhews-TESS]
+        sentences:
+          - ["Je suis ravi que tu sois venu.", "I'm delighted you came.", ["I'm so glad you came."], ["Je suis ravie que tu sois venu.", "Je suis ravi que tu sois venue.", "Je suis ravie que tu sois venue."]]
+          - ["Je suis soulagé qu'il ait trouvé un travail.", "I'm relieved he found a job.", [], ["Je suis soulagée qu'il ait trouvé un travail."]]
+          - ["Heureusement, on a eu le train de justesse.", "Luckily, we only just caught the train.", ["Luckily, we caught the train just in time."]]
+      - title: Even though it rained
+        vocab:
+          - [quoique, conjunction, kwa.kə, quoi-que, "🌦️", [although, even though], KWA-kuh]
+          - [navré, adjective, na.vʁe, na-vré, "😔", [very sorry], na-VRAY, {fem: navrée, fem_ipa: na.vʁe}]
+          - [louper, verb, lu.pe, lou-per, "🙃", [to miss (familiar)], loo-PAY, {ex: loupé}]
+        sentences:
+          - ["Quoique le temps ait été mauvais, on est sortis.", "Even though the weather was bad, we went out.", ["Although the weather was bad, we went out."]]
+          - ["Je suis navré que tu aies raté la fête.", "I'm so sorry you missed the party.", [], ["Je suis navrée que tu aies raté la fête."]]
+          - ["J'ai loupé mon train de deux minutes.", "I missed my train by two minutes.", []]
+    third: "Listen: what happened?"
+  - title: Having finished…
+    description: Ayant / étant + past participle = once something was done.
+    tip: 'Ayant fini = having finished. Étant arrivée en retard = having arrived late.'
+    goals: [Say what happened once something was done, Write a formal sequence of events]
+    grammar:
+      id: fr.g.perfect-participle
+      title: "Ayant fini, étant arrivé"
+      summary: Ayant terminé son rapport, elle est rentrée. Étant arrivés tard, ils ont dîné seuls.
+      body: |
+        | avoir verbs | être verbs |
+        |---|---|
+        | **ayant** + participle | **étant** + participle (agrees) |
+        | *Ayant fini, il est parti.* | *Étant arrivée tôt, elle a attendu.* |
+
+        It is formal, mostly written. In speech: *Après avoir fini… / Une fois arrivée…*
+        **une fois** + participle = once: *Une fois le contrat signé, on commence.*
+    lessons:
+      - title: Once it was done
+        vocab:
+          - [ayant, verb, ɛ.jɑ̃, a-yant, "✅", [having], eh-YAHN]
+          - [une fois, conjunction, yn.fwa, une-fois, "1️⃣", [once (when)], ewn FWA]
+          - [le compte rendu, noun, lə.kɔ̃t.ʁɑ̃.dy, le-compte-ren-du, "📑", [the report, the minutes], luh kohnt rahn-DEW, {g: m}]
+        sentences:
+          - ["Ayant terminé son compte rendu, elle est rentrée.", "Having finished her report, she went home.", []]
+          - ["Une fois le contrat signé, on commence.", "Once the contract is signed, we start.", []]
+          - ["Le compte rendu est attendu pour lundi.", "The report is due on Monday.", ["The minutes are expected on Monday."]]
+      - title: As soon as
+        vocab:
+          - [aussitôt, adverb, o.si.to, au-ssi-tôt, "⚡", [immediately, as soon as], oh-see-TOH]
+          - [le diplôme en poche, expression, lə.di.plom.ɑ̃.pɔʃ, le-di-plôme-en-poche, "🎓", [degree in hand], luh dee-PLOHM ahn POSH, {ex: diplôme en poche}]
+          - [se lancer dans, verb, sə.lɑ̃.se.dɑ̃, se-lan-cer-dans, "🚀", [to embark on, to launch into], suh lahn-SAY dahn, {ex: lancée dans}]
+        sentences:
+          - ["Étant arrivés tard, ils ont dîné seuls.", "Having arrived late, they had dinner alone.", []]
+          - ["Aussitôt arrivée, elle m'a appelé.", "As soon as she arrived, she called me.", []]
+          - ["Diplôme en poche, elle s'est lancée dans l'aventure.", "Degree in hand, she embarked on the adventure.", []]
+    third: Tell it in order
+  - title: I knew he would…
+    description: The future seen from the past uses the conditional.
+    tip: 'Je savais qu''il réussirait = I knew he would succeed. Il a promis qu''il aurait fini = he promised he would have finished.'
+    goals: [Say what you knew or thought would happen, Say what someone promised]
+    grammar:
+      id: fr.g.future-in-the-past
+      title: "The future seen from the past"
+      summary: Je savais qu'il s'en sortirait. Elle a promis qu'elle aurait fini avant midi.
+      body: |
+        | Seen from now | Seen from the past |
+        |---|---|
+        | *Je sais qu'il **réussira**.* | *Je savais qu'il **réussirait**.* (conditional) |
+        | *Elle promet qu'elle **aura fini**.* | *Elle a promis qu'elle **aurait fini**.* (past conditional) |
+
+        **se douter que** — to suspect, to guess. **se rendre compte que** — to realise.
+    lessons:
+      - title: I suspected it
+        vocab:
+          - [se douter, verb, sə.du.te, se-dou-ter, "🤨", [to suspect, to guess], suh doo-TAY, {ex: doutais}]
+          - [se rendre compte, verb, sə.ʁɑ̃dʁ.kɔ̃t, se-ren-dre-compte, "💡", [to realise], suh rahndr KOHNT, {ex: rendu compte}]
+          - [s'en sortir, verb, sɑ̃.sɔʁ.tiʁ, s'en-sor-tir, "🏆", [to cope, to manage, to pull through], sahn sor-TEER, {ex: s'en sortirait}]
+        sentences:
+          - ["Je savais qu'il s'en sortirait.", "I knew he would manage.", ["I knew he would pull through."]]
+          - ["Je me doutais que ce serait difficile.", "I suspected it would be difficult.", ["I guessed it would be hard."]]
+          - ["Je ne me suis pas rendu compte de l'heure.", "I didn't realise the time.", [], ["Je ne me suis pas rendue compte de l'heure."]]
+      - title: She promised
+        vocab:
+          - [le pressentiment, noun, lə.pʁɛ.sɑ̃.ti.mɑ̃, le-pre-ssen-ti-ment, "🔮", [the feeling, the hunch], luh preh-sahn-tee-MAHN, {g: m}]
+          - [auparavant, adverb, o.pa.ʁa.vɑ̃, au-pa-ra-vant, "⏪", [beforehand, previously], oh-pa-ra-VAHN]
+          - [prédire, verb, pʁe.diʁ, pré-dire, "🧙", [to predict], pray-DEER, {ex: prédit}]
+        sentences:
+          - ["Elle a promis qu'elle aurait fini avant midi.", "She promised she would have finished before noon.", []]
+          - ["J'avais le pressentiment qu'il viendrait.", "I had a hunch he would come.", ["I had a feeling he'd come."]]
+          - ["Auparavant, personne n'avait prédit l'orage.", "Before that, nobody had predicted the storm.", ["Previously, nobody had predicted the storm."]]
+    third: Review
+  - title: Back then
+    description: Sharing memories and turning points.
+    tip: 'À l''époque = back then. Jadis = long ago (literary). Un tournant = a turning point.'
+    goals: [Share a memory, Describe a turning point in your life]
+    grammar:
+      id: fr.g.memories
+      title: "Memories"
+      summary: À l'époque, on vivait à la campagne. Ce voyage a marqué un tournant.
+      body: |
+        - **À l'époque**, + imparfait — Back then, …
+        - **Ça me rappelle** … — That reminds me of…
+        - **Ça a marqué un tournant.** — It was a turning point.
+        - **un souvenir inoubliable** — an unforgettable memory
+        - **jadis** — long ago (literary)
+    lessons:
+      - title: At the time
+        vocab:
+          - [à l'époque, adverb, a.le.pɔk, à-l'é-poque, "📻", [back then, at the time], a lay-POK]
+          - [grandir, verb, ɡʁɑ̃.diʁ, gran-dir, "🌱", [to grow up], grahn-DEER, {ex: grandi}]
+          - [l'enfance, noun, lɑ̃.fɑ̃s, l'en-fance, "🧸", [childhood], lahn-FAHNS, {g: f}]
+        sentences:
+          - ["À l'époque, on vivait à la campagne.", "Back then, we lived in the countryside.", []]
+          - ["J'ai grandi près de la mer.", "I grew up near the sea.", []]
+          - ["Ça me rappelle mon enfance.", "That reminds me of my childhood.", []]
+      - title: A turning point
+        vocab:
+          - [le tournant, noun, lə.tuʁ.nɑ̃, le-tour-nant, "↪️", [the turning point], luh toor-NAHN, {g: m}]
+          - [inoubliable, adjective, i.nu.bli.jabl, i-nou-bli-able, "🌟", [unforgettable], ee-noo-blee-YABL]
+          - [jadis, adverb, ʒa.dis, ja-dis, "🏰", [long ago, in the old days], zha-DEES]
+        sentences:
+          - ["Ce voyage a marqué un tournant dans ma vie.", "That trip was a turning point in my life.", []]
+          - ["C'était un été inoubliable.", "It was an unforgettable summer.", []]
+          - ["Jadis, ce village était très animé.", "Long ago, this village was very lively.", []]
+    third: Share a memory
+glossary:
+  - [heureusement, œ.ʁøz.mɑ̃, "", [luckily, fortunately]]
+  - [aies, ɛ, avoir, [have (subjunctive)]]
+  - [signé, si.ɲe, signer, [signed]]
+  - [dîné, di.ne, dîner, [had dinner]]
+  - [seuls, sœl, seul, [alone]]
+  - [diplôme, di.plom, "", [degree, diploma]]
+  - [poche, pɔʃ, "", [pocket], "en poche = in hand"]
+  - [lancée, lɑ̃.se, se lancer, [embarked]]
+  - [aventure, a.vɑ̃.tyʁ, "", [adventure]]
+  - [savais, sa.vɛ, savoir, [knew]]
+  - [doutais, du.tɛ, se douter, [suspected]]
+  - [rendu, ʁɑ̃.dy, rendre, [made], "se rendre compte = to realise"]
+  - [rendue, ʁɑ̃.dy, rendre, [made], "se rendre compte = to realise"]
+  - [promis, pʁɔ.mi, promettre, [promised]]
+  - [prédit, pʁe.di, prédire, [predicted]]
+  - [vivait, vi.vɛ, vivre, [lived]]
+  - [grandi, ɡʁɑ̃.di, grandir, [grown up]]
+  - [marqué, maʁ.ke, marquer, [marked]]
+  - [animé, a.ni.me, "", [lively]]
+  - [justesse, ʒys.tɛs, "", [accuracy], "de justesse = only just"]
+  - [été, e.te, être, [been]]
+  - [loupé, lu.pe, louper, [missed]]
+  - [sortirait, sɔʁ.ti.ʁɛ, sortir, [would get out], "s'en sortir = to manage"]
+  - [mauvais, mo.vɛ, "", [bad]]
+  - ["l'époque", le.pɔk, la + époque, [the time, the era], "à l'époque = back then"]

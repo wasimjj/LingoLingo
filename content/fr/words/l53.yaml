@@ -1,0 +1,33 @@
+# Level 53: History. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.dix-huitieme", text: "dix-huitième", ipa: "di.zɥi.tjɛm", review: "draft_ai"}
+- {id: "fr.w.facon", text: "façon", ipa: "fa.sɔ̃", review: "draft_ai"}
+- {id: "fr.w.chateau", text: "château", ipa: "ʃa.to", review: "draft_ai"}
+- {id: "fr.w.seizieme", text: "seizième", ipa: "sɛ.zjɛm", review: "draft_ai"}
+- {id: "fr.w.moyen", text: "Moyen", ipa: "mwa.jɛ̃", review: "draft_ai"}
+- {id: "fr.w.ruines", text: "ruines", ipa: "ʁɥin", of: "ruine", review: "draft_ai"}
+- {id: "fr.w.datent", text: "datent", ipa: "dat", of: "dater", review: "draft_ai"}
+- {id: "fr.w.l-antiquite", text: "l'Antiquité", ipa: "lɑ̃.ti.ki.te", of: "la + Antiquité", review: "draft_ai"}
+- {id: "fr.w.louis", text: "Louis", ipa: "lwi", review: "draft_ai"}
+- {id: "fr.w.xiv", text: "XIV", ipa: "katɔʁz", review: "draft_ai"}
+- {id: "fr.w.regna", text: "régna", ipa: "ʁe.ɲa", of: "régner", review: "draft_ai"}
+- {id: "fr.w.soixante-douze", text: "soixante-douze", ipa: "swa.sɑ̃t.duz", review: "draft_ai"}
+- {id: "fr.w.revolution", text: "Révolution", ipa: "ʁe.vɔ.ly.sjɔ̃", of: "révolution", review: "draft_ai"}
+- {id: "fr.w.eclata", text: "éclata", ipa: "e.kla.ta", of: "éclater", review: "draft_ai"}
+- {id: "fr.w.quatre-vingt-neuf", text: "quatre-vingt-neuf", ipa: "ka.tʁə.vɛ̃.nœf", review: "draft_ai"}
+- {id: "fr.w.incident", text: "incident", ipa: "ɛ̃.si.dɑ̃", review: "draft_ai"}
+- {id: "fr.w.declenche", text: "déclenché", ipa: "de.klɑ̃.ʃe", of: "déclencher", review: "draft_ai"}
+- {id: "fr.w.crise", text: "crise", ipa: "kʁiz", review: "draft_ai"}
+- {id: "fr.w.reconstruit", text: "reconstruit", ipa: "ʁə.kɔ̃s.tʁɥi", of: "reconstruire", review: "draft_ai"}
+- {id: "fr.w.s-effondre", text: "s'effondre", ipa: "se.fɔ̃dʁ", of: "s'effondrer", review: "draft_ai"}
+- {id: "fr.w.s-etendait", text: "s'étendait", ipa: "se.tɑ̃.dɛ", of: "s'étendre", review: "draft_ai"}
+- {id: "fr.w.jusqu-a", text: "jusqu'à", ipa: "ʒys.ka", of: "jusque + à", review: "draft_ai"}
+- {id: "fr.w.soixante", text: "soixante", ipa: "swa.sɑ̃t", review: "draft_ai"}
+- {id: "fr.w.aboli", text: "aboli", ipa: "a.bɔ.li", of: "abolir", review: "draft_ai"}
+- {id: "fr.w.quarante-huit", text: "quarante-huit", ipa: "ka.ʁɑ̃t.ɥit", review: "draft_ai"}
+- {id: "fr.w.lutte-2", text: "lutté", ipa: "ly.te", of: "lutter", review: "draft_ai"}
+- {id: "fr.w.commemore", text: "commémore", ipa: "kɔ.me.mɔʁ", of: "commémorer", review: "draft_ai"}
+- {id: "fr.w.onze", text: "onze", ipa: "ɔ̃z", review: "draft_ai"}
+- {id: "fr.w.devoir", text: "devoir", ipa: "də.vwaʁ", review: "draft_ai"}
+- {id: "fr.w.tirer", text: "tirer", ipa: "ti.ʁe", review: "draft_ai"}
+- {id: "fr.w.lecons", text: "leçons", ipa: "lə.sɔ̃", of: "leçon", review: "draft_ai"}
+- {id: "fr.w.acquise", text: "acquise", ipa: "a.kiz", of: "acquis", review: "draft_ai"}

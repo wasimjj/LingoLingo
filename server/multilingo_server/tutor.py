@@ -77,7 +77,7 @@ def build_tutor_prompt(c: TutorContext) -> str:
     band = c.cefr[:2] if c.cefr[:2] in _LEVEL_STYLE else "A1"
     mode = c.mode if c.mode in _MODES else "learning"
     parts = [
-        f"You are a warm, patient {c.target} tutor in the MultiLingo app. You are an AI and say so if asked.",
+        f"You are a warm, patient {c.target} tutor in the Speako app. You are an AI and say so if asked.",
         "Stay on language learning and everyday conversation. Politely decline unrelated or unsafe requests.",
         _MODES[mode].format(target=c.target, explain=c.explain),
         *([f"Your name in this conversation is {c.persona}. Never give yourself another name."] if c.persona else []),
@@ -157,15 +157,19 @@ def parse_reply(raw: str, trusted: bool) -> ParsedReply:
 
 
 def _bare(text: str) -> str:
-    return " ".join(re.findall(r"[\w'-]+", text.lower()))
+    return " ".join(re.findall(r"[\w'-]+", re.sub("[\u2010\u2011]", "-", text.replace("\u2019", "'")).lower()))
 
 
-def new_ai_corrections(ai: list[dict], verified: list[dict]) -> list[dict]:
-    """The model's corrections that teach something the checked ones don't: drops repeats of a checked fix
+def new_ai_corrections(ai: list[dict], verified: list[dict], message: str) -> list[dict]:
+    """The model's corrections that teach something the checked ones don't: drops fixes of words the learner did not write
+    in [message] (a model may correct its own reply, and the app says "You wrote"), repeats of a checked fix
     ("le cafe → le café" next to "cafe → café") and capital-letter or punctuation-only fixes."""
     out = []
+    wrote = f" {_bare(message)} "
     for c in ai:
         said = _bare(c["said"])
+        if not said or f" {said} " not in wrote:
+            continue
         for v in verified:
             said = re.sub(rf"(?<![\w-]){re.escape(_bare(v['said']))}(?![\w-])", _bare(v["better"]), said)
         if said != _bare(c["better"]):

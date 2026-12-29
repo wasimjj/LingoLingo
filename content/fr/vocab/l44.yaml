@@ -1,0 +1,25 @@
+# Level 44: Fears and precautions. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.de-peur-que", text: "de peur que", pos: "conjunction", ipa: "də.pœʁ.kə", syllables: ["de", "peur", "que"], stress: 2, emoji: "😟", examples: ["fr.s.je-pars-tot-de-peur-que-le-train-ne-soit-bonde"]}
+- {id: "fr.v.de-crainte-que", text: "de crainte que", pos: "conjunction", ipa: "də.kʁɛ̃t.kə", syllables: ["de", "crainte", "que"], stress: 2, emoji: "😰", examples: ["fr.s.il-parle-bas-de-crainte-qu-on-ne-l-entende"]}
+- {id: "fr.v.bonde", text: "bondé", pos: "adjective", ipa: "bɔ̃.de", syllables: ["bon", "dé"], stress: 1, emoji: "🚇", feminine: "bondée", feminine_ipa: "bɔ̃.de", examples: ["fr.s.je-pars-tot-de-peur-que-le-train-ne-soit-bonde"]}
+- {id: "fr.v.craindre", text: "craindre", pos: "verb", ipa: "kʁɛ̃dʁ", syllables: ["craindre"], stress: 0, emoji: "😨", examples: ["fr.s.je-crains-qu-il-ne-soit-trop-tard"]}
+- {id: "fr.v.se-taire", text: "se taire", pos: "verb", ipa: "sə.tɛʁ", syllables: ["se", "taire"], stress: 1, emoji: "🤐", examples: ["fr.s.il-se-tait-de-peur-de-dire-une-betise"]}
+- {id: "fr.v.la-betise", text: "la bêtise", pos: "noun", gender: "f", ipa: "la.be.tiz", syllables: ["la", "bê", "tise"], stress: 2, emoji: "🙈", examples: ["fr.s.il-se-tait-de-peur-de-dire-une-betise"]}
+- {id: "fr.v.a-moins-que", text: "à moins que", pos: "conjunction", ipa: "a.mwɛ̃.kə", syllables: ["à", "moins", "que"], stress: 2, emoji: "🚧", examples: ["fr.s.on-part-a-huit-heures-a-moins-que-le-temps-ne-change"]}
+- {id: "fr.v.avant-que", text: "avant que", pos: "conjunction", ipa: "a.vɑ̃.kə", syllables: ["a", "vant", "que"], stress: 2, emoji: "⏮️", examples: ["fr.s.je-vais-m-en-aller-avant-que-tu-ne-te-reveilles"]}
+- {id: "fr.v.neiger", text: "neiger", pos: "verb", ipa: "ne.ʒe", syllables: ["nei", "ger"], stress: 1, emoji: "🌨️", examples: ["fr.s.il-a-neige-toute-la-nuit"]}
+- {id: "fr.v.sans-que", text: "sans que", pos: "conjunction", ipa: "sɑ̃.kə", syllables: ["sans", "que"], stress: 1, emoji: "🫥", examples: ["fr.s.il-est-parti-sans-que-je-le-sache"]}
+- {id: "fr.v.s-en-aller", text: "s'en aller", pos: "verb", ipa: "sɑ̃.na.le", syllables: ["s'en", "na", "ller"], stress: 2, emoji: "🚶", examples: ["fr.s.elle-s-en-va-toujours-discretement"]}
+- {id: "fr.v.discretement", text: "discrètement", pos: "adverb", ipa: "dis.kʁɛt.mɑ̃", syllables: ["dis", "crè", "te", "ment"], stress: 3, emoji: "🤫", examples: ["fr.s.elle-s-en-va-toujours-discretement"]}
+- {id: "fr.v.se-mefier-de", text: "se méfier de", pos: "verb", ipa: "sə.me.fje.də", syllables: ["se", "mé", "fier", "de"], stress: 3, emoji: "🧐", examples: ["fr.s.mefie-toi-de-ce-genre-d-offre"]}
+- {id: "fr.v.l-arnaque", text: "l'arnaque", pos: "noun", gender: "f", ipa: "laʁ.nak", syllables: ["l'ar", "naque"], stress: 1, emoji: "🎣", examples: ["fr.s.c-est-une-arnaque-ne-reponds-pas"]}
+- {id: "fr.v.le-piege", text: "le piège", pos: "noun", gender: "m", ipa: "lə.pjɛʒ", syllables: ["le", "piège"], stress: 1, emoji: "🪤", examples: ["fr.s.je-suis-tombe-dans-le-piege"]}
+- {id: "fr.v.mettre-en-garde", text: "mettre en garde", pos: "verb", ipa: "mɛtʁ.ɑ̃.ɡaʁd", syllables: ["mettre", "en", "garde"], stress: 2, emoji: "📣", examples: ["fr.s.je-te-mets-en-garde-contre-ce-site"]}
+- {id: "fr.v.se-faire-avoir", text: "se faire avoir", pos: "verb", ipa: "sə.fɛʁ.a.vwaʁ", syllables: ["se", "faire", "a", "voir"], stress: 3, emoji: "🤡", examples: ["fr.s.je-me-suis-fait-avoir-comme-un-debutant"]}
+- {id: "fr.v.faire-gaffe", text: "faire gaffe", pos: "expression", ipa: "fɛʁ.ɡaf", syllables: ["faire", "gaffe"], stress: 1, emoji: "👀", examples: ["fr.s.fais-gaffe-la-route-est-glissante"]}
+- {id: "fr.v.pirater", text: "pirater", pos: "verb", ipa: "pi.ʁa.te", syllables: ["pi", "ra", "ter"], stress: 2, emoji: "🏴‍☠️", examples: ["fr.s.mon-compte-a-ete-pirate-hier-soir"]}
+- {id: "fr.v.vigilant", text: "vigilant", pos: "adjective", ipa: "vi.ʒi.lɑ̃", syllables: ["vi", "gi", "lant"], stress: 2, emoji: "🦉", feminine: "vigilante", feminine_ipa: "vi.ʒi.lɑ̃t", examples: ["fr.s.reste-vigilant-avec-tes-messages"]}
+- {id: "fr.v.la-fraude", text: "la fraude", pos: "noun", gender: "f", ipa: "la.fʁod", syllables: ["la", "fraude"], stress: 1, emoji: "🕵️", examples: ["fr.s.la-banque-a-detecte-une-fraude"]}
+- {id: "fr.v.rassurer", text: "rassurer", pos: "verb", ipa: "ʁa.sy.ʁe", syllables: ["ra", "ssu", "rer"], stress: 2, emoji: "🤗", examples: ["fr.s.rassure-toi-tout-est-sous-controle"]}
+- {id: "fr.v.la-menace", text: "la menace", pos: "noun", gender: "f", ipa: "la.mə.nas", syllables: ["la", "me", "nace"], stress: 2, emoji: "⚡", examples: ["fr.s.cette-menace-est-prise-tres-au-serieux"]}
+- {id: "fr.v.sous-controle", text: "sous contrôle", pos: "expression", ipa: "su.kɔ̃.tʁol", syllables: ["sous", "con", "trôle"], stress: 2, emoji: "🎛️", examples: ["fr.s.rassure-toi-tout-est-sous-controle"]}

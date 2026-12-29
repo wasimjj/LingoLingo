@@ -1,0 +1,142 @@
+# English overlay for level 69. Drafted by AI: not yet reviewed.
+fr.l69:
+  title: "Elegant French"
+  description: "Recognise literary French (à peine… que, the imperfect subjunctive, ne… point) and write a formal letter."
+  goals:
+    - {id: g1, review: draft_ai, text: "Use à peine… que and sitôt… que with inversion"}
+    - {id: g2, review: draft_ai, text: "Recognise the imperfect subjunctive and literary negation"}
+    - {id: g3, review: draft_ai, text: "Write a formal letter with the right closing formula"}
+fr.l69.u1:
+  title: "Hardly had he…"
+  description: "Literary time expressions with inversion."
+  tip: "À peine était-il sorti qu'il se mit à pleuvoir = He had hardly gone out when it started to rain."
+  goals:
+    - {id: g1, review: draft_ai, text: "Use à peine… que with inversion"}
+    - {id: g2, review: draft_ai, text: "Use désormais and naguère"}
+fr.l69.u1.k1: {title: "No sooner said"}
+fr.l69.u1.k2: {title: "Hardly had he arrived"}
+fr.l69.u1.k3: {title: "Listen: what happened next?"}
+fr.l69.u1.k4: {title: "Checkpoint"}
+fr.l69.u2:
+  title: "The imperfect subjunctive"
+  description: "Recognise it in books, never needed in speech."
+  tip: "Qu'il fût = qu'il soit. Qu'il eût = qu'il ait. Fût-ce = even if it were."
+  goals:
+    - {id: g1, review: draft_ai, text: "Recognise fût"}
+    - {id: g2, review: draft_ai, text: "eût and vînt"}
+    - {id: g3, review: draft_ai, text: "Understand fût-ce"}
+fr.l69.u2.k1: {title: "Even if only"}
+fr.l69.u2.k2: {title: "That he were there"}
+fr.l69.u2.k3: {title: "Spot the literary forms"}
+fr.l69.u2.k4: {title: "Checkpoint"}
+fr.l69.u3:
+  title: "Literary negation"
+  description: "Ne… point and nul."
+  tip: "Ne… point = ne… pas (literary). Nul ne… = nobody (formal)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Recognise ne… point"}
+    - {id: g2, review: draft_ai, text: "Use nul ne…"}
+fr.l69.u3.k1: {title: "Not at all"}
+fr.l69.u3.k2: {title: "Nowhere"}
+fr.l69.u3.k3: {title: "Review"}
+fr.l69.u3.k4: {title: "Checkpoint"}
+fr.l69.u4:
+  title: "The formal letter"
+  description: "Opening, requesting and closing a formal letter."
+  tip: "Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées = Yours faithfully."
+  goals:
+    - {id: g1, review: draft_ai, text: "Make a formal request in writing"}
+    - {id: g2, review: draft_ai, text: "Close a letter with the right formula"}
+fr.l69.u4.k1: {title: "I would ask you to"}
+fr.l69.u4.k2: {title: "Yours faithfully"}
+fr.l69.u4.k3: {title: "Write your letter"}
+fr.l69.u4.k4: {title: "Checkpoint"}
+
+fr.s.sitot-dit-sitot-fait: {tr: "No sooner said than done."}
+fr.s.desormais-les-reunions-auront-lieu-le-lundi: {tr: "From now on, meetings will take place on Mondays."}
+fr.s.ce-village-naguere-si-calme-est-devenu-touristique: {tr: "This village, so quiet not long ago, has become touristy."}
+fr.s.a-peine-etait-il-arrive-qu-il-fallut-repartir: {tr: "He had hardly arrived when he had to leave again."}
+fr.s.dorenavant-je-ferai-attention: {tr: "From now on, I'll be careful."}
+fr.s.toujours-est-il-que-personne-n-a-rien-vu: {tr: "The fact remains that nobody saw anything."}
+fr.s.je-l-aurais-suivi-fut-ce-au-bout-du-monde: {tr: "I would have followed him, even to the end of the world."}
+fr.s.c-est-du-francais-tres-soutenu: {tr: "That's very formal French."}
+fr.s.cette-tournure-est-un-peu-vieillie: {tr: "This turn of phrase is a little old-fashioned."}
+fr.s.il-fallait-qu-il-fut-la: {tr: "He had to be there.", alt: ["It was necessary that he be there."]}
+fr.s.ce-style-est-recherche-mais-clair: {tr: "This style is refined, but clear."}
+fr.s.l-elegance-de-son-style-me-plait: {tr: "I like the elegance of her style."}
+fr.s.je-ne-sais-point-ce-qu-il-veut: {tr: "I know not what he wants.", alt: ["I don't know what he wants."]}
+fr.s.nul-ne-sait-ce-qui-va-arriver: {tr: "Nobody knows what will happen."}
+fr.s.vous-n-etes-pas-cense-le-savoir: {tr: "You're not supposed to know that."}
+fr.s.point-est-un-archaisme: {tr: "\"Point\" is an archaism."}
+fr.s.adapte-ton-registre-a-la-situation: {tr: "Adapt your register to the situation."}
+fr.s.cet-ouvrage-est-ecrit-dans-une-langue-soutenue: {tr: "This book is written in formal language."}
+fr.s.j-ai-l-honneur-de-solliciter-un-rendez-vous: {tr: "I am writing to request an appointment."}
+fr.s.je-vous-prie-de-bien-vouloir-me-repondre: {tr: "Please kindly reply to me."}
+fr.s.votre-requete-a-bien-ete-recue: {tr: "Your request has been received."}
+fr.s.dans-l-attente-de-votre-reponse-je-vous-remercie: {tr: "Looking forward to your reply, I thank you."}
+fr.s.veuillez-agreer-madame-monsieur-l-expression-de-mes-salutations-distinguees: {tr: "Yours faithfully.", alt: ["Yours sincerely."]}
+fr.s.cette-dame-a-l-air-tres-distinguee: {tr: "This lady looks very distinguished."}
+fr.g.a-peine-que:
+  title: "À peine… que"
+  summary: "À peine était-il arrivé qu'il fallut repartir."
+  body: |
+    **À peine** at the start of a sentence → subject–verb **inversion**, then **que**:
+    - *À peine **était-il** arrivé **qu'**il fallut repartir.* — He had hardly arrived when he had to leave again.
+    - Everyday version: *Il était à peine arrivé qu'il fallut repartir.*
+    - **sitôt** + past participle — as soon as: *Sitôt dit, sitôt fait.*
+    - **désormais** — from now on · **naguère** — not long ago (literary)
+fr.v.sitot: {gloss: ["as soon as", "no sooner"]}
+fr.v.desormais: {gloss: ["from now on", "henceforth"]}
+fr.v.naguere: {gloss: ["not long ago (literary)"]}
+fr.v.dorenavant: {gloss: ["from now on"]}
+fr.v.repartir: {gloss: ["to leave again"]}
+fr.v.toujours-est-il-que: {gloss: ["the fact remains that"]}
+fr.g.imperfect-subjunctive:
+  title: "The imperfect subjunctive (recognise it)"
+  summary: "Il fallait qu'il fût là. Je l'aurais suivi, fût-ce au bout du monde."
+  body: |
+    Only in **literature and very formal writing**. Recognise these:
+
+    | Imperfect subjunctive | Spoken French |
+    |---|---|
+    | qu'il **fût** | qu'il soit |
+    | qu'il **eût** | qu'il ait |
+    | qu'il **vînt** | qu'il vienne |
+    | qu'il **fît** | qu'il fasse |
+
+    - **fût-ce** — even if it were, if only: *fût-ce une minute*
+fr.v.fut-ce: {gloss: ["even if it were", "if only"]}
+fr.v.soutenu: {gloss: ["formal (language)"]}
+fr.v.la-tournure: {gloss: ["the turn of phrase"]}
+fr.v.l-elegance: {gloss: ["elegance"]}
+fr.v.recherche: {gloss: ["refined", "sought-after"]}
+fr.v.le-style: {gloss: ["the style"]}
+fr.g.literary-negation:
+  title: "Literary negation"
+  summary: "Je ne sais point. Nul ne sait ce qui va arriver."
+  body: |
+    - **ne… point** — not (at all), literary for ne… pas
+    - **nul ne** + verb — nobody (formal): *Nul ne sait.*
+    - **nulle part** — nowhere
+    - **ne… guère** — hardly (you know it from Level 41)
+fr.v.ne-point: {gloss: ["not (at all) (literary)"]}
+fr.v.nul: {gloss: ["nobody", "no (formal)"]}
+fr.v.cense: {gloss: ["supposed to"]}
+fr.v.l-archaisme: {gloss: ["the archaism", "an old-fashioned word"]}
+fr.v.le-registre: {gloss: ["the register (of language)"]}
+fr.v.l-ouvrage: {gloss: ["the work", "the book"]}
+fr.g.formal-letter:
+  title: "The formal letter"
+  summary: "Je vous prie de bien vouloir… Dans l'attente de votre réponse, veuillez agréer…"
+  body: |
+    - **Madame, Monsieur,** — Dear Sir or Madam
+    - **J'ai l'honneur de solliciter** … — I am writing to request…
+    - **Je vous prie de bien vouloir** + infinitive — Please kindly…
+    - **Dans l'attente de votre réponse,** — Looking forward to your reply,
+    - **Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.** — Yours faithfully.
+fr.v.solliciter: {gloss: ["to request", "to apply for"]}
+fr.v.je-vous-prie-de: {gloss: ["please (formal)", "I would ask you to"]}
+fr.v.la-requete: {gloss: ["the request"]}
+fr.v.dans-l-attente-de: {gloss: ["looking forward to", "awaiting"]}
+fr.v.veuillez-agreer: {gloss: ["please accept (letter closing)"]}
+fr.v.distingue: {gloss: ["distinguished"]}

@@ -1,0 +1,30 @@
+# Level 54: Money and the economy. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.ronge", text: "ronge", ipa: "ʁɔ̃ʒ", of: "ronger", review: "draft_ai"}
+- {id: "fr.w.pouvoir", text: "pouvoir", ipa: "pu.vwaʁ", review: "draft_ai"}
+- {id: "fr.w.menages", text: "ménages", ipa: "me.naʒ", of: "ménage", review: "draft_ai"}
+- {id: "fr.w.ralentit", text: "ralentit", ipa: "ʁa.lɑ̃.ti", of: "ralentir", review: "draft_ai"}
+- {id: "fr.w.taux", text: "taux", ipa: "to", review: "draft_ai"}
+- {id: "fr.w.d-interet", text: "d'intérêt", ipa: "dɛ̃.te.ʁɛ", of: "de + intérêt", review: "draft_ai"}
+- {id: "fr.w.endettes", text: "endettés", ipa: "ɑ̃.de.te", of: "s'endetter", review: "draft_ai"}
+- {id: "fr.w.pese", text: "pèse", ipa: "pɛz", of: "peser", review: "draft_ai"}
+- {id: "fr.w.joindre", text: "joindre", ipa: "ʒwɛ̃dʁ", review: "draft_ai"}
+- {id: "fr.w.bouts", text: "bouts", ipa: "bu", of: "bout", review: "draft_ai"}
+- {id: "fr.w.dix", text: "dix", ipa: "dis", review: "draft_ai"}
+- {id: "fr.w.fauchee", text: "fauchée", ipa: "fo.ʃe", of: "fauché", review: "draft_ai"}
+- {id: "fr.w.j-epargne", text: "j'épargne", ipa: "ʒe.paʁɲ", of: "je + épargner", review: "draft_ai"}
+- {id: "fr.w.investi", text: "investi", ipa: "ɛ̃.vɛs.ti", of: "investir", review: "draft_ai"}
+- {id: "fr.w.l-immobilier", text: "l'immobilier", ipa: "li.mɔ.bi.lje", of: "le + immobilier", review: "draft_ai"}
+- {id: "fr.w.chute", text: "chuté", ipa: "ʃy.te", of: "chuter", review: "draft_ai"}
+- {id: "fr.w.placement", text: "placement", ipa: "plas.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.subi", text: "subi", ipa: "sy.bi", of: "subir", review: "draft_ai"}
+- {id: "fr.w.importante", text: "importante", ipa: "ɛ̃.pɔʁ.tɑ̃t", of: "important", review: "draft_ai"}
+- {id: "fr.w.restent", text: "restent", ipa: "ʁɛst", of: "rester", review: "draft_ai"}
+- {id: "fr.w.emprunte-2", text: "emprunte", ipa: "ɑ̃.pʁœ̃t", of: "emprunter", review: "draft_ai"}
+- {id: "fr.w.rembourses", text: "rembourses", ipa: "ʁɑ̃.buʁs", of: "rembourser", review: "draft_ai"}
+- {id: "fr.w.lors", text: "lors", ipa: "lɔʁ", review: "draft_ai"}
+- {id: "fr.w.impots", text: "impôts", ipa: "ɛ̃.po", of: "impôt", review: "draft_ai"}
+- {id: "fr.w.comprend", text: "comprend", ipa: "kɔ̃.pʁɑ̃", of: "comprendre", review: "draft_ai"}
+- {id: "fr.w.taxes", text: "taxes", ipa: "taks", of: "taxe", review: "draft_ai"}
+- {id: "fr.w.revenu", text: "revenu", ipa: "ʁə.və.ny", review: "draft_ai"}
+- {id: "fr.w.augmente-2", text: "augmente", ipa: "oɡ.mɑ̃t", of: "augmenter", review: "draft_ai"}
+- {id: "fr.w.l-an", text: "l'an", ipa: "lɑ̃", of: "le + an", review: "draft_ai"}

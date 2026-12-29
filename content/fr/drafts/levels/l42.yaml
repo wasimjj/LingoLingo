@@ -1,0 +1,176 @@
+# Level 42 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 42
+cefr: C1.1
+stage: 5
+title: Under pressure
+description: Talk about effort, risk and deadlines when work gets hard.
+goals:
+  - Say that effort did not help with avoir beau
+  - Accept a risk with quitte à and au risque de
+  - Talk about workload, deadlines and stress
+units:
+  - title: No matter how hard I try
+    description: Avoir beau + infinitive = however much you do something, it doesn't help.
+    tip: 'J''ai beau essayer, ça ne marche pas = However hard I try, it doesn''t work.'
+    goals: [Say that effort did not help, Talk about trying in vain]
+    grammar:
+      id: fr.g.avoir-beau
+      title: "Avoir beau + infinitive"
+      summary: J'ai beau insister, il refuse. Elle a eu beau chercher, en vain.
+      body: |
+        **avoir beau** + infinitive = no matter how much…
+
+        | | |
+        |---|---|
+        | *J'**ai beau** insister, il refuse.* | No matter how much I insist, he refuses. |
+        | *Tu **as beau** dire, c'est difficile.* | Say what you like, it's hard. |
+        | *Elle **a eu beau** chercher…* | However hard she looked… |
+
+        **en vain** = in vain. **s'acharner** = to keep at it relentlessly.
+    lessons:
+      - title: However hard I try
+        vocab:
+          - [avoir beau, expression, a.vwaʁ.bo, a-voir-beau, "🌀", [no matter how much, however hard], a-vwar BOH, {ex: beau}]
+          - [insister, verb, ɛ̃.sis.te, in-sis-ter, "☝️", [to insist], an-sees-TAY]
+          - [en vain, adverb, ɑ̃.vɛ̃, en-vain, "🫥", [in vain], ahn VAN]
+        sentences:
+          - ["J'ai beau insister, il refuse.", "No matter how much I insist, he refuses.", ["However much I insist, he says no."]]
+          - ["Elle a eu beau chercher, en vain.", "However hard she looked, it was in vain.", ["She looked and looked, in vain."]]
+          - ["Tu as beau dire, c'est difficile.", "Say what you like, it's hard.", ["Whatever you say, it's difficult."]]
+      - title: Keeping at it
+        vocab:
+          - [s'acharner, verb, sa.ʃaʁ.ne, s'a-char-ner, "🔨", [to keep at it, to work relentlessly], sa-shar-NAY, {ex: acharne}]
+          - [recommencer, verb, ʁə.kɔ.mɑ̃.se, re-co-mmen-cer, "🔁", [to start again], ruh-ko-mahn-SAY]
+          - [la persévérance, noun, la.pɛʁ.se.ve.ʁɑ̃s, la-per-sé-vé-rance, "🧗", [perseverance], la pair-say-vay-RAHNS, {g: f}]
+        sentences:
+          - ["Il s'acharne sur ce problème depuis lundi.", "He's been working relentlessly on this problem since Monday.", ["He has been hammering away at this problem since Monday."]]
+          - ["On a dû tout recommencer.", "We had to start everything again.", ["We had to start all over again."]]
+          - ["La persévérance finit toujours par payer.", "Perseverance always pays off in the end.", []]
+    third: "Listen: did it work?"
+  - title: Even if it means…
+    description: Accepting a risk to reach a goal.
+    tip: 'Quitte à + infinitive = even if it means. Au risque de + infinitive = at the risk of.'
+    goals: [Accept a cost to reach a goal, Warn about a risk]
+    grammar:
+      id: fr.g.quitte-a
+      title: "Quitte à, au risque de"
+      summary: Je finis ce soir, quitte à rester tard. Au risque de te décevoir…
+      body: |
+        - **quitte à** + infinitive — even if it means: *Je finis ce soir, **quitte à** rester tard.*
+        - **au risque de** + infinitive — at the risk of: ***Au risque de** te décevoir, c'est non.*
+        - **tant pis si** + indicative — too bad if: *Tant pis si c'est cher.*
+    lessons:
+      - title: Even if it means staying late
+        vocab:
+          - [quitte à, expression, kit.a, quitte-à, "⚖️", [even if it means], keet A, {ex: quitte}]
+          - [au risque de, expression, o.ʁisk.də, au-risque-de, "⚠️", [at the risk of], oh REESK duh, {ex: risque}]
+          - [décevoir, verb, de.sə.vwaʁ, dé-ce-voir, "😞", [to disappoint], day-suh-VWAR]
+        sentences:
+          - ["Je finis ce soir, quitte à rester tard.", "I'll finish tonight, even if it means staying late.", []]
+          - ["Au risque de te décevoir, c'est non.", "At the risk of disappointing you, it's no.", ["At the risk of disappointing you, the answer is no."]]
+          - ["Quitte à partir, autant partir tôt.", "If we're going to leave, we might as well leave early.", []]
+      - title: Too bad if…
+        vocab:
+          - [tant pis si, expression, tɑ̃.pi.si, tant-pis-si, "🤷", [too bad if], tahn pee SEE, {ex: tant pis}]
+          - [le pari, noun, lə.pa.ʁi, le-pa-ri, "🎲", [the bet, the gamble], luh pa-REE, {g: m}]
+          - [se lancer, verb, sə.lɑ̃.se, se-lan-cer, "🦁", [to go for it, to take the plunge], suh lahn-SAY, {ex: lance}]
+        sentences:
+          - ["Tant pis si c'est cher, on y va.", "Too bad if it's expensive, let's go.", []]
+          - ["C'est un pari risqué.", "It's a risky bet.", ["It's a risky gamble."]]
+          - ["Lance-toi, tu n'as rien à perdre.", "Go for it, you have nothing to lose.", ["Take the plunge, you've got nothing to lose."]]
+    third: Take the risk
+  - title: For lack of time
+    description: Faute de = for lack of. À force de = by dint of, through constant…
+    tip: 'Faute de temps = for lack of time. À force de travailler = by working so hard.'
+    goals: [Say what was missing, Say what effort led to a result]
+    grammar:
+      id: fr.g.faute-de-a-force-de
+      title: "Faute de, à force de"
+      summary: Faute de temps, on a annulé. À force de travailler, il a réussi.
+      body: |
+        | | |
+        |---|---|
+        | **faute de** + noun | *Faute de temps, on a annulé.* — for lack of time |
+        | **faute de** + infinitive | *Faute d'avoir anticipé, on attend.* |
+        | **à force de** + noun | *À force de patience, ça marche.* |
+        | **à force de** + infinitive | *À force de travailler, il a réussi.* |
+    lessons:
+      - title: For lack of
+        vocab:
+          - [faute de, expression, fot.də, faute-de, "🕳️", [for lack of, for want of], FOHT duh, {ex: faute}]
+          - [le manque, noun, lə.mɑ̃k, le-manque, "🫙", [the lack, the shortage], luh MAHNK, {g: m}]
+          - [anticiper, verb, ɑ̃.ti.si.pe, an-ti-ci-per, "🗓️", [to anticipate, to plan ahead], ahn-tee-see-PAY]
+        sentences:
+          - ["Faute de temps, on a annulé le projet.", "For lack of time, we cancelled the project.", []]
+          - ["Le manque de moyens est un vrai problème.", "The lack of resources is a real problem.", []]
+          - ["Il aurait fallu anticiper.", "We should have planned ahead.", ["We should have anticipated it."]]
+      - title: By working hard
+        vocab:
+          - [à force de, expression, a.fɔʁs.də, à-force-de, "💪", [by dint of, by constantly], a FORS duh, {ex: force}]
+          - [la patience, noun, la.pa.sjɑ̃s, la-pa-tience, "⏳", [patience], la pa-SYAHNS, {g: f}]
+          - [y arriver, expression, i.a.ʁi.ve, y-a-rri-ver, "🏁", [to manage it, to make it], ee a-ree-VAY, {ex: y arriver}]
+        sentences:
+          - ["À force de travailler, il a réussi.", "By working so hard, he succeeded.", ["Through hard work, he succeeded."]]
+          - ["À force de patience, on va y arriver.", "With enough patience, we'll manage it.", []]
+          - ["Je n'y arrive pas tout seul.", "I can't manage it on my own.", [], ["Je n'y arrive pas toute seule."]]
+    third: Review
+  - title: The deadline
+    description: Workload, priorities and stress.
+    tip: 'Être débordé = to be swamped. Boucler un dossier = to wrap up a file.'
+    goals: [Talk about workload and deadlines, Say you need help or a break]
+    grammar:
+      id: fr.g.workload
+      title: "Talking about workload"
+      summary: Je suis débordé. Il faut boucler ça avant l'échéance.
+      body: |
+        - **Je suis débordé(e).** — I'm swamped.
+        - **la charge de travail** — the workload
+        - **l'échéance** (f) — the deadline, the due date
+        - **boucler** un dossier — to wrap up a file
+        - **déléguer** une tâche — to delegate a task
+        - **prendre du retard** — to fall behind
+    lessons:
+      - title: I'm swamped
+        vocab:
+          - [débordé, adjective, de.bɔʁ.de, dé-bor-dé, "🌊", [swamped, overwhelmed], day-bor-DAY, {fem: débordée, fem_ipa: de.bɔʁ.de}]
+          - [la charge de travail, noun, la.ʃaʁʒ.də.tʁa.vaj, la-charge-de-tra-vail, "🏋️", [the workload], la SHARZH duh tra-VAI, {g: f}]
+          - [l'échéance, noun, le.ʃe.ɑ̃s, l'é-ché-ance, "⏰", [the deadline, the due date], lay-shay-AHNS, {g: f}]
+        sentences:
+          - ["Je suis complètement débordé cette semaine.", "I'm completely swamped this week.", [], ["Je suis complètement débordée cette semaine."]]
+          - ["La charge de travail a doublé.", "The workload has doubled.", []]
+          - ["L'échéance approche.", "The deadline is getting close.", ["The deadline is approaching."]]
+      - title: Wrapping it up
+        vocab:
+          - [boucler, verb, bu.kle, bou-cler, "🎀", [to wrap up, to finish], boo-KLAY]
+          - [déléguer, verb, de.le.ɡe, dé-lé-guer, "🫴", [to delegate], day-lay-GAY]
+          - [prendre du retard, expression, pʁɑ̃dʁ.dy.ʁə.taʁ, pren-dre-du-re-tard, "🐢", [to fall behind], prahndr dew ruh-TAR, {ex: pris du retard}]
+        sentences:
+          - ["Il faut boucler ce dossier avant vendredi.", "We have to wrap up this file before Friday.", []]
+          - ["Apprends à déléguer certaines tâches.", "Learn to delegate some tasks.", []]
+          - ["On a pris du retard sur le planning.", "We've fallen behind schedule.", ["We have fallen behind on the schedule."]]
+    third: Ask for help
+glossary:
+  - [beau, bo, "", [beautiful], "avoir beau = no matter how much"]
+  - [refuse, ʁə.fyz, refuser, [refuses]]
+  - [vain, vɛ̃, "", [vain], "en vain = in vain"]
+  - [acharne, a.ʃaʁn, s'acharner, [works relentlessly]]
+  - [finit, fi.ni, finir, [ends, finishes], "finir par = to end up"]
+  - [payer, pe.je, "", [to pay, to pay off]]
+  - [quitte, kit, "", [even], "quitte à = even if it means"]
+  - [risque, ʁisk, "", [risk], "au risque de = at the risk of"]
+  - [faute, fot, "", [fault, lack], "faute de = for lack of"]
+  - [moyens, mwa.jɛ̃, moyen, [resources, means]]
+  - [force, fɔʁs, "", [strength], "à force de = by dint of"]
+  - [doublé, du.ble, doubler, [doubled]]
+  - [approche, a.pʁɔʃ, approcher, [is getting close]]
+  - [certaines, sɛʁ.tɛn, certain, [some, certain]]
+  - [tâches, tɑʃ, tâche, [tasks]]
+  - [planning, pla.niŋ, "", [schedule]]
+  - [lance-toi, lɑ̃s.twa, se lancer, [go for it]]
+  - [perdre, pɛʁdʁ, "", [to lose]]
+  - [fallu, fa.ly, falloir, [been necessary], "il aurait fallu = we should have"]
+  - [chercher, ʃɛʁ.ʃe, "", [to look for, to search]]
+  - [complètement, kɔ̃.plɛt.mɑ̃, "", [completely]]
+  - [charge, ʃaʁʒ, "", [load, burden], "la charge de travail = the workload"]
+  - [pis, pi, "", [worse], "tant pis = too bad"]
+  - ["s'acharne", sa.ʃaʁn, s'acharner, [keeps at it, works relentlessly]]

@@ -95,12 +95,22 @@ class ProgressionTest {
         val allL1 = l1.units.flatMap { it.lessons }.map { it.id }.toSet()
         assertEquals(NodeState.AVAILABLE, progression.lessonState(l1.units[0].lessons[0].id, CourseState()))
         assertEquals(NodeState.LOCKED, progression.lessonState(l1.units[0].lessons[1].id, CourseState()))
-        assertEquals(NodeState.LOCKED, progression.levelTestState(1, CourseState()))
+        assertEquals(NodeState.AVAILABLE, progression.levelTestState(4, CourseState())) // any level's test, at any time
         val doneL1 = CourseState(completedLessons = allL1)
         assertEquals(NodeState.AVAILABLE, progression.levelTestState(1, doneL1))
         assertEquals(NodeState.LOCKED, progression.lessonState(l2first, doneL1))
         assertEquals(NextStep.LevelTest(1), progression.next(doneL1))
         assertEquals(NodeState.AVAILABLE, progression.lessonState(l2first, doneL1.copy(passedLevelTests = setOf(1))))
+    }
+
+    @Test fun passingAnyLevelTestMovesTheLearnerThere() {
+        val jumped = CourseState(passedLevelTests = setOf(3))
+        assertEquals(NextStep.Lesson(4, pack.levels[3].units[0].lessons[0].id), progression.next(jumped))
+        // What was skipped is open to go back to; what comes after still waits; an earlier test later on moves nobody back.
+        assertEquals(NodeState.AVAILABLE, progression.lessonState(pack.levels[0].units[0].lessons[1].id, jumped))
+        assertEquals(NodeState.LOCKED, progression.lessonState(pack.levels[4].units[0].lessons[0].id, jumped))
+        assertEquals(progression.next(jumped), progression.next(jumped.copy(passedLevelTests = setOf(1, 3))))
+        assertEquals(NextStep.CourseComplete, progression.next(CourseState(passedLevelTests = setOf(5))))
     }
 
     @Test fun failingALevelTestKeepsTheNextLevelLocked() {

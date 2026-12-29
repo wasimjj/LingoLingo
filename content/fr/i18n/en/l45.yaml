@@ -1,0 +1,141 @@
+# English overlay for level 45. Drafted by AI: not yet reviewed.
+fr.l45:
+  title: "Looking back"
+  description: "Place events in the past precisely, react to what has happened and share memories."
+  goals:
+    - {id: g1, review: draft_ai, text: "React to a past event with the past subjunctive"}
+    - {id: g2, review: draft_ai, text: "Say what happened once something was done, with ayant and étant"}
+    - {id: g3, review: draft_ai, text: "Say what you knew would happen, and share memories"}
+fr.l45.u1:
+  title: "I'm glad you came"
+  description: "The past subjunctive reacts to something that has already happened."
+  tip: "Past subjunctive = avoir / être in the subjunctive + past participle: que tu sois venu, qu'il ait fini."
+  goals:
+    - {id: g1, review: draft_ai, text: "React to something that has already happened"}
+    - {id: g2, review: draft_ai, text: "Use quoique with a past event"}
+fr.l45.u1.k1: {title: "Delighted you came"}
+fr.l45.u1.k2: {title: "Even though it rained"}
+fr.l45.u1.k3: {title: "Listen: what happened?"}
+fr.l45.u1.k4: {title: "Checkpoint"}
+fr.l45.u2:
+  title: "Having finished…"
+  description: "Ayant / étant + past participle = once something was done."
+  tip: "Ayant fini = having finished. Étant arrivée en retard = having arrived late."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what happened once something was done"}
+    - {id: g2, review: draft_ai, text: "Write a formal sequence of events"}
+fr.l45.u2.k1: {title: "Once it was done"}
+fr.l45.u2.k2: {title: "As soon as"}
+fr.l45.u2.k3: {title: "Tell it in order"}
+fr.l45.u2.k4: {title: "Checkpoint"}
+fr.l45.u3:
+  title: "I knew he would…"
+  description: "The future seen from the past uses the conditional."
+  tip: "Je savais qu'il réussirait = I knew he would succeed. Il a promis qu'il aurait fini = he promised he would have finished."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you knew or thought would happen"}
+    - {id: g2, review: draft_ai, text: "Say what someone promised"}
+fr.l45.u3.k1: {title: "I suspected it"}
+fr.l45.u3.k2: {title: "She promised"}
+fr.l45.u3.k3: {title: "Review"}
+fr.l45.u3.k4: {title: "Checkpoint"}
+fr.l45.u4:
+  title: "Back then"
+  description: "Sharing memories and turning points."
+  tip: "À l'époque = back then. Jadis = long ago (literary). Un tournant = a turning point."
+  goals:
+    - {id: g1, review: draft_ai, text: "Share a memory"}
+    - {id: g2, review: draft_ai, text: "Describe a turning point in your life"}
+fr.l45.u4.k1: {title: "At the time"}
+fr.l45.u4.k2: {title: "A turning point"}
+fr.l45.u4.k3: {title: "Share a memory"}
+fr.l45.u4.k4: {title: "Checkpoint"}
+
+fr.s.je-suis-ravi-que-tu-sois-venu: {tr: "I'm delighted you came.", alt: ["I'm so glad you came."]}
+fr.s.je-suis-soulage-qu-il-ait-trouve-un-travail: {tr: "I'm relieved he found a job."}
+fr.s.heureusement-on-a-eu-le-train-de-justesse: {tr: "Luckily, we only just caught the train.", alt: ["Luckily, we caught the train just in time."]}
+fr.s.quoique-le-temps-ait-ete-mauvais-on-est-sortis: {tr: "Even though the weather was bad, we went out.", alt: ["Although the weather was bad, we went out."]}
+fr.s.je-suis-navre-que-tu-aies-rate-la-fete: {tr: "I'm so sorry you missed the party."}
+fr.s.j-ai-loupe-mon-train-de-deux-minutes: {tr: "I missed my train by two minutes."}
+fr.s.ayant-termine-son-compte-rendu-elle-est-rentree: {tr: "Having finished her report, she went home."}
+fr.s.une-fois-le-contrat-signe-on-commence: {tr: "Once the contract is signed, we start."}
+fr.s.le-compte-rendu-est-attendu-pour-lundi: {tr: "The report is due on Monday.", alt: ["The minutes are expected on Monday."]}
+fr.s.etant-arrives-tard-ils-ont-dine-seuls: {tr: "Having arrived late, they had dinner alone."}
+fr.s.aussitot-arrivee-elle-m-a-appele: {tr: "As soon as she arrived, she called me."}
+fr.s.diplome-en-poche-elle-s-est-lancee-dans-l-aventure: {tr: "Degree in hand, she embarked on the adventure."}
+fr.s.je-savais-qu-il-s-en-sortirait: {tr: "I knew he would manage.", alt: ["I knew he would pull through."]}
+fr.s.je-me-doutais-que-ce-serait-difficile: {tr: "I suspected it would be difficult.", alt: ["I guessed it would be hard."]}
+fr.s.je-ne-me-suis-pas-rendu-compte-de-l-heure: {tr: "I didn't realise the time."}
+fr.s.elle-a-promis-qu-elle-aurait-fini-avant-midi: {tr: "She promised she would have finished before noon."}
+fr.s.j-avais-le-pressentiment-qu-il-viendrait: {tr: "I had a hunch he would come.", alt: ["I had a feeling he'd come."]}
+fr.s.auparavant-personne-n-avait-predit-l-orage: {tr: "Before that, nobody had predicted the storm.", alt: ["Previously, nobody had predicted the storm."]}
+fr.s.a-l-epoque-on-vivait-a-la-campagne: {tr: "Back then, we lived in the countryside."}
+fr.s.j-ai-grandi-pres-de-la-mer: {tr: "I grew up near the sea."}
+fr.s.ca-me-rappelle-mon-enfance: {tr: "That reminds me of my childhood."}
+fr.s.ce-voyage-a-marque-un-tournant-dans-ma-vie: {tr: "That trip was a turning point in my life."}
+fr.s.c-etait-un-ete-inoubliable: {tr: "It was an unforgettable summer."}
+fr.s.jadis-ce-village-etait-tres-anime: {tr: "Long ago, this village was very lively."}
+fr.g.past-subjunctive:
+  title: "The past subjunctive"
+  summary: "Je suis ravi que tu sois venu. Quoique le temps ait été mauvais, on est sortis."
+  body: |
+    | Present subjunctive (now / later) | Past subjunctive (already done) |
+    |---|---|
+    | *Je suis ravi que tu **viennes**.* | *Je suis ravi que tu **sois venu**.* |
+    | *Quoique le temps **soit** mauvais…* | *Quoique le temps **ait été** mauvais…* |
+
+    Form: **que j'aie / que tu aies / qu'il ait…** or **que je sois / que tu sois / qu'il soit…** + past participle.
+fr.v.ravi: {gloss: ["delighted"]}
+fr.v.soulage: {gloss: ["relieved"]}
+fr.v.de-justesse: {gloss: ["only just", "narrowly"]}
+fr.v.quoique: {gloss: ["although", "even though"]}
+fr.v.navre: {gloss: ["very sorry"]}
+fr.v.louper: {gloss: ["to miss (familiar)"]}
+fr.g.perfect-participle:
+  title: "Ayant fini, étant arrivé"
+  summary: "Ayant terminé son rapport, elle est rentrée. Étant arrivés tard, ils ont dîné seuls."
+  body: |
+    | avoir verbs | être verbs |
+    |---|---|
+    | **ayant** + participle | **étant** + participle (agrees) |
+    | *Ayant fini, il est parti.* | *Étant arrivée tôt, elle a attendu.* |
+
+    It is formal, mostly written. In speech: *Après avoir fini… / Une fois arrivée…*
+    **une fois** + participle = once: *Une fois le contrat signé, on commence.*
+fr.v.ayant: {gloss: ["having"]}
+fr.v.une-fois: {gloss: ["once (when)"]}
+fr.v.le-compte-rendu: {gloss: ["the report", "the minutes"]}
+fr.v.aussitot: {gloss: ["immediately", "as soon as"]}
+fr.v.le-diplome-en-poche: {gloss: ["degree in hand"]}
+fr.v.se-lancer-dans: {gloss: ["to embark on", "to launch into"]}
+fr.g.future-in-the-past:
+  title: "The future seen from the past"
+  summary: "Je savais qu'il s'en sortirait. Elle a promis qu'elle aurait fini avant midi."
+  body: |
+    | Seen from now | Seen from the past |
+    |---|---|
+    | *Je sais qu'il **réussira**.* | *Je savais qu'il **réussirait**.* (conditional) |
+    | *Elle promet qu'elle **aura fini**.* | *Elle a promis qu'elle **aurait fini**.* (past conditional) |
+
+    **se douter que** — to suspect, to guess. **se rendre compte que** — to realise.
+fr.v.se-douter: {gloss: ["to suspect", "to guess"]}
+fr.v.se-rendre-compte: {gloss: ["to realise"]}
+fr.v.s-en-sortir: {gloss: ["to cope", "to manage", "to pull through"]}
+fr.v.le-pressentiment: {gloss: ["the feeling", "the hunch"]}
+fr.v.auparavant: {gloss: ["beforehand", "previously"]}
+fr.v.predire: {gloss: ["to predict"]}
+fr.g.memories:
+  title: "Memories"
+  summary: "À l'époque, on vivait à la campagne. Ce voyage a marqué un tournant."
+  body: |
+    - **À l'époque**, + imparfait — Back then, …
+    - **Ça me rappelle** … — That reminds me of…
+    - **Ça a marqué un tournant.** — It was a turning point.
+    - **un souvenir inoubliable** — an unforgettable memory
+    - **jadis** — long ago (literary)
+fr.v.a-l-epoque: {gloss: ["back then", "at the time"]}
+fr.v.grandir: {gloss: ["to grow up"]}
+fr.v.l-enfance: {gloss: ["childhood"]}
+fr.v.le-tournant: {gloss: ["the turning point"]}
+fr.v.inoubliable: {gloss: ["unforgettable"]}
+fr.v.jadis: {gloss: ["long ago", "in the old days"]}

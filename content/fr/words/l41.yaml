@@ -1,0 +1,20 @@
+# Level 41: Speaking with nuance. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.semblerait", text: "semblerait", ipa: "sɑ̃.blə.ʁɛ", of: "sembler", review: "draft_ai"}
+- {id: "fr.w.auriez", text: "auriez", ipa: "o.ʁje", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.guere", text: "guère", ipa: "ɡɛʁ", review: "draft_ai"}
+- {id: "fr.w.tant", text: "tant", ipa: "tɑ̃", review: "draft_ai"}
+- {id: "fr.w.tort", text: "tort", ipa: "tɔʁ", review: "draft_ai"}
+- {id: "fr.w.risque", text: "risqué", ipa: "ʁis.ke", review: "draft_ai"}
+- {id: "fr.w.incomplete", text: "incomplète", ipa: "ɛ̃.kɔ̃.plɛt", review: "draft_ai"}
+- {id: "fr.w.cherchons", text: "cherchons", ipa: "ʃɛʁ.ʃɔ̃", of: "chercher", review: "draft_ai"}
+- {id: "fr.w.rejoins", text: "rejoins", ipa: "ʁə.ʒwɛ̃", of: "rejoindre", review: "draft_ai"}
+- {id: "fr.w.restons", text: "restons", ipa: "ʁɛs.tɔ̃", of: "rester", review: "draft_ai"}
+- {id: "fr.w.autrement", text: "autrement", ipa: "o.tʁə.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.budget", text: "budget", ipa: "by.dʒɛ", review: "draft_ai"}
+- {id: "fr.w.sort", text: "sort", ipa: "sɔʁ", of: "sortir", review: "draft_ai"}
+- {id: "fr.w.vouloir", text: "vouloir", ipa: "vu.lwaʁ", review: "draft_ai"}
+- {id: "fr.w.vraie", text: "vraie", ipa: "vʁɛ", of: "vrai", review: "draft_ai"}
+- {id: "fr.w.terrain", text: "terrain", ipa: "tɛ.ʁɛ̃", review: "draft_ai"}
+- {id: "fr.w.d-entente", text: "d'entente", ipa: "dɑ̃.tɑ̃t", of: "de + entente", review: "draft_ai"}
+- {id: "fr.w.priori", text: "priori", ipa: "pʁi.jɔ.ʁi", review: "draft_ai"}
+- {id: "fr.w.restons-en", text: "restons-en", ipa: "ʁɛs.tɔ̃.zɑ̃", of: "rester + en", review: "draft_ai"}

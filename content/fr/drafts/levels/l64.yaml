@@ -1,0 +1,182 @@
+# Level 64 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 64
+cefr: C1.2
+stage: 7
+title: French around the world
+description: Discover the French of Belgium, Switzerland, Québec and Africa, and the words they share.
+goals:
+  - Talk about the French-speaking world and language identity
+  - Understand Belgian, Swiss and Québec words
+  - Discuss borrowings and how languages enrich each other
+units:
+  - title: The French-speaking world
+    description: Francophonie, identity and bilingualism.
+    tip: 'La francophonie = all French-speaking countries and people. About 320 million people speak French.'
+    goals: [Talk about the French-speaking world, Talk about your mother tongue and identity]
+    grammar:
+      id: fr.g.francophonie
+      title: "The French-speaking world"
+      summary: Le français est parlé sur cinq continents. Je suis bilingue.
+      body: |
+        - **la francophonie** — the French-speaking world
+        - **francophone** — French-speaking
+        - **la langue maternelle** — the mother tongue
+        - **bilingue** — bilingual
+        - **le patrimoine** — the heritage · **l'identité** (f) — identity
+    lessons:
+      - title: Five continents
+        vocab:
+          - [la francophonie, noun, la.fʁɑ̃.kɔ.fɔ.ni, la-fran-co-pho-nie, "🌍", [the French-speaking world], la frahn-ko-fo-NEE, {g: f}]
+          - [francophone, adjective, fʁɑ̃.kɔ.fɔn, fran-co-phone, "🗣️", [French-speaking], frahn-ko-FON]
+          - [le continent, noun, lə.kɔ̃.ti.nɑ̃, le-con-ti-nent, "🗺️", [the continent], luh kohn-tee-NAHN, {g: m}]
+        sentences:
+          - ["Le Sénégal est un pays francophone.", "Senegal is a French-speaking country.", []]
+          - ["La francophonie compte des millions de locuteurs.", "The French-speaking world has millions of speakers.", []]
+          - ["L'Afrique est le continent où le français progresse le plus.", "Africa is the continent where French is growing fastest.", []]
+      - title: My mother tongue
+        vocab:
+          - [la langue maternelle, noun, la.lɑ̃ɡ.ma.tɛʁ.nɛl, la-langue-ma-ter-nelle, "🍼", [the mother tongue], la LAHNG ma-tair-NEL, {g: f}]
+          - [bilingue, adjective, bi.lɛ̃ɡ, bi-lingue, "🔁", [bilingual], bee-LANG]
+          - [l'identité, noun, li.dɑ̃.ti.te, l'i-den-ti-té, "🪪", [identity], lee-dahn-tee-TAY, {g: f}]
+        sentences:
+          - ["Ma langue maternelle est l'ourdou.", "My mother tongue is Urdu.", []]
+          - ["Ma fille est bilingue.", "My daughter is bilingual.", []]
+          - ["La langue fait partie de notre identité.", "Language is part of our identity.", []]
+    third: "Listen: where are they from?"
+  - title: Belgium and Switzerland
+    description: Numbers and words from Belgium and Switzerland.
+    tip: 'Septante = 70, nonante = 90 (Belgium, Switzerland). Le dîner = lunch, le souper = dinner there.'
+    goals: [Understand Belgian and Swiss numbers, Understand meal words outside France]
+    grammar:
+      id: fr.g.belgian-swiss-french
+      title: "Belgian and Swiss French"
+      summary: Il a septante ans. On soupe à sept heures.
+      body: |
+        | Belgium / Switzerland | France |
+        |---|---|
+        | **septante** | soixante-dix (70) |
+        | **huitante** (some Swiss cantons) | quatre-vingts (80) |
+        | **nonante** | quatre-vingt-dix (90) |
+        | **le dîner** | le déjeuner (lunch) |
+        | **le souper** | le dîner (evening meal) |
+        | **il drache** (Belgium) | il pleut à verse |
+    lessons:
+      - title: Seventy, ninety
+        vocab:
+          - [septante, number, sɛp.tɑ̃t, sep-tante, "7️⃣", [seventy (Belgium, Switzerland)], sep-TAHNT]
+          - [nonante, number, nɔ.nɑ̃t, no-nante, "9️⃣", [ninety (Belgium, Switzerland)], no-NAHNT]
+          - [huitante, number, ɥi.tɑ̃t, hui-tante, "8️⃣", [eighty (some Swiss cantons)], wee-TAHNT]
+        sentences:
+          - ["Mon grand-père a septante ans.", "My grandfather is seventy.", []]
+          - ["Ça coûte nonante euros.", "It costs ninety euros.", []]
+          - ["À Lausanne, on dit parfois huitante.", "In Lausanne, people sometimes say huitante.", []]
+      - title: Lunch or dinner?
+        vocab:
+          - [le souper, noun, lə.su.pe, le-sou-per, "🍲", [the evening meal (Belgium, Switzerland, Québec)], luh soo-PAY, {g: m}]
+          - [le dîner, noun, lə.di.ne, le-dî-ner, "🍽️", [dinner (France), lunch (Belgium, Switzerland, Québec)], luh dee-NAY, {g: m}]
+          - [la drache, noun, la.dʁaʃ, la-drache, "🌧️", [the downpour (Belgium)], la DRASH, {g: f}]
+        sentences:
+          - ["Le souper est servi à sept heures.", "The evening meal is served at seven.", []]
+          - ["En Belgique, le dîner, c'est à midi.", "In Belgium, dinner is at noon.", []]
+          - ["Quelle drache ce matin !", "What a downpour this morning!", []]
+    third: Spot the difference
+  - title: Québec
+    description: Words from Québec.
+    tip: 'Magasiner = to go shopping. La fin de semaine = the weekend. Un courriel = an email (also official in France).'
+    goals: [Understand common Québec words, Compare them with French from France]
+    grammar:
+      id: fr.g.quebec-french
+      title: "Québec French"
+      summary: On va magasiner en fin de semaine. Envoie-moi un courriel.
+      body: |
+        | Québec | France |
+        |---|---|
+        | **magasiner** | faire du shopping |
+        | **la fin de semaine** | le week-end |
+        | **le courriel** | le mail, l'e-mail |
+        | **le char** | la voiture |
+        | **mon chum / ma blonde** | mon copain / ma copine |
+        | **C'est le fun !** | C'est sympa ! |
+    lessons:
+      - title: Going shopping
+        vocab:
+          - [magasiner, verb, ma.ɡa.zi.ne, ma-ga-si-ner, "🛍️", [to go shopping (Québec)], ma-ga-zee-NAY]
+          - [la fin de semaine, noun, la.fɛ̃.də.sə.mɛn, la-fin-de-se-maine, "📅", [the weekend (Québec)], la fan duh suh-MEN, {g: f}]
+          - [le courriel, noun, lə.ku.ʁjɛl, le-cou-rriel, "📧", [the email], luh koo-RYEL, {g: m}]
+        sentences:
+          - ["On va magasiner en fin de semaine.", "We're going shopping at the weekend.", []]
+          - ["Bonne fin de semaine !", "Have a good weekend!", []]
+          - ["Envoie-moi un courriel.", "Send me an email.", []]
+      - title: It's fun
+        vocab:
+          - [le char, noun, lə.ʃaʁ, le-char, "🚙", [the car (Québec)], luh SHAR, {g: m}]
+          - [le chum, noun, lə.tʃɔm, le-chum, "💑", [the boyfriend, the buddy (Québec)], luh TCHOM, {g: m}]
+          - [c'est le fun, expression, sɛ.lə.fɔn, c'est-le-fun, "🎈", [it's fun (Québec)], seh luh FON]
+        sentences:
+          - ["Mon char est en panne.", "My car has broken down.", []]
+          - ["Je te présente mon chum.", "Let me introduce my boyfriend.", []]
+          - ["Viens avec nous, c'est le fun !", "Come with us, it's fun!", []]
+    third: Review
+  - title: Borrowed words
+    description: How languages enrich each other.
+    tip: 'Un emprunt = a borrowing. Un anglicisme = an English word in French (le week-end, le parking).'
+    goals: [Talk about borrowed words, Discuss whether borrowings enrich or threaten a language]
+    grammar:
+      id: fr.g.borrowings
+      title: "Borrowings"
+      summary: Le mot « algèbre » vient de l'arabe. Les anglicismes enrichissent-ils la langue ?
+      body: |
+        - **l'emprunt** (m) — the borrowing · **emprunter à** — to borrow from
+        - **l'anglicisme** (m) — an English word used in French
+        - **venir de** — to come from: *« Café » vient de l'arabe.*
+        - **enrichir** — to enrich · **la richesse** — richness, wealth
+        - **le métissage** — the mixing of cultures
+    lessons:
+      - title: From Arabic
+        vocab:
+          - [l'emprunt, noun, lɑ̃.pʁœ̃, l'em-prunt, "🔄", [the borrowing, the loan], lahn-PRUHN, {g: m}]
+          - [l'anglicisme, noun, lɑ̃.ɡli.sism, l'an-gli-cisme, "🇬🇧", [the anglicism], lahn-glee-SEESM, {g: m}]
+          - [l'arabe, noun, la.ʁab, l'a-rabe, "🌙", [Arabic (the language)], la-RAB, {g: m}]
+        sentences:
+          - ["Le mot « algèbre » vient de l'arabe.", "The word \"algebra\" comes from Arabic.", []]
+          - ["« Week-end » est un anglicisme.", "\"Week-end\" is an anglicism.", []]
+          - ["Chaque emprunt raconte une histoire.", "Every borrowing tells a story.", []]
+      - title: Enriching the language
+        vocab:
+          - [enrichir, verb, ɑ̃.ʁi.ʃiʁ, en-ri-chir, "💎", [to enrich], ahn-ree-SHEER, {ex: enrichissent}]
+          - [la richesse, noun, la.ʁi.ʃɛs, la-ri-chesse, "🌈", [richness, wealth], la ree-SHESS, {g: f}]
+          - [le métissage, noun, lə.me.ti.saʒ, le-mé-ti-ssage, "🤝", [the mixing (of cultures)], luh may-tee-SAZH, {g: m}]
+        sentences:
+          - ["Les emprunts enrichissent la langue.", "Borrowings enrich the language.", []]
+          - ["La diversité des accents est une richesse.", "The diversity of accents is a strength.", []]
+          - ["Cette musique est le fruit d'un métissage.", "This music is the result of a mix of cultures.", []]
+    third: Talk about your languages
+glossary:
+  - [cinq, sɛ̃k, "", [five]]
+  - [continents, kɔ̃.ti.nɑ̃, continent, [continents]]
+  - [millions, mi.ljɔ̃, million, [millions]]
+  - [locuteurs, lɔ.ky.tœʁ, locuteur, [speakers]]
+  - [Montréal, mɔ̃.ʁe.al, "", [Montreal]]
+  - [maternelle, ma.tɛʁ.nɛl, maternel, [maternal], "la langue maternelle = the mother tongue"]
+  - ["l'ourdou", luʁ.du, le + ourdou, [Urdu]]
+  - [bilingues, bi.lɛ̃ɡ, bilingue, [bilingual]]
+  - [grand-père, ɡʁɑ̃.pɛʁ, "", [grandfather]]
+  - [euros, ø.ʁo, euro, [euros]]
+  - [Lausanne, lo.zan, "", [Lausanne]]
+  - [parfois, paʁ.fwa, "", [sometimes]]
+  - [servi, sɛʁ.vi, servir, [served]]
+  - [Belgique, bɛl.ʒik, "", [Belgium]]
+  - [semaine, sə.mɛn, "", [week]]
+  - [envoie-moi, ɑ̃.vwa.mwa, envoyer, [send me]]
+  - [fun, fɔn, "", [fun]]
+  - [algèbre, al.ʒɛbʁ, "", [algebra]]
+  - [week-end, wi.kɛnd, "", [weekend]]
+  - [emprunts, ɑ̃.pʁœ̃, emprunt, [borrowings]]
+  - [enrichissent, ɑ̃.ʁi.ʃis, enrichir, [enrich]]
+  - [diversité, di.vɛʁ.si.te, "", [diversity]]
+  - [accents, ak.sɑ̃, accent, [accents]]
+  - [fruit, fʁɥi, "", [fruit, result]]
+  - [musique, my.zik, "", [music]]
+  - ["l'Afrique", la.fʁik, la + Afrique, [Africa]]
+  - [fille, fij, "", [daughter]]
+  - [Sénégal, se.ne.ɡal, "", [Senegal]]

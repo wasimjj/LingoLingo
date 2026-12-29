@@ -174,7 +174,29 @@ def test_ai_corrections_that_repeat_checked_ones_are_dropped():
           {"said": "je aime", "better": "j'aime"},
           {"said": "a paris", "better": "à Paris"},
           {"said": "c'etait", "better": "c'était"}]
-    assert [c["better"] for c in new_ai_corrections(ai, verified)] == ["j'aime", "à Paris"]
+    wrote = "Le cafe, combien ca coute ? je voudrais, je aime a Paris, c’etait"
+    assert [c["better"] for c in new_ai_corrections(ai, verified, wrote)] == ["j'aime", "à Paris"]
+
+
+def test_the_models_own_words_are_never_shown_as_the_learners():
+    from multilingo_server.tutor import new_ai_corrections
+    # Found on the phone: Tina said "vous", then "corrected" herself, and the app showed "You wrote: Vous avez déjà goûté".
+    own = {"said": "Vous avez déjà goûté", "better": "Tu as déjà goûté"}
+    mine = {"said": "je suis aller", "better": "je suis allé"}
+    assert new_ai_corrections([own, mine], [], "Hier, je suis aller au parc.") == [mine]
+    assert new_ai_corrections([{"said": "suis all", "better": "suis allé"}], [], "je suis aller") == []
+
+
+def test_a_job_is_not_a_name(real_content):
+    import json
+    scs = json.loads((REPO_PACKS / "fr-en-s01.json").read_text(encoding="utf-8"))["scenarios"]
+    for sid in ("fr.sc.first-class", "fr.sc.meet-neighbour"):
+        turn = next(t for t in scs[sid]["turns"] if any(r.get("objective") == "name" for r in t["replies"]))
+        for said in ("Je suis Paul.", "Bonjour, je suis Paul", "Je m'appelle Paul, je suis serveur.", "Je suis Paul, je suis serveur."):
+            assert (m := match_reply(turn, said)) and m.objective == "name", (sid, said)
+        for said in ("Je suis serveur.", "Bonjour, je suis serveur dans un restaurant.", "Je suis étudiante", "je suis tres fatigue", "Je suis à l'école."):
+            assert match_reply(turn, said) is None, (sid, said)
+            assert "name" not in scenario_progress(scs[sid], [said])[0], (sid, said)
 
 
 def test_markdown_is_taken_out_of_replies():

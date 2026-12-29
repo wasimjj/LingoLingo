@@ -1,0 +1,25 @@
+# Level 70: Mastery. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.resumer", text: "résumer", pos: "verb", ipa: "ʁe.zy.me", syllables: ["ré", "su", "mer"], stress: 2, emoji: "📝", examples: ["fr.s.pour-resumer-l-auteur-defend-trois-idees"]}
+- {id: "fr.v.le-resume", text: "le résumé", pos: "noun", gender: "m", ipa: "lə.ʁe.zy.me", syllables: ["le", "ré", "su", "mé"], stress: 3, emoji: "📄", examples: ["fr.s.fais-un-resume-de-dix-lignes"]}
+- {id: "fr.v.bref", text: "bref", pos: "adverb", ipa: "bʁɛf", syllables: ["bref"], stress: 0, emoji: "✂️", examples: ["fr.s.bref-tout-le-monde-a-raison"]}
+- {id: "fr.v.en-un-mot", text: "en un mot", pos: "adverb", ipa: "ɑ̃.nœ̃.mo", syllables: ["en", "un", "mot"], stress: 2, emoji: "1️⃣", examples: ["fr.s.en-un-mot-c-etait-inoubliable"]}
+- {id: "fr.v.la-synthese", text: "la synthèse", pos: "noun", gender: "f", ipa: "la.sɛ̃.tɛz", syllables: ["la", "syn", "thèse"], stress: 2, emoji: "🧩", examples: ["fr.s.faisons-la-synthese-du-debat"]}
+- {id: "fr.v.en-gros", text: "en gros", pos: "adverb", ipa: "ɑ̃.ɡʁo", syllables: ["en", "gros"], stress: 1, emoji: "🔎", examples: ["fr.s.en-gros-le-livre-parle-de-la-solitude"]}
+- {id: "fr.v.a-savoir", text: "à savoir", pos: "adverb", ipa: "a.sa.vwaʁ", syllables: ["à", "sa", "voir"], stress: 2, emoji: "👉", examples: ["fr.s.trois-pays-a-savoir-la-france-la-belgique-et-la-suisse"]}
+- {id: "fr.v.soit", text: "soit", pos: "conjunction", ipa: "swat", syllables: ["soit"], stress: 0, emoji: "🟰", examples: ["fr.s.deux-mille-personnes-soit-vingt-pour-cent-de-la-ville"]}
+- {id: "fr.v.c-est-a-dire", text: "c'est-à-dire", pos: "adverb", ipa: "sɛ.ta.diʁ", syllables: ["c'est", "à", "dire"], stress: 2, emoji: "💬", examples: ["fr.s.je-pars-demain-c-est-a-dire-samedi"]}
+- {id: "fr.v.en-d-autres-termes", text: "en d'autres termes", pos: "adverb", ipa: "ɑ̃.do.tʁə.tɛʁm", syllables: ["en", "d'au", "tres", "ter", "mes"], stress: 4, emoji: "🔁", examples: ["fr.s.en-d-autres-termes-le-projet-est-abandonne"]}
+- {id: "fr.v.paraphraser", text: "paraphraser", pos: "verb", ipa: "pa.ʁa.fʁa.ze", syllables: ["pa", "ra", "phra", "ser"], stress: 3, emoji: "🪞", examples: ["fr.s.peux-tu-paraphraser-cette-phrase"]}
+- {id: "fr.v.nuance", text: "nuancé", pos: "adjective", ipa: "nɥɑ̃.se", syllables: ["nuan", "cé"], stress: 1, emoji: "🎨", feminine: "nuancée", feminine_ipa: "nɥɑ̃.se", examples: ["fr.s.son-avis-est-tres-nuance"]}
+- {id: "fr.v.le-parcours", text: "le parcours", pos: "noun", gender: "m", ipa: "lə.paʁ.kuʁ", syllables: ["le", "par", "cours"], stress: 2, emoji: "🛤️", examples: ["fr.s.ton-parcours-est-impressionnant"]}
+- {id: "fr.v.parcouru", text: "parcouru", pos: "adjective", ipa: "paʁ.ku.ʁy", syllables: ["par", "cou", "ru"], stress: 2, emoji: "🏁", examples: ["fr.s.quel-chemin-parcouru-depuis-le-premier-niveau"]}
+- {id: "fr.v.la-maitrise", text: "la maîtrise", pos: "noun", gender: "f", ipa: "la.mɛ.tʁiz", syllables: ["la", "maî", "trise"], stress: 2, emoji: "🏆", examples: ["fr.s.ta-maitrise-du-francais-est-remarquable"]}
+- {id: "fr.v.maitriser", text: "maîtriser", pos: "verb", ipa: "mɛ.tʁi.ze", syllables: ["maî", "tri", "ser"], stress: 2, emoji: "🎯", examples: ["fr.s.ta-maitrise-du-francais-est-remarquable"]}
+- {id: "fr.v.l-aisance", text: "l'aisance", pos: "noun", gender: "f", ipa: "lɛ.zɑ̃s", syllables: ["l'ai", "sance"], stress: 1, emoji: "😌", examples: ["fr.s.plus-je-parle-plus-je-gagne-en-aisance"]}
+- {id: "fr.v.la-fluidite", text: "la fluidité", pos: "noun", gender: "f", ipa: "la.flɥi.di.te", syllables: ["la", "flui", "di", "té"], stress: 3, emoji: "🌊", examples: ["fr.s.la-fluidite-vient-avec-la-pratique"]}
+- {id: "fr.v.franchir", text: "franchir", pos: "verb", ipa: "fʁɑ̃.ʃiʁ", syllables: ["fran", "chir"], stress: 1, emoji: "🚩", examples: ["fr.s.tu-as-franchi-une-etape-importante"]}
+- {id: "fr.v.l-etape", text: "l'étape", pos: "noun", gender: "f", ipa: "le.tap", syllables: ["l'é", "tape"], stress: 1, emoji: "🪜", examples: ["fr.s.tu-as-franchi-une-etape-importante"]}
+- {id: "fr.v.l-aboutissement", text: "l'aboutissement", pos: "noun", gender: "m", ipa: "la.bu.tis.mɑ̃", syllables: ["l'a", "bou", "ti", "ssement"], stress: 3, emoji: "🎓", examples: ["fr.s.ce-niveau-est-l-aboutissement-de-beaucoup-d-efforts"]}
+- {id: "fr.v.perfectionner", text: "perfectionner", pos: "verb", ipa: "pɛʁ.fɛk.sjɔ.ne", syllables: ["per", "fec", "tio", "nner"], stress: 3, emoji: "✨", examples: ["fr.s.je-veux-perfectionner-mon-accent"]}
+- {id: "fr.v.autonome", text: "autonome", pos: "adjective", ipa: "o.tɔ.nɔm", syllables: ["au", "to", "nome"], stress: 2, emoji: "🧭", examples: ["fr.s.tu-es-desormais-un-apprenant-autonome"]}
+- {id: "fr.v.poursuivre", text: "poursuivre", pos: "verb", ipa: "puʁ.sɥivʁ", syllables: ["pour", "sui", "vre"], stress: 2, emoji: "🏃", examples: ["fr.s.quand-j-aurai-termine-ce-cours-je-vais-poursuivre-en-lisant-la-presse"]}

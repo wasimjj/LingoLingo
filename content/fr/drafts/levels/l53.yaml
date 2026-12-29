@@ -1,0 +1,180 @@
+# Level 53 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 53
+cefr: C1.1
+stage: 6
+title: History
+description: Talk about the past of a country, its wars, revolutions and turning points, and why we remember them.
+goals:
+  - Place events in history by century and period
+  - Explain the causes and outcomes of a historical event
+  - Talk about remembrance and what history teaches us
+units:
+  - title: Through the centuries
+    description: Periods, centuries and dates.
+    tip: 'Au XVIIIe siècle = in the 18th century (dix-huitième). Roman numerals are common for centuries.'
+    goals: [Say when something happened, Name the great periods of history]
+    grammar:
+      id: fr.g.historical-time
+      title: "Historical time"
+      summary: Au dix-huitième siècle, la France était une monarchie. Au Moyen Âge, …
+      body: |
+        - **au** + ordinal + **siècle** — in the … century: *au XVIIIe (dix-huitième) siècle*
+        - **le Moyen Âge** — the Middle Ages · **la Renaissance** · **les Lumières** — the Enlightenment
+        - **à la fin du** / **au début du** … siècle — at the end / beginning of the … century
+        - **l'Antiquité** (f) — Antiquity
+        - In history books, the passé simple and the present (*présent historique*) are both used.
+    lessons:
+      - title: The eighteenth century
+        vocab:
+          - [le siècle, noun, lə.sjɛkl, le-siècle, "💯", [the century], luh SYEKL, {g: m}]
+          - [la monarchie, noun, la.mɔ.naʁ.ʃi, la-mo-nar-chie, "👑", [the monarchy], la mo-nar-SHEE, {g: f}]
+          - [les Lumières, noun, le.ly.mjɛʁ, les-lu-mières, "🕯️", [the Enlightenment], lay lew-MYAIR, {g: f}]
+        sentences:
+          - ["Au dix-huitième siècle, la France était une monarchie.", "In the eighteenth century, France was a monarchy.", []]
+          - ["Les Lumières ont changé la façon de penser.", "The Enlightenment changed the way people thought.", []]
+          - ["Ce château date du seizième siècle.", "This castle dates from the sixteenth century.", []]
+      - title: The Middle Ages
+        vocab:
+          - [le Moyen Âge, noun, lə.mwa.jɛ.naʒ, le-mo-ye-nâge, "🏰", [the Middle Ages], luh mwa-yeh-NAZH, {g: m}]
+          - [l'Antiquité, noun, lɑ̃.ti.ki.te, l'an-ti-qui-té, "🏛️", [Antiquity], lahn-tee-kee-TAY, {g: f}]
+          - [régner, verb, ʁe.ɲe, ré-gner, "🤴", [to reign], ray-NYAY, {ex: régna}]
+        sentences:
+          - ["Au Moyen Âge, la vie était dure.", "In the Middle Ages, life was hard.", []]
+          - ["Ces ruines datent de l'Antiquité.", "These ruins date from Antiquity.", []]
+          - ["Louis XIV régna pendant soixante-douze ans.", "Louis XIV reigned for seventy-two years.", []]
+    third: "Listen: when did it happen?"
+  - title: Revolution and war
+    description: Great events and their causes.
+    tip: 'Éclater = to break out (a war, a revolution). Déclencher = to trigger.'
+    goals: [Tell how a revolution or war started, Say who won and who lost]
+    grammar:
+      id: fr.g.historical-events
+      title: "Great events"
+      summary: La Révolution éclata en 1789. La guerre a déclenché une crise.
+      body: |
+        - **éclater** — to break out: *La guerre éclata en 1914.*
+        - **déclencher** — to trigger, to spark
+        - **la victoire** ≠ **la défaite** — victory ≠ defeat
+        - **vaincre** — to defeat · **le traité** — the treaty
+        - **s'effondrer** — to collapse · **la chute** — the fall
+    lessons:
+      - title: It broke out
+        vocab:
+          - [la révolution, noun, la.ʁe.vɔ.ly.sjɔ̃, la-ré-vo-lu-tion, "✊", [the revolution], la ray-vo-lew-SYOHN, {g: f}]
+          - [éclater, verb, e.kla.te, é-cla-ter, "💥", [to break out, to burst], ay-kla-TAY, {ex: éclata}]
+          - [déclencher, verb, de.klɑ̃.ʃe, dé-clen-cher, "🔫", [to trigger, to spark], day-klahn-SHAY, {ex: déclenché}]
+        sentences:
+          - ["La Révolution éclata en mille sept cent quatre-vingt-neuf.", "The Revolution broke out in 1789.", []]
+          - ["Un simple incident a déclenché la crise.", "A simple incident sparked the crisis.", []]
+          - ["La révolution a mis fin à la monarchie.", "The revolution ended the monarchy.", []]
+      - title: Victory and defeat
+        vocab:
+          - [la guerre, noun, la.ɡɛʁ, la-guerre, "⚔️", [the war], la GAIR, {g: f}]
+          - [la victoire, noun, la.vik.twaʁ, la-vic-toire, "🏅", [the victory], la veek-TWAR, {g: f}]
+          - [la défaite, noun, la.de.fɛt, la-dé-faite, "🏳️", [the defeat], la day-FET, {g: f}]
+        sentences:
+          - ["La guerre a duré quatre ans.", "The war lasted four years.", []]
+          - ["Cette victoire a changé l'histoire.", "This victory changed history.", []]
+          - ["Après la défaite, le pays s'est reconstruit.", "After the defeat, the country rebuilt itself.", []]
+    third: Tell what happened
+  - title: Rise and fall
+    description: Empires, independence and collapse.
+    tip: 'L''apogée = the peak. Le déclin = the decline. S''effondrer = to collapse.'
+    goals: [Describe the rise and fall of an empire, Talk about independence]
+    grammar:
+      id: fr.g.rise-and-fall
+      title: "Rise and fall"
+      summary: L'empire atteint son apogée au deuxième siècle, puis s'effondre.
+      body: |
+        - **atteindre son apogée** — to reach its peak
+        - **le déclin** — the decline · **la chute** — the fall
+        - **s'effondrer** — to collapse
+        - **obtenir son indépendance** — to gain independence
+        - **fonder** — to found · **abolir** — to abolish
+    lessons:
+      - title: The peak
+        vocab:
+          - [l'empire, noun, lɑ̃.piʁ, l'em-pire, "🗺️", [the empire], lahn-PEER, {g: m}]
+          - [l'apogée, noun, la.pɔ.ʒe, l'a-po-gée, "⛰️", [the peak, the height], la-po-ZHAY, {g: m}]
+          - [s'effondrer, verb, se.fɔ̃.dʁe, s'e-ffon-drer, "🏚️", [to collapse], say-fohn-DRAY, {ex: s'effondre}]
+        sentences:
+          - ["L'empire atteint son apogée au deuxième siècle.", "The empire reaches its peak in the second century.", []]
+          - ["Puis tout s'effondre très vite.", "Then everything collapses very quickly.", []]
+          - ["L'empire s'étendait jusqu'à la mer.", "The empire stretched as far as the sea.", []]
+      - title: Independence
+        vocab:
+          - [l'indépendance, noun, lɛ̃.de.pɑ̃.dɑ̃s, l'in-dé-pen-dance, "🕊️", [independence], lan-day-pahn-DAHNS, {g: f}]
+          - [abolir, verb, a.bɔ.liʁ, a-bo-lir, "⛓️‍💥", [to abolish], a-bo-LEER, {ex: aboli}]
+          - [l'esclavage, noun, lɛs.kla.vaʒ, l'es-cla-vage, "⛓️", [slavery], les-kla-VAZH, {g: m}]
+        sentences:
+          - ["Le pays a obtenu son indépendance en mille neuf cent soixante.", "The country gained independence in 1960.", []]
+          - ["L'esclavage a été aboli en mille huit cent quarante-huit.", "Slavery was abolished in 1848.", []]
+          - ["Ils ont lutté pour leur indépendance.", "They fought for their independence.", []]
+    third: Review
+  - title: Never forget
+    description: Remembrance and the lessons of history.
+    tip: 'Le devoir de mémoire = the duty to remember. Commémorer = to commemorate.'
+    goals: [Talk about remembrance, Say what history teaches us]
+    grammar:
+      id: fr.g.remembrance
+      title: "Remembrance"
+      summary: On commémore l'armistice le 11 novembre. L'histoire nous apprend à …
+      body: |
+        - **commémorer** — to commemorate · **la commémoration**
+        - **le devoir de mémoire** — the duty to remember
+        - **l'armistice** (m) — the armistice
+        - **tirer les leçons de** — to learn the lessons of
+        - **l'histoire se répète** — history repeats itself
+    lessons:
+      - title: Commemorating
+        vocab:
+          - [commémorer, verb, kɔ.me.mɔ.ʁe, co-mmé-mo-rer, "🎗️", [to commemorate], ko-may-mo-RAY, {ex: commémore}]
+          - [le devoir de mémoire, noun, lə.də.vwaʁ.də.me.mwaʁ, le-de-voir-de-mé-moire, "🕯️", [the duty to remember], luh duh-VWAR duh may-MWAR, {g: m}]
+          - [l'armistice, noun, laʁ.mis.tis, l'ar-mis-tice, "🕊️", [the armistice], lar-mees-TEES, {g: m}]
+        sentences:
+          - ["On commémore l'armistice le onze novembre.", "We commemorate the armistice on the eleventh of November.", []]
+          - ["Le devoir de mémoire concerne tout le monde.", "The duty to remember concerns everyone.", []]
+          - ["L'armistice a été signé en mille neuf cent dix-huit.", "The armistice was signed in 1918.", []]
+      - title: Lessons of history
+        vocab:
+          - [tirer les leçons, expression, ti.ʁe.le.lə.sɔ̃, ti-rer-les-le-çons, "📘", [to learn the lessons], tee-ray lay luh-SOHN, {ex: tirer les leçons}]
+          - [se répéter, verb, sə.ʁe.pe.te, se-ré-pé-ter, "🔁", [to repeat itself], suh ray-pay-TAY, {ex: répète}]
+          - [la paix, noun, la.pɛ, la-paix, "☮️", [peace], la PEH, {g: f}]
+        sentences:
+          - ["Il faut tirer les leçons du passé.", "We must learn the lessons of the past.", []]
+          - ["On dit que l'histoire se répète.", "They say history repeats itself.", []]
+          - ["La paix n'est jamais acquise.", "Peace is never guaranteed.", ["Peace can never be taken for granted."]]
+    third: Why remember?
+glossary:
+  - [dix-huitième, di.zɥi.tjɛm, "", [eighteenth]]
+  - [façon, fa.sɔ̃, "", [way]]
+  - [château, ʃa.to, "", [castle]]
+  - [seizième, sɛ.zjɛm, "", [sixteenth]]
+  - [Moyen, mwa.jɛ̃, "", [Middle], "le Moyen Âge = the Middle Ages"]
+  - [ruines, ʁɥin, ruine, [ruins]]
+  - [datent, dat, dater, [date]]
+  - ["l'Antiquité", lɑ̃.ti.ki.te, la + Antiquité, [Antiquity]]
+  - [Louis, lwi, "", [Louis (name)]]
+  - [XIV, katɔʁz, "", [the Fourteenth]]
+  - [régna, ʁe.ɲa, régner, [reigned (passé simple)]]
+  - [soixante-douze, swa.sɑ̃t.duz, "", [seventy-two]]
+  - [Révolution, ʁe.vɔ.ly.sjɔ̃, révolution, [Revolution]]
+  - [éclata, e.kla.ta, éclater, [broke out (passé simple)]]
+  - [quatre-vingt-neuf, ka.tʁə.vɛ̃.nœf, "", [eighty-nine]]
+  - [incident, ɛ̃.si.dɑ̃, "", [incident]]
+  - [déclenché, de.klɑ̃.ʃe, déclencher, [sparked]]
+  - [crise, kʁiz, "", [crisis]]
+  - [reconstruit, ʁə.kɔ̃s.tʁɥi, reconstruire, [rebuilt]]
+  - ["s'effondre", se.fɔ̃dʁ, s'effondrer, [collapses]]
+  - ["s'étendait", se.tɑ̃.dɛ, s'étendre, [stretched]]
+  - ["jusqu'à", ʒys.ka, jusque + à, [as far as, until]]
+  - [soixante, swa.sɑ̃t, "", [sixty]]
+  - [aboli, a.bɔ.li, abolir, [abolished]]
+  - [quarante-huit, ka.ʁɑ̃t.ɥit, "", [forty-eight]]
+  - [lutté, ly.te, lutter, [fought]]
+  - [commémore, kɔ.me.mɔʁ, commémorer, [commemorate]]
+  - [onze, ɔ̃z, "", [eleventh, eleven]]
+  - [devoir, də.vwaʁ, "", [duty]]
+  - [tirer, ti.ʁe, "", [to draw, to pull], "tirer les leçons = to learn the lessons"]
+  - [leçons, lə.sɔ̃, leçon, [lessons]]
+  - [acquise, a.kiz, acquis, [guaranteed, acquired]]

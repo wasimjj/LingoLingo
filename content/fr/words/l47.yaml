@@ -1,0 +1,41 @@
+# Level 47: Law and rights. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.porte-2", text: "porté", ipa: "pɔʁ.te", of: "porter", review: "draft_ai"}
+- {id: "fr.w.plainte", text: "plainte", ipa: "plɛ̃t", review: "draft_ai"}
+- {id: "fr.w.commissariat", text: "commissariat", ipa: "kɔ.mi.sa.ʁja", review: "draft_ai"}
+- {id: "fr.w.nul", text: "nul", ipa: "nyl", review: "draft_ai"}
+- {id: "fr.w.ignorer", text: "ignorer", ipa: "i.ɲɔ.ʁe", review: "draft_ai"}
+- {id: "fr.w.licenciement", text: "licenciement", ipa: "li.sɑ̃.si.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.affaire", text: "affaire", ipa: "a.fɛʁ", review: "draft_ai"}
+- {id: "fr.w.tenu", text: "tenu", ipa: "tə.ny", of: "tenir", review: "draft_ai"}
+- {id: "fr.w.loyer", text: "loyer", ipa: "lwa.je", review: "draft_ai"}
+- {id: "fr.w.censes", text: "censés", ipa: "sɑ̃.se", of: "censé", review: "draft_ai"}
+- {id: "fr.w.cense", text: "censé", ipa: "sɑ̃.se", review: "draft_ai"}
+- {id: "fr.w.censee", text: "censée", ipa: "sɑ̃.se", of: "censé", review: "draft_ai"}
+- {id: "fr.w.refuser", text: "refuser", ipa: "ʁə.fy.ze", review: "draft_ai"}
+- {id: "fr.w.entree", text: "entrée", ipa: "ɑ̃.tʁe", review: "draft_ai"}
+- {id: "fr.w.defaut", text: "défaut", ipa: "de.fo", review: "draft_ai"}
+- {id: "fr.w.relache", text: "relâché", ipa: "ʁə.la.ʃe", of: "relâcher", review: "draft_ai"}
+- {id: "fr.w.achat", text: "achat", ipa: "a.ʃa", review: "draft_ai"}
+- {id: "fr.w.abonnement", text: "abonnement", ipa: "a.bɔn.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.lisez", text: "lisez", ipa: "li.ze", of: "lire", review: "draft_ai"}
+- {id: "fr.w.recupere", text: "récupéré", ipa: "ʁe.ky.pe.ʁe", of: "récupérer", review: "draft_ai"}
+- {id: "fr.w.appareil", text: "appareil", ipa: "a.pa.ʁɛj", review: "draft_ai"}
+- {id: "fr.w.exige", text: "exige", ipa: "ɛɡ.ziʒ", of: "exiger", review: "draft_ai"}
+- {id: "fr.w.complet", text: "complet", ipa: "kɔ̃.plɛ", review: "draft_ai"}
+- {id: "fr.w.valoir", text: "valoir", ipa: "va.lwaʁ", review: "draft_ai"}
+- {id: "fr.w.regle", text: "réglé", ipa: "ʁe.ɡle", of: "régler", review: "draft_ai"}
+- {id: "fr.w.amiable", text: "amiable", ipa: "a.mjabl", review: "draft_ai"}
+- {id: "fr.w.conformement", text: "conformément", ipa: "kɔ̃.fɔʁ.me.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.livraison", text: "livraison", ipa: "li.vʁɛ.zɔ̃", review: "draft_ai"}
+- {id: "fr.w.gratuite", text: "gratuite", ipa: "ɡʁa.tɥit", of: "gratuit", review: "draft_ai"}
+- {id: "fr.w.disposez", text: "disposez", ipa: "dis.po.ze", of: "disposer", review: "draft_ai"}
+- {id: "fr.w.tarif", text: "tarif", ipa: "ta.ʁif", review: "draft_ai"}
+- {id: "fr.w.applique", text: "applique", ipa: "a.plik", of: "appliquer", review: "draft_ai"}
+- {id: "fr.w.mars", text: "mars", ipa: "maʁs", review: "draft_ai"}
+- {id: "fr.w.droits", text: "droits", ipa: "dʁwa", of: "droit", review: "draft_ai"}
+- {id: "fr.w.j-exige", text: "j'exige", ipa: "ʒɛɡ.ziʒ", of: "je + exiger", review: "draft_ai"}
+- {id: "fr.w.l-affaire", text: "l'affaire", ipa: "la.fɛʁ", of: "la + affaire", review: "draft_ai"}
+- {id: "fr.w.d-achat", text: "d'achat", ipa: "da.ʃa", of: "de + achat", review: "draft_ai"}
+- {id: "fr.w.l-amiable", text: "l'amiable", ipa: "la.mjabl", review: "draft_ai"}
+- {id: "fr.w.l-entree", text: "l'entrée", ipa: "lɑ̃.tʁe", of: "la + entrée", review: "draft_ai"}
+- {id: "fr.w.s-applique", text: "s'applique", ipa: "sa.plik", of: "s'appliquer", review: "draft_ai"}

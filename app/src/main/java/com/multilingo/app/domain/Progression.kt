@@ -26,8 +26,8 @@ sealed interface NextStep {
  * Unlock rules for level → unit → lesson courses:
  * - Lessons unlock one after another inside a level.
  * - The first lesson of a level needs the previous level's test passed (or placement past it).
- * - A level test unlocks when every lesson of the level is completed, and can be retried freely.
- * - Levels before the placement level are fully open, so placed learners can still review them.
+ * - A level test can be taken at any time and retried freely. Passing it moves the learner to the next level, whatever they skipped.
+ * - Levels before the learner's level (placement, or a passed test) are fully open, so skipped lessons can still be done.
  */
 class Progression(private val levels: List<LevelPack>) {
     private val ordered = levels.sortedBy { it.ordinal }
@@ -36,8 +36,11 @@ class Progression(private val levels: List<LevelPack>) {
         for (lv in ordered) { val ids = lv.units.flatMap { u -> u.lessons.map { it.id } }; ids.forEach { putIfAbsent(it, lv to ids) } }
     }
 
+    /** Where the course goes on: the placement level, or the level after the highest passed test. */
+    private fun start(s: CourseState) = maxOf(s.startLevel, (s.passedLevelTests.maxOrNull() ?: 0) + 1)
+
     fun levelUnlocked(level: Int, s: CourseState): Boolean =
-        level <= s.startLevel || (level - 1) in s.passedLevelTests || ordered.none { it.ordinal == level - 1 }
+        level <= start(s) || ordered.none { it.ordinal == level - 1 }
 
     /** A conversation opens with its level; one the learner has already played stays open if its level moves later. */
     fun scenarioOpen(unlockLevel: Int, played: Boolean, s: CourseState): Boolean = played || levelUnlocked(unlockLevel, s)
@@ -46,26 +49,19 @@ class Progression(private val levels: List<LevelPack>) {
         if (lessonId in s.completedLessons) return NodeState.COMPLETED
         val (level, lessons) = place[lessonId] ?: return NodeState.LOCKED
         if (!levelUnlocked(level.ordinal, s)) return NodeState.LOCKED
-        if (level.ordinal < s.startLevel) return NodeState.AVAILABLE
+        if (level.ordinal < start(s)) return NodeState.AVAILABLE
         val i = lessons.indexOf(lessonId)
         return if (i == 0 || lessons[i - 1] in s.completedLessons) NodeState.AVAILABLE else NodeState.LOCKED
     }
 
-    fun levelTestState(level: Int, s: CourseState): NodeState {
-        if (level in s.passedLevelTests) return NodeState.COMPLETED
-        val lv = ordered.firstOrNull { it.ordinal == level } ?: return NodeState.LOCKED
-        if (!levelUnlocked(level, s)) return NodeState.LOCKED
-        val all = lv.units.flatMap { it.lessons }.all { it.id in s.completedLessons }
-        // Placed learners may test out of a level they skipped.
-        return if (all || level < s.startLevel) NodeState.AVAILABLE else NodeState.LOCKED
-    }
+    fun levelTestState(level: Int, s: CourseState): NodeState = if (level in s.passedLevelTests) NodeState.COMPLETED else NodeState.AVAILABLE
 
     fun levelCompleted(level: Int, s: CourseState) = level in s.passedLevelTests
 
     fun next(s: CourseState): NextStep {
-        for (lv in ordered.filter { it.ordinal >= s.startLevel }) {
+        for (lv in ordered.filter { it.ordinal >= start(s) }) {
             lv.units.flatMap { it.lessons }.firstOrNull { it.id !in s.completedLessons }?.let { return NextStep.Lesson(lv.ordinal, it.id) }
-            if (lv.ordinal !in s.passedLevelTests) return NextStep.LevelTest(lv.ordinal)
+            return NextStep.LevelTest(lv.ordinal) // not passed: a passed level is before the start
         }
         return NextStep.CourseComplete
     }

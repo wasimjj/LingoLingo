@@ -1,0 +1,141 @@
+# English overlay for level 56. Drafted by AI: not yet reviewed.
+fr.l56:
+  title: "Politics"
+  description: "Follow an election, talk about parties and reforms, and argue with quand bien même."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about elections, voting and abstention"}
+    - {id: g2, review: draft_ai, text: "Discuss parties, programmes and polls"}
+    - {id: g3, review: draft_ai, text: "Argue a strong concession with quand bien même + conditional"}
+fr.l56.u1:
+  title: "Election day"
+  description: "Voting, ballots and abstention."
+  tip: "Le scrutin = the ballot, the vote. L'abstention = not voting. Élire = to elect."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about an election"}
+    - {id: g2, review: draft_ai, text: "Discuss why people don't vote"}
+fr.l56.u1.k1: {title: "Electing a mayor"}
+fr.l56.u1.k2: {title: "Not voting"}
+fr.l56.u1.k3: {title: "Listen: who won?"}
+fr.l56.u1.k4: {title: "Checkpoint"}
+fr.l56.u2:
+  title: "Parties and polls"
+  description: "Candidates, programmes and opinion polls."
+  tip: "La gauche / la droite = the left / the right. Un sondage = a poll."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about a candidate and their programme"}
+    - {id: g2, review: draft_ai, text: "Discuss what the polls say"}
+fr.l56.u2.k1: {title: "In the lead"}
+fr.l56.u2.k2: {title: "A vague programme"}
+fr.l56.u2.k3: {title: "Compare two candidates"}
+fr.l56.u2.k4: {title: "Checkpoint"}
+fr.l56.u3:
+  title: "Even if…"
+  description: "Quand bien même + conditional = even if (strong, formal)."
+  tip: "Quand bien même il pleuvrait, je viendrais = even if it rained, I would come. Stronger than même si."
+  goals:
+    - {id: g1, review: draft_ai, text: "Make a strong concession"}
+    - {id: g2, review: draft_ai, text: "Talk about reforms and protests"}
+fr.l56.u3.k1: {title: "Even if it passed"}
+fr.l56.u3.k2: {title: "Taking to the streets"}
+fr.l56.u3.k3: {title: "Review"}
+fr.l56.u3.k4: {title: "Checkpoint"}
+fr.l56.u4:
+  title: "Democracy"
+  description: "Institutions, citizens and mandates."
+  tip: "Le député = member of parliament. L'Assemblée nationale = the lower house. Le mandat = the term of office."
+  goals:
+    - {id: g1, review: draft_ai, text: "Explain how parliament works"}
+    - {id: g2, review: draft_ai, text: "Talk about citizens' rights and duties"}
+fr.l56.u4.k1: {title: "Parliament"}
+fr.l56.u4.k2: {title: "Citizens"}
+fr.l56.u4.k3: {title: "Defend your view"}
+fr.l56.u4.k4: {title: "Checkpoint"}
+
+fr.s.les-electeurs-ont-elu-un-nouveau-maire: {tr: "The voters elected a new mayor."}
+fr.s.l-election-a-lieu-en-juin: {tr: "The election takes place in June."}
+fr.s.il-a-gagne-au-second-tour: {tr: "He won in the second round."}
+fr.s.le-scrutin-ferme-a-vingt-heures: {tr: "Polling closes at eight p.m."}
+fr.s.l-abstention-a-atteint-un-record: {tr: "Abstention reached a record high."}
+fr.s.je-me-suis-abstenu-cette-fois-ci: {tr: "I abstained this time."}
+fr.s.la-candidate-de-gauche-est-en-tete-des-sondages: {tr: "The left-wing candidate is leading in the polls."}
+fr.s.ce-sondage-n-est-pas-representatif: {tr: "This poll isn't representative."}
+fr.s.chaque-candidat-a-deux-minutes: {tr: "Each candidate has two minutes."}
+fr.s.elle-a-quitte-son-parti-l-an-dernier: {tr: "She left her party last year."}
+fr.s.son-programme-reste-assez-flou: {tr: "Their programme remains rather vague."}
+fr.s.le-parti-a-perdu-des-voix: {tr: "The party lost votes."}
+fr.s.quand-bien-meme-la-reforme-passerait-la-greve-continuerait: {tr: "Even if the reform went through, the strike would continue."}
+fr.s.cette-reforme-divise-le-pays: {tr: "This reform divides the country."}
+fr.s.la-manifestation-part-de-la-place-de-la-republique: {tr: "The protest starts from the Place de la République."}
+fr.s.des-milliers-de-gens-manifestent-ce-samedi: {tr: "Thousands of people are demonstrating this Saturday."}
+fr.s.la-loi-a-ete-adoptee-de-justesse: {tr: "The law was passed by a narrow margin."}
+fr.s.quand-bien-meme-ils-manifesteraient-le-gouvernement-ne-cederait-pas: {tr: "Even if they protested, the government would not give in."}
+fr.s.les-deputes-siegent-a-l-assemblee-nationale: {tr: "MPs sit in the National Assembly."}
+fr.s.le-mandat-du-depute-dure-cinq-ans: {tr: "An MP's term of office lasts five years."}
+fr.s.l-opposition-a-vote-contre: {tr: "The opposition voted against."}
+fr.s.la-democratie-ne-s-arrete-pas-au-vote: {tr: "Democracy doesn't stop at voting."}
+fr.s.chaque-citoyen-a-des-droits-et-des-devoirs: {tr: "Every citizen has rights and duties."}
+fr.s.la-majorite-a-vote-la-loi: {tr: "The majority passed the law."}
+fr.g.elections:
+  title: "Elections"
+  summary: "Les électeurs ont élu un nouveau maire. L'abstention a atteint un record."
+  body: |
+    - **l'élection** (f) — the election · **élire** — to elect (*élu* = elected)
+    - **voter pour / contre** — to vote for / against
+    - **le scrutin** — the ballot, the vote · **le bulletin de vote** — the ballot paper
+    - **l'abstention** (f) — abstention · **s'abstenir** — to abstain
+    - **au premier / second tour** — in the first / second round
+fr.v.l-election: {gloss: ["the election"]}
+fr.v.elire: {gloss: ["to elect"]}
+fr.v.le-tour: {gloss: ["the round", "the turn"]}
+fr.v.le-scrutin: {gloss: ["the ballot", "the vote"]}
+fr.v.l-abstention: {gloss: ["abstention"]}
+fr.v.s-abstenir: {gloss: ["to abstain"]}
+fr.g.parties-polls:
+  title: "Parties and polls"
+  summary: "La candidate de gauche est en tête des sondages. Son programme est flou."
+  body: |
+    - **le parti** — the party · **le candidat / la candidate**
+    - **la gauche / la droite / le centre** — the left / the right / the centre
+    - **le programme** — the manifesto, the platform
+    - **le sondage** — the poll · **être en tête** — to be in the lead
+    - **flou(e)** — vague
+fr.v.le-candidat: {gloss: ["the candidate"]}
+fr.v.le-sondage: {gloss: ["the poll", "the survey"]}
+fr.v.en-tete: {gloss: ["in the lead", "at the top"]}
+fr.v.le-parti: {gloss: ["the party (political)"]}
+fr.v.le-programme: {gloss: ["the manifesto", "the programme"]}
+fr.v.flou: {gloss: ["vague", "blurred"]}
+fr.g.quand-bien-meme:
+  title: "Quand bien même + conditional"
+  summary: "Quand bien même la réforme passerait, la grève continuerait."
+  body: |
+    **quand bien même** + conditional = even if (formal, very strong)
+
+    | même si | quand bien même |
+    |---|---|
+    | *Même si la réforme **passe**, …* | *Quand bien même la réforme **passerait**, …* |
+    | + present / imperfect | + conditional |
+
+    The main clause is also in the conditional: *…, la grève **continuerait**.*
+fr.v.quand-bien-meme: {gloss: ["even if", "even though"]}
+fr.v.la-reforme: {gloss: ["the reform"]}
+fr.v.la-manifestation: {gloss: ["the demonstration", "the protest"]}
+fr.v.manifester: {gloss: ["to demonstrate", "to protest"]}
+fr.v.adopter: {gloss: ["to pass (a law)", "to adopt"]}
+fr.v.ceder: {gloss: ["to give in", "to yield"]}
+fr.g.democracy:
+  title: "Institutions"
+  summary: "Les députés siègent à l'Assemblée nationale. Le mandat dure cinq ans."
+  body: |
+    - **la démocratie** — democracy · **démocratique** — democratic
+    - **le citoyen / la citoyenne** — the citizen
+    - **le député / la députée** — the member of parliament
+    - **l'Assemblée nationale** (f) — the National Assembly
+    - **le mandat** — the term of office
+    - **la majorité / l'opposition** — the majority / the opposition
+fr.v.le-depute: {gloss: ["the member of parliament"]}
+fr.v.le-mandat: {gloss: ["the term of office", "the mandate"]}
+fr.v.l-opposition: {gloss: ["the opposition"]}
+fr.v.la-democratie: {gloss: ["democracy"]}
+fr.v.le-citoyen: {gloss: ["the citizen"]}
+fr.v.la-majorite: {gloss: ["the majority"]}

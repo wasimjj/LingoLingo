@@ -1,0 +1,43 @@
+id: fr.l45
+ordinal: 45
+stage: 5
+cefr: C1.1
+units:
+  - id: fr.l45.u1
+    grammar: [fr.g.past-subjunctive]
+    lessons:
+      - {id: fr.l45.u1.k1, kind: learn, vocab: [fr.v.ravi, fr.v.soulage, fr.v.de-justesse],
+         sentences: [fr.s.je-suis-ravi-que-tu-sois-venu, fr.s.je-suis-soulage-qu-il-ait-trouve-un-travail, fr.s.heureusement-on-a-eu-le-train-de-justesse]}
+      - {id: fr.l45.u1.k2, kind: learn, vocab: [fr.v.quoique, fr.v.navre, fr.v.louper],
+         sentences: [fr.s.quoique-le-temps-ait-ete-mauvais-on-est-sortis, fr.s.je-suis-navre-que-tu-aies-rate-la-fete, fr.s.j-ai-loupe-mon-train-de-deux-minutes]}
+      - {id: fr.l45.u1.k3, kind: listening}
+      - {id: fr.l45.u1.k4, kind: checkpoint}
+  - id: fr.l45.u2
+    grammar: [fr.g.perfect-participle]
+    lessons:
+      - {id: fr.l45.u2.k1, kind: learn, vocab: [fr.v.ayant, fr.v.une-fois, fr.v.le-compte-rendu],
+         sentences: [fr.s.ayant-termine-son-compte-rendu-elle-est-rentree, fr.s.une-fois-le-contrat-signe-on-commence, fr.s.le-compte-rendu-est-attendu-pour-lundi]}
+      - {id: fr.l45.u2.k2, kind: learn, vocab: [fr.v.aussitot, fr.v.le-diplome-en-poche, fr.v.se-lancer-dans],
+         sentences: [fr.s.etant-arrives-tard-ils-ont-dine-seuls, fr.s.aussitot-arrivee-elle-m-a-appele, fr.s.diplome-en-poche-elle-s-est-lancee-dans-l-aventure]}
+      - {id: fr.l45.u2.k3, kind: speaking, sentences: [fr.s.diplome-en-poche-elle-s-est-lancee-dans-l-aventure, fr.s.ayant-termine-son-compte-rendu-elle-est-rentree, fr.s.quoique-le-temps-ait-ete-mauvais-on-est-sortis, fr.s.je-suis-soulage-qu-il-ait-trouve-un-travail]}
+      - {id: fr.l45.u2.k4, kind: checkpoint}
+  - id: fr.l45.u3
+    grammar: [fr.g.future-in-the-past]
+    lessons:
+      - {id: fr.l45.u3.k1, kind: learn, vocab: [fr.v.se-douter, fr.v.se-rendre-compte, fr.v.s-en-sortir],
+         sentences: [fr.s.je-savais-qu-il-s-en-sortirait, fr.s.je-me-doutais-que-ce-serait-difficile, fr.s.je-ne-me-suis-pas-rendu-compte-de-l-heure]}
+      - {id: fr.l45.u3.k2, kind: learn, vocab: [fr.v.le-pressentiment, fr.v.auparavant, fr.v.predire],
+         sentences: [fr.s.elle-a-promis-qu-elle-aurait-fini-avant-midi, fr.s.j-avais-le-pressentiment-qu-il-viendrait, fr.s.auparavant-personne-n-avait-predit-l-orage]}
+      - {id: fr.l45.u3.k3, kind: review}
+      - {id: fr.l45.u3.k4, kind: checkpoint}
+  - id: fr.l45.u4
+    grammar: [fr.g.memories]
+    lessons:
+      - {id: fr.l45.u4.k1, kind: learn, vocab: [fr.v.a-l-epoque, fr.v.grandir, fr.v.l-enfance],
+         sentences: [fr.s.a-l-epoque-on-vivait-a-la-campagne, fr.s.j-ai-grandi-pres-de-la-mer, fr.s.ca-me-rappelle-mon-enfance]}
+      - {id: fr.l45.u4.k2, kind: learn, vocab: [fr.v.le-tournant, fr.v.inoubliable, fr.v.jadis],
+         sentences: [fr.s.ce-voyage-a-marque-un-tournant-dans-ma-vie, fr.s.c-etait-un-ete-inoubliable, fr.s.jadis-ce-village-etait-tres-anime]}
+      - {id: fr.l45.u4.k3, kind: speaking, sentences: [fr.s.elle-a-promis-qu-elle-aurait-fini-avant-midi, fr.s.auparavant-personne-n-avait-predit-l-orage, fr.s.ce-voyage-a-marque-un-tournant-dans-ma-vie, fr.s.je-ne-me-suis-pas-rendu-compte-de-l-heure]}
+      - {id: fr.l45.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

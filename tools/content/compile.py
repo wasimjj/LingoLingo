@@ -562,8 +562,8 @@ class Course:
                                   "outcomes": self.outcomes(u["id"], ov),
                                   "new_vocab": [v for v in dict.fromkeys(seen_v) if first_v.get(v) == u["id"]],
                                   "new_sentences": [x for x in dict.fromkeys(seen_s) if first_s.get(x) == u["id"]]})
-                level_scen = sorted(set(lv.get("scenarios", [])) | {sid for sid, sc in self.scenarios.items()
-                                                                     if sc.get("unlock_level") == lv["ordinal"]})
+                level_scen = sorted(sid for sid, sc in self.scenarios.items() if self.scenario_ships(sc)
+                                    and (sid in lv.get("scenarios", []) or sc.get("unlock_level") == lv["ordinal"]))
                 for unit in units:  # practice situations: this level's scenarios that use the unit's words
                     words = {v for les in unit["lessons"] for v in les["vocab"]}
                     unit["situations"] = [sid for sid in level_scen if words & set(self.scenarios[sid].get("vocab", []))]
@@ -628,6 +628,10 @@ class Course:
         """Every level, except in release packs when the course sets `release_levels`: levels above it wait for an update."""
         cap = self.meta.get("release_levels") if self.release and not self.all_levels else None
         return [lv for lv in self.levels if cap is None or lv["ordinal"] <= cap]
+
+    def scenario_ships(self, sc: dict) -> bool:
+        """Story scenes stay out of the store app until they are approved; test builds have them."""
+        return not sc.get("story") or not self.release or self.all_levels or sc.get("review", "draft_ai") in APPROVED
 
     def _vocab_out(self, vid: str, t, pron: dict) -> dict:
         v = self.vocab[vid]

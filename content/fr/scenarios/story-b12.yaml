@@ -1,0 +1,753 @@
+# Six short stories for Levels 23 and 25-29 (B1.2), asked for by the owner on 2026-12-27 in the style of story-who-is-m.yaml
+# (rules: docs/MISSIONS_PLAN.md). Original texts, drafted by AI: not in the store app until `review` is approved.
+- id: fr.sc.who-ate-the-cheese
+  category: everyday
+  cefr: B1.2
+  unlock_level: 23
+  setting: flat
+  story: true
+  review: draft_ai
+  characters: [{id: flatmate, voice: m}]
+  vocab: [fr.v.le-colocataire, fr.v.l-aspirateur, fr.v.la-poubelle, fr.v.la-verite, fr.v.interdit, fr.v.chacun]
+  grammar: [fr.g.direct-pronouns, fr.g.imperative-pronouns, fr.g.house-rules]
+  objectives: [answer, night, video, truth, rule]
+  start: t1
+  turns:
+    - id: t1
+      by: flatmate
+      say: "Mon fromage a disparu. Encore ! C'est la troisième fois cette semaine. Tu l'as mangé ?"
+      replies:
+        - id: deny
+          objective: answer
+          next: t2
+          accept: ["Non, je ne l'ai pas mangé !", "Non, ce n'est pas moi !", "Je n'ai rien mangé.", "Je n'aime pas le fromage !", "Non, je ne l'ai pas touché."]
+          keywords: [[non, pas, rien, jamais]]
+        - id: confess
+          objective: answer
+          next: t1b
+          accept: ["Oui, c'est moi.", "Oui, je l'ai mangé.", "Pardon, j'avais faim.", "Oui, il était très bon !"]
+          keywords: [[oui, faim, moi]]
+    - id: t1b
+      by: flatmate
+      say: "Ah oui ? Alors, il était de quelle couleur ? Bleu, blanc ou orange ?"
+      replies:
+        - id: guess
+          next: t1c
+          accept: ["Il était bleu.", "Bleu !", "Orange ?", "Il était orange."]
+          keywords: [[bleu, orange]]
+        - id: white
+          next: t1c
+          accept: ["Blanc.", "Il était blanc."]
+          keywords: [[blanc]]
+        - id: give_up
+          next: t2
+          accept: ["En fait, ce n'est pas moi.", "Je ne sais pas.", "D'accord, je ne l'ai pas mangé."]
+          keywords: [[pas, sais]]
+    - id: t1c
+      by: flatmate
+      say: "Faux ! Il était vert, et il sentait très fort. Tu ne l'as pas mangé. Pourquoi tu dis ça ?"
+      replies:
+        - id: peace
+          next: t2
+          accept: ["Je ne veux pas de problème.", "Je voulais t'aider.", "Je voulais être sympa.", "Parce que tu as l'air fatigué."]
+          keywords: [[probleme, aider, sympa, fatigue, parce, blague]]
+    - id: t2
+      by: flatmate
+      say: "Alors, c'est qui ? On habite à deux ! Et regarde, tout est propre. Tu as passé l'aspirateur cette nuit ?"
+      replies:
+        - id: heard
+          objective: night
+          next: t2b
+          accept: ["Non, mais je l'ai entendu.", "J'ai entendu du bruit cette nuit.", "Je l'ai entendu à trois heures."]
+          keywords: [[entendu, bruit]]
+        - id: slept
+          objective: night
+          next: t3
+          accept: ["Non, je dormais !", "Non, et toi ?", "Cette nuit ? Non !", "Non, je ne l'ai pas passé."]
+          keywords: [[non, dormais, pas, toi]]
+    - id: t2b
+      by: flatmate
+      say: "Toi aussi ? Moi, je n'entends jamais rien : je dors comme une pierre !"
+      replies:
+        - id: strange
+          next: t3
+          accept: ["C'est bizarre.", "Il y a quelqu'un dans l'appartement ?", "C'est peut-être un voleur.", "J'ai un peu peur."]
+          keywords: [[bizarre, "quelqu'un", voleur, peur, chance, etrange]]
+    - id: t3
+      by: flatmate
+      say: "Un voleur qui mange mon fromage, fait le ménage et sort la poubelle ? Il faut le trouver ! Tu as une idée ?"
+      replies:
+        - id: video
+          objective: video
+          next: t4
+          accept: ["J'ai une vidéo sur mon téléphone.", "Oui, on peut regarder ma vidéo.", "Mon téléphone a filmé la cuisine.", "Oui, j'ai filmé la cuisine cette nuit."]
+          keywords: [[video, telephone, filme, camera]]
+        - id: wait
+          next: t3b
+          accept: ["On peut l'attendre cette nuit.", "On va rester dans la cuisine cette nuit.", "Non, je n'ai pas d'idée."]
+          keywords: [[attendre, rester, nuit, non]]
+    - id: t3b
+      by: flatmate
+      say: "Rester dans la cuisine toute la nuit ? Je suis déjà si fatigué le matin, je ne sais pas pourquoi. Autre chose ?"
+      replies:
+        - id: video
+          objective: video
+          next: t4
+          accept: ["J'ai une vidéo sur mon téléphone.", "Oui, on peut regarder ma vidéo.", "Mon téléphone a filmé la cuisine.", "Oui, j'ai filmé la cuisine cette nuit."]
+          keywords: [[video, telephone, filme, camera]]
+    - id: t4
+      by: flatmate
+      say: "Une vidéo ? Montre-la-moi ! Attends… Il est trois heures. La porte s'ouvre. Je connais ce pyjama…"
+      replies:
+        - id: pretend
+          next: t4b
+          accept: ["Je ne vois pas bien.", "C'est peut-être le voisin.", "Je ne sais pas qui c'est."]
+          keywords: [[voisin, vois, sais]]
+        - id: you
+          objective: truth
+          next: t5
+          accept: ["C'est toi !", "Nico, c'est toi !", "C'est ton pyjama !", "Oui, c'est le tien !"]
+          keywords: [[toi, ton, tien, tu]]
+    - id: t4b
+      by: flatmate
+      say: "Le voisin, avec mon pyjama et mes chaussettes ? Dis-moi la vérité !"
+      replies:
+        - id: you
+          objective: truth
+          next: t5
+          accept: ["La vérité ? C'est toi !", "C'est toi, Nico.", "D'accord, c'est toi.", "C'est ton pyjama. C'est toi !"]
+          keywords: [[toi, ton, tien, tu]]
+    - id: t5
+      by: flatmate
+      say: "C'est moi ? Je dors… et je mange, je range, je passe l'aspirateur ? C'est moi, le voleur !"
+      replies:
+        - id: tease
+          next: t6
+          accept: ["Tu travailles mieux la nuit !", "Au moins, tu ranges bien !", "Et tu fais bien le ménage !", "Continue, l'appartement est propre !"]
+          keywords: [[mieux, ranges, menage, propre, continue, bien]]
+        - id: kind
+          next: t6b
+          accept: ["Ce n'est pas grave.", "Ne t'inquiète pas.", "Tu dois voir un médecin.", "Tu devrais en parler à un médecin."]
+          keywords: [[grave, inquiete, medecin, docteur]]
+    - id: t6
+      by: flatmate
+      say: "Très drôle ! Et le matin, je me demande pourquoi je suis fatigué. Bon, il nous faut une nouvelle règle."
+      replies: &rule
+        - id: lock
+          objective: rule
+          next: end_lock
+          accept: ["Il est interdit d'ouvrir le frigo la nuit.", "On ferme la cuisine la nuit.", "C'est interdit de manger la nuit !"]
+          keywords: [[interdit, ferme, fermer, cle]]
+        - id: deal
+          objective: rule
+          next: end_deal
+          accept: ["Tu as le droit de manger, mais tu fais le ménage !", "Chacun son fromage !", "Tu fais le ménage toutes les nuits !", "On ne change rien, c'est très bien !"]
+          keywords: [[menage, droit, chacun, ranges, rien, change]]
+    - id: t6b
+      by: flatmate
+      say: "Merci. Et pardon pour tout à l'heure ! Bon, il nous faut une nouvelle règle."
+      replies: *rule
+    - {id: end_lock, by: flatmate, say: "D'accord, je te donne la clé de la cuisine. Mais cette nuit, si je te la demande… ne me la donne pas !", end: true}
+    - {id: end_deal, by: flatmate, say: "D'accord ! Je mange, je range, et tout le monde est content. Et tes yaourts… je crois que je les ai mangés aussi.", end: true}
+
+- id: fr.sc.lion-in-town
+  category: problems
+  cefr: B1.2
+  unlock_level: 25
+  setting: street
+  story: true
+  review: draft_ai
+  characters: [{id: journalist, voice: f}]
+  vocab: [fr.v.le-journaliste, fr.v.s-enfuir, fr.v.selon, fr.v.il-parait-que, fr.v.les-reseaux-sociaux, fr.v.la-source]
+  grammar: [fr.g.plus-que-parfait, fr.g.sources, fr.g.checking-facts]
+  objectives: [witness, source, react, decide]
+  start: t1
+  turns:
+    - id: t1
+      by: journalist
+      say: "Bonjour ! Radio Soleil, nous sommes en direct. Selon un témoin, un lion s'est enfui. Vous l'avez vu ?"
+      replies:
+        - id: calm
+          objective: witness
+          next: t2
+          accept: ["Un lion ? Non !", "Non, je n'ai pas vu de lion.", "Ce n'est pas un lion.", "Non, j'ai vu un gros chat.", "Non, je ne l'ai pas vu."]
+          keywords: [[non, pas, chat]]
+        - id: drama
+          objective: witness
+          next: t1b
+          accept: ["Oui, je l'ai vu !", "Oui, il était énorme !", "Oui, hier soir !"]
+          keywords: [[oui, vu, enorme]]
+    - id: t1b
+      by: journalist
+      say: "Un témoin, enfin ! Restez chez vous, chers auditeurs ! Et qu'est-ce qu'il faisait, ce lion ?"
+      replies:
+        - id: slept
+          next: t1c
+          accept: ["Il dormait sur une voiture.", "Il dormait au soleil.", "Il buvait du lait.", "Il jouait dans un jardin.", "Il cherchait à manger."]
+          keywords: [[dormait, buvait, jouait, mangeait, marchait, cherchait, regardait]]
+    - id: t1c
+      by: journalist
+      say: "C'est étrange, pour un lion. Vous savez, la police a fermé l'école. C'est bien vrai, votre histoire ?"
+      replies:
+        - id: back_down
+          next: t2
+          accept: ["Non, pas vraiment.", "En fait, c'était un chat.", "Je me demande si c'était un lion.", "Non, pardon, c'est faux."]
+          keywords: [[non, pas, chat, demande, faux]]
+        - id: insist
+          next: t2c
+          accept: ["Oui, c'est vrai !", "Oui, absolument !", "Bien sûr !"]
+          keywords: [[oui, vrai, sur]]
+    - id: t2
+      by: journalist
+      say: "Pourtant, il paraît que toute la ville l'a vu sur les réseaux sociaux. La vidéo est fausse, alors ?"
+      replies:
+        - id: cat
+          objective: source
+          next: t2b
+          accept: ["Non, mais c'est un chat !", "La vidéo est vraie, mais c'est un chat.", "C'est le chat de mon voisin."]
+          keywords: [[chat, voisin, napoleon]]
+        - id: check
+          objective: source
+          next: t3
+          accept: ["Il faut vérifier la source.", "Qui a filmé la vidéo ?", "D'où vient la vidéo ?", "Je me demande qui a partagé la vidéo.", "Vous avez vérifié ?"]
+          keywords: [[source, verifier, verifie, qui, vient, partage]]
+    - id: t2b
+      by: journalist
+      say: "Un chat ? Aussi gros ? Mais il fait peur aux chiens ! Vous le connaissez ?"
+      replies:
+        - id: name
+          next: t3
+          accept: ["Oui, il s'appelle Napoléon.", "Oui, c'est Napoléon.", "Oui, il habite à côté de chez moi.", "Oui, et il est derrière vous !"]
+          keywords: [[oui, napoleon, appelle, habite, derriere, voisin]]
+    - id: t2c
+      by: journalist
+      say: "Attention, le voilà ! Il est énorme ! Il… il vient vers vous. Pourquoi est-ce qu'il vous connaît ?"
+      replies:
+        - id: name
+          objective: source
+          next: t3
+          accept: ["Parce que c'est le chat de mon voisin.", "C'est Napoléon, le chat de mon voisin.", "Parce que c'est un chat !", "Bon, d'accord. C'est un chat."]
+          keywords: [[chat, voisin, napoleon]]
+    - id: t3
+      by: journalist
+      say: "Un instant, je vérifie d'où vient cette vidéo. Apparemment, elle vient de… Radio Soleil. C'est chez nous !"
+      replies:
+        - id: who
+          objective: react
+          next: t4
+          accept: ["C'est vous qui l'avez filmée ?", "Chez vous ?", "Qui l'a filmée ?", "Je me demande qui l'a filmée."]
+          keywords: [[vous, qui, votre]]
+        - id: tease
+          objective: react
+          next: t4
+          accept: ["C'est drôle !", "Il faut vérifier avant de partager !", "Quelle surprise !"]
+          keywords: [[drole, verifier, surprise, vrai]]
+    - id: t4
+      by: journalist
+      say: "Euh… je l'avais filmée la veille, de très loin, sans mes lunettes. J'avais écrit : « C'est un lion ? »"
+      replies:
+        - id: secret
+          objective: decide
+          next: end_secret
+          accept: ["Ce n'est pas grave.", "C'est notre secret.", "Je ne dirai rien.", "Tout le monde fait des erreurs."]
+          keywords: [[grave, secret, rien, erreurs]]
+        - id: truth
+          objective: decide
+          next: end_truth
+          accept: ["Il faut dire la vérité.", "Dites la vérité à la radio !", "Il faut l'expliquer à tout le monde.", "Vous devez corriger l'erreur."]
+          keywords: [[verite, dire, dites, expliquer, corriger]]
+    - {id: end_secret, by: journalist, say: "Merci, vous êtes adorable ! Personne ne le… Allô ? Quoi ? Nous sommes toujours en direct ?", end: true}
+    - {id: end_truth, by: journalist, say: "Chers auditeurs, le lion s'appelle Napoléon. Il pèse neuf kilos et il aime le poisson. Et moi… je vais acheter des lunettes.", end: true}
+
+- id: fr.sc.leave-the-light-on
+  category: work
+  cefr: B1.2
+  unlock_level: 26
+  setting: office
+  story: true
+  review: draft_ai
+  characters: [{id: colleague, voice: f}]
+  vocab: [fr.v.la-lumiere, fr.v.eteindre, fr.v.gaspiller, fr.v.l-energie, fr.v.le-plastique, fr.v.recycler, fr.v.necessaire]
+  grammar: [fr.g.subjunctive-il-faut-que, fr.g.subjunctive-expressions]
+  objectives: [light, plants, noise, cups, decide]
+  start: t1
+  turns:
+    - id: t1
+      by: colleague
+      say: "Ah ! Tu es encore là ? Euh… il ne faut pas que tu entres dans cette salle !"
+      replies:
+        - id: light
+          objective: light
+          next: t2
+          accept: ["Mais la lumière est allumée !", "Il faut éteindre la lumière.", "Il faut que j'éteigne la lumière.", "On gaspille de l'énergie !"]
+          keywords: [[lumiere, eteindre, eteigne, energie, gaspille]]
+        - id: why
+          next: t1c
+          accept: ["Pourquoi ?", "Ah bon ? Pourquoi ?", "Qu'est-ce qui se passe ?"]
+          keywords: [[pourquoi, passe]]
+        - id: leave
+          next: t1b
+          accept: ["D'accord. Bonne soirée !", "Bon, je rentre chez moi.", "D'accord, à lundi !"]
+          keywords: [[accord, soiree, rentre, lundi, revoir]]
+    - id: t1b
+      by: colleague
+      say: "Non, ne pars pas ! Enfin… si, mais pas tout de suite. Il faut que tu restes encore cinq minutes."
+      replies:
+        - id: light
+          objective: light
+          next: t2
+          accept: ["D'accord, mais j'éteins la lumière dans la salle.", "Alors, il faut éteindre la lumière.", "Et la lumière dans la salle ?"]
+          keywords: [[lumiere, eteindre, eteins, energie]]
+        - id: why
+          next: t1c
+          accept: ["Pourquoi ?", "Pourquoi cinq minutes ?", "Qu'est-ce qui se passe ?"]
+          keywords: [[pourquoi, passe]]
+    - id: t1c
+      by: colleague
+      say: "Pourquoi ? Parce que… l'ascenseur se repose. Tout va bien ! Tu ne remarques rien, j'espère ?"
+      replies:
+        - id: light
+          objective: light
+          next: t2
+          accept: ["Si, la lumière est allumée !", "La lumière est allumée dans la salle.", "Si, on gaspille de l'énergie !", "Il faut éteindre la lumière."]
+          keywords: [[lumiere, eteindre, energie, gaspille]]
+    - id: t2
+      by: colleague
+      say: "La lumière ? C'est pour les plantes ! Il est nécessaire qu'elles aient de la lumière le vendredi soir."
+      replies:
+        - id: visit
+          objective: plants
+          next: t2b
+          accept: ["Je peux les voir ?", "Je peux leur donner de l'eau ?", "Je voudrais les voir."]
+          keywords: [[voir, eau, entrer]]
+        - id: doubt
+          objective: plants
+          next: t3
+          accept: ["Quelles plantes ?", "Il n'y a pas de plantes dans cette salle !", "Seulement le vendredi ?", "C'est bizarre."]
+          keywords: [[plantes, plante, vendredi, bizarre, vrai]]
+    - id: t2b
+      by: colleague
+      say: "Non ! Elles sont très timides. Il vaut mieux leur parler derrière la porte."
+      replies:
+        - id: hello
+          next: t3
+          accept: ["Bonjour, les plantes !", "Bonsoir, les plantes !", "Vous allez bien, les plantes ?"]
+          keywords: [[bonjour, bonsoir, plantes]]
+        - id: doubt
+          next: t3
+          accept: ["C'est bizarre.", "Tu plaisantes ?", "Ce n'est pas vrai !"]
+          keywords: [[bizarre, plaisantes, vrai, serieuse]]
+    - id: t3
+      by: colleague
+      say: "Ce bruit ? Ce n'est rien, c'est une plante. Elle est malade. Il faut que je ferme la fenêtre."
+      replies:
+        - id: truth
+          objective: noise
+          next: t4
+          accept: ["Dis-moi la vérité !", "Tu ne dis pas la vérité.", "Tu caches quelque chose !"]
+          keywords: [[verite, caches, plaisantes]]
+        - id: people
+          objective: noise
+          next: t4
+          accept: ["Il y a quelqu'un dans la salle !", "Qui est là ?", "Les plantes ne parlent pas !", "J'ai entendu quelqu'un."]
+          keywords: [["quelqu'un", qui, parlent, entendu, gens, personne]]
+    - id: t4
+      by: colleague
+      say: "Bon, d'accord. Mais il ne faut pas que tu regardes les verres. Ils sont en plastique, et je sais que tu détestes ça."
+      replies:
+        - id: planet
+          objective: cups
+          next: t5
+          accept: ["En plastique ? Et la planète ?", "Il faut les recycler !", "Il faut que vous les recycliez !", "C'est mauvais pour l'environnement !"]
+          keywords: [[planete, recycler, recycliez, trier, plastique, environnement, pollution]]
+        - id: what
+          objective: cups
+          next: t5
+          accept: ["Quels verres ?", "Pourquoi des verres ?", "Combien de verres ?", "Ce n'est pas grave."]
+          keywords: [[quels, verres, pourquoi, combien, grave]]
+    - id: t5
+      by: colleague
+      say: "Trente verres, trente personnes et un gâteau. Ils t'attendent dans la salle. Alors, qu'est-ce que tu fais ?"
+      replies:
+        - id: dark
+          objective: decide
+          next: end_dark
+          accept: ["J'éteins la lumière !", "Je vais éteindre la lumière.", "D'abord, j'éteins la lumière."]
+          keywords: [[eteins, eteindre, lumiere]]
+        - id: open
+          objective: decide
+          next: end_open
+          accept: ["J'ouvre la porte !", "J'entre !", "Je vais ouvrir la porte."]
+          keywords: [[ouvre, ouvrir, entre, entrer]]
+        - id: home
+          objective: decide
+          next: end_home
+          accept: ["Je rentre chez moi.", "J'ai peur, je pars !", "Je préfère rentrer."]
+          keywords: [[rentre, rentrer, pars, peur, maison]]
+    - {id: end_dark, by: colleague, say: "Aïe ! Mon pied ! Qui a marché sur le gâteau ? Bon… surprise quand même ! Ça fait un an que tu travailles avec nous !", end: true}
+    - {id: end_open, by: colleague, say: "Surprise ! Ça fait un an que tu travailles avec nous ! Et l'année prochaine, c'est promis, on achète de vrais verres.", end: true}
+    - {id: end_home, by: colleague, say: "Mais non, c'est une fête pour toi ! Ça fait un an que tu es là, et tu pars sans gâteau ? Reviens !", end: true}
+
+- id: fr.sc.wrong-address
+  category: work
+  cefr: B1.2
+  unlock_level: 27
+  setting: office
+  story: true
+  review: draft_ai
+  characters: [{id: boss, voice: f}]
+  vocab: [fr.v.la-candidature, fr.v.le-poste, fr.v.regretter, fr.v.dommage, fr.v.le-salaire, fr.v.evoluer, fr.v.la-promotion]
+  grammar: [fr.g.subjunctive-feelings, fr.g.formal-email, fr.g.interview]
+  objectives: [explain, reason, job, react, decide]
+  start: t1
+  turns:
+    - id: t1
+      by: boss
+      say: "Asseyez-vous. J'ai reçu votre candidature hier soir. « Veuillez trouver ci-joint ma lettre. » Vous m'expliquez ?"
+      replies:
+        - id: bluff
+          objective: explain
+          next: t1b
+          accept: ["C'était un exercice.", "C'était pour un ami.", "C'était pour une amie.", "C'est une blague !"]
+          keywords: [[exercice, ami, amie, blague, test]]
+        - id: admit
+          objective: explain
+          next: t2
+          accept: ["C'est une erreur, je regrette.", "Ce message n'était pas pour vous.", "Je suis désolé, c'est une erreur.", "Je suis désolée, c'est une erreur.", "Je me suis trompé d'adresse.", "Je me suis trompée d'adresse."]
+          keywords: [[erreur, regrette, trompe, trompee, desole, desolee, pas]]
+    - id: t1b
+      by: boss
+      say: "Vraiment ? Je lis : « Je souhaite partir, parce que ma chef parle trop. » C'est qui, cette chef ?"
+      replies:
+        - id: other
+          next: t2
+          accept: ["Ce n'est pas vous !", "C'est une autre chef.", "Je ne la connais pas."]
+          keywords: [[pas, autre]]
+        - id: you
+          next: t2
+          accept: ["C'est vous. Je regrette.", "Pardon, c'est vous.", "Euh… c'est vous."]
+          keywords: [[vous, regrette, pardon, desole, desolee]]
+    - id: t2
+      by: boss
+      say: "C'est dommage que vous vouliez partir. Votre lettre est excellente ! Dites-moi, qu'est-ce qui ne va pas ici ?"
+      replies:
+        - id: money
+          objective: reason
+          next: t2b
+          accept: ["Je voudrais un meilleur salaire.", "Le salaire est trop bas.", "Je ne gagne pas assez."]
+          keywords: [[salaire, gagne, argent]]
+        - id: grow
+          objective: reason
+          next: t3
+          accept: ["Je voudrais évoluer.", "J'ai envie de changer.", "Je voudrais une promotion.", "Je veux apprendre de nouvelles choses."]
+          keywords: [[evoluer, changer, promotion, envie, apprendre, carriere, avenir]]
+    - id: t2b
+      by: boss
+      say: "Ah, le salaire… Moi aussi, j'y pense, le vingt de chaque mois. Et c'est tout ?"
+      replies:
+        - id: all
+          next: t3
+          accept: ["Oui, c'est tout.", "C'est déjà beaucoup !"]
+          keywords: [[oui, tout, beaucoup]]
+        - id: grow
+          next: t3
+          accept: ["Non, je voudrais aussi évoluer.", "J'ai aussi envie de changer.", "Je voudrais une promotion."]
+          keywords: [[evoluer, changer, promotion, envie, non]]
+    - id: t3
+      by: boss
+      say: "Je comprends. Et ce nouveau poste, c'est bien celui de l'annonce avec le grand bureau et la vue sur la mer ?"
+      replies:
+        - id: how
+          objective: job
+          next: t4
+          accept: ["Comment vous le savez ?", "Vous connaissez cette annonce ?", "Pourquoi vous me demandez ça ?"]
+          keywords: [[comment, connaissez, savez, pourquoi]]
+        - id: confirm
+          objective: job
+          next: t4
+          accept: ["Oui, c'est ça.", "Oui, la vue est magnifique !", "Oui, c'est ce poste."]
+          keywords: [[oui, vue, exactement]]
+    - id: t4
+      by: boss
+      say: "Parce que moi aussi, j'ai envoyé ma candidature hier. Et je l'ai envoyée… à toute l'entreprise."
+      replies:
+        - id: kind
+          objective: react
+          next: t5
+          accept: ["Ce n'est pas grave.", "Je suis content que vous me le disiez.", "Je suis contente que vous me le disiez.", "Ne vous inquiétez pas."]
+          keywords: [[grave, content, contente, inquietez]]
+        - id: surprised
+          objective: react
+          next: t5
+          accept: ["Ce n'est pas vrai !", "À toute l'entreprise ?", "Vous aussi ?", "Ça m'étonne !"]
+          keywords: [[vrai, toute, aussi, etonne, possible, entreprise]]
+    - id: t5
+      by: boss
+      say: "Cent vingt personnes connaissent mes défauts ! Bon. Nous sommes deux, et il y a un seul poste. Qu'est-ce qu'on fait ?"
+      replies:
+        - id: both
+          objective: decide
+          next: end_both
+          accept: ["On reste tous les deux !", "Restons ici tous les deux.", "On reste ensemble ici."]
+          keywords: [["tous les deux", restons, ensemble]]
+        - id: stay
+          objective: decide
+          next: end_stay
+          accept: ["Allez-y, moi, je reste.", "Je préfère rester ici.", "Je voudrais votre poste !"]
+          keywords: [[reste, rester, votre, allez]]
+        - id: compete
+          objective: decide
+          next: end_compete
+          accept: ["Je veux ce poste !", "J'y vais quand même.", "On y va tous les deux et on verra !"]
+          keywords: [[veux, vais, verra, meilleur]]
+    - {id: end_both, by: boss, say: "Vous avez raison ! On reste, on demande un meilleur salaire… et on vérifie l'adresse avant d'envoyer.", end: true}
+    - {id: end_stay, by: boss, say: "Si je pars, mon poste est libre. Veuillez m'envoyer votre candidature. Cette fois, ce sera la bonne adresse !", end: true}
+    - {id: end_compete, by: boss, say: "Très bien ! On se voit à l'entretien, alors. Et si vous réussissez… laissez-moi venir regarder la mer.", end: true}
+
+- id: fr.sc.nervous-on-the-train
+  category: transport
+  cefr: B1.2
+  unlock_level: 28
+  setting: train
+  story: true
+  review: draft_ai
+  characters: [{id: passenger, voice: m}]
+  vocab: [fr.v.l-examen, fr.v.reviser, fr.v.memoriser, fr.v.avant-de, fr.v.le-cours, fr.v.la-note]
+  grammar: [fr.g.gerund, fr.g.avant-de-apres-avoir]
+  objectives: [comfort, method, advice, discover, reveal, decide]
+  start: t1
+  turns:
+    - id: t1
+      by: passenger
+      say: "Excusez-moi… Vous avez déjà eu très peur avant un cours ? Moi, j'ai révisé toute la nuit et j'ai tout oublié !"
+      replies:
+        - id: revise
+          objective: comfort
+          next: t2
+          accept: ["Je peux vous aider à réviser ?", "On peut réviser ensemble.", "Oui, souvent !", "Oui, ça m'est arrivé."]
+          keywords: [[aider, reviser, ensemble, oui, souvent]]
+        - id: calm
+          objective: comfort
+          next: t2
+          accept: ["Ne vous inquiétez pas.", "Ce n'est pas grave.", "Ça va aller !", "Respirez !"]
+          keywords: [[inquietez, grave, aller, respirez, calme]]
+    - id: t2
+      by: passenger
+      say: "Merci. Je révise en marchant, en mangeant, même en prenant ma douche ! Et vous, comment est-ce que vous apprenez ?"
+      replies:
+        - id: listen
+          objective: method
+          next: t3
+          accept: ["En écoutant des podcasts.", "En écoutant de la musique.", "J'écoute des podcasts.", "En regardant des films."]
+          keywords: [[ecoutant, ecoute, podcast, podcasts, musique, radio, films, regardant]]
+        - id: practise
+          objective: method
+          next: t3b
+          accept: ["En parlant avec les gens.", "En faisant des erreurs.", "Je m'entraîne tous les jours.", "En lisant beaucoup."]
+          keywords: [[parlant, parle, erreurs, entraine, lisant, repetant, ecrivant, pratiquant]]
+    - id: t3
+      by: passenger
+      say: "Bonne idée, je le note ! Et juste avant d'entrer dans la salle, qu'est-ce qu'il faut faire ?"
+      replies: &before
+        - id: notes
+          objective: advice
+          next: t4
+          accept: ["Il faut relire ses notes.", "Relisez vos notes.", "Il faut arriver en avance."]
+          keywords: [[notes, relire, relisez, avance, reviser]]
+        - id: breathe
+          objective: advice
+          next: t4
+          accept: ["Avant d'entrer, il faut respirer.", "Il faut respirer.", "Il faut sourire.", "Buvez un verre d'eau.", "Il faut boire un café."]
+          keywords: [[respirer, respirez, sourire, souriez, eau, cafe, calme]]
+    - id: t3b
+      by: passenger
+      say: "Vous avez du courage ! Je le note. Et juste avant d'entrer dans la salle, qu'est-ce qu'il faut faire ?"
+      replies: *before
+    - id: t4
+      by: passenger
+      say: "D'accord. Et après être entré, il ne faut pas tomber. Trente personnes vont me regarder, vous comprenez ?"
+      replies:
+        - id: thirty
+          objective: discover
+          next: t5
+          accept: ["Trente personnes ? Pourquoi ?", "Pourquoi trente personnes ?", "Mais c'est quel examen ?", "Vous passez un examen ?"]
+          keywords: [[trente, pourquoi, quel, examen]]
+        - id: agree
+          next: t4b
+          accept: ["Oui, je comprends.", "Les autres étudiants ont peur aussi.", "Vous n'allez pas tomber !"]
+          keywords: [[oui, comprends, etudiants, autres, tomber]]
+    - id: t4b
+      by: passenger
+      say: "Ah, les étudiants, eux, ils sont tranquilles ! Pour moi, c'est plus grave."
+      replies:
+        - id: what
+          objective: discover
+          next: t5
+          accept: ["Pourquoi c'est plus grave ?", "Vous n'êtes pas étudiant ?", "Pourquoi ?", "Qu'est-ce que vous faites, alors ?"]
+          keywords: [[pourquoi, etudiant, faites, alors]]
+    - id: t5
+      by: passenger
+      say: "Je ne suis pas étudiant, je suis le professeur ! C'est mon premier cours : le français, à quatorze heures, salle douze."
+      replies:
+        - id: mine
+          objective: reveal
+          next: t6
+          accept: ["Salle douze ? C'est mon cours !", "C'est mon cours de français !", "Je suis dans votre classe !", "Vous êtes mon professeur !"]
+          keywords: [[mon, votre, classe]]
+        - id: hide
+          next: t5b
+          accept: ["Bonne chance !", "Vous allez réussir.", "Ah… c'est très intéressant."]
+          keywords: [[chance, reussir, interessant, courage]]
+    - id: t5b
+      by: passenger
+      say: "Merci ! J'espère que mes étudiants seront aussi gentils que vous. Et vous, où est-ce que vous allez ?"
+      replies:
+        - id: mine
+          objective: reveal
+          next: t6
+          accept: ["Salle douze, comme vous.", "Je vais à votre cours.", "Au même endroit que vous !", "À la fac, salle douze."]
+          keywords: [[douze, votre, meme, fac, comme]]
+    - id: t6
+      by: passenger
+      say: "Vous ? Dans ma classe ? Oh non… Je vous ai tout raconté ! Vous n'allez rien dire aux autres ?"
+      replies:
+        - id: deal
+          objective: decide
+          next: end_deal
+          accept: ["Ça dépend de ma note !", "Je voudrais une bonne note, alors.", "D'accord, mais pas de devoirs !"]
+          keywords: [[note, devoirs, depend]]
+        - id: promise
+          objective: decide
+          next: end_promise
+          accept: ["Non, je ne dirai rien.", "C'est promis.", "C'est notre secret."]
+          keywords: [[rien, promis, secret, non]]
+    - {id: end_deal, by: passenger, say: "Vous apprenez vite ! D'accord, pas de devoirs aujourd'hui. Mais si je tombe en entrant, personne ne rit !", end: true}
+    - {id: end_promise, by: passenger, say: "Merci ! Alors, à tout à l'heure. Et si j'oublie un mot, aidez-moi : c'est vous, le professeur, maintenant !", end: true}
+
+- id: fr.sc.nothing-to-see-here
+  category: everyday
+  cefr: B1.2
+  unlock_level: 29
+  setting: village
+  story: true
+  review: draft_ai
+  characters: [{id: man, voice: m}]
+  vocab: [fr.v.le-chateau, fr.v.la-vue, fr.v.le-guide, fr.v.l-endroit, fr.v.tranquille, fr.v.il-vaut-mieux, fr.v.rever]
+  grammar: [fr.g.relative-dont, fr.g.superlative-places, fr.g.il-vaut-mieux]
+  objectives: [ask, insist, circle, why, guess, decide]
+  start: t1
+  turns:
+    - id: t1
+      by: man
+      say: "Bonjour ! Vous cherchez quelque chose ? Ici, il n'y a rien à voir. Rien du tout."
+      replies:
+        - id: castle
+          objective: ask
+          next: t2
+          accept: ["Je cherche le château.", "Où est le château ?", "Et le château ?", "Bonjour, je voudrais voir le château."]
+          keywords: [[chateau]]
+        - id: view
+          objective: ask
+          next: t2
+          accept: ["Je cherche la plus belle vue de la région.", "Mon guide parle d'une vue magnifique."]
+          keywords: [[vue, guide]]
+    - id: t2
+      by: man
+      say: "Le château ? Il est petit, il est froid, et la vue dont parle votre guide est horrible."
+      replies:
+        - id: advice
+          next: t2b
+          accept: ["Qu'est-ce que vous me conseillez ?", "Où est-ce qu'il vaut mieux aller ?", "Il y a un autre endroit ?"]
+          keywords: [[conseillez, mieux, aller, autre]]
+        - id: insist
+          objective: insist
+          next: t3
+          accept: ["Je voudrais le voir quand même.", "Mais mon guide dit qu'il est magnifique !", "J'aime les endroits anciens.", "C'est l'un des plus beaux châteaux de France !"]
+          keywords: [[voir, meme, guide, aime, beaux, magnifique]]
+    - id: t2b
+      by: man
+      say: "Il vaut mieux voir le parking du supermarché. C'est l'endroit le plus tranquille de la région !"
+      replies:
+        - id: insist
+          objective: insist
+          next: t3
+          accept: ["Je préfère le château.", "Un parking ? Non, merci !", "Vous plaisantez ?", "Je voudrais voir le château."]
+          keywords: [[prefere, chateau, parking, plaisantez, non]]
+    - id: t3
+      by: man
+      say: "Bon. Prenez la première rue à gauche, puis à gauche, encore à gauche, et encore à gauche."
+      replies:
+        - id: notice
+          objective: circle
+          next: t4
+          accept: ["Mais je vais revenir ici !", "Quatre fois à gauche ? Je reviens ici !", "Vous vous moquez de moi !"]
+          keywords: [[revenir, reviens, ici, quatre, moquez]]
+        - id: trust
+          next: t3b
+          accept: ["Merci, monsieur !", "D'accord, j'y vais.", "Merci beaucoup !"]
+          keywords: [[merci, accord, vais]]
+    - id: t3b
+      by: man
+      say: "Ah, vous revoilà ! C'était une belle promenade, n'est-ce pas ?"
+      replies:
+        - id: notice
+          objective: circle
+          next: t4
+          accept: ["Vous vous moquez de moi !", "Ce n'est pas drôle !", "Je suis au même endroit !", "Oui, mais je n'ai pas vu le château."]
+          keywords: [[moquez, drole, meme, chateau, pas, ici]]
+    - id: t4
+      by: man
+      say: "Excusez-moi. D'habitude, les touristes se perdent et ils partent. Pourquoi est-ce que vous voulez tant voir ce château ?"
+      replies:
+        - id: photos
+          objective: why
+          next: t5b
+          accept: ["Je veux prendre des photos.", "Parce qu'il est célèbre.", "C'est pour les réseaux sociaux."]
+          keywords: [[photo, photos, celebre, reseaux]]
+        - id: quiet
+          objective: why
+          next: t5
+          accept: ["J'aime les endroits tranquilles.", "Je cherche un coin tranquille.", "C'est un endroit dont je rêve.", "J'aime l'histoire."]
+          keywords: [[tranquille, tranquilles, calme, reve, histoire, ancien, anciens, vue]]
+    - id: t5
+      by: man
+      say: "C'est aussi ce dont je rêve ! Mais il y a deux cents touristes par jour, et ils me demandent où sont les toilettes."
+      replies: &guess
+        - id: job
+          next: t5c
+          accept: ["Vous travaillez au château ?", "Vous êtes guide ?", "C'est votre travail ?"]
+          keywords: [[travaillez, guide, travail]]
+        - id: owner
+          objective: guess
+          next: t6
+          accept: ["C'est votre château ?", "Vous habitez au château ?", "Cette clé, c'est la clé du château ?", "C'est chez vous ?"]
+          keywords: [[votre, habitez, cle, chez]]
+    - id: t5b
+      by: man
+      say: "Des photos, comme les deux cents touristes d'hier ! Et ils me demandent tous où sont les toilettes."
+      replies: *guess
+    - id: t5c
+      by: man
+      say: "Mon travail ? Un peu. Je ferme les portes, je m'occupe du jardin… C'est la maison où je suis né."
+      replies:
+        - id: owner
+          objective: guess
+          next: t6
+          accept: ["Alors, c'est votre château !", "Vous êtes né au château ?", "C'est chez vous !", "Le château est à vous ?"]
+          keywords: [[votre, chateau, chez, vous]]
+    - id: t6
+      by: man
+      say: "Pas si fort ! Oui, il est à ma famille depuis quatre cents ans. Mais moi, je préfère ce banc. Bon, qu'est-ce qu'on fait ?"
+      replies:
+        - id: bench
+          objective: decide
+          next: end_bench
+          accept: ["Je peux rester ici avec vous ?", "Moi aussi, je préfère ce banc.", "On est bien ici.", "Je vais rester sur le banc."]
+          keywords: [[rester, reste, banc, ici]]
+        - id: inside
+          objective: decide
+          next: end_inside
+          accept: ["Vous pouvez me montrer la vue ?", "Je voudrais visiter le château.", "Montrez-moi la vue, s'il vous plaît.", "On va voir la vue ?"]
+          keywords: [[montrer, montrez, visiter, vue, voir]]
+    - {id: end_bench, by: man, say: "Asseyez-vous, c'est le meilleur coin du village ! Tiens, un bus de touristes… Vite, dites-leur que c'est à gauche !", end: true}
+    - {id: end_inside, by: man, say: "Venez, on passe par le jardin. C'est la plus belle vue de France ! Et les toilettes sont à droite. Je préfère vous le dire tout de suite.", end: true}

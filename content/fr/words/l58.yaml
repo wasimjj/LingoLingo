@@ -1,0 +1,33 @@
+# Level 58: Feelings and relationships. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.j-eprouve", text: "j'éprouve", ipa: "ʒe.pʁuv", of: "je + éprouver", review: "draft_ai"}
+- {id: "fr.w.eprouve", text: "éprouve", ipa: "e.pʁuv", of: "éprouver", review: "draft_ai"}
+- {id: "fr.w.sentiment", text: "sentiment", ipa: "sɑ̃.ti.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.honte", text: "honte", ipa: "ɔ̃t", review: "draft_ai"}
+- {id: "fr.w.aucune", text: "aucune", ipa: "o.kyn", of: "aucun", review: "draft_ai"}
+- {id: "fr.w.rouge", text: "rouge", ipa: "ʁuʒ", review: "draft_ai"}
+- {id: "fr.w.vexee", text: "vexée", ipa: "vɛk.se", of: "vexé", review: "draft_ai"}
+- {id: "fr.w.blague", text: "blague", ipa: "blaɡ", review: "draft_ai"}
+- {id: "fr.w.fatigue", text: "fatigué", ipa: "fa.ti.ɡe", review: "draft_ai"}
+- {id: "fr.w.confiance", text: "confiance", ipa: "kɔ̃.fjɑ̃s", review: "draft_ai"}
+- {id: "fr.w.complique", text: "compliqué", ipa: "kɔ̃.pli.ke", review: "draft_ai"}
+- {id: "fr.w.surmonte", text: "surmonté", ipa: "syʁ.mɔ̃.te", of: "surmonter", review: "draft_ai"}
+- {id: "fr.w.angoisse", text: "angoisse", ipa: "ɑ̃.ɡwas", review: "draft_ai"}
+- {id: "fr.w.l-etait", text: "l'était", ipa: "le.tɛ", of: "le + être", review: "draft_ai"}
+- {id: "fr.w.mets-toi", text: "mets-toi", ipa: "mɛ.twa", of: "se mettre", review: "draft_ai"}
+- {id: "fr.w.preuve", text: "preuve", ipa: "pʁœv", review: "draft_ai"}
+- {id: "fr.w.d-empathie", text: "d'empathie", ipa: "dɑ̃.pa.ti", of: "de + empathie", review: "draft_ai"}
+- {id: "fr.w.ressens", text: "ressens", ipa: "ʁə.sɑ̃", of: "ressentir", review: "draft_ai"}
+- {id: "fr.w.prof", text: "prof", ipa: "pʁɔf", review: "draft_ai"}
+- {id: "fr.w.bienveillante", text: "bienveillante", ipa: "bjɛ̃.vɛ.jɑ̃t", of: "bienveillant", review: "draft_ai"}
+- {id: "fr.w.agees", text: "âgées", ipa: "ɑ.ʒe", of: "âgé", review: "draft_ai"}
+- {id: "fr.w.t-en", text: "t'en", ipa: "tɑ̃", of: "te + en", review: "draft_ai"}
+- {id: "fr.w.reproche", text: "reproche", ipa: "ʁə.pʁɔʃ", of: "reprocher", review: "draft_ai"}
+- {id: "fr.w.tiens", text: "tiens", ipa: "tjɛ̃", of: "tenir", review: "draft_ai"}
+- {id: "fr.w.fallait", text: "fallait", ipa: "fa.lɛ", of: "falloir", review: "draft_ai"}
+- {id: "fr.w.crever", text: "crever", ipa: "kʁə.ve", review: "draft_ai"}
+- {id: "fr.w.l-abces", text: "l'abcès", ipa: "lap.sɛ", of: "le + abcès", review: "draft_ai"}
+- {id: "fr.w.s-apprend", text: "s'apprend", ipa: "sa.pʁɑ̃", of: "s'apprendre", review: "draft_ai"}
+- {id: "fr.w.l-empathie", text: "l'empathie", ipa: "lɑ̃.pa.ti", of: "la + empathie", review: "draft_ai"}
+- {id: "fr.w.confier", text: "confier", ipa: "kɔ̃.fje", review: "draft_ai"}
+- {id: "fr.w.l-aide", text: "l'aide", ipa: "lɛd", of: "la + aide", review: "draft_ai"}
+- {id: "fr.w.soi", text: "soi", ipa: "swa", review: "draft_ai"}

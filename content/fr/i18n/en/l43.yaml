@@ -1,0 +1,138 @@
+# English overlay for level 43. Drafted by AI: not yet reviewed.
+fr.l43:
+  title: "Causes and consequences"
+  description: "Explain why things happen and what they lead to, in speech and in writing."
+  goals:
+    - {id: g1, review: draft_ai, text: "Give a cause with étant donné que, vu que and dans la mesure où"}
+    - {id: g2, review: draft_ai, text: "Give a result with si bien que and de sorte que"}
+    - {id: g3, review: draft_ai, text: "Explain a chain of causes and effects in the news"}
+fr.l43.u1:
+  title: "Given that…"
+  description: "Formal ways to give a cause."
+  tip: "Étant donné que / vu que + indicative = given that. En raison de + noun = due to."
+  goals:
+    - {id: g1, review: draft_ai, text: "Give a cause formally"}
+    - {id: g2, review: draft_ai, text: "Say what something is due to"}
+fr.l43.u1.k1: {title: "Given that"}
+fr.l43.u1.k2: {title: "Due to"}
+fr.l43.u1.k3: {title: "Listen: why did it happen?"}
+fr.l43.u1.k4: {title: "Checkpoint"}
+fr.l43.u2:
+  title: "So much so that…"
+  description: "Giving a result with a clause."
+  tip: "Si bien que / de sorte que + indicative = so that, with the result that."
+  goals:
+    - {id: g1, review: draft_ai, text: "Give a result"}
+    - {id: g2, review: draft_ai, text: "Link cause and result in one sentence"}
+fr.l43.u2.k1: {title: "With the result that"}
+fr.l43.u2.k2: {title: "To the point that"}
+fr.l43.u2.k3: {title: "Cause and result"}
+fr.l43.u2.k4: {title: "Checkpoint"}
+fr.l43.u3:
+  title: "All the more because…"
+  description: "Adding weight to a reason."
+  tip: "D'autant plus que = all the more because. D'autant moins que = all the less because."
+  goals:
+    - {id: g1, review: draft_ai, text: "Add weight to a reason"}
+    - {id: g2, review: draft_ai, text: "Compare two reasons"}
+fr.l43.u3.k1: {title: "All the more"}
+fr.l43.u3.k2: {title: "Not to mention"}
+fr.l43.u3.k3: {title: "Review"}
+fr.l43.u3.k4: {title: "Checkpoint"}
+fr.l43.u4:
+  title: "A chain reaction"
+  description: "Explaining what leads to what."
+  tip: "Entraîner / provoquer = to cause. Découler de = to result from."
+  goals:
+    - {id: g1, review: draft_ai, text: "Explain a chain of causes and effects"}
+    - {id: g2, review: draft_ai, text: "Talk about impact"}
+fr.l43.u4.k1: {title: "What it leads to"}
+fr.l43.u4.k2: {title: "Where it comes from"}
+fr.l43.u4.k3: {title: "Explain the chain"}
+fr.l43.u4.k4: {title: "Checkpoint"}
+
+fr.s.etant-donne-que-le-train-est-en-panne-la-reunion-commence-plus-tard: {tr: "Given that the train has broken down, the meeting starts later."}
+fr.s.vu-que-tu-es-la-aide-moi-un-peu: {tr: "Seeing that you're here, help me a bit.", alt: ["Since you're here, give me a hand."]}
+fr.s.l-ascenseur-est-encore-en-panne: {tr: "The lift has broken down again.", alt: ["The elevator is out of order again."]}
+fr.s.en-raison-d-une-greve-le-vol-est-supprime: {tr: "Due to a strike, the flight is cancelled."}
+fr.s.dans-la-mesure-ou-c-est-possible-on-vous-rembourse: {tr: "Insofar as it's possible, we'll refund you.", alt: ["As far as possible, we will refund you."]}
+fr.s.ce-service-a-ete-supprime: {tr: "This service has been removed.", alt: ["This service was discontinued."]}
+fr.s.il-a-beaucoup-plu-si-bien-que-la-route-est-fermee: {tr: "It rained a lot, so the road is closed.", alt: ["It rained a lot, with the result that the road is closed."]}
+fr.s.il-parle-fort-de-sorte-que-tout-le-monde-l-entend: {tr: "He speaks loudly, so everyone hears him."}
+fr.s.la-route-est-coupee-a-cause-de-la-neige: {tr: "The road is blocked because of the snow.", alt: ["The road is closed because of the snow."]}
+fr.s.elle-etait-epuisee-au-point-que-tout-l-enervait: {tr: "She was exhausted, to the point that everything annoyed her.", alt: ["She was so exhausted that everything got on her nerves."]}
+fr.s.il-y-a-une-penurie-de-medecins: {tr: "There is a shortage of doctors."}
+fr.s.la-penurie-a-dure-de-sorte-que-les-prix-ont-augmente: {tr: "The shortage lasted, so prices went up."}
+fr.s.je-suis-content-d-autant-plus-que-c-etait-inattendu: {tr: "I'm happy, all the more because it was unexpected."}
+fr.s.c-est-cher-d-autant-plus-que-la-qualite-est-moyenne: {tr: "It's expensive, especially as the quality is average."}
+fr.s.le-resultat-est-plutot-moyen: {tr: "The result is rather mediocre.", alt: ["The result is fairly average."]}
+fr.s.le-trajet-est-long-sans-compter-que-les-trains-sont-pleins: {tr: "The journey is long, not to mention that the trains are full."}
+fr.s.je-suis-d-autant-plus-serein-que-j-ai-le-temps: {tr: "I'm all the calmer because I have time.", alt: ["I'm all the more relaxed because I have time."]}
+fr.s.mon-trajet-dure-une-heure: {tr: "My commute takes an hour.", alt: ["My journey lasts an hour."]}
+fr.s.la-hausse-des-prix-entraine-une-baisse-de-la-consommation: {tr: "The rise in prices leads to a drop in consumption."}
+fr.s.l-orage-a-provoque-des-coupures-de-courant: {tr: "The storm caused power cuts."}
+fr.s.on-observe-une-hausse-du-chomage: {tr: "We're seeing a rise in unemployment.", alt: ["Unemployment is rising."]}
+fr.s.ce-probleme-decoule-d-une-mauvaise-decision: {tr: "This problem results from a bad decision."}
+fr.s.la-crise-a-aggrave-la-situation: {tr: "The crisis has made the situation worse."}
+fr.s.quel-sera-l-impact-sur-les-familles: {tr: "What will the impact on families be?"}
+fr.g.formal-cause:
+  title: "Formal causes"
+  summary: "Étant donné que le train est en panne, la réunion commence plus tard."
+  body: |
+    | + clause (indicative) | + noun |
+    |---|---|
+    | **étant donné que** | **en raison de** |
+    | **vu que** | **vu** (+ noun) |
+    | **dans la mesure où** (= insofar as) | **du fait de** |
+
+    *En raison d'une panne, le train est supprimé.*
+fr.v.etant-donne-que: {gloss: ["given that", "since"]}
+fr.v.vu-que: {gloss: ["seeing that", "since"]}
+fr.v.la-panne: {gloss: ["the breakdown", "the failure"]}
+fr.v.en-raison-de: {gloss: ["due to", "because of"]}
+fr.v.dans-la-mesure-ou: {gloss: ["insofar as", "to the extent that"]}
+fr.v.supprimer: {gloss: ["to cancel", "to remove"]}
+fr.g.result-clauses:
+  title: "Si bien que, de sorte que"
+  summary: "Il a beaucoup plu, si bien que la route est fermée."
+  body: |
+    - **si bien que** + indicative — so (with the result that): *Il a plu, **si bien que** la route est fermée.*
+    - **de sorte que** + indicative — so that (result): *Il parle fort, **de sorte que** tout le monde l'entend.*
+    - **de sorte que** + subjunctive — so that (aim): *Parle fort, **de sorte qu'**on t'entende.*
+    - **au point que** — to the point that
+fr.v.si-bien-que: {gloss: ["so", "with the result that"]}
+fr.v.de-sorte-que: {gloss: ["so that"]}
+fr.v.la-route: {gloss: ["the road"]}
+fr.v.au-point-que: {gloss: ["to the point that", "so much that"]}
+fr.v.epuise: {gloss: ["exhausted"]}
+fr.v.la-penurie: {gloss: ["the shortage"]}
+fr.g.dautant-plus-que:
+  title: "D'autant plus que"
+  summary: "Je suis content, d'autant plus que c'était inattendu."
+  body: |
+    - **d'autant plus que** + indicative — all the more because: *C'est cher, **d'autant plus que** la qualité est moyenne.*
+    - **d'autant moins que** — all the less because: *Je suis **d'autant moins** inquiet **que** j'ai le temps.*
+    - **sans compter que** — not to mention that
+fr.v.d-autant-plus-que: {gloss: ["all the more because", "especially as"]}
+fr.v.inattendu: {gloss: ["unexpected"]}
+fr.v.moyen: {gloss: ["average", "mediocre"]}
+fr.v.sans-compter-que: {gloss: ["not to mention that", "besides"]}
+fr.v.serein: {gloss: ["calm", "relaxed", "serene"]}
+fr.v.le-trajet: {gloss: ["the journey", "the commute"]}
+fr.g.cause-effect-verbs:
+  title: "Verbs of cause and effect"
+  summary: "La hausse des prix entraîne une baisse de la consommation."
+  body: |
+    | Cause → effect | Effect ← cause |
+    |---|---|
+    | **entraîner** | **découler de** |
+    | **provoquer** | **résulter de** |
+    | **aggraver** (to make worse) | **être dû à** (to be due to) |
+
+    *Ce problème **découle d'**une mauvaise décision.*
+fr.v.entrainer: {gloss: ["to lead to", "to cause"]}
+fr.v.la-hausse: {gloss: ["the rise", "the increase"]}
+fr.v.provoquer: {gloss: ["to cause", "to provoke"]}
+fr.v.decouler-de: {gloss: ["to result from", "to follow from"]}
+fr.v.aggraver: {gloss: ["to make worse"]}
+fr.v.l-impact: {gloss: ["the impact", "the effect"]}

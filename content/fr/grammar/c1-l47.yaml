@@ -1,0 +1,5 @@
+# Level 47: Law and rights. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.rights-and-courts", cefr: "C1.1", examples: ["fr.s.j-ai-porte-plainte-au-commissariat", "fr.s.nul-n-est-cense-ignorer-la-loi", "fr.s.ce-licenciement-est-illegal"]}
+- {id: "fr.g.formal-obligation", cefr: "C1.1", examples: ["fr.s.le-locataire-est-tenu-de-payer-le-loyer", "fr.s.on-etait-censes-commencer-a-neuf-heures", "fr.s.tu-n-es-pas-cense-le-savoir"]}
+- {id: "fr.g.contracts", cefr: "C1.1", examples: ["fr.s.je-voudrais-resilier-mon-abonnement", "fr.s.le-preavis-est-d-un-mois", "fr.s.lisez-bien-chaque-clause-avant-de-signer"]}
+- {id: "fr.g.formal-demands", cefr: "C1.1", examples: ["fr.s.j-exige-le-remboursement-complet", "fr.s.il-faut-faire-valoir-vos-droits", "fr.s.le-litige-a-ete-regle-a-l-amiable"]}

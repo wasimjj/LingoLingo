@@ -1,0 +1,205 @@
+# Level 61 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 61
+cefr: C1.2
+stage: 7
+title: Idioms
+description: Understand and use the colourful idioms French people say every day.
+goals:
+  - Understand common idioms with body parts and animals
+  - Use food and weather idioms in conversation
+  - Tell literal and figurative meaning apart
+units:
+  - title: Body language
+    description: Idioms with parts of the body.
+    tip: 'Au sens propre = literally. Au sens figuré = figuratively. Idioms only work au sens figuré!'
+    goals: [Understand body idioms, Use one in the right situation]
+    grammar:
+      id: fr.g.body-idioms
+      title: "Body idioms"
+      summary: Ça coûte les yeux de la tête. Elle a le cœur sur la main.
+      body: |
+        | Idiom | Literally | Meaning |
+        |---|---|---|
+        | **coûter les yeux de la tête** | cost the eyes from the head | cost an arm and a leg |
+        | **mettre les pieds dans le plat** | put your feet in the dish | put your foot in it |
+        | **se mettre le doigt dans l'œil** | put a finger in your eye | be completely wrong |
+        | **avoir le cœur sur la main** | have your heart on your hand | be very generous |
+        | **ne pas avoir sa langue dans sa poche** | not keep your tongue in your pocket | speak your mind |
+        | **avoir la tête dans les nuages** | have your head in the clouds | be a daydreamer |
+    lessons:
+      - title: An arm and a leg
+        vocab:
+          - [coûter les yeux de la tête, expression, ku.te.le.zjø.də.la.tɛt, coû-ter-les-zyeux-de-la-tête, "💸", [to cost an arm and a leg], koo-tay lay-ZYUH duh la TET, {ex: coûte les yeux de la tête}]
+          - [mettre les pieds dans le plat, expression, mɛtʁ.le.pje.dɑ̃.lə.pla, mettre-les-pieds-dans-le-plat, "🦶", [to put your foot in it], metr lay PYAY dahn luh PLA, {ex: mis les pieds dans le plat}]
+          - [se mettre le doigt dans l'œil, expression, sə.mɛtʁ.lə.dwa.dɑ̃.lœj, se-mettre-le-doigt-dans-l'œil, "👆", [to be completely wrong], suh metr luh DWA dahn LUHY, {ex: mets le doigt dans l'œil}]
+        sentences:
+          - ["Ce sac coûte les yeux de la tête.", "This bag costs an arm and a leg.", []]
+          - ["J'ai mis les pieds dans le plat devant tout le monde.", "I put my foot in it in front of everyone.", []]
+          - ["Tu te mets le doigt dans l'œil.", "You're completely wrong.", ["You've got it all wrong."]]
+      - title: Heart on her sleeve
+        vocab:
+          - [avoir le cœur sur la main, expression, a.vwaʁ.lə.kœʁ.syʁ.la.mɛ̃, a-voir-le-cœur-sur-la-main, "💝", [to be very generous], a-vwar luh KUHR sewr la MAN, {ex: a le cœur sur la main}]
+          - [avoir sa langue dans sa poche, expression, a.vwaʁ.sa.lɑ̃ɡ.dɑ̃.sa.pɔʃ, a-voir-sa-langue-dans-sa-poche, "👅", [to hold your tongue (n'avoir pas sa langue dans sa poche = to speak your mind)], a-vwar sa LAHNG dahn sa POSH, {ex: pas sa langue dans sa poche}]
+          - [avoir la tête dans les nuages, expression, a.vwaʁ.la.tɛt.dɑ̃.le.nɥaʒ, a-voir-la-tête-dans-les-nuages, "☁️", [to have your head in the clouds], a-vwar la TET dahn lay NWAZH, {ex: a toujours la tête dans les nuages}]
+        sentences:
+          - ["Ma voisine a le cœur sur la main.", "My neighbour is very generous.", []]
+          - ["Elle n'a pas sa langue dans sa poche.", "She speaks her mind.", ["She doesn't mince her words."]]
+          - ["Mon fils a toujours la tête dans les nuages.", "My son always has his head in the clouds.", []]
+    third: "Listen: what do they really mean?"
+  - title: Animal idioms
+    description: Rabbits, cats, wolves and hens.
+    tip: 'Poser un lapin à quelqu''un = to stand someone up (literally: to put down a rabbit).'
+    goals: [Understand animal idioms, Use one to tell a story]
+    grammar:
+      id: fr.g.animal-idioms
+      title: "Animal idioms"
+      summary: Il m'a posé un lapin. J'ai une faim de loup.
+      body: |
+        | Idiom | Literally | Meaning |
+        |---|---|---|
+        | **poser un lapin** | put down a rabbit | stand someone up |
+        | **donner sa langue au chat** | give your tongue to the cat | give up guessing |
+        | **avoir d'autres chats à fouetter** | have other cats to whip | have bigger fish to fry |
+        | **avoir une faim de loup** | have a wolf's hunger | be starving |
+        | **avoir la chair de poule** | have hen's flesh | have goosebumps |
+        | **quand les poules auront des dents** | when hens have teeth | when pigs fly |
+    lessons:
+      - title: Stood up
+        vocab:
+          - [poser un lapin, expression, po.ze.œ̃.la.pɛ̃, po-ser-un-la-pin, "🐰", [to stand someone up], po-zay uhn la-PAN, {ex: posé un lapin}]
+          - [donner sa langue au chat, expression, dɔ.ne.sa.lɑ̃ɡ.o.ʃa, do-nner-sa-langue-au-chat, "🐱", [to give up (guessing)], do-nay sa LAHNG oh SHA, {ex: donne ma langue au chat}]
+          - [avoir d'autres chats à fouetter, expression, a.vwaʁ.dotʁ.ʃa.a.fwɛ.te, a-voir-d'au-tres-chats-à-foue-tter, "🐈", [to have bigger fish to fry], a-vwar DOHTR sha a fweh-TAY, {ex: d'autres chats à fouetter}]
+        sentences:
+          - ["Il m'a posé un lapin hier soir.", "He stood me up last night.", []]
+          - ["Je donne ma langue au chat, c'est quoi la réponse ?", "I give up, what's the answer?", []]
+          - ["Désolé, j'ai d'autres chats à fouetter.", "Sorry, I have bigger fish to fry.", [], ["Désolée, j'ai d'autres chats à fouetter."]]
+      - title: Starving
+        vocab:
+          - [avoir une faim de loup, expression, a.vwaʁ.yn.fɛ̃.də.lu, a-voir-u-ne-faim-de-loup, "🐺", [to be starving], a-vwar ewn FAN duh LOO, {ex: une faim de loup}]
+          - [avoir la chair de poule, expression, a.vwaʁ.la.ʃɛʁ.də.pul, a-voir-la-chair-de-poule, "🐔", [to have goosebumps], a-vwar la SHAIR duh POOL, {ex: ai la chair de poule}]
+          - [quand les poules auront des dents, expression, kɑ̃.le.pul.o.ʁɔ̃.de.dɑ̃, quand-les-poules-au-ront-des-dents, "🦷", [when pigs fly, never], kahn lay POOL oh-rohn day DAHN]
+        sentences:
+          - ["Après le match, j'ai une faim de loup.", "After the match, I'm starving.", []]
+          - ["Cette chanson, j'en ai la chair de poule.", "That song gives me goosebumps.", []]
+          - ["Il rangera sa chambre quand les poules auront des dents.", "He'll tidy his room when pigs fly.", []]
+    third: Tell a story with an idiom
+  - title: Food for thought
+    description: Idioms with food.
+    tip: 'Raconter des salades = to tell lies (literally: to tell salads). Avoir la pêche = to be full of energy.'
+    goals: [Understand food idioms, React with one in conversation]
+    grammar:
+      id: fr.g.food-idioms
+      title: "Food idioms"
+      summary: Arrête de raconter des salades ! Ce ne sont pas mes oignons.
+      body: |
+        | Idiom | Literally | Meaning |
+        |---|---|---|
+        | **raconter des salades** | tell salads | tell lies |
+        | **ce ne sont pas mes oignons** | they're not my onions | it's none of my business |
+        | **avoir la pêche** | have the peach | be full of beans |
+        | **en faire tout un fromage** | make a whole cheese of it | make a mountain out of a molehill |
+        | **mettre son grain de sel** | put in your grain of salt | stick your oar in |
+        | **avoir du pain sur la planche** | have bread on the board | have a lot on your plate |
+    lessons:
+      - title: Telling lies
+        vocab:
+          - [raconter des salades, expression, ʁa.kɔ̃.te.de.sa.lad, ra-con-ter-des-sa-lades, "🥗", [to tell lies, to spin a yarn], ra-kohn-tay day sa-LAD]
+          - [ce ne sont pas mes oignons, expression, sə.nə.sɔ̃.pa.me.zɔ.ɲɔ̃, ce-ne-sont-pas-mes-zoi-gnons, "🧅", [it's none of my business], suh nuh sohn pa may-zo-NYOHN]
+          - [avoir la pêche, expression, a.vwaʁ.la.pɛʃ, a-voir-la-pêche, "🍑", [to be full of energy], a-vwar la PESH, {ex: la pêche}]
+        sentences:
+          - ["Arrête de raconter des salades !", "Stop telling lies!", []]
+          - ["Ce ne sont pas mes oignons, je ne m'en mêle pas.", "It's none of my business, I'm staying out of it.", []]
+          - ["Ce matin, j'ai la pêche !", "This morning, I'm full of energy!", []]
+      - title: A mountain out of a molehill
+        vocab:
+          - [en faire tout un fromage, expression, ɑ̃.fɛʁ.tu.tœ̃.fʁɔ.maʒ, en-faire-tou-tun-fro-mage, "🧀", [to make a mountain out of a molehill], ahn fair too-tuhn fro-MAZH, {ex: fais pas tout un fromage}]
+          - [mettre son grain de sel, expression, mɛtʁ.sɔ̃.ɡʁɛ̃.də.sɛl, mettre-son-grain-de-sel, "🧂", [to stick your oar in], metr sohn GRAN duh SEL, {ex: met toujours son grain de sel}]
+          - [avoir du pain sur la planche, expression, a.vwaʁ.dy.pɛ̃.syʁ.la.plɑ̃ʃ, a-voir-du-pain-sur-la-planche, "🍞", [to have a lot on your plate], a-vwar dew PAN sewr la PLAHNSH, {ex: a du pain sur la planche}]
+        sentences:
+          - ["N'en fais pas tout un fromage !", "Don't make such a big deal of it!", ["Don't make a mountain out of a molehill!"]]
+          - ["Il met toujours son grain de sel.", "He always sticks his oar in.", []]
+          - ["On a du pain sur la planche cette semaine.", "We have a lot on our plate this week.", []]
+    third: Review
+  - title: Moods and weather
+    description: Idioms about how you feel, and the weather.
+    tip: 'Avoir le cafard = to feel down. Avoir la flemme = to not be bothered (familiar).'
+    goals: [Describe your mood with an idiom, Talk about the weather the French way]
+    grammar:
+      id: fr.g.mood-idioms
+      title: "Mood and weather idioms"
+      summary: Il pleut des cordes. J'ai la flemme de sortir.
+      body: |
+        | Idiom | Literally | Meaning |
+        |---|---|---|
+        | **il pleut des cordes** | it's raining ropes | it's pouring |
+        | **avoir le cafard** | have the cockroach | feel down |
+        | **avoir la flemme (de)** | have the laziness | can't be bothered |
+        | **casser les pieds à qqn** | break someone's feet | get on someone's nerves |
+        | **prendre la mouche** | take the fly | get touchy, take offence |
+        | **faire la grasse matinée** | do the fat morning | have a lie-in |
+    lessons:
+      - title: Pouring rain
+        vocab:
+          - [il pleut des cordes, expression, il.plø.de.kɔʁd, il-pleut-des-cordes, "🌧️", [it's pouring], eel pluh day KORD]
+          - [avoir le cafard, expression, a.vwaʁ.lə.ka.faʁ, a-voir-le-ca-fard, "🪳", [to feel down], a-vwar luh ka-FAR, {ex: le cafard}]
+          - [avoir la flemme, expression, a.vwaʁ.la.flɛm, a-voir-la-flemme, "🛋️", [to not be bothered (familiar)], a-vwar la FLEM, {ex: la flemme}]
+        sentences:
+          - ["Prends un parapluie, il pleut des cordes.", "Take an umbrella, it's pouring.", []]
+          - ["Le dimanche soir, j'ai le cafard.", "On Sunday evenings, I feel down.", []]
+          - ["J'ai la flemme de faire la vaisselle.", "I can't be bothered to do the dishes.", []]
+      - title: A lie-in
+        vocab:
+          - [casser les pieds, expression, ka.se.le.pje, ca-sser-les-pieds, "😤", [to get on someone's nerves], ka-say lay PYAY, {ex: casse les pieds}]
+          - [prendre la mouche, expression, pʁɑ̃dʁ.la.muʃ, pren-dre-la-mouche, "🪰", [to take offence, to get touchy], prahndr la MOOSH, {ex: prends pas la mouche}]
+          - [faire la grasse matinée, expression, fɛʁ.la.ɡʁas.ma.ti.ne, faire-la-grasse-ma-ti-née, "😴", [to have a lie-in], fair la gras ma-tee-NAY]
+        sentences:
+          - ["Il me casse les pieds avec ses questions.", "He gets on my nerves with his questions.", []]
+          - ["Ne prends pas la mouche, je plaisantais.", "Don't take offence, I was joking.", []]
+          - ["Dimanche, je vais faire la grasse matinée.", "On Sunday, I'm going to have a lie-in.", []]
+    third: Use idioms in a chat
+glossary:
+  - [sac, sak, "", [bag]]
+  - [yeux, jø, œil, [eyes]]
+  - [pieds, pje, pied, [feet]]
+  - [doigt, dwa, "", [finger]]
+  - ["l'œil", lœj, le + œil, [the eye]]
+  - [cœur, kœʁ, "", [heart]]
+  - [main, mɛ̃, "", [hand]]
+  - [voisine, vwa.zin, voisin, [neighbour (woman)]]
+  - [langue, lɑ̃ɡ, "", [tongue, language]]
+  - [nuages, nɥaʒ, nuage, [clouds]]
+  - [fils, fis, "", [son]]
+  - [posé, po.ze, poser, [put down]]
+  - [lapin, la.pɛ̃, "", [rabbit], "poser un lapin = to stand someone up"]
+  - [fouetter, fwɛ.te, "", [to whip]]
+  - [réponse, ʁe.pɔ̃s, "", [answer]]
+  - [loup, lu, "", [wolf]]
+  - [match, matʃ, "", [match, game]]
+  - [chair, ʃɛʁ, "", [flesh]]
+  - [poule, pul, "", [hen]]
+  - [poules, pul, poule, [hens]]
+  - [chanson, ʃɑ̃.sɔ̃, "", [song]]
+  - [rangera, ʁɑ̃ʒ.ʁa, ranger, [will tidy]]
+  - [auront, o.ʁɔ̃, avoir, [will have]]
+  - [dents, dɑ̃, dent, [teeth]]
+  - [raconter, ʁa.kɔ̃.te, "", [to tell]]
+  - [salades, sa.lad, salade, [salads]]
+  - [oignons, ɔ.ɲɔ̃, oignon, [onions]]
+  - [mêle, mɛl, mêler, [get involved], "je ne m'en mêle pas = I'm staying out of it"]
+  - [pêche, pɛʃ, "", [peach], "avoir la pêche = to be full of energy"]
+  - [fromage, fʁɔ.maʒ, "", [cheese]]
+  - [grain, ɡʁɛ̃, "", [grain]]
+  - [sel, sɛl, "", [salt]]
+  - [pain, pɛ̃, "", [bread]]
+  - [planche, plɑ̃ʃ, "", [board, plank]]
+  - [cordes, kɔʁd, corde, [ropes]]
+  - [cafard, ka.faʁ, "", [cockroach], "avoir le cafard = to feel down"]
+  - [flemme, flɛm, "", [laziness], "avoir la flemme = can't be bothered"]
+  - [vaisselle, vɛ.sɛl, "", [dishes]]
+  - [casse, kas, casser, [breaks]]
+  - [mouche, muʃ, "", [fly], "prendre la mouche = to take offence"]
+  - [plaisantais, plɛ.zɑ̃.tɛ, plaisanter, [was joking]]
+  - [grasse, ɡʁas, gras, [fat], "faire la grasse matinée = to have a lie-in"]
+  - [matinée, ma.ti.ne, "", [morning]]
+  - [dimanche, di.mɑ̃ʃ, "", [Sunday]]
+  - ["d'autres", dotʁ, de + autres, [other]]

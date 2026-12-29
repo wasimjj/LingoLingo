@@ -1,0 +1,43 @@
+id: fr.l55
+ordinal: 55
+stage: 6
+cefr: C1.1
+units:
+  - id: fr.l55.u1
+    grammar: [fr.g.inversion-after-adverbs]
+    lessons:
+      - {id: fr.l55.u1.k1, kind: learn, vocab: [fr.v.peut-etre, fr.v.ainsi, fr.v.l-automatisation],
+         sentences: [fr.s.peut-etre-faut-il-ralentir-un-peu, fr.s.ainsi-peut-on-gagner-du-temps, fr.s.l-automatisation-menace-certains-emplois]}
+      - {id: fr.l55.u1.k2, kind: learn, vocab: [fr.v.automatiser, fr.v.l-outil, fr.v.l-innovation],
+         sentences: [fr.s.sans-doute-a-t-il-raison, fr.s.cette-tache-peut-etre-automatisee, fr.s.l-innovation-n-est-qu-un-outil]}
+      - {id: fr.l55.u1.k3, kind: listening}
+      - {id: fr.l55.u1.k4, kind: checkpoint}
+  - id: fr.l55.u2
+    grammar: [fr.g.privacy]
+    lessons:
+      - {id: fr.l55.u2.k1, kind: learn, vocab: [fr.v.la-vie-privee, fr.v.personnel, fr.v.collecter],
+         sentences: [fr.s.ma-vie-privee-ne-regarde-que-moi, fr.s.c-est-un-choix-tres-personnel, fr.s.cette-application-collecte-trop-d-informations]}
+      - {id: fr.l55.u2.k2, kind: learn, vocab: [fr.v.le-logiciel, fr.v.la-cybersecurite, fr.v.encadrer],
+         sentences: [fr.s.ce-logiciel-est-gratuit-et-libre, fr.s.la-cybersecurite-est-devenue-une-priorite, fr.s.il-faut-encadrer-l-usage-des-donnees]}
+      - {id: fr.l55.u2.k3, kind: speaking, sentences: [fr.s.cette-application-collecte-trop-d-informations, fr.s.la-cybersecurite-est-devenue-une-priorite, fr.s.l-automatisation-menace-certains-emplois, fr.s.il-faut-encadrer-l-usage-des-donnees]}
+      - {id: fr.l55.u2.k4, kind: checkpoint}
+  - id: fr.l55.u3
+    grammar: [fr.g.disconnecting]
+    lessons:
+      - {id: fr.l55.u3.k1, kind: learn, vocab: [fr.v.accro, fr.v.l-addiction, fr.v.le-temps-d-ecran],
+         sentences: [fr.s.je-suis-accro-a-mon-telephone, fr.s.l-addiction-aux-ecrans-touche-aussi-les-adultes, fr.s.je-limite-le-temps-d-ecran-des-enfants]}
+      - {id: fr.l55.u3.k2, kind: learn, vocab: [fr.v.debrancher, fr.v.la-deconnexion, fr.v.joignable],
+         sentences: [fr.s.le-soir-je-debranche-completement, fr.s.les-salaries-ont-droit-a-la-deconnexion, fr.s.je-ne-suis-pas-joignable-le-week-end]}
+      - {id: fr.l55.u3.k3, kind: review}
+      - {id: fr.l55.u3.k4, kind: checkpoint}
+  - id: fr.l55.u4
+    grammar: [fr.g.tech-ethics]
+    lessons:
+      - {id: fr.l55.u4.k1, kind: learn, vocab: [fr.v.l-ethique, fr.v.la-derive, fr.v.reguler],
+         sentences: [fr.s.l-ethique-doit-guider-la-recherche, fr.s.il-faut-eviter-toute-derive, fr.s.faut-il-reguler-l-intelligence-artificielle]}
+      - {id: fr.l55.u4.k2, kind: learn, vocab: [fr.v.biaise, fr.v.du-moins, fr.v.tout-au-plus],
+         sentences: [fr.s.ces-donnees-sont-biaisees-du-moins-en-partie, fr.s.le-resultat-est-biaise, fr.s.ca-prendra-tout-au-plus-une-heure]}
+      - {id: fr.l55.u4.k3, kind: speaking, sentences: [fr.s.l-addiction-aux-ecrans-touche-aussi-les-adultes, fr.s.ces-donnees-sont-biaisees-du-moins-en-partie, fr.s.faut-il-reguler-l-intelligence-artificielle, fr.s.les-salaries-ont-droit-a-la-deconnexion]}
+      - {id: fr.l55.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

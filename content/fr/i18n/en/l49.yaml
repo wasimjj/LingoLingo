@@ -1,0 +1,142 @@
+# English overlay for level 49. Drafted by AI: not yet reviewed.
+fr.l49:
+  title: "Media and truth"
+  description: "Read the news critically, spot unconfirmed facts and bias, and talk about social media."
+  goals:
+    - {id: g1, review: draft_ai, text: "Recognise unconfirmed news in the conditional"}
+    - {id: g2, review: draft_ai, text: "Talk about fake news, denials and fact-checking"}
+    - {id: g3, review: draft_ai, text: "Judge whether a source is biased or neutral"}
+fr.l49.u1:
+  title: "Allegedly"
+  description: "Newspapers use the conditional for facts that are not confirmed."
+  tip: "L'accusé aurait quitté le pays = the accused has reportedly left the country. Not confirmed!"
+  goals:
+    - {id: g1, review: draft_ai, text: "Recognise unconfirmed news"}
+    - {id: g2, review: draft_ai, text: "Report a claim without confirming it"}
+fr.l49.u1.k1: {title: "Reportedly"}
+fr.l49.u1.k2: {title: "The alleged culprit"}
+fr.l49.u1.k3: {title: "Listen: confirmed or not?"}
+fr.l49.u1.k4: {title: "Checkpoint"}
+fr.l49.u2:
+  title: "Fake news"
+  description: "Disinformation, denials and fact-checking."
+  tip: "Une infox = a piece of fake news (official French word). Démentir = to deny (officially)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about fake news"}
+    - {id: g2, review: draft_ai, text: "Say that something was denied or checked"}
+fr.l49.u2.k1: {title: "Officially denied"}
+fr.l49.u2.k2: {title: "Passing it on"}
+fr.l49.u2.k3: {title: "Check the facts"}
+fr.l49.u2.k4: {title: "Checkpoint"}
+fr.l49.u3:
+  title: "Biased or neutral?"
+  description: "Judging how objective a source is."
+  tip: "Partial = biased (not \"partial\"!). Impartial = fair, unbiased. Un parti pris = a bias."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say whether a source is biased"}
+    - {id: g2, review: draft_ai, text: "Explain a point of view in an article"}
+fr.l49.u3.k1: {title: "A clear bias"}
+fr.l49.u3.k2: {title: "The headline"}
+fr.l49.u3.k3: {title: "Review"}
+fr.l49.u3.k4: {title: "Checkpoint"}
+fr.l49.u4:
+  title: "Social media"
+  description: "Algorithms, censorship and free speech."
+  tip: "Les réseaux sociaux = social media. La liberté d'expression = freedom of speech."
+  goals:
+    - {id: g1, review: draft_ai, text: "Discuss the role of social media"}
+    - {id: g2, review: draft_ai, text: "Talk about censorship and free speech"}
+fr.l49.u4.k1: {title: "In a bubble"}
+fr.l49.u4.k2: {title: "Free speech"}
+fr.l49.u4.k3: {title: "Debate social media"}
+fr.l49.u4.k4: {title: "Checkpoint"}
+
+fr.s.le-ministre-aurait-demissionne-ce-matin: {tr: "The minister has reportedly resigned this morning.", alt: ["The minister reportedly resigned this morning."]}
+fr.s.l-incendie-serait-d-origine-criminelle: {tr: "The fire was allegedly started deliberately.", alt: ["The fire is believed to be arson."]}
+fr.s.les-pompiers-ont-maitrise-l-incendie: {tr: "The firefighters brought the fire under control."}
+fr.s.le-presume-coupable-a-ete-arrete: {tr: "The alleged culprit has been arrested."}
+fr.s.l-accuse-aurait-quitte-le-pays: {tr: "The accused has reportedly left the country."}
+fr.s.il-se-sent-coupable: {tr: "He feels guilty."}
+fr.s.le-gouvernement-a-dementi-l-information: {tr: "The government denied the report."}
+fr.s.mefie-toi-c-est-surement-une-infox: {tr: "Be careful, it's probably fake news."}
+fr.s.la-desinformation-circule-tres-vite: {tr: "Disinformation spreads very fast."}
+fr.s.beaucoup-de-medias-ont-relaye-la-rumeur: {tr: "Many media outlets passed on the rumour."}
+fr.s.la-video-est-devenue-virale-en-une-nuit: {tr: "The video went viral overnight."}
+fr.s.le-fait-est-que-personne-ne-sait: {tr: "The fact is that nobody knows."}
+fr.s.cet-article-est-partial: {tr: "This article is biased."}
+fr.s.le-journaliste-a-un-parti-pris-evident: {tr: "The journalist has an obvious bias."}
+fr.s.il-essaie-de-rester-neutre: {tr: "He tries to stay neutral."}
+fr.s.ce-reportage-est-assez-objectif: {tr: "This report is fairly objective."}
+fr.s.le-gros-titre-est-trompeur: {tr: "The headline is misleading."}
+fr.s.l-editorial-defend-une-position-claire: {tr: "The editorial defends a clear position."}
+fr.s.les-algorithmes-nous-enferment-dans-une-bulle: {tr: "Algorithms shut us in a bubble."}
+fr.s.l-algorithme-choisit-ce-que-tu-vois: {tr: "The algorithm chooses what you see."}
+fr.s.il-faut-sortir-de-sa-bulle: {tr: "You have to get out of your bubble."}
+fr.s.certains-parlent-de-censure: {tr: "Some people talk of censorship."}
+fr.s.la-liberte-d-expression-a-des-limites: {tr: "Freedom of speech has limits."}
+fr.s.on-peut-facilement-manipuler-une-image: {tr: "You can easily manipulate an image."}
+fr.g.journalistic-conditional:
+  title: "The conditional in the news"
+  summary: "Le ministre aurait démissionné. L'incendie serait d'origine criminelle."
+  body: |
+    The conditional = the journalist does **not** confirm the fact.
+
+    | Sure | Not confirmed |
+    |---|---|
+    | *Le ministre **a démissionné**.* | *Le ministre **aurait démissionné**.* (reportedly) |
+    | *L'incendie **est** criminel.* | *L'incendie **serait** criminel.* (allegedly) |
+
+    **présumé(e)** = alleged: *le présumé coupable*.
+fr.v.demissionner: {gloss: ["to resign"]}
+fr.v.l-incendie: {gloss: ["the fire"]}
+fr.v.criminel: {gloss: ["criminal"]}
+fr.v.presume: {gloss: ["alleged", "presumed"]}
+fr.v.coupable: {gloss: ["guilty"]}
+fr.v.l-accuse: {gloss: ["the accused", "the defendant"]}
+fr.g.fake-news:
+  title: "Fake news and denials"
+  summary: "Le gouvernement a démenti l'information. C'est une infox."
+  body: |
+    - **une infox / une fausse nouvelle** — a piece of fake news
+    - **la désinformation** — disinformation
+    - **démentir** — to deny · **un démenti** — a denial
+    - **vérifier les faits** — to fact-check
+    - **relayer** une information — to pass on, to share
+fr.v.dementir: {gloss: ["to deny (officially)"]}
+fr.v.l-infox: {gloss: ["the fake news"]}
+fr.v.la-desinformation: {gloss: ["disinformation"]}
+fr.v.relayer: {gloss: ["to pass on", "to share", "to relay"]}
+fr.v.viral: {gloss: ["viral"]}
+fr.v.le-fait: {gloss: ["the fact"]}
+fr.g.bias:
+  title: "Bias and objectivity"
+  summary: "Cet article est partial. Le journaliste a un parti pris évident."
+  body: |
+    | Biased | Fair |
+    |---|---|
+    | **partial(e)** | **impartial(e)** / **neutre** |
+    | **un parti pris** | **objectif / objective** |
+
+    **le gros titre** — the headline · **l'éditorial** (m) — the editorial
+fr.v.partial: {gloss: ["biased"], note: "not 'partial' (= partiel)"}
+fr.v.le-parti-pris: {gloss: ["the bias", "the prejudice"]}
+fr.v.neutre: {gloss: ["neutral"]}
+fr.v.objectif: {gloss: ["objective"]}
+fr.v.le-gros-titre: {gloss: ["the headline"]}
+fr.v.l-editorial: {gloss: ["the editorial"]}
+fr.g.social-media:
+  title: "Social media"
+  summary: "Les algorithmes nous enferment dans une bulle. La liberté d'expression a des limites."
+  body: |
+    - **les réseaux sociaux** — social media
+    - **l'algorithme** (m) — the algorithm
+    - **la bulle de filtres** — the filter bubble
+    - **la censure** — censorship · **censurer** — to censor
+    - **la liberté d'expression** — freedom of speech
+    - **manipuler** — to manipulate
+fr.v.l-algorithme: {gloss: ["the algorithm"]}
+fr.v.la-bulle: {gloss: ["the bubble"]}
+fr.v.enfermer: {gloss: ["to lock up", "to shut in"]}
+fr.v.la-censure: {gloss: ["censorship"]}
+fr.v.la-liberte-d-expression: {gloss: ["freedom of speech"]}
+fr.v.manipuler: {gloss: ["to manipulate"]}

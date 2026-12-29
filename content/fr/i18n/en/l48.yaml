@@ -1,0 +1,138 @@
+# English overlay for level 48. Drafted by AI: not yet reviewed.
+fr.l48:
+  title: "Science and discovery"
+  description: "Talk about research, test a hypothesis and explain results in clear French."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe how a study was carried out"}
+    - {id: g2, review: draft_ai, text: "Make a hypothesis with à supposer que and pour peu que"}
+    - {id: g3, review: draft_ai, text: "Explain what results show and how reliable they are"}
+fr.l48.u1:
+  title: "The study"
+  description: "How research is carried out."
+  tip: "Une étude montre que… = a study shows that… Le laboratoire = the lab (le labo)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe a study"}
+    - {id: g2, review: draft_ai, text: "Say what was measured"}
+fr.l48.u1.k1: {title: "A study shows"}
+fr.l48.u1.k2: {title: "On average"}
+fr.l48.u1.k3: {title: "Listen: what did the study find?"}
+fr.l48.u1.k4: {title: "Checkpoint"}
+fr.l48.u2:
+  title: "Supposing that…"
+  description: "Making a hypothesis with the subjunctive."
+  tip: "À supposer que + subjunctive = supposing that. Pour peu que + subjunctive = if only, as long as."
+  goals:
+    - {id: g1, review: draft_ai, text: "Make a hypothesis"}
+    - {id: g2, review: draft_ai, text: "Say what small condition is enough"}
+fr.l48.u2.k1: {title: "Supposing the theory is right"}
+fr.l48.u2.k2: {title: "As long as"}
+fr.l48.u2.k3: {title: "Make a hypothesis"}
+fr.l48.u2.k4: {title: "Checkpoint"}
+fr.l48.u3:
+  title: "It turns out that…"
+  description: "Presenting results."
+  tip: "Il s'avère que = it turns out that. Confirmer / infirmer = to confirm / to disprove."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what turned out to be true"}
+    - {id: g2, review: draft_ai, text: "Say whether results confirm a theory"}
+fr.l48.u3.k1: {title: "It turns out"}
+fr.l48.u3.k2: {title: "Confirmed or disproved"}
+fr.l48.u3.k3: {title: "Review"}
+fr.l48.u3.k4: {title: "Checkpoint"}
+fr.l48.u4:
+  title: "A breakthrough"
+  description: "Discoveries and progress."
+  tip: "Une percée = a breakthrough. Faire une découverte = to make a discovery."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about a discovery"}
+    - {id: g2, review: draft_ai, text: "Discuss scientific progress"}
+fr.l48.u4.k1: {title: "By chance"}
+fr.l48.u4.k2: {title: "The brain"}
+fr.l48.u4.k3: {title: "Present a discovery"}
+fr.l48.u4.k4: {title: "Checkpoint"}
+
+fr.s.une-etude-menee-sur-mille-personnes-montre-que-le-sommeil-est-essentiel: {tr: "A study carried out on a thousand people shows that sleep is essential."}
+fr.s.l-echantillon-est-trop-petit: {tr: "The sample is too small."}
+fr.s.qui-a-mene-cette-etude: {tr: "Who carried out this study?"}
+fr.s.on-a-mesure-la-temperature-chaque-heure: {tr: "We measured the temperature every hour."}
+fr.s.en-moyenne-on-dort-sept-heures-par-nuit: {tr: "On average, people sleep seven hours a night."}
+fr.s.elle-travaille-dans-un-laboratoire-a-lyon: {tr: "She works in a laboratory in Lyon."}
+fr.s.a-supposer-que-la-theorie-soit-juste-tout-s-explique: {tr: "Supposing the theory is right, everything makes sense."}
+fr.s.en-admettant-que-tu-aies-raison-que-fait-on: {tr: "Assuming you're right, what do we do?"}
+fr.s.cette-theorie-reste-a-prouver: {tr: "This theory has yet to be proved."}
+fr.s.pour-peu-que-le-temps-le-permette-on-observera-l-eclipse: {tr: "As long as the weather allows, we'll watch the eclipse."}
+fr.s.cette-source-est-elle-fiable: {tr: "Is this source reliable?"}
+fr.s.la-marge-d-erreur-est-de-deux-pour-cent: {tr: "The margin of error is two percent."}
+fr.s.il-s-avere-que-l-hypothese-etait-fausse: {tr: "It turns out the hypothesis was wrong."}
+fr.s.la-methode-s-est-averee-efficace: {tr: "The method proved effective."}
+fr.s.ce-traitement-est-tres-efficace: {tr: "This treatment is very effective."}
+fr.s.les-nouvelles-donnees-infirment-cette-idee: {tr: "The new data disprove this idea."}
+fr.s.la-difference-n-est-pas-significative: {tr: "The difference is not significant."}
+fr.s.une-correlation-n-est-pas-une-cause: {tr: "A correlation is not a cause.", alt: ["Correlation is not causation."]}
+fr.s.cette-decouverte-a-ete-faite-par-hasard: {tr: "This discovery was made by chance."}
+fr.s.c-est-une-percee-majeure-contre-le-cancer: {tr: "It's a major breakthrough against cancer."}
+fr.s.il-y-a-un-probleme-majeur: {tr: "There is a major problem."}
+fr.s.le-cerveau-consomme-beaucoup-d-energie: {tr: "The brain uses a lot of energy."}
+fr.s.chaque-cellule-contient-de-l-adn: {tr: "Every cell contains DNA."}
+fr.s.c-est-une-technique-revolutionnaire: {tr: "It's a revolutionary technique."}
+fr.g.describing-research:
+  title: "Describing research"
+  summary: "Une étude menée sur mille personnes montre que…"
+  body: |
+    - **une étude menée sur** + number — a study carried out on…
+    - **l'échantillon** (m) — the sample
+    - **mesurer** — to measure · **la mesure** — the measurement
+    - **démontrer que** — to demonstrate that
+    - **en moyenne** — on average
+fr.v.l-etude: {gloss: ["the study"]}
+fr.v.mener: {gloss: ["to carry out", "to lead"]}
+fr.v.l-echantillon: {gloss: ["the sample"]}
+fr.v.mesurer: {gloss: ["to measure"]}
+fr.v.en-moyenne: {gloss: ["on average"]}
+fr.v.le-laboratoire: {gloss: ["the laboratory"]}
+fr.g.hypothesis-subjunctive:
+  title: "À supposer que, pour peu que"
+  summary: "À supposer que la théorie soit juste, tout s'explique."
+  body: |
+    | + subjunctive | Meaning |
+    |---|---|
+    | **à supposer que** | supposing that |
+    | **en admettant que** | assuming that |
+    | **pour peu que** | if only, as long as (a little is enough) |
+
+    *Pour peu qu'on **fasse** attention, ça marche.* = As long as you're a bit careful, it works.
+fr.v.a-supposer-que: {gloss: ["supposing that"]}
+fr.v.la-theorie: {gloss: ["the theory"]}
+fr.v.en-admettant-que: {gloss: ["assuming that"]}
+fr.v.pour-peu-que: {gloss: ["as long as", "if only"]}
+fr.v.fiable: {gloss: ["reliable"]}
+fr.v.la-marge-d-erreur: {gloss: ["the margin of error"]}
+fr.g.presenting-results:
+  title: "Presenting results"
+  summary: "Il s'avère que l'hypothèse était fausse. Les résultats confirment la théorie."
+  body: |
+    - **il s'avère que** + indicative — it turns out that
+    - **s'avérer** + adjective — to prove (to be): *La méthode s'est avérée efficace.*
+    - **confirmer** ≠ **infirmer** — to confirm ≠ to disprove
+    - **significatif** — significant · **la corrélation** — the correlation
+fr.v.il-s-avere-que: {gloss: ["it turns out that"]}
+fr.v.s-averer: {gloss: ["to prove (to be)", "to turn out"]}
+fr.v.efficace: {gloss: ["effective", "efficient"]}
+fr.v.infirmer: {gloss: ["to disprove", "to invalidate"]}
+fr.v.significatif: {gloss: ["significant"]}
+fr.v.la-correlation: {gloss: ["the correlation"]}
+fr.g.discoveries:
+  title: "Discoveries"
+  summary: "C'est une percée majeure. Cette découverte a été faite par hasard."
+  body: |
+    - **faire une découverte** — to make a discovery
+    - **une percée** — a breakthrough
+    - **par hasard** — by chance
+    - **révolutionnaire** — revolutionary · **majeur(e)** — major
+    - **le cerveau** — the brain · **le gène** — the gene · **la cellule** — the cell
+fr.v.la-decouverte: {gloss: ["the discovery"]}
+fr.v.la-percee: {gloss: ["the breakthrough"]}
+fr.v.majeur: {gloss: ["major"]}
+fr.v.le-cerveau: {gloss: ["the brain"]}
+fr.v.la-cellule: {gloss: ["the cell"]}
+fr.v.revolutionnaire: {gloss: ["revolutionary"]}

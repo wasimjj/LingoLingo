@@ -1,0 +1,40 @@
+# Level 48: Science and discovery. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.menee", text: "menée", ipa: "mə.ne", of: "mener", review: "draft_ai"}
+- {id: "fr.w.mille", text: "mille", ipa: "mil", review: "draft_ai"}
+- {id: "fr.w.montre", text: "montre", ipa: "mɔ̃tʁ", of: "montrer", review: "draft_ai"}
+- {id: "fr.w.sommeil", text: "sommeil", ipa: "sɔ.mɛj", review: "draft_ai"}
+- {id: "fr.w.essentiel", text: "essentiel", ipa: "e.sɑ̃.sjɛl", review: "draft_ai"}
+- {id: "fr.w.mene", text: "mené", ipa: "mə.ne", of: "mener", review: "draft_ai"}
+- {id: "fr.w.mesure-2", text: "mesuré", ipa: "mə.zy.ʁe", of: "mesurer", review: "draft_ai"}
+- {id: "fr.w.temperature", text: "température", ipa: "tɑ̃.pe.ʁa.tyʁ", review: "draft_ai"}
+- {id: "fr.w.moyenne", text: "moyenne", ipa: "mwa.jɛn", review: "draft_ai"}
+- {id: "fr.w.dort", text: "dort", ipa: "dɔʁ", of: "dormir", review: "draft_ai"}
+- {id: "fr.w.supposer", text: "supposer", ipa: "sy.po.ze", review: "draft_ai"}
+- {id: "fr.w.s-explique", text: "s'explique", ipa: "sɛks.plik", of: "s'expliquer", review: "draft_ai"}
+- {id: "fr.w.admettant", text: "admettant", ipa: "ad.mɛ.tɑ̃", of: "admettre", review: "draft_ai"}
+- {id: "fr.w.fait-on", text: "fait-on", ipa: "fɛ.tɔ̃", of: "faire", review: "draft_ai"}
+- {id: "fr.w.permette", text: "permette", ipa: "pɛʁ.mɛt", of: "permettre", review: "draft_ai"}
+- {id: "fr.w.observera", text: "observera", ipa: "ɔp.sɛʁ.və.ʁa", of: "observer", review: "draft_ai"}
+- {id: "fr.w.l-eclipse", text: "l'éclipse", ipa: "le.klips", of: "la + éclipse", review: "draft_ai"}
+- {id: "fr.w.fiables", text: "fiables", ipa: "fjabl", of: "fiable", review: "draft_ai"}
+- {id: "fr.w.marge", text: "marge", ipa: "maʁʒ", review: "draft_ai"}
+- {id: "fr.w.d-erreur", text: "d'erreur", ipa: "dɛ.ʁœʁ", of: "de + erreur", review: "draft_ai"}
+- {id: "fr.w.cent", text: "cent", ipa: "sɑ̃", review: "draft_ai"}
+- {id: "fr.w.s-avere", text: "s'avère", ipa: "sa.vɛʁ", of: "s'avérer", review: "draft_ai"}
+- {id: "fr.w.avere", text: "avère", ipa: "a.vɛʁ", of: "s'avérer", review: "draft_ai"}
+- {id: "fr.w.averee", text: "avérée", ipa: "a.ve.ʁe", of: "s'avérer", review: "draft_ai"}
+- {id: "fr.w.fausse", text: "fausse", ipa: "fos", of: "faux", review: "draft_ai"}
+- {id: "fr.w.infirment", text: "infirment", ipa: "ɛ̃.fiʁm", of: "infirmer", review: "draft_ai"}
+- {id: "fr.w.difference", text: "différence", ipa: "di.fe.ʁɑ̃s", review: "draft_ai"}
+- {id: "fr.w.significative", text: "significative", ipa: "si.ɲi.fi.ka.tiv", of: "significatif", review: "draft_ai"}
+- {id: "fr.w.faite", text: "faite", ipa: "fɛt", of: "faire", review: "draft_ai"}
+- {id: "fr.w.hasard", text: "hasard", ipa: "a.zaʁ", review: "draft_ai"}
+- {id: "fr.w.cancer", text: "cancer", ipa: "kɑ̃.sɛʁ", review: "draft_ai"}
+- {id: "fr.w.consomme", text: "consomme", ipa: "kɔ̃.sɔm", of: "consommer", review: "draft_ai"}
+- {id: "fr.w.d-energie", text: "d'énergie", ipa: "de.nɛʁ.ʒi", of: "de + énergie", review: "draft_ai"}
+- {id: "fr.w.contient", text: "contient", ipa: "kɔ̃.tjɛ̃", of: "contenir", review: "draft_ai"}
+- {id: "fr.w.adn", text: "ADN", ipa: "a.de.ɛn", review: "draft_ai"}
+- {id: "fr.w.l-adn", text: "l'ADN", ipa: "la.de.ɛn", of: "le + ADN", review: "draft_ai"}
+- {id: "fr.w.l-hypothese", text: "l'hypothèse", ipa: "li.pɔ.tɛz", of: "la + hypothèse", review: "draft_ai"}
+- {id: "fr.w.source", text: "source", ipa: "suʁs", review: "draft_ai"}
+- {id: "fr.w.est-elle", text: "est-elle", ipa: "ɛ.tɛl", of: "être", review: "draft_ai"}

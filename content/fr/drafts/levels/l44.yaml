@@ -1,0 +1,176 @@
+# Level 44 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 44
+cefr: C1.1
+stage: 5
+title: Fears and precautions
+description: Talk about what you fear, take precautions and warn people about traps.
+goals:
+  - Say what you do for fear that something happens, with de peur que + ne
+  - Use à moins que, avant que and sans que correctly
+  - Warn someone about a scam and reassure them
+units:
+  - title: For fear that…
+    description: De peur que / de crainte que + subjunctive, often with a "ne" that is not negative.
+    tip: 'De peur qu''il ne pleuve = for fear that it might rain. This "ne" is formal and NOT negative.'
+    goals: [Say what you do for fear of something, Recognise the "ne" that is not negative]
+    grammar:
+      id: fr.g.ne-expletif-fear
+      title: "De peur que + ne (not negative)"
+      summary: Je prends un parapluie de peur qu'il ne pleuve.
+      body: |
+        - **de peur que / de crainte que** + subjunctive — for fear that
+        - In careful French a **ne** comes before the verb. It is **not negative** (*ne explétif*).
+        - *Je prends un parapluie **de peur qu'il ne pleuve**.* = …for fear that it might rain.
+        - Same subject → **de peur de** + infinitive: *Il se tait **de peur de** dire une bêtise.*
+        - **craindre que** (+ ne) + subjunctive: *Je crains qu'il ne soit trop tard.*
+    lessons:
+      - title: For fear that it rains
+        vocab:
+          - [de peur que, conjunction, də.pœʁ.kə, de-peur-que, "😟", [for fear that], duh PUHR kuh]
+          - [de crainte que, conjunction, də.kʁɛ̃t.kə, de-crainte-que, "😰", [for fear that (formal)], duh KRANT kuh, {ex: crainte}]
+          - [bondé, adjective, bɔ̃.de, bon-dé, "🚇", [packed, crammed], bohn-DAY, {fem: bondée, fem_ipa: bɔ̃.de}]
+        sentences:
+          - ["Je pars tôt de peur que le train ne soit bondé.", "I'm leaving early for fear that the train will be packed.", ["I'm leaving early in case the train is packed."]]
+          - ["Il parle bas de crainte qu'on ne l'entende.", "He speaks quietly for fear that someone might hear him.", []]
+          - ["Le métro était bondé ce matin.", "The metro was packed this morning.", ["The underground was crammed this morning."]]
+      - title: I'm afraid it's too late
+        vocab:
+          - [craindre, verb, kʁɛ̃dʁ, craindre, "😨", [to fear, to be afraid of], KRANDR, {ex: crains}]
+          - [se taire, verb, sə.tɛʁ, se-taire, "🤐", [to keep quiet], suh TAIR, {ex: tait}]
+          - [la bêtise, noun, la.be.tiz, la-bê-tise, "🙈", [the silly thing, the stupid mistake], la bay-TEEZ, {g: f}]
+        sentences:
+          - ["Je crains qu'il ne soit trop tard.", "I'm afraid it's too late.", []]
+          - ["Il se tait de peur de dire une bêtise.", "He keeps quiet for fear of saying something silly.", []]
+          - ["Ne fais pas de bêtise !", "Don't do anything silly!", []]
+    third: "Listen: what are they afraid of?"
+  - title: Unless…
+    description: Conjunctions that always take the subjunctive.
+    tip: 'À moins que (ne) = unless. Avant que (ne) = before. Sans que = without. All + subjunctive.'
+    goals: [Say unless and before with a clause, Say something happens without someone knowing]
+    grammar:
+      id: fr.g.unless-before-without
+      title: "À moins que, avant que, sans que"
+      summary: On part à huit heures, à moins qu'il ne neige. Pars avant qu'il ne soit trop tard.
+      body: |
+        | + subjunctive | Same subject → infinitive |
+        |---|---|
+        | **à moins que** (ne) — unless | **à moins de** |
+        | **avant que** (ne) — before | **avant de** |
+        | **sans que** — without | **sans** |
+
+        *Il est parti **sans que** je le **sache**.* (no *ne* after *sans que*)
+    lessons:
+      - title: Unless it snows
+        vocab:
+          - [à moins que, conjunction, a.mwɛ̃.kə, à-moins-que, "🚧", [unless], a mwan KUH]
+          - [avant que, conjunction, a.vɑ̃.kə, a-vant-que, "⏮️", [before], a-vahn KUH]
+          - [neiger, verb, ne.ʒe, nei-ger, "🌨️", [to snow], neh-ZHAY, {ex: neige}]
+        sentences:
+          - ["On part à huit heures, à moins que le temps ne change.", "We leave at eight, unless the weather changes.", []]
+          - ["Pars avant qu'il ne soit trop tard.", "Leave before it's too late.", ["Go before it's too late."]]
+          - ["Il a neigé toute la nuit.", "It snowed all night.", []]
+      - title: Without anyone knowing
+        vocab:
+          - [sans que, conjunction, sɑ̃.kə, sans-que, "🫥", [without], sahn KUH]
+          - [s'en aller, verb, sɑ̃.na.le, s'en-na-ller, "🚶", [to leave, to go away], sahn-na-LAY, {ex: s'en va}]
+          - [discrètement, adverb, dis.kʁɛt.mɑ̃, dis-crè-te-ment, "🤫", [discreetly, quietly], dees-kret-MAHN]
+        sentences:
+          - ["Il est parti sans que je le sache.", "He left without my knowing.", ["He left without me knowing."]]
+          - ["Elle s'en va toujours discrètement.", "She always leaves discreetly.", []]
+          - ["Je vais m'en aller avant que tu ne te réveilles.", "I'll leave before you wake up.", []]
+    third: Before it's too late
+  - title: Watch out!
+    description: Warning someone about traps and scams.
+    tip: 'Méfie-toi = be careful, don''t trust it. Se faire avoir = to be had, to be fooled.'
+    goals: [Warn someone about a trap, Say you were fooled]
+    grammar:
+      id: fr.g.warnings
+      title: "Warnings"
+      summary: Méfie-toi de ce genre d'offre. Je me suis fait avoir.
+      body: |
+        - **Méfie-toi de** … — Be wary of…
+        - **Je te mets en garde contre** … — I'm warning you about…
+        - **C'est un piège.** — It's a trap.
+        - **C'est une arnaque.** — It's a scam.
+        - **Je me suis fait avoir.** — I got fooled / I was had.
+        - **Fais gaffe !** (familiar) — Watch out!
+    lessons:
+      - title: It's a scam
+        vocab:
+          - [se méfier de, verb, sə.me.fje.də, se-mé-fier-de, "🧐", [to be wary of, to distrust], suh may-FYAY duh, {ex: méfie-toi}]
+          - [l'arnaque, noun, laʁ.nak, l'ar-naque, "🎣", [the scam, the rip-off], lar-NAK, {g: f}]
+          - [le piège, noun, lə.pjɛʒ, le-piège, "🪤", [the trap], luh PYEZH, {g: m}]
+        sentences:
+          - ["Méfie-toi de ce genre d'offre.", "Be wary of that kind of offer.", []]
+          - ["C'est une arnaque, ne réponds pas.", "It's a scam, don't reply.", []]
+          - ["Je suis tombé dans le piège.", "I fell into the trap.", [], ["Je suis tombée dans le piège."]]
+      - title: I was fooled
+        vocab:
+          - [mettre en garde, verb, mɛtʁ.ɑ̃.ɡaʁd, mettre-en-garde, "📣", [to warn], metr ahn GARD, {ex: mets en garde}]
+          - [se faire avoir, verb, sə.fɛʁ.a.vwaʁ, se-faire-a-voir, "🤡", [to be fooled, to be had], suh fair a-VWAR, {ex: fait avoir}]
+          - [faire gaffe, expression, fɛʁ.ɡaf, faire-gaffe, "👀", [to watch out (familiar)], fair GAF, {ex: fais gaffe}]
+        sentences:
+          - ["Je te mets en garde contre ce site.", "I'm warning you about this site.", []]
+          - ["Je me suis fait avoir comme un débutant.", "I got fooled like a beginner.", []]
+          - ["Fais gaffe, la route est glissante.", "Watch out, the road is slippery.", []]
+    third: Review
+  - title: Safe online
+    description: Protecting your accounts and reassuring others.
+    tip: 'Pirater = to hack. Rassurer = to reassure. Rassure-toi = don''t worry.'
+    goals: [Talk about online risks, Reassure someone]
+    grammar:
+      id: fr.g.reassuring
+      title: "Risks and reassurance"
+      summary: Mon compte a été piraté. Rassure-toi, tout est sous contrôle.
+      body: |
+        - **Mon compte a été piraté.** — My account has been hacked.
+        - **Reste vigilant(e).** — Stay alert.
+        - **Rassure-toi / Rassurez-vous**, … — Don't worry, …
+        - **Il n'y a pas de quoi s'inquiéter.** — There's nothing to worry about.
+        - **Tout est sous contrôle.** — Everything is under control.
+    lessons:
+      - title: My account was hacked
+        vocab:
+          - [pirater, verb, pi.ʁa.te, pi-ra-ter, "🏴‍☠️", [to hack], pee-ra-TAY, {ex: piraté}]
+          - [vigilant, adjective, vi.ʒi.lɑ̃, vi-gi-lant, "🦉", [alert, watchful], vee-zhee-LAHN, {fem: vigilante, fem_ipa: vi.ʒi.lɑ̃t}]
+          - [la fraude, noun, la.fʁod, la-fraude, "🕵️", [the fraud], la FROHD, {g: f}]
+        sentences:
+          - ["Mon compte a été piraté hier soir.", "My account was hacked last night.", []]
+          - ["Reste vigilant avec tes messages.", "Stay alert with your messages.", [], ["Reste vigilante avec tes messages."]]
+          - ["La banque a détecté une fraude.", "The bank detected a fraud.", []]
+      - title: Don't worry
+        vocab:
+          - [rassurer, verb, ʁa.sy.ʁe, ra-ssu-rer, "🤗", [to reassure], ra-sew-RAY, {ex: rassure-toi}]
+          - [la menace, noun, la.mə.nas, la-me-nace, "⚡", [the threat], la muh-NAS, {g: f}]
+          - [sous contrôle, expression, su.kɔ̃.tʁol, sous-con-trôle, "🎛️", [under control], soo kohn-TROHL, {ex: contrôle}]
+        sentences:
+          - ["Rassure-toi, tout est sous contrôle.", "Don't worry, everything is under control.", []]
+          - ["Cette menace est prise très au sérieux.", "This threat is taken very seriously.", []]
+          - ["Il n'y a pas de quoi s'inquiéter.", "There's nothing to worry about.", []]
+    third: Reassure a friend
+glossary:
+  - [crainte, kʁɛ̃t, "", [fear], "de crainte que = for fear that"]
+  - [bas, bɑ, "", [low, quietly]]
+  - ["l'entende", lɑ̃.tɑ̃d, le + entendre, [hears him (subjunctive)]]
+  - [crains, kʁɛ̃, craindre, [fear, am afraid]]
+  - [tait, tɛ, se taire, [keeps quiet]]
+  - [sache, saʃ, savoir, [knows (subjunctive)]]
+  - [réveilles, ʁe.vɛj, se réveiller, [wake up]]
+  - [méfie-toi, me.fi.twa, se méfier, [be wary]]
+  - [genre, ʒɑ̃ʁ, "", [kind, type]]
+  - [offre, ɔfʁ, "", [offer]]
+  - [garde, ɡaʁd, "", [guard], "mettre en garde = to warn"]
+  - [débutant, de.by.tɑ̃, "", [beginner]]
+  - [gaffe, ɡaf, "", [blunder], "faire gaffe = to watch out"]
+  - [glissante, ɡli.sɑ̃t, glissant, [slippery]]
+  - [piraté, pi.ʁa.te, pirater, [hacked]]
+  - [détecté, de.tɛk.te, détecter, [detected]]
+  - [rassure-toi, ʁa.syʁ.twa, rassurer, ["don't worry"]]
+  - [contrôle, kɔ̃.tʁol, "", [control]]
+  - [prise, pʁiz, prendre, [taken]]
+  - [sérieux, se.ʁjø, "", [serious], "au sérieux = seriously"]
+  - [inquiéter, ɛ̃.kje.te, "", [to worry]]
+  - ["s'inquiéter", sɛ̃.kje.te, "", [to worry]]
+  - [tombée, tɔ̃.be, tomber, [fallen]]
+  - ["d'offre", dɔfʁ, de + offre, [of offer]]
+  - ["s'en", sɑ̃, se + en, [away], "s'en aller = to leave"]

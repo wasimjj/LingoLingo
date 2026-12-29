@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Arabic interface strings. Drafted by AI, not yet reviewed by a native speaker. Generated: keep names and placeholders as in values/strings.xml. -->
-    <string name="app_name">MultiLingo</string>
+    <string name="app_name">Speako</string>
     <plurals name="a11y_stars">
         <item quantity="zero">%1$d من %2$d نجوم</item>
         <item quantity="one">%1$d من %2$d نجمة</item>
@@ -81,7 +81,7 @@
     <string name="net_unexpected_response">ردّ غير متوقع من الخادم</string>
     <string name="net_not_configured">الميزات عبر الإنترنت غير مُعدّة في هذا الإصدار.</string>
     <string name="net_timeout">تأخّر الخادم كثيرًا في الرد.</string>
-    <string name="net_unreachable">تعذّر الوصول إلى خادم MultiLingo.</string>
+    <string name="net_unreachable">تعذّر الوصول إلى خادم Speako.</string>
     <string name="net_rate_limited">محاولات كثيرة جدًا. حاول بعد دقيقة.</string>
     <string name="net_server_error">حدثت مشكلة في الخادم. حاول لاحقًا.</string>
     <string name="net_request_failed">فشل الطلب (%1$d).</string>
@@ -256,7 +256,6 @@
     <string name="level_test">اختبار المستوى</string>
     <string name="level_test_passed">نجحت. يمكنك إعادته متى شئت للتدرّب.</string>
     <string name="level_test_available">تحتاج %1$d%% للنجاح. يجمع كل ما في هذا المستوى.</string>
-    <string name="level_test_locked">أنهِ كل دروس هذا المستوى لتأخذ الاختبار.</string>
     <string name="level_test_retake">أعِد الاختبار</string>
     <string name="level_conversations">محادثات من الحياة الواقعية</string>
     <string name="level_vocab">مفردات هذا المستوى</string>
@@ -380,9 +379,9 @@
     <string name="speak_dialog_failed_title">لم يتمكن الهاتف من الاستماع</string>
     <string name="speak_dialog_failed_body">لم تُرجع خدمة الكلام في هاتفك أي كلمات. ربما %1$s غير مثبّتة لها: ابحث في إعدادات أندرويد تحت اللغات أو الكلام أو الإدخال الصوتي. لم يُحتسب أي خطأ.</string>
     <string name="speak_mic_title">التحدث يحتاج إلى الميكروفون</string>
-    <string name="speak_mic_body">يستمع MultiLingo فقط أثناء نطقك للإجابة. يبقى صوتك على هذا الهاتف ولا يُرفع أبدًا.</string>
+    <string name="speak_mic_body">يستمع Speako فقط أثناء نطقك للإجابة. يبقى صوتك على هذا الهاتف ولا يُرفع أبدًا.</string>
     <string name="speak_mic_allow">السماح بالميكروفون</string>
-    <string name="speak_mic_off_title">الميكروفون مغلق لـ MultiLingo</string>
+    <string name="speak_mic_off_title">الميكروفون مغلق لـ Speako</string>
     <string name="speak_mic_off_body">لتنطق إجاباتك، افتح الإعدادات ثم الأذونات ثم الميكروفون، واختر “السماح أثناء استخدام التطبيق فقط”. أو اضغط “لا يمكنني التحدث الآن” للتخطي دون خطأ.</string>
     <string name="speak_open_settings">فتح الإعدادات</string>
     <string name="speak_get_ready">استعد…</string>
@@ -636,7 +635,7 @@
     <string name="scenario_scripted">مكتوبة مسبقًا (دون إنترنت)</string>
     <string name="scenario_ai">شخصية بالذكاء الاصطناعي</string>
     <string name="scenario_ai_body">يؤدي الذكاء الاصطناعي دور الشخصية ويمكنه الرد على أي شيء تقوله. قد يخطئ الذكاء الاصطناعي؛ تُقيَّم أهدافك وفق إجابات مُراجَعة. يحتاج إلى تسجيل الدخول والخادم.</string>
-    <string name="scenario_scripted_body">محادثة مكتوبة بعدة مسارات ممكنة. اكتب إجاباتك أو اضغط عليها؛ تعمل دون إنترنت.</string>
+    <string name="scenario_scripted_body">محادثة مكتوبة بعدة مسارات ممكنة. قل إجاباتك أو اكتبها أو اضغط عليها؛ تعمل دون إنترنت.</string>
     <string name="scenario_start">ابدأ المحادثة</string>
     <string name="scenario_hide_translation">إخفاء الترجمة</string>
     <string name="scenario_translate">ترجمة</string>
@@ -656,7 +655,7 @@
     <string name="tutor_mode_immersion">انغماس</string>
     <string name="tutor_mode_interview">مقابلة</string>
     <string name="tutor_sign_in_title">سجّل الدخول للدردشة مع المعلّم</string>
-    <string name="tutor_sign_in_body">يعمل المعلّم على خادم MultiLingo، لذا يحتاج إلى حساب مجاني. دروسك تعمل من دونه.</string>
+    <string name="tutor_sign_in_body">يعمل المعلّم على خادم Speako، لذا يحتاج إلى حساب مجاني. دروسك تعمل من دونه.</string>
     <string name="tutor_account_settings">إعدادات الحساب</string>
     <string name="tutor_ask_anything">اسأل أي شيء</string>
     <string name="tutor_intro">المعلّم ذكاء اصطناعي. يعرف درسك الحالي والكلمات التي تخطئ فيها غالبًا.</string>
@@ -698,7 +697,7 @@
         <item quantity="other">%1$s، %2$d/%3$d مستوى</item>
     </plurals>
     <string name="progress_cefr_unavailable">تغطية CEFR غير متاحة لهذه الدورة.</string>
-    <string name="progress_cefr_note">ترتبط المستويات بدرجات CEFR كما هو موضح في كل مستوى؛ MultiLingo ليس اختبار CEFR رسميًا.</string>
+    <string name="progress_cefr_note">ترتبط المستويات بدرجات CEFR كما هو موضح في كل مستوى؛ Speako ليس اختبار CEFR رسميًا.</string>
     <string name="progress_achievements">الإنجازات، %1$d/%2$d</string>
     <string name="profile_title">الملف الشخصي</string>
     <string name="profile_you">أنت</string>
@@ -775,6 +774,8 @@
     <string name="account_ai_offline_reason">متصل بالخادم، المعلّم الذكي غير متاح: %1$s</string>
     <string name="account_pitch">أنشئ حسابًا مجانيًا لحفظ تقدّمك واستخدامه على أجهزة أخرى. إنه اختياري.</string>
     <string name="account_sign_in">تسجيل الدخول</string>
+    <string name="account_google">المتابعة باستخدام Google</string>
+    <string name="account_google_failed">تعذّر تسجيل الدخول باستخدام Google. حاول مرة أخرى.</string>
     <string name="account_create">إنشاء حساب</string>
     <string name="account_create_confirm">إنشاء</string>
     <string name="account_signed_in_as">مسجّل الدخول باسم %1$s</string>
@@ -784,12 +785,18 @@
     <string name="account_sync_now">زامن الآن</string>
     <string name="account_sign_out">تسجيل الخروج</string>
     <string name="account_signed_out">تم تسجيل الخروج. يبقى تقدّمك على هذا الجهاز.</string>
+    <string name="account_delete">حذف الحساب</string>
+    <string name="account_delete_title">هل تريد حذف حسابك؟</string>
+    <string name="account_delete_body">سيُحذف حسابك وكل ما يحفظه الخادم له نهائيًا: البريد الإلكتروني والملفات الشخصية والتقدم المتزامن ولوحة المتصدرين. يبقى تقدمك على هذا الهاتف.</string>
+    <string name="account_delete_confirm">حذف نهائي</string>
+    <string name="account_deleted">حُذف الحساب. يبقى تقدمك على هذا الجهاز.</string>
     <string name="account_synced">تمت مزامنة التقدّم.</string>
     <string name="account_email">البريد الإلكتروني</string>
     <string name="account_password">كلمة المرور</string>
     <string name="account_password_hint">10 أحرف على الأقل</string>
     <string name="account_explanations_in">الشروح بـ</string>
     <string name="onb_pitch">تعلّم اللغة التي يتحدثها الناس فعلًا: دروس قصيرة، ومحادثات من الحياة الواقعية، ومعلّم ذكي صبور.</string>
+    <string name="onb_pitch_offline">تعلّم اللغة التي يتحدثها الناس فعلًا من خلال دروس قصيرة ومحادثات من الحياة الواقعية.</string>
     <string name="onb_learn_title">ماذا تريد أن تتعلّم؟</string>
     <plurals name="onb_levels">
         <item quantity="zero">%1$s، %2$d مستويات</item>
@@ -863,8 +870,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">فُتح إنجاز!</string>
     <string name="unlock_item">فُتح عنصر جديد</string>
-    <string name="unlock_boost">فُتح مضاعف XP</string>
-    <string name="unlock_running">يعمل الآن</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="ach_new">جديد</string>
     <string name="board_title">ترتيب الأسبوع</string>
     <string name="board_loading">جارٍ تحميل لوحة الصدارة…</string>
@@ -908,4 +914,30 @@
     <string name="call_subtitles_hide">إخفاء الترجمة</string>
     <string name="call_subtitles_show">إظهار الترجمة</string>
     <string name="call_end">إنهاء المكالمة</string>
+    <string name="level_test_skip">يمكنك أيضًا أخذه الآن، دون الدروس، لتتقدّم.</string>
+    <string name="path_skip_ahead">تقدّم</string>
+    <string name="level_jump_title">هل تعرف هذا من قبل؟</string>
+    <string name="level_jump_body" tools:ignore="PluralsCandidate">انجح في اختبار المستوى %1$d لتبدأ من هنا. إن لم تنجح فلن يتغيّر شيء.</string>
+    <string name="jump_title">أداؤك رائع! 🎉</string>
+    <string name="jump_body" tools:ignore="PluralsCandidate">نظن أنك مستعد للمستوى %1$d: %2$s. هل تريد أن تجرّب؟ إن لم تنجح في الاختبار فلن يتغيّر شيء.</string>
+    <string name="jump_take" tools:ignore="PluralsCandidate">خذ اختبار المستوى %1$d</string>
+    <string name="jump_stay">ابقَ في مستواي</string>
+    <string name="talk_mic_off_body">لتجيب بصوتك، افتح الإعدادات، ثم الأذونات، ثم الميكروفون، واختر «السماح أثناء استخدام التطبيق فقط». ويمكنك أيضًا متابعة الكتابة.</string>
+    <string name="talks_for_you">محادثات لك</string>
+    <string name="why_title">لماذا تتعلّم؟</string>
+    <string name="why_body">سنقترح عليك محادثات تناسبك. يمكنك تغيير ذلك في أي وقت.</string>
+    <string name="why_travel">✈️ السفر</string>
+    <string name="why_living">🏡 العيش في الخارج</string>
+    <string name="why_work">💼 العمل</string>
+    <string name="why_people">❤️ العائلة والأصدقاء</string>
+    <string name="why_studies">🎓 الدراسة</string>
+    <string name="why_fun">🎈 للمتعة فقط</string>
+    <string name="usage_title">هل تساعد في تحسين Speako؟</string>
+    <string name="usage_body">هل يمكننا جمع إحصاءات عن سير الدروس؟ تشمل الوقت المستغرق والنتائج والدروس غير المكتملة والكلمات التي يتكرر الخطأ فيها ومعلومات أساسية مثل طراز الهاتف والبلد. لا نجمع أبدًا اسمك أو بريدك الإلكتروني أو صوتك أو ما تكتبه. تعالجها Google Analytics لصالحنا. وافق فقط إذا كان عمرك 16 عامًا أو أكثر. يمكنك تغيير ذلك في الإعدادات.</string>
+    <string name="usage_yes">نعم، شارك الإحصاءات</string>
+    <string name="usage_no">لا، لا تشارك</string>
+    <string name="usage_switch">مشاركة إحصاءات الاستخدام</string>
+    <string name="update_title">حدّث Speako للمتابعة</string>
+    <string name="update_body">يتوفر إصدار جديد. سيبقى تقدمك محفوظًا.</string>
+    <string name="update_action">التحديث الآن</string>
 </resources>

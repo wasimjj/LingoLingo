@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,7 +40,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.domain.LevelView
-import com.multilingo.app.domain.NodeState
 import com.multilingo.app.domain.StepStatus
 import com.multilingo.app.domain.Xp
 import com.multilingo.app.ui.AppViewModel
@@ -122,10 +122,12 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
     }
 
     val reveal = rememberListReveal()
+    var boostSheet by remember { mutableStateOf(false) }
+    if (boostSheet) BoostSheet(vm) { boostSheet = false }
     Box(Modifier.fillMaxSize()) {
-    LazyScreen(greeting, onBack = null, state = list, gap = Spacing.m, actions = { SparksChip(vm.sparks, onClick = { go(Routes.SPARKS) }) }, bottom = {
+    LazyScreen(greeting, onBack = null, state = list, gap = Spacing.m, actions = { Row(verticalAlignment = Alignment.CenterVertically) { BoostBadge(vm, onClick = { boostSheet = true }); SparksChip(vm.sparks, onClick = { go(Routes.SPARKS) }) } }, bottom = {
         if (position != null && next != null) {
-            val worth = (position.lesson?.let { vm.lessonXpAtLeast(it, position.levelNumber) } ?: Xp.LEVEL_TEST) * vm.boostState().multiplier
+            val worth = (position.lesson?.let { vm.lessonXpAtLeast(it, position.levelNumber) } ?: Xp.LEVEL_TEST) * vm.boostState(ticking(vm)).multiplier // ticks only this button, so it drops back when the boost ends
             SoftButton(stringResource(if (next.lessonTitle != null) R.string.home_start_lesson_xp else R.string.home_take_test_xp, worth), next.start, Modifier.fillMaxWidth())
         }
     }) {
@@ -142,8 +144,12 @@ fun HomeDashboard(vm: AppViewModel, go: (String) -> Unit, startSession: (Boolean
                 item(key = "unit-${u.unit.id}") {
                     Column(Modifier.riseIn("unit-${u.unit.id}", reveal).padding(start = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         UnitLine(u)
-                        u.unit.lessons.forEachIndexed { i, k -> LessonRow(vm, k, i + 1, l.number, current, startSession, pulse = pulse == k.id) }
+                        u.unit.lessons.forEachIndexed { i, k ->
+                            LessonRow(vm, k, i + 1, l.number, current, startSession, pulse = pulse == k.id)
+                            if (k.id == current) { JumpCard(vm, startSession); UsageCard(vm) } // beside the current lesson: Home opens there
+                        }
                         if (ui == l.units.lastIndex) LevelTestRow(vm, l, startSession)
+                        if (u.status == StepStatus.CURRENT || (current == null && l.status == StepStatus.CURRENT && ui == l.units.lastIndex)) TalksCard(vm, go)
                     }
                 }
                 if (ui == minOf(1, l.units.lastIndex)) episodeAt(l)?.let { ep -> item(key = "episode-${ep.id}") { Box(Modifier.padding(start = Spacing.xl)) { EpisodeCard(vm, ep, ui + 1, true) { go(Routes.news(it)) } } } }
@@ -184,13 +190,13 @@ private fun LevelHeader(l: LevelView, pulse: Boolean, onOpen: () -> Unit) {
 @Composable
 private fun LevelTestRow(vm: AppViewModel, l: LevelView, startSession: (Boolean) -> Unit) {
     val c = LocalSoft.current
-    val st = when { l.testPassed -> StepStatus.DONE; l.test == NodeState.AVAILABLE -> StepStatus.OPEN; else -> StepStatus.LOCKED }
+    val st = if (l.testPassed) StepStatus.DONE else StepStatus.OPEN
     SoftRow(Modifier.clip(RoundedCornerShape(SoftShape.small))
         .clickable(enabled = st == StepStatus.OPEN, role = Role.Button) { vm.startLevelTest(l.number, startSession) }
         .heightIn(min = 48.dp).padding(horizontal = Spacing.s, vertical = Spacing.xs), Spacing.s) {
         st.Marker(l.units.last().unit.lessons.size + 1, 0f, 30.dp)
-        Text(stringResource(R.string.home_level_test, l.number), Modifier.weight(1f), style = SoftType.strong, color = if (st == StepStatus.LOCKED) c.muted else c.text)
-        Text(st.word(), style = SoftType.label, color = when (st) { StepStatus.DONE -> c.done; StepStatus.OPEN -> c.accent; else -> c.muted })
+        Text(stringResource(R.string.home_level_test, l.number), Modifier.weight(1f), style = SoftType.strong, color = c.text)
+        Text(if (st == StepStatus.OPEN && l.lessonsLeft > 0) stringResource(R.string.path_skip_ahead) else st.word(), style = SoftType.label, color = if (st == StepStatus.DONE) c.done else c.accent)
     }
 }
 

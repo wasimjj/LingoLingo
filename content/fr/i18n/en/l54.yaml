@@ -1,0 +1,139 @@
+# English overlay for level 54. Drafted by AI: not yet reviewed.
+fr.l54:
+  title: "Money and the economy"
+  description: "Talk about the economy, debt, saving and investing, and set conditions with tant que and dès lors que."
+  goals:
+    - {id: g1, review: draft_ai, text: "Explain inflation, growth and purchasing power"}
+    - {id: g2, review: draft_ai, text: "Talk about loans, debt, saving and investing"}
+    - {id: g3, review: draft_ai, text: "Set a condition with tant que, dès lors que and du moment que"}
+fr.l54.u1:
+  title: "The economy"
+  description: "Inflation, growth and purchasing power."
+  tip: "Le pouvoir d'achat = purchasing power. La croissance = growth. Une récession = a recession."
+  goals:
+    - {id: g1, review: draft_ai, text: "Explain the state of the economy"}
+    - {id: g2, review: draft_ai, text: "Talk about prices and purchasing power"}
+fr.l54.u1.k1: {title: "Purchasing power"}
+fr.l54.u1.k2: {title: "Growth slows down"}
+fr.l54.u1.k3: {title: "Listen: how is the economy?"}
+fr.l54.u1.k4: {title: "Checkpoint"}
+fr.l54.u2:
+  title: "Debt and loans"
+  description: "Borrowing, debt and making ends meet."
+  tip: "S'endetter = to get into debt. Joindre les deux bouts = to make ends meet."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about a loan and debt"}
+    - {id: g2, review: draft_ai, text: "Say you are struggling to make ends meet"}
+fr.l54.u2.k1: {title: "The loan"}
+fr.l54.u2.k2: {title: "Making ends meet"}
+fr.l54.u2.k3: {title: "Talk about money worries"}
+fr.l54.u2.k4: {title: "Checkpoint"}
+fr.l54.u3:
+  title: "Saving and investing"
+  description: "Savings, investments and profit."
+  tip: "Épargner = to save (money). Placer son argent = to invest your money. Rentable = profitable."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about saving and investing"}
+    - {id: g2, review: draft_ai, text: "Say whether something is profitable"}
+fr.l54.u3.k1: {title: "Saving a little"}
+fr.l54.u3.k2: {title: "Profitable or not"}
+fr.l54.u3.k3: {title: "Review"}
+fr.l54.u3.k4: {title: "Checkpoint"}
+fr.l54.u4:
+  title: "As long as…"
+  description: "Conditions with tant que, dès lors que and du moment que."
+  tip: "Tant que = as long as (time). Du moment que = as long as (condition). Dès lors que = since, once."
+  goals:
+    - {id: g1, review: draft_ai, text: "Set a condition"}
+    - {id: g2, review: draft_ai, text: "Say how long something will last"}
+fr.l54.u4.k1: {title: "As long as rates stay low"}
+fr.l54.u4.k2: {title: "Once it's signed"}
+fr.l54.u4.k3: {title: "Set your conditions"}
+fr.l54.u4.k4: {title: "Checkpoint"}
+
+fr.s.l-inflation-ronge-le-pouvoir-d-achat: {tr: "Inflation is eating away at purchasing power."}
+fr.s.le-pouvoir-d-achat-des-menages-a-baisse: {tr: "Household purchasing power has fallen."}
+fr.s.l-inflation-a-atteint-cinq-pour-cent: {tr: "Inflation reached five percent."}
+fr.s.la-croissance-ralentit-depuis-un-an: {tr: "Growth has been slowing for a year."}
+fr.s.le-taux-de-chomage-est-en-baisse: {tr: "The unemployment rate is falling."}
+fr.s.les-taux-d-interet-ont-encore-augmente: {tr: "Interest rates have gone up again."}
+fr.s.on-a-fait-un-pret-sur-vingt-ans: {tr: "We took out a twenty-year loan."}
+fr.s.ils-se-sont-endettes-pour-acheter-la-maison: {tr: "They went into debt to buy the house."}
+fr.s.cette-dette-pese-sur-l-entreprise: {tr: "This debt weighs on the company."}
+fr.s.on-a-du-mal-a-joindre-les-deux-bouts: {tr: "We're struggling to make ends meet."}
+fr.s.je-suis-a-decouvert-depuis-le-dix: {tr: "I've been overdrawn since the tenth."}
+fr.s.je-suis-fauche-jusqu-a-la-fin-du-mois: {tr: "I'm broke until the end of the month."}
+fr.s.j-epargne-un-peu-chaque-mois: {tr: "I save a little every month."}
+fr.s.toute-mon-epargne-est-sur-ce-compte: {tr: "All my savings are in this account."}
+fr.s.elle-a-investi-dans-l-immobilier: {tr: "She invested in property."}
+fr.s.la-bourse-a-chute-hier: {tr: "The stock market fell yesterday."}
+fr.s.ce-placement-n-est-pas-tres-rentable: {tr: "This investment isn't very profitable."}
+fr.s.l-entreprise-a-subi-une-perte-importante: {tr: "The company suffered a significant loss."}
+fr.s.tant-que-les-taux-restent-bas-on-emprunte: {tr: "As long as rates stay low, people borrow."}
+fr.s.du-moment-que-tu-rembourses-ca-va: {tr: "As long as you pay it back, it's fine."}
+fr.s.les-prix-sont-tres-bas-en-ce-moment: {tr: "Prices are very low at the moment."}
+fr.s.des-lors-que-le-contrat-est-signe-il-faut-payer: {tr: "Once the contract is signed, you have to pay."}
+fr.s.l-impot-sur-le-revenu-augmente-l-an-prochain: {tr: "Income tax goes up next year."}
+fr.s.le-prix-comprend-la-taxe: {tr: "The price includes the tax."}
+fr.g.economy:
+  title: "The economy"
+  summary: "L'inflation ronge le pouvoir d'achat. La croissance ralentit."
+  body: |
+    - **l'inflation** (f) — inflation · **ronger** — to eat away at
+    - **le pouvoir d'achat** — purchasing power
+    - **la croissance** — growth · **ralentir** — to slow down
+    - **la récession** — recession
+    - **le taux** — the rate: *le taux de chômage*, *le taux d'intérêt*
+fr.v.l-inflation: {gloss: ["inflation"]}
+fr.v.le-pouvoir-d-achat: {gloss: ["purchasing power"]}
+fr.v.ronger: {gloss: ["to eat away at", "to gnaw"]}
+fr.v.la-croissance: {gloss: ["growth"]}
+fr.v.ralentir: {gloss: ["to slow down"]}
+fr.v.le-taux: {gloss: ["the rate"]}
+fr.g.debt:
+  title: "Loans and debt"
+  summary: "Ils se sont endettés pour acheter la maison. On a du mal à joindre les deux bouts."
+  body: |
+    - **le prêt** — the loan · **faire un prêt** — to take out a loan
+    - **la dette** — the debt · **s'endetter** — to get into debt
+    - **le découvert** — the overdraft: *être à découvert*
+    - **joindre les deux bouts** — to make ends meet
+    - **fauché(e)** (familiar) — broke
+fr.v.le-pret: {gloss: ["the loan"]}
+fr.v.la-dette: {gloss: ["the debt"]}
+fr.v.s-endetter: {gloss: ["to get into debt"]}
+fr.v.joindre-les-deux-bouts: {gloss: ["to make ends meet"]}
+fr.v.le-decouvert: {gloss: ["the overdraft"]}
+fr.v.fauche: {gloss: ["broke (familiar)"]}
+fr.g.saving-investing:
+  title: "Saving and investing"
+  summary: "J'épargne un peu chaque mois. Ce placement est rentable."
+  body: |
+    - **épargner** — to save · **l'épargne** (f) — savings
+    - **investir dans** — to invest in · **le placement** — the investment
+    - **la Bourse** — the stock exchange · **une action** — a share
+    - **rentable** — profitable · **le bénéfice** — the profit
+    - **la perte** — the loss
+fr.v.epargner: {gloss: ["to save (money)"]}
+fr.v.l-epargne: {gloss: ["savings"]}
+fr.v.investir: {gloss: ["to invest"]}
+fr.v.la-bourse: {gloss: ["the stock exchange"]}
+fr.v.rentable: {gloss: ["profitable"]}
+fr.v.la-perte: {gloss: ["the loss"]}
+fr.g.condition-conjunctions:
+  title: "Tant que, du moment que, dès lors que"
+  summary: "Tant que les taux restent bas, on emprunte. Du moment que tu rembourses, ça va."
+  body: |
+    All + indicative:
+
+    | | |
+    |---|---|
+    | **tant que** | as long as (while it lasts): *Tant que les taux restent bas…* |
+    | **du moment que** | as long as (on condition): *Du moment que tu rembourses, ça va.* |
+    | **dès lors que** | once, since (formal): *Dès lors que le contrat est signé…* |
+fr.v.tant-que: {gloss: ["as long as", "while"]}
+fr.v.du-moment-que: {gloss: ["as long as", "provided that"]}
+fr.v.bas: {gloss: ["low"]}
+fr.v.des-lors-que: {gloss: ["once", "since (formal)"]}
+fr.v.l-impot: {gloss: ["the tax"]}
+fr.v.la-taxe: {gloss: ["the tax", "the duty (on goods)"]}

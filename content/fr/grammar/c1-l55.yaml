@@ -1,0 +1,5 @@
+# Level 55: Technology and ethics. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.inversion-after-adverbs", cefr: "C1.1", examples: ["fr.s.peut-etre-faut-il-ralentir-un-peu", "fr.s.ainsi-peut-on-gagner-du-temps", "fr.s.l-automatisation-menace-certains-emplois"]}
+- {id: "fr.g.privacy", cefr: "C1.1", examples: ["fr.s.ma-vie-privee-ne-regarde-que-moi", "fr.s.c-est-un-choix-tres-personnel", "fr.s.cette-application-collecte-trop-d-informations"]}
+- {id: "fr.g.disconnecting", cefr: "C1.1", examples: ["fr.s.je-suis-accro-a-mon-telephone", "fr.s.l-addiction-aux-ecrans-touche-aussi-les-adultes", "fr.s.je-limite-le-temps-d-ecran-des-enfants"]}
+- {id: "fr.g.tech-ethics", cefr: "C1.1", examples: ["fr.s.l-ethique-doit-guider-la-recherche", "fr.s.il-faut-eviter-toute-derive", "fr.s.faut-il-reguler-l-intelligence-artificielle"]}

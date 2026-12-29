@@ -1,0 +1,25 @@
+# Level 57: Big questions. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.le-bonheur", text: "le bonheur", pos: "noun", gender: "m", ipa: "lə.bɔ.nœʁ", syllables: ["le", "bo", "nheur"], stress: 2, emoji: "😊", examples: ["fr.s.le-bonheur-ne-s-achete-pas"]}
+- {id: "fr.v.la-liberte", text: "la liberté", pos: "noun", gender: "f", ipa: "la.li.bɛʁ.te", syllables: ["la", "li", "ber", "té"], stress: 3, emoji: "🕊️", examples: ["fr.s.la-liberte-a-un-prix"]}
+- {id: "fr.v.s-acheter", text: "s'acheter", pos: "verb", ipa: "sa.ʃə.te", syllables: ["s'a", "che", "ter"], stress: 2, emoji: "🛍️", examples: ["fr.s.le-bonheur-ne-s-achete-pas"]}
+- {id: "fr.v.le-sens", text: "le sens", pos: "noun", gender: "m", ipa: "lə.sɑ̃s", syllables: ["le", "sens"], stress: 1, emoji: "🧭", examples: ["fr.s.qu-est-ce-qui-donne-un-sens-a-la-vie"]}
+- {id: "fr.v.exister", text: "exister", pos: "verb", ipa: "ɛɡ.zis.te", syllables: ["e", "xis", "ter"], stress: 2, emoji: "🌌", examples: ["fr.s.le-hasard-existe-t-il-vraiment"]}
+- {id: "fr.v.l-existence", text: "l'existence", pos: "noun", gender: "f", ipa: "lɛɡ.zis.tɑ̃s", syllables: ["l'e", "xis", "tence"], stress: 2, emoji: "🌱", examples: ["fr.s.elle-mene-une-existence-tranquille"]}
+- {id: "fr.v.si-que", text: "si… que", pos: "conjunction", ipa: "si.kə", syllables: ["si", "que"], stress: 1, emoji: "⚖️", examples: ["fr.s.si-riche-qu-il-soit-il-n-est-pas-heureux"]}
+- {id: "fr.v.puissant", text: "puissant", pos: "adjective", ipa: "pɥi.sɑ̃", syllables: ["pui", "ssant"], stress: 1, emoji: "💪", feminine: "puissante", feminine_ipa: "pɥi.sɑ̃t", examples: ["fr.s.aussi-puissant-soit-il-il-a-peur"]}
+- {id: "fr.v.comble", text: "comblé", pos: "adjective", ipa: "kɔ̃.ble", syllables: ["com", "blé"], stress: 1, emoji: "🥰", feminine: "comblée", feminine_ipa: "kɔ̃.ble", examples: ["fr.s.elle-se-sent-comblee"]}
+- {id: "fr.v.quelque-que", text: "quelque… que", pos: "conjunction", ipa: "kɛl.kə.kə", syllables: ["quel", "que", "que"], stress: 2, emoji: "🎚️", examples: ["fr.s.quelques-efforts-que-tu-fasses-ce-sera-difficile"]}
+- {id: "fr.v.l-effort", text: "l'effort", pos: "noun", gender: "m", ipa: "le.fɔʁ", syllables: ["l'e", "ffort"], stress: 1, emoji: "🏋️", examples: ["fr.s.cet-effort-n-a-pas-ete-vain"]}
+- {id: "fr.v.vain", text: "vain", pos: "adjective", ipa: "vɛ̃", syllables: ["vain"], stress: 0, emoji: "🫥", feminine: "vaine", feminine_ipa: "vɛn", examples: ["fr.s.cet-effort-n-a-pas-ete-vain"]}
+- {id: "fr.v.quoi-que", text: "quoi que", pos: "conjunction", ipa: "kwa.kə", syllables: ["quoi", "que"], stress: 1, emoji: "♾️", examples: ["fr.s.quoi-que-tu-fasses-je-te-soutiendrai"]}
+- {id: "fr.v.soutenir", text: "soutenir", pos: "verb", ipa: "su.tə.niʁ", syllables: ["sou", "te", "nir"], stress: 2, emoji: "🤝", examples: ["fr.s.quoi-que-tu-fasses-je-te-soutiendrai"]}
+- {id: "fr.v.qui-que", text: "qui que", pos: "conjunction", ipa: "ki.kə", syllables: ["qui", "que"], stress: 1, emoji: "👥", examples: ["fr.s.qui-que-vous-soyez-vous-etes-les-bienvenus"]}
+- {id: "fr.v.ou-que", text: "où que", pos: "conjunction", ipa: "u.kə", syllables: ["où", "que"], stress: 1, emoji: "🌍", examples: ["fr.s.ou-que-tu-ailles-ecris-moi"]}
+- {id: "fr.v.quel-que-soit", text: "quel que soit", pos: "expression", ipa: "kɛl.kə.swa", syllables: ["quel", "que", "soit"], stress: 2, emoji: "🎛️", examples: ["fr.s.quelle-que-soit-ta-decision-je-la-respecte"]}
+- {id: "fr.v.trancher", text: "trancher", pos: "verb", ipa: "tʁɑ̃.ʃe", syllables: ["tran", "cher"], stress: 1, emoji: "🔪", examples: ["fr.s.il-faut-trancher-maintenant"]}
+- {id: "fr.v.la-these", text: "la thèse", pos: "noun", gender: "f", ipa: "la.tɛz", syllables: ["la", "thèse"], stress: 1, emoji: "📜", examples: ["fr.s.cette-these-est-difficile-a-refuter"]}
+- {id: "fr.v.objecter", text: "objecter", pos: "verb", ipa: "ɔb.ʒɛk.te", syllables: ["ob", "jec", "ter"], stress: 2, emoji: "✋", examples: ["fr.s.on-pourrait-objecter-que-l-homme-est-egoiste"]}
+- {id: "fr.v.refuter", text: "réfuter", pos: "verb", ipa: "ʁe.fy.te", syllables: ["ré", "fu", "ter"], stress: 2, emoji: "❌", examples: ["fr.s.cette-these-est-difficile-a-refuter"]}
+- {id: "fr.v.le-libre-arbitre", text: "le libre arbitre", pos: "noun", gender: "m", ipa: "lə.li.bʁaʁ.bitʁ", syllables: ["le", "li", "brar", "bi", "tre"], stress: 4, emoji: "🕹️", examples: ["fr.s.croyez-vous-au-libre-arbitre"]}
+- {id: "fr.v.le-destin", text: "le destin", pos: "noun", gender: "m", ipa: "lə.dɛs.tɛ̃", syllables: ["le", "des", "tin"], stress: 2, emoji: "🌠", examples: ["fr.s.personne-ne-choisit-son-destin"]}
+- {id: "fr.v.absurde", text: "absurde", pos: "adjective", ipa: "ap.syʁd", syllables: ["ab", "surde"], stress: 1, emoji: "🌀", examples: ["fr.s.cette-situation-est-absurde"]}

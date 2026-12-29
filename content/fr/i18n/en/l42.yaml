@@ -1,0 +1,141 @@
+# English overlay for level 42. Drafted by AI: not yet reviewed.
+fr.l42:
+  title: "Under pressure"
+  description: "Talk about effort, risk and deadlines when work gets hard."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say that effort did not help with avoir beau"}
+    - {id: g2, review: draft_ai, text: "Accept a risk with quitte à and au risque de"}
+    - {id: g3, review: draft_ai, text: "Talk about workload, deadlines and stress"}
+fr.l42.u1:
+  title: "No matter how hard I try"
+  description: "Avoir beau + infinitive = however much you do something, it doesn't help."
+  tip: "J'ai beau essayer, ça ne marche pas = However hard I try, it doesn't work."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say that effort did not help"}
+    - {id: g2, review: draft_ai, text: "Talk about trying in vain"}
+fr.l42.u1.k1: {title: "However hard I try"}
+fr.l42.u1.k2: {title: "Keeping at it"}
+fr.l42.u1.k3: {title: "Listen: did it work?"}
+fr.l42.u1.k4: {title: "Checkpoint"}
+fr.l42.u2:
+  title: "Even if it means…"
+  description: "Accepting a risk to reach a goal."
+  tip: "Quitte à + infinitive = even if it means. Au risque de + infinitive = at the risk of."
+  goals:
+    - {id: g1, review: draft_ai, text: "Accept a cost to reach a goal"}
+    - {id: g2, review: draft_ai, text: "Warn about a risk"}
+fr.l42.u2.k1: {title: "Even if it means staying late"}
+fr.l42.u2.k2: {title: "Too bad if…"}
+fr.l42.u2.k3: {title: "Take the risk"}
+fr.l42.u2.k4: {title: "Checkpoint"}
+fr.l42.u3:
+  title: "For lack of time"
+  description: "Faute de = for lack of. À force de = by dint of, through constant…"
+  tip: "Faute de temps = for lack of time. À force de travailler = by working so hard."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what was missing"}
+    - {id: g2, review: draft_ai, text: "Say what effort led to a result"}
+fr.l42.u3.k1: {title: "For lack of"}
+fr.l42.u3.k2: {title: "By working hard"}
+fr.l42.u3.k3: {title: "Review"}
+fr.l42.u3.k4: {title: "Checkpoint"}
+fr.l42.u4:
+  title: "The deadline"
+  description: "Workload, priorities and stress."
+  tip: "Être débordé = to be swamped. Boucler un dossier = to wrap up a file."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about workload and deadlines"}
+    - {id: g2, review: draft_ai, text: "Say you need help or a break"}
+fr.l42.u4.k1: {title: "I'm swamped"}
+fr.l42.u4.k2: {title: "Wrapping it up"}
+fr.l42.u4.k3: {title: "Ask for help"}
+fr.l42.u4.k4: {title: "Checkpoint"}
+
+fr.s.j-ai-beau-insister-il-refuse: {tr: "No matter how much I insist, he refuses.", alt: ["However much I insist, he says no."]}
+fr.s.elle-a-eu-beau-chercher-en-vain: {tr: "However hard she looked, it was in vain.", alt: ["She looked and looked, in vain."]}
+fr.s.tu-as-beau-dire-c-est-difficile: {tr: "Say what you like, it's hard.", alt: ["Whatever you say, it's difficult."]}
+fr.s.il-s-acharne-sur-ce-probleme-depuis-lundi: {tr: "He's been working relentlessly on this problem since Monday.", alt: ["He has been hammering away at this problem since Monday."]}
+fr.s.on-a-du-tout-recommencer: {tr: "We had to start everything again.", alt: ["We had to start all over again."]}
+fr.s.la-perseverance-finit-toujours-par-payer: {tr: "Perseverance always pays off in the end."}
+fr.s.je-finis-ce-soir-quitte-a-rester-tard: {tr: "I'll finish tonight, even if it means staying late."}
+fr.s.au-risque-de-te-decevoir-c-est-non: {tr: "At the risk of disappointing you, it's no.", alt: ["At the risk of disappointing you, the answer is no."]}
+fr.s.quitte-a-partir-autant-partir-tot: {tr: "If we're going to leave, we might as well leave early."}
+fr.s.tant-pis-si-c-est-cher-on-y-va: {tr: "Too bad if it's expensive, let's go."}
+fr.s.c-est-un-pari-risque: {tr: "It's a risky bet.", alt: ["It's a risky gamble."]}
+fr.s.lance-toi-tu-n-as-rien-a-perdre: {tr: "Go for it, you have nothing to lose.", alt: ["Take the plunge, you've got nothing to lose."]}
+fr.s.faute-de-temps-on-a-annule-le-projet: {tr: "For lack of time, we cancelled the project."}
+fr.s.le-manque-de-moyens-est-un-vrai-probleme: {tr: "The lack of resources is a real problem."}
+fr.s.il-aurait-fallu-anticiper: {tr: "We should have planned ahead.", alt: ["We should have anticipated it."]}
+fr.s.a-force-de-travailler-il-a-reussi: {tr: "By working so hard, he succeeded.", alt: ["Through hard work, he succeeded."]}
+fr.s.a-force-de-patience-on-va-y-arriver: {tr: "With enough patience, we'll manage it."}
+fr.s.je-n-y-arrive-pas-tout-seul: {tr: "I can't manage it on my own."}
+fr.s.je-suis-completement-deborde-cette-semaine: {tr: "I'm completely swamped this week."}
+fr.s.la-charge-de-travail-a-double: {tr: "The workload has doubled."}
+fr.s.l-echeance-approche: {tr: "The deadline is getting close.", alt: ["The deadline is approaching."]}
+fr.s.il-faut-boucler-ce-dossier-avant-vendredi: {tr: "We have to wrap up this file before Friday."}
+fr.s.apprends-a-deleguer-certaines-taches: {tr: "Learn to delegate some tasks."}
+fr.s.on-a-pris-du-retard-sur-le-planning: {tr: "We've fallen behind schedule.", alt: ["We have fallen behind on the schedule."]}
+fr.g.avoir-beau:
+  title: "Avoir beau + infinitive"
+  summary: "J'ai beau insister, il refuse. Elle a eu beau chercher, en vain."
+  body: |
+    **avoir beau** + infinitive = no matter how much…
+
+    | | |
+    |---|---|
+    | *J'**ai beau** insister, il refuse.* | No matter how much I insist, he refuses. |
+    | *Tu **as beau** dire, c'est difficile.* | Say what you like, it's hard. |
+    | *Elle **a eu beau** chercher…* | However hard she looked… |
+
+    **en vain** = in vain. **s'acharner** = to keep at it relentlessly.
+fr.v.avoir-beau: {gloss: ["no matter how much", "however hard"]}
+fr.v.insister: {gloss: ["to insist"]}
+fr.v.en-vain: {gloss: ["in vain"]}
+fr.v.s-acharner: {gloss: ["to keep at it", "to work relentlessly"]}
+fr.v.recommencer: {gloss: ["to start again"]}
+fr.v.la-perseverance: {gloss: ["perseverance"]}
+fr.g.quitte-a:
+  title: "Quitte à, au risque de"
+  summary: "Je finis ce soir, quitte à rester tard. Au risque de te décevoir…"
+  body: |
+    - **quitte à** + infinitive — even if it means: *Je finis ce soir, **quitte à** rester tard.*
+    - **au risque de** + infinitive — at the risk of: ***Au risque de** te décevoir, c'est non.*
+    - **tant pis si** + indicative — too bad if: *Tant pis si c'est cher.*
+fr.v.quitte-a: {gloss: ["even if it means"]}
+fr.v.au-risque-de: {gloss: ["at the risk of"]}
+fr.v.decevoir: {gloss: ["to disappoint"]}
+fr.v.tant-pis-si: {gloss: ["too bad if"]}
+fr.v.le-pari: {gloss: ["the bet", "the gamble"]}
+fr.v.se-lancer: {gloss: ["to go for it", "to take the plunge"]}
+fr.g.faute-de-a-force-de:
+  title: "Faute de, à force de"
+  summary: "Faute de temps, on a annulé. À force de travailler, il a réussi."
+  body: |
+    | | |
+    |---|---|
+    | **faute de** + noun | *Faute de temps, on a annulé.* — for lack of time |
+    | **faute de** + infinitive | *Faute d'avoir anticipé, on attend.* |
+    | **à force de** + noun | *À force de patience, ça marche.* |
+    | **à force de** + infinitive | *À force de travailler, il a réussi.* |
+fr.v.faute-de: {gloss: ["for lack of", "for want of"]}
+fr.v.le-manque: {gloss: ["the lack", "the shortage"]}
+fr.v.anticiper: {gloss: ["to anticipate", "to plan ahead"]}
+fr.v.a-force-de: {gloss: ["by dint of", "by constantly"]}
+fr.v.la-patience: {gloss: ["patience"]}
+fr.v.y-arriver: {gloss: ["to manage it", "to make it"]}
+fr.g.workload:
+  title: "Talking about workload"
+  summary: "Je suis débordé. Il faut boucler ça avant l'échéance."
+  body: |
+    - **Je suis débordé(e).** — I'm swamped.
+    - **la charge de travail** — the workload
+    - **l'échéance** (f) — the deadline, the due date
+    - **boucler** un dossier — to wrap up a file
+    - **déléguer** une tâche — to delegate a task
+    - **prendre du retard** — to fall behind
+fr.v.deborde: {gloss: ["swamped", "overwhelmed"]}
+fr.v.la-charge-de-travail: {gloss: ["the workload"]}
+fr.v.l-echeance: {gloss: ["the deadline", "the due date"]}
+fr.v.boucler: {gloss: ["to wrap up", "to finish"]}
+fr.v.deleguer: {gloss: ["to delegate"]}
+fr.v.prendre-du-retard: {gloss: ["to fall behind"]}

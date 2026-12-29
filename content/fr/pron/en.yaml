@@ -1404,6 +1404,786 @@ entries:
   fr.v.le-defi: {respelling: luh day-FEE}
   fr.v.la-suite: {respelling: la SWEET}
   # end l40
+  # gen l41
+  fr.v.il-semblerait-que: {respelling: eel sahn-bluh-REH kuh}
+  fr.v.visiblement: {respelling: vee-zee-bluh-MAHN}
+  fr.v.a-priori: {respelling: a pree-yo-REE}
+  fr.v.eventuellement: {respelling: ay-vahn-twel-MAHN}
+  fr.v.la-piste: {respelling: la PEEST}
+  fr.v.l-hypothese: {respelling: lee-po-TEZ}
+  fr.v.tout-juste: {respelling: too ZHEWST}
+  fr.v.ne-guere: {respelling: nuh GAIR}
+  fr.v.reussi: {respelling: ray-ew-SEE}
+  fr.v.ne-que: {respelling: nuh KUH}
+  fr.v.un-tant-soit-peu: {respelling: uhn tahn swa PUH}
+  fr.v.prudent: {respelling: prew-DAHN}
+  fr.v.toutefois: {respelling: toot-FWA}
+  fr.v.avoir-tort: {respelling: a-vwar TOR}
+  fr.v.la-meilleure-idee: {respelling: la meh-yuh-ree-DAY}
+  fr.v.contredire: {respelling: kohn-truh-DEER}
+  fr.v.se-permettre-de: {respelling: suh pair-METR duh}
+  fr.v.la-remarque: {respelling: la ruh-MARK}
+  fr.v.l-essentiel: {respelling: leh-sahn-SYEL}
+  fr.v.le-terrain-d-entente: {respelling: luh teh-RAN dahn-TAHNT}
+  fr.v.la-nuance: {respelling: la NWAHNS}
+  fr.v.rejoindre: {respelling: ruh-ZHWANDR}
+  fr.v.en-rester-la: {respelling: ahn res-tay LA}
+  fr.v.la-dispute: {respelling: la dees-PEWT}
+  # end l41
+  # gen l42
+  fr.v.avoir-beau: {respelling: a-vwar BOH}
+  fr.v.insister: {respelling: an-sees-TAY}
+  fr.v.en-vain: {respelling: ahn VAN}
+  fr.v.s-acharner: {respelling: sa-shar-NAY}
+  fr.v.recommencer: {respelling: ruh-ko-mahn-SAY}
+  fr.v.la-perseverance: {respelling: la pair-say-vay-RAHNS}
+  fr.v.quitte-a: {respelling: keet A}
+  fr.v.au-risque-de: {respelling: oh REESK duh}
+  fr.v.decevoir: {respelling: day-suh-VWAR}
+  fr.v.tant-pis-si: {respelling: tahn pee SEE}
+  fr.v.le-pari: {respelling: luh pa-REE}
+  fr.v.se-lancer: {respelling: suh lahn-SAY}
+  fr.v.faute-de: {respelling: FOHT duh}
+  fr.v.le-manque: {respelling: luh MAHNK}
+  fr.v.anticiper: {respelling: ahn-tee-see-PAY}
+  fr.v.a-force-de: {respelling: a FORS duh}
+  fr.v.la-patience: {respelling: la pa-SYAHNS}
+  fr.v.y-arriver: {respelling: ee a-ree-VAY}
+  fr.v.deborde: {respelling: day-bor-DAY}
+  fr.v.la-charge-de-travail: {respelling: la SHARZH duh tra-VAI}
+  fr.v.l-echeance: {respelling: lay-shay-AHNS}
+  fr.v.boucler: {respelling: boo-KLAY}
+  fr.v.deleguer: {respelling: day-lay-GAY}
+  fr.v.prendre-du-retard: {respelling: prahndr dew ruh-TAR}
+  # end l42
+  # gen l43
+  fr.v.etant-donne-que: {respelling: ay-tahn do-nay KUH}
+  fr.v.vu-que: {respelling: vew KUH}
+  fr.v.la-panne: {respelling: la PAN}
+  fr.v.en-raison-de: {respelling: ahn reh-ZOHN duh}
+  fr.v.dans-la-mesure-ou: {respelling: dahn la muh-ZEWR oo}
+  fr.v.supprimer: {respelling: sew-pree-MAY}
+  fr.v.si-bien-que: {respelling: see byan KUH}
+  fr.v.de-sorte-que: {respelling: duh SORT kuh}
+  fr.v.la-route: {respelling: la ROOT}
+  fr.v.au-point-que: {respelling: oh pwan KUH}
+  fr.v.epuise: {respelling: ay-pwee-ZAY}
+  fr.v.la-penurie: {respelling: la pay-new-REE}
+  fr.v.d-autant-plus-que: {respelling: doh-tahn plew KUH}
+  fr.v.inattendu: {respelling: ee-na-tahn-DEW}
+  fr.v.moyen: {respelling: mwa-YAN}
+  fr.v.sans-compter-que: {respelling: sahn kohn-tay KUH}
+  fr.v.serein: {respelling: suh-RAN}
+  fr.v.le-trajet: {respelling: luh tra-ZHEH}
+  fr.v.entrainer: {respelling: ahn-treh-NAY}
+  fr.v.la-hausse: {respelling: la OHS}
+  fr.v.provoquer: {respelling: pro-vo-KAY}
+  fr.v.decouler-de: {respelling: day-koo-LAY duh}
+  fr.v.aggraver: {respelling: a-gra-VAY}
+  fr.v.l-impact: {respelling: lan-PAKT}
+  # end l43
+  # gen l44
+  fr.v.de-peur-que: {respelling: duh PUHR kuh}
+  fr.v.de-crainte-que: {respelling: duh KRANT kuh}
+  fr.v.bonde: {respelling: bohn-DAY}
+  fr.v.craindre: {respelling: KRANDR}
+  fr.v.se-taire: {respelling: suh TAIR}
+  fr.v.la-betise: {respelling: la bay-TEEZ}
+  fr.v.a-moins-que: {respelling: a mwan KUH}
+  fr.v.avant-que: {respelling: a-vahn KUH}
+  fr.v.neiger: {respelling: neh-ZHAY}
+  fr.v.sans-que: {respelling: sahn KUH}
+  fr.v.s-en-aller: {respelling: sahn-na-LAY}
+  fr.v.discretement: {respelling: dees-kret-MAHN}
+  fr.v.se-mefier-de: {respelling: suh may-FYAY duh}
+  fr.v.l-arnaque: {respelling: lar-NAK}
+  fr.v.le-piege: {respelling: luh PYEZH}
+  fr.v.mettre-en-garde: {respelling: metr ahn GARD}
+  fr.v.se-faire-avoir: {respelling: suh fair a-VWAR}
+  fr.v.faire-gaffe: {respelling: fair GAF}
+  fr.v.pirater: {respelling: pee-ra-TAY}
+  fr.v.vigilant: {respelling: vee-zhee-LAHN}
+  fr.v.la-fraude: {respelling: la FROHD}
+  fr.v.rassurer: {respelling: ra-sew-RAY}
+  fr.v.la-menace: {respelling: la muh-NAS}
+  fr.v.sous-controle: {respelling: soo kohn-TROHL}
+  # end l44
+  # gen l45
+  fr.v.ravi: {respelling: ra-VEE}
+  fr.v.soulage: {respelling: soo-la-ZHAY}
+  fr.v.de-justesse: {respelling: duh zhews-TESS}
+  fr.v.quoique: {respelling: KWA-kuh}
+  fr.v.navre: {respelling: na-VRAY}
+  fr.v.louper: {respelling: loo-PAY}
+  fr.v.ayant: {respelling: eh-YAHN}
+  fr.v.une-fois: {respelling: ewn FWA}
+  fr.v.le-compte-rendu: {respelling: luh kohnt rahn-DEW}
+  fr.v.aussitot: {respelling: oh-see-TOH}
+  fr.v.le-diplome-en-poche: {respelling: luh dee-PLOHM ahn POSH}
+  fr.v.se-lancer-dans: {respelling: suh lahn-SAY dahn}
+  fr.v.se-douter: {respelling: suh doo-TAY}
+  fr.v.se-rendre-compte: {respelling: suh rahndr KOHNT}
+  fr.v.s-en-sortir: {respelling: sahn sor-TEER}
+  fr.v.le-pressentiment: {respelling: luh preh-sahn-tee-MAHN}
+  fr.v.auparavant: {respelling: oh-pa-ra-VAHN}
+  fr.v.predire: {respelling: pray-DEER}
+  fr.v.a-l-epoque: {respelling: a lay-POK}
+  fr.v.grandir: {respelling: grahn-DEER}
+  fr.v.l-enfance: {respelling: lahn-FAHNS}
+  fr.v.le-tournant: {respelling: luh toor-NAHN}
+  fr.v.inoubliable: {respelling: ee-noo-blee-YABL}
+  fr.v.jadis: {respelling: zha-DEES}
+  # end l45
+  # gen l46
+  fr.v.la-douleur: {respelling: la doo-LUHR}
+  fr.v.le-symptome: {respelling: luh samp-TOHM}
+  fr.v.aigu: {respelling: ay-GEW}
+  fr.v.l-ordonnance: {respelling: lor-do-NAHNS}
+  fr.v.soigner: {respelling: swa-NYAY}
+  fr.v.guerir: {respelling: gay-REER}
+  fr.v.se-faire-operer: {respelling: suh fair o-pay-RAY}
+  fr.v.le-genou: {respelling: luh zhuh-NOO}
+  fr.v.vacciner: {respelling: vak-see-NAY}
+  fr.v.se-remettre: {respelling: suh ruh-METR}
+  fr.v.le-traitement: {respelling: luh tret-MAHN}
+  fr.v.la-convalescence: {respelling: la kohn-va-leh-SAHNS}
+  fr.v.le-coup-de-barre: {respelling: luh koo duh BAR}
+  fr.v.etre-sur-les-rotules: {respelling: etr sewr lay ro-TEWL}
+  fr.v.patraque: {respelling: pa-TRAK}
+  fr.v.une-sante-de-fer: {respelling: ewn sahn-TAY duh FAIR}
+  fr.v.le-moral: {respelling: luh mo-RAL}
+  fr.v.se-menager: {respelling: suh may-na-ZHAY}
+  fr.v.la-mutuelle: {respelling: la mew-TWEL}
+  fr.v.la-securite-sociale: {respelling: la say-kew-ree-TAY so-SYAL}
+  fr.v.l-arret-maladie: {respelling: la-reh ma-la-DEE}
+  fr.v.les-urgences: {respelling: lay-zewr-ZHAHNS}
+  fr.v.le-depistage: {respelling: luh day-pees-TAZH}
+  fr.v.la-prevention: {respelling: la pray-vahn-SYOHN}
+  # end l46
+  # gen l47
+  fr.v.porter-plainte: {respelling: por-tay PLANT}
+  fr.v.la-loi: {respelling: la LWA}
+  fr.v.illegal: {respelling: ee-lay-GAL}
+  fr.v.l-avocat: {respelling: la-vo-KA}
+  fr.v.le-tribunal: {respelling: luh tree-bew-NAL}
+  fr.v.le-juge: {respelling: luh ZHEWZH}
+  fr.v.etre-tenu-de: {respelling: etr tuh-NEW duh}
+  fr.v.le-locataire: {respelling: luh lo-ka-TAIR}
+  fr.v.etre-cense: {respelling: etr sahn-SAY}
+  fr.v.se-voir-refuser: {respelling: suh vwar ruh-few-ZAY}
+  fr.v.a-defaut-de: {respelling: a day-FOH duh}
+  fr.v.la-preuve: {respelling: la PRUHV}
+  fr.v.resilier: {respelling: ray-zee-LYAY}
+  fr.v.le-preavis: {respelling: luh pray-a-VEE}
+  fr.v.la-clause: {respelling: la KLOHZ}
+  fr.v.la-caution: {respelling: la koh-SYOHN}
+  fr.v.le-proprietaire: {respelling: luh pro-pree-yay-TAIR}
+  fr.v.la-garantie: {respelling: la ga-rahn-TEE}
+  fr.v.exiger: {respelling: eg-zee-ZHAY}
+  fr.v.faire-valoir: {respelling: fair va-LWAR}
+  fr.v.le-litige: {respelling: luh lee-TEEZH}
+  fr.v.conformement-a: {respelling: kohn-for-may-MAHN a}
+  fr.v.le-recours: {respelling: luh ruh-KOOR}
+  fr.v.a-compter-de: {respelling: a kohn-TAY duh}
+  # end l47
+  # gen l48
+  fr.v.l-etude: {respelling: lay-TEWD}
+  fr.v.mener: {respelling: muh-NAY}
+  fr.v.l-echantillon: {respelling: lay-shahn-tee-YOHN}
+  fr.v.mesurer: {respelling: muh-zew-RAY}
+  fr.v.en-moyenne: {respelling: ahn mwa-YEN}
+  fr.v.le-laboratoire: {respelling: luh la-bo-ra-TWAR}
+  fr.v.a-supposer-que: {respelling: a sew-po-ZAY kuh}
+  fr.v.la-theorie: {respelling: la tay-o-REE}
+  fr.v.en-admettant-que: {respelling: ahn-nad-meh-TAHN kuh}
+  fr.v.pour-peu-que: {respelling: poor PUH kuh}
+  fr.v.fiable: {respelling: FYABL}
+  fr.v.la-marge-d-erreur: {respelling: la MARZH deh-RUHR}
+  fr.v.il-s-avere-que: {respelling: eel sa-VAIR kuh}
+  fr.v.s-averer: {respelling: sa-vay-RAY}
+  fr.v.efficace: {respelling: ay-fee-KAS}
+  fr.v.infirmer: {respelling: an-feer-MAY}
+  fr.v.significatif: {respelling: see-nyee-fee-ka-TEEF}
+  fr.v.la-correlation: {respelling: la ko-ray-la-SYOHN}
+  fr.v.la-decouverte: {respelling: la day-koo-VAIRT}
+  fr.v.la-percee: {respelling: la pair-SAY}
+  fr.v.majeur: {respelling: ma-ZHUHR}
+  fr.v.le-cerveau: {respelling: luh sair-VOH}
+  fr.v.la-cellule: {respelling: la say-LEWL}
+  fr.v.revolutionnaire: {respelling: ray-vo-lew-syo-NAIR}
+  # end l48
+  # gen l49
+  fr.v.demissionner: {respelling: day-mee-syo-NAY}
+  fr.v.l-incendie: {respelling: lan-sahn-DEE}
+  fr.v.criminel: {respelling: kree-mee-NEL}
+  fr.v.presume: {respelling: pray-zew-MAY}
+  fr.v.coupable: {respelling: koo-PABL}
+  fr.v.l-accuse: {respelling: la-kew-ZAY}
+  fr.v.dementir: {respelling: day-mahn-TEER}
+  fr.v.l-infox: {respelling: lan-FOKS}
+  fr.v.la-desinformation: {respelling: la day-zan-for-ma-SYOHN}
+  fr.v.relayer: {respelling: ruh-lay-YAY}
+  fr.v.viral: {respelling: vee-RAL}
+  fr.v.le-fait: {respelling: luh FEH}
+  fr.v.partial: {respelling: par-SYAL}
+  fr.v.le-parti-pris: {respelling: luh par-tee PREE}
+  fr.v.neutre: {respelling: NUHTR}
+  fr.v.objectif: {respelling: ob-zhek-TEEF}
+  fr.v.le-gros-titre: {respelling: luh groh TEETR}
+  fr.v.l-editorial: {respelling: lay-dee-to-RYAL}
+  fr.v.l-algorithme: {respelling: lal-go-REETM}
+  fr.v.la-bulle: {respelling: la BEWL}
+  fr.v.enfermer: {respelling: ahn-fair-MAY}
+  fr.v.la-censure: {respelling: la sahn-SEWR}
+  fr.v.la-liberte-d-expression: {respelling: la lee-bair-TAY dex-preh-SYOHN}
+  fr.v.manipuler: {respelling: ma-nee-pew-LAY}
+  # end l49
+  # gen l50
+  fr.v.s-expatrier: {respelling: sex-pa-tree-YAY}
+  fr.v.s-adapter: {respelling: sa-dap-TAY}
+  fr.v.le-choc-culturel: {respelling: luh shok kewl-tew-REL}
+  fr.v.le-mal-du-pays: {respelling: luh mal dew pay-EE}
+  fr.v.le-depaysement: {respelling: luh day-pay-eez-MAHN}
+  fr.v.s-integrer: {respelling: san-tay-GRAY}
+  fr.v.contrairement-a: {respelling: kohn-trair-MAHN a}
+  fr.v.a-l-inverse: {respelling: a lan-VAIRS}
+  fr.v.differer: {respelling: dee-fay-RAY}
+  fr.v.autant-autant: {respelling: oh-TAHN oh-TAHN}
+  fr.v.le-cliche: {respelling: luh klee-SHAY}
+  fr.v.generaliser: {respelling: zhay-nay-ra-lee-ZAY}
+  fr.v.le-titre-de-sejour: {respelling: luh TEETR duh say-ZHOOR}
+  fr.v.la-prefecture: {respelling: la pray-fek-TEWR}
+  fr.v.renouveler: {respelling: ruh-noo-VLAY}
+  fr.v.les-demarches: {respelling: lay day-MARSH}
+  fr.v.la-paperasse: {respelling: la pa-PRAS}
+  fr.v.interminable: {respelling: an-tair-mee-NABL}
+  fr.v.la-bise: {respelling: la BEEZ}
+  fr.v.tutoyer: {respelling: tew-twa-YAY}
+  fr.v.vouvoyer: {respelling: voo-vwa-YAY}
+  fr.v.le-savoir-vivre: {respelling: luh sa-vwar-VEEVR}
+  fr.v.chaleureux: {respelling: sha-luh-RUH}
+  fr.v.se-sentir-chez-soi: {respelling: suh sahn-teer shay SWA}
+  # end l50
+  # gen l51
+  fr.v.il-etait-une-fois: {respelling: eel ay-teh ewn FWA}
+  fr.v.le-conte: {respelling: luh KOHNT}
+  fr.v.le-roi: {respelling: luh RWA}
+  fr.v.la-porte: {respelling: la PORT}
+  fr.v.s-ecrier: {respelling: say-kree-YAY}
+  fr.v.entrer: {respelling: ahn-TRAY}
+  fr.v.l-intrigue: {respelling: lan-TREEG}
+  fr.v.se-derouler: {respelling: suh day-roo-LAY}
+  fr.v.le-personnage: {respelling: luh pair-so-NAZH}
+  fr.v.le-denouement: {respelling: luh day-noo-MAHN}
+  fr.v.le-narrateur: {respelling: luh na-ra-TUHR}
+  fr.v.captivant: {respelling: kap-tee-VAHN}
+  fr.v.l-ecrivain: {respelling: lay-kree-VAN}
+  fr.v.la-plume: {respelling: la PLEWM}
+  fr.v.sobre: {respelling: SOBR}
+  fr.v.aborder: {respelling: a-bor-DAY}
+  fr.v.le-theme: {respelling: luh TEM}
+  fr.v.d-une-traite: {respelling: dewn TRET}
+  fr.v.devorer: {respelling: day-vo-RAY}
+  fr.v.vivement: {respelling: veev-MAHN}
+  fr.v.feuilleter: {respelling: fuhy-TAY}
+  fr.v.la-citation: {respelling: la see-ta-SYOHN}
+  fr.v.citer: {respelling: see-TAY}
+  fr.v.le-passage: {respelling: luh pa-SAZH}
+  # end l51
+  # gen l52
+  fr.v.la-mise-en-scene: {respelling: la mee-zahn SEN}
+  fr.v.le-realisateur: {respelling: luh ray-a-lee-za-TUHR}
+  fr.v.retenir: {respelling: ruh-tuh-NEER}
+  fr.v.les-longueurs: {respelling: lay lohn-GUHR}
+  fr.v.le-scenario: {respelling: luh say-na-RYOH}
+  fr.v.gener: {respelling: zheh-NAY}
+  fr.v.tourner: {respelling: toor-NAY}
+  fr.v.le-tournage: {respelling: luh toor-NAZH}
+  fr.v.les-effets-speciaux: {respelling: lay-zeh-FEH spay-SYOH}
+  fr.v.la-bande-annonce: {respelling: la bahn-da-NOHNS}
+  fr.v.le-jeu: {respelling: luh ZHUH}
+  fr.v.donner-envie: {respelling: do-nay ahn-VEE}
+  fr.v.la-version-originale: {respelling: la vair-SYOHN o-ree-zhee-NAL}
+  fr.v.sous-titre: {respelling: soo-tee-TRAY}
+  fr.v.double: {respelling: doo-BLAY}
+  fr.v.l-episode: {respelling: lay-pee-ZOD}
+  fr.v.la-saison: {respelling: la seh-ZOHN}
+  fr.v.enchainer: {respelling: ahn-sheh-NAY}
+  fr.v.bluffant: {respelling: bluh-FAHN}
+  fr.v.a-couper-le-souffle: {respelling: a koo-pay luh SOOFL}
+  fr.v.culte: {respelling: KEWLT}
+  fr.v.le-navet: {respelling: luh na-VEH}
+  fr.v.l-echec: {respelling: lay-SHEK}
+  fr.v.cartonner: {respelling: kar-to-NAY}
+  # end l52
+  # gen l53
+  fr.v.le-siecle: {respelling: luh SYEKL}
+  fr.v.la-monarchie: {respelling: la mo-nar-SHEE}
+  fr.v.les-lumieres: {respelling: lay lew-MYAIR}
+  fr.v.le-moyen-age: {respelling: luh mwa-yeh-NAZH}
+  fr.v.l-antiquite: {respelling: lahn-tee-kee-TAY}
+  fr.v.regner: {respelling: ray-NYAY}
+  fr.v.la-revolution: {respelling: la ray-vo-lew-SYOHN}
+  fr.v.eclater: {respelling: ay-kla-TAY}
+  fr.v.declencher: {respelling: day-klahn-SHAY}
+  fr.v.la-guerre: {respelling: la GAIR}
+  fr.v.la-victoire: {respelling: la veek-TWAR}
+  fr.v.la-defaite: {respelling: la day-FET}
+  fr.v.l-empire: {respelling: lahn-PEER}
+  fr.v.l-apogee: {respelling: la-po-ZHAY}
+  fr.v.s-effondrer: {respelling: say-fohn-DRAY}
+  fr.v.l-independance: {respelling: lan-day-pahn-DAHNS}
+  fr.v.abolir: {respelling: a-bo-LEER}
+  fr.v.l-esclavage: {respelling: les-kla-VAZH}
+  fr.v.commemorer: {respelling: ko-may-mo-RAY}
+  fr.v.le-devoir-de-memoire: {respelling: luh duh-VWAR duh may-MWAR}
+  fr.v.l-armistice: {respelling: lar-mees-TEES}
+  fr.v.tirer-les-lecons: {respelling: tee-ray lay luh-SOHN}
+  fr.v.se-repeter: {respelling: suh ray-pay-TAY}
+  fr.v.la-paix: {respelling: la PEH}
+  # end l53
+  # gen l54
+  fr.v.l-inflation: {respelling: lan-fla-SYOHN}
+  fr.v.le-pouvoir-d-achat: {respelling: luh poo-VWAR da-SHA}
+  fr.v.ronger: {respelling: rohn-ZHAY}
+  fr.v.la-croissance: {respelling: la krwa-SAHNS}
+  fr.v.ralentir: {respelling: ra-lahn-TEER}
+  fr.v.le-taux: {respelling: luh TOH}
+  fr.v.le-pret: {respelling: luh PREH}
+  fr.v.la-dette: {respelling: la DET}
+  fr.v.s-endetter: {respelling: sahn-day-TAY}
+  fr.v.joindre-les-deux-bouts: {respelling: zhwandr lay duh BOO}
+  fr.v.le-decouvert: {respelling: luh day-koo-VAIR}
+  fr.v.fauche: {respelling: foh-SHAY}
+  fr.v.epargner: {respelling: ay-par-NYAY}
+  fr.v.l-epargne: {respelling: lay-PARNY}
+  fr.v.investir: {respelling: an-ves-TEER}
+  fr.v.la-bourse: {respelling: la BOORS}
+  fr.v.rentable: {respelling: rahn-TABL}
+  fr.v.la-perte: {respelling: la PAIRT}
+  fr.v.tant-que: {respelling: tahn KUH}
+  fr.v.du-moment-que: {respelling: dew mo-mahn KUH}
+  fr.v.bas: {respelling: BAH}
+  fr.v.des-lors-que: {respelling: deh LOR kuh}
+  fr.v.l-impot: {respelling: lan-POH}
+  fr.v.la-taxe: {respelling: la TAKS}
+  # end l54
+  # gen l55
+  fr.v.peut-etre: {respelling: puh-TETR}
+  fr.v.ainsi: {respelling: an-SEE}
+  fr.v.l-automatisation: {respelling: loh-to-ma-tee-za-SYOHN}
+  fr.v.automatiser: {respelling: oh-to-ma-tee-ZAY}
+  fr.v.l-outil: {respelling: loo-TEE}
+  fr.v.l-innovation: {respelling: lee-no-va-SYOHN}
+  fr.v.la-vie-privee: {respelling: la vee pree-VAY}
+  fr.v.personnel: {respelling: pair-so-NEL}
+  fr.v.collecter: {respelling: ko-lek-TAY}
+  fr.v.le-logiciel: {respelling: luh lo-zhee-SYEL}
+  fr.v.la-cybersecurite: {respelling: la see-bair-say-kew-ree-TAY}
+  fr.v.encadrer: {respelling: ahn-ka-DRAY}
+  fr.v.accro: {respelling: a-KROH}
+  fr.v.l-addiction: {respelling: la-deek-SYOHN}
+  fr.v.le-temps-d-ecran: {respelling: luh tahn day-KRAHN}
+  fr.v.debrancher: {respelling: day-brahn-SHAY}
+  fr.v.la-deconnexion: {respelling: la day-ko-nek-SYOHN}
+  fr.v.joignable: {respelling: zhwa-NYABL}
+  fr.v.l-ethique: {respelling: lay-TEEK}
+  fr.v.la-derive: {respelling: la day-REEV}
+  fr.v.reguler: {respelling: ray-gew-LAY}
+  fr.v.biaise: {respelling: byay-ZAY}
+  fr.v.du-moins: {respelling: dew MWAN}
+  fr.v.tout-au-plus: {respelling: too-toh PLEW}
+  # end l55
+  # gen l56
+  fr.v.l-election: {respelling: lay-lek-SYOHN}
+  fr.v.elire: {respelling: ay-LEER}
+  fr.v.le-tour: {respelling: luh TOOR}
+  fr.v.le-scrutin: {respelling: luh skrew-TAN}
+  fr.v.l-abstention: {respelling: lap-stahn-SYOHN}
+  fr.v.s-abstenir: {respelling: sap-stuh-NEER}
+  fr.v.le-candidat: {respelling: luh kahn-dee-DA}
+  fr.v.le-sondage: {respelling: luh sohn-DAZH}
+  fr.v.en-tete: {respelling: ahn TET}
+  fr.v.le-parti: {respelling: luh par-TEE}
+  fr.v.le-programme: {respelling: luh pro-GRAM}
+  fr.v.flou: {respelling: FLOO}
+  fr.v.quand-bien-meme: {respelling: kahn byan MEM}
+  fr.v.la-reforme: {respelling: la ray-FORM}
+  fr.v.la-manifestation: {respelling: la ma-nee-fes-ta-SYOHN}
+  fr.v.manifester: {respelling: ma-nee-fes-TAY}
+  fr.v.adopter: {respelling: a-dop-TAY}
+  fr.v.ceder: {respelling: say-DAY}
+  fr.v.le-depute: {respelling: luh day-pew-TAY}
+  fr.v.le-mandat: {respelling: luh mahn-DA}
+  fr.v.l-opposition: {respelling: lo-po-zee-SYOHN}
+  fr.v.la-democratie: {respelling: la day-mo-kra-SEE}
+  fr.v.le-citoyen: {respelling: luh see-twa-YAN}
+  fr.v.la-majorite: {respelling: la ma-zho-ree-TAY}
+  # end l56
+  # gen l57
+  fr.v.le-bonheur: {respelling: luh bo-NUHR}
+  fr.v.la-liberte: {respelling: la lee-bair-TAY}
+  fr.v.s-acheter: {respelling: sa-shuh-TAY}
+  fr.v.le-sens: {respelling: luh SAHNS}
+  fr.v.exister: {respelling: eg-zees-TAY}
+  fr.v.l-existence: {respelling: leg-zees-TAHNS}
+  fr.v.si-que: {respelling: see KUH}
+  fr.v.puissant: {respelling: pwee-SAHN}
+  fr.v.comble: {respelling: kohn-BLAY}
+  fr.v.quelque-que: {respelling: KEL-kuh kuh}
+  fr.v.l-effort: {respelling: leh-FOR}
+  fr.v.vain: {respelling: VAN}
+  fr.v.quoi-que: {respelling: KWA kuh}
+  fr.v.soutenir: {respelling: soo-tuh-NEER}
+  fr.v.qui-que: {respelling: KEE kuh}
+  fr.v.ou-que: {respelling: OO kuh}
+  fr.v.quel-que-soit: {respelling: kel kuh SWA}
+  fr.v.trancher: {respelling: trahn-SHAY}
+  fr.v.la-these: {respelling: la TEZ}
+  fr.v.objecter: {respelling: ob-zhek-TAY}
+  fr.v.refuter: {respelling: ray-few-TAY}
+  fr.v.le-libre-arbitre: {respelling: luh lee-brar-BEETR}
+  fr.v.le-destin: {respelling: luh des-TAN}
+  fr.v.absurde: {respelling: ap-SEWRD}
+  # end l57
+  # gen l58
+  fr.v.eprouver: {respelling: ay-proo-VAY}
+  fr.v.la-culpabilite: {respelling: la kewl-pa-bee-lee-TAY}
+  fr.v.la-honte: {respelling: la OHNT}
+  fr.v.la-colere: {respelling: la ko-LAIR}
+  fr.v.la-rancune: {respelling: la rahn-KEWN}
+  fr.v.vexe: {respelling: vek-SAY}
+  fr.v.introverti: {respelling: an-tro-vair-TEE}
+  fr.v.avoir-l-air: {respelling: a-vwar LAIR}
+  fr.v.la-confiance-en-soi: {respelling: la kohn-FYAHNS ahn SWA}
+  fr.v.surmonter: {respelling: sewr-mohn-TAY}
+  fr.v.l-angoisse: {respelling: lahn-GWAS}
+  fr.v.epanoui: {respelling: ay-pa-NWEE}
+  fr.v.se-mettre-a-la-place: {respelling: suh metr a la PLAS}
+  fr.v.l-empathie: {respelling: lahn-pa-TEE}
+  fr.v.ressentir: {respelling: ruh-sahn-TEER}
+  fr.v.se-confier: {respelling: suh kohn-FYAY}
+  fr.v.bienveillant: {respelling: byan-veh-YAHN}
+  fr.v.la-solitude: {respelling: la so-lee-TEWD}
+  fr.v.en-vouloir-a: {respelling: ahn voo-LWAR a}
+  fr.v.reprocher: {respelling: ruh-pro-SHAY}
+  fr.v.le-reproche: {respelling: luh ruh-PROSH}
+  fr.v.tenir-a: {respelling: tuh-NEER a}
+  fr.v.crever-l-abces: {respelling: kruh-VAY lap-SEH}
+  fr.v.le-malentendu: {respelling: luh ma-lahn-tahn-DEW}
+  # end l58
+  # gen l59
+  fr.v.la-banlieue: {respelling: la bahn-LYUH}
+  fr.v.le-centre-ville: {respelling: luh sahn-truh-VEEL}
+  fr.v.la-metropole: {respelling: la may-tro-POL}
+  fr.v.le-logement: {respelling: luh lozh-MAHN}
+  fr.v.s-aggraver: {respelling: sa-gra-VAY}
+  fr.v.la-gentrification: {respelling: la zhahn-tree-fee-ka-SYOHN}
+  fr.v.l-embouteillage: {respelling: lahn-boo-teh-YAZH}
+  fr.v.les-transports-en-commun: {respelling: lay trahns-POR ahn ko-MUHN}
+  fr.v.sature: {respelling: sa-tew-RAY}
+  fr.v.la-piste-cyclable: {respelling: la peest see-KLABL}
+  fr.v.la-zone-pietonne: {respelling: la zohn pyay-TON}
+  fr.v.amenager: {respelling: a-may-na-ZHAY}
+  fr.v.les-inegalites: {respelling: lay-zee-nay-ga-lee-TAY}
+  fr.v.la-precarite: {respelling: la pray-ka-ree-TAY}
+  fr.v.le-sans-abri: {respelling: luh sahn-za-BREE}
+  fr.v.la-solidarite: {respelling: la so-lee-da-ree-TAY}
+  fr.v.le-benevolat: {respelling: luh bay-nay-vo-LA}
+  fr.v.le-lien-social: {respelling: luh lyan so-SYAL}
+  fr.v.a-condition-que: {respelling: a kohn-dee-SYOHN kuh}
+  fr.v.abordable: {respelling: a-bor-DABL}
+  fr.v.la-mixite: {respelling: la meek-see-TAY}
+  fr.v.pourvu-que: {respelling: poor-VEW kuh}
+  fr.v.mettre-en-place: {respelling: metr ahn PLAS}
+  fr.v.rehabiliter: {respelling: ray-a-bee-lee-TAY}
+  # end l59
+  # gen l60
+  fr.v.le-discours: {respelling: luh dees-KOOR}
+  fr.v.prendre-la-parole: {respelling: prahndr la pa-ROL}
+  fr.v.l-honneur: {respelling: lo-NUHR}
+  fr.v.le-trac: {respelling: luh TRAK}
+  fr.v.l-auditoire: {respelling: loh-dee-TWAR}
+  fr.v.le-public: {respelling: luh pew-BLEEK}
+  fr.v.en-premier-lieu: {respelling: ahn pruh-myay LYUH}
+  fr.v.souligner: {respelling: soo-lee-NYAY}
+  fr.v.le-contexte: {respelling: luh kohn-TEKST}
+  fr.v.le-fil-conducteur: {respelling: luh feel kohn-dewk-TUHR}
+  fr.v.l-anecdote: {respelling: la-nek-DOT}
+  fr.v.la-diapositive: {respelling: la dya-po-zee-TEEV}
+  fr.v.articuler: {respelling: ar-tee-kew-LAY}
+  fr.v.le-debit: {respelling: luh day-BEE}
+  fr.v.le-regard: {respelling: luh ruh-GAR}
+  fr.v.le-geste: {respelling: luh ZHEST}
+  fr.v.improviser: {respelling: an-pro-vee-ZAY}
+  fr.v.percutant: {respelling: pair-kew-TAHN}
+  fr.v.interrompre: {respelling: an-tay-ROHNPR}
+  fr.v.pertinent: {respelling: pair-tee-NAHN}
+  fr.v.permettre: {respelling: pair-METR}
+  fr.v.ceder-la-parole: {respelling: say-DAY la pa-ROL}
+  fr.v.l-attention: {respelling: la-tahn-SYOHN}
+  fr.v.conclure: {respelling: kohn-KLEWR}
+  # end l60
+  # gen l61
+  fr.v.couter-les-yeux-de-la-tete: {respelling: koo-tay lay-ZYUH duh la TET}
+  fr.v.mettre-les-pieds-dans-le-plat: {respelling: metr lay PYAY dahn luh PLA}
+  fr.v.se-mettre-le-doigt-dans-l-oeil: {respelling: suh metr luh DWA dahn LUHY}
+  fr.v.avoir-le-coeur-sur-la-main: {respelling: a-vwar luh KUHR sewr la MAN}
+  fr.v.avoir-sa-langue-dans-sa-poche: {respelling: a-vwar sa LAHNG dahn sa POSH}
+  fr.v.avoir-la-tete-dans-les-nuages: {respelling: a-vwar la TET dahn lay NWAZH}
+  fr.v.poser-un-lapin: {respelling: po-zay uhn la-PAN}
+  fr.v.donner-sa-langue-au-chat: {respelling: do-nay sa LAHNG oh SHA}
+  fr.v.avoir-d-autres-chats-a-fouetter: {respelling: a-vwar DOHTR sha a fweh-TAY}
+  fr.v.avoir-une-faim-de-loup: {respelling: a-vwar ewn FAN duh LOO}
+  fr.v.avoir-la-chair-de-poule: {respelling: a-vwar la SHAIR duh POOL}
+  fr.v.quand-les-poules-auront-des-dents: {respelling: kahn lay POOL oh-rohn day DAHN}
+  fr.v.raconter-des-salades: {respelling: ra-kohn-tay day sa-LAD}
+  fr.v.ce-ne-sont-pas-mes-oignons: {respelling: suh nuh sohn pa may-zo-NYOHN}
+  fr.v.avoir-la-peche: {respelling: a-vwar la PESH}
+  fr.v.en-faire-tout-un-fromage: {respelling: ahn fair too-tuhn fro-MAZH}
+  fr.v.mettre-son-grain-de-sel: {respelling: metr sohn GRAN duh SEL}
+  fr.v.avoir-du-pain-sur-la-planche: {respelling: a-vwar dew PAN sewr la PLAHNSH}
+  fr.v.il-pleut-des-cordes: {respelling: eel pluh day KORD}
+  fr.v.avoir-le-cafard: {respelling: a-vwar luh ka-FAR}
+  fr.v.avoir-la-flemme: {respelling: a-vwar la FLEM}
+  fr.v.casser-les-pieds: {respelling: ka-say lay PYAY}
+  fr.v.prendre-la-mouche: {respelling: prahndr la MOOSH}
+  fr.v.faire-la-grasse-matinee: {respelling: fair la gras ma-tee-NAY}
+  # end l61
+  # gen l62
+  fr.v.le-pote: {respelling: luh POT}
+  fr.v.la-thune: {respelling: la TEWN}
+  fr.v.le-resto: {respelling: luh res-TOH}
+  fr.v.bouffer: {respelling: boo-FAY}
+  fr.v.le-truc: {respelling: luh TREWK}
+  fr.v.le-bouquin: {respelling: luh boo-KAN}
+  fr.v.ouf: {respelling: OOF}
+  fr.v.chelou: {respelling: shuh-LOO}
+  fr.v.relou: {respelling: ruh-LOO}
+  fr.v.la-teuf: {respelling: la TUHF}
+  fr.v.zarbi: {respelling: zar-BEE}
+  fr.v.venere: {respelling: vay-NAIR}
+  fr.v.kiffer: {respelling: kee-FAY}
+  fr.v.vachement: {respelling: vash-MAHN}
+  fr.v.carrement: {respelling: ka-ray-MAHN}
+  fr.v.galerer: {respelling: ga-lay-RAY}
+  fr.v.la-galere: {respelling: la ga-LAIR}
+  fr.v.ca-craint: {respelling: sa KRAN}
+  fr.v.t-inquiete: {respelling: tan-KYET}
+  fr.v.ca-roule: {respelling: sa ROOL}
+  fr.v.laisser-tomber: {respelling: leh-say tohm-BAY}
+  fr.v.piger: {respelling: pee-ZHAY}
+  fr.v.bof: {respelling: BOF}
+  fr.v.avoir-la-dalle: {respelling: a-vwar la DAL}
+  # end l62
+  # gen l63
+  fr.v.plaisanter: {respelling: pleh-zahn-TAY}
+  fr.v.rigoler: {respelling: ree-go-LAY}
+  fr.v.taquiner: {respelling: ta-kee-NAY}
+  fr.v.se-moquer-de: {respelling: suh mo-KAY duh}
+  fr.v.eclater-de-rire: {respelling: ay-kla-tay duh REER}
+  fr.v.le-fou-rire: {respelling: luh foo REER}
+  fr.v.le-jeu-de-mots: {respelling: luh zhuh duh MOH}
+  fr.v.le-calembour: {respelling: luh ka-lahn-BOOR}
+  fr.v.la-devinette: {respelling: la duh-vee-NET}
+  fr.v.la-chute: {respelling: la SHEWT}
+  fr.v.tomber-a-plat: {respelling: tohm-bay a PLA}
+  fr.v.hilarant: {respelling: ee-la-RAHN}
+  fr.v.le-second-degre: {respelling: luh suh-gohn duh-GRAY}
+  fr.v.le-premier-degre: {respelling: luh pruh-myay duh-GRAY}
+  fr.v.ironique: {respelling: ee-ro-NEEK}
+  fr.v.le-sarcasme: {respelling: luh sar-KASM}
+  fr.v.pince-sans-rire: {respelling: pans sahn REER}
+  fr.v.l-autoderision: {respelling: loh-toh-day-ree-ZYOHN}
+  fr.v.l-humour: {respelling: lew-MOOR}
+  fr.v.l-humoriste: {respelling: lew-mo-REEST}
+  fr.v.le-sketch: {respelling: luh SKETCH}
+  fr.v.la-satire: {respelling: la sa-TEER}
+  fr.v.la-caricature: {respelling: la ka-ree-ka-TEWR}
+  fr.v.grincant: {respelling: gran-SAHN}
+  # end l63
+  # gen l64
+  fr.v.la-francophonie: {respelling: la frahn-ko-fo-NEE}
+  fr.v.francophone: {respelling: frahn-ko-FON}
+  fr.v.le-continent: {respelling: luh kohn-tee-NAHN}
+  fr.v.la-langue-maternelle: {respelling: la LAHNG ma-tair-NEL}
+  fr.v.bilingue: {respelling: bee-LANG}
+  fr.v.l-identite: {respelling: lee-dahn-tee-TAY}
+  fr.v.septante: {respelling: sep-TAHNT}
+  fr.v.nonante: {respelling: no-NAHNT}
+  fr.v.huitante: {respelling: wee-TAHNT}
+  fr.v.le-souper: {respelling: luh soo-PAY}
+  fr.v.le-diner: {respelling: luh dee-NAY}
+  fr.v.la-drache: {respelling: la DRASH}
+  fr.v.magasiner: {respelling: ma-ga-zee-NAY}
+  fr.v.la-fin-de-semaine: {respelling: la fan duh suh-MEN}
+  fr.v.le-courriel: {respelling: luh koo-RYEL}
+  fr.v.le-char: {respelling: luh SHAR}
+  fr.v.le-chum: {respelling: luh TCHOM}
+  fr.v.c-est-le-fun: {respelling: seh luh FON}
+  fr.v.l-emprunt: {respelling: lahn-PRUHN}
+  fr.v.l-anglicisme: {respelling: lahn-glee-SEESM}
+  fr.v.l-arabe: {respelling: la-RAB}
+  fr.v.enrichir: {respelling: ahn-ree-SHEER}
+  fr.v.la-richesse: {respelling: la ree-SHESS}
+  fr.v.le-metissage: {respelling: luh may-tee-SAZH}
+  # end l64
+  # gen l65
+  fr.v.la-dissertation: {respelling: la dee-sair-ta-SYOHN}
+  fr.v.la-problematique: {respelling: la pro-blay-ma-TEEK}
+  fr.v.il-convient-de: {respelling: eel kohn-VYAN duh}
+  fr.v.il-s-agit-de: {respelling: eel sa-ZHEE duh}
+  fr.v.la-transition: {respelling: la trahn-zee-SYOHN}
+  fr.v.le-paragraphe: {respelling: luh pa-ra-GRAF}
+  fr.v.certes: {respelling: SAIRT}
+  fr.v.or: {respelling: OR}
+  fr.v.des-lors: {respelling: deh LOR}
+  fr.v.par-ailleurs: {respelling: par a-YUHR}
+  fr.v.de-surcroit: {respelling: duh sewr-KRWA}
+  fr.v.d-une-part: {respelling: dewn PAR}
+  fr.v.force-est-de-constater: {respelling: FORS eh duh kohns-ta-TAY}
+  fr.v.l-enjeu: {respelling: lahn-ZHUH}
+  fr.v.considerable: {respelling: kohn-see-day-RABL}
+  fr.v.soulever: {respelling: sool-VAY}
+  fr.v.la-notion: {respelling: la no-SYOHN}
+  fr.v.definir: {respelling: day-fee-NEER}
+  fr.v.autrement-dit: {respelling: oh-truh-mahn DEE}
+  fr.v.reformuler: {respelling: ruh-for-mew-LAY}
+  fr.v.le-plagiat: {respelling: luh pla-ZHYA}
+  fr.v.la-reference: {respelling: la ray-fay-RAHNS}
+  fr.v.la-bibliographie: {respelling: la bee-blee-yo-gra-FEE}
+  fr.v.la-note-de-bas-de-page: {respelling: la NOT duh ba duh PAZH}
+  # end l65
+  # gen l66
+  fr.v.la-negociation: {respelling: la nay-go-syah-SYOHN}
+  fr.v.la-concession: {respelling: la kohn-say-SYOHN}
+  fr.v.la-contrepartie: {respelling: la kohn-truh-par-TEE}
+  fr.v.la-marge-de-manoeuvre: {respelling: la MARZH duh ma-NUHVR}
+  fr.v.l-impasse: {respelling: lan-PASS}
+  fr.v.debloquer: {respelling: day-blo-KAY}
+  fr.v.sous-reserve-de: {respelling: soo ray-ZAIRV duh}
+  fr.v.le-cas-echeant: {respelling: luh KAH ay-shay-AHN}
+  fr.v.l-accord: {respelling: la-KOR}
+  fr.v.la-ligne-rouge: {respelling: la LEEN-yuh ROOZH}
+  fr.v.souple: {respelling: SOOPL}
+  fr.v.l-ultimatum: {respelling: lewl-tee-ma-TOM}
+  fr.v.la-diplomatie: {respelling: la dee-plo-ma-SEE}
+  fr.v.le-diplomate: {respelling: luh dee-plo-MAT}
+  fr.v.l-ambassade: {respelling: lahn-ba-SAD}
+  fr.v.le-sommet: {respelling: luh so-MEH}
+  fr.v.le-traite: {respelling: luh treh-TAY}
+  fr.v.ratifier: {respelling: ra-tee-FYAY}
+  fr.v.le-differend: {respelling: luh dee-fay-RAHN}
+  fr.v.la-mediation: {respelling: la may-dya-SYOHN}
+  fr.v.apaiser: {respelling: a-pay-ZAY}
+  fr.v.la-tension: {respelling: la tahn-SYOHN}
+  fr.v.le-statu-quo: {respelling: luh sta-tew KWO}
+  fr.v.le-porte-parole: {respelling: luh port-pa-ROL}
+  # end l66
+  # gen l67
+  fr.v.il-est-imperatif-que: {respelling: ee-leh an-pay-ra-TEEF kuh}
+  fr.v.il-est-urgent-que: {respelling: ee-leh-tewr-ZHAHN kuh}
+  fr.v.les-emissions: {respelling: lay-zay-mee-SYOHN}
+  fr.v.reclamer: {respelling: ray-kla-MAY}
+  fr.v.le-militant: {respelling: luh mee-lee-TAHN}
+  fr.v.la-petition: {respelling: la pay-tee-SYOHN}
+  fr.v.le-pourcentage: {respelling: luh poor-sahn-TAZH}
+  fr.v.la-moyenne: {respelling: la mwa-YEN}
+  fr.v.doubler: {respelling: doo-BLAY}
+  fr.v.le-seuil: {respelling: luh SUHY}
+  fr.v.depasser: {respelling: day-pa-SAY}
+  fr.v.diminuer: {respelling: dee-mee-NWAY}
+  fr.v.la-secheresse: {respelling: la say-SHRESS}
+  fr.v.la-canicule: {respelling: la ka-nee-KEWL}
+  fr.v.l-inondation: {respelling: lee-nohn-da-SYOHN}
+  fr.v.la-biodiversite: {respelling: la byo-dee-vair-see-TAY}
+  fr.v.l-espece: {respelling: less-PESS}
+  fr.v.menace: {respelling: muh-na-SAY}
+  fr.v.l-eolienne: {respelling: lay-o-LYEN}
+  fr.v.la-sobriete: {respelling: la so-bree-yay-TAY}
+  fr.v.le-gaspillage: {respelling: luh gas-pee-YAZH}
+  fr.v.interdire: {respelling: an-tair-DEER}
+  fr.v.la-reglementation: {respelling: la ray-gluh-mahn-ta-SYOHN}
+  fr.v.l-empreinte-carbone: {respelling: lahn-PRANT kar-BON}
+  # end l67
+  # gen l68
+  fr.v.la-toile: {respelling: la TWAL}
+  fr.v.le-portrait: {respelling: luh por-TREH}
+  fr.v.la-sculpture: {respelling: la skewl-TEWR}
+  fr.v.la-nature-morte: {respelling: la na-TEWR MORT}
+  fr.v.abstrait: {respelling: ab-STREH}
+  fr.v.la-perspective: {respelling: la pair-spek-TEEV}
+  fr.v.pauvre: {respelling: POHVR}
+  fr.v.curieux: {respelling: kew-RYUH}
+  fr.v.brave: {respelling: BRAV}
+  fr.v.le-collectionneur: {respelling: luh ko-lek-syo-NUHR}
+  fr.v.le-meuble: {respelling: luh MUHBL}
+  fr.v.le-soldat: {respelling: luh sol-DA}
+  fr.v.meme: {respelling: MEM}
+  fr.v.unique: {respelling: ew-NEEK}
+  fr.v.pur: {respelling: PEWR}
+  fr.v.vrai: {respelling: VREH}
+  fr.v.la-coincidence: {respelling: la ko-an-see-DAHNS}
+  fr.v.le-vernissage: {respelling: luh vair-nee-SAZH}
+  fr.v.la-beaute: {respelling: la bo-TAY}
+  fr.v.la-laideur: {respelling: la leh-DUHR}
+  fr.v.audacieux: {respelling: oh-da-SYUH}
+  fr.v.la-galerie: {respelling: la gal-REE}
+  fr.v.le-mecene: {respelling: luh may-SEN}
+  fr.v.kitsch: {respelling: KEETCH}
+  # end l68
+  # gen l69
+  fr.v.sitot: {respelling: see-TOH}
+  fr.v.desormais: {respelling: day-zor-MEH}
+  fr.v.naguere: {respelling: na-GAIR}
+  fr.v.dorenavant: {respelling: do-ray-na-VAHN}
+  fr.v.repartir: {respelling: ruh-par-TEER}
+  fr.v.toujours-est-il-que: {respelling: too-zhoor eh-TEEL kuh}
+  fr.v.fut-ce: {respelling: FEWS}
+  fr.v.soutenu: {respelling: soot-NEW}
+  fr.v.la-tournure: {respelling: la toor-NEWR}
+  fr.v.l-elegance: {respelling: lay-lay-GAHNS}
+  fr.v.recherche: {respelling: ruh-shair-SHAY}
+  fr.v.le-style: {respelling: luh STEEL}
+  fr.v.ne-point: {respelling: nuh PWAN}
+  fr.v.nul: {respelling: NEWL}
+  fr.v.cense: {respelling: sahn-SAY}
+  fr.v.l-archaisme: {respelling: lar-ka-EESM}
+  fr.v.le-registre: {respelling: luh ruh-ZHEESTR}
+  fr.v.l-ouvrage: {respelling: loo-VRAZH}
+  fr.v.solliciter: {respelling: so-lee-see-TAY}
+  fr.v.je-vous-prie-de: {respelling: zhuh voo PREE duh}
+  fr.v.la-requete: {respelling: la ruh-KET}
+  fr.v.dans-l-attente-de: {respelling: dahn la-TAHNT duh}
+  fr.v.veuillez-agreer: {respelling: vuh-YAY a-gray-AY}
+  fr.v.distingue: {respelling: dees-tan-GAY}
+  # end l69
+  # gen l70
+  fr.v.resumer: {respelling: ray-zew-MAY}
+  fr.v.le-resume: {respelling: luh ray-zew-MAY}
+  fr.v.bref: {respelling: BREF}
+  fr.v.en-un-mot: {respelling: ahn-nuhn MOH}
+  fr.v.la-synthese: {respelling: la san-TEZ}
+  fr.v.en-gros: {respelling: ahn GROH}
+  fr.v.a-savoir: {respelling: a sa-VWAR}
+  fr.v.soit: {respelling: SWAT}
+  fr.v.c-est-a-dire: {respelling: seh-ta-DEER}
+  fr.v.en-d-autres-termes: {respelling: ahn DOH-truh TAIRM}
+  fr.v.paraphraser: {respelling: pa-ra-fra-ZAY}
+  fr.v.nuance: {respelling: nwahn-SAY}
+  fr.v.le-parcours: {respelling: luh par-KOOR}
+  fr.v.parcouru: {respelling: par-koo-REW}
+  fr.v.la-maitrise: {respelling: la meh-TREEZ}
+  fr.v.maitriser: {respelling: meh-tree-ZAY}
+  fr.v.l-aisance: {respelling: leh-ZAHNS}
+  fr.v.la-fluidite: {respelling: la flwee-dee-TAY}
+  fr.v.franchir: {respelling: frahn-SHEER}
+  fr.v.l-etape: {respelling: lay-TAP}
+  fr.v.l-aboutissement: {respelling: la-boo-teess-MAHN}
+  fr.v.perfectionner: {respelling: pair-fek-syo-NAY}
+  fr.v.autonome: {respelling: oh-to-NOM}
+  fr.v.poursuivre: {respelling: poor-SWEEVR}
+  # end l70
 
 sounds:
   - id: nasal-an

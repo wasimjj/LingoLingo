@@ -1,0 +1,25 @@
+# Level 43: Causes and consequences. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.etant-donne-que-le-train-est-en-panne-la-reunion-commence-plus-tard", text: "Étant donné que le train est en panne, la réunion commence plus tard."}
+- {id: "fr.s.vu-que-tu-es-la-aide-moi-un-peu", text: "Vu que tu es là, aide-moi un peu."}
+- {id: "fr.s.l-ascenseur-est-encore-en-panne", text: "L'ascenseur est encore en panne."}
+- {id: "fr.s.en-raison-d-une-greve-le-vol-est-supprime", text: "En raison d'une grève, le vol est supprimé."}
+- {id: "fr.s.dans-la-mesure-ou-c-est-possible-on-vous-rembourse", text: "Dans la mesure où c'est possible, on vous rembourse."}
+- {id: "fr.s.ce-service-a-ete-supprime", text: "Ce service a été supprimé."}
+- {id: "fr.s.il-a-beaucoup-plu-si-bien-que-la-route-est-fermee", text: "Il a beaucoup plu, si bien que la route est fermée."}
+- {id: "fr.s.il-parle-fort-de-sorte-que-tout-le-monde-l-entend", text: "Il parle fort, de sorte que tout le monde l'entend."}
+- {id: "fr.s.la-route-est-coupee-a-cause-de-la-neige", text: "La route est coupée à cause de la neige."}
+- {id: "fr.s.elle-etait-epuisee-au-point-que-tout-l-enervait", text: "Elle était épuisée, au point que tout l'énervait."}
+- {id: "fr.s.il-y-a-une-penurie-de-medecins", text: "Il y a une pénurie de médecins."}
+- {id: "fr.s.la-penurie-a-dure-de-sorte-que-les-prix-ont-augmente", text: "La pénurie a duré, de sorte que les prix ont augmenté."}
+- {id: "fr.s.je-suis-content-d-autant-plus-que-c-etait-inattendu", text: "Je suis content, d'autant plus que c'était inattendu.", alt: ["Je suis contente, d'autant plus que c'était inattendu."]}
+- {id: "fr.s.c-est-cher-d-autant-plus-que-la-qualite-est-moyenne", text: "C'est cher, d'autant plus que la qualité est moyenne."}
+- {id: "fr.s.le-resultat-est-plutot-moyen", text: "Le résultat est plutôt moyen."}
+- {id: "fr.s.le-trajet-est-long-sans-compter-que-les-trains-sont-pleins", text: "Le trajet est long, sans compter que les trains sont pleins."}
+- {id: "fr.s.je-suis-d-autant-plus-serein-que-j-ai-le-temps", text: "Je suis d'autant plus serein que j'ai le temps.", alt: ["Je suis d'autant plus sereine que j'ai le temps."]}
+- {id: "fr.s.mon-trajet-dure-une-heure", text: "Mon trajet dure une heure."}
+- {id: "fr.s.la-hausse-des-prix-entraine-une-baisse-de-la-consommation", text: "La hausse des prix entraîne une baisse de la consommation."}
+- {id: "fr.s.l-orage-a-provoque-des-coupures-de-courant", text: "L'orage a provoqué des coupures de courant."}
+- {id: "fr.s.on-observe-une-hausse-du-chomage", text: "On observe une hausse du chômage."}
+- {id: "fr.s.ce-probleme-decoule-d-une-mauvaise-decision", text: "Ce problème découle d'une mauvaise décision."}
+- {id: "fr.s.la-crise-a-aggrave-la-situation", text: "La crise a aggravé la situation."}
+- {id: "fr.s.quel-sera-l-impact-sur-les-familles", text: "Quel sera l'impact sur les familles ?"}

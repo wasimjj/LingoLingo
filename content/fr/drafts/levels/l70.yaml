@@ -1,0 +1,180 @@
+# Level 70 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 70
+cefr: C1.2
+stage: 7
+title: Mastery
+description: Summarise, rephrase and look back on how far you have come, then plan what comes next.
+goals:
+  - Summarise a text or a debate in a few sentences
+  - Rephrase and clarify with c'est-à-dire, à savoir and en d'autres termes
+  - Talk about your progress and your next goals in French
+units:
+  - title: Summing up
+    description: Say the essential in a few words.
+    tip: 'Bref = in short (spoken). En un mot = in a word. Synthétiser = to sum up several ideas.'
+    goals: [Summarise a text, Sum up a debate]
+    grammar:
+      id: fr.g.summarising
+      title: "Summarising"
+      summary: Pour résumer, l'auteur défend trois idées. Bref, tout le monde a raison.
+      body: |
+        - **Pour résumer,** … — To sum up, …
+        - **En un mot,** … — In a word, …
+        - **Bref,** … — In short, … (spoken)
+        - **L'auteur soutient que** … — The author argues that…
+        - **faire la synthèse de** — to bring together, to sum up
+    lessons:
+      - title: To sum up
+        vocab:
+          - [résumer, verb, ʁe.zy.me, ré-su-mer, "📝", [to summarise], ray-zew-MAY]
+          - [le résumé, noun, lə.ʁe.zy.me, le-ré-su-mé, "📄", [the summary], luh ray-zew-MAY, {g: m}]
+          - [bref, adverb, bʁɛf, bref, "✂️", [in short], BREF]
+        sentences:
+          - ["Pour résumer, l'auteur défend trois idées.", "To sum up, the author defends three ideas.", []]
+          - ["Fais un résumé de dix lignes.", "Write a ten-line summary.", []]
+          - ["Bref, tout le monde a raison.", "In short, everyone is right.", []]
+      - title: In a word
+        vocab:
+          - [en un mot, adverb, ɑ̃.nœ̃.mo, en-un-mot, "1️⃣", [in a word], ahn-nuhn MOH]
+          - [la synthèse, noun, la.sɛ̃.tɛz, la-syn-thèse, "🧩", [the synthesis, the overview], la san-TEZ, {g: f}]
+          - [en gros, adverb, ɑ̃.ɡʁo, en-gros, "🔎", [roughly, basically], ahn GROH]
+        sentences:
+          - ["En un mot, c'était inoubliable.", "In a word, it was unforgettable.", []]
+          - ["Faisons la synthèse du débat.", "Let's sum up the debate.", []]
+          - ["En gros, le livre parle de la solitude.", "Basically, the book is about loneliness.", []]
+    third: "Listen: what's the gist?"
+  - title: In other words
+    description: Rephrase, clarify and specify.
+    tip: 'À savoir = namely. Soit = that is, i.e. (in writing). En d''autres termes = in other words.'
+    goals: [Rephrase an idea, Clarify exactly what you mean]
+    grammar:
+      id: fr.g.clarifying
+      title: "Clarifying and rephrasing"
+      summary: Trois pays, à savoir la France, la Belgique et la Suisse. Soit 20 % de la population.
+      body: |
+        - **c'est-à-dire** — that is (to say)
+        - **à savoir** — namely
+        - **soit** — i.e., that is (with figures): *2 000 personnes, **soit** 20 %*
+        - **en d'autres termes** — in other words
+        - **paraphraser** — to paraphrase
+    lessons:
+      - title: Namely
+        vocab:
+          - [à savoir, adverb, a.sa.vwaʁ, à-sa-voir, "👉", [namely], a sa-VWAR]
+          - [soit, conjunction, swat, soit, "🟰", [that is, i.e. (with figures)], SWAT, {note: "pronounced swat here"}]
+          - [c'est-à-dire, adverb, sɛ.ta.diʁ, c'est-à-dire, "💬", [that is to say], seh-ta-DEER]
+        sentences:
+          - ["Trois pays, à savoir la France, la Belgique et la Suisse.", "Three countries, namely France, Belgium and Switzerland.", []]
+          - ["Deux mille personnes, soit vingt pour cent de la ville.", "Two thousand people, that is twenty per cent of the town.", []]
+          - ["Je pars demain, c'est-à-dire samedi.", "I'm leaving tomorrow, that is, Saturday.", []]
+      - title: Put another way
+        vocab:
+          - [en d'autres termes, adverb, ɑ̃.do.tʁə.tɛʁm, en-d'au-tres-ter-mes, "🔁", [in other words], ahn DOH-truh TAIRM]
+          - [paraphraser, verb, pa.ʁa.fʁa.ze, pa-ra-phra-ser, "🪞", [to paraphrase], pa-ra-fra-ZAY]
+          - [nuancé, adjective, nɥɑ̃.se, nuan-cé, "🎨", [nuanced, balanced], nwahn-SAY, {fem: nuancée, fem_ipa: nɥɑ̃.se}]
+        sentences:
+          - ["En d'autres termes, le projet est abandonné.", "In other words, the project has been dropped.", []]
+          - ["Peux-tu paraphraser cette phrase ?", "Can you paraphrase this sentence?", []]
+          - ["Son avis est très nuancé.", "Her opinion is very balanced.", []]
+    third: Say it another way
+  - title: Looking back
+    description: How far you have come.
+    tip: 'Le chemin parcouru = the distance covered, how far you have come. Plus… plus = the more… the more.'
+    goals: [Talk about your progress, Describe how your French has changed]
+    grammar:
+      id: fr.g.looking-back-progress
+      title: "Looking back"
+      summary: Plus je parle, plus je suis à l'aise. Quel chemin parcouru !
+      body: |
+        - **Plus** … **plus** … — The more… the more…
+        - **Moins** … **moins** … — The less… the less…
+        - **Quel chemin parcouru !** — How far you've come!
+        - **la maîtrise** — mastery, command · **maîtriser** — to master
+        - **l'aisance** (f) — ease · **la fluidité** — fluency
+    lessons:
+      - title: How far you've come
+        vocab:
+          - [le parcours, noun, lə.paʁ.kuʁ, le-par-cours, "🛤️", [the journey, the path], luh par-KOOR, {g: m}]
+          - [parcouru, adjective, paʁ.ku.ʁy, par-cou-ru, "🏁", [covered (distance)], par-koo-REW]
+          - [la maîtrise, noun, la.mɛ.tʁiz, la-maî-trise, "🏆", [mastery, command], la meh-TREEZ, {g: f}]
+        sentences:
+          - ["Ton parcours est impressionnant.", "Your journey is impressive.", []]
+          - ["Quel chemin parcouru depuis le premier niveau !", "How far you've come since the first level!", []]
+          - ["Ta maîtrise du français est remarquable.", "Your command of French is remarkable.", []]
+      - title: With ease
+        vocab:
+          - [maîtriser, verb, mɛ.tʁi.ze, maî-tri-ser, "🎯", [to master], meh-tree-ZAY, {ex: maîtrises}]
+          - [l'aisance, noun, lɛ.zɑ̃s, l'ai-sance, "😌", [ease, confidence], leh-ZAHNS, {g: f}]
+          - [la fluidité, noun, la.flɥi.di.te, la-flui-di-té, "🌊", [fluency, flow], la flwee-dee-TAY, {g: f}]
+        sentences:
+          - ["Tu maîtrises maintenant le subjonctif.", "You've now mastered the subjunctive.", []]
+          - ["Plus je parle, plus je gagne en aisance.", "The more I speak, the more confident I get.", []]
+          - ["La fluidité vient avec la pratique.", "Fluency comes with practice.", []]
+    third: Review
+  - title: What comes next
+    description: Keep improving on your own.
+    tip: 'Quand j''aurai fini… = When I have finished… (future perfect after quand).'
+    goals: [Plan your next steps, Talk about learning on your own]
+    grammar:
+      id: fr.g.next-steps
+      title: "Planning next steps"
+      summary: Quand j'aurai terminé ce cours, je lirai des romans en français.
+      body: |
+        After **quand / dès que / une fois que** about the future, French uses the **future** (or future perfect):
+        - *Quand j'**aurai terminé** ce cours, je **lirai** des romans.*
+        - **franchir une étape** — to reach a milestone
+        - **perfectionner** — to perfect, to polish
+        - **autonome** — independent, self-directed
+    lessons:
+      - title: A milestone
+        vocab:
+          - [franchir, verb, fʁɑ̃.ʃiʁ, fran-chir, "🚩", [to cross, to reach (a milestone)], frahn-SHEER, {ex: franchi}]
+          - [l'étape, noun, le.tap, l'é-tape, "🪜", [the stage, the step], lay-TAP, {g: f}]
+          - [l'aboutissement, noun, la.bu.tis.mɑ̃, l'a-bou-ti-ssement, "🎓", [the culmination, the result], la-boo-teess-MAHN, {g: m}]
+        sentences:
+          - ["Tu as franchi une étape importante.", "You've reached an important milestone.", []]
+          - ["La prochaine étape, c'est de lire des romans.", "The next step is to read novels.", []]
+          - ["Ce niveau est l'aboutissement de beaucoup d'efforts.", "This level is the culmination of a lot of effort.", []]
+      - title: On your own
+        vocab:
+          - [perfectionner, verb, pɛʁ.fɛk.sjɔ.ne, per-fec-tio-nner, "✨", [to perfect, to polish], pair-fek-syo-NAY]
+          - [autonome, adjective, o.tɔ.nɔm, au-to-nome, "🧭", [independent, self-directed], oh-to-NOM]
+          - [poursuivre, verb, puʁ.sɥivʁ, pour-sui-vre, "🏃", [to carry on, to pursue], poor-SWEEVR]
+        sentences:
+          - ["Je veux perfectionner mon accent.", "I want to polish my accent.", []]
+          - ["Tu es désormais un apprenant autonome.", "You are now an independent learner.", []]
+          - ["Quand j'aurai terminé ce cours, je vais poursuivre en lisant la presse.", "When I've finished this course, I'll carry on by reading the press.", []]
+    third: Your French story
+glossary:
+  - ["l'auteur", lo.tœʁ, le + auteur, [the author]]
+  - [trois, tʁwa, "", [three]]
+  - [idées, i.de, idée, [ideas]]
+  - [lignes, liɲ, ligne, [lines]]
+  - [inoubliable, i.nu.bli.jabl, "", [unforgettable]]
+  - [faisons, fə.zɔ̃, faire, ["let's make"]]
+  - [débat, de.ba, "", [debate]]
+  - [France, fʁɑ̃s, "", [France]]
+  - [ville, vil, "", [town]]
+  - [samedi, sam.di, "", [Saturday]]
+  - [abandonné, a.bɑ̃.dɔ.ne, abandonner, [dropped, abandoned]]
+  - [peux-tu, pø.ty, pouvoir, [can you]]
+  - [phrase, fʁaz, "", [sentence]]
+  - [impressionnant, ɛ̃.pʁɛ.sjɔ.nɑ̃, "", [impressive]]
+  - [chemin, ʃə.mɛ̃, "", [path, way]]
+  - [niveau, ni.vo, "", [level]]
+  - [remarquable, ʁə.maʁ.kabl, "", [remarkable]]
+  - [maîtrises, mɛ.tʁiz, maîtriser, [master]]
+  - [subjonctif, syb.ʒɔ̃k.tif, "", [subjunctive]]
+  - [aisance, ɛ.zɑ̃s, "", [ease]]
+  - [franchi, fʁɑ̃.ʃi, franchir, [reached, crossed]]
+  - [étape, e.tap, "", [step, stage]]
+  - [lire, liʁ, "", [to read]]
+  - [romans, ʁɔ.mɑ̃, roman, [novels]]
+  - ["d'efforts", de.fɔʁ, de + efforts, [of effort]]
+  - [accent, ak.sɑ̃, "", [accent]]
+  - [apprenant, a.pʁə.nɑ̃, "", [learner]]
+  - ["j'aurai", ʒo.ʁe, je + avoir, [I will have]]
+  - [lisant, li.zɑ̃, lire, [reading]]
+  - [presse, pʁɛs, "", [press]]
+  - [livre, livʁ, "", [book]]
+  - [solitude, sɔ.li.tyd, "", [loneliness]]

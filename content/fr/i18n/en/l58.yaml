@@ -1,0 +1,139 @@
+# English overlay for level 58. Drafted by AI: not yet reviewed.
+fr.l58:
+  title: "Feelings and relationships"
+  description: "Name complex feelings, compare with ne explétif, and handle conflict with empathy."
+  goals:
+    - {id: g1, review: draft_ai, text: "Name complex feelings like guilt, shame and resentment"}
+    - {id: g2, review: draft_ai, text: "Compare with plus… que je ne pensais"}
+    - {id: g3, review: draft_ai, text: "Handle a conflict calmly and show empathy"}
+fr.l58.u1:
+  title: "Mixed feelings"
+  description: "Naming complex emotions."
+  tip: "Éprouver / ressentir = to feel (an emotion). Culpabiliser = to feel guilty."
+  goals:
+    - {id: g1, review: draft_ai, text: "Name a complex feeling"}
+    - {id: g2, review: draft_ai, text: "Say what you feel and why"}
+fr.l58.u1.k1: {title: "Guilt and shame"}
+fr.l58.u1.k2: {title: "Anger and resentment"}
+fr.l58.u1.k3: {title: "Listen: how do they feel?"}
+fr.l58.u1.k4: {title: "Checkpoint"}
+fr.l58.u2:
+  title: "More than I thought"
+  description: "After a comparison, careful French adds a \"ne\" that is not negative."
+  tip: "C'est plus difficile que je ne pensais = it's harder than I thought. The \"ne\" is optional and formal."
+  goals:
+    - {id: g1, review: draft_ai, text: "Compare with ne explétif"}
+    - {id: g2, review: draft_ai, text: "Say something was better or worse than expected"}
+fr.l58.u2.k1: {title: "Harder than I thought"}
+fr.l58.u2.k2: {title: "Better than expected"}
+fr.l58.u2.k3: {title: "Compare then and now"}
+fr.l58.u2.k4: {title: "Checkpoint"}
+fr.l58.u3:
+  title: "Putting yourself in their shoes"
+  description: "Empathy and kindness."
+  tip: "Se mettre à la place de quelqu'un = to put yourself in someone's shoes. Bienveillant = kind, caring."
+  goals:
+    - {id: g1, review: draft_ai, text: "Show empathy"}
+    - {id: g2, review: draft_ai, text: "Encourage someone to confide"}
+fr.l58.u3.k1: {title: "In their shoes"}
+fr.l58.u3.k2: {title: "Confiding"}
+fr.l58.u3.k3: {title: "Review"}
+fr.l58.u3.k4: {title: "Checkpoint"}
+fr.l58.u4:
+  title: "Clearing the air"
+  description: "Reproaches and making peace."
+  tip: "En vouloir à quelqu'un = to hold it against someone. Reprocher qqch à qqn = to blame someone for something."
+  goals:
+    - {id: g1, review: draft_ai, text: "Express a reproach calmly"}
+    - {id: g2, review: draft_ai, text: "Make peace after a conflict"}
+fr.l58.u4.k1: {title: "I hold it against you"}
+fr.l58.u4.k2: {title: "Making peace"}
+fr.l58.u4.k3: {title: "Make peace"}
+fr.l58.u4.k4: {title: "Checkpoint"}
+
+fr.s.j-eprouve-un-vrai-sentiment-de-culpabilite: {tr: "I feel real guilt."}
+fr.s.elle-a-honte-de-ce-qu-elle-a-dit: {tr: "She's ashamed of what she said."}
+fr.s.il-n-y-a-aucune-honte-a-demander-de-l-aide: {tr: "There's no shame in asking for help."}
+fr.s.il-est-rouge-de-colere: {tr: "He's red with anger."}
+fr.s.je-ne-lui-garde-pas-rancune: {tr: "I don't hold a grudge against him.", alt: ["I don't bear her any resentment."]}
+fr.s.ne-sois-pas-vexe-c-etait-une-blague: {tr: "Don't be offended, it was a joke."}
+fr.s.il-est-moins-introverti-qu-il-n-en-a-l-air: {tr: "He's less introverted than he looks."}
+fr.s.tu-as-l-air-fatigue: {tr: "You look tired."}
+fr.s.elle-manque-de-confiance-en-soi: {tr: "She lacks self-confidence."}
+fr.s.c-est-plus-complique-que-je-ne-le-pensais: {tr: "It's more complicated than I thought."}
+fr.s.elle-a-surmonte-son-angoisse: {tr: "She overcame her anxiety."}
+fr.s.il-est-plus-epanoui-qu-il-ne-l-etait-avant: {tr: "He is more fulfilled than he was before."}
+fr.s.mets-toi-a-sa-place: {tr: "Put yourself in their shoes."}
+fr.s.l-empathie-ca-s-apprend: {tr: "Empathy can be learned."}
+fr.s.je-comprends-ce-que-tu-ressens: {tr: "I understand how you feel."}
+fr.s.tu-peux-te-confier-a-moi: {tr: "You can confide in me."}
+fr.s.ma-prof-etait-tres-bienveillante: {tr: "My teacher was very caring."}
+fr.s.la-solitude-pese-sur-beaucoup-de-personnes-agees: {tr: "Loneliness weighs on many elderly people."}
+fr.s.il-en-veut-a-tout-le-monde: {tr: "He holds a grudge against everyone.", alt: ["He resents everybody."]}
+fr.s.je-ne-te-reproche-rien: {tr: "I'm not blaming you for anything."}
+fr.s.ce-n-est-pas-un-reproche: {tr: "It's not a criticism."}
+fr.s.je-tiens-a-toi-c-est-pour-ca-que-je-te-le-dis: {tr: "I care about you, that's why I'm telling you."}
+fr.s.il-fallait-crever-l-abces: {tr: "We needed to clear the air."}
+fr.s.c-etait-juste-un-malentendu: {tr: "It was just a misunderstanding."}
+fr.g.complex-feelings:
+  title: "Complex feelings"
+  summary: "J'éprouve un sentiment de culpabilité. Elle a honte de ce qu'elle a dit."
+  body: |
+    - **éprouver / ressentir** un sentiment — to feel an emotion
+    - **la culpabilité** — guilt · **culpabiliser** — to feel guilty
+    - **avoir honte de** — to be ashamed of · **la honte** — shame
+    - **la colère** — anger · **la rancune** — resentment
+    - **être vexé(e)** — to be offended, hurt
+fr.v.eprouver: {gloss: ["to feel", "to experience"]}
+fr.v.la-culpabilite: {gloss: ["guilt"]}
+fr.v.la-honte: {gloss: ["shame"]}
+fr.v.la-colere: {gloss: ["anger"]}
+fr.v.la-rancune: {gloss: ["resentment", "grudge"]}
+fr.v.vexe: {gloss: ["offended", "hurt"]}
+fr.g.ne-expletif-comparison:
+  title: "Plus… que je ne pensais"
+  summary: "C'est plus compliqué que je ne le pensais. Il est moins introverti qu'il n'en a l'air."
+  body: |
+    After **plus / moins / autre… que** + clause, formal French adds **ne** (not negative):
+
+    - *C'est plus compliqué **que je ne** le pensais.* — It's more complicated than I thought.
+    - *Il est moins réservé **qu'il n'**en a l'air.* — He's less introverted than he looks.
+    - Everyday: *C'est plus compliqué que je pensais.*
+
+    **avoir l'air** = to look, to seem.
+fr.v.introverti: {gloss: ["introverted"]}
+fr.v.avoir-l-air: {gloss: ["to look", "to seem"]}
+fr.v.la-confiance-en-soi: {gloss: ["self-confidence"]}
+fr.v.surmonter: {gloss: ["to overcome"]}
+fr.v.l-angoisse: {gloss: ["anxiety", "anguish"]}
+fr.v.epanoui: {gloss: ["fulfilled", "blossoming"]}
+fr.g.empathy:
+  title: "Empathy"
+  summary: "Mets-toi à sa place. Tu peux te confier à moi."
+  body: |
+    - **se mettre à la place de** — to put yourself in someone's shoes
+    - **se confier à** — to confide in
+    - **l'empathie** (f) — empathy
+    - **bienveillant(e)** — kind, caring · **la bienveillance**
+    - **Je comprends ce que tu ressens.** — I understand how you feel.
+fr.v.se-mettre-a-la-place: {gloss: ["to put yourself in someone's shoes"]}
+fr.v.l-empathie: {gloss: ["empathy"]}
+fr.v.ressentir: {gloss: ["to feel"]}
+fr.v.se-confier: {gloss: ["to confide"]}
+fr.v.bienveillant: {gloss: ["kind", "caring"]}
+fr.v.la-solitude: {gloss: ["loneliness", "solitude"]}
+fr.g.reproach:
+  title: "Reproaches and making peace"
+  summary: "Je t'en veux un peu. Je ne te reproche rien."
+  body: |
+    - **en vouloir à** qqn — to hold it against someone: *Je t'en veux.*
+    - **reprocher** qqch **à** qqn — to blame someone for something
+    - **le reproche** — the reproach
+    - **tenir à** qqn — to care about someone: *Je tiens à toi.*
+    - **crever l'abcès** — to clear the air (lit. lance the abscess)
+fr.v.en-vouloir-a: {gloss: ["to hold it against"]}
+fr.v.reprocher: {gloss: ["to blame", "to reproach"]}
+fr.v.le-reproche: {gloss: ["the reproach", "the criticism"]}
+fr.v.tenir-a: {gloss: ["to care about", "to be attached to"]}
+fr.v.crever-l-abces: {gloss: ["to clear the air"]}
+fr.v.le-malentendu: {gloss: ["the misunderstanding"]}

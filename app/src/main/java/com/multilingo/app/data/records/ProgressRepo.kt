@@ -174,14 +174,17 @@ class ProgressRepo(
     } ?: GoalPlan()
     fun saveGoalPlan(g: GoalPlan) = setPref("goal_time", JSONObject().put("min", g.minutes).put("next", g.next).put("from", g.nextFrom?.toString() ?: ""))
 
-    /** Accuracy of each first lesson completion, oldest first. Completions saved before this was recorded are not counted. */
-    fun firstCompletions(): List<Int> = store.all("xp").filter { it.key.startsWith("lesson|") && it.data.has("acc") }
+    /** Accuracy of each first lesson completion ([courseId]: of one course), oldest first. Completions saved before this was recorded are not counted. */
+    fun firstCompletions(courseId: String? = null): List<Int> = store.all("xp").filter { it.key.startsWith(if (courseId == null) "lesson|" else "lesson|$courseId|") && it.data.has("acc") }
         .sortedBy { it.ts }.map { it.data.optInt("acc") }
 
-    fun recordMistake(courseId: String, itemId: String, skill: String) {
+    /** Returns how often the item has been missed since it was last mastered. */
+    fun recordMistake(courseId: String, itemId: String, skill: String): Int {
         val key = "$courseId|$itemId"
         val old = store.get("mistake", key)?.takeIf { !it.deleted }?.data
-        write("mistake", key, JSONObject().put("count", (old?.optInt("count") ?: 0) + 1).put("last", today().toString()).put("skill", skill))
+        val count = (old?.optInt("count") ?: 0) + 1
+        write("mistake", key, JSONObject().put("count", count).put("last", today().toString()).put("skill", skill))
+        return count
     }
 
     /** Removing a mistake writes a tombstone, so the deletion reaches every device. */
@@ -240,6 +243,10 @@ class ProgressRepo(
             .mapNotNull { it.key.substringAfter('|').toIntOrNull() }.toSet(),
         startLevel = enrollments().firstOrNull { it.courseId == courseId }?.startLevel ?: 1,
     )
+
+    /** Best accuracy of each passed level test. */
+    fun testBests(courseId: String): Map<Int, Int> = store.all("level_test").filter { it.key.startsWith("$courseId|") && it.data.optBoolean("passed") }
+        .mapNotNull { r -> r.key.substringAfter('|').toIntOrNull()?.let { it to r.data.optInt("best") } }.toMap()
 
     fun lessonBests(courseId: String): Map<String, Int> = store.all("lesson", includeDeleted = true)
         .filter { it.key.startsWith("$courseId|") }.associate { it.key.substringAfter('|') to it.data.optInt("best") }

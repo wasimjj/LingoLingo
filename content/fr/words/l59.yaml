@@ -1,0 +1,30 @@
+# Level 59: City life. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.quittent", text: "quittent", ipa: "kit", of: "quitter", review: "draft_ai"}
+- {id: "fr.w.s-aggrave", text: "s'aggrave", ipa: "sa.ɡʁav", of: "s'aggraver", review: "draft_ai"}
+- {id: "fr.w.monter", text: "monter", ipa: "mɔ̃.te", review: "draft_ai"}
+- {id: "fr.w.peripherique", text: "périphérique", ipa: "pe.ʁi.fe.ʁik", review: "draft_ai"}
+- {id: "fr.w.transports", text: "transports", ipa: "tʁɑ̃s.pɔʁ", of: "transport", review: "draft_ai"}
+- {id: "fr.w.reseau", text: "réseau", ipa: "ʁe.zo", review: "draft_ai"}
+- {id: "fr.w.pointe", text: "pointe", ipa: "pwɛ̃t", review: "draft_ai"}
+- {id: "fr.w.cyclable", text: "cyclable", ipa: "si.klabl", review: "draft_ai"}
+- {id: "fr.w.amenage", text: "aménagé", ipa: "a.me.na.ʒe", of: "aménager", review: "draft_ai"}
+- {id: "fr.w.zone", text: "zone", ipa: "zon", review: "draft_ai"}
+- {id: "fr.w.pietonne", text: "piétonne", ipa: "pje.tɔn", of: "piéton", review: "draft_ai"}
+- {id: "fr.w.inegalites", text: "inégalités", ipa: "i.ne.ɡa.li.te", of: "inégalité", review: "draft_ai"}
+- {id: "fr.w.creusent", text: "creusent", ipa: "kʁøz", of: "se creuser", review: "draft_ai"}
+- {id: "fr.w.d-etudiants", text: "d'étudiants", ipa: "de.ty.djɑ̃", of: "de + étudiants", review: "draft_ai"}
+- {id: "fr.w.sans-abri", text: "sans-abri", ipa: "sɑ̃.za.bʁi", review: "draft_ai"}
+- {id: "fr.w.voisins", text: "voisins", ipa: "vwa.zɛ̃", of: "voisin", review: "draft_ai"}
+- {id: "fr.w.essentielle", text: "essentielle", ipa: "e.sɑ̃.sjɛl", of: "essentiel", review: "draft_ai"}
+- {id: "fr.w.recree", text: "recrée", ipa: "ʁə.kʁe", of: "recréer", review: "draft_ai"}
+- {id: "fr.w.lien", text: "lien", ipa: "ljɛ̃", review: "draft_ai"}
+- {id: "fr.w.loyers", text: "loyers", ipa: "lwa.je", of: "loyer", review: "draft_ai"}
+- {id: "fr.w.logements", text: "logements", ipa: "lɔʒ.mɑ̃", of: "logement", review: "draft_ai"}
+- {id: "fr.w.aides", text: "aides", ipa: "ɛd", of: "aide", review: "draft_ai"}
+- {id: "fr.w.vieux", text: "vieux", ipa: "vjø", review: "draft_ai"}
+- {id: "fr.w.immeubles", text: "immeubles", ipa: "i.mœbl", of: "immeuble", review: "draft_ai"}
+- {id: "fr.w.abordables", text: "abordables", ipa: "a.bɔʁ.dabl", of: "abordable", review: "draft_ai"}
+- {id: "fr.w.centre", text: "centre", ipa: "sɑ̃tʁ", review: "draft_ai"}
+- {id: "fr.w.pourvu", text: "pourvu", ipa: "puʁ.vy", review: "draft_ai"}
+- {id: "fr.w.mettre", text: "mettre", ipa: "mɛtʁ", review: "draft_ai"}
+- {id: "fr.w.social", text: "social", ipa: "sɔ.sjal", review: "draft_ai"}

@@ -1,0 +1,25 @@
+# Level 57: Big questions. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.s-achete", text: "s'achète", ipa: "sa.ʃɛt", of: "s'acheter", review: "draft_ai"}
+- {id: "fr.w.prix", text: "prix", ipa: "pʁi", review: "draft_ai"}
+- {id: "fr.w.bonheur", text: "bonheur", ipa: "bɔ.nœʁ", review: "draft_ai"}
+- {id: "fr.w.existe-t-il", text: "existe-t-il", ipa: "ɛɡ.zis.til", of: "exister", review: "draft_ai"}
+- {id: "fr.w.mene-2", text: "mène", ipa: "mɛn", of: "mener", review: "draft_ai"}
+- {id: "fr.w.tranquille", text: "tranquille", ipa: "tʁɑ̃.kil", review: "draft_ai"}
+- {id: "fr.w.riche", text: "riche", ipa: "ʁiʃ", review: "draft_ai"}
+- {id: "fr.w.soit-il", text: "soit-il", ipa: "swa.til", of: "être", review: "draft_ai"}
+- {id: "fr.w.peur", text: "peur", ipa: "pœʁ", review: "draft_ai"}
+- {id: "fr.w.pauvre", text: "pauvre", ipa: "povʁ", review: "draft_ai"}
+- {id: "fr.w.efforts", text: "efforts", ipa: "e.fɔʁ", of: "effort", review: "draft_ai"}
+- {id: "fr.w.fasses", text: "fasses", ipa: "fas", of: "faire", review: "draft_ai"}
+- {id: "fr.w.soutiendrai", text: "soutiendrai", ipa: "su.tjɛ̃.dʁe", of: "soutenir", review: "draft_ai"}
+- {id: "fr.w.soyez", text: "soyez", ipa: "swa.je", of: "être", review: "draft_ai"}
+- {id: "fr.w.bienvenus", text: "bienvenus", ipa: "bjɛ̃v.ny", of: "bienvenu", review: "draft_ai"}
+- {id: "fr.w.ailles", text: "ailles", ipa: "aj", of: "aller", review: "draft_ai"}
+- {id: "fr.w.ecris-moi", text: "écris-moi", ipa: "e.kʁi.mwa", of: "écrire", review: "draft_ai"}
+- {id: "fr.w.respecte", text: "respecte", ipa: "ʁɛs.pɛkt", of: "respecter", review: "draft_ai"}
+- {id: "fr.w.l-homme", text: "l'homme", ipa: "lɔm", of: "le + homme", review: "draft_ai"}
+- {id: "fr.w.egoiste", text: "égoïste", ipa: "e.ɡɔ.ist", review: "draft_ai"}
+- {id: "fr.w.arbitre", text: "arbitre", ipa: "aʁ.bitʁ", review: "draft_ai"}
+- {id: "fr.w.croyez-vous", text: "croyez-vous", ipa: "kʁwa.je.vu", of: "croire", review: "draft_ai"}
+- {id: "fr.w.comblee", text: "comblée", ipa: "kɔ̃.ble", of: "comblé", review: "draft_ai"}
+- {id: "fr.w.heureux", text: "heureux", ipa: "œ.ʁø", review: "draft_ai"}

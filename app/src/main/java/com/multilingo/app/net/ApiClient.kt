@@ -72,11 +72,18 @@ class ApiClient(
     suspend fun login(email: String, password: String): ApiResult<Session> =
         authCall("/v1/auth/login", JSONObject().put("email", email).put("password", password))
 
+    suspend fun google(idToken: String, nativeLang: String): ApiResult<Session> =
+        authCall("/v1/auth/google", JSONObject().put("id_token", idToken).put("native_lang", nativeLang))
+
     suspend fun logout() {
         val s = session ?: return
         setSession(null)
         call("POST", "/v1/auth/logout", JSONObject().put("refresh_token", s.refreshToken)) // best effort
     }
+
+    /** Deletes the account and everything the server keeps for it (server api/auth.py `DELETE /v1/me`); the session ends. */
+    suspend fun deleteAccount(): ApiResult<JSONObject> =
+        authed("DELETE", "/v1/me").also { if (it is ApiResult.Ok) setSession(null) }
 
     suspend fun getProgress(): ApiResult<Snapshot> {
         val pid = session?.profileId ?: return ApiResult.Failure(401, UiText.res(R.string.net_not_signed_in))

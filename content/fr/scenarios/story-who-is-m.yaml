@@ -1,0 +1,170 @@
+# Story mission "Who is M.?", scene 1 (docs/MISSIONS_PLAN.md). A sample for the owner: not in the store app until `review` is approved.
+- id: fr.sc.who-is-m-1
+  category: cafe
+  cefr: A1.2
+  unlock_level: 5
+  setting: bakery
+  story: true
+  review: draft_ai
+  characters: [{id: baker, voice: f}]
+  vocab: [fr.v.la-boulangerie, fr.v.le-croissant, fr.v.en-retard]
+  grammar: [fr.g.je-voudrais]
+  objectives: [explain, theo, order, message, directions, decide]
+  start: t1
+  turns:
+    - id: t1
+      by: baker
+      say: "Enfin ! Vous êtes en retard ! Voilà votre tablier."
+      replies:
+        - id: mistake
+          objective: explain
+          next: t3
+          accept: ["Pardon ? Je ne travaille pas ici.", "Je ne travaille pas ici.", "Non, je suis en vacances.", "C'est une erreur.", "Non, ce n'est pas moi.", "Désolé, je ne travaille pas ici.", "Désolée, je ne travaille pas ici.", "Je ne suis pas en retard."]
+          keywords: [[travaille, vacances, erreur, client, cliente, touriste, non, pas]]
+        - id: play_along
+          next: t2
+          accept: ["Pardon, je suis en retard !", "D'accord, merci.", "Merci !", "Oui, désolé !", "Oui, désolée !", "Pas de problème."]
+          keywords: [[accord, oui, merci, retard, desole, desolee, pardon]]
+    - id: t2
+      by: baker
+      say: "Le pain est là, les croissants sont là. Et vous, c'est Théo, n'est-ce pas ?"
+      replies:
+        - id: not_theo
+          objective: explain
+          next: t3
+          accept: ["Non, je ne m'appelle pas Théo.", "Non, je ne suis pas Théo.", "Non, je m'appelle *.", "Non, ce n'est pas moi.", "Non, je ne travaille pas ici."]
+          keywords: [[non, pas]]
+        - id: be_theo
+          next: t2b
+          accept: ["Euh… oui, c'est moi !", "Oui, c'est moi.", "Oui, je m'appelle Théo.", "Oui, je suis Théo."]
+          keywords: [[oui, theo, moi, accord]]
+    - id: t2b
+      by: baker
+      say: "Très bien, Théo ! Alors, une question facile : un croissant, c'est combien ?"
+      replies:
+        - id: confess
+          objective: explain
+          next: t3
+          accept: ["Je ne sais pas. Je ne suis pas Théo !", "Je ne sais pas.", "Désolé, je ne suis pas Théo.", "Désolée, je ne suis pas Théo.", "Pardon, je ne travaille pas ici."]
+          keywords: [[pas, desole, desolee, erreur]]
+        - id: guess
+          next: t2c
+          accept: ["Dix euros ?", "Un euro ?", "Deux euros.", "Un euro vingt.", "C'est * euros."]
+          keywords: [[euro, euros]]
+    - id: t2c
+      by: baker
+      say: "Quoi ? Mais non ! Théo connaît les prix. Vous n'êtes pas Théo !"
+      replies:
+        - id: admit
+          objective: explain
+          next: t3
+          accept: ["Non. Je ne travaille pas ici !", "Non, c'est une erreur.", "Non, désolé.", "Non, désolée.", "C'est vrai, je ne suis pas Théo.", "Pardon, c'est une erreur."]
+          keywords: [[non, vrai, pas, erreur, desole, desolee, pardon, oui]]
+    - id: t3
+      by: baker
+      say: "Vous n'êtes pas Théo ? Mais alors, où est Théo ? Et lui, derrière vous, c'est qui ?"
+      replies:
+        - id: ask_him
+          objective: theo
+          next: t4
+          accept: ["Pardon monsieur, vous êtes Théo ?", "Vous êtes Théo ?", "C'est Théo ?", "Excusez-moi, vous vous appelez comment ?", "Comment vous appelez-vous ?", "C'est peut-être Théo !"]
+          keywords: [[theo, appelez, nom]]
+        - id: unknown
+          next: t3b
+          accept: ["Je ne sais pas.", "Je ne sais pas, madame.", "Je ne connais pas ce monsieur."]
+          keywords: [[pas, sais]]
+    - id: t3b
+      by: baker
+      say: "Moi non plus ! Il attend, il sourit, il ne dit rien. Demandez-lui son nom !"
+      replies:
+        - id: ask_name
+          objective: theo
+          next: t4
+          accept: ["Vous vous appelez comment ?", "Pardon monsieur, vous êtes Théo ?", "Vous êtes Théo ?", "Comment vous appelez-vous ?", "Bonjour, vous êtes Théo ?"]
+          keywords: [[theo, appelez, nom, comment]]
+    - id: t4
+      by: baker
+      say: "C'est lui ! Dix minutes derrière vous, et il ne dit rien ! Bon. Et vous, vous désirez ?"
+      replies:
+        - id: order
+          objective: order
+          next: t5
+          accept: ["Un croissant, s'il vous plaît.", "Je voudrais un croissant, s'il vous plaît.", "Deux croissants, s'il vous plaît.", "Une baguette, s'il vous plaît.", "Je voudrais une baguette.", "Un pain au chocolat, s'il vous plaît.", "Un café, s'il vous plaît."]
+          keywords: [[croissant, croissants, baguette, pain, chocolat, eau, sandwich, cafe]]
+        - id: nothing
+          objective: order  # she gives you one anyway
+          next: t4b
+          accept: ["Rien, merci.", "Non, merci.", "Rien, merci, madame.", "Je ne veux rien, merci."]
+          keywords: [[rien, non]]
+    - id: t4b
+      by: baker
+      say: "Rien ? À Paris ? Impossible ! Voilà un croissant, c'est gratuit. Mais… il y a un problème ?"
+      replies: &problem
+        - id: message
+          objective: message
+          next: t6
+          accept: ["J'ai un message de M. Mais qui est M. ?", "Oui. Qui est M. ?", "J'ai un message bizarre.", "J'ai un message, mais je ne connais pas M.", "Oui, j'ai un message de M."]
+          keywords: [[message, "qui est", m]]
+        - id: cafe
+          next: t5b
+          accept: ["Je cherche le Café de la Lune.", "Vous connaissez le Café de la Lune ?", "Où est le Café de la Lune ?"]
+          keywords: [[lune, cafe, cherche]]
+        - id: fine
+          next: t5c
+          accept: ["Non, tout va bien.", "Non, ça va, merci.", "Tout va bien, merci."]
+          keywords: [[non, bien, va]]
+    - id: t5
+      by: baker
+      say: "Voilà, c'est gratuit ! Vous, vous parlez : j'adore ! Mais… il y a un problème ?"
+      replies: *problem
+    - id: t5b
+      by: baker
+      say: "Le Café de la Lune ? Très bon café ! Vous avez rendez-vous avec qui ?"
+      replies: &whoism
+        - id: tell
+          objective: message
+          next: t6
+          accept: ["Avec M. Mais qui est M. ?", "Je ne sais pas. J'ai un message de M.", "Avec M.", "Je ne sais pas.", "J'ai un message bizarre."]
+          keywords: [[message, m, pas, "qui est"]]
+    - id: t5c
+      by: baker
+      say: "Mais non ! Vous regardez votre téléphone, et il est tout noir. Qui vous écrit ?"
+      replies: *whoism
+    - id: t6
+      by: baker
+      say: "M. ? Je connais Marc, Marie et Michel. Michel, c'est mon mari. Ce n'est pas lui, j'espère !"
+      replies:
+        - id: tease
+          next: t6b
+          accept: ["C'est peut-être Michel !", "Si, c'est Michel !", "Et où est Michel ce soir ?"]
+          keywords: [[michel, mari]]
+        - id: where
+          objective: directions
+          next: t7
+          accept: ["Où est le Café de la Lune ?", "Le Café de la Lune, c'est loin ?", "Pour aller au Café de la Lune, s'il vous plaît ?", "Je cherche le Café de la Lune.", "C'est où, le Café de la Lune ?"]
+          keywords: [["ou", loin, lune, aller, cherche]]
+    - id: t6b
+      by: baker
+      say: "Michel ? À dix-neuf heures, il dort ! Un boulanger commence à trois heures du matin."
+      replies:
+        - id: where
+          objective: directions
+          next: t7
+          accept: ["D'accord ! Où est le Café de la Lune ?", "Où est le Café de la Lune ?", "Le Café de la Lune, c'est loin ?", "Pour aller au Café de la Lune, s'il vous plaît ?", "Je cherche le Café de la Lune."]
+          keywords: [["ou", loin, lune, aller, cherche]]
+    - id: t7
+      by: baker
+      say: "Allez tout droit, puis à gauche. Une table pour deux, à Paris, avec M. ! Vous y allez ?"
+      replies:
+        - id: unsure
+          objective: decide
+          next: end_unsure
+          accept: ["Je ne sais pas. C'est bizarre !", "Je ne sais pas.", "Non, c'est bizarre.", "Non, merci.", "Non, j'ai peur !"]
+          keywords: [[non, pas, bizarre, peur]]
+        - id: go
+          objective: decide
+          next: end_go
+          accept: ["Oui, bien sûr !", "Oui, j'y vais !", "Oui ! Qui est M. ?", "Pourquoi pas ?", "D'accord, j'y vais."]
+          keywords: [[oui, sur, vais, accord]]
+    - {id: end_go, by: baker, say: "Bravo ! Et demain, vous revenez ici et vous me dites tout. Théo ! Le tablier, c'est pour vous !", end: true}
+    - {id: end_unsure, by: baker, say: "Ah non ! Moi, je veux savoir ! Allez-y, et demain, vous me dites tout. Théo ! Le tablier, c'est pour vous !", end: true}

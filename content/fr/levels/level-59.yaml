@@ -1,0 +1,43 @@
+id: fr.l59
+ordinal: 59
+stage: 6
+cefr: C1.2
+units:
+  - id: fr.l59.u1
+    grammar: [fr.g.housing]
+    lessons:
+      - {id: fr.l59.u1.k1, kind: learn, vocab: [fr.v.la-banlieue, fr.v.le-centre-ville, fr.v.la-metropole],
+         sentences: [fr.s.beaucoup-de-jeunes-quittent-le-centre-ville-pour-la-banlieue, fr.s.j-habite-en-banlieue-a-vingt-minutes-de-paris, fr.s.lyon-est-une-grande-metropole]}
+      - {id: fr.l59.u1.k2, kind: learn, vocab: [fr.v.le-logement, fr.v.s-aggraver, fr.v.la-gentrification],
+         sentences: [fr.s.la-crise-du-logement-s-aggrave, fr.s.trouver-un-logement-ici-est-tres-difficile, fr.s.la-gentrification-fait-monter-les-prix]}
+      - {id: fr.l59.u1.k3, kind: listening}
+      - {id: fr.l59.u1.k4, kind: checkpoint}
+  - id: fr.l59.u2
+    grammar: [fr.g.urban-planning]
+    lessons:
+      - {id: fr.l59.u2.k1, kind: learn, vocab: [fr.v.l-embouteillage, fr.v.les-transports-en-commun, fr.v.sature],
+         sentences: [fr.s.il-y-a-un-embouteillage-sur-le-peripherique, fr.s.je-prends-les-transports-en-commun-tous-les-jours, fr.s.le-reseau-est-sature-aux-heures-de-pointe]}
+      - {id: fr.l59.u2.k2, kind: learn, vocab: [fr.v.la-piste-cyclable, fr.v.la-zone-pietonne, fr.v.amenager],
+         sentences: [fr.s.la-ville-a-amenage-une-nouvelle-piste-cyclable, fr.s.le-centre-est-devenu-une-zone-pietonne, fr.s.on-va-amenager-un-parc-ici]}
+      - {id: fr.l59.u2.k3, kind: speaking, sentences: [fr.s.beaucoup-de-jeunes-quittent-le-centre-ville-pour-la-banlieue, fr.s.je-prends-les-transports-en-commun-tous-les-jours, fr.s.j-habite-en-banlieue-a-vingt-minutes-de-paris, fr.s.la-ville-a-amenage-une-nouvelle-piste-cyclable]}
+      - {id: fr.l59.u2.k4, kind: checkpoint}
+  - id: fr.l59.u3
+    grammar: [fr.g.solidarity]
+    lessons:
+      - {id: fr.l59.u3.k1, kind: learn, vocab: [fr.v.les-inegalites, fr.v.la-precarite, fr.v.le-sans-abri],
+         sentences: [fr.s.les-inegalites-se-creusent-dans-les-grandes-villes, fr.s.la-precarite-touche-de-plus-en-plus-d-etudiants, fr.s.un-sans-abri-dort-devant-la-gare]}
+      - {id: fr.l59.u3.k2, kind: learn, vocab: [fr.v.la-solidarite, fr.v.le-benevolat, fr.v.le-lien-social],
+         sentences: [fr.s.la-solidarite-entre-voisins-est-essentielle, fr.s.je-fais-du-benevolat-le-samedi, fr.s.ce-cafe-recree-du-lien-social]}
+      - {id: fr.l59.u3.k3, kind: review}
+      - {id: fr.l59.u3.k4, kind: checkpoint}
+  - id: fr.l59.u4
+    grammar: [fr.g.provided-that]
+    lessons:
+      - {id: fr.l59.u4.k1, kind: learn, vocab: [fr.v.a-condition-que, fr.v.abordable, fr.v.la-mixite],
+         sentences: [fr.s.je-suis-pour-a-condition-que-les-loyers-restent-abordables, fr.s.le-quartier-a-besoin-de-mixite, fr.s.ce-logement-est-enfin-abordable]}
+      - {id: fr.l59.u4.k2, kind: learn, vocab: [fr.v.pourvu-que, fr.v.mettre-en-place, fr.v.rehabiliter],
+         sentences: [fr.s.pourvu-que-ca-marche, fr.s.il-faut-mettre-en-place-des-aides, fr.s.la-mairie-veut-rehabiliter-les-vieux-immeubles]}
+      - {id: fr.l59.u4.k3, kind: speaking, sentences: [fr.s.je-suis-pour-a-condition-que-les-loyers-restent-abordables, fr.s.les-inegalites-se-creusent-dans-les-grandes-villes, fr.s.la-precarite-touche-de-plus-en-plus-d-etudiants, fr.s.la-mairie-veut-rehabiliter-les-vieux-immeubles]}
+      - {id: fr.l59.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

@@ -1,0 +1,5 @@
+# Level 54: Money and the economy. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.economy", cefr: "C1.1", examples: ["fr.s.l-inflation-ronge-le-pouvoir-d-achat", "fr.s.le-pouvoir-d-achat-des-menages-a-baisse", "fr.s.l-inflation-a-atteint-cinq-pour-cent"]}
+- {id: "fr.g.debt", cefr: "C1.1", examples: ["fr.s.on-a-fait-un-pret-sur-vingt-ans", "fr.s.ils-se-sont-endettes-pour-acheter-la-maison", "fr.s.cette-dette-pese-sur-l-entreprise"]}
+- {id: "fr.g.saving-investing", cefr: "C1.1", examples: ["fr.s.j-epargne-un-peu-chaque-mois", "fr.s.toute-mon-epargne-est-sur-ce-compte", "fr.s.elle-a-investi-dans-l-immobilier"]}
+- {id: "fr.g.condition-conjunctions", cefr: "C1.1", examples: ["fr.s.tant-que-les-taux-restent-bas-on-emprunte", "fr.s.du-moment-que-tu-rembourses-ca-va", "fr.s.les-prix-sont-tres-bas-en-ce-moment"]}

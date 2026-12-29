@@ -4,7 +4,7 @@
       it comes from the content packs in the learner's explanation language.
       Placeholders are numbered (%1$s, %2$d) so translations can reorder them. Counts use <plurals>.
     -->
-    <string name="app_name">MultiLingo</string>
+    <string name="app_name">Speako</string>
 
     <!-- Design-system accessibility labels -->
     <plurals name="a11y_stars">
@@ -79,7 +79,7 @@
     <string name="net_unexpected_response">Unexpected server response</string>
     <string name="net_not_configured">Online features are not set up in this build.</string>
     <string name="net_timeout">The server took too long to answer.</string>
-    <string name="net_unreachable">Can\'t reach the MultiLingo server.</string>
+    <string name="net_unreachable">Can\'t reach the Speako server.</string>
     <string name="net_rate_limited">Too many attempts. Try again in a minute.</string>
     <string name="net_server_error">The server had a problem. Try again later.</string>
     <string name="net_request_failed">Request failed (%1$d).</string>
@@ -214,7 +214,6 @@
     <string name="level_test">Level test</string>
     <string name="level_test_passed">Passed. You can retake it any time for practice.</string>
     <string name="level_test_available">%1$d%% to pass. It mixes everything from this level.</string>
-    <string name="level_test_locked">Finish all lessons of this level to take the test.</string>
     <string name="level_test_retake">Retake test</string>
     <string name="level_conversations">Real-life conversations</string>
     <string name="level_vocab">Vocabulary in this level</string>
@@ -327,9 +326,9 @@
     <string name="speak_dialog_failed_title">The phone couldn\'t listen</string>
     <string name="speak_dialog_failed_body">Your phone\'s speech service didn\'t return any words. %1$s may not be installed for it: look in Android Settings under Languages, Speech or Voice input. Nothing was marked wrong.</string>
     <string name="speak_mic_title">Speaking needs the microphone</string>
-    <string name="speak_mic_body">MultiLingo listens only while you speak an answer. Your voice stays on this phone and is never uploaded.</string>
+    <string name="speak_mic_body">Speako listens only while you speak an answer. Your voice stays on this phone and is never uploaded.</string>
     <string name="speak_mic_allow">Allow the microphone</string>
-    <string name="speak_mic_off_title">The microphone is off for MultiLingo</string>
+    <string name="speak_mic_off_title">The microphone is off for Speako</string>
     <string name="speak_mic_off_body">To speak your answers, open Settings, then Permissions, then Microphone, and choose “Allow only while using the app”. Or tap “Can\'t speak now” to skip without a mistake.</string>
     <string name="speak_open_settings">Open settings</string>
     <string name="speak_get_ready">Get ready…</string>
@@ -572,7 +571,7 @@
     <string name="scenario_scripted">Scripted (offline)</string>
     <string name="scenario_ai">AI character</string>
     <string name="scenario_ai_body">An AI plays the character and can react to anything you say. AI can make mistakes; your goals are checked against reviewed answers. Needs sign-in and the server.</string>
-    <string name="scenario_scripted_body">A written conversation with several possible paths. Type or tap your answers; it works offline.</string>
+    <string name="scenario_scripted_body">A written conversation with several possible paths. Speak, type or tap your answers; it works offline.</string>
     <string name="scenario_start">Start conversation</string>
     <string name="scenario_hide_translation">Hide translation</string>
     <string name="scenario_translate">Translate</string>
@@ -594,7 +593,7 @@
     <string name="tutor_mode_immersion">Immersion</string>
     <string name="tutor_mode_interview">Interview</string>
     <string name="tutor_sign_in_title">Sign in to chat with the tutor</string>
-    <string name="tutor_sign_in_body">The tutor runs on the MultiLingo server, so it needs a free account. Your lessons work without one.</string>
+    <string name="tutor_sign_in_body">The tutor runs on the Speako server, so it needs a free account. Your lessons work without one.</string>
     <string name="tutor_account_settings">Account settings</string>
     <string name="tutor_ask_anything">Ask anything</string>
     <string name="tutor_intro">The tutor is an AI. It knows your current lesson and the words you often get wrong.</string>
@@ -635,7 +634,7 @@
         <item quantity="other">%1$s · %2$d/%3$d levels</item>
     </plurals>
     <string name="progress_cefr_unavailable">CEFR coverage is not available for this course.</string>
-    <string name="progress_cefr_note">Levels map to CEFR bands as described in each level; MultiLingo is not an official CEFR exam.</string>
+    <string name="progress_cefr_note">Levels map to CEFR bands as described in each level; Speako is not an official CEFR exam.</string>
     <string name="progress_achievements">Achievements · %1$d/%2$d</string>
     <string name="profile_title">Profile</string>
     <string name="profile_you">You</string>
@@ -718,6 +717,8 @@
     <string name="account_ai_offline_reason">Server connected · AI tutor offline: %1$s</string>
     <string name="account_pitch">Create a free account to back up your progress and use it on other devices. It\'s optional.</string>
     <string name="account_sign_in">Sign in</string>
+    <string name="account_google">Continue with Google</string>
+    <string name="account_google_failed">Google sign-in didn\'t work. Try again.</string>
     <string name="account_create">Create account</string>
     <string name="account_create_confirm">Create</string>
     <string name="account_signed_in_as">Signed in as %1$s</string>
@@ -727,6 +728,11 @@
     <string name="account_sync_now">Sync now</string>
     <string name="account_sign_out">Sign out</string>
     <string name="account_signed_out">Signed out. Your progress stays on this device.</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_title">Delete your account?</string>
+    <string name="account_delete_body">Your account and everything the server keeps for it are deleted for good: email, profiles, synced progress and leaderboard entries. Your progress on this phone stays.</string>
+    <string name="account_delete_confirm">Delete for good</string>
+    <string name="account_deleted">Account deleted. Your progress stays on this device.</string>
     <string name="account_synced">Progress synced.</string>
     <string name="account_email">Email</string>
     <string name="account_password">Password</string>
@@ -735,6 +741,7 @@
 
     <!-- Onboarding -->
     <string name="onb_pitch">Learn the language people really speak: short lessons, real-life conversations and a patient AI tutor.</string>
+    <string name="onb_pitch_offline">Learn the language people really speak, with short lessons and real-life conversations.</string>
     <string name="onb_learn_title">What do you want to learn?</string>
     <plurals name="onb_levels">
         <item quantity="one">%1$s · %2$d level</item>
@@ -798,8 +805,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">Achievement unlocked!</string>
     <string name="unlock_item">New item unlocked</string>
-    <string name="unlock_boost">XP boost unlocked</string>
-    <string name="unlock_running">Running now</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="ach_new">New</string>
     <string name="board_title">Weekly leaderboard</string>
     <string name="board_loading">Loading the leaderboard…</string>
@@ -835,4 +841,30 @@
     <string name="call_subtitles_hide">Hide subtitles</string>
     <string name="call_subtitles_show">Show subtitles</string>
     <string name="call_end">End call</string>
+    <string name="level_test_skip">You can also take it now, without the lessons, to skip ahead.</string>
+    <string name="path_skip_ahead">Skip ahead</string>
+    <string name="level_jump_title">Do you know this already?</string>
+    <string name="level_jump_body" tools:ignore="PluralsCandidate">Pass the level %1$d test to start here. If you don\'t pass, nothing changes.</string>
+    <string name="jump_title">You\'re doing great! 🎉</string>
+    <string name="jump_body" tools:ignore="PluralsCandidate">We think you\'re ready for level %1$d: %2$s. Want to try? If you don\'t pass the test, nothing changes.</string>
+    <string name="jump_take" tools:ignore="PluralsCandidate">Take the level %1$d test</string>
+    <string name="jump_stay">Stay at my level</string>
+    <string name="talk_mic_off_body">To speak your answers, open Settings, then Permissions, then Microphone, and choose “Allow only while using the app”. You can also keep typing.</string>
+    <string name="talks_for_you">Conversations for you</string>
+    <string name="why_title">Why are you learning?</string>
+    <string name="why_body">We\'ll suggest conversations that fit. You can change this any time.</string>
+    <string name="why_travel">✈️ Travel</string>
+    <string name="why_living">🏡 Living abroad</string>
+    <string name="why_work">💼 Work</string>
+    <string name="why_people">❤️ Family and friends</string>
+    <string name="why_studies">🎓 Studies</string>
+    <string name="why_fun">🎈 Just for fun</string>
+    <string name="usage_title">Help improve Speako?</string>
+    <string name="usage_body">May we collect statistics about how lessons go? This covers time spent, scores, lessons left unfinished, words often missed, and basic details such as phone model and country. Never your name, email, voice or anything you type. Google Analytics processes them for us. Say yes only if you are 16 or older. You can change this in Settings.</string>
+    <string name="usage_yes">Yes, share statistics</string>
+    <string name="usage_no">No, don\'t share</string>
+    <string name="usage_switch">Share usage statistics</string>
+    <string name="update_title">Update Speako to continue</string>
+    <string name="update_body">A new version is ready. Your progress is kept.</string>
+    <string name="update_action">Update now</string>
 </resources>

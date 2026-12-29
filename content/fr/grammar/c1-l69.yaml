@@ -1,0 +1,5 @@
+# Level 69: Elegant French. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.a-peine-que", cefr: "C1.2", examples: ["fr.s.sitot-dit-sitot-fait", "fr.s.desormais-les-reunions-auront-lieu-le-lundi", "fr.s.ce-village-naguere-si-calme-est-devenu-touristique"]}
+- {id: "fr.g.imperfect-subjunctive", cefr: "C1.2", examples: ["fr.s.je-l-aurais-suivi-fut-ce-au-bout-du-monde", "fr.s.c-est-du-francais-tres-soutenu", "fr.s.cette-tournure-est-un-peu-vieillie"]}
+- {id: "fr.g.literary-negation", cefr: "C1.2", examples: ["fr.s.je-ne-sais-point-ce-qu-il-veut", "fr.s.nul-ne-sait-ce-qui-va-arriver", "fr.s.vous-n-etes-pas-cense-le-savoir"]}
+- {id: "fr.g.formal-letter", cefr: "C1.2", examples: ["fr.s.j-ai-l-honneur-de-solliciter-un-rendez-vous", "fr.s.je-vous-prie-de-bien-vouloir-me-repondre", "fr.s.votre-requete-a-bien-ete-recue"]}

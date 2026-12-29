@@ -1,0 +1,25 @@
+# Level 47: Law and rights. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.porter-plainte", text: "porter plainte", pos: "expression", ipa: "pɔʁ.te.plɛ̃t", syllables: ["por", "ter", "plainte"], stress: 2, emoji: "👮", examples: ["fr.s.j-ai-porte-plainte-au-commissariat"]}
+- {id: "fr.v.la-loi", text: "la loi", pos: "noun", gender: "f", ipa: "la.lwa", syllables: ["la", "loi"], stress: 1, emoji: "📜", examples: ["fr.s.nul-n-est-cense-ignorer-la-loi"]}
+- {id: "fr.v.illegal", text: "illégal", pos: "adjective", ipa: "i.le.ɡal", syllables: ["i", "llé", "gal"], stress: 2, emoji: "🚫", feminine: "illégale", feminine_ipa: "i.le.ɡal", examples: ["fr.s.ce-licenciement-est-illegal"]}
+- {id: "fr.v.l-avocat", text: "l'avocat", pos: "noun", gender: "m", ipa: "la.vɔ.ka", syllables: ["l'a", "vo", "cat"], stress: 2, emoji: "⚖️", feminine: "l'avocate", feminine_ipa: "la.vɔ.kat", examples: ["fr.s.il-faut-prendre-un-avocat"]}
+- {id: "fr.v.le-tribunal", text: "le tribunal", pos: "noun", gender: "m", plural: "les tribunaux", ipa: "lə.tʁi.by.nal", syllables: ["le", "tri", "bu", "nal"], stress: 3, emoji: "🏛️", examples: ["fr.s.l-affaire-passe-au-tribunal-le-mois-prochain"]}
+- {id: "fr.v.le-juge", text: "le juge", pos: "noun", gender: "m", ipa: "lə.ʒyʒ", syllables: ["le", "juge"], stress: 1, emoji: "🧑‍⚖️", examples: ["fr.s.le-juge-a-donne-raison-au-locataire"]}
+- {id: "fr.v.etre-tenu-de", text: "être tenu de", pos: "expression", ipa: "ɛtʁ.tə.ny.də", syllables: ["ê", "tre", "te", "nu", "de"], stress: 4, emoji: "📋", examples: ["fr.s.le-locataire-est-tenu-de-payer-le-loyer"]}
+- {id: "fr.v.le-locataire", text: "le locataire", pos: "noun", gender: "m", ipa: "lə.lɔ.ka.tɛʁ", syllables: ["le", "lo", "ca", "taire"], stress: 3, emoji: "🔑", examples: ["fr.s.le-juge-a-donne-raison-au-locataire"]}
+- {id: "fr.v.etre-cense", text: "être censé", pos: "expression", ipa: "ɛtʁ.sɑ̃.se", syllables: ["ê", "tre", "cen", "sé"], stress: 3, emoji: "🤷", examples: ["fr.s.nul-n-est-cense-ignorer-la-loi"]}
+- {id: "fr.v.se-voir-refuser", text: "se voir refuser", pos: "verb", ipa: "sə.vwaʁ.ʁə.fy.ze", syllables: ["se", "voir", "re", "fu", "ser"], stress: 4, emoji: "⛔", examples: ["fr.s.il-s-est-vu-refuser-l-entree"]}
+- {id: "fr.v.a-defaut-de", text: "à défaut de", pos: "expression", ipa: "a.de.fo.də", syllables: ["à", "dé", "faut", "de"], stress: 3, emoji: "🔄", examples: ["fr.s.a-defaut-de-preuve-il-a-ete-relache"]}
+- {id: "fr.v.la-preuve", text: "la preuve", pos: "noun", gender: "f", ipa: "la.pʁœv", syllables: ["la", "preuve"], stress: 1, emoji: "🧾", examples: ["fr.s.a-defaut-de-preuve-il-a-ete-relache"]}
+- {id: "fr.v.resilier", text: "résilier", pos: "verb", ipa: "ʁe.zi.lje", syllables: ["ré", "si", "lier"], stress: 2, emoji: "✂️", examples: ["fr.s.je-voudrais-resilier-mon-abonnement"]}
+- {id: "fr.v.le-preavis", text: "le préavis", pos: "noun", gender: "m", ipa: "lə.pʁe.a.vi", syllables: ["le", "pré", "a", "vis"], stress: 3, emoji: "📆", examples: ["fr.s.le-preavis-est-d-un-mois"]}
+- {id: "fr.v.la-clause", text: "la clause", pos: "noun", gender: "f", ipa: "la.kloz", syllables: ["la", "clause"], stress: 1, emoji: "📃", examples: ["fr.s.lisez-bien-chaque-clause-avant-de-signer"]}
+- {id: "fr.v.la-caution", text: "la caution", pos: "noun", gender: "f", ipa: "la.ko.sjɔ̃", syllables: ["la", "cau", "tion"], stress: 2, emoji: "💶", examples: ["fr.s.le-proprietaire-garde-ma-caution"]}
+- {id: "fr.v.le-proprietaire", text: "le propriétaire", pos: "noun", gender: "m", ipa: "lə.pʁɔ.pʁi.je.tɛʁ", syllables: ["le", "pro", "pri", "é", "taire"], stress: 4, emoji: "🏠", examples: ["fr.s.le-proprietaire-garde-ma-caution"]}
+- {id: "fr.v.la-garantie", text: "la garantie", pos: "noun", gender: "f", ipa: "la.ɡa.ʁɑ̃.ti", syllables: ["la", "ga", "ran", "tie"], stress: 3, emoji: "🛡️", examples: ["fr.s.l-appareil-est-encore-sous-garantie"]}
+- {id: "fr.v.exiger", text: "exiger", pos: "verb", ipa: "ɛɡ.zi.ʒe", syllables: ["e", "xi", "ger"], stress: 2, emoji: "✊", examples: ["fr.s.j-exige-le-remboursement-complet"]}
+- {id: "fr.v.faire-valoir", text: "faire valoir", pos: "expression", ipa: "fɛʁ.va.lwaʁ", syllables: ["faire", "va", "loir"], stress: 2, emoji: "📢", examples: ["fr.s.il-faut-faire-valoir-vos-droits"]}
+- {id: "fr.v.le-litige", text: "le litige", pos: "noun", gender: "m", ipa: "lə.li.tiʒ", syllables: ["le", "li", "tige"], stress: 2, emoji: "⚔️", examples: ["fr.s.le-litige-a-ete-regle-a-l-amiable"]}
+- {id: "fr.v.conformement-a", text: "conformément à", pos: "expression", ipa: "kɔ̃.fɔʁ.me.mɑ̃.a", syllables: ["con", "for", "mé", "ment", "à"], stress: 4, emoji: "📐", examples: ["fr.s.conformement-au-contrat-la-livraison-est-gratuite"]}
+- {id: "fr.v.le-recours", text: "le recours", pos: "noun", gender: "m", ipa: "lə.ʁə.kuʁ", syllables: ["le", "re", "cours"], stress: 2, emoji: "🪜", examples: ["fr.s.vous-disposez-d-un-recours"]}
+- {id: "fr.v.a-compter-de", text: "à compter de", pos: "expression", ipa: "a.kɔ̃.te.də", syllables: ["à", "comp", "ter", "de"], stress: 3, emoji: "📅", examples: ["fr.s.le-nouveau-tarif-s-applique-a-compter-du-premier-mars"]}

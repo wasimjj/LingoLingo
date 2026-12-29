@@ -1,0 +1,43 @@
+id: fr.l63
+ordinal: 63
+stage: 7
+cefr: C1.2
+units:
+  - id: fr.l63.u1
+    grammar: [fr.g.joking]
+    lessons:
+      - {id: fr.l63.u1.k1, kind: learn, vocab: [fr.v.plaisanter, fr.v.rigoler, fr.v.taquiner],
+         sentences: [fr.s.mais-non-je-plaisante, fr.s.tu-rigoles-c-est-vrai, fr.s.il-adore-taquiner-sa-soeur]}
+      - {id: fr.l63.u1.k2, kind: learn, vocab: [fr.v.se-moquer-de, fr.v.eclater-de-rire, fr.v.le-fou-rire],
+         sentences: [fr.s.arrete-de-te-moquer-de-moi, fr.s.toute-la-salle-a-eclate-de-rire, fr.s.on-a-eu-un-fou-rire-pendant-la-reunion]}
+      - {id: fr.l63.u1.k3, kind: listening}
+      - {id: fr.l63.u1.k4, kind: checkpoint}
+  - id: fr.l63.u2
+    grammar: [fr.g.wordplay]
+    lessons:
+      - {id: fr.l63.u2.k1, kind: learn, vocab: [fr.v.le-jeu-de-mots, fr.v.le-calembour, fr.v.la-devinette],
+         sentences: [fr.s.c-est-un-jeu-de-mots-sur-mer-et-mere, fr.s.ce-calembour-est-vraiment-nul, fr.s.je-te-pose-une-devinette]}
+      - {id: fr.l63.u2.k2, kind: learn, vocab: [fr.v.la-chute, fr.v.tomber-a-plat, fr.v.hilarant],
+         sentences: [fr.s.je-n-ai-pas-compris-la-chute, fr.s.ma-blague-est-tombee-a-plat, fr.s.ce-sketch-est-hilarant]}
+      - {id: fr.l63.u2.k3, kind: speaking, sentences: [fr.s.c-est-un-jeu-de-mots-sur-mer-et-mere, fr.s.on-a-eu-un-fou-rire-pendant-la-reunion, fr.s.toute-la-salle-a-eclate-de-rire, fr.s.ce-calembour-est-vraiment-nul]}
+      - {id: fr.l63.u2.k4, kind: checkpoint}
+  - id: fr.l63.u3
+    grammar: [fr.g.irony]
+    lessons:
+      - {id: fr.l63.u3.k1, kind: learn, vocab: [fr.v.le-second-degre, fr.v.le-premier-degre, fr.v.ironique],
+         sentences: [fr.s.c-etait-du-second-degre, fr.s.il-prend-tout-au-premier-degre, fr.s.tu-es-ironique-la]}
+      - {id: fr.l63.u3.k2, kind: learn, vocab: [fr.v.le-sarcasme, fr.v.pince-sans-rire, fr.v.l-autoderision],
+         sentences: [fr.s.je-n-aime-pas-son-sarcasme, fr.s.mon-prof-est-tres-pince-sans-rire, fr.s.l-autoderision-c-est-une-qualite]}
+      - {id: fr.l63.u3.k3, kind: review}
+      - {id: fr.l63.u3.k4, kind: checkpoint}
+  - id: fr.l63.u4
+    grammar: [fr.g.telling-jokes]
+    lessons:
+      - {id: fr.l63.u4.k1, kind: learn, vocab: [fr.v.l-humour, fr.v.l-humoriste, fr.v.le-sketch],
+         sentences: [fr.s.c-est-l-histoire-d-un-homme-qui-entre-dans-un-cafe, fr.s.tu-as-un-humour-tres-particulier, fr.s.cet-humoriste-est-tres-populaire-en-france]}
+      - {id: fr.l63.u4.k2, kind: learn, vocab: [fr.v.la-satire, fr.v.la-caricature, fr.v.grincant],
+         sentences: [fr.s.la-satire-politique-a-une-longue-tradition-en-france, fr.s.cette-caricature-a-fait-scandale, fr.s.j-aime-l-humour-grincant]}
+      - {id: fr.l63.u4.k3, kind: speaking, sentences: [fr.s.la-satire-politique-a-une-longue-tradition-en-france, fr.s.c-est-l-histoire-d-un-homme-qui-entre-dans-un-cafe, fr.s.cet-humoriste-est-tres-populaire-en-france, fr.s.mon-prof-est-tres-pince-sans-rire]}
+      - {id: fr.l63.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

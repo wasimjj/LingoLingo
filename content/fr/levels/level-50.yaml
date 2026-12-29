@@ -1,0 +1,43 @@
+id: fr.l50
+ordinal: 50
+stage: 5
+cefr: C1.1
+units:
+  - id: fr.l50.u1
+    grammar: [fr.g.settling-in]
+    lessons:
+      - {id: fr.l50.u1.k1, kind: learn, vocab: [fr.v.s-expatrier, fr.v.s-adapter, fr.v.le-choc-culturel],
+         sentences: [fr.s.elle-s-est-expatriee-au-canada, fr.s.je-me-suis-vite-adapte-au-rythme-local, fr.s.le-choc-culturel-a-ete-plus-fort-que-prevu]}
+      - {id: fr.l50.u1.k2, kind: learn, vocab: [fr.v.le-mal-du-pays, fr.v.le-depaysement, fr.v.s-integrer],
+         sentences: [fr.s.au-debut-j-avais-le-mal-du-pays, fr.s.le-depaysement-est-total, fr.s.il-faut-du-temps-pour-s-integrer]}
+      - {id: fr.l50.u1.k3, kind: listening}
+      - {id: fr.l50.u1.k4, kind: checkpoint}
+  - id: fr.l50.u2
+    grammar: [fr.g.nuanced-comparison]
+    lessons:
+      - {id: fr.l50.u2.k1, kind: learn, vocab: [fr.v.contrairement-a, fr.v.a-l-inverse, fr.v.differer],
+         sentences: [fr.s.contrairement-a-la-france-ici-on-dine-tot, fr.s.a-l-inverse-les-week-ends-sont-tres-calmes, fr.s.nos-habitudes-different-beaucoup]}
+      - {id: fr.l50.u2.k2, kind: learn, vocab: [fr.v.autant-autant, fr.v.le-cliche, fr.v.generaliser],
+         sentences: [fr.s.autant-j-aime-la-ville-autant-je-deteste-le-bruit, fr.s.c-est-un-cliche-sur-les-francais, fr.s.il-ne-faut-pas-generaliser]}
+      - {id: fr.l50.u2.k3, kind: speaking, sentences: [fr.s.autant-j-aime-la-ville-autant-je-deteste-le-bruit, fr.s.a-l-inverse-les-week-ends-sont-tres-calmes, fr.s.le-choc-culturel-a-ete-plus-fort-que-prevu, fr.s.contrairement-a-la-france-ici-on-dine-tot]}
+      - {id: fr.l50.u2.k4, kind: checkpoint}
+  - id: fr.l50.u3
+    grammar: [fr.g.paperwork]
+    lessons:
+      - {id: fr.l50.u3.k1, kind: learn, vocab: [fr.v.le-titre-de-sejour, fr.v.la-prefecture, fr.v.renouveler],
+         sentences: [fr.s.j-ai-rendez-vous-a-la-prefecture-pour-mon-titre-de-sejour, fr.s.il-faut-renouveler-le-titre-de-sejour-chaque-annee, fr.s.la-prefecture-ferme-a-midi]}
+      - {id: fr.l50.u3.k2, kind: learn, vocab: [fr.v.les-demarches, fr.v.la-paperasse, fr.v.interminable],
+         sentences: [fr.s.les-demarches-administratives-prennent-des-mois, fr.s.que-de-paperasse, fr.s.la-file-d-attente-etait-interminable]}
+      - {id: fr.l50.u3.k3, kind: review}
+      - {id: fr.l50.u3.k4, kind: checkpoint}
+  - id: fr.l50.u4
+    grammar: [fr.g.social-codes]
+    lessons:
+      - {id: fr.l50.u4.k1, kind: learn, vocab: [fr.v.la-bise, fr.v.tutoyer, fr.v.vouvoyer],
+         sentences: [fr.s.en-france-on-fait-la-bise-aux-amis, fr.s.tu-peux-me-tutoyer-tu-sais, fr.s.je-vouvoie-toujours-mon-patron]}
+      - {id: fr.l50.u4.k2, kind: learn, vocab: [fr.v.le-savoir-vivre, fr.v.chaleureux, fr.v.se-sentir-chez-soi],
+         sentences: [fr.s.le-savoir-vivre-change-d-un-pays-a-l-autre, fr.s.les-gens-ici-sont-tres-chaleureux, fr.s.maintenant-je-me-sens-chez-moi]}
+      - {id: fr.l50.u4.k3, kind: speaking, sentences: [fr.s.j-ai-rendez-vous-a-la-prefecture-pour-mon-titre-de-sejour, fr.s.il-faut-renouveler-le-titre-de-sejour-chaque-annee, fr.s.les-demarches-administratives-prennent-des-mois, fr.s.le-savoir-vivre-change-d-un-pays-a-l-autre]}
+      - {id: fr.l50.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

@@ -1,0 +1,175 @@
+# Level 63 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 63
+cefr: C1.2
+stage: 7
+title: Humour
+description: 'Get the joke (puns, irony and "second degré") and tell a joke yourself.'
+goals:
+  - Understand puns and wordplay
+  - Recognise irony and humour "au second degré"
+  - Tell a joke and tease someone kindly
+units:
+  - title: Just kidding
+    description: Jokes, laughter and teasing.
+    tip: 'Rigoler = to laugh, to joke (familiar). Taquiner = to tease. Je plaisante ! = I''m joking!'
+    goals: [Say you are joking, Tease someone kindly]
+    grammar:
+      id: fr.g.joking
+      title: "Joking and laughing"
+      summary: Je plaisante ! Arrête de te moquer de moi. On a eu un fou rire.
+      body: |
+        - **plaisanter / rigoler** — to joke · **la plaisanterie** — the joke
+        - **Tu rigoles ?** — Are you kidding?
+        - **taquiner** — to tease · **se moquer de** — to make fun of
+        - **éclater de rire** — to burst out laughing
+        - **le fou rire** — the giggles, uncontrollable laughter
+    lessons:
+      - title: I'm joking
+        vocab:
+          - [plaisanter, verb, plɛ.zɑ̃.te, plai-san-ter, "😜", [to joke], pleh-zahn-TAY, {ex: plaisante}]
+          - [rigoler, verb, ʁi.ɡɔ.le, ri-go-ler, "😆", [to laugh, to kid (familiar)], ree-go-LAY, {ex: rigoles}]
+          - [taquiner, verb, ta.ki.ne, ta-qui-ner, "😏", [to tease], ta-kee-NAY]
+        sentences:
+          - ["Mais non, je plaisante !", "No, I'm joking!", []]
+          - ["Tu rigoles ? C'est vrai ?", "Are you kidding? Is it true?", []]
+          - ["Il adore taquiner sa sœur.", "He loves teasing his sister.", []]
+      - title: The giggles
+        vocab:
+          - [se moquer de, verb, sə.mɔ.ke.də, se-mo-quer-de, "🤭", [to make fun of], suh mo-KAY duh, {ex: moquer de}]
+          - [éclater de rire, expression, e.kla.te.də.ʁiʁ, é-cla-ter-de-rire, "🤣", [to burst out laughing], ay-kla-tay duh REER, {ex: éclaté de rire}]
+          - [le fou rire, noun, lə.fu.ʁiʁ, le-fou-rire, "😂", [the giggles, a fit of laughter], luh foo REER, {g: m}]
+        sentences:
+          - ["Arrête de te moquer de moi.", "Stop making fun of me.", []]
+          - ["Toute la salle a éclaté de rire.", "The whole room burst out laughing.", []]
+          - ["On a eu un fou rire pendant la réunion.", "We got the giggles during the meeting.", []]
+    third: "Listen: are they joking?"
+  - title: Wordplay
+    description: Puns and riddles.
+    tip: 'Un jeu de mots = a pun. Une devinette = a riddle. La chute = the punchline.'
+    goals: [Understand a simple pun, Ask and answer a riddle]
+    grammar:
+      id: fr.g.wordplay
+      title: "Wordplay"
+      summary: C'est un jeu de mots sur « verre » et « vert ». Je n'ai pas compris la chute.
+      body: |
+        French has many words that sound the same (*homophones*): **verre / vert / ver / vers**, **mer / mère / maire**.
+
+        - **le jeu de mots** — the pun · **le calembour** — the pun (on sounds)
+        - **la devinette** — the riddle
+        - **la chute** — the punchline
+        - **tomber à plat** — to fall flat
+    lessons:
+      - title: A pun
+        vocab:
+          - [le jeu de mots, noun, lə.ʒø.də.mo, le-jeu-de-mots, "🔤", [the pun, the wordplay], luh zhuh duh MOH, {g: m}]
+          - [le calembour, noun, lə.ka.lɑ̃.buʁ, le-ca-lem-bour, "🎭", [the pun (on sounds)], luh ka-lahn-BOOR, {g: m}]
+          - [la devinette, noun, la.də.vi.nɛt, la-de-vi-nette, "❓", [the riddle], la duh-vee-NET, {g: f}]
+        sentences:
+          - ["C'est un jeu de mots sur « mer » et « mère ».", "It's a pun on \"sea\" and \"mother\".", []]
+          - ["Ce calembour est vraiment nul.", "This pun is really bad.", []]
+          - ["Je te pose une devinette.", "Let me ask you a riddle.", []]
+      - title: The punchline
+        vocab:
+          - [la chute, noun, la.ʃyt, la-chute, "🥁", [the punchline, the fall], la SHEWT, {g: f}]
+          - [tomber à plat, expression, tɔ̃.be.a.pla, tom-ber-à-plat, "🫓", [to fall flat], tohm-bay a PLA, {ex: tombée à plat}]
+          - [hilarant, adjective, i.la.ʁɑ̃, hi-la-rant, "😹", [hilarious], ee-la-RAHN, {fem: hilarante, fem_ipa: i.la.ʁɑ̃t}]
+        sentences:
+          - ["Je n'ai pas compris la chute.", "I didn't get the punchline.", []]
+          - ["Ma blague est tombée à plat.", "My joke fell flat.", []]
+          - ["Ce sketch est hilarant.", "This sketch is hilarious.", []]
+    third: Explain the joke
+  - title: Second degree
+    description: Irony and humour you shouldn't take literally.
+    tip: 'Au premier degré = literally, seriously. Au second degré = ironically, not to be taken literally.'
+    goals: [Recognise irony, Say you didn't mean it literally]
+    grammar:
+      id: fr.g.irony
+      title: "Irony and second degré"
+      summary: C'était du second degré ! Il ne faut pas le prendre au premier degré.
+      body: |
+        - **au premier degré** — literally, at face value
+        - **au second degré** — ironically, tongue in cheek
+        - **l'ironie** (f) · **ironique** — ironic
+        - **le sarcasme** — sarcasm
+        - **pince-sans-rire** — deadpan (person)
+        - **l'autodérision** (f) — self-mockery
+    lessons:
+      - title: Don't take it literally
+        vocab:
+          - [le second degré, noun, lə.sə.ɡɔ̃.də.ɡʁe, le-se-cond-de-gré, "😉", [irony, tongue-in-cheek humour], luh suh-gohn duh-GRAY, {g: m}]
+          - [le premier degré, noun, lə.pʁə.mje.də.ɡʁe, le-pre-mier-de-gré, "😐", [the literal meaning, face value], luh pruh-myay duh-GRAY, {g: m}]
+          - [ironique, adjective, i.ʁɔ.nik, i-ro-nique, "🙃", [ironic], ee-ro-NEEK]
+        sentences:
+          - ["C'était du second degré !", "I was being ironic!", ["It was tongue in cheek!"]]
+          - ["Il prend tout au premier degré.", "He takes everything literally.", []]
+          - ["Tu es ironique, là ?", "Are you being ironic?", []]
+      - title: Deadpan
+        vocab:
+          - [le sarcasme, noun, lə.saʁ.kasm, le-sar-casme, "🗡️", [sarcasm], luh sar-KASM, {g: m}]
+          - [pince-sans-rire, adjective, pɛ̃s.sɑ̃.ʁiʁ, pince-sans-rire, "😶", [deadpan], pans sahn REER]
+          - [l'autodérision, noun, lo.to.de.ʁi.zjɔ̃, l'au-to-dé-ri-sion, "🤡", [self-mockery], loh-toh-day-ree-ZYOHN, {g: f}]
+        sentences:
+          - ["Je n'aime pas son sarcasme.", "I don't like his sarcasm.", []]
+          - ["Mon prof est très pince-sans-rire.", "My teacher is very deadpan.", []]
+          - ["L'autodérision, c'est une qualité.", "Being able to laugh at yourself is a quality.", []]
+    third: Review
+  - title: Tell me a joke
+    description: Telling a joke and stand-up comedy.
+    tip: 'C''est l''histoire d''un… = So there''s this… (how French jokes start). Un humoriste = a comedian.'
+    goals: [Tell a short joke, Talk about comedians and satire]
+    grammar:
+      id: fr.g.telling-jokes
+      title: "Telling a joke"
+      summary: C'est l'histoire d'un homme qui entre dans un café… Tu la connais ?
+      body: |
+        - **C'est l'histoire d'un(e)…** — So there's this…
+        - **Tu la connais, celle-là ?** — Have you heard this one?
+        - **l'humoriste** — the comedian
+        - **le sketch** — the sketch · **le one-man-show** — the stand-up show
+        - **la satire** — satire · **la caricature** — caricature
+    lessons:
+      - title: Have you heard this one?
+        vocab:
+          - [l'humour, noun, ly.muʁ, l'hu-mour, "😄", [humour], lew-MOOR, {g: m}]
+          - [l'humoriste, noun, ly.mɔ.ʁist, l'hu-mo-riste, "🎤", [the comedian], lew-mo-REEST, {g: m}]
+          - [le sketch, noun, lə.skɛtʃ, le-sketch, "🎬", [the sketch], luh SKETCH, {g: m}]
+        sentences:
+          - ["C'est l'histoire d'un homme qui entre dans un café.", "So there's this man who walks into a café.", []]
+          - ["Tu as un humour très particulier.", "You have a very particular sense of humour.", []]
+          - ["Cet humoriste est très populaire en France.", "This comedian is very popular in France.", []]
+      - title: Satire
+        vocab:
+          - [la satire, noun, la.sa.tiʁ, la-sa-tire, "🖋️", [satire], la sa-TEER, {g: f}]
+          - [la caricature, noun, la.ka.ʁi.ka.tyʁ, la-ca-ri-ca-ture, "✏️", [the caricature, the cartoon], la ka-ree-ka-TEWR, {g: f}]
+          - [grinçant, adjective, ɡʁɛ̃.sɑ̃, grin-çant, "😬", [sardonic, dark (humour)], gran-SAHN, {fem: grinçante, fem_ipa: ɡʁɛ̃.sɑ̃t}]
+        sentences:
+          - ["La satire politique a une longue tradition en France.", "Political satire has a long tradition in France.", []]
+          - ["Cette caricature a fait scandale.", "This cartoon caused a scandal.", []]
+          - ["J'aime l'humour grinçant.", "I like dark humour.", []]
+    third: Tell a joke
+glossary:
+  - [plaisante, plɛ.zɑ̃t, plaisanter, [am joking]]
+  - [rigoles, ʁi.ɡɔl, rigoler, [are kidding]]
+  - [sœur, sœʁ, "", [sister]]
+  - [moquer, mɔ.ke, se moquer, [make fun]]
+  - [éclaté, e.kla.te, éclater, [burst]]
+  - [rire, ʁiʁ, "", [laughter, to laugh]]
+  - [fou, fu, "", [mad], "le fou rire = the giggles"]
+  - [jeu, ʒø, "", [game, play]]
+  - [mer, mɛʁ, "", [sea]]
+  - [mère, mɛʁ, "", [mother]]
+  - [calembours, ka.lɑ̃.buʁ, calembour, [puns]]
+  - [pose, poz, poser, [ask]]
+  - [degré, də.ɡʁe, "", [degree]]
+  - ["d'autodérision", do.to.de.ʁi.zjɔ̃, de + autodérision, [of self-mockery]]
+  - ["l'histoire", lis.twaʁ, la + histoire, [the story]]
+  - [homme, ɔm, "", [man]]
+  - [entre, ɑ̃tʁ, entrer, [walks in, enters]]
+  - [particulier, paʁ.ti.ky.lje, "", [particular]]
+  - [populaire, pɔ.py.lɛʁ, "", [popular]]
+  - [politique, pɔ.li.tik, "", [political]]
+  - [longue, lɔ̃ɡ, long, [long]]
+  - [tradition, tʁa.di.sjɔ̃, "", [tradition]]
+  - [scandale, skɑ̃.dal, "", [scandal], "faire scandale = to cause a scandal"]
+  - ["l'autodérision", lo.to.de.ʁi.zjɔ̃, la + autodérision, [self-mockery]]
+  - [qualité, ka.li.te, "", [quality]]

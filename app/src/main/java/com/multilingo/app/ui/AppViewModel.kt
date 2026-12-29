@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.multilingo.app.MultiLingoApp
@@ -62,6 +63,7 @@ import com.multilingo.app.domain.LessonSession
 import com.multilingo.app.domain.LessonPart
 import com.multilingo.app.domain.LessonParts
 import com.multilingo.app.domain.PartScore
+import com.multilingo.app.domain.JumpAdvice
 import com.multilingo.app.domain.LevelTests
 import com.multilingo.app.domain.NextStep
 import com.multilingo.app.domain.ProgressSnapshot
@@ -308,7 +310,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             l.optString("translation", "").ifBlank { null }, l.optString("pronunciation", "").ifBlank { null },
         )
         return UserProfile(onboarded = p?.optBoolean("onboarded") ?: legacy.onboarded, name = p?.optString("name") ?: legacy.name,
-            settings = settings, languages = langs)
+            settings = settings, languages = langs, why = c.repo.pref("why")?.optString("id").orEmpty(),
+            shareUsage = c.repo.pref("share_usage")?.optBoolean("on")).also { c.analytics.allow(it.shareUsage == true) }
     }
 
     private fun writeProfile() {
@@ -353,13 +356,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // --- onboarding and settings --------------------------------------------------------------------
 
-    fun completeOnboarding(courseId: String, nativeLang: String, startLevel: Int, goalMinutes: Int, name: String) {
+    fun completeOnboarding(courseId: String, nativeLang: String, startLevel: Int, goalMinutes: Int, name: String, why: String = "") {
         val info = courses.first { it.id == courseId }
         val langs = profile.languages.copy(native = nativeLang)
         val explain = langs.explainLangFor(info.explainLangs, info.target) ?: "en"
         profile = profile.copy(onboarded = true, name = name.trim().take(40), languages = langs)
         c.repo.saveGoalPlan(GoalPlan().choose(goalMinutes.coerceIn(GoalPlan.CUSTOM_MIN, GoalPlan.CUSTOM_MAX), today))
         c.repo.enroll(courseId, explain, startLevel)
+        if (why.isNotBlank()) setWhy(why)
         c.repo.setPref("profile", JSONObject().put("name", profile.name).put("onboarded", true).put("active_course", courseId))
         writeProfileLater(courseId)
         openCourse(courseId)
@@ -404,11 +408,29 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         writeProfile()
     }
 
+    /** A record of its own, so it syncs without touching the rest of the profile. */
+    fun setWhy(id: String) {
+        profile = profile.copy(why = id)
+        c.repo.setPref("why", JSONObject().put("id", id))
+    }
+
+    /** Whether to show the question about usage statistics, and its switch in Settings. */
+    val usageAvailable get() = c.analytics.available
+
+    fun setShareUsage(on: Boolean) {
+        profile = profile.copy(shareUsage = on)
+        c.repo.setPref("share_usage", JSONObject().put("on", on))
+        c.analytics.allow(on)
+    }
+
+    private fun usage(event: Pair<String, Map<String, Any>>) = c.analytics.send(event.first, event.second)
+
     fun resetProgress() {
         if (c.api.session != null) signOut()
         c.repo.clearAll()
         c.profiles.clear()
         profile = UserProfile()
+        c.analytics.allow(false)
         active = null
         session = null
         refresh()
@@ -454,6 +476,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     val goal: DailyGoal get() = progress.let { DailyGoal(profile.settings.dailyGoalXp, it.todayXp, it.todayActivities, it.todayLessons, it.todayItems) }
     val position: CoursePosition? get() = active?.let { a -> progression?.let { CoursePosition.of(a.levels, it, progress.courseState) } }
+    private var jumpTick by mutableIntStateOf(0)
+    private fun jumpTip(at: Int) = "jump|${active?.course?.id}|$at"
+
+    /** The level this learner seems to be at, when that is further on. Offered once at each level, never forced. */
+    fun jumpSuggestion(): Int? = jumpTick.let {
+        val a = active ?: return null
+        val at = position?.takeIf { it.lesson != null }?.levelNumber ?: return null
+        if (c.profiles.tipSeen(jumpTip(at))) return null
+        val s = progress.courseState
+        val strong = a.levels.count { l -> (progress.testBests[l.ordinal] ?: 0) >= JumpAdvice.GREAT && l.units.any { u -> u.lessons.any { it.id !in s.completedLessons } } }
+        JumpAdvice.level(at, a.levels.maxOf { it.ordinal }, progress.firsts, strong)
+    }
+    fun jumpAnswered() { position?.let { c.profiles.markTip(jumpTip(it.levelNumber)) }; jumpTick++ }
+
     /** What the path screens last showed, to mention a unit or level finished since. Memory only. */
     val seen = HashMap<String, CourseState>()
     fun nextStep(): NextStep? = progression?.next(courseState())
@@ -514,6 +550,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
     private var offersTick by mutableIntStateOf(0)
     fun pendingOffer(now: Long = System.currentTimeMillis()): Offer? = offersTick.let { Offers.pending(c.profiles.offers(), now) }
+    /** QA menu only: a real boost that starts now, to watch it arrive, run and end. */
+    fun qaBoost(mult: Int, minutes: Int) {
+        val now = steadyNow(save = true)
+        val key = "qa|$now"
+        if (c.repo.addBoost(key, mult, minutes, "offer", now)) { refresh(); unlocks += boosters(listOf(key), Boosts.at(c.repo.boosts(), now).waiting.any { it.boost.id == key }) }
+    }
     /** The boost starts now, the moment it is claimed. */
     fun claimOffer() {
         val o = pendingOffer() ?: return
@@ -707,6 +749,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun quitSession() {
+        val s = session; val act = activity
+        if (s != null && act != null && !s.isFinished) s.result().let { usage(usageEvent(act, it.accuracy, it.activeMillis / 1000, answered = it.firstTryTotal)) }
         session = null
         activity = null
     }
@@ -810,7 +854,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Mistakes and spaced repetition, by stable content id.
         val missed = r.missed.mapNotNull(index::id).toSet()
         val mastered = r.mastered.mapNotNull(index::id).toSet()
-        for (id in missed) c.repo.recordMistake(course, id, if (id.contains(".s.")) "sentences" else "vocabulary")
+        for (id in missed) {
+            val times = c.repo.recordMistake(course, id, if (id.contains(".s.")) "sentences" else "vocabulary")
+            if (times > 1) usage("missed_again" to mapOf("content_id" to id, "times" to times))
+        }
         for (id in mastered - missed) c.repo.clearMistake(course, id)
         // A matching exercise may repeat words of earlier parts; those were scheduled then, and are not scheduled twice in one lesson.
         val own = (act as? Activity.Lesson)?.let { l -> l.part.items(l.lessonId).mapNotNull(index::id).toSet() }
@@ -861,6 +908,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             is Activity.Bonus -> (if (bonusRunsBefore < Sparks.BONUS_RUNS_PER_DAY) Xp.bonus(r.firstTryCorrect) * mult else 0).also { boosted = it > 0 }
             Activity.MistakePractice -> error("practice records nothing")
         }
+        usage(usageEvent(act, r.accuracy, r.activeMillis / 1000, passed, complete = lessonDone != null))
         if (act !is Activity.Lesson) c.repo.addXp(course, xp, act.source, base = if (boosted) xp / mult else xp, mult = if (boosted) mult else 1) // a lesson awards its own, once
         val streakAfter = c.repo.streak()
         // A lesson part that is not the last earns no Sparks: achievements reached meanwhile unlock, and pay, with the whole lesson.
@@ -903,7 +951,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var aiBusy by mutableStateOf(false)
         private set
 
-    fun scenarioUnlocked(sc: ScenarioPack): Boolean = progression?.scenarioOpen(sc.unlockLevel, sc.id in progress.scenarios, courseState()) ?: false
+    /** The QA app opens every story, so that the owner can judge it without reaching its level. */
+    fun scenarioUnlocked(sc: ScenarioPack): Boolean = (com.multilingo.app.BuildConfig.QA && sc.story) || progression?.scenarioOpen(sc.unlockLevel, sc.id in progress.scenarios, courseState()) ?: false
 
     /** Practice time in a conversation: each gap between replies counts at most a minute. */
     private var scenarioLast = 0L
@@ -944,7 +993,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     val now = steadyNow(save = true)
                     val millisBefore = c.repo.timeOn(today)
                     val before = c.repo.courseState(a.course.id)
-                    c.repo.addTime(scenarioMillis.also { scenarioMillis = 0L }, Activity.SCENARIO)
+                    val millis = scenarioMillis.also { scenarioMillis = 0L }
+                    c.repo.addTime(millis, Activity.SCENARIO)
+                    usage("session_done" to mapOf("activity" to Activity.SCENARIO, "content_id" to sc.id, "level" to sc.unlockLevel, "score" to percent, "seconds" to millis / 1000))
                     c.repo.saveScenario(a.course.id, sc.id, percent, stars)
                     // First and improved results are boosted; replays are not.
                     val base = Rewards.scenarioXp(previous, percent, stars)
@@ -999,8 +1050,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // --- AI tutor -----------------------------------------------------------------------------------
 
-    val tutorLines = mutableStateListOf<ChatLine>()
     var tutorMode by mutableStateOf("learning")
+    private val tutorChats = HashMap<String, SnapshotStateList<ChatLine>>()
+    /** The chat of the chosen mode: each mode has its own, so nobody answers for someone else. */
+    val tutorLines: SnapshotStateList<ChatLine> get() = tutorChats.getOrPut(tutorMode) { mutableStateListOf() }
     /** The cast member's name in the chosen mode (the tutor screen sets it), so the AI keeps that name. */
     var tutorPersona: String? = null
 
@@ -1008,11 +1061,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun sendTutor(text: String, lessonId: String? = null, spoken: Boolean = false) {
         val a = active ?: return
         if (text.isBlank() || aiBusy) return
-        if (tutorLines.isEmpty()) c.repo.bumpCounter("tutor", "conversations")
-        tutorLines += ChatLine(true, text)
+        val lines = tutorLines // the reply goes to this chat, even if the learner changes the mode meanwhile
+        if (lines.isEmpty()) c.repo.bumpCounter("tutor", "conversations")
+        lines += ChatLine(true, text)
         aiBusy = true
         val history = JSONArray()
-        tutorLines.filter { !it.error }.takeLast(20).forEach { history.put(JSONObject().put("role", if (it.fromLearner) "user" else "assistant").put("content", it.text)) }
+        lines.filter { !it.error }.takeLast(20).forEach { history.put(JSONObject().put("role", if (it.fromLearner) "user" else "assistant").put("content", it.text)) }
         val level = progression?.next(courseState()).let { s -> (s as? NextStep.Lesson)?.levelOrdinal ?: 1 }
         val cefr = a.levels.firstOrNull { it.ordinal == level }?.cefr?.take(2)?.let { if (it == "Pr") "A1" else it } ?: "A1"
         val body = JSONObject().put("course_id", a.course.id).put("native_lang", profile.languages.native.takeIf { it != a.target } ?: "en")
@@ -1028,10 +1082,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         .map { Correction(it.optString("said"), it.optString("better"), it.optString("why").takeIf { w -> w.isNotBlank() && w != "null" }, it.optBoolean("verified")) }
                     val words = d.optJSONArray("new_words")?.let { arr -> (0 until arr.length()).map { arr.getJSONObject(it) } }.orEmpty()
                         .map { it.optString("text") to it.optString("meaning") }
-                    tutorLines += ChatLine(false, d.optString("reply"), corr, words, d.optString("model"))
+                    lines += ChatLine(false, d.optString("reply"), corr, words, d.optString("model"))
                 }
-                is ApiResult.Failure -> tutorLines += ChatLine(false, "", error = true, notice = if (r.status == 401) UiText.res(R.string.tutor_sign_in_needed) else r.message)
-                is ApiResult.Offline -> tutorLines += ChatLine(false, "", error = true, notice = r.message)
+                is ApiResult.Failure -> lines += ChatLine(false, "", error = true, notice = if (r.status == 401) UiText.res(R.string.tutor_sign_in_needed) else r.message)
+                is ApiResult.Offline -> lines += ChatLine(false, "", error = true, notice = r.message)
             }
             aiBusy = false
         }
@@ -1046,12 +1100,25 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { account = account.copy(server = c.api.status()) }
     }
 
-    fun signIn(email: String, password: String, createName: String?, nativeLang: String = profile.languages.native) {
+    fun signIn(email: String, password: String, createName: String?, nativeLang: String = profile.languages.native) = signInWith {
+        if (createName != null) c.api.register(email.trim(), password, createName.trim(), nativeLang) else c.api.login(email.trim(), password)
+    }
+
+    fun signInWithGoogle(activity: android.content.Context) = signInWith {
+        when (val proof = com.multilingo.app.net.GoogleSignIn.idToken(activity)) {
+            is ApiResult.Ok -> proof.value?.let { c.api.google(it, profile.languages.native) }
+            is ApiResult.Failure -> proof
+            is ApiResult.Offline -> proof
+        }
+    }
+
+    /** [ask] returns null when the learner changed their mind. */
+    private fun signInWith(ask: suspend () -> ApiResult<com.multilingo.app.net.Session>?) {
         if (account.busy) return
         account = account.copy(busy = true, message = null)
         viewModelScope.launch {
-            val r = if (createName != null) c.api.register(email.trim(), password, createName.trim(), nativeLang) else c.api.login(email.trim(), password)
-            account = when (r) {
+            account = when (val r = ask()) {
+                null -> account.copy(busy = false)
                 is ApiResult.Ok -> account.copy(busy = false, email = r.value.email, message = null).also { syncNow(quiet = false) }
                 is ApiResult.Failure -> account.copy(busy = false, message = r.message)
                 is ApiResult.Offline -> account.copy(busy = false, message = r.message)
@@ -1061,10 +1128,27 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun signOut() {
         viewModelScope.launch { c.api.logout() }
+        forgetAccount(UiText.res(R.string.account_signed_out))
+    }
+
+    /** Deletes the account on the server. Progress on this phone stays, as after signing out. */
+    fun deleteAccount() {
+        if (account.busy) return
+        account = account.copy(busy = true, message = null)
+        viewModelScope.launch {
+            when (val r = c.api.deleteAccount()) {
+                is ApiResult.Ok -> forgetAccount(UiText.res(R.string.account_deleted))
+                is ApiResult.Failure -> account = account.copy(busy = false, message = r.message)
+                is ApiResult.Offline -> account = account.copy(busy = false, message = r.message)
+            }
+        }
+    }
+
+    private fun forgetAccount(message: UiText) {
         c.records.setCursor(0)
         c.tokens.lastSyncedAt = 0
         board = null; rankUp = null; c.profiles.boardSeen = null
-        account = account.copy(email = null, message = UiText.res(R.string.account_signed_out), lastSyncedAt = 0)
+        account = account.copy(email = null, busy = false, message = message, lastSyncedAt = 0)
     }
 
     private var syncing = false

@@ -1,0 +1,175 @@
+# Level 50 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 50
+cefr: C1.1
+stage: 5
+title: Living abroad
+description: Settle in another country, compare cultures without clichés and deal with the paperwork.
+goals:
+  - Talk about settling in and culture shock
+  - Compare cultures with nuance and avoid stereotypes
+  - Handle residence paperwork and French social codes
+units:
+  - title: Settling in
+    description: Moving abroad, adapting and culture shock.
+    tip: 'Le dépaysement = the feeling of being somewhere new. Le mal du pays = homesickness.'
+    goals: [Talk about moving abroad, Describe culture shock and homesickness]
+    grammar:
+      id: fr.g.settling-in
+      title: "Settling in"
+      summary: Je me suis installé à Lyon il y a deux ans. Au début, j'avais le mal du pays.
+      body: |
+        - **s'installer** à / en … — to settle in…
+        - **s'expatrier** — to move abroad · **un(e) expatrié(e)** — an expat
+        - **s'adapter à** — to adapt to · **s'intégrer** — to fit in
+        - **le choc culturel** — culture shock
+        - **le mal du pays** — homesickness · **le dépaysement** — feeling of strangeness, change of scene
+    lessons:
+      - title: Moving abroad
+        vocab:
+          - [s'expatrier, verb, sɛks.pa.tʁi.je, s'ex-pa-tri-er, "✈️", [to move abroad], sex-pa-tree-YAY, {ex: expatriée}]
+          - [s'adapter, verb, sa.dap.te, s'a-dap-ter, "🦎", [to adapt], sa-dap-TAY, {ex: adapté}]
+          - [le choc culturel, noun, lə.ʃɔk.kyl.ty.ʁɛl, le-choc-cul-tu-rel, "💥", [the culture shock], luh shok kewl-tew-REL, {g: m}]
+        sentences:
+          - ["Elle s'est expatriée au Canada.", "She moved abroad to Canada.", []]
+          - ["Je me suis vite adapté au rythme local.", "I quickly adapted to the local pace.", [], ["Je me suis vite adaptée au rythme local."]]
+          - ["Le choc culturel a été plus fort que prévu.", "The culture shock was stronger than expected.", []]
+      - title: Homesick
+        vocab:
+          - [le mal du pays, noun, lə.mal.dy.pe.i, le-mal-du-pa-ys, "🏡", [homesickness], luh mal dew pay-EE, {g: m}]
+          - [le dépaysement, noun, lə.de.pe.iz.mɑ̃, le-dé-pa-yse-ment, "🌍", [the change of scene, the disorientation], luh day-pay-eez-MAHN, {g: m}]
+          - [s'intégrer, verb, sɛ̃.te.ɡʁe, s'in-té-grer, "🧩", [to fit in, to integrate], san-tay-GRAY, {ex: intégrer}]
+        sentences:
+          - ["Au début, j'avais le mal du pays.", "At first, I was homesick.", []]
+          - ["Le dépaysement est total.", "It's a complete change of scene.", ["It's totally disorienting."]]
+          - ["Il faut du temps pour s'intégrer.", "It takes time to fit in.", []]
+    third: "Listen: how did they adapt?"
+  - title: Here and there
+    description: Comparing cultures with nuance.
+    tip: 'Contrairement à = unlike. À l''inverse = conversely. Autant… autant… = as much as … , so much …'
+    goals: [Compare two cultures, Balance two opposite points]
+    grammar:
+      id: fr.g.nuanced-comparison
+      title: "Comparing with nuance"
+      summary: Contrairement à la France, ici on dîne tôt. Autant j'aime la ville, autant je déteste le bruit.
+      body: |
+        - **contrairement à** + noun — unlike
+        - **à l'inverse** — conversely, on the other hand
+        - **autant** + clause, **autant** + clause — as much as…, so much… (balance)
+          *Autant j'aime la ville, autant je déteste le bruit.*
+        - **différer de** — to differ from
+    lessons:
+      - title: Unlike France
+        vocab:
+          - [contrairement à, expression, kɔ̃.tʁɛʁ.mɑ̃.a, con-trai-re-ment-à, "🔀", [unlike, contrary to], kohn-trair-MAHN a, {ex: contrairement}]
+          - [à l'inverse, adverb, a.lɛ̃.vɛʁs, à-l'in-verse, "🔄", [conversely, on the other hand], a lan-VAIRS]
+          - [différer, verb, di.fe.ʁe, di-ffé-rer, "≠", [to differ], dee-fay-RAY, {ex: diffèrent}]
+        sentences:
+          - ["Contrairement à la France, ici on dîne tôt.", "Unlike France, people eat dinner early here.", []]
+          - ["À l'inverse, les week-ends sont très calmes.", "On the other hand, weekends are very quiet.", []]
+          - ["Nos habitudes diffèrent beaucoup.", "Our habits differ a lot.", []]
+      - title: As much as I love it
+        vocab:
+          - [autant… autant, conjunction, o.tɑ̃.o.tɑ̃, au-tant-au-tant, "⚖️", [as much as … so much], oh-TAHN oh-TAHN, {ex: autant}]
+          - [le cliché, noun, lə.kli.ʃe, le-cli-ché, "🥖", [the cliché, the stereotype], luh klee-SHAY, {g: m}]
+          - [généraliser, verb, ʒe.ne.ʁa.li.ze, gé-né-ra-li-ser, "🌐", [to generalise], zhay-nay-ra-lee-ZAY]
+        sentences:
+          - ["Autant j'aime la ville, autant je déteste le bruit.", "As much as I love the city, I hate the noise.", []]
+          - ["C'est un cliché sur les Français.", "It's a cliché about the French.", []]
+          - ["Il ne faut pas généraliser.", "You shouldn't generalise.", []]
+    third: Compare two cultures
+  - title: The paperwork
+    description: Residence permits and administration.
+    tip: 'Le titre de séjour = the residence permit. La paperasse = paperwork (familiar).'
+    goals: [Talk about residence paperwork, Complain about bureaucracy]
+    grammar:
+      id: fr.g.paperwork
+      title: "Paperwork"
+      summary: J'ai rendez-vous à la préfecture pour mon titre de séjour.
+      body: |
+        - **le titre de séjour** — the residence permit
+        - **la préfecture** — the local government office
+        - **les démarches** (f) — the formalities, the steps
+        - **la paperasse** — paperwork (familiar)
+        - **renouveler** — to renew · **le dossier complet** — the full application
+    lessons:
+      - title: The residence permit
+        vocab:
+          - [le titre de séjour, noun, lə.titʁ.də.se.ʒuʁ, le-ti-tre-de-sé-jour, "🪪", [the residence permit], luh TEETR duh say-ZHOOR, {g: m}]
+          - [la préfecture, noun, la.pʁe.fɛk.tyʁ, la-pré-fec-ture, "🏢", [the local government office], la pray-fek-TEWR, {g: f}]
+          - [renouveler, verb, ʁə.nu.vle, re-nou-ve-ler, "🔁", [to renew], ruh-noo-VLAY]
+        sentences:
+          - ["J'ai rendez-vous à la préfecture pour mon titre de séjour.", "I have an appointment at the prefecture for my residence permit.", []]
+          - ["Il faut renouveler le titre de séjour chaque année.", "You have to renew the residence permit every year.", []]
+          - ["La préfecture ferme à midi.", "The prefecture closes at noon.", []]
+      - title: So much paperwork
+        vocab:
+          - [les démarches, noun, le.de.maʁʃ, les-dé-marches, "🗂️", [the formalities, the procedures], lay day-MARSH, {g: f}]
+          - [la paperasse, noun, la.pa.pʁas, la-pa-pra-sse, "📚", [the paperwork (familiar)], la pa-PRAS, {g: f}]
+          - [interminable, adjective, ɛ̃.tɛʁ.mi.nabl, in-ter-mi-nable, "♾️", [endless], an-tair-mee-NABL]
+        sentences:
+          - ["Les démarches administratives prennent des mois.", "The administrative procedures take months.", []]
+          - ["Que de paperasse !", "So much paperwork!", ["What a lot of paperwork!"]]
+          - ["La file d'attente était interminable.", "The queue was endless.", []]
+    third: Review
+  - title: French codes
+    description: Social codes such as la bise, tu and vous, politeness.
+    tip: 'Faire la bise = to greet with kisses on the cheek. Tutoyer / vouvoyer = to say tu / vous.'
+    goals: [Explain French social codes, Ask whether to use tu or vous]
+    grammar:
+      id: fr.g.social-codes
+      title: "Social codes"
+      summary: On se tutoie ? En France, on fait la bise aux amis.
+      body: |
+        - **faire la bise** — to greet with a kiss on each cheek
+        - **tutoyer** — to say *tu* · **vouvoyer** — to say *vous*
+        - **On se tutoie ?** — Shall we say *tu*?
+        - **le savoir-vivre** — good manners, etiquette
+        - **chaleureux / chaleureuse** — warm, welcoming
+    lessons:
+      - title: Tu or vous?
+        vocab:
+          - [la bise, noun, la.biz, la-bise, "😘", [the kiss on the cheek], la BEEZ, {g: f}]
+          - [tutoyer, verb, ty.twa.je, tu-to-yer, "🧑‍🤝‍🧑", [to say "tu" to], tew-twa-YAY, {ex: tutoie}]
+          - [vouvoyer, verb, vu.vwa.je, vou-vo-yer, "🎩", [to say "vous" to], voo-vwa-YAY, {ex: vouvoie}]
+        sentences:
+          - ["En France, on fait la bise aux amis.", "In France, you greet friends with a kiss on the cheek.", []]
+          - ["Tu peux me tutoyer, tu sais.", "You can say tu to me, you know.", []]
+          - ["Je vouvoie toujours mon patron.", "I always say vous to my boss.", []]
+      - title: Good manners
+        vocab:
+          - [le savoir-vivre, noun, lə.sa.vwaʁ.vivʁ, le-sa-voir-vivre, "🍷", [good manners, etiquette], luh sa-vwar-VEEVR, {g: m}]
+          - [chaleureux, adjective, ʃa.lø.ʁø, cha-leu-reux, "☀️", [warm, welcoming], sha-luh-RUH, {fem: chaleureuse, fem_ipa: ʃa.lø.ʁøz}]
+          - [se sentir chez soi, expression, sə.sɑ̃.tiʁ.ʃe.swa, se-sen-tir-chez-soi, "🛋️", [to feel at home], suh sahn-teer shay SWA, {ex: sens chez moi}]
+        sentences:
+          - ["Le savoir-vivre change d'un pays à l'autre.", "Good manners change from one country to another.", []]
+          - ["Les gens ici sont très chaleureux.", "People here are very warm.", []]
+          - ["Maintenant, je me sens chez moi.", "Now I feel at home.", []]
+    third: Explain your new home
+glossary:
+  - [expatriée, ɛks.pa.tʁi.je, s'expatrier, [moved abroad]]
+  - [Canada, ka.na.da, "", [Canada]]
+  - [adapté, a.dap.te, s'adapter, [adapted]]
+  - [adaptée, a.dap.te, s'adapter, [adapted]]
+  - [rythme, ʁitm, "", [pace, rhythm]]
+  - [local, lɔ.kal, "", [local]]
+  - [choc, ʃɔk, "", [shock]]
+  - [culturel, kyl.ty.ʁɛl, "", [cultural]]
+  - [mal, mal, "", [pain, ache], "le mal du pays = homesickness"]
+  - [total, tɔ.tal, "", [complete, total]]
+  - [intégrer, ɛ̃.te.ɡʁe, "", [to integrate]]
+  - ["s'intégrer", sɛ̃.te.ɡʁe, "", [to fit in]]
+  - [contrairement, kɔ̃.tʁɛʁ.mɑ̃, "", [contrary], "contrairement à = unlike"]
+  - [inverse, ɛ̃.vɛʁs, "", [opposite], "à l'inverse = conversely"]
+  - ["l'inverse", lɛ̃.vɛʁs, le + inverse, [the opposite]]
+  - [calmes, kalm, calme, [quiet, calm]]
+  - [habitudes, a.bi.tyd, habitude, [habits]]
+  - [diffèrent, di.fɛʁ, différer, [differ]]
+  - [déteste, de.tɛst, détester, [hate]]
+  - [bruit, bʁɥi, "", [noise]]
+  - [Français, fʁɑ̃.sɛ, "", [French people]]
+  - [administratives, ad.mi.nis.tʁa.tiv, administratif, [administrative]]
+  - [file, fil, "", [line, queue], "la file d'attente = the queue"]
+  - ["d'attente", da.tɑ̃t, de + attente, [of waiting]]
+  - [vouvoie, vu.vwa, vouvoyer, [say vous]]
+  - [patron, pa.tʁɔ̃, "", [boss]]
+  - [dîne, din, dîner, [has dinner]]

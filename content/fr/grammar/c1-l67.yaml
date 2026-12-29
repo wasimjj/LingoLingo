@@ -1,0 +1,5 @@
+# Level 67: Environment and policy. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.subjunctive-demands", cefr: "C1.2", examples: ["fr.s.il-est-imperatif-que-nous-reduisions-nos-emissions", "fr.s.il-est-urgent-que-le-gouvernement-prenne-des-mesures", "fr.s.les-emissions-ont-baisse-de-dix-pour-cent"]}
+- {id: "fr.g.statistics", cefr: "C1.2", examples: ["fr.s.quel-pourcentage-de-l-energie-est-renouvelable", "fr.s.en-moyenne-il-pleut-moins-qu-avant", "fr.s.le-prix-de-l-eau-a-double"]}
+- {id: "fr.g.climate-risks", cefr: "C1.2", examples: ["fr.s.la-secheresse-menace-les-recoltes", "fr.s.pendant-la-canicule-restez-au-frais", "fr.s.l-inondation-a-detruit-des-centaines-de-maisons"]}
+- {id: "fr.g.climate-solutions", cefr: "C1.2", examples: ["fr.s.une-eolienne-produit-de-l-electricite", "fr.s.la-sobriete-est-la-premiere-solution", "fr.s.luttons-contre-le-gaspillage"]}

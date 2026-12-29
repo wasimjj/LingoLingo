@@ -1,0 +1,43 @@
+id: fr.l62
+ordinal: 62
+stage: 7
+cefr: C1.2
+units:
+  - id: fr.l62.u1
+    grammar: [fr.g.familiar-register]
+    lessons:
+      - {id: fr.l62.u1.k1, kind: learn, vocab: [fr.v.le-pote, fr.v.la-thune, fr.v.le-resto],
+         sentences: [fr.s.je-vais-au-resto-avec-un-pote, fr.s.j-ai-plus-de-thune, fr.s.c-est-mon-meilleur-pote]}
+      - {id: fr.l62.u1.k2, kind: learn, vocab: [fr.v.bouffer, fr.v.le-truc, fr.v.le-bouquin],
+         sentences: [fr.s.on-va-bouffer-quelque-part, fr.s.passe-moi-le-truc-la, fr.s.ce-bouquin-est-genial]}
+      - {id: fr.l62.u1.k3, kind: listening}
+      - {id: fr.l62.u1.k4, kind: checkpoint}
+  - id: fr.l62.u2
+    grammar: [fr.g.verlan]
+    lessons:
+      - {id: fr.l62.u2.k1, kind: learn, vocab: [fr.v.ouf, fr.v.chelou, fr.v.relou],
+         sentences: [fr.s.c-est-ouf-ce-concert, fr.s.ton-voisin-est-un-peu-chelou, fr.s.qu-est-ce-qu-il-est-relou]}
+      - {id: fr.l62.u2.k2, kind: learn, vocab: [fr.v.la-teuf, fr.v.zarbi, fr.v.venere],
+         sentences: [fr.s.on-fait-une-teuf-samedi, fr.s.c-est-zarbi-cette-histoire, fr.s.elle-etait-trop-venere]}
+      - {id: fr.l62.u2.k3, kind: speaking, sentences: [fr.s.je-vais-au-resto-avec-un-pote, fr.s.ton-voisin-est-un-peu-chelou, fr.s.on-va-bouffer-quelque-part, fr.s.c-est-zarbi-cette-histoire]}
+      - {id: fr.l62.u2.k4, kind: checkpoint}
+  - id: fr.l62.u3
+    grammar: [fr.g.casual-reactions]
+    lessons:
+      - {id: fr.l62.u3.k1, kind: learn, vocab: [fr.v.kiffer, fr.v.vachement, fr.v.carrement],
+         sentences: [fr.s.je-kiffe-trop-ce-film, fr.s.c-est-vachement-bien-ici, fr.s.tu-viens-carrement]}
+      - {id: fr.l62.u3.k2, kind: learn, vocab: [fr.v.galerer, fr.v.la-galere, fr.v.ca-craint],
+         sentences: [fr.s.j-ai-galere-pour-trouver-une-place, fr.s.les-transports-aujourd-hui-c-est-la-galere, fr.s.ton-train-est-annule-ca-craint]}
+      - {id: fr.l62.u3.k3, kind: review}
+      - {id: fr.l62.u3.k4, kind: checkpoint}
+  - id: fr.l62.u4
+    grammar: [fr.g.spoken-grammar]
+    lessons:
+      - {id: fr.l62.u4.k1, kind: learn, vocab: [fr.v.t-inquiete, fr.v.ca-roule, fr.v.laisser-tomber],
+         sentences: [fr.s.t-inquiete-je-m-en-occupe, fr.s.ca-roule-a-demain, fr.s.laisse-tomber-c-est-pas-grave]}
+      - {id: fr.l62.u4.k2, kind: learn, vocab: [fr.v.piger, fr.v.bof, fr.v.avoir-la-dalle],
+         sentences: [fr.s.j-ai-rien-pige, fr.s.le-film-bof, fr.s.j-ai-trop-la-dalle-on-mange]}
+      - {id: fr.l62.u4.k3, kind: speaking, sentences: [fr.s.les-transports-aujourd-hui-c-est-la-galere, fr.s.j-ai-galere-pour-trouver-une-place, fr.s.ton-train-est-annule-ca-craint, fr.s.laisse-tomber-c-est-pas-grave]}
+      - {id: fr.l62.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

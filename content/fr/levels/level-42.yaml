@@ -1,0 +1,43 @@
+id: fr.l42
+ordinal: 42
+stage: 5
+cefr: C1.1
+units:
+  - id: fr.l42.u1
+    grammar: [fr.g.avoir-beau]
+    lessons:
+      - {id: fr.l42.u1.k1, kind: learn, vocab: [fr.v.avoir-beau, fr.v.insister, fr.v.en-vain],
+         sentences: [fr.s.j-ai-beau-insister-il-refuse, fr.s.elle-a-eu-beau-chercher-en-vain, fr.s.tu-as-beau-dire-c-est-difficile]}
+      - {id: fr.l42.u1.k2, kind: learn, vocab: [fr.v.s-acharner, fr.v.recommencer, fr.v.la-perseverance],
+         sentences: [fr.s.il-s-acharne-sur-ce-probleme-depuis-lundi, fr.s.on-a-du-tout-recommencer, fr.s.la-perseverance-finit-toujours-par-payer]}
+      - {id: fr.l42.u1.k3, kind: listening}
+      - {id: fr.l42.u1.k4, kind: checkpoint}
+  - id: fr.l42.u2
+    grammar: [fr.g.quitte-a]
+    lessons:
+      - {id: fr.l42.u2.k1, kind: learn, vocab: [fr.v.quitte-a, fr.v.au-risque-de, fr.v.decevoir],
+         sentences: [fr.s.je-finis-ce-soir-quitte-a-rester-tard, fr.s.au-risque-de-te-decevoir-c-est-non, fr.s.quitte-a-partir-autant-partir-tot]}
+      - {id: fr.l42.u2.k2, kind: learn, vocab: [fr.v.tant-pis-si, fr.v.le-pari, fr.v.se-lancer],
+         sentences: [fr.s.tant-pis-si-c-est-cher-on-y-va, fr.s.c-est-un-pari-risque, fr.s.lance-toi-tu-n-as-rien-a-perdre]}
+      - {id: fr.l42.u2.k3, kind: speaking, sentences: [fr.s.il-s-acharne-sur-ce-probleme-depuis-lundi, fr.s.la-perseverance-finit-toujours-par-payer, fr.s.je-finis-ce-soir-quitte-a-rester-tard, fr.s.au-risque-de-te-decevoir-c-est-non]}
+      - {id: fr.l42.u2.k4, kind: checkpoint}
+  - id: fr.l42.u3
+    grammar: [fr.g.faute-de-a-force-de]
+    lessons:
+      - {id: fr.l42.u3.k1, kind: learn, vocab: [fr.v.faute-de, fr.v.le-manque, fr.v.anticiper],
+         sentences: [fr.s.faute-de-temps-on-a-annule-le-projet, fr.s.le-manque-de-moyens-est-un-vrai-probleme, fr.s.il-aurait-fallu-anticiper]}
+      - {id: fr.l42.u3.k2, kind: learn, vocab: [fr.v.a-force-de, fr.v.la-patience, fr.v.y-arriver],
+         sentences: [fr.s.a-force-de-travailler-il-a-reussi, fr.s.a-force-de-patience-on-va-y-arriver, fr.s.je-n-y-arrive-pas-tout-seul]}
+      - {id: fr.l42.u3.k3, kind: review}
+      - {id: fr.l42.u3.k4, kind: checkpoint}
+  - id: fr.l42.u4
+    grammar: [fr.g.workload]
+    lessons:
+      - {id: fr.l42.u4.k1, kind: learn, vocab: [fr.v.deborde, fr.v.la-charge-de-travail, fr.v.l-echeance],
+         sentences: [fr.s.je-suis-completement-deborde-cette-semaine, fr.s.la-charge-de-travail-a-double, fr.s.l-echeance-approche]}
+      - {id: fr.l42.u4.k2, kind: learn, vocab: [fr.v.boucler, fr.v.deleguer, fr.v.prendre-du-retard],
+         sentences: [fr.s.il-faut-boucler-ce-dossier-avant-vendredi, fr.s.apprends-a-deleguer-certaines-taches, fr.s.on-a-pris-du-retard-sur-le-planning]}
+      - {id: fr.l42.u4.k3, kind: speaking, sentences: [fr.s.je-suis-completement-deborde-cette-semaine, fr.s.il-faut-boucler-ce-dossier-avant-vendredi, fr.s.le-manque-de-moyens-est-un-vrai-probleme, fr.s.faute-de-temps-on-a-annule-le-projet]}
+      - {id: fr.l42.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

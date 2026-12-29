@@ -1,0 +1,43 @@
+id: fr.l49
+ordinal: 49
+stage: 5
+cefr: C1.1
+units:
+  - id: fr.l49.u1
+    grammar: [fr.g.journalistic-conditional]
+    lessons:
+      - {id: fr.l49.u1.k1, kind: learn, vocab: [fr.v.demissionner, fr.v.l-incendie, fr.v.criminel],
+         sentences: [fr.s.le-ministre-aurait-demissionne-ce-matin, fr.s.l-incendie-serait-d-origine-criminelle, fr.s.les-pompiers-ont-maitrise-l-incendie]}
+      - {id: fr.l49.u1.k2, kind: learn, vocab: [fr.v.presume, fr.v.coupable, fr.v.l-accuse],
+         sentences: [fr.s.le-presume-coupable-a-ete-arrete, fr.s.l-accuse-aurait-quitte-le-pays, fr.s.il-se-sent-coupable]}
+      - {id: fr.l49.u1.k3, kind: listening}
+      - {id: fr.l49.u1.k4, kind: checkpoint}
+  - id: fr.l49.u2
+    grammar: [fr.g.fake-news]
+    lessons:
+      - {id: fr.l49.u2.k1, kind: learn, vocab: [fr.v.dementir, fr.v.l-infox, fr.v.la-desinformation],
+         sentences: [fr.s.le-gouvernement-a-dementi-l-information, fr.s.mefie-toi-c-est-surement-une-infox, fr.s.la-desinformation-circule-tres-vite]}
+      - {id: fr.l49.u2.k2, kind: learn, vocab: [fr.v.relayer, fr.v.viral, fr.v.le-fait],
+         sentences: [fr.s.beaucoup-de-medias-ont-relaye-la-rumeur, fr.s.la-video-est-devenue-virale-en-une-nuit, fr.s.le-fait-est-que-personne-ne-sait]}
+      - {id: fr.l49.u2.k3, kind: speaking, sentences: [fr.s.le-ministre-aurait-demissionne-ce-matin, fr.s.le-gouvernement-a-dementi-l-information, fr.s.beaucoup-de-medias-ont-relaye-la-rumeur, fr.s.la-video-est-devenue-virale-en-une-nuit]}
+      - {id: fr.l49.u2.k4, kind: checkpoint}
+  - id: fr.l49.u3
+    grammar: [fr.g.bias]
+    lessons:
+      - {id: fr.l49.u3.k1, kind: learn, vocab: [fr.v.partial, fr.v.le-parti-pris, fr.v.neutre],
+         sentences: [fr.s.cet-article-est-partial, fr.s.le-journaliste-a-un-parti-pris-evident, fr.s.il-essaie-de-rester-neutre]}
+      - {id: fr.l49.u3.k2, kind: learn, vocab: [fr.v.objectif, fr.v.le-gros-titre, fr.v.l-editorial],
+         sentences: [fr.s.ce-reportage-est-assez-objectif, fr.s.le-gros-titre-est-trompeur, fr.s.l-editorial-defend-une-position-claire]}
+      - {id: fr.l49.u3.k3, kind: review}
+      - {id: fr.l49.u3.k4, kind: checkpoint}
+  - id: fr.l49.u4
+    grammar: [fr.g.social-media]
+    lessons:
+      - {id: fr.l49.u4.k1, kind: learn, vocab: [fr.v.l-algorithme, fr.v.la-bulle, fr.v.enfermer],
+         sentences: [fr.s.les-algorithmes-nous-enferment-dans-une-bulle, fr.s.l-algorithme-choisit-ce-que-tu-vois, fr.s.il-faut-sortir-de-sa-bulle]}
+      - {id: fr.l49.u4.k2, kind: learn, vocab: [fr.v.la-censure, fr.v.la-liberte-d-expression, fr.v.manipuler],
+         sentences: [fr.s.certains-parlent-de-censure, fr.s.la-liberte-d-expression-a-des-limites, fr.s.on-peut-facilement-manipuler-une-image]}
+      - {id: fr.l49.u4.k3, kind: speaking, sentences: [fr.s.les-algorithmes-nous-enferment-dans-une-bulle, fr.s.le-journaliste-a-un-parti-pris-evident, fr.s.l-editorial-defend-une-position-claire, fr.s.on-peut-facilement-manipuler-une-image]}
+      - {id: fr.l49.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

@@ -18,7 +18,7 @@ $ErrorActionPreference = "Continue"
 $root = Split-Path $PSScriptRoot -Parent
 $api = "http://127.0.0.1:8000"
 $ledger = Join-Path $root "qa-evidence\qa-accounts.json"
-$pkg = "com.multilingo.app"
+$pkg = "com.dgs.learn.languages"
 
 # --- safety checks -----------------------------------------------------------------------------
 $envLine = (Get-Content (Join-Path $root ".env") | Where-Object { $_ -match "^ENV=" }) -replace "^ENV=", ""

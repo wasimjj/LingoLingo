@@ -258,7 +258,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                     when (shown) {
                         RewardPage.RESULT -> ResultPage(summary, vm.active?.course, vm.totalXp)
                         RewardPage.UNIT, RewardPage.LEVEL -> ProgressPage(summary, levels)
-                        RewardPage.BOOST -> UnlockPage(stage, remember(summary) { vm.boostersOf(summary) })
+                        RewardPage.BOOST -> UnlockPage(stage, remember(summary) { vm.boostersOf(summary) }, vm::cue)
                         RewardPage.ACHIEVEMENT -> UnlockPage(stage, remember(summary) { summary.achievements.sortedByDescending { Achievements.byId(it)?.tier }.map { Unlock.Badge(it) } })
                         RewardPage.FINISH -> FinishPage(vm, summary, nextLesson)
                         RewardPage.XP -> { Title(stringResource(R.string.reward_xp_title)); XpEarned(summary, vm.totalXp) }
@@ -414,11 +414,11 @@ private fun Figure(value: String, label: String, color: Color, modifier: Modifie
 
 /** The biggest of [all] gets the reveal; the rest follow below it, so one page (and one tap) covers them. [stage]: see [ResultScreen]. */
 @Composable
-private fun UnlockPage(stage: MutableState<RevealState?>, all: List<Unlock>) {
+private fun UnlockPage(stage: MutableState<RevealState?>, all: List<Unlock>, onCue: (Cue) -> Unit = {}) {
     val first = all.firstOrNull() ?: return
     val state = rememberReveal(first.reveal, first)
     DisposableEffect(state) { stage.value = state; onDispose { if (stage.value === state) stage.value = null } }
-    UnlockStage(first, state)
+    UnlockStage(first, state, onCue)
     if (all.size > 1 && (state.open || stillMotion())) SoftCard(Modifier.popIn()) {
         all.drop(1).forEach { u ->
             SoftRow(Modifier.semantics(mergeDescendants = true) {}) {

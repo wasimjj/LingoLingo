@@ -1,0 +1,43 @@
+id: fr.l58
+ordinal: 58
+stage: 6
+cefr: C1.2
+units:
+  - id: fr.l58.u1
+    grammar: [fr.g.complex-feelings]
+    lessons:
+      - {id: fr.l58.u1.k1, kind: learn, vocab: [fr.v.eprouver, fr.v.la-culpabilite, fr.v.la-honte],
+         sentences: [fr.s.j-eprouve-un-vrai-sentiment-de-culpabilite, fr.s.elle-a-honte-de-ce-qu-elle-a-dit, fr.s.il-n-y-a-aucune-honte-a-demander-de-l-aide]}
+      - {id: fr.l58.u1.k2, kind: learn, vocab: [fr.v.la-colere, fr.v.la-rancune, fr.v.vexe],
+         sentences: [fr.s.il-est-rouge-de-colere, fr.s.je-ne-lui-garde-pas-rancune, fr.s.ne-sois-pas-vexe-c-etait-une-blague]}
+      - {id: fr.l58.u1.k3, kind: listening}
+      - {id: fr.l58.u1.k4, kind: checkpoint}
+  - id: fr.l58.u2
+    grammar: [fr.g.ne-expletif-comparison]
+    lessons:
+      - {id: fr.l58.u2.k1, kind: learn, vocab: [fr.v.introverti, fr.v.avoir-l-air, fr.v.la-confiance-en-soi],
+         sentences: [fr.s.il-est-moins-introverti-qu-il-n-en-a-l-air, fr.s.tu-as-l-air-fatigue, fr.s.elle-manque-de-confiance-en-soi]}
+      - {id: fr.l58.u2.k2, kind: learn, vocab: [fr.v.surmonter, fr.v.l-angoisse, fr.v.epanoui],
+         sentences: [fr.s.c-est-plus-complique-que-je-ne-le-pensais, fr.s.elle-a-surmonte-son-angoisse, fr.s.il-est-plus-epanoui-qu-il-ne-l-etait-avant]}
+      - {id: fr.l58.u2.k3, kind: speaking, sentences: [fr.s.j-eprouve-un-vrai-sentiment-de-culpabilite, fr.s.il-n-y-a-aucune-honte-a-demander-de-l-aide, fr.s.il-est-moins-introverti-qu-il-n-en-a-l-air, fr.s.il-est-plus-epanoui-qu-il-ne-l-etait-avant]}
+      - {id: fr.l58.u2.k4, kind: checkpoint}
+  - id: fr.l58.u3
+    grammar: [fr.g.empathy]
+    lessons:
+      - {id: fr.l58.u3.k1, kind: learn, vocab: [fr.v.se-mettre-a-la-place, fr.v.l-empathie, fr.v.ressentir],
+         sentences: [fr.s.mets-toi-a-sa-place, fr.s.l-empathie-ca-s-apprend, fr.s.je-comprends-ce-que-tu-ressens]}
+      - {id: fr.l58.u3.k2, kind: learn, vocab: [fr.v.se-confier, fr.v.bienveillant, fr.v.la-solitude],
+         sentences: [fr.s.tu-peux-te-confier-a-moi, fr.s.ma-prof-etait-tres-bienveillante, fr.s.la-solitude-pese-sur-beaucoup-de-personnes-agees]}
+      - {id: fr.l58.u3.k3, kind: review}
+      - {id: fr.l58.u3.k4, kind: checkpoint}
+  - id: fr.l58.u4
+    grammar: [fr.g.reproach]
+    lessons:
+      - {id: fr.l58.u4.k1, kind: learn, vocab: [fr.v.en-vouloir-a, fr.v.reprocher, fr.v.le-reproche],
+         sentences: [fr.s.il-en-veut-a-tout-le-monde, fr.s.je-ne-te-reproche-rien, fr.s.ce-n-est-pas-un-reproche]}
+      - {id: fr.l58.u4.k2, kind: learn, vocab: [fr.v.tenir-a, fr.v.crever-l-abces, fr.v.le-malentendu],
+         sentences: [fr.s.je-tiens-a-toi-c-est-pour-ca-que-je-te-le-dis, fr.s.il-fallait-crever-l-abces, fr.s.c-etait-juste-un-malentendu]}
+      - {id: fr.l58.u4.k3, kind: speaking, sentences: [fr.s.la-solitude-pese-sur-beaucoup-de-personnes-agees, fr.s.je-tiens-a-toi-c-est-pour-ca-que-je-te-le-dis, fr.s.ma-prof-etait-tres-bienveillante, fr.s.je-comprends-ce-que-tu-ressens]}
+      - {id: fr.l58.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

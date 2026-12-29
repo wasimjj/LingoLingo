@@ -1,0 +1,5 @@
+# Level 46: Health and care. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.describing-symptoms", cefr: "C1.1", examples: ["fr.s.j-ai-une-douleur-dans-le-dos-depuis-trois-jours", "fr.s.quel-est-le-symptome-principal", "fr.s.c-est-une-douleur-aigue-ici"]}
+- {id: "fr.g.se-faire-treatment", cefr: "C1.1", examples: ["fr.s.elle-se-fait-operer-du-genou-demain", "fr.s.je-me-suis-fait-vacciner-hier", "fr.s.tu-devrais-te-faire-soigner"]}
+- {id: "fr.g.health-idioms", cefr: "C1.1", examples: ["fr.s.apres-le-dejeuner-j-ai-toujours-un-coup-de-barre", "fr.s.je-suis-sur-les-rotules-ce-soir", "fr.s.je-me-sens-un-peu-patraque"]}
+- {id: "fr.g.health-system", cefr: "C1.1", examples: ["fr.s.la-mutuelle-rembourse-le-reste", "fr.s.avec-la-securite-sociale-une-partie-est-remboursee", "fr.s.le-medecin-m-a-mis-en-arret-maladie"]}

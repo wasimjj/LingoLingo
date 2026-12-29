@@ -1,0 +1,43 @@
+id: fr.l67
+ordinal: 67
+stage: 7
+cefr: C1.2
+units:
+  - id: fr.l67.u1
+    grammar: [fr.g.subjunctive-demands]
+    lessons:
+      - {id: fr.l67.u1.k1, kind: learn, vocab: [fr.v.il-est-imperatif-que, fr.v.il-est-urgent-que, fr.v.les-emissions],
+         sentences: [fr.s.il-est-imperatif-que-nous-reduisions-nos-emissions, fr.s.il-est-urgent-que-le-gouvernement-prenne-des-mesures, fr.s.les-emissions-ont-baisse-de-dix-pour-cent]}
+      - {id: fr.l67.u1.k2, kind: learn, vocab: [fr.v.reclamer, fr.v.le-militant, fr.v.la-petition],
+         sentences: [fr.s.les-jeunes-reclament-que-l-etat-agisse, fr.s.ce-militant-se-bat-depuis-vingt-ans, fr.s.la-petition-a-recueilli-un-million-de-signatures]}
+      - {id: fr.l67.u1.k3, kind: listening}
+      - {id: fr.l67.u1.k4, kind: checkpoint}
+  - id: fr.l67.u2
+    grammar: [fr.g.statistics]
+    lessons:
+      - {id: fr.l67.u2.k1, kind: learn, vocab: [fr.v.le-pourcentage, fr.v.la-moyenne, fr.v.doubler],
+         sentences: [fr.s.quel-pourcentage-de-l-energie-est-renouvelable, fr.s.en-moyenne-il-pleut-moins-qu-avant, fr.s.le-prix-de-l-eau-a-double]}
+      - {id: fr.l67.u2.k2, kind: learn, vocab: [fr.v.le-seuil, fr.v.depasser, fr.v.diminuer],
+         sentences: [fr.s.le-seuil-d-alerte-a-ete-depasse, fr.s.la-consommation-a-diminue-de-moitie, fr.s.il-ne-faut-pas-depasser-ce-seuil]}
+      - {id: fr.l67.u2.k3, kind: speaking, sentences: [fr.s.il-est-urgent-que-le-gouvernement-prenne-des-mesures, fr.s.il-est-imperatif-que-nous-reduisions-nos-emissions, fr.s.la-petition-a-recueilli-un-million-de-signatures, fr.s.quel-pourcentage-de-l-energie-est-renouvelable]}
+      - {id: fr.l67.u2.k4, kind: checkpoint}
+  - id: fr.l67.u3
+    grammar: [fr.g.climate-risks]
+    lessons:
+      - {id: fr.l67.u3.k1, kind: learn, vocab: [fr.v.la-secheresse, fr.v.la-canicule, fr.v.l-inondation],
+         sentences: [fr.s.la-secheresse-menace-les-recoltes, fr.s.pendant-la-canicule-restez-au-frais, fr.s.l-inondation-a-detruit-des-centaines-de-maisons]}
+      - {id: fr.l67.u3.k2, kind: learn, vocab: [fr.v.la-biodiversite, fr.v.l-espece, fr.v.menace],
+         sentences: [fr.s.il-faut-proteger-la-biodiversite, fr.s.cette-espece-a-presque-disparu, fr.s.une-espece-sur-huit-est-menacee]}
+      - {id: fr.l67.u3.k3, kind: review}
+      - {id: fr.l67.u3.k4, kind: checkpoint}
+  - id: fr.l67.u4
+    grammar: [fr.g.climate-solutions]
+    lessons:
+      - {id: fr.l67.u4.k1, kind: learn, vocab: [fr.v.l-eolienne, fr.v.la-sobriete, fr.v.le-gaspillage],
+         sentences: [fr.s.une-eolienne-produit-de-l-electricite, fr.s.la-sobriete-est-la-premiere-solution, fr.s.luttons-contre-le-gaspillage]}
+      - {id: fr.l67.u4.k2, kind: learn, vocab: [fr.v.interdire, fr.v.la-reglementation, fr.v.l-empreinte-carbone],
+         sentences: [fr.s.la-loi-interdit-de-jeter-la-nourriture, fr.s.la-reglementation-devient-plus-stricte, fr.s.calcule-ton-empreinte-carbone]}
+      - {id: fr.l67.u4.k3, kind: speaking, sentences: [fr.s.l-inondation-a-detruit-des-centaines-de-maisons, fr.s.la-loi-interdit-de-jeter-la-nourriture, fr.s.la-reglementation-devient-plus-stricte, fr.s.une-eolienne-produit-de-l-electricite]}
+      - {id: fr.l67.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

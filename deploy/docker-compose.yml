@@ -1,0 +1,56 @@
+# Production stack on one small VM: Caddy (HTTPS) → API → Postgres + Redis.
+#   docker compose up -d --build      (run in this folder on the VM; deploy.sh does it)
+# Only Caddy is reachable from outside. Secrets come from ./.env, which deploy.sh writes and never commits.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: multilingo
+      POSTGRES_USER: multilingo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U multilingo -d multilingo"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ./server
+    env_file: .env
+    environment:
+      ENV: production
+      DATABASE_URL: postgresql+psycopg://multilingo:${POSTGRES_PASSWORD}@db:5432/multilingo
+      REDIS_URL: redis://redis:6379/0
+      CONTENT_PACKS_DIR: /app/content-packs
+      LLM_PROVIDER: auto
+    volumes: ["./content-packs:/app/content-packs:ro"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
+      - caddydata:/data
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddydata:

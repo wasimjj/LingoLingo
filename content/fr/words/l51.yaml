@@ -1,0 +1,31 @@
+# Level 51: Books and stories. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.eut", text: "eut", ipa: "y", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.filles", text: "filles", ipa: "fij", of: "fille", review: "draft_ai"}
+- {id: "fr.w.connu", text: "connu", ipa: "kɔ.ny", of: "connaître", review: "draft_ai"}
+- {id: "fr.w.entier", text: "entier", ipa: "ɑ̃.tje", review: "draft_ai"}
+- {id: "fr.w.fut", text: "fut", ipa: "fy", of: "être", review: "draft_ai"}
+- {id: "fr.w.surpris", text: "surpris", ipa: "syʁ.pʁi", review: "draft_ai"}
+- {id: "fr.w.ouvrit", text: "ouvrit", ipa: "u.vʁi", of: "ouvrir", review: "draft_ai"}
+- {id: "fr.w.entra", text: "entra", ipa: "ɑ̃.tʁa", of: "entrer", review: "draft_ai"}
+- {id: "fr.w.enfin", text: "enfin", ipa: "ɑ̃.fɛ̃", review: "draft_ai"}
+- {id: "fr.w.ecria-t-il", text: "écria-t-il", ipa: "e.kʁi.ja.til", of: "s'écrier", review: "draft_ai"}
+- {id: "fr.w.s-ecria-t-il", text: "s'écria-t-il", ipa: "se.kʁi.ja.til", of: "s'écrier", review: "draft_ai"}
+- {id: "fr.w.partirent", text: "partirent", ipa: "paʁ.tiʁ", of: "partir", review: "draft_ai"}
+- {id: "fr.w.lendemain", text: "lendemain", ipa: "lɑ̃d.mɛ̃", review: "draft_ai"}
+- {id: "fr.w.deroule", text: "déroule", ipa: "de.ʁul", of: "se dérouler", review: "draft_ai"}
+- {id: "fr.w.neuf", text: "neuf", ipa: "nœf", review: "draft_ai"}
+- {id: "fr.w.attachant", text: "attachant", ipa: "a.ta.ʃɑ̃", review: "draft_ai"}
+- {id: "fr.w.recit", text: "récit", ipa: "ʁe.si", review: "draft_ai"}
+- {id: "fr.w.ecrivaine", text: "écrivaine", ipa: "e.kʁi.vɛn", of: "écrivain", review: "draft_ai"}
+- {id: "fr.w.fine", text: "fine", ipa: "fin", of: "fin", review: "draft_ai"}
+- {id: "fr.w.precis", text: "précis", ipa: "pʁe.si", review: "draft_ai"}
+- {id: "fr.w.aborde", text: "aborde", ipa: "a.bɔʁd", of: "aborder", review: "draft_ai"}
+- {id: "fr.w.l-exil", text: "l'exil", ipa: "lɛɡ.zil", of: "le + exil", review: "draft_ai"}
+- {id: "fr.w.traite", text: "traite", ipa: "tʁɛt", review: "draft_ai"}
+- {id: "fr.w.devore", text: "dévoré", ipa: "de.vɔ.ʁe", of: "dévorer", review: "draft_ai"}
+- {id: "fr.w.conseille-2", text: "conseille", ipa: "kɔ̃.sɛj", of: "conseiller", review: "draft_ai"}
+- {id: "fr.w.librairie", text: "librairie", ipa: "li.bʁɛ.ʁi", review: "draft_ai"}
+- {id: "fr.w.victor", text: "Victor", ipa: "vik.tɔʁ", review: "draft_ai"}
+- {id: "fr.w.touche-2", text: "touché", ipa: "tu.ʃe", of: "toucher", review: "draft_ai"}
+- {id: "fr.w.touchee", text: "touchée", ipa: "tu.ʃe", of: "toucher", review: "draft_ai"}
+- {id: "fr.w.style", text: "style", ipa: "stil", review: "draft_ai"}

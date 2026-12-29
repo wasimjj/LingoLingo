@@ -1,0 +1,43 @@
+id: fr.l68
+ordinal: 68
+stage: 7
+cefr: C1.2
+units:
+  - id: fr.l68.u1
+    grammar: [fr.g.describing-art]
+    lessons:
+      - {id: fr.l68.u1.k1, kind: learn, vocab: [fr.v.la-toile, fr.v.le-portrait, fr.v.la-sculpture],
+         sentences: [fr.s.cette-toile-vaut-des-millions, fr.s.au-premier-plan-on-voit-le-portrait-d-une-femme, fr.s.la-sculpture-est-en-marbre]}
+      - {id: fr.l68.u1.k2, kind: learn, vocab: [fr.v.la-nature-morte, fr.v.abstrait, fr.v.la-perspective],
+         sentences: [fr.s.cezanne-a-peint-cette-nature-morte, fr.s.je-ne-comprends-pas-l-art-abstrait, fr.s.la-perspective-est-fausse-et-c-est-voulu]}
+      - {id: fr.l68.u1.k3, kind: listening}
+      - {id: fr.l68.u1.k4, kind: checkpoint}
+  - id: fr.l68.u2
+    grammar: [fr.g.adjective-position-meaning]
+    lessons:
+      - {id: fr.l68.u2.k1, kind: learn, vocab: [fr.v.pauvre, fr.v.curieux, fr.v.brave],
+         sentences: [fr.s.le-pauvre-homme-a-tout-perdu, fr.s.c-est-un-curieux-personnage, fr.s.mon-voisin-est-un-brave-homme]}
+      - {id: fr.l68.u2.k2, kind: learn, vocab: [fr.v.le-collectionneur, fr.v.le-meuble, fr.v.le-soldat],
+         sentences: [fr.s.mon-ancien-professeur-est-devenu-collectionneur, fr.s.ce-meuble-ancien-date-du-dix-huitieme-siecle, fr.s.le-soldat-brave-n-a-pas-recule]}
+      - {id: fr.l68.u2.k3, kind: speaking, sentences: [fr.s.au-premier-plan-on-voit-le-portrait-d-une-femme, fr.s.mon-ancien-professeur-est-devenu-collectionneur, fr.s.ce-meuble-ancien-date-du-dix-huitieme-siecle, fr.s.la-perspective-est-fausse-et-c-est-voulu]}
+      - {id: fr.l68.u2.k4, kind: checkpoint}
+  - id: fr.l68.u3
+    grammar: [fr.g.adjective-position-meaning-2]
+    lessons:
+      - {id: fr.l68.u3.k1, kind: learn, vocab: [fr.v.meme, fr.v.unique, fr.v.pur],
+         sentences: [fr.s.il-est-arrive-le-jour-meme-du-vernissage, fr.s.c-est-son-unique-tableau, fr.s.notre-rencontre-etait-une-pure-coincidence]}
+      - {id: fr.l68.u3.k2, kind: learn, vocab: [fr.v.vrai, fr.v.la-coincidence, fr.v.le-vernissage],
+         sentences: [fr.s.c-est-un-vrai-artiste, fr.s.quelle-coincidence, fr.s.tu-viens-au-vernissage-ce-soir]}
+      - {id: fr.l68.u3.k3, kind: review}
+      - {id: fr.l68.u3.k4, kind: checkpoint}
+  - id: fr.l68.u4
+    grammar: [fr.g.judging-art]
+    lessons:
+      - {id: fr.l68.u4.k1, kind: learn, vocab: [fr.v.la-beaute, fr.v.la-laideur, fr.v.audacieux],
+         sentences: [fr.s.ce-paysage-est-d-une-beaute-saisissante, fr.s.il-y-a-une-beaute-dans-la-laideur, fr.s.le-choix-des-couleurs-est-audacieux]}
+      - {id: fr.l68.u4.k2, kind: learn, vocab: [fr.v.la-galerie, fr.v.le-mecene, fr.v.kitsch],
+         sentences: [fr.s.la-galerie-expose-de-jeunes-artistes, fr.s.un-riche-mecene-a-finance-le-musee, fr.s.je-trouve-ca-un-peu-kitsch]}
+      - {id: fr.l68.u4.k3, kind: speaking, sentences: [fr.s.notre-rencontre-etait-une-pure-coincidence, fr.s.il-est-arrive-le-jour-meme-du-vernissage, fr.s.ce-paysage-est-d-une-beaute-saisissante, fr.s.la-galerie-expose-de-jeunes-artistes]}
+      - {id: fr.l68.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

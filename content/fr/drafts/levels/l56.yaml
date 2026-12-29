@@ -1,0 +1,182 @@
+# Level 56 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 56
+cefr: C1.2
+stage: 6
+title: Politics
+description: Follow an election, talk about parties and reforms, and argue with quand bien même.
+goals:
+  - Talk about elections, voting and abstention
+  - Discuss parties, programmes and polls
+  - Argue a strong concession with quand bien même + conditional
+units:
+  - title: Election day
+    description: Voting, ballots and abstention.
+    tip: 'Le scrutin = the ballot, the vote. L''abstention = not voting. Élire = to elect.'
+    goals: [Talk about an election, Discuss why people don't vote]
+    grammar:
+      id: fr.g.elections
+      title: "Elections"
+      summary: Les électeurs ont élu un nouveau maire. L'abstention a atteint un record.
+      body: |
+        - **l'élection** (f) — the election · **élire** — to elect (*élu* = elected)
+        - **voter pour / contre** — to vote for / against
+        - **le scrutin** — the ballot, the vote · **le bulletin de vote** — the ballot paper
+        - **l'abstention** (f) — abstention · **s'abstenir** — to abstain
+        - **au premier / second tour** — in the first / second round
+    lessons:
+      - title: Electing a mayor
+        vocab:
+          - [l'élection, noun, le.lɛk.sjɔ̃, l'é-lec-tion, "🗳️", [the election], lay-lek-SYOHN, {g: f}]
+          - [élire, verb, e.liʁ, é-lire, "✅", [to elect], ay-LEER, {ex: élu}]
+          - [le tour, noun, lə.tuʁ, le-tour, "🔄", [the round, the turn], luh TOOR, {g: m}]
+        sentences:
+          - ["Les électeurs ont élu un nouveau maire.", "The voters elected a new mayor.", []]
+          - ["L'élection a lieu en juin.", "The election takes place in June.", []]
+          - ["Il a gagné au second tour.", "He won in the second round.", []]
+      - title: Not voting
+        vocab:
+          - [le scrutin, noun, lə.skʁy.tɛ̃, le-scru-tin, "📮", [the ballot, the vote], luh skrew-TAN, {g: m}]
+          - [l'abstention, noun, lap.stɑ̃.sjɔ̃, l'abs-ten-tion, "🚷", [abstention], lap-stahn-SYOHN, {g: f}]
+          - [s'abstenir, verb, sap.stə.niʁ, s'abs-te-nir, "🙅", [to abstain], sap-stuh-NEER, {ex: abstenu}]
+        sentences:
+          - ["Le scrutin ferme à vingt heures.", "Polling closes at eight p.m.", []]
+          - ["L'abstention a atteint un record.", "Abstention reached a record high.", []]
+          - ["Je me suis abstenu cette fois-ci.", "I abstained this time.", [], ["Je me suis abstenue cette fois-ci."]]
+    third: "Listen: who won?"
+  - title: Parties and polls
+    description: Candidates, programmes and opinion polls.
+    tip: 'La gauche / la droite = the left / the right. Un sondage = a poll.'
+    goals: [Talk about a candidate and their programme, Discuss what the polls say]
+    grammar:
+      id: fr.g.parties-polls
+      title: "Parties and polls"
+      summary: La candidate de gauche est en tête des sondages. Son programme est flou.
+      body: |
+        - **le parti** — the party · **le candidat / la candidate**
+        - **la gauche / la droite / le centre** — the left / the right / the centre
+        - **le programme** — the manifesto, the platform
+        - **le sondage** — the poll · **être en tête** — to be in the lead
+        - **flou(e)** — vague
+    lessons:
+      - title: In the lead
+        vocab:
+          - [le candidat, noun, lə.kɑ̃.di.da, le-can-di-dat, "🙋", [the candidate], luh kahn-dee-DA, {g: m, fem: la candidate, fem_ipa: la.kɑ̃.di.dat}]
+          - [le sondage, noun, lə.sɔ̃.daʒ, le-son-dage, "📊", [the poll, the survey], luh sohn-DAZH, {g: m}]
+          - [en tête, adverb, ɑ̃.tɛt, en-tête, "🥇", [in the lead, at the top], ahn TET]
+        sentences:
+          - ["La candidate de gauche est en tête des sondages.", "The left-wing candidate is leading in the polls.", []]
+          - ["Ce sondage n'est pas représentatif.", "This poll isn't representative.", []]
+          - ["Chaque candidat a deux minutes.", "Each candidate has two minutes.", []]
+      - title: A vague programme
+        vocab:
+          - [le parti, noun, lə.paʁ.ti, le-par-ti, "🏳️", [the party (political)], luh par-TEE, {g: m}]
+          - [le programme, noun, lə.pʁɔ.ɡʁam, le-pro-gramme, "📋", [the manifesto, the programme], luh pro-GRAM, {g: m}]
+          - [flou, adjective, flu, flou, "🌫️", [vague, blurred], FLOO, {fem: floue, fem_ipa: flu}]
+        sentences:
+          - ["Elle a quitté son parti l'an dernier.", "She left her party last year.", []]
+          - ["Son programme reste assez flou.", "Their programme remains rather vague.", []]
+          - ["Le parti a perdu des voix.", "The party lost votes.", []]
+    third: Compare two candidates
+  - title: Even if…
+    description: Quand bien même + conditional = even if (strong, formal).
+    tip: 'Quand bien même il pleuvrait, je viendrais = even if it rained, I would come. Stronger than même si.'
+    goals: [Make a strong concession, Talk about reforms and protests]
+    grammar:
+      id: fr.g.quand-bien-meme
+      title: "Quand bien même + conditional"
+      summary: Quand bien même la réforme passerait, la grève continuerait.
+      body: |
+        **quand bien même** + conditional = even if (formal, very strong)
+
+        | même si | quand bien même |
+        |---|---|
+        | *Même si la réforme **passe**, …* | *Quand bien même la réforme **passerait**, …* |
+        | + present / imperfect | + conditional |
+
+        The main clause is also in the conditional: *…, la grève **continuerait**.*
+    lessons:
+      - title: Even if it passed
+        vocab:
+          - [quand bien même, conjunction, kɑ̃.bjɛ̃.mɛm, quand-bien-même, "🧱", [even if, even though], kahn byan MEM]
+          - [la réforme, noun, la.ʁe.fɔʁm, la-ré-forme, "🔧", [the reform], la ray-FORM, {g: f}]
+          - [la manifestation, noun, la.ma.ni.fɛs.ta.sjɔ̃, la-ma-ni-fes-ta-tion, "📢", [the demonstration, the protest], la ma-nee-fes-ta-SYOHN, {g: f}]
+        sentences:
+          - ["Quand bien même la réforme passerait, la grève continuerait.", "Even if the reform went through, the strike would continue.", []]
+          - ["Cette réforme divise le pays.", "This reform divides the country.", []]
+          - ["La manifestation part de la place de la République.", "The protest starts from the Place de la République.", []]
+      - title: Taking to the streets
+        vocab:
+          - [manifester, verb, ma.ni.fɛs.te, ma-ni-fes-ter, "✊", [to demonstrate, to protest], ma-nee-fes-TAY, {ex: manifestent}]
+          - [adopter, verb, a.dɔp.te, a-dop-ter, "🖊️", [to pass (a law), to adopt], a-dop-TAY, {ex: adoptée}]
+          - [céder, verb, se.de, cé-der, "🏳️", [to give in, to yield], say-DAY]
+        sentences:
+          - ["Des milliers de gens manifestent ce samedi.", "Thousands of people are demonstrating this Saturday.", []]
+          - ["La loi a été adoptée de justesse.", "The law was passed by a narrow margin.", []]
+          - ["Quand bien même ils manifesteraient, le gouvernement ne céderait pas.", "Even if they protested, the government would not give in.", []]
+    third: Review
+  - title: Democracy
+    description: Institutions, citizens and mandates.
+    tip: 'Le député = member of parliament. L''Assemblée nationale = the lower house. Le mandat = the term of office.'
+    goals: [Explain how parliament works, Talk about citizens' rights and duties]
+    grammar:
+      id: fr.g.democracy
+      title: "Institutions"
+      summary: Les députés siègent à l'Assemblée nationale. Le mandat dure cinq ans.
+      body: |
+        - **la démocratie** — democracy · **démocratique** — democratic
+        - **le citoyen / la citoyenne** — the citizen
+        - **le député / la députée** — the member of parliament
+        - **l'Assemblée nationale** (f) — the National Assembly
+        - **le mandat** — the term of office
+        - **la majorité / l'opposition** — the majority / the opposition
+    lessons:
+      - title: Parliament
+        vocab:
+          - [le député, noun, lə.de.py.te, le-dé-pu-té, "🏛️", [the member of parliament], luh day-pew-TAY, {g: m, fem: la députée, fem_ipa: la.de.py.te}]
+          - [le mandat, noun, lə.mɑ̃.da, le-man-dat, "📜", [the term of office, the mandate], luh mahn-DA, {g: m}]
+          - [l'opposition, noun, lɔ.po.zi.sjɔ̃, l'o-ppo-si-tion, "↔️", [the opposition], lo-po-zee-SYOHN, {g: f}]
+        sentences:
+          - ["Les députés siègent à l'Assemblée nationale.", "MPs sit in the National Assembly.", []]
+          - ["Le mandat du député dure cinq ans.", "An MP's term of office lasts five years.", []]
+          - ["L'opposition a voté contre.", "The opposition voted against.", []]
+      - title: Citizens
+        vocab:
+          - [la démocratie, noun, la.de.mɔ.kʁa.si, la-dé-mo-cra-tie, "🗽", [democracy], la day-mo-kra-SEE, {g: f}]
+          - [le citoyen, noun, lə.si.twa.jɛ̃, le-ci-to-yen, "🧑", [the citizen], luh see-twa-YAN, {g: m, fem: la citoyenne, fem_ipa: la.si.twa.jɛn}]
+          - [la majorité, noun, la.ma.ʒɔ.ʁi.te, la-ma-jo-ri-té, "🟦", [the majority], la ma-zho-ree-TAY, {g: f}]
+        sentences:
+          - ["La démocratie ne s'arrête pas au vote.", "Democracy doesn't stop at voting.", []]
+          - ["Chaque citoyen a des droits et des devoirs.", "Every citizen has rights and duties.", []]
+          - ["La majorité a voté la loi.", "The majority passed the law.", []]
+    third: Defend your view
+glossary:
+  - [électeurs, e.lɛk.tœʁ, électeur, [voters]]
+  - [élu, e.ly, élire, [elected]]
+  - [maire, mɛʁ, "", [mayor]]
+  - [lieu, ljø, "", [place], "avoir lieu = to take place"]
+  - [second, sə.ɡɔ̃, "", [second]]
+  - [record, ʁə.kɔʁ, "", [record]]
+  - [abstenu, ap.stə.ny, s'abstenir, [abstained]]
+  - [abstenue, ap.stə.ny, s'abstenir, [abstained]]
+  - [fois-ci, fwa.si, fois, [time], "cette fois-ci = this time"]
+  - [tête, tɛt, "", [head], "en tête = in the lead"]
+  - [sondages, sɔ̃.daʒ, sondage, [polls]]
+  - [représentatif, ʁə.pʁe.zɑ̃.ta.tif, "", [representative]]
+  - [voix, vwa, "", [votes, voice]]
+  - [passerait, pas.ʁɛ, passer, [went through, passed]]
+  - [grève, ɡʁɛv, "", [strike]]
+  - [continuerait, kɔ̃.ti.nyʁ.ʁɛ, continuer, [would continue]]
+  - [divise, di.viz, diviser, [divides]]
+  - [République, ʁe.py.blik, "", [Republic]]
+  - [milliers, mi.lje, millier, [thousands]]
+  - [manifestent, ma.ni.fɛst, manifester, [demonstrate]]
+  - [adoptée, a.dɔp.te, adopter, [passed, adopted]]
+  - [manifesteraient, ma.ni.fɛs.tə.ʁɛ, manifester, [protested (conditional)]]
+  - [céderait, sɛd.ʁɛ, céder, [would give in]]
+  - [députés, de.py.te, député, [MPs]]
+  - [siègent, sjɛʒ, siéger, [sit]]
+  - ["l'Assemblée", la.sɑ̃.ble, la + assemblée, [the Assembly]]
+  - [voté, vɔ.te, voter, [voted, passed]]
+  - ["s'arrête", sa.ʁɛt, s'arrêter, [stops]]
+  - [vote, vɔt, "", [vote, voting]]
+  - [devoirs, də.vwaʁ, devoir, [duties]]

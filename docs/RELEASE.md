@@ -1,0 +1,129 @@
+# Releasing on Google Play
+
+What is ready in the repo, and the steps only the owner can do. Steps 1–3 come first.
+
+## 1. Server online
+See [deploy/README.md](../deploy/README.md). `deploy/deploy.sh <ip>` prints the server address,
+`https://<ip-with-dashes>.sslip.io`.
+- Privacy policy: `https://<ip-with-dashes>.sslip.io/privacy`, served from
+  [deploy/site/privacy.html](../deploy/site/privacy.html).
+- Until there is a server, the same page is on Firebase Hosting (free, online since 2026-12-27): `cd deploy && firebase deploy --only hosting` puts it at
+  `https://speako-380b5.web.app/privacy`.
+- **Owner:** read the policy and replace `[CONTACT EMAIL]` with a support address (a new Gmail address is fine). Then
+  redeploy.
+
+## 2. Upload key (owner, once)
+Google Play signs the app for users. We sign uploads with our own **upload key**. Make it once, keep two copies
+outside the repo (for example a USB stick and a password manager), and never share it:
+```
+keytool -genkeypair -v -keystore D:\keys\multilingo-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+Then create `keystore.properties` in the repo root. Git ignores it.
+```
+storeFile=D:/keys/multilingo-upload.jks
+storePassword=…
+keyAlias=upload
+keyPassword=…
+```
+If the upload key is lost, Google can reset it, but that takes days.
+
+## 3. Target Android version (done 2026-12-22)
+The app targets API 36 (Android 16), which Google Play requires for new apps and updates from 31 August 2026.
+`compileSdk` and `targetSdk` are 36 in `app/build.gradle.kts`; AGP 8.10 supports it. The app already draws edge to edge,
+locks no orientation and uses no old `onBackPressed`, so the Android 16 changes needed no code. Unit tests and a phone pass
+(Home, lessons, rewards) were green. Check the Play Console's rule again before each upload: it rises every year.
+
+## 4. Build the bundle
+```
+server/.venv/Scripts/python tools/content/compile.py --release
+.\gradlew.bat :app:bundleRelease -PapiBaseUrl=https://<ip-with-dashes>.sslip.io
+```
+Output: `app/build/outputs/bundle/release/app-release.aab`. Raise `versionCode` in `app/build.gradle.kts` for every
+upload.
+
+## 5. Play Console (owner)
+- **Developer account:** a one-time US$25 fee, which needs the owner's approval.
+- **App content forms:**
+  - Privacy policy: the URL from step 1.
+  - Data safety: answers below.
+  - Ads: none.
+  - Target audience: see the note on children.
+  - Account deletion: in the app, and the URL from step 1.
+- **Testing first:** Google requires new personal developer accounts to run a closed test with at least 12 testers
+  for 14 days before production. Check the current rule in the Console.
+
+### Download size
+
+A learner's first download is 5.6 MB (it was 37.8 MB; measured with bundletool on 2026-12-27). It has the first level's recordings. Google Play
+then fetches the other released levels' recordings by itself (asset pack `voices`, fast-follow, about 14 MB); until they arrive the phone's
+voice reads those lines. Recordings of unreleased levels are left out. `tools/voice/split.py` divides them during the build.
+
+- Only a bundle contains the pack. An APK of the store app (`assembleRelease` without `-PqaApp`) has the first level's recordings only.
+- Local testing with bundletool simulates the delivery and skips the unpacking: 1.1.0 passed there, yet on a phone the recordings were
+  downloaded and never unpacked. After each upload, install from Play and start the app twice: the second start must not log
+  `startDownload([voices])` (`adb logcat | grep PlayCore`).
+- The library adds the permission `FOREGROUND_SERVICE_DATA_SYNC`. Play Console may ask about it (App content, foreground services): it is
+  Google's own Play Asset Delivery library, which unpacks the downloaded recordings.
+
+### Data safety answers (matches the privacy policy)
+| Question | Answer |
+|---|---|
+| Collects data | Yes, only for users who create the optional account, use the tutor or agree to usage statistics |
+| Personal info | Email address, name (display name), user IDs (Google account number, with Google sign-in): account management |
+| App activity | In-app progress (synced): app functionality |
+| Messages | Tutor chats: sent to an AI service to answer; not stored by us |
+| App activity, app info and performance, device or other IDs, approximate location | Usage statistics (Google Analytics for Firebase), optional, only after the learner says yes: analytics. No advertising ID. Applies to every build made with `google-services.json`, also the offline beta |
+| Audio | No. Speech recognition runs on the device; self-recordings stay on the phone |
+| Shared with third parties | Tutor text goes to the AI services that process it (Groq, Google, OpenRouter); not shared for ads or marketing |
+| Encrypted in transit | Yes (HTTPS) |
+| Users can ask for deletion | Yes: in the app and by email |
+
+### Usage statistics (Firebase, free Spark plan)
+1. Owner: create a Firebase project with Google Analytics, add the Android app `com.dgs.learn.languages` (and `com.multilingo.app.qa` to
+   test), download `google-services.json` into `app/` (git-ignored: the repository is public). Without it the app builds, never asks and sends nothing.
+2. Google Analytics → Admin → Custom definitions: add the event parameters `activity`, `content_id` and `level` as dimensions, and
+   `score`, `seconds`, `answered` and `times` as metrics. They appear in reports only from then on.
+3. Events: `session_done`, `lesson_completed`, `session_quit`, `level_test_passed`, `level_test_failed`, `missed_again`
+   (an item missed twice or more since it was last mastered). Built in `ui/Usage.kt`.
+
+### Forced updates
+Every release on Google Play is a forced one: when Play has a newer `versionCode`, the app shows "Update Speako to continue" and
+nothing else until it is installed (`data/Updates.kt`). It asks at the start and after 30 minutes away. Offline, or when the app was
+not installed from Play, it opens as usual. Versions released before this was added can't be forced. Checked with a real update from Play on 2026-12-27 (1.1.0 to 1.1.1). Test the real update with two
+versions on the internal testing track; in a debug build an empty file `files/qa_update` pretends there is one.
+
+### Google sign-in
+Off until a client ID exists. It needs the server: the store build without one has no accounts.
+Made on 2026-12-27, in test mode (only listed test users): web client `111109870707-8r5hpkfd1jm6c8jr3rv17trvoq34ceub.apps.googleusercontent.com`
+and an Android client for the QA app with the debug key. Missing: the Android client for the store app, and publishing the consent screen.
+1. Google Cloud (the Firebase project): set up the OAuth consent screen, then make a **web** client and one **Android** client per
+   package and signing key (SHA-1). The store app needs the SHA-1 of Google Play's own signing key (Play Console → App integrity).
+2. Put the web client's ID in `GOOGLE_CLIENT_ID` (server `.env`) and build the app with `-PgoogleClientId=<same ID>`.
+3. Run `alembic upgrade head` on the server (new column `account.google_sub`).
+
+### Children
+Child profiles exist. If the store listing targets children under 13, the app falls under Google Play's Families
+policy, which brings stricter rules (for example, an AI chat may need extra safeguards). The simplest start is
+**13+**, with child profiles managed by a parent. **Owner decision.**
+
+## Store listing text (draft, English)
+**For the offline beta** (built without `-PapiBaseUrl`: no tutor, accounts or Kami News) use the listing, pictures, video and form
+answers in `D:\MultiLingo-Social\store` (`LISTING.md`). The text below is for a release with the server online and the news in it.
+
+- **Name:** Speako: Learn Languages (package `com.dgs.learn.languages`)
+- **Short description (80 characters max):** French from your first word to B1, with stories, conversations and an AI tutor.
+- **Full description:**
+  > Learn French step by step, from your very first words to confident everyday conversations.
+  >
+  > • 20 levels from complete beginner to B1, with short lessons you can finish in a few minutes
+  > • Real conversations: order food, rent a flat, talk about a film, answer back and see where the story goes
+  > • Kami News: a short news story at every level, told by the characters you meet in the course
+  > • Every word and sentence spoken by a cast of characters, each with their own voice
+  > • Crosswords, listening and speaking practice, and a review of your own mistakes
+  > • An optional AI tutor to chat or call in French, with explanations in English
+  > • Works offline. No account needed; create one only to sync between phones.
+  >
+  > Explanations in English.
+
+The text is a draft: check the claims against the release build before publishing. Add Urdu to the listing only once
+the Urdu content is reviewed.

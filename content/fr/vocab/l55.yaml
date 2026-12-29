@@ -1,0 +1,25 @@
+# Level 55: Technology and ethics. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.peut-etre", text: "peut-être", pos: "adverb", ipa: "pø.tɛtʁ", syllables: ["peut", "être"], stress: 1, emoji: "🤷", examples: ["fr.s.peut-etre-faut-il-ralentir-un-peu"]}
+- {id: "fr.v.ainsi", text: "ainsi", pos: "adverb", ipa: "ɛ̃.si", syllables: ["ain", "si"], stress: 1, emoji: "➡️", examples: ["fr.s.ainsi-peut-on-gagner-du-temps"]}
+- {id: "fr.v.l-automatisation", text: "l'automatisation", pos: "noun", gender: "f", ipa: "lo.tɔ.ma.ti.za.sjɔ̃", syllables: ["l'au", "to", "ma", "ti", "sa", "tion"], stress: 5, emoji: "⚙️", examples: ["fr.s.l-automatisation-menace-certains-emplois"]}
+- {id: "fr.v.automatiser", text: "automatiser", pos: "verb", ipa: "o.tɔ.ma.ti.ze", syllables: ["au", "to", "ma", "ti", "ser"], stress: 4, emoji: "🤖", examples: ["fr.s.l-automatisation-menace-certains-emplois"]}
+- {id: "fr.v.l-outil", text: "l'outil", pos: "noun", gender: "m", ipa: "lu.ti", syllables: ["l'ou", "til"], stress: 1, emoji: "🛠️", examples: ["fr.s.l-innovation-n-est-qu-un-outil"]}
+- {id: "fr.v.l-innovation", text: "l'innovation", pos: "noun", gender: "f", ipa: "li.nɔ.va.sjɔ̃", syllables: ["l'i", "nno", "va", "tion"], stress: 3, emoji: "💡", examples: ["fr.s.l-innovation-n-est-qu-un-outil"]}
+- {id: "fr.v.la-vie-privee", text: "la vie privée", pos: "noun", gender: "f", ipa: "la.vi.pʁi.ve", syllables: ["la", "vie", "pri", "vée"], stress: 3, emoji: "🔐", examples: ["fr.s.ma-vie-privee-ne-regarde-que-moi"]}
+- {id: "fr.v.personnel", text: "personnel", pos: "adjective", ipa: "pɛʁ.sɔ.nɛl", syllables: ["per", "so", "nnel"], stress: 2, emoji: "👤", feminine: "personnelle", feminine_ipa: "pɛʁ.sɔ.nɛl", examples: ["fr.s.c-est-un-choix-tres-personnel"]}
+- {id: "fr.v.collecter", text: "collecter", pos: "verb", ipa: "kɔ.lɛk.te", syllables: ["co", "llec", "ter"], stress: 2, emoji: "🧺", examples: ["fr.s.cette-application-collecte-trop-d-informations"]}
+- {id: "fr.v.le-logiciel", text: "le logiciel", pos: "noun", gender: "m", ipa: "lə.lɔ.ʒi.sjɛl", syllables: ["le", "lo", "gi", "ciel"], stress: 3, emoji: "💾", examples: ["fr.s.ce-logiciel-est-gratuit-et-libre"]}
+- {id: "fr.v.la-cybersecurite", text: "la cybersécurité", pos: "noun", gender: "f", ipa: "la.si.bɛʁ.se.ky.ʁi.te", syllables: ["la", "cy", "ber", "sé", "cu", "ri", "té"], stress: 6, emoji: "🛡️", examples: ["fr.s.la-cybersecurite-est-devenue-une-priorite"]}
+- {id: "fr.v.encadrer", text: "encadrer", pos: "verb", ipa: "ɑ̃.ka.dʁe", syllables: ["en", "ca", "drer"], stress: 2, emoji: "🖼️", examples: ["fr.s.il-faut-encadrer-l-usage-des-donnees"]}
+- {id: "fr.v.accro", text: "accro", pos: "adjective", ipa: "a.kʁo", syllables: ["a", "ccro"], stress: 1, emoji: "🪝", examples: ["fr.s.je-suis-accro-a-mon-telephone"]}
+- {id: "fr.v.l-addiction", text: "l'addiction", pos: "noun", gender: "f", ipa: "la.dik.sjɔ̃", syllables: ["l'a", "ddic", "tion"], stress: 2, emoji: "🔁", examples: ["fr.s.l-addiction-aux-ecrans-touche-aussi-les-adultes"]}
+- {id: "fr.v.le-temps-d-ecran", text: "le temps d'écran", pos: "noun", gender: "m", ipa: "lə.tɑ̃.de.kʁɑ̃", syllables: ["le", "temps", "d'é", "cran"], stress: 3, emoji: "📱", examples: ["fr.s.je-limite-le-temps-d-ecran-des-enfants"]}
+- {id: "fr.v.debrancher", text: "débrancher", pos: "verb", ipa: "de.bʁɑ̃.ʃe", syllables: ["dé", "bran", "cher"], stress: 2, emoji: "🔌", examples: ["fr.s.le-soir-je-debranche-completement"]}
+- {id: "fr.v.la-deconnexion", text: "la déconnexion", pos: "noun", gender: "f", ipa: "la.de.kɔ.nɛk.sjɔ̃", syllables: ["la", "dé", "co", "nnex", "ion"], stress: 4, emoji: "📴", examples: ["fr.s.les-salaries-ont-droit-a-la-deconnexion"]}
+- {id: "fr.v.joignable", text: "joignable", pos: "adjective", ipa: "ʒwa.ɲabl", syllables: ["joi", "gnable"], stress: 1, emoji: "📞", examples: ["fr.s.je-ne-suis-pas-joignable-le-week-end"]}
+- {id: "fr.v.l-ethique", text: "l'éthique", pos: "noun", gender: "f", ipa: "le.tik", syllables: ["l'é", "thique"], stress: 1, emoji: "⚖️", examples: ["fr.s.l-ethique-doit-guider-la-recherche"]}
+- {id: "fr.v.la-derive", text: "la dérive", pos: "noun", gender: "f", ipa: "la.de.ʁiv", syllables: ["la", "dé", "rive"], stress: 2, emoji: "🌊", examples: ["fr.s.il-faut-eviter-toute-derive"]}
+- {id: "fr.v.reguler", text: "réguler", pos: "verb", ipa: "ʁe.ɡy.le", syllables: ["ré", "gu", "ler"], stress: 2, emoji: "🚦", examples: ["fr.s.faut-il-reguler-l-intelligence-artificielle"]}
+- {id: "fr.v.biaise", text: "biaisé", pos: "adjective", ipa: "bje.ze", syllables: ["biai", "sé"], stress: 1, emoji: "↗️", feminine: "biaisée", feminine_ipa: "bje.ze", examples: ["fr.s.le-resultat-est-biaise"]}
+- {id: "fr.v.du-moins", text: "du moins", pos: "adverb", ipa: "dy.mwɛ̃", syllables: ["du", "moins"], stress: 1, emoji: "✏️", examples: ["fr.s.ces-donnees-sont-biaisees-du-moins-en-partie"]}
+- {id: "fr.v.tout-au-plus", text: "tout au plus", pos: "adverb", ipa: "tu.to.ply", syllables: ["tou", "tau", "plus"], stress: 2, emoji: "🔝", examples: ["fr.s.ca-prendra-tout-au-plus-une-heure"]}

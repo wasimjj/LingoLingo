@@ -1,0 +1,16 @@
+# Level 62: Street French. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.meilleur", text: "meilleur", ipa: "mɛ.jœʁ", review: "draft_ai"}
+- {id: "fr.w.passe-moi", text: "passe-moi", ipa: "pas.mwa", of: "passer", review: "draft_ai"}
+- {id: "fr.w.genial", text: "génial", ipa: "ʒe.njal", review: "draft_ai"}
+- {id: "fr.w.concert", text: "concert", ipa: "kɔ̃.sɛʁ", review: "draft_ai"}
+- {id: "fr.w.teuf", text: "teuf", ipa: "tœf", review: "draft_ai"}
+- {id: "fr.w.histoire", text: "histoire", ipa: "is.twaʁ", review: "draft_ai"}
+- {id: "fr.w.kiffe", text: "kiffe", ipa: "kif", of: "kiffer", review: "draft_ai"}
+- {id: "fr.w.galere", text: "galéré", ipa: "ɡa.le.ʁe", of: "galérer", review: "draft_ai"}
+- {id: "fr.w.place", text: "place", ipa: "plas", review: "draft_ai"}
+- {id: "fr.w.craint", text: "craint", ipa: "kʁɛ̃", of: "craindre", review: "draft_ai"}
+- {id: "fr.w.roule", text: "roule", ipa: "ʁul", of: "rouler", review: "draft_ai"}
+- {id: "fr.w.laisse-2", text: "laisse", ipa: "lɛs", of: "laisser", review: "draft_ai"}
+- {id: "fr.w.tomber", text: "tomber", ipa: "tɔ̃.be", review: "draft_ai"}
+- {id: "fr.w.pige", text: "pigé", ipa: "pi.ʒe", of: "piger", review: "draft_ai"}
+- {id: "fr.w.dalle", text: "dalle", ipa: "dal", review: "draft_ai"}

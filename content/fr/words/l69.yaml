@@ -1,0 +1,35 @@
+# Level 69: Elegant French. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.sitot", text: "sitôt", ipa: "si.to", review: "draft_ai"}
+- {id: "fr.w.reunions", text: "réunions", ipa: "ʁe.y.njɔ̃", of: "réunion", review: "draft_ai"}
+- {id: "fr.w.lundi", text: "lundi", ipa: "lœ̃.di", review: "draft_ai"}
+- {id: "fr.w.village", text: "village", ipa: "vi.laʒ", review: "draft_ai"}
+- {id: "fr.w.calme", text: "calme", ipa: "kalm", review: "draft_ai"}
+- {id: "fr.w.touristique", text: "touristique", ipa: "tu.ʁis.tik", review: "draft_ai"}
+- {id: "fr.w.etait-il", text: "était-il", ipa: "e.tɛ.til", of: "être", review: "draft_ai"}
+- {id: "fr.w.fallut", text: "fallut", ipa: "fa.ly", of: "falloir", review: "draft_ai"}
+- {id: "fr.w.toujours", text: "toujours", ipa: "tu.ʒuʁ", review: "draft_ai"}
+- {id: "fr.w.l-aurais", text: "l'aurais", ipa: "lo.ʁɛ", of: "le + avoir", review: "draft_ai"}
+- {id: "fr.w.suivi", text: "suivi", ipa: "sɥi.vi", of: "suivre", review: "draft_ai"}
+- {id: "fr.w.bout", text: "bout", ipa: "bu", review: "draft_ai"}
+- {id: "fr.w.vieillie", text: "vieillie", ipa: "vjɛ.ji", of: "vieilli", review: "draft_ai"}
+- {id: "fr.w.fut-2", text: "fût", ipa: "fy", of: "être", review: "draft_ai"}
+- {id: "fr.w.ecrit", text: "écrit", ipa: "e.kʁi", of: "écrire", review: "draft_ai"}
+- {id: "fr.w.d-elegance", text: "d'élégance", ipa: "de.le.ɡɑ̃s", of: "de + élégance", review: "draft_ai"}
+- {id: "fr.w.arriver", text: "arriver", ipa: "a.ʁi.ve", review: "draft_ai"}
+- {id: "fr.w.loi", text: "loi", ipa: "lwa", review: "draft_ai"}
+- {id: "fr.w.ouvrage", text: "ouvrage", ipa: "u.vʁaʒ", review: "draft_ai"}
+- {id: "fr.w.soutenue", text: "soutenue", ipa: "sut.ny", of: "soutenu", review: "draft_ai"}
+- {id: "fr.w.repondre", text: "répondre", ipa: "ʁe.pɔ̃dʁ", review: "draft_ai"}
+- {id: "fr.w.rencontrer", text: "rencontrer", ipa: "ʁɑ̃.kɔ̃.tʁe", review: "draft_ai"}
+- {id: "fr.w.l-attente", text: "l'attente", ipa: "la.tɑ̃t", of: "la + attente", review: "draft_ai"}
+- {id: "fr.w.veuillez", text: "veuillez", ipa: "vœ.je", of: "vouloir", review: "draft_ai"}
+- {id: "fr.w.agreer", text: "agréer", ipa: "a.ɡʁe.e", review: "draft_ai"}
+- {id: "fr.w.madame", text: "Madame", ipa: "ma.dam", review: "draft_ai"}
+- {id: "fr.w.monsieur", text: "Monsieur", ipa: "mə.sjø", review: "draft_ai"}
+- {id: "fr.w.l-expression", text: "l'expression", ipa: "lɛks.pʁɛ.sjɔ̃", of: "la + expression", review: "draft_ai"}
+- {id: "fr.w.distinguees", text: "distinguées", ipa: "dis.tɛ̃.ɡe", of: "distingué", review: "draft_ai"}
+- {id: "fr.w.distinguee", text: "distinguée", ipa: "dis.tɛ̃.ɡe", of: "distingué", review: "draft_ai"}
+- {id: "fr.w.savoir", text: "savoir", ipa: "sa.vwaʁ", review: "draft_ai"}
+- {id: "fr.w.adapte-2", text: "adapte", ipa: "a.dapt", of: "adapter", review: "draft_ai"}
+- {id: "fr.w.recue", text: "reçue", ipa: "ʁə.sy", of: "recevoir", review: "draft_ai"}
+- {id: "fr.w.n-etes", text: "n'êtes", ipa: "nɛt", of: "ne + être", review: "draft_ai"}

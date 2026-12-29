@@ -1,0 +1,5 @@
+# Level 49: Media and truth. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.journalistic-conditional", cefr: "C1.1", examples: ["fr.s.le-ministre-aurait-demissionne-ce-matin", "fr.s.l-incendie-serait-d-origine-criminelle", "fr.s.les-pompiers-ont-maitrise-l-incendie"]}
+- {id: "fr.g.fake-news", cefr: "C1.1", examples: ["fr.s.le-gouvernement-a-dementi-l-information", "fr.s.mefie-toi-c-est-surement-une-infox", "fr.s.la-desinformation-circule-tres-vite"]}
+- {id: "fr.g.bias", cefr: "C1.1", examples: ["fr.s.cet-article-est-partial", "fr.s.le-journaliste-a-un-parti-pris-evident", "fr.s.il-essaie-de-rester-neutre"]}
+- {id: "fr.g.social-media", cefr: "C1.1", examples: ["fr.s.les-algorithmes-nous-enferment-dans-une-bulle", "fr.s.l-algorithme-choisit-ce-que-tu-vois", "fr.s.il-faut-sortir-de-sa-bulle"]}

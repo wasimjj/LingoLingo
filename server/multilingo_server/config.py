@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr
     access_token_minutes: int = 15
     refresh_token_days: int = 30
+    # OAuth "web client" ID the app asks Google to sign tokens for. Public, not a secret. Empty: no Google sign-in.
+    google_client_id: str = ""
     cors_origins: Annotated[list[str], NoDecode] = []
 
     # AI. Model IDs are configuration only; nothing in code names a model.

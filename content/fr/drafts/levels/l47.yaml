@@ -1,0 +1,189 @@
+# Level 47 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 47
+cefr: C1.1
+stage: 5
+title: Law and rights
+description: Know your rights, understand obligations and settle a dispute in formal French.
+goals:
+  - Talk about rights, complaints and the courts
+  - Say what someone is required or supposed to do
+  - Defend your rights in a dispute about a contract
+units:
+  - title: Know your rights
+    description: Rights, complaints and the courts.
+    tip: 'Porter plainte = to file a complaint (with the police). Un avocat = a lawyer.'
+    goals: [Say what you have the right to do, Talk about filing a complaint]
+    grammar:
+      id: fr.g.rights-and-courts
+      title: "Rights and the courts"
+      summary: Vous avez le droit de garder le silence. J'ai porté plainte.
+      body: |
+        - **avoir le droit de** + infinitive — to have the right to
+        - **porter plainte** (contre…) — to file a complaint (against…)
+        - **la loi** — the law · **légal / illégal** — legal / illegal
+        - **l'avocat(e)** — the lawyer · **le juge** — the judge
+        - **le tribunal** — the court · **le procès** — the trial
+    lessons:
+      - title: Filing a complaint
+        vocab:
+          - [porter plainte, expression, pɔʁ.te.plɛ̃t, por-ter-plainte, "👮", [to file a complaint, to press charges], por-tay PLANT, {ex: porté plainte}]
+          - [la loi, noun, la.lwa, la-loi, "📜", [the law], la LWA, {g: f}]
+          - [illégal, adjective, i.le.ɡal, i-llé-gal, "🚫", [illegal], ee-lay-GAL, {fem: illégale, fem_ipa: i.le.ɡal}]
+        sentences:
+          - ["J'ai porté plainte au commissariat.", "I filed a complaint at the police station.", []]
+          - ["Nul n'est censé ignorer la loi.", "Ignorance of the law is no excuse.", ["Nobody is supposed to be ignorant of the law."]]
+          - ["Ce licenciement est illégal.", "This dismissal is illegal.", []]
+      - title: In court
+        vocab:
+          - [l'avocat, noun, la.vɔ.ka, l'a-vo-cat, "⚖️", [the lawyer], la-vo-KA, {g: m, fem: l'avocate, fem_ipa: la.vɔ.kat}]
+          - [le tribunal, noun, lə.tʁi.by.nal, le-tri-bu-nal, "🏛️", [the court], luh tree-bew-NAL, {g: m, pl: les tribunaux}]
+          - [le juge, noun, lə.ʒyʒ, le-juge, "🧑‍⚖️", [the judge], luh ZHEWZH, {g: m}]
+        sentences:
+          - ["Il faut prendre un avocat.", "You need to get a lawyer.", []]
+          - ["L'affaire passe au tribunal le mois prochain.", "The case goes to court next month.", []]
+          - ["Le juge a donné raison au locataire.", "The judge ruled in favour of the tenant.", []]
+    third: "Listen: what happened?"
+  - title: You are required to…
+    description: Formal ways to talk about obligations.
+    tip: 'Être tenu de = to be required to. Être censé = to be supposed to. Se voir refuser = to be refused.'
+    goals: [Say what someone is required or supposed to do, Say what someone was refused]
+    grammar:
+      id: fr.g.formal-obligation
+      title: "Être tenu de, être censé, se voir + infinitive"
+      summary: Le locataire est tenu de payer le loyer. Il s'est vu refuser l'entrée.
+      body: |
+        | | |
+        |---|---|
+        | **être tenu(e) de** + infinitive | to be required to (formal) |
+        | **être censé(e)** + infinitive | to be supposed to |
+        | **se voir** + infinitive | to find oneself (being)…: *Il **s'est vu refuser** l'entrée.* |
+        | **à défaut de** + noun | failing, in the absence of |
+    lessons:
+      - title: Required by law
+        vocab:
+          - [être tenu de, expression, ɛtʁ.tə.ny.də, ê-tre-te-nu-de, "📋", [to be required to], etr tuh-NEW duh, {ex: tenu de}]
+          - [le locataire, noun, lə.lɔ.ka.tɛʁ, le-lo-ca-taire, "🔑", [the tenant], luh lo-ka-TAIR, {g: m}]
+          - [être censé, expression, ɛtʁ.sɑ̃.se, ê-tre-cen-sé, "🤷", [to be supposed to], etr sahn-SAY, {ex: censé}]
+        sentences:
+          - ["Le locataire est tenu de payer le loyer.", "The tenant is required to pay the rent.", []]
+          - ["On était censés commencer à neuf heures.", "We were supposed to start at nine.", []]
+          - ["Tu n'es pas censé le savoir.", "You're not supposed to know.", [], ["Tu n'es pas censée le savoir."]]
+      - title: Refused entry
+        vocab:
+          - [se voir refuser, verb, sə.vwaʁ.ʁə.fy.ze, se-voir-re-fu-ser, "⛔", [to be refused], suh vwar ruh-few-ZAY, {ex: vu refuser}]
+          - [à défaut de, expression, a.de.fo.də, à-dé-faut-de, "🔄", [failing, in the absence of], a day-FOH duh, {ex: défaut}]
+          - [la preuve, noun, la.pʁœv, la-preuve, "🧾", [the proof, the evidence], la PRUHV, {g: f}]
+        sentences:
+          - ["Il s'est vu refuser l'entrée.", "He was refused entry.", []]
+          - ["À défaut de preuve, il a été relâché.", "In the absence of evidence, he was released.", []]
+          - ["Avez-vous une preuve d'achat ?", "Do you have proof of purchase?", []]
+    third: Explain the rules
+  - title: The contract
+    description: Contracts, notice periods and deposits.
+    tip: 'Résilier un contrat = to cancel a contract. Le préavis = the notice period. La caution = the deposit.'
+    goals: [Cancel a contract and give notice, Talk about a deposit and a guarantee]
+    grammar:
+      id: fr.g.contracts
+      title: "Contracts"
+      summary: Je voudrais résilier mon abonnement. Le préavis est d'un mois.
+      body: |
+        - **résilier** un contrat / un abonnement — to cancel a contract / subscription
+        - **le préavis** — the notice period: *un préavis d'un mois*
+        - **la caution** — the deposit (*récupérer sa caution*)
+        - **la clause** — the clause · **la garantie** — the guarantee, the warranty
+        - **le propriétaire** — the landlord, the owner
+    lessons:
+      - title: Giving notice
+        vocab:
+          - [résilier, verb, ʁe.zi.lje, ré-si-lier, "✂️", [to cancel (a contract)], ray-zee-LYAY]
+          - [le préavis, noun, lə.pʁe.a.vi, le-pré-a-vis, "📆", [the notice period], luh pray-a-VEE, {g: m}]
+          - [la clause, noun, la.kloz, la-clause, "📃", [the clause], la KLOHZ, {g: f}]
+        sentences:
+          - ["Je voudrais résilier mon abonnement.", "I would like to cancel my subscription.", []]
+          - ["Le préavis est d'un mois.", "The notice period is one month.", []]
+          - ["Lisez bien chaque clause avant de signer.", "Read every clause carefully before signing.", []]
+      - title: The deposit
+        vocab:
+          - [la caution, noun, la.ko.sjɔ̃, la-cau-tion, "💶", [the deposit], la koh-SYOHN, {g: f}]
+          - [le propriétaire, noun, lə.pʁɔ.pʁi.je.tɛʁ, le-pro-pri-é-taire, "🏠", [the landlord, the owner], luh pro-pree-yay-TAIR, {g: m}]
+          - [la garantie, noun, la.ɡa.ʁɑ̃.ti, la-ga-ran-tie, "🛡️", [the guarantee, the warranty], la ga-rahn-TEE, {g: f}]
+        sentences:
+          - ["Le propriétaire garde ma caution.", "The landlord is keeping my deposit.", []]
+          - ["Je n'ai toujours pas récupéré ma caution.", "I still haven't got my deposit back.", []]
+          - ["L'appareil est encore sous garantie.", "The device is still under warranty.", []]
+    third: Review
+  - title: Standing up for yourself
+    description: Formal disputes and demands.
+    tip: 'Exiger = to demand. Faire valoir ses droits = to assert your rights. Conformément à = in accordance with.'
+    goals: [Demand what you are owed, Refer to the law or a contract]
+    grammar:
+      id: fr.g.formal-demands
+      title: "Formal demands"
+      summary: J'exige le remboursement. Conformément à l'article 3, …
+      body: |
+        - **exiger** + noun / **exiger que** + subjunctive — to demand
+        - **faire valoir ses droits** — to assert one's rights
+        - **conformément à** — in accordance with
+        - **le litige** — the dispute · **le recours** — the appeal, the remedy
+        - **à compter de** — as from: *à compter du 1er mars*
+    lessons:
+      - title: I demand a refund
+        vocab:
+          - [exiger, verb, ɛɡ.zi.ʒe, e-xi-ger, "✊", [to demand, to require], eg-zee-ZHAY, {ex: exige}]
+          - [faire valoir, expression, fɛʁ.va.lwaʁ, faire-va-loir, "📢", [to assert, to put forward], fair va-LWAR]
+          - [le litige, noun, lə.li.tiʒ, le-li-tige, "⚔️", [the dispute], luh lee-TEEZH, {g: m}]
+        sentences:
+          - ["J'exige le remboursement complet.", "I demand a full refund.", []]
+          - ["Il faut faire valoir vos droits.", "You must assert your rights.", []]
+          - ["Le litige a été réglé à l'amiable.", "The dispute was settled amicably.", ["The dispute was settled out of court."]]
+      - title: According to the contract
+        vocab:
+          - [conformément à, expression, kɔ̃.fɔʁ.me.mɑ̃.a, con-for-mé-ment-à, "📐", [in accordance with], kohn-for-may-MAHN a, {ex: conformément}]
+          - [le recours, noun, lə.ʁə.kuʁ, le-re-cours, "🪜", [the appeal, the recourse], luh ruh-KOOR, {g: m}]
+          - [à compter de, expression, a.kɔ̃.te.də, à-comp-ter-de, "📅", [as from, starting from], a kohn-TAY duh, {ex: compter}]
+        sentences:
+          - ["Conformément au contrat, la livraison est gratuite.", "In accordance with the contract, delivery is free.", []]
+          - ["Vous disposez d'un recours.", "You have a right of appeal.", ["You have a remedy available."]]
+          - ["Le nouveau tarif s'applique à compter du premier mars.", "The new rate applies as from the first of March.", []]
+    third: Make a formal complaint
+glossary:
+  - [porté, pɔʁ.te, porter, [filed, carried]]
+  - [plainte, plɛ̃t, "", [complaint], "porter plainte = to file a complaint"]
+  - [commissariat, kɔ.mi.sa.ʁja, "", [police station]]
+  - [nul, nyl, "", [nobody, no one]]
+  - [ignorer, i.ɲɔ.ʁe, "", [to not know, to ignore]]
+  - [licenciement, li.sɑ̃.si.mɑ̃, "", [dismissal]]
+  - [affaire, a.fɛʁ, "", [case, matter]]
+  - [tenu, tə.ny, tenir, [held], "être tenu de = to be required to"]
+  - [loyer, lwa.je, "", [rent]]
+  - [censés, sɑ̃.se, censé, [supposed]]
+  - [censé, sɑ̃.se, "", [supposed]]
+  - [censée, sɑ̃.se, censé, [supposed]]
+  - [refuser, ʁə.fy.ze, "", [to refuse]]
+  - [entrée, ɑ̃.tʁe, "", [entry, entrance]]
+  - [défaut, de.fo, "", [lack, fault], "à défaut de = in the absence of"]
+  - [relâché, ʁə.la.ʃe, relâcher, [released]]
+  - [achat, a.ʃa, "", [purchase]]
+  - [abonnement, a.bɔn.mɑ̃, "", [subscription]]
+  - [lisez, li.ze, lire, [read]]
+  - [récupéré, ʁe.ky.pe.ʁe, récupérer, [got back]]
+  - [appareil, a.pa.ʁɛj, "", [device]]
+  - [exige, ɛɡ.ziʒ, exiger, [demand]]
+  - [complet, kɔ̃.plɛ, "", [full, complete]]
+  - [valoir, va.lwaʁ, "", [to be worth], "faire valoir = to assert"]
+  - [réglé, ʁe.ɡle, régler, [settled]]
+  - [amiable, a.mjabl, "", [amicable], "à l'amiable = amicably"]
+  - [conformément, kɔ̃.fɔʁ.me.mɑ̃, "", [in accordance]]
+  - [livraison, li.vʁɛ.zɔ̃, "", [delivery]]
+  - [gratuite, ɡʁa.tɥit, gratuit, [free]]
+  - [disposez, dis.po.ze, disposer, [have]]
+  - [tarif, ta.ʁif, "", [rate, price]]
+  - [applique, a.plik, appliquer, [applies]]
+  - [mars, maʁs, "", [March]]
+  - [droits, dʁwa, droit, [rights]]
+  - ["j'exige", ʒɛɡ.ziʒ, je + exiger, [I demand]]
+  - ["l'affaire", la.fɛʁ, la + affaire, [the case]]
+  - ["d'achat", da.ʃa, de + achat, [of purchase]]
+  - ["l'amiable", la.mjabl, "", [amicable], "à l'amiable = amicably"]
+  - ["l'entrée", lɑ̃.tʁe, la + entrée, [the entry]]
+  - ["s'applique", sa.plik, s'appliquer, [applies]]

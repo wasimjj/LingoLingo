@@ -1,0 +1,25 @@
+# Level 41: Speaking with nuance. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.il-semblerait-que", text: "il semblerait que", pos: "expression", ipa: "il.sɑ̃.blə.ʁɛ.kə", syllables: ["il", "sem", "ble", "rait", "que"], stress: 3, emoji: "🌫️", examples: ["fr.s.il-semblerait-que-le-train-ait-du-retard"]}
+- {id: "fr.v.visiblement", text: "visiblement", pos: "adverb", ipa: "vi.zi.blə.mɑ̃", syllables: ["vi", "si", "ble", "ment"], stress: 3, emoji: "👀", examples: ["fr.s.visiblement-la-reunion-est-reportee"]}
+- {id: "fr.v.a-priori", text: "a priori", pos: "adverb", ipa: "a.pʁi.jɔ.ʁi", syllables: ["a", "pri", "o", "ri"], stress: 3, emoji: "🔍", examples: ["fr.s.a-priori-il-n-y-a-pas-de-probleme"]}
+- {id: "fr.v.eventuellement", text: "éventuellement", pos: "adverb", ipa: "e.vɑ̃.tɥɛl.mɑ̃", syllables: ["é", "ven", "tuel", "lement"], stress: 3, emoji: "🤔", examples: ["fr.s.vous-auriez-un-moment-eventuellement"]}
+- {id: "fr.v.la-piste", text: "la piste", pos: "noun", gender: "f", ipa: "la.pist", syllables: ["la", "piste"], stress: 1, emoji: "🧵", examples: ["fr.s.c-est-une-piste-interessante"]}
+- {id: "fr.v.l-hypothese", text: "l'hypothèse", pos: "noun", gender: "f", ipa: "li.pɔ.tɛz", syllables: ["l'hy", "po", "thèse"], stress: 2, emoji: "🧪", examples: ["fr.s.ce-serait-plutot-une-hypothese"]}
+- {id: "fr.v.tout-juste", text: "tout juste", pos: "adverb", ipa: "tu.ʒyst", syllables: ["tout", "juste"], stress: 1, emoji: "🤏", examples: ["fr.s.le-budget-suffit-tout-juste"]}
+- {id: "fr.v.ne-guere", text: "ne… guère", pos: "adverb", ipa: "nə.ɡɛʁ", syllables: ["ne", "guère"], stress: 1, emoji: "🫗", examples: ["fr.s.il-ne-sort-guere-depuis-l-hiver"]}
+- {id: "fr.v.reussi", text: "réussi", pos: "adjective", ipa: "ʁe.y.si", syllables: ["ré", "u", "ssi"], stress: 2, emoji: "🎉", feminine: "réussie", feminine_ipa: "ʁe.y.si", examples: ["fr.s.la-soiree-etait-plutot-reussie"]}
+- {id: "fr.v.ne-que", text: "ne… que", pos: "adverb", ipa: "nə.kə", syllables: ["ne", "que"], stress: 1, emoji: "☝️", examples: ["fr.s.il-semblerait-que-le-train-ait-du-retard"]}
+- {id: "fr.v.un-tant-soit-peu", text: "un tant soit peu", pos: "adverb", ipa: "œ̃.tɑ̃.swa.pø", syllables: ["un", "tant", "soit", "peu"], stress: 3, emoji: "🤌", examples: ["fr.s.sois-un-tant-soit-peu-prudent"]}
+- {id: "fr.v.prudent", text: "prudent", pos: "adjective", ipa: "pʁy.dɑ̃", syllables: ["pru", "dent"], stress: 1, emoji: "🦺", feminine: "prudente", feminine_ipa: "pʁy.dɑ̃t", examples: ["fr.s.sois-un-tant-soit-peu-prudent"]}
+- {id: "fr.v.toutefois", text: "toutefois", pos: "adverb", ipa: "tut.fwa", syllables: ["tou", "te", "fois"], stress: 2, emoji: "↩️", examples: ["fr.s.tu-n-as-pas-tort-toutefois-il-faut-reflechir"]}
+- {id: "fr.v.avoir-tort", text: "avoir tort", pos: "expression", ipa: "a.vwaʁ.tɔʁ", syllables: ["a", "voir", "tort"], stress: 2, emoji: "❌", examples: ["fr.s.tu-n-as-pas-tort-toutefois-il-faut-reflechir"]}
+- {id: "fr.v.la-meilleure-idee", text: "la meilleure idée", pos: "expression", ipa: "la.mɛ.jœ.ʁi.de", syllables: ["la", "mei", "lleu", "ri", "dée"], stress: 4, emoji: "💡", examples: ["fr.s.je-ne-suis-pas-sur-que-ce-soit-la-meilleure-idee"]}
+- {id: "fr.v.contredire", text: "contredire", pos: "verb", ipa: "kɔ̃.tʁə.diʁ", syllables: ["con", "tre", "dire"], stress: 2, emoji: "🙅", examples: ["fr.s.sans-vouloir-te-contredire-je-pense-autrement"]}
+- {id: "fr.v.se-permettre-de", text: "se permettre de", pos: "verb", ipa: "sə.pɛʁ.mɛtʁ.də", syllables: ["se", "per", "mettre", "de"], stress: 3, emoji: "🙋", examples: ["fr.s.je-me-permets-de-faire-une-remarque"]}
+- {id: "fr.v.la-remarque", text: "la remarque", pos: "noun", gender: "f", ipa: "la.ʁə.maʁk", syllables: ["la", "re", "marque"], stress: 2, emoji: "💬", examples: ["fr.s.je-me-permets-de-faire-une-remarque"]}
+- {id: "fr.v.l-essentiel", text: "l'essentiel", pos: "noun", gender: "m", ipa: "le.sɑ̃.sjɛl", syllables: ["l'e", "ssen", "tiel"], stress: 2, emoji: "🎯", examples: ["fr.s.on-est-d-accord-sur-l-essentiel"]}
+- {id: "fr.v.le-terrain-d-entente", text: "le terrain d'entente", pos: "noun", gender: "m", ipa: "lə.tɛ.ʁɛ̃.dɑ̃.tɑ̃t", syllables: ["le", "te", "rrain", "d'en", "tente"], stress: 4, emoji: "🤝", examples: ["fr.s.cherchons-un-terrain-d-entente"]}
+- {id: "fr.v.la-nuance", text: "la nuance", pos: "noun", gender: "f", ipa: "la.nɥɑ̃s", syllables: ["la", "nuance"], stress: 1, emoji: "🎚️", examples: ["fr.s.tout-est-dans-la-nuance"]}
+- {id: "fr.v.rejoindre", text: "rejoindre", pos: "verb", ipa: "ʁə.ʒwɛ̃dʁ", syllables: ["re", "joindre"], stress: 1, emoji: "🤝", examples: ["fr.s.sur-ce-point-je-te-rejoins"]}
+- {id: "fr.v.en-rester-la", text: "en rester là", pos: "expression", ipa: "ɑ̃.ʁɛs.te.la", syllables: ["en", "res", "ter", "là"], stress: 3, emoji: "🛑", examples: ["fr.s.restons-en-la-pour-aujourd-hui"]}
+- {id: "fr.v.la-dispute", text: "la dispute", pos: "noun", gender: "f", ipa: "la.dis.pyt", syllables: ["la", "dis", "pute"], stress: 2, emoji: "⚡", examples: ["fr.s.ce-n-etait-pas-une-vraie-dispute"]}

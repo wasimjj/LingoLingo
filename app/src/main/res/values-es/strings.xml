@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Spanish interface strings. Drafted by AI, not yet reviewed by a native speaker. Generated: keep names and placeholders as in values/strings.xml. -->
-    <string name="app_name">MultiLingo</string>
+    <string name="app_name">Speako</string>
     <plurals name="a11y_stars">
         <item quantity="one">%1$d de %2$d estrella</item>
         <item quantity="many">%1$d de %2$d estrellas</item>
@@ -69,7 +69,7 @@
     <string name="net_unexpected_response">Respuesta inesperada del servidor</string>
     <string name="net_not_configured">Las funciones en línea no están configuradas en esta versión.</string>
     <string name="net_timeout">El servidor tardó demasiado en responder.</string>
-    <string name="net_unreachable">No se puede conectar con el servidor de MultiLingo.</string>
+    <string name="net_unreachable">No se puede conectar con el servidor de Speako.</string>
     <string name="net_rate_limited">Demasiados intentos. Vuelve a intentarlo en un minuto.</string>
     <string name="net_server_error">El servidor tuvo un problema. Inténtalo más tarde.</string>
     <string name="net_request_failed">La solicitud falló (%1$d).</string>
@@ -211,7 +211,6 @@
     <string name="level_test">Prueba de nivel</string>
     <string name="level_test_passed">Aprobada. Puedes repetirla cuando quieras para practicar.</string>
     <string name="level_test_available">%1$d %% para aprobar. Mezcla todo lo de este nivel.</string>
-    <string name="level_test_locked">Termina todas las lecciones de este nivel para hacer la prueba.</string>
     <string name="level_test_retake">Repetir la prueba</string>
     <string name="level_conversations">Conversaciones de la vida real</string>
     <string name="level_vocab">Vocabulario de este nivel</string>
@@ -323,9 +322,9 @@
     <string name="speak_dialog_failed_title">El teléfono no pudo escuchar</string>
     <string name="speak_dialog_failed_body">El servicio de voz de tu teléfono no devolvió ninguna palabra. Puede que el %1$s no esté instalado para él: mira en los Ajustes de Android, en Idiomas, Voz o Entrada de voz. No se marcó nada como incorrecto.</string>
     <string name="speak_mic_title">Para hablar se necesita el micrófono</string>
-    <string name="speak_mic_body">MultiLingo solo escucha mientras dices una respuesta. Tu voz se queda en este teléfono y nunca se sube.</string>
+    <string name="speak_mic_body">Speako solo escucha mientras dices una respuesta. Tu voz se queda en este teléfono y nunca se sube.</string>
     <string name="speak_mic_allow">Permitir el micrófono</string>
-    <string name="speak_mic_off_title">El micrófono está desactivado para MultiLingo</string>
+    <string name="speak_mic_off_title">El micrófono está desactivado para Speako</string>
     <string name="speak_mic_off_body">Para decir tus respuestas, abre Ajustes, luego Permisos, luego Micrófono, y elige «Permitir solo mientras se usa la app». O toca «No puedo hablar ahora» para saltar sin error.</string>
     <string name="speak_open_settings">Abrir ajustes</string>
     <string name="speak_get_ready">Prepárate…</string>
@@ -564,7 +563,7 @@
     <string name="scenario_scripted">Guionizada (sin conexión)</string>
     <string name="scenario_ai">Personaje de IA</string>
     <string name="scenario_ai_body">Una IA interpreta al personaje y puede reaccionar a todo lo que digas. La IA puede equivocarse; tus metas se comprueban con respuestas revisadas. Necesita iniciar sesión y el servidor.</string>
-    <string name="scenario_scripted_body">Una conversación escrita con varios caminos posibles. Escribe o toca tus respuestas; funciona sin conexión.</string>
+    <string name="scenario_scripted_body">Una conversación escrita con varios caminos posibles. Habla, escribe o toca tus respuestas; funciona sin conexión.</string>
     <string name="scenario_start">Empezar la conversación</string>
     <string name="scenario_hide_translation">Ocultar la traducción</string>
     <string name="scenario_translate">Traducir</string>
@@ -584,7 +583,7 @@
     <string name="tutor_mode_immersion">Inmersión</string>
     <string name="tutor_mode_interview">Entrevista</string>
     <string name="tutor_sign_in_title">Inicia sesión para chatear con el tutor</string>
-    <string name="tutor_sign_in_body">El tutor funciona en el servidor de MultiLingo, así que necesita una cuenta gratuita. Tus lecciones funcionan sin ella.</string>
+    <string name="tutor_sign_in_body">El tutor funciona en el servidor de Speako, así que necesita una cuenta gratuita. Tus lecciones funcionan sin ella.</string>
     <string name="tutor_account_settings">Ajustes de la cuenta</string>
     <string name="tutor_ask_anything">Pregunta lo que quieras</string>
     <string name="tutor_intro">El tutor es una IA. Conoce tu lección actual y las palabras en las que sueles equivocarte.</string>
@@ -623,7 +622,7 @@
         <item quantity="other">%1$s · %2$d/%3$d niveles</item>
     </plurals>
     <string name="progress_cefr_unavailable">La cobertura MCER no está disponible para este curso.</string>
-    <string name="progress_cefr_note">Los niveles corresponden a los niveles del MCER como se describe en cada nivel; MultiLingo no es un examen oficial del MCER.</string>
+    <string name="progress_cefr_note">Los niveles corresponden a los niveles del MCER como se describe en cada nivel; Speako no es un examen oficial del MCER.</string>
     <string name="progress_achievements">Logros · %1$d/%2$d</string>
     <string name="profile_title">Perfil</string>
     <string name="profile_you">Tú</string>
@@ -700,6 +699,8 @@
     <string name="account_ai_offline_reason">Servidor conectado · tutor de IA sin conexión: %1$s</string>
     <string name="account_pitch">Crea una cuenta gratuita para guardar tu progreso y usarlo en otros dispositivos. Es opcional.</string>
     <string name="account_sign_in">Iniciar sesión</string>
+    <string name="account_google">Continuar con Google</string>
+    <string name="account_google_failed">No se pudo iniciar sesión con Google. Inténtalo de nuevo.</string>
     <string name="account_create">Crear cuenta</string>
     <string name="account_create_confirm">Crear</string>
     <string name="account_signed_in_as">Sesión iniciada como %1$s</string>
@@ -709,12 +710,18 @@
     <string name="account_sync_now">Sincronizar ahora</string>
     <string name="account_sign_out">Cerrar sesión</string>
     <string name="account_signed_out">Sesión cerrada. Tu progreso se queda en este dispositivo.</string>
+    <string name="account_delete">Eliminar cuenta</string>
+    <string name="account_delete_title">¿Eliminar tu cuenta?</string>
+    <string name="account_delete_body">Tu cuenta y todo lo que el servidor guarda de ella se eliminan para siempre: correo, perfiles, progreso sincronizado y clasificación. Tu progreso en este teléfono se conserva.</string>
+    <string name="account_delete_confirm">Eliminar para siempre</string>
+    <string name="account_deleted">Cuenta eliminada. Tu progreso sigue en este dispositivo.</string>
     <string name="account_synced">Progreso sincronizado.</string>
     <string name="account_email">Correo electrónico</string>
     <string name="account_password">Contraseña</string>
     <string name="account_password_hint">Al menos 10 caracteres</string>
     <string name="account_explanations_in">Explicaciones en</string>
     <string name="onb_pitch">Aprende el idioma que la gente habla de verdad: lecciones cortas, conversaciones de la vida real y un tutor de IA paciente.</string>
+    <string name="onb_pitch_offline">Aprende el idioma que la gente habla de verdad, con lecciones cortas y conversaciones de la vida real.</string>
     <string name="onb_learn_title">¿Qué quieres aprender?</string>
     <plurals name="onb_levels">
         <item quantity="one">%1$s · %2$d nivel</item>
@@ -779,8 +786,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">¡Logro desbloqueado!</string>
     <string name="unlock_item">Nuevo objeto desbloqueado</string>
-    <string name="unlock_boost">Impulso de XP desbloqueado</string>
-    <string name="unlock_running">En marcha</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="ach_new">Nuevo</string>
     <string name="board_title">Clasificación semanal</string>
     <string name="board_loading">Cargando la clasificación…</string>
@@ -818,4 +824,30 @@
     <string name="call_subtitles_hide">Ocultar subtítulos</string>
     <string name="call_subtitles_show">Mostrar subtítulos</string>
     <string name="call_end">Colgar</string>
+    <string name="level_test_skip">También puedes hacerla ahora, sin las lecciones, para avanzar.</string>
+    <string name="path_skip_ahead">Avanzar</string>
+    <string name="level_jump_title">¿Ya sabes esto?</string>
+    <string name="level_jump_body" tools:ignore="PluralsCandidate">Aprueba la prueba del nivel %1$d para empezar aquí. Si no la apruebas, no cambia nada.</string>
+    <string name="jump_title">¡Lo estás haciendo genial! 🎉</string>
+    <string name="jump_body" tools:ignore="PluralsCandidate">Creemos que puedes con el nivel %1$d: %2$s. ¿Quieres probar? Si no apruebas, no cambia nada.</string>
+    <string name="jump_take" tools:ignore="PluralsCandidate">Hacer la prueba del nivel %1$d</string>
+    <string name="jump_stay">Seguir en mi nivel</string>
+    <string name="talk_mic_off_body">Para responder hablando, abre Ajustes, luego Permisos, luego Micrófono, y elige «Permitir solo mientras se usa la aplicación». También puedes seguir escribiendo.</string>
+    <string name="talks_for_you">Conversaciones para ti</string>
+    <string name="why_title">¿Por qué estás aprendiendo?</string>
+    <string name="why_body">Te propondremos conversaciones adecuadas. Puedes cambiarlo cuando quieras.</string>
+    <string name="why_travel">✈️ Viajar</string>
+    <string name="why_living">🏡 Vivir en el extranjero</string>
+    <string name="why_work">💼 Trabajo</string>
+    <string name="why_people">❤️ Familia y amigos</string>
+    <string name="why_studies">🎓 Estudios</string>
+    <string name="why_fun">🎈 Solo por diversión</string>
+    <string name="usage_title">¿Ayudas a mejorar Speako?</string>
+    <string name="usage_body">¿Podemos recoger estadísticas sobre cómo van las lecciones? Incluyen el tiempo dedicado, las puntuaciones, las lecciones sin terminar, las palabras que más se fallan y datos básicos como el modelo del teléfono y el país. Nunca tu nombre, tu correo, tu voz ni lo que escribes. Google Analytics las procesa para nosotros. Di que sí solo si tienes 16 años o más. Puedes cambiarlo en los ajustes.</string>
+    <string name="usage_yes">Sí, compartir estadísticas</string>
+    <string name="usage_no">No, no compartir</string>
+    <string name="usage_switch">Compartir estadísticas de uso</string>
+    <string name="update_title">Actualiza Speako para continuar</string>
+    <string name="update_body">Hay una versión nueva. Tu progreso se conserva.</string>
+    <string name="update_action">Actualizar ahora</string>
 </resources>

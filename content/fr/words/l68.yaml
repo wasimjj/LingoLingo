@@ -1,0 +1,17 @@
+# Level 68: Art and aesthetics. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.plan", text: "plan", ipa: "plɑ̃", review: "draft_ai"}
+- {id: "fr.w.femme", text: "femme", ipa: "fam", review: "draft_ai"}
+- {id: "fr.w.marbre", text: "marbre", ipa: "maʁbʁ", review: "draft_ai"}
+- {id: "fr.w.cezanne", text: "Cézanne", ipa: "se.zan", review: "draft_ai"}
+- {id: "fr.w.l-art", text: "l'art", ipa: "laʁ", of: "le + art", review: "draft_ai"}
+- {id: "fr.w.professeur", text: "professeur", ipa: "pʁɔ.fɛ.sœʁ", review: "draft_ai"}
+- {id: "fr.w.siecle", text: "siècle", ipa: "sjɛkl", review: "draft_ai"}
+- {id: "fr.w.recule", text: "reculé", ipa: "ʁə.ky.le", of: "reculer", review: "draft_ai"}
+- {id: "fr.w.pure", text: "pure", ipa: "pyʁ", of: "pur", review: "draft_ai"}
+- {id: "fr.w.rencontre-2", text: "rencontre", ipa: "ʁɑ̃.kɔ̃tʁ", review: "draft_ai"}
+- {id: "fr.w.saisissante", text: "saisissante", ipa: "se.zi.sɑ̃t", of: "saisissant", review: "draft_ai"}
+- {id: "fr.w.couleurs", text: "couleurs", ipa: "ku.lœʁ", of: "couleur", review: "draft_ai"}
+- {id: "fr.w.expose-2", text: "expose", ipa: "ɛks.poz", of: "exposer", review: "draft_ai"}
+- {id: "fr.w.artistes", text: "artistes", ipa: "aʁ.tist", of: "artiste", review: "draft_ai"}
+- {id: "fr.w.finance", text: "financé", ipa: "fi.nɑ̃.se", of: "financer", review: "draft_ai"}
+- {id: "fr.w.morte", text: "morte", ipa: "mɔʁt", of: "mort", review: "draft_ai"}

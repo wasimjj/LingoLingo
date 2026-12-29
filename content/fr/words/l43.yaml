@@ -1,0 +1,24 @@
+# Level 43: Causes and consequences. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.etant", text: "étant", ipa: "e.tɑ̃", of: "être", review: "draft_ai"}
+- {id: "fr.w.ascenseur", text: "ascenseur", ipa: "a.sɑ̃.sœʁ", review: "draft_ai"}
+- {id: "fr.w.mesure", text: "mesure", ipa: "mə.zyʁ", review: "draft_ai"}
+- {id: "fr.w.rembourse-2", text: "rembourse", ipa: "ʁɑ̃.buʁs", of: "rembourser", review: "draft_ai"}
+- {id: "fr.w.supprime", text: "supprimé", ipa: "sy.pʁi.me", of: "supprimer", review: "draft_ai"}
+- {id: "fr.w.sorte", text: "sorte", ipa: "sɔʁt", review: "draft_ai"}
+- {id: "fr.w.entend", text: "entend", ipa: "ɑ̃.tɑ̃", of: "entendre", review: "draft_ai"}
+- {id: "fr.w.coupee", text: "coupée", ipa: "ku.pe", of: "couper", review: "draft_ai"}
+- {id: "fr.w.enervait", text: "énervait", ipa: "e.nɛʁ.vɛ", of: "énerver", review: "draft_ai"}
+- {id: "fr.w.l-enervait", text: "l'énervait", ipa: "le.nɛʁ.vɛ", of: "la + énerver", review: "draft_ai"}
+- {id: "fr.w.compter", text: "compter", ipa: "kɔ̃.te", review: "draft_ai"}
+- {id: "fr.w.pleins", text: "pleins", ipa: "plɛ̃", of: "plein", review: "draft_ai"}
+- {id: "fr.w.consommation", text: "consommation", ipa: "kɔ̃.sɔ.ma.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.orage", text: "orage", ipa: "ɔ.ʁaʒ", review: "draft_ai"}
+- {id: "fr.w.provoque", text: "provoqué", ipa: "pʁɔ.vɔ.ke", of: "provoquer", review: "draft_ai"}
+- {id: "fr.w.coupures", text: "coupures", ipa: "ku.pyʁ", of: "coupure", review: "draft_ai"}
+- {id: "fr.w.courant", text: "courant", ipa: "ku.ʁɑ̃", review: "draft_ai"}
+- {id: "fr.w.observe", text: "observe", ipa: "ɔp.sɛʁv", of: "observer", review: "draft_ai"}
+- {id: "fr.w.decoule", text: "découle", ipa: "de.kul", of: "découler", review: "draft_ai"}
+- {id: "fr.w.aggrave", text: "aggravé", ipa: "a.ɡʁa.ve", of: "aggraver", review: "draft_ai"}
+- {id: "fr.w.mauvaise", text: "mauvaise", ipa: "mo.vɛz", of: "mauvais", review: "draft_ai"}
+- {id: "fr.w.d-autant", text: "d'autant", ipa: "do.tɑ̃", of: "de + autant", review: "draft_ai"}
+- {id: "fr.w.l-entend", text: "l'entend", ipa: "lɑ̃.tɑ̃", of: "le + entendre", review: "draft_ai"}

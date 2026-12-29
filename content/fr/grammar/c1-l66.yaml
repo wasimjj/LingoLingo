@@ -1,0 +1,5 @@
+# Level 66: Negotiation and diplomacy. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.give-and-take", cefr: "C1.2", examples: ["fr.s.la-negociation-a-dure-toute-la-nuit", "fr.s.nous-sommes-prets-a-faire-une-concession", "fr.s.qu-est-ce-que-vous-offrez-en-contrepartie"]}
+- {id: "fr.g.formal-conditions", cefr: "C1.2", examples: ["fr.s.nous-signerons-sous-reserve-de-votre-accord", "fr.s.le-cas-echeant-nous-reviendrons-a-la-table", "fr.s.un-accord-a-enfin-ete-trouve"]}
+- {id: "fr.g.diplomacy", cefr: "C1.2", examples: ["fr.s.la-diplomatie-demande-de-la-patience", "fr.s.ce-diplomate-parle-six-langues", "fr.s.adressez-vous-a-l-ambassade"]}
+- {id: "fr.g.mediation", cefr: "C1.2", examples: ["fr.s.le-differend-porte-sur-la-frontiere", "fr.s.la-suisse-propose-sa-mediation", "fr.s.il-faut-apaiser-les-tensions"]}

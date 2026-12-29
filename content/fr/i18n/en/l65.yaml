@@ -1,0 +1,142 @@
+# English overlay for level 65. Drafted by AI: not yet reviewed.
+fr.l65:
+  title: "Academic French"
+  description: "Write an essay the French way, from the problématique to the conclusion, with precise linking words."
+  goals:
+    - {id: g1, review: draft_ai, text: "Plan a French essay with a problématique and parts"}
+    - {id: g2, review: draft_ai, text: "Link ideas precisely with or, certes, par ailleurs and dès lors"}
+    - {id: g3, review: draft_ai, text: "Use sources honestly and reformulate ideas"}
+fr.l65.u1:
+  title: "The French essay"
+  description: "La dissertation follows a strict plan."
+  tip: "La problématique = the central question of the essay. Introduction → développement (2-3 parties) → conclusion."
+  goals:
+    - {id: g1, review: draft_ai, text: "Plan an essay"}
+    - {id: g2, review: draft_ai, text: "Ask the central question"}
+fr.l65.u1.k1: {title: "The central question"}
+fr.l65.u1.k2: {title: "Two or three parts"}
+fr.l65.u1.k3: {title: "Listen: what is the plan?"}
+fr.l65.u1.k4: {title: "Checkpoint"}
+fr.l65.u2:
+  title: "Linking ideas"
+  description: "Precise connectors for an argument."
+  tip: "Or = yet, now (introduces a key fact). Certes… mais = admittedly… but. Dès lors = consequently, from then on."
+  goals:
+    - {id: g1, review: draft_ai, text: "Link ideas with precise connectors"}
+    - {id: g2, review: draft_ai, text: "Concede a point before arguing"}
+fr.l65.u2.k1: {title: "Admittedly"}
+fr.l65.u2.k2: {title: "On the one hand"}
+fr.l65.u2.k3: {title: "Link your ideas"}
+fr.l65.u2.k4: {title: "Checkpoint"}
+fr.l65.u3:
+  title: "It must be said"
+  description: "Formal, impersonal phrasing."
+  tip: "Force est de constater que = one has to admit that. L'enjeu = what is at stake."
+  goals:
+    - {id: g1, review: draft_ai, text: "Write in an impersonal academic style"}
+    - {id: g2, review: draft_ai, text: "Say what is at stake"}
+fr.l65.u3.k1: {title: "One has to admit"}
+fr.l65.u3.k2: {title: "Raising a question"}
+fr.l65.u3.k3: {title: "Review"}
+fr.l65.u3.k4: {title: "Checkpoint"}
+fr.l65.u4:
+  title: "Sources and honesty"
+  description: "Citing, reformulating and avoiding plagiarism."
+  tip: "Reformuler = to rephrase. Le plagiat = plagiarism. La bibliographie = the list of sources."
+  goals:
+    - {id: g1, review: draft_ai, text: "Reformulate an idea in your own words"}
+    - {id: g2, review: draft_ai, text: "Cite sources correctly"}
+fr.l65.u4.k1: {title: "In other words"}
+fr.l65.u4.k2: {title: "The footnote"}
+fr.l65.u4.k3: {title: "Write a paragraph"}
+fr.l65.u4.k4: {title: "Checkpoint"}
+
+fr.s.la-dissertation-fait-quatre-pages: {tr: "The essay is four pages long."}
+fr.s.quelle-est-la-problematique-de-ton-sujet: {tr: "What is the central question of your topic?"}
+fr.s.il-convient-d-abord-de-definir-les-termes: {tr: "First, the terms should be defined."}
+fr.s.il-s-agit-de-comprendre-les-causes-de-la-crise: {tr: "It's a matter of understanding the causes of the crisis."}
+fr.s.soigne-la-transition-entre-les-deux-parties: {tr: "Take care with the transition between the two parts."}
+fr.s.chaque-paragraphe-developpe-une-idee: {tr: "Each paragraph develops one idea."}
+fr.s.certes-le-projet-coute-cher-mais-il-est-utile: {tr: "Admittedly, the project is expensive, but it is useful."}
+fr.s.or-les-fonds-manquent: {tr: "Yet funds are lacking.", alt: ["Now, there's a lack of funds."]}
+fr.s.des-lors-il-faut-faire-un-choix: {tr: "Consequently, a choice must be made."}
+fr.s.par-ailleurs-cette-solution-est-rapide: {tr: "Moreover, this solution is quick."}
+fr.s.de-surcroit-elle-ne-coute-rien: {tr: "What's more, it costs nothing."}
+fr.s.d-une-part-c-est-pratique-d-autre-part-c-est-ecologique: {tr: "On the one hand it's practical; on the other, it's ecological."}
+fr.s.force-est-de-constater-que-les-resultats-sont-decevants: {tr: "One has to admit the results are disappointing."}
+fr.s.l-enjeu-est-considerable: {tr: "What is at stake is considerable."}
+fr.s.quel-est-l-enjeu-de-ce-debat: {tr: "What is at stake in this debate?"}
+fr.s.ce-texte-souleve-une-question-importante: {tr: "This text raises an important question."}
+fr.s.la-notion-de-liberte-est-complexe: {tr: "The notion of freedom is complex."}
+fr.s.comment-definir-le-bonheur: {tr: "How can happiness be defined?"}
+fr.s.autrement-dit-la-reforme-a-echoue: {tr: "In other words, the reform failed."}
+fr.s.essaie-de-reformuler-avec-tes-propres-mots: {tr: "Try to rephrase it in your own words."}
+fr.s.le-plagiat-est-severement-sanctionne: {tr: "Plagiarism is severely punished."}
+fr.s.il-manque-une-reference-ici: {tr: "A reference is missing here."}
+fr.s.la-bibliographie-est-a-la-fin: {tr: "The bibliography is at the end."}
+fr.s.ajoute-une-note-de-bas-de-page: {tr: "Add a footnote."}
+fr.g.dissertation:
+  title: "The dissertation"
+  summary: "Il convient d'abord de définir les termes. On peut se demander si…"
+  body: |
+    1. **L'introduction** : amener le sujet, poser la **problématique**, annoncer le plan
+    2. **Le développement** : deux ou trois **parties**, liées par des **transitions**
+    3. **La conclusion** : répondre à la problématique, ouvrir le débat
+
+    - **Il convient de** + infinitive — it is appropriate to
+    - **Il s'agit de** + noun / infinitive — it is a matter of
+    - **On peut se demander si** … — One may wonder whether…
+fr.v.la-dissertation: {gloss: ["the essay"]}
+fr.v.la-problematique: {gloss: ["the central question", "the issue"]}
+fr.v.il-convient-de: {gloss: ["it is appropriate to", "one should"]}
+fr.v.il-s-agit-de: {gloss: ["it is a matter of", "it's about"]}
+fr.v.la-transition: {gloss: ["the transition"]}
+fr.v.le-paragraphe: {gloss: ["the paragraph"]}
+fr.g.academic-connectors:
+  title: "Academic connectors"
+  summary: "Certes, le projet coûte cher. Or, les fonds manquent. Dès lors, il faut choisir."
+  body: |
+    | Connector | Use |
+    |---|---|
+    | **certes… mais** | admittedly… but (concession) |
+    | **or** | now, yet (adds the key fact) |
+    | **dès lors** | consequently, from then on |
+    | **par ailleurs** | moreover, besides |
+    | **de surcroît** | what's more (formal) |
+    | **d'une part… d'autre part** | on the one hand… on the other |
+fr.v.certes: {gloss: ["admittedly", "certainly"]}
+fr.v.or: {gloss: ["now", "yet (key fact)"], note: "not 'or' (= ou)"}
+fr.v.des-lors: {gloss: ["consequently", "from then on"]}
+fr.v.par-ailleurs: {gloss: ["moreover", "besides"]}
+fr.v.de-surcroit: {gloss: ["what's more (formal)"]}
+fr.v.d-une-part: {gloss: ["on the one hand"]}
+fr.g.impersonal-style:
+  title: "Impersonal academic style"
+  summary: "Force est de constater que les résultats sont décevants. L'enjeu est considérable."
+  body: |
+    - **Force est de constater que** … — One has to admit that…
+    - **Il apparaît que** … — It appears that…
+    - **l'enjeu** (m) — what is at stake
+    - **soulever une question** — to raise a question
+    - **la notion** — the notion · **le concept** — the concept
+fr.v.force-est-de-constater: {gloss: ["one has to admit"]}
+fr.v.l-enjeu: {gloss: ["what is at stake", "the issue"]}
+fr.v.considerable: {gloss: ["considerable"]}
+fr.v.soulever: {gloss: ["to raise (a question)"]}
+fr.v.la-notion: {gloss: ["the notion", "the concept"]}
+fr.v.definir: {gloss: ["to define"]}
+fr.g.citing-sources:
+  title: "Citing and reformulating"
+  summary: "Autrement dit, … Selon l'auteur (2020, p. 12), … Le plagiat est sanctionné."
+  body: |
+    - **Autrement dit**, … — In other words, …
+    - **reformuler** — to rephrase · **paraphraser** — to paraphrase
+    - **la référence** — the reference · **la bibliographie** — the bibliography
+    - **la note de bas de page** — the footnote
+    - **le plagiat** — plagiarism
+fr.v.autrement-dit: {gloss: ["in other words"]}
+fr.v.reformuler: {gloss: ["to rephrase", "to reformulate"]}
+fr.v.le-plagiat: {gloss: ["plagiarism"]}
+fr.v.la-reference: {gloss: ["the reference"]}
+fr.v.la-bibliographie: {gloss: ["the bibliography"]}
+fr.v.la-note-de-bas-de-page: {gloss: ["the footnote"]}

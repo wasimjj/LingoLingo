@@ -1,0 +1,179 @@
+# Level 54 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 54
+cefr: C1.1
+stage: 6
+title: Money and the economy
+description: Talk about the economy, debt, saving and investing, and set conditions with tant que and dès lors que.
+goals:
+  - Explain inflation, growth and purchasing power
+  - Talk about loans, debt, saving and investing
+  - Set a condition with tant que, dès lors que and du moment que
+units:
+  - title: The economy
+    description: Inflation, growth and purchasing power.
+    tip: 'Le pouvoir d''achat = purchasing power. La croissance = growth. Une récession = a recession.'
+    goals: [Explain the state of the economy, Talk about prices and purchasing power]
+    grammar:
+      id: fr.g.economy
+      title: "The economy"
+      summary: L'inflation ronge le pouvoir d'achat. La croissance ralentit.
+      body: |
+        - **l'inflation** (f) — inflation · **ronger** — to eat away at
+        - **le pouvoir d'achat** — purchasing power
+        - **la croissance** — growth · **ralentir** — to slow down
+        - **la récession** — recession
+        - **le taux** — the rate: *le taux de chômage*, *le taux d'intérêt*
+    lessons:
+      - title: Purchasing power
+        vocab:
+          - [l'inflation, noun, lɛ̃.fla.sjɔ̃, l'in-fla-tion, "🎈", [inflation], lan-fla-SYOHN, {g: f}]
+          - [le pouvoir d'achat, noun, lə.pu.vwaʁ.da.ʃa, le-pou-voir-d'a-chat, "🛒", [purchasing power], luh poo-VWAR da-SHA, {g: m}]
+          - [ronger, verb, ʁɔ̃.ʒe, ron-ger, "🐭", [to eat away at, to gnaw], rohn-ZHAY, {ex: ronge}]
+        sentences:
+          - ["L'inflation ronge le pouvoir d'achat.", "Inflation is eating away at purchasing power.", []]
+          - ["Le pouvoir d'achat des ménages a baissé.", "Household purchasing power has fallen.", []]
+          - ["L'inflation a atteint cinq pour cent.", "Inflation reached five percent.", []]
+      - title: Growth slows down
+        vocab:
+          - [la croissance, noun, la.kʁwa.sɑ̃s, la-croi-ssance, "🌱", [growth], la krwa-SAHNS, {g: f}]
+          - [ralentir, verb, ʁa.lɑ̃.tiʁ, ra-len-tir, "🐌", [to slow down], ra-lahn-TEER, {ex: ralentit}]
+          - [le taux, noun, lə.to, le-taux, "📊", [the rate], luh TOH, {g: m}]
+        sentences:
+          - ["La croissance ralentit depuis un an.", "Growth has been slowing for a year.", []]
+          - ["Le taux de chômage est en baisse.", "The unemployment rate is falling.", []]
+          - ["Les taux d'intérêt ont encore augmenté.", "Interest rates have gone up again.", []]
+    third: "Listen: how is the economy?"
+  - title: Debt and loans
+    description: Borrowing, debt and making ends meet.
+    tip: 'S''endetter = to get into debt. Joindre les deux bouts = to make ends meet.'
+    goals: [Talk about a loan and debt, Say you are struggling to make ends meet]
+    grammar:
+      id: fr.g.debt
+      title: "Loans and debt"
+      summary: Ils se sont endettés pour acheter la maison. On a du mal à joindre les deux bouts.
+      body: |
+        - **le prêt** — the loan · **faire un prêt** — to take out a loan
+        - **la dette** — the debt · **s'endetter** — to get into debt
+        - **le découvert** — the overdraft: *être à découvert*
+        - **joindre les deux bouts** — to make ends meet
+        - **fauché(e)** (familiar) — broke
+    lessons:
+      - title: The loan
+        vocab:
+          - [le prêt, noun, lə.pʁɛ, le-prêt, "🏦", [the loan], luh PREH, {g: m}]
+          - [la dette, noun, la.dɛt, la-dette, "🧾", [the debt], la DET, {g: f}]
+          - [s'endetter, verb, sɑ̃.de.te, s'en-de-tter, "⛓️", [to get into debt], sahn-day-TAY, {ex: endettés}]
+        sentences:
+          - ["On a fait un prêt sur vingt ans.", "We took out a twenty-year loan.", []]
+          - ["Ils se sont endettés pour acheter la maison.", "They went into debt to buy the house.", []]
+          - ["Cette dette pèse sur l'entreprise.", "This debt weighs on the company.", []]
+      - title: Making ends meet
+        vocab:
+          - [joindre les deux bouts, expression, ʒwɛ̃dʁ.le.dø.bu, join-dre-les-deux-bouts, "🔗", [to make ends meet], zhwandr lay duh BOO]
+          - [le découvert, noun, lə.de.ku.vɛʁ, le-dé-cou-vert, "🔻", [the overdraft], luh day-koo-VAIR, {g: m}]
+          - [fauché, adjective, fo.ʃe, fau-ché, "🪹", [broke (familiar)], foh-SHAY, {fem: fauchée, fem_ipa: fo.ʃe}]
+        sentences:
+          - ["On a du mal à joindre les deux bouts.", "We're struggling to make ends meet.", []]
+          - ["Je suis à découvert depuis le dix.", "I've been overdrawn since the tenth.", []]
+          - ["Je suis fauché jusqu'à la fin du mois.", "I'm broke until the end of the month.", [], ["Je suis fauchée jusqu'à la fin du mois."]]
+    third: Talk about money worries
+  - title: Saving and investing
+    description: Savings, investments and profit.
+    tip: 'Épargner = to save (money). Placer son argent = to invest your money. Rentable = profitable.'
+    goals: [Talk about saving and investing, Say whether something is profitable]
+    grammar:
+      id: fr.g.saving-investing
+      title: "Saving and investing"
+      summary: J'épargne un peu chaque mois. Ce placement est rentable.
+      body: |
+        - **épargner** — to save · **l'épargne** (f) — savings
+        - **investir dans** — to invest in · **le placement** — the investment
+        - **la Bourse** — the stock exchange · **une action** — a share
+        - **rentable** — profitable · **le bénéfice** — the profit
+        - **la perte** — the loss
+    lessons:
+      - title: Saving a little
+        vocab:
+          - [épargner, verb, e.paʁ.ɲe, é-par-gner, "🐷", [to save (money)], ay-par-NYAY, {ex: épargne}]
+          - [l'épargne, noun, le.paʁɲ, l'é-pargne, "💰", [savings], lay-PARNY, {g: f}]
+          - [investir, verb, ɛ̃.vɛs.tiʁ, in-ves-tir, "📈", [to invest], an-ves-TEER, {ex: investi}]
+        sentences:
+          - ["J'épargne un peu chaque mois.", "I save a little every month.", []]
+          - ["Toute mon épargne est sur ce compte.", "All my savings are in this account.", []]
+          - ["Elle a investi dans l'immobilier.", "She invested in property.", []]
+      - title: Profitable or not
+        vocab:
+          - [la Bourse, noun, la.buʁs, la-bourse, "🏛️", [the stock exchange], la BOORS, {g: f}]
+          - [rentable, adjective, ʁɑ̃.tabl, ren-table, "💹", [profitable], rahn-TABL]
+          - [la perte, noun, la.pɛʁt, la-perte, "🕳️", [the loss], la PAIRT, {g: f}]
+        sentences:
+          - ["La Bourse a chuté hier.", "The stock market fell yesterday.", []]
+          - ["Ce placement n'est pas très rentable.", "This investment isn't very profitable.", []]
+          - ["L'entreprise a subi une perte importante.", "The company suffered a significant loss.", []]
+    third: Review
+  - title: As long as…
+    description: Conditions with tant que, dès lors que and du moment que.
+    tip: 'Tant que = as long as (time). Du moment que = as long as (condition). Dès lors que = since, once.'
+    goals: [Set a condition, Say how long something will last]
+    grammar:
+      id: fr.g.condition-conjunctions
+      title: "Tant que, du moment que, dès lors que"
+      summary: Tant que les taux restent bas, on emprunte. Du moment que tu rembourses, ça va.
+      body: |
+        All + indicative:
+
+        | | |
+        |---|---|
+        | **tant que** | as long as (while it lasts): *Tant que les taux restent bas…* |
+        | **du moment que** | as long as (on condition): *Du moment que tu rembourses, ça va.* |
+        | **dès lors que** | once, since (formal): *Dès lors que le contrat est signé…* |
+    lessons:
+      - title: As long as rates stay low
+        vocab:
+          - [tant que, conjunction, tɑ̃.kə, tant-que, "⏳", [as long as, while], tahn KUH]
+          - [du moment que, conjunction, dy.mɔ.mɑ̃.kə, du-mo-ment-que, "✔️", [as long as, provided that], dew mo-mahn KUH]
+          - [bas, adjective, bɑ, bas, "⬇️", [low], BAH, {fem: basse, fem_ipa: bɑs}]
+        sentences:
+          - ["Tant que les taux restent bas, on emprunte.", "As long as rates stay low, people borrow.", []]
+          - ["Du moment que tu rembourses, ça va.", "As long as you pay it back, it's fine.", []]
+          - ["Les prix sont très bas en ce moment.", "Prices are very low at the moment.", []]
+      - title: Once it's signed
+        vocab:
+          - [dès lors que, conjunction, dɛ.lɔʁ.kə, dès-lors-que, "🔓", [once, since (formal)], deh LOR kuh]
+          - [l'impôt, noun, lɛ̃.po, l'im-pôt, "🧾", [the tax], lan-POH, {g: m}]
+          - [la taxe, noun, la.taks, la-taxe, "🏷️", [the tax, the duty (on goods)], la TAKS, {g: f}]
+        sentences:
+          - ["Dès lors que le contrat est signé, il faut payer.", "Once the contract is signed, you have to pay.", []]
+          - ["L'impôt sur le revenu augmente l'an prochain.", "Income tax goes up next year.", []]
+          - ["Le prix comprend la taxe.", "The price includes the tax.", []]
+    third: Set your conditions
+glossary:
+  - [ronge, ʁɔ̃ʒ, ronger, [eats away at]]
+  - [pouvoir, pu.vwaʁ, "", [power], "le pouvoir d'achat = purchasing power"]
+  - [ménages, me.naʒ, ménage, [households]]
+  - [ralentit, ʁa.lɑ̃.ti, ralentir, [is slowing]]
+  - [taux, to, "", [rates]]
+  - ["d'intérêt", dɛ̃.te.ʁɛ, de + intérêt, [of interest]]
+  - [endettés, ɑ̃.de.te, s'endetter, [gone into debt]]
+  - [pèse, pɛz, peser, [weighs]]
+  - [joindre, ʒwɛ̃dʁ, "", [to join], "joindre les deux bouts = to make ends meet"]
+  - [bouts, bu, bout, [ends]]
+  - [dix, dis, "", [tenth, ten]]
+  - [fauchée, fo.ʃe, fauché, [broke]]
+  - ["j'épargne", ʒe.paʁɲ, je + épargner, [I save]]
+  - [investi, ɛ̃.vɛs.ti, investir, [invested]]
+  - ["l'immobilier", li.mɔ.bi.lje, le + immobilier, [property, real estate]]
+  - [chuté, ʃy.te, chuter, [fallen]]
+  - [placement, plas.mɑ̃, "", [investment]]
+  - [subi, sy.bi, subir, [suffered]]
+  - [importante, ɛ̃.pɔʁ.tɑ̃t, important, [significant]]
+  - [restent, ʁɛst, rester, [stay]]
+  - [emprunte, ɑ̃.pʁœ̃t, emprunter, [borrow]]
+  - [rembourses, ʁɑ̃.buʁs, rembourser, [pay back]]
+  - [lors, lɔʁ, "", [then], "dès lors que = once"]
+  - [impôts, ɛ̃.po, impôt, [taxes]]
+  - [comprend, kɔ̃.pʁɑ̃, comprendre, [includes]]
+  - [taxes, taks, taxe, [taxes]]
+  - [revenu, ʁə.və.ny, "", [income]]
+  - [augmente, oɡ.mɑ̃t, augmenter, [goes up]]
+  - ["l'an", lɑ̃, le + an, [the year], "l'an prochain = next year"]

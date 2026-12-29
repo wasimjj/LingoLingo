@@ -1,0 +1,182 @@
+# Level 66 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 66
+cefr: C1.2
+stage: 7
+title: Negotiation and diplomacy
+description: Bargain, set conditions and calm tensions in the careful language of diplomacy.
+goals:
+  - Make concessions and ask for something in return
+  - Set formal conditions with sous réserve de and le cas échéant
+  - Talk about diplomacy, summits and treaties
+units:
+  - title: At the table
+    description: Give and take in a negotiation.
+    tip: 'En contrepartie = in return. Faire une concession = to give ground.'
+    goals: [Offer a concession, Ask for something in return]
+    grammar:
+      id: fr.g.give-and-take
+      title: "Give and take"
+      summary: Nous ferons une concession, en contrepartie de quoi vous baisserez vos prix.
+      body: |
+        - **faire une concession** — to make a concession
+        - **en contrepartie** (de) — in return (for)
+        - **en échange de** — in exchange for
+        - **la marge de manœuvre** — the room for manoeuvre
+        - **être dans l'impasse** — to be deadlocked · **débloquer** — to unblock
+    lessons:
+      - title: A concession
+        vocab:
+          - [la négociation, noun, la.ne.ɡɔ.sja.sjɔ̃, la-né-go-cia-tion, "🤝", [the negotiation], la nay-go-syah-SYOHN, {g: f}]
+          - [la concession, noun, la.kɔ̃.se.sjɔ̃, la-con-ce-ssion, "🎁", [the concession], la kohn-say-SYOHN, {g: f}]
+          - [la contrepartie, noun, la.kɔ̃.tʁə.paʁ.ti, la-con-tre-par-tie, "⚖️", [the return, the counterpart], la kohn-truh-par-TEE, {g: f, note: "en contrepartie = in return"}]
+        sentences:
+          - ["La négociation a duré toute la nuit.", "The negotiation lasted all night.", []]
+          - ["Nous sommes prêts à faire une concession.", "We are ready to make a concession.", []]
+          - ["Qu'est-ce que vous offrez en contrepartie ?", "What are you offering in return?", []]
+      - title: Deadlock
+        vocab:
+          - [la marge de manœuvre, noun, la.maʁʒ.də.ma.nœvʁ, la-marge-de-ma-nœuvre, "↔️", [the room for manoeuvre], la MARZH duh ma-NUHVR, {g: f}]
+          - [l'impasse, noun, lɛ̃.pas, l'im-passe, "🚧", [the deadlock, the dead end], lan-PASS, {g: f}]
+          - [débloquer, verb, de.blɔ.ke, dé-blo-quer, "🔓", [to unblock], day-blo-KAY]
+        sentences:
+          - ["Notre marge de manœuvre est faible.", "Our room for manoeuvre is small.", []]
+          - ["Les discussions sont dans l'impasse.", "The talks are deadlocked.", []]
+          - ["Il faut débloquer la situation.", "The situation must be unblocked.", []]
+    third: "Listen: who gives ground?"
+  - title: Conditions
+    description: Formal conditions and red lines.
+    tip: 'Sous réserve de = subject to. Le cas échéant = if need be, where applicable.'
+    goals: [Set formal conditions, Say what is not negotiable]
+    grammar:
+      id: fr.g.formal-conditions
+      title: "Formal conditions"
+      summary: Sous réserve de votre accord, nous signerons demain. Le cas échéant, nous reviendrons.
+      body: |
+        - **sous réserve de** + noun — subject to: *sous réserve de l'accord du directeur*
+        - **le cas échéant** — if need be, where applicable
+        - **la ligne rouge** — the red line
+        - **ferme** — firm · **souple** — flexible
+        - **l'ultimatum** (m) — the ultimatum
+    lessons:
+      - title: Subject to
+        vocab:
+          - [sous réserve de, preposition, su.ʁe.zɛʁv.də, sous-ré-serve-de, "📋", [subject to], soo ray-ZAIRV duh, {ex: sous réserve de}]
+          - [le cas échéant, adverb, lə.ka.e.ʃe.ɑ̃, le-cas-é-ché-ant, "🔀", [if need be, where applicable], luh KAH ay-shay-AHN]
+          - [l'accord, noun, la.kɔʁ, l'a-ccord, "✍️", [the agreement, the consent], la-KOR, {g: m}]
+        sentences:
+          - ["Nous signerons sous réserve de votre accord.", "We will sign subject to your agreement.", []]
+          - ["Le cas échéant, nous reviendrons à la table.", "If need be, we will return to the table.", []]
+          - ["Un accord a enfin été trouvé.", "An agreement has finally been reached.", []]
+      - title: Red lines
+        vocab:
+          - [la ligne rouge, noun, la.liɲ.ʁuʒ, la-li-gne-rouge, "🟥", [the red line], la LEEN-yuh ROOZH, {g: f}]
+          - [souple, adjective, supl, sou-ple, "🧘", [flexible], SOOPL]
+          - [l'ultimatum, noun, lyl.ti.ma.tɔm, l'ul-ti-ma-tum, "⏰", [the ultimatum], lewl-tee-ma-TOM, {g: m}]
+        sentences:
+          - ["C'est notre ligne rouge.", "That is our red line.", []]
+          - ["Il faut rester souple.", "You have to stay flexible.", []]
+          - ["Ils ont lancé un ultimatum.", "They issued an ultimatum.", []]
+    third: Set your conditions
+  - title: Diplomacy
+    description: Embassies, summits and treaties.
+    tip: 'Le sommet = the summit. Ratifier un traité = to ratify a treaty.'
+    goals: [Talk about diplomats and embassies, Talk about summits and treaties]
+    grammar:
+      id: fr.g.diplomacy
+      title: "Diplomacy"
+      summary: Le sommet réunit vingt chefs d'État. Le traité doit être ratifié.
+      body: |
+        - **la diplomatie** — diplomacy · **le / la diplomate** — the diplomat
+        - **l'ambassade** (f) — the embassy · **l'ambassadeur / l'ambassadrice**
+        - **le sommet** — the summit · **le chef d'État** — the head of state
+        - **le traité** — the treaty · **ratifier** — to ratify
+    lessons:
+      - title: The embassy
+        vocab:
+          - [la diplomatie, noun, la.di.plɔ.ma.si, la-di-plo-ma-tie, "🕊️", [diplomacy], la dee-plo-ma-SEE, {g: f}]
+          - [le diplomate, noun, lə.di.plɔ.mat, le-di-plo-mate, "🎩", [the diplomat], luh dee-plo-MAT, {g: m}]
+          - [l'ambassade, noun, lɑ̃.ba.sad, l'am-ba-ssade, "🏛️", [the embassy], lahn-ba-SAD, {g: f}]
+        sentences:
+          - ["La diplomatie demande de la patience.", "Diplomacy takes patience.", []]
+          - ["Ce diplomate parle six langues.", "This diplomat speaks six languages.", []]
+          - ["Adressez-vous à l'ambassade.", "Contact the embassy.", []]
+      - title: The summit
+        vocab:
+          - [le sommet, noun, lə.sɔ.mɛ, le-so-mmet, "🏔️", [the summit], luh so-MEH, {g: m}]
+          - [le traité, noun, lə.tʁɛ.te, le-trai-té, "📜", [the treaty], luh treh-TAY, {g: m}]
+          - [ratifier, verb, ʁa.ti.fje, ra-ti-fier, "✅", [to ratify], ra-tee-FYAY, {ex: ratifié}]
+        sentences:
+          - ["Le sommet réunit vingt chefs d'État.", "The summit brings together twenty heads of state.", []]
+          - ["Ce traité a changé l'Europe.", "This treaty changed Europe.", []]
+          - ["Le traité doit être ratifié par le Parlement.", "The treaty must be ratified by Parliament.", []]
+    third: Review
+  - title: Calming tensions
+    description: Mediation and disputes.
+    tip: 'Apaiser les tensions = to ease tensions. Un différend = a dispute (not « différent »!).'
+    goals: [Talk about disputes and mediation, Speak in a calming, careful way]
+    grammar:
+      id: fr.g.mediation
+      title: "Mediation"
+      summary: Le médiateur tente d'apaiser les tensions. Le différend porte sur la frontière.
+      body: |
+        - **le différend** — the dispute · *porter sur* — to concern
+        - **la médiation** — mediation · **le médiateur** — the mediator
+        - **apaiser** — to calm, to ease
+        - **le statu quo** — the status quo
+        - **le porte-parole** — the spokesperson
+    lessons:
+      - title: The dispute
+        vocab:
+          - [le différend, noun, lə.di.fe.ʁɑ̃, le-di-ffé-rend, "⚔️", [the dispute, the disagreement], luh dee-fay-RAHN, {g: m}]
+          - [la médiation, noun, la.me.dja.sjɔ̃, la-mé-dia-tion, "🧑‍⚖️", [mediation], la may-dya-SYOHN, {g: f}]
+          - [apaiser, verb, a.pe.ze, a-pai-ser, "🫗", [to calm, to ease], a-pay-ZAY]
+        sentences:
+          - ["Le différend porte sur la frontière.", "The dispute concerns the border.", []]
+          - ["La Suisse propose sa médiation.", "Switzerland is offering to mediate.", []]
+          - ["Il faut apaiser les tensions.", "Tensions must be eased.", []]
+      - title: The spokesperson
+        vocab:
+          - [la tension, noun, la.tɑ̃.sjɔ̃, la-ten-sion, "🌡️", [the tension], la tahn-SYOHN, {g: f}]
+          - [le statu quo, noun, lə.sta.ty.kwo, le-sta-tu-quo, "⏸️", [the status quo], luh sta-tew KWO, {g: m}]
+          - [le porte-parole, noun, lə.pɔʁt.pa.ʁɔl, le-porte-pa-role, "🎙️", [the spokesperson], luh port-pa-ROL, {g: m}]
+        sentences:
+          - ["La tension monte entre les deux pays.", "Tension is rising between the two countries.", []]
+          - ["Personne ne veut garder le statu quo.", "Nobody wants to keep the status quo.", []]
+          - ["Le porte-parole n'a fait aucun commentaire.", "The spokesperson made no comment.", []]
+    third: Find a way out
+glossary:
+  - [nuit, nɥi, "", [night]]
+  - [prêts, pʁɛ, prêt, [ready]]
+  - [offrez, ɔ.fʁe, offrir, [offer]]
+  - [contrepartie, kɔ̃.tʁə.paʁ.ti, "", [return], "en contrepartie = in return"]
+  - [faible, fɛbl, "", [small, weak]]
+  - [discussions, dis.ky.sjɔ̃, discussion, [talks, discussions]]
+  - [situation, si.tɥa.sjɔ̃, "", [situation]]
+  - [signerons, si.ɲə.ʁɔ̃, signer, [will sign]]
+  - [réserve, ʁe.zɛʁv, "", [reserve], "sous réserve de = subject to"]
+  - [reviendrons, ʁə.vjɛ̃.dʁɔ̃, revenir, [will return]]
+  - [table, tabl, "", [table]]
+  - [souples, supl, souple, [flexible]]
+  - [lancé, lɑ̃.se, lancer, [issued, launched]]
+  - [ultimatum, yl.ti.ma.tɔm, "", [ultimatum]]
+  - [patience, pa.sjɑ̃s, "", [patience]]
+  - [six, sis, "", [six]]
+  - [adressez-vous, a.dʁɛ.se.vu, s'adresser, [contact, go to]]
+  - [vingt, vɛ̃, "", [twenty]]
+  - [chefs, ʃɛf, chef, [heads], "chef d'État = head of state"]
+  - ["d'État", de.ta, de + État, [of state]]
+  - ["l'Europe", lø.ʁɔp, la + Europe, [Europe]]
+  - [ratifié, ʁa.ti.fje, ratifier, [ratified]]
+  - [Parlement, paʁ.lə.mɑ̃, "", [Parliament]]
+  - [frontière, fʁɔ̃.tjɛʁ, "", [border]]
+  - [Suisse, sɥis, "", [Switzerland]]
+  - [tensions, tɑ̃.sjɔ̃, tension, [tensions]]
+  - [pays, pe.i, "", [countries]]
+  - [garder, ɡaʁ.de, "", [to keep]]
+  - [statu, sta.ty, "", [status], "le statu quo = the status quo"]
+  - [quo, kwo, "", [quo], "le statu quo = the status quo"]
+  - [aucun, o.kœ̃, "", ["no", not any]]
+  - [commentaire, kɔ.mɑ̃.tɛʁ, "", [comment]]
+  - [rester, ʁɛs.te, "", [to stay]]
+  - [manœuvre, ma.nœvʁ, "", [manoeuvre], "la marge de manœuvre = room for manoeuvre"]
+  - [échéant, e.ʃe.ɑ̃, échoir, [applicable], "le cas échéant = if need be"]

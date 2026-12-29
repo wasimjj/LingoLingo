@@ -1,0 +1,140 @@
+# English overlay for level 44. Drafted by AI: not yet reviewed.
+fr.l44:
+  title: "Fears and precautions"
+  description: "Talk about what you fear, take precautions and warn people about traps."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you do for fear that something happens, with de peur que + ne"}
+    - {id: g2, review: draft_ai, text: "Use à moins que, avant que and sans que correctly"}
+    - {id: g3, review: draft_ai, text: "Warn someone about a scam and reassure them"}
+fr.l44.u1:
+  title: "For fear that…"
+  description: "De peur que / de crainte que + subjunctive, often with a \"ne\" that is not negative."
+  tip: "De peur qu'il ne pleuve = for fear that it might rain. This \"ne\" is formal and NOT negative."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you do for fear of something"}
+    - {id: g2, review: draft_ai, text: "Recognise the \"ne\" that is not negative"}
+fr.l44.u1.k1: {title: "For fear that it rains"}
+fr.l44.u1.k2: {title: "I'm afraid it's too late"}
+fr.l44.u1.k3: {title: "Listen: what are they afraid of?"}
+fr.l44.u1.k4: {title: "Checkpoint"}
+fr.l44.u2:
+  title: "Unless…"
+  description: "Conjunctions that always take the subjunctive."
+  tip: "À moins que (ne) = unless. Avant que (ne) = before. Sans que = without. All + subjunctive."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say unless and before with a clause"}
+    - {id: g2, review: draft_ai, text: "Say something happens without someone knowing"}
+fr.l44.u2.k1: {title: "Unless it snows"}
+fr.l44.u2.k2: {title: "Without anyone knowing"}
+fr.l44.u2.k3: {title: "Before it's too late"}
+fr.l44.u2.k4: {title: "Checkpoint"}
+fr.l44.u3:
+  title: "Watch out!"
+  description: "Warning someone about traps and scams."
+  tip: "Méfie-toi = be careful, don't trust it. Se faire avoir = to be had, to be fooled."
+  goals:
+    - {id: g1, review: draft_ai, text: "Warn someone about a trap"}
+    - {id: g2, review: draft_ai, text: "Say you were fooled"}
+fr.l44.u3.k1: {title: "It's a scam"}
+fr.l44.u3.k2: {title: "I was fooled"}
+fr.l44.u3.k3: {title: "Review"}
+fr.l44.u3.k4: {title: "Checkpoint"}
+fr.l44.u4:
+  title: "Safe online"
+  description: "Protecting your accounts and reassuring others."
+  tip: "Pirater = to hack. Rassurer = to reassure. Rassure-toi = don't worry."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about online risks"}
+    - {id: g2, review: draft_ai, text: "Reassure someone"}
+fr.l44.u4.k1: {title: "My account was hacked"}
+fr.l44.u4.k2: {title: "Don't worry"}
+fr.l44.u4.k3: {title: "Reassure a friend"}
+fr.l44.u4.k4: {title: "Checkpoint"}
+
+fr.s.je-pars-tot-de-peur-que-le-train-ne-soit-bonde: {tr: "I'm leaving early for fear that the train will be packed.", alt: ["I'm leaving early in case the train is packed."]}
+fr.s.il-parle-bas-de-crainte-qu-on-ne-l-entende: {tr: "He speaks quietly for fear that someone might hear him."}
+fr.s.le-metro-etait-bonde-ce-matin: {tr: "The metro was packed this morning.", alt: ["The underground was crammed this morning."]}
+fr.s.je-crains-qu-il-ne-soit-trop-tard: {tr: "I'm afraid it's too late."}
+fr.s.il-se-tait-de-peur-de-dire-une-betise: {tr: "He keeps quiet for fear of saying something silly."}
+fr.s.ne-fais-pas-de-betise: {tr: "Don't do anything silly!"}
+fr.s.on-part-a-huit-heures-a-moins-que-le-temps-ne-change: {tr: "We leave at eight, unless the weather changes."}
+fr.s.pars-avant-qu-il-ne-soit-trop-tard: {tr: "Leave before it's too late.", alt: ["Go before it's too late."]}
+fr.s.il-a-neige-toute-la-nuit: {tr: "It snowed all night."}
+fr.s.il-est-parti-sans-que-je-le-sache: {tr: "He left without my knowing.", alt: ["He left without me knowing."]}
+fr.s.elle-s-en-va-toujours-discretement: {tr: "She always leaves discreetly."}
+fr.s.je-vais-m-en-aller-avant-que-tu-ne-te-reveilles: {tr: "I'll leave before you wake up."}
+fr.s.mefie-toi-de-ce-genre-d-offre: {tr: "Be wary of that kind of offer."}
+fr.s.c-est-une-arnaque-ne-reponds-pas: {tr: "It's a scam, don't reply."}
+fr.s.je-suis-tombe-dans-le-piege: {tr: "I fell into the trap."}
+fr.s.je-te-mets-en-garde-contre-ce-site: {tr: "I'm warning you about this site."}
+fr.s.je-me-suis-fait-avoir-comme-un-debutant: {tr: "I got fooled like a beginner."}
+fr.s.fais-gaffe-la-route-est-glissante: {tr: "Watch out, the road is slippery."}
+fr.s.mon-compte-a-ete-pirate-hier-soir: {tr: "My account was hacked last night."}
+fr.s.reste-vigilant-avec-tes-messages: {tr: "Stay alert with your messages."}
+fr.s.la-banque-a-detecte-une-fraude: {tr: "The bank detected a fraud."}
+fr.s.rassure-toi-tout-est-sous-controle: {tr: "Don't worry, everything is under control."}
+fr.s.cette-menace-est-prise-tres-au-serieux: {tr: "This threat is taken very seriously."}
+fr.s.il-n-y-a-pas-de-quoi-s-inquieter: {tr: "There's nothing to worry about."}
+fr.g.ne-expletif-fear:
+  title: "De peur que + ne (not negative)"
+  summary: "Je prends un parapluie de peur qu'il ne pleuve."
+  body: |
+    - **de peur que / de crainte que** + subjunctive — for fear that
+    - In careful French a **ne** comes before the verb. It is **not negative** (*ne explétif*).
+    - *Je prends un parapluie **de peur qu'il ne pleuve**.* = …for fear that it might rain.
+    - Same subject → **de peur de** + infinitive: *Il se tait **de peur de** dire une bêtise.*
+    - **craindre que** (+ ne) + subjunctive: *Je crains qu'il ne soit trop tard.*
+fr.v.de-peur-que: {gloss: ["for fear that"]}
+fr.v.de-crainte-que: {gloss: ["for fear that (formal)"]}
+fr.v.bonde: {gloss: ["packed", "crammed"]}
+fr.v.craindre: {gloss: ["to fear", "to be afraid of"]}
+fr.v.se-taire: {gloss: ["to keep quiet"]}
+fr.v.la-betise: {gloss: ["the silly thing", "the stupid mistake"]}
+fr.g.unless-before-without:
+  title: "À moins que, avant que, sans que"
+  summary: "On part à huit heures, à moins qu'il ne neige. Pars avant qu'il ne soit trop tard."
+  body: |
+    | + subjunctive | Same subject → infinitive |
+    |---|---|
+    | **à moins que** (ne) — unless | **à moins de** |
+    | **avant que** (ne) — before | **avant de** |
+    | **sans que** — without | **sans** |
+
+    *Il est parti **sans que** je le **sache**.* (no *ne* after *sans que*)
+fr.v.a-moins-que: {gloss: ["unless"]}
+fr.v.avant-que: {gloss: ["before"]}
+fr.v.neiger: {gloss: ["to snow"]}
+fr.v.sans-que: {gloss: ["without"]}
+fr.v.s-en-aller: {gloss: ["to leave", "to go away"]}
+fr.v.discretement: {gloss: ["discreetly", "quietly"]}
+fr.g.warnings:
+  title: "Warnings"
+  summary: "Méfie-toi de ce genre d'offre. Je me suis fait avoir."
+  body: |
+    - **Méfie-toi de** … — Be wary of…
+    - **Je te mets en garde contre** … — I'm warning you about…
+    - **C'est un piège.** — It's a trap.
+    - **C'est une arnaque.** — It's a scam.
+    - **Je me suis fait avoir.** — I got fooled / I was had.
+    - **Fais gaffe !** (familiar) — Watch out!
+fr.v.se-mefier-de: {gloss: ["to be wary of", "to distrust"]}
+fr.v.l-arnaque: {gloss: ["the scam", "the rip-off"]}
+fr.v.le-piege: {gloss: ["the trap"]}
+fr.v.mettre-en-garde: {gloss: ["to warn"]}
+fr.v.se-faire-avoir: {gloss: ["to be fooled", "to be had"]}
+fr.v.faire-gaffe: {gloss: ["to watch out (familiar)"]}
+fr.g.reassuring:
+  title: "Risks and reassurance"
+  summary: "Mon compte a été piraté. Rassure-toi, tout est sous contrôle."
+  body: |
+    - **Mon compte a été piraté.** — My account has been hacked.
+    - **Reste vigilant(e).** — Stay alert.
+    - **Rassure-toi / Rassurez-vous**, … — Don't worry, …
+    - **Il n'y a pas de quoi s'inquiéter.** — There's nothing to worry about.
+    - **Tout est sous contrôle.** — Everything is under control.
+fr.v.pirater: {gloss: ["to hack"]}
+fr.v.vigilant: {gloss: ["alert", "watchful"]}
+fr.v.la-fraude: {gloss: ["the fraud"]}
+fr.v.rassurer: {gloss: ["to reassure"]}
+fr.v.la-menace: {gloss: ["the threat"]}
+fr.v.sous-controle: {gloss: ["under control"]}

@@ -1,0 +1,149 @@
+# English overlay for level 61. Drafted by AI: not yet reviewed.
+fr.l61:
+  title: "Idioms"
+  description: "Understand and use the colourful idioms French people say every day."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand common idioms with body parts and animals"}
+    - {id: g2, review: draft_ai, text: "Use food and weather idioms in conversation"}
+    - {id: g3, review: draft_ai, text: "Tell literal and figurative meaning apart"}
+fr.l61.u1:
+  title: "Body language"
+  description: "Idioms with parts of the body."
+  tip: "Au sens propre = literally. Au sens figuré = figuratively. Idioms only work au sens figuré!"
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand body idioms"}
+    - {id: g2, review: draft_ai, text: "Use one in the right situation"}
+fr.l61.u1.k1: {title: "An arm and a leg"}
+fr.l61.u1.k2: {title: "Heart on her sleeve"}
+fr.l61.u1.k3: {title: "Listen: what do they really mean?"}
+fr.l61.u1.k4: {title: "Checkpoint"}
+fr.l61.u2:
+  title: "Animal idioms"
+  description: "Rabbits, cats, wolves and hens."
+  tip: "Poser un lapin à quelqu'un = to stand someone up (literally: to put down a rabbit)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand animal idioms"}
+    - {id: g2, review: draft_ai, text: "Use one to tell a story"}
+fr.l61.u2.k1: {title: "Stood up"}
+fr.l61.u2.k2: {title: "Starving"}
+fr.l61.u2.k3: {title: "Tell a story with an idiom"}
+fr.l61.u2.k4: {title: "Checkpoint"}
+fr.l61.u3:
+  title: "Food for thought"
+  description: "Idioms with food."
+  tip: "Raconter des salades = to tell lies (literally: to tell salads). Avoir la pêche = to be full of energy."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand food idioms"}
+    - {id: g2, review: draft_ai, text: "React with one in conversation"}
+fr.l61.u3.k1: {title: "Telling lies"}
+fr.l61.u3.k2: {title: "A mountain out of a molehill"}
+fr.l61.u3.k3: {title: "Review"}
+fr.l61.u3.k4: {title: "Checkpoint"}
+fr.l61.u4:
+  title: "Moods and weather"
+  description: "Idioms about how you feel, and the weather."
+  tip: "Avoir le cafard = to feel down. Avoir la flemme = to not be bothered (familiar)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Describe your mood with an idiom"}
+    - {id: g2, review: draft_ai, text: "Talk about the weather the French way"}
+fr.l61.u4.k1: {title: "Pouring rain"}
+fr.l61.u4.k2: {title: "A lie-in"}
+fr.l61.u4.k3: {title: "Use idioms in a chat"}
+fr.l61.u4.k4: {title: "Checkpoint"}
+
+fr.s.ce-sac-coute-les-yeux-de-la-tete: {tr: "This bag costs an arm and a leg."}
+fr.s.j-ai-mis-les-pieds-dans-le-plat-devant-tout-le-monde: {tr: "I put my foot in it in front of everyone."}
+fr.s.tu-te-mets-le-doigt-dans-l-oeil: {tr: "You're completely wrong.", alt: ["You've got it all wrong."]}
+fr.s.ma-voisine-a-le-coeur-sur-la-main: {tr: "My neighbour is very generous."}
+fr.s.elle-n-a-pas-sa-langue-dans-sa-poche: {tr: "She speaks her mind.", alt: ["She doesn't mince her words."]}
+fr.s.mon-fils-a-toujours-la-tete-dans-les-nuages: {tr: "My son always has his head in the clouds."}
+fr.s.il-m-a-pose-un-lapin-hier-soir: {tr: "He stood me up last night."}
+fr.s.je-donne-ma-langue-au-chat-c-est-quoi-la-reponse: {tr: "I give up, what's the answer?"}
+fr.s.desole-j-ai-d-autres-chats-a-fouetter: {tr: "Sorry, I have bigger fish to fry."}
+fr.s.apres-le-match-j-ai-une-faim-de-loup: {tr: "After the match, I'm starving."}
+fr.s.cette-chanson-j-en-ai-la-chair-de-poule: {tr: "That song gives me goosebumps."}
+fr.s.il-rangera-sa-chambre-quand-les-poules-auront-des-dents: {tr: "He'll tidy his room when pigs fly."}
+fr.s.arrete-de-raconter-des-salades: {tr: "Stop telling lies!"}
+fr.s.ce-ne-sont-pas-mes-oignons-je-ne-m-en-mele-pas: {tr: "It's none of my business, I'm staying out of it."}
+fr.s.ce-matin-j-ai-la-peche: {tr: "This morning, I'm full of energy!"}
+fr.s.n-en-fais-pas-tout-un-fromage: {tr: "Don't make such a big deal of it!", alt: ["Don't make a mountain out of a molehill!"]}
+fr.s.il-met-toujours-son-grain-de-sel: {tr: "He always sticks his oar in."}
+fr.s.on-a-du-pain-sur-la-planche-cette-semaine: {tr: "We have a lot on our plate this week."}
+fr.s.prends-un-parapluie-il-pleut-des-cordes: {tr: "Take an umbrella, it's pouring."}
+fr.s.le-dimanche-soir-j-ai-le-cafard: {tr: "On Sunday evenings, I feel down."}
+fr.s.j-ai-la-flemme-de-faire-la-vaisselle: {tr: "I can't be bothered to do the dishes."}
+fr.s.il-me-casse-les-pieds-avec-ses-questions: {tr: "He gets on my nerves with his questions."}
+fr.s.ne-prends-pas-la-mouche-je-plaisantais: {tr: "Don't take offence, I was joking."}
+fr.s.dimanche-je-vais-faire-la-grasse-matinee: {tr: "On Sunday, I'm going to have a lie-in."}
+fr.g.body-idioms:
+  title: "Body idioms"
+  summary: "Ça coûte les yeux de la tête. Elle a le cœur sur la main."
+  body: |
+    | Idiom | Literally | Meaning |
+    |---|---|---|
+    | **coûter les yeux de la tête** | cost the eyes from the head | cost an arm and a leg |
+    | **mettre les pieds dans le plat** | put your feet in the dish | put your foot in it |
+    | **se mettre le doigt dans l'œil** | put a finger in your eye | be completely wrong |
+    | **avoir le cœur sur la main** | have your heart on your hand | be very generous |
+    | **ne pas avoir sa langue dans sa poche** | not keep your tongue in your pocket | speak your mind |
+    | **avoir la tête dans les nuages** | have your head in the clouds | be a daydreamer |
+fr.v.couter-les-yeux-de-la-tete: {gloss: ["to cost an arm and a leg"]}
+fr.v.mettre-les-pieds-dans-le-plat: {gloss: ["to put your foot in it"]}
+fr.v.se-mettre-le-doigt-dans-l-oeil: {gloss: ["to be completely wrong"]}
+fr.v.avoir-le-coeur-sur-la-main: {gloss: ["to be very generous"]}
+fr.v.avoir-sa-langue-dans-sa-poche: {gloss: ["to hold your tongue (n'avoir pas sa langue dans sa poche = to speak your mind)"]}
+fr.v.avoir-la-tete-dans-les-nuages: {gloss: ["to have your head in the clouds"]}
+fr.g.animal-idioms:
+  title: "Animal idioms"
+  summary: "Il m'a posé un lapin. J'ai une faim de loup."
+  body: |
+    | Idiom | Literally | Meaning |
+    |---|---|---|
+    | **poser un lapin** | put down a rabbit | stand someone up |
+    | **donner sa langue au chat** | give your tongue to the cat | give up guessing |
+    | **avoir d'autres chats à fouetter** | have other cats to whip | have bigger fish to fry |
+    | **avoir une faim de loup** | have a wolf's hunger | be starving |
+    | **avoir la chair de poule** | have hen's flesh | have goosebumps |
+    | **quand les poules auront des dents** | when hens have teeth | when pigs fly |
+fr.v.poser-un-lapin: {gloss: ["to stand someone up"]}
+fr.v.donner-sa-langue-au-chat: {gloss: ["to give up (guessing)"]}
+fr.v.avoir-d-autres-chats-a-fouetter: {gloss: ["to have bigger fish to fry"]}
+fr.v.avoir-une-faim-de-loup: {gloss: ["to be starving"]}
+fr.v.avoir-la-chair-de-poule: {gloss: ["to have goosebumps"]}
+fr.v.quand-les-poules-auront-des-dents: {gloss: ["when pigs fly", "never"]}
+fr.g.food-idioms:
+  title: "Food idioms"
+  summary: "Arrête de raconter des salades ! Ce ne sont pas mes oignons."
+  body: |
+    | Idiom | Literally | Meaning |
+    |---|---|---|
+    | **raconter des salades** | tell salads | tell lies |
+    | **ce ne sont pas mes oignons** | they're not my onions | it's none of my business |
+    | **avoir la pêche** | have the peach | be full of beans |
+    | **en faire tout un fromage** | make a whole cheese of it | make a mountain out of a molehill |
+    | **mettre son grain de sel** | put in your grain of salt | stick your oar in |
+    | **avoir du pain sur la planche** | have bread on the board | have a lot on your plate |
+fr.v.raconter-des-salades: {gloss: ["to tell lies", "to spin a yarn"]}
+fr.v.ce-ne-sont-pas-mes-oignons: {gloss: ["it's none of my business"]}
+fr.v.avoir-la-peche: {gloss: ["to be full of energy"]}
+fr.v.en-faire-tout-un-fromage: {gloss: ["to make a mountain out of a molehill"]}
+fr.v.mettre-son-grain-de-sel: {gloss: ["to stick your oar in"]}
+fr.v.avoir-du-pain-sur-la-planche: {gloss: ["to have a lot on your plate"]}
+fr.g.mood-idioms:
+  title: "Mood and weather idioms"
+  summary: "Il pleut des cordes. J'ai la flemme de sortir."
+  body: |
+    | Idiom | Literally | Meaning |
+    |---|---|---|
+    | **il pleut des cordes** | it's raining ropes | it's pouring |
+    | **avoir le cafard** | have the cockroach | feel down |
+    | **avoir la flemme (de)** | have the laziness | can't be bothered |
+    | **casser les pieds à qqn** | break someone's feet | get on someone's nerves |
+    | **prendre la mouche** | take the fly | get touchy, take offence |
+    | **faire la grasse matinée** | do the fat morning | have a lie-in |
+fr.v.il-pleut-des-cordes: {gloss: ["it's pouring"]}
+fr.v.avoir-le-cafard: {gloss: ["to feel down"]}
+fr.v.avoir-la-flemme: {gloss: ["to not be bothered (familiar)"]}
+fr.v.casser-les-pieds: {gloss: ["to get on someone's nerves"]}
+fr.v.prendre-la-mouche: {gloss: ["to take offence", "to get touchy"]}
+fr.v.faire-la-grasse-matinee: {gloss: ["to have a lie-in"]}

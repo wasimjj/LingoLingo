@@ -194,7 +194,7 @@ private fun Before(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onMode: (Boo
                 }
             }
         }
-        SoftCard(gap = Spacing.s) {
+        if (!sc.story) SoftCard(gap = Spacing.s) {
             SoftHeading(stringResource(R.string.scenario_goals))
             sc.goalsInOrder().forEachIndexed { i, g -> SoftRow(gap = Spacing.s) {
                 Text("${i + 1}", style = SoftType.label, color = c.accent); Text(g.text ?: g.id, Modifier.weight(1f), style = SoftType.body, color = c.text)
@@ -202,10 +202,10 @@ private fun Before(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onMode: (Boo
         }
         SoftCard(gap = Spacing.s) {
             SoftHeading(stringResource(R.string.scenario_how_to_play))
-            SoftSegments(listOf(stringResource(R.string.scenario_scripted), stringResource(R.string.scenario_ai)), if (ai) 1 else 0, { onMode(it == 1) })
+            if (vm.account.configured && !sc.story) SoftSegments(listOf(stringResource(R.string.scenario_scripted), stringResource(R.string.scenario_ai)), if (ai) 1 else 0, { onMode(it == 1) })
             Muted(stringResource(if (ai) R.string.scenario_ai_body else R.string.scenario_scripted_body))
         }
-        WarmUp(vm, sc)
+        if (!sc.story) WarmUp(vm, sc)
         val words = sc.vocab.mapNotNull { a.vocab[it] }
         if (words.isNotEmpty()) {
             SoftHeading(stringResource(R.string.scenario_useful_words))
@@ -305,9 +305,10 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
                 when (line) {
                     is ScenarioLine.Character -> Said(castOf(line.characterId), names[line.characterId], line.text, if (showTr) line.translation else null, vm) { vm.speakLine(sc.id, line.characterId, line.text) }
                     is ScenarioLine.Learner -> Mine(line.text, when (line.quality) {
+                        // Isolated: French inside an Urdu, Arabic or Persian sentence keeps its own direction, "!" included.
                         MatchQuality.EXACT -> null
-                        MatchQuality.CLOSE -> gradeNoteText(line.note, line.suggestion.orEmpty())
-                        MatchQuality.LOOSE -> stringResource(R.string.scenario_loose, line.suggestion.orEmpty())
+                        MatchQuality.CLOSE -> gradeNoteText(line.note, "\u2068${line.suggestion.orEmpty()}\u2069")
+                        MatchQuality.LOOSE -> stringResource(R.string.scenario_loose, "\u2068${line.suggestion.orEmpty()}\u2069")
                         MatchQuality.NONE -> stringResource(R.string.scenario_none)
                     }, line.quality != MatchQuality.NONE, line.goal?.let(goals::get))
                 }
@@ -322,7 +323,7 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
                     }
                 }
             }
-            if (finished) item { Finished(vm, s.score(), s.toPractise, sc.reviewNote) }
+            if (finished) item { Finished(vm, s.score(), s.toPractise, sc.reviewNote, sc.story) }
         }
         Column(Modifier.imePadding().padding(bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             if (finished) {
@@ -331,11 +332,13 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
                 SoftButton(stringResource(R.string.action_done), onBack, Modifier.fillMaxWidth())
             } else {
                 (hint ?: if (!ai && s.shouldOfferHint) stringResource(R.string.scenario_offer_hint) else null)?.let { GuideNote(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, stringResource(R.string.scenario_hint)) { Buddy(Modifier.size(40.dp), BuddyMood.CURIOUS) } }
-                if (!ai && (sc.cefr.startsWith("Pre") || sc.cefr.startsWith("A1"))) FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    s.suggestions().forEach { sug -> AssistChip(onClick = { input = sug }, label = { Text(sug, style = SoftType.small, color = c.text) }) }
+                if (!ai) FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    if (sc.cefr.startsWith("Pre") || sc.cefr.startsWith("A1")) s.suggestions().forEach { sug -> AssistChip(onClick = { input = sug }, label = { Text(sug, style = SoftType.small, color = c.text) }) }
+                    QuietButton(stringResource(R.string.scenario_hint), { hint = vm.scenarioHint() })
                 }
-                ChatInput(input, { input = it }, stringResource(R.string.scenario_answer_in, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), 300, !vm.aiBusy, send) {
-                    if (!ai) QuietButton(stringResource(R.string.scenario_hint), { hint = vm.scenarioHint() })
+                SpokenAnswer(vm, { input = it.take(300) }, enabled = !vm.aiBusy) { mic, listening ->
+                    ChatInput(input, { input = it }, listening ?: stringResource(R.string.scenario_answer_in, vm.registry[a.target]?.displayName(vm.profile.languages.ui) ?: a.target), a.target, 300,
+                        !vm.aiBusy && listening == null, send, writable = listening == null, mic = mic)
                 }
                 if (ai) QuietButton(stringResource(R.string.scenario_finish), { vm.finishAiScenario(); onBack() }, Modifier.fillMaxWidth())
             }
@@ -356,7 +359,7 @@ private fun Scene(vm: AppViewModel, sc: ScenarioPack, met: Set<String>, finished
                 if (!typing) Text(person.name ?: person.id, style = SoftType.strong, color = c.text)
                 SoftProgress(if (sc.objectives.isEmpty()) 0f else met.size.toFloat() / sc.objectives.size, height = 8.dp, color = c.done)
                 if (!typing) Muted(stringResource(R.string.conversation_goals, met.size, sc.objectives.size))
-                if (!finished) remember(sc) { sc.goalsInOrder() }.firstOrNull { it.id !in met }?.text?.let { Text(stringResource(R.string.conversation_now, it), style = SoftType.label, color = c.accent) }
+                if (!finished && !sc.story) remember(sc) { sc.goalsInOrder() }.firstOrNull { it.id !in met }?.text?.let { Text(stringResource(R.string.conversation_now, it), style = SoftType.label, color = c.accent) }
             }
         }
         if (ai) SoftTag(stringResource(R.string.scenario_ai_tag), Tone.WARM)
@@ -404,7 +407,7 @@ internal fun Trouble(text: String) = Text(text, Modifier.fillMaxWidth().clip(Rou
     .semantics { liveRegion = LiveRegionMode.Polite }, style = SoftType.small, color = LocalSoft.current.danger)
 
 @Composable
-private fun Finished(vm: AppViewModel, score: ScenarioScore, practise: List<String>, note: String?) {
+private fun Finished(vm: AppViewModel, score: ScenarioScore, practise: List<String>, note: String?, story: Boolean) {
     val c = LocalSoft.current
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.card)).background(c.doneSoft).padding(Spacing.l).semantics { liveRegion = LiveRegionMode.Polite },
         verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -419,12 +422,12 @@ private fun Finished(vm: AppViewModel, score: ScenarioScore, practise: List<Stri
                 HearButton(stringResource(R.string.a11y_hear, p), { vm.speak(p) })
             } }
         }
-        // What to do next, from how it went.
-        Text(stringResource(when {
+        // What to do next, from how it went. A story ends on its own last words.
+        if (!story) Text(stringResource(when {
             practise.isNotEmpty() -> R.string.scenario_next_practise
             score.hintsUsed > 0 -> R.string.scenario_next_no_hints
             else -> R.string.scenario_next_well_done
         }), style = SoftType.small, color = c.onDoneSoft)
-        note?.let { Text(it, style = SoftType.small, color = c.onDoneSoft) }
+        note?.let { Text(it, style = if (story) SoftType.body else SoftType.small, color = c.onDoneSoft) }
     }
 }

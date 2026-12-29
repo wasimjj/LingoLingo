@@ -1,0 +1,24 @@
+# Level 55: Technology and ethics. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.ralentir", text: "ralentir", ipa: "ʁa.lɑ̃.tiʁ", review: "draft_ai"}
+- {id: "fr.w.peut-on", text: "peut-on", ipa: "pø.tɔ̃", of: "pouvoir", review: "draft_ai"}
+- {id: "fr.w.gagner", text: "gagner", ipa: "ɡa.ɲe", review: "draft_ai"}
+- {id: "fr.w.menace", text: "menace", ipa: "mə.nas", of: "menacer", review: "draft_ai"}
+- {id: "fr.w.emplois", text: "emplois", ipa: "ɑ̃.plwa", of: "emploi", review: "draft_ai"}
+- {id: "fr.w.a-t-il", text: "a-t-il", ipa: "a.til", of: "avoir", review: "draft_ai"}
+- {id: "fr.w.automatisee", text: "automatisée", ipa: "o.tɔ.ma.ti.ze", of: "automatiser", review: "draft_ai"}
+- {id: "fr.w.qu-un", text: "qu'un", ipa: "kœ̃", of: "que + un", review: "draft_ai"}
+- {id: "fr.w.privee", text: "privée", ipa: "pʁi.ve", of: "privé", review: "draft_ai"}
+- {id: "fr.w.collecte", text: "collecte", ipa: "kɔ.lɛkt", of: "collecter", review: "draft_ai"}
+- {id: "fr.w.d-informations", text: "d'informations", ipa: "dɛ̃.fɔʁ.ma.sjɔ̃", of: "de + informations", review: "draft_ai"}
+- {id: "fr.w.priorite", text: "priorité", ipa: "pʁi.jɔ.ʁi.te", review: "draft_ai"}
+- {id: "fr.w.l-usage", text: "l'usage", ipa: "ly.zaʒ", of: "le + usage", review: "draft_ai"}
+- {id: "fr.w.ecrans", text: "écrans", ipa: "e.kʁɑ̃", of: "écran", review: "draft_ai"}
+- {id: "fr.w.adultes", text: "adultes", ipa: "a.dylt", of: "adulte", review: "draft_ai"}
+- {id: "fr.w.d-ecran", text: "d'écran", ipa: "de.kʁɑ̃", of: "de + écran", review: "draft_ai"}
+- {id: "fr.w.salaries", text: "salariés", ipa: "sa.la.ʁje", of: "salarié", review: "draft_ai"}
+- {id: "fr.w.guider", text: "guider", ipa: "ɡi.de", review: "draft_ai"}
+- {id: "fr.w.eviter", text: "éviter", ipa: "e.vi.te", review: "draft_ai"}
+- {id: "fr.w.biaisees", text: "biaisées", ipa: "bje.ze", of: "biaisé", review: "draft_ai"}
+- {id: "fr.w.choix", text: "choix", ipa: "ʃwa", review: "draft_ai"}
+- {id: "fr.w.debranche", text: "débranche", ipa: "de.bʁɑ̃ʃ", of: "débrancher", review: "draft_ai"}
+- {id: "fr.w.tache", text: "tâche", ipa: "tɑʃ", review: "draft_ai"}

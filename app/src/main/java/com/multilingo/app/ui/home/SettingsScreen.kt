@@ -133,6 +133,10 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 ToggleRow(stringResource(R.string.settings_motion), stringResource(R.string.settings_motion_sub), s.reduceMotion) { v -> vm.updateSettings { it.copy(reduceMotion = v) } }
             }
 
+            if (vm.usageAvailable) Section(stringResource(R.string.usage_title)) {
+                ToggleRow(stringResource(R.string.usage_switch), stringResource(R.string.usage_body), vm.profile.shareUsage == true) { vm.setShareUsage(it) }
+            }
+
             Section(stringResource(R.string.settings_about)) {
                 Muted(stringResource(R.string.settings_about_body))
                 ChunkyButton(stringResource(R.string.settings_reset), { confirmReset = true }, Modifier.fillMaxWidth(), style = ButtonStyle.DANGER)

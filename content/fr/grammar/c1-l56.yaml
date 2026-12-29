@@ -1,0 +1,5 @@
+# Level 56: Politics. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.elections", cefr: "C1.2", examples: ["fr.s.les-electeurs-ont-elu-un-nouveau-maire", "fr.s.l-election-a-lieu-en-juin", "fr.s.il-a-gagne-au-second-tour"]}
+- {id: "fr.g.parties-polls", cefr: "C1.2", examples: ["fr.s.la-candidate-de-gauche-est-en-tete-des-sondages", "fr.s.ce-sondage-n-est-pas-representatif", "fr.s.chaque-candidat-a-deux-minutes"]}
+- {id: "fr.g.quand-bien-meme", cefr: "C1.2", examples: ["fr.s.quand-bien-meme-la-reforme-passerait-la-greve-continuerait", "fr.s.cette-reforme-divise-le-pays", "fr.s.la-manifestation-part-de-la-place-de-la-republique"]}
+- {id: "fr.g.democracy", cefr: "C1.2", examples: ["fr.s.les-deputes-siegent-a-l-assemblee-nationale", "fr.s.le-mandat-du-depute-dure-cinq-ans", "fr.s.l-opposition-a-vote-contre"]}

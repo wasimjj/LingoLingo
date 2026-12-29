@@ -1,0 +1,29 @@
+# Level 52: Cinema and series. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.scene", text: "scène", ipa: "sɛn", review: "draft_ai"}
+- {id: "fr.w.retiens", text: "retiens", ipa: "ʁə.tjɛ̃", of: "retenir", review: "draft_ai"}
+- {id: "fr.w.fin", text: "fin", ipa: "fɛ̃", review: "draft_ai"}
+- {id: "fr.w.filme", text: "filmé", ipa: "fil.me", of: "filmer", review: "draft_ai"}
+- {id: "fr.w.longueurs", text: "longueurs", ipa: "lɔ̃.ɡœʁ", of: "longueur", review: "draft_ai"}
+- {id: "fr.w.original", text: "original", ipa: "ɔ.ʁi.ʒi.nal", review: "draft_ai"}
+- {id: "fr.w.tourne", text: "tourné", ipa: "tuʁ.ne", of: "tourner", review: "draft_ai"}
+- {id: "fr.w.bretagne", text: "Bretagne", ipa: "bʁə.taɲ", review: "draft_ai"}
+- {id: "fr.w.effets", text: "effets", ipa: "e.fɛ", of: "effet", review: "draft_ai"}
+- {id: "fr.w.speciaux", text: "spéciaux", ipa: "spe.sjo", of: "spécial", review: "draft_ai"}
+- {id: "fr.w.impressionnants", text: "impressionnants", ipa: "ɛ̃.pʁɛ.sjɔ.nɑ̃", of: "impressionnant", review: "draft_ai"}
+- {id: "fr.w.annonce-2", text: "annonce", ipa: "a.nɔ̃s", review: "draft_ai"}
+- {id: "fr.w.envie", text: "envie", ipa: "ɑ̃.vi", review: "draft_ai"}
+- {id: "fr.w.acteurs", text: "acteurs", ipa: "ak.tœʁ", of: "acteur", review: "draft_ai"}
+- {id: "fr.w.version", text: "version", ipa: "vɛʁ.sjɔ̃", review: "draft_ai"}
+- {id: "fr.w.originale", text: "originale", ipa: "ɔ.ʁi.ʒi.nal", of: "original", review: "draft_ai"}
+- {id: "fr.w.titre-2", text: "titré", ipa: "ti.tʁe", of: "titrer", review: "draft_ai"}
+- {id: "fr.w.doubles", text: "doublés", ipa: "du.ble", of: "doublé", review: "draft_ai"}
+- {id: "fr.w.sortie", text: "sortie", ipa: "sɔʁ.ti", of: "sortir", review: "draft_ai"}
+- {id: "fr.w.enchaine", text: "enchaîné", ipa: "ɑ̃.ʃɛ.ne", of: "enchaîner", review: "draft_ai"}
+- {id: "fr.w.episodes", text: "épisodes", ipa: "e.pi.zɔd", of: "épisode", review: "draft_ai"}
+- {id: "fr.w.images", text: "images", ipa: "i.maʒ", of: "image", review: "draft_ai"}
+- {id: "fr.w.bluffantes", text: "bluffantes", ipa: "blœ.fɑ̃t", of: "bluffant", review: "draft_ai"}
+- {id: "fr.w.couper", text: "couper", ipa: "ku.pe", review: "draft_ai"}
+- {id: "fr.w.souffle", text: "souffle", ipa: "sufl", review: "draft_ai"}
+- {id: "fr.w.franchement", text: "franchement", ipa: "fʁɑ̃ʃ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.commercial", text: "commercial", ipa: "kɔ.mɛʁ.sjal", review: "draft_ai"}
+- {id: "fr.w.cartonne", text: "cartonne", ipa: "kaʁ.tɔn", of: "cartonner", review: "draft_ai"}

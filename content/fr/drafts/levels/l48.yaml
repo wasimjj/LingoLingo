@@ -1,0 +1,188 @@
+# Level 48 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 48
+cefr: C1.1
+stage: 5
+title: Science and discovery
+description: Talk about research, test a hypothesis and explain results in clear French.
+goals:
+  - Describe how a study was carried out
+  - Make a hypothesis with à supposer que and pour peu que
+  - Explain what results show and how reliable they are
+units:
+  - title: The study
+    description: How research is carried out.
+    tip: 'Une étude montre que… = a study shows that… Le laboratoire = the lab (le labo).'
+    goals: [Describe a study, Say what was measured]
+    grammar:
+      id: fr.g.describing-research
+      title: "Describing research"
+      summary: Une étude menée sur mille personnes montre que…
+      body: |
+        - **une étude menée sur** + number — a study carried out on…
+        - **l'échantillon** (m) — the sample
+        - **mesurer** — to measure · **la mesure** — the measurement
+        - **démontrer que** — to demonstrate that
+        - **en moyenne** — on average
+    lessons:
+      - title: A study shows
+        vocab:
+          - [l'étude, noun, le.tyd, l'é-tude, "📊", [the study], lay-TEWD, {g: f}]
+          - [mener, verb, mə.ne, me-ner, "🧭", [to carry out, to lead], muh-NAY, {ex: menée}]
+          - [l'échantillon, noun, le.ʃɑ̃.ti.jɔ̃, l'é-chan-ti-llon, "🧫", [the sample], lay-shahn-tee-YOHN, {g: m}]
+        sentences:
+          - ["Une étude menée sur mille personnes montre que le sommeil est essentiel.", "A study carried out on a thousand people shows that sleep is essential.", []]
+          - ["L'échantillon est trop petit.", "The sample is too small.", []]
+          - ["Qui a mené cette étude ?", "Who carried out this study?", []]
+      - title: On average
+        vocab:
+          - [mesurer, verb, mə.zy.ʁe, me-su-rer, "📏", [to measure], muh-zew-RAY, {ex: mesuré}]
+          - [en moyenne, adverb, ɑ̃.mwa.jɛn, en-mo-yenne, "⚖️", [on average], ahn mwa-YEN]
+          - [le laboratoire, noun, lə.la.bɔ.ʁa.twaʁ, le-la-bo-ra-toire, "🔬", [the laboratory], luh la-bo-ra-TWAR, {g: m}]
+        sentences:
+          - ["On a mesuré la température chaque heure.", "We measured the temperature every hour.", []]
+          - ["En moyenne, on dort sept heures par nuit.", "On average, people sleep seven hours a night.", []]
+          - ["Elle travaille dans un laboratoire à Lyon.", "She works in a laboratory in Lyon.", []]
+    third: "Listen: what did the study find?"
+  - title: Supposing that…
+    description: Making a hypothesis with the subjunctive.
+    tip: 'À supposer que + subjunctive = supposing that. Pour peu que + subjunctive = if only, as long as.'
+    goals: [Make a hypothesis, Say what small condition is enough]
+    grammar:
+      id: fr.g.hypothesis-subjunctive
+      title: "À supposer que, pour peu que"
+      summary: À supposer que la théorie soit juste, tout s'explique.
+      body: |
+        | + subjunctive | Meaning |
+        |---|---|
+        | **à supposer que** | supposing that |
+        | **en admettant que** | assuming that |
+        | **pour peu que** | if only, as long as (a little is enough) |
+
+        *Pour peu qu'on **fasse** attention, ça marche.* = As long as you're a bit careful, it works.
+    lessons:
+      - title: Supposing the theory is right
+        vocab:
+          - [à supposer que, conjunction, a.sy.po.ze.kə, à-su-ppo-ser-que, "🤔", [supposing that], a sew-po-ZAY kuh]
+          - [la théorie, noun, la.te.ɔ.ʁi, la-thé-o-rie, "📐", [the theory], la tay-o-REE, {g: f}]
+          - [en admettant que, conjunction, ɑ̃.nad.mɛ.tɑ̃.kə, en-nad-me-ttant-que, "🙆", [assuming that], ahn-nad-meh-TAHN kuh, {ex: admettant}]
+        sentences:
+          - ["À supposer que la théorie soit juste, tout s'explique.", "Supposing the theory is right, everything makes sense.", []]
+          - ["En admettant que tu aies raison, que fait-on ?", "Assuming you're right, what do we do?", []]
+          - ["Cette théorie reste à prouver.", "This theory has yet to be proved.", []]
+      - title: As long as
+        vocab:
+          - [pour peu que, conjunction, puʁ.pø.kə, pour-peu-que, "🤏", [as long as, if only], poor PUH kuh]
+          - [fiable, adjective, fjabl, fiable, "✔️", [reliable], FYABL]
+          - [la marge d'erreur, noun, la.maʁʒ.dɛ.ʁœʁ, la-marge-d'e-rreur, "↔️", [the margin of error], la MARZH deh-RUHR, {g: f}]
+        sentences:
+          - ["Pour peu que le temps le permette, on observera l'éclipse.", "As long as the weather allows, we'll watch the eclipse.", []]
+          - ["Cette source est-elle fiable ?", "Is this source reliable?", []]
+          - ["La marge d'erreur est de deux pour cent.", "The margin of error is two percent.", []]
+    third: Make a hypothesis
+  - title: It turns out that…
+    description: Presenting results.
+    tip: 'Il s''avère que = it turns out that. Confirmer / infirmer = to confirm / to disprove.'
+    goals: [Say what turned out to be true, Say whether results confirm a theory]
+    grammar:
+      id: fr.g.presenting-results
+      title: "Presenting results"
+      summary: Il s'avère que l'hypothèse était fausse. Les résultats confirment la théorie.
+      body: |
+        - **il s'avère que** + indicative — it turns out that
+        - **s'avérer** + adjective — to prove (to be): *La méthode s'est avérée efficace.*
+        - **confirmer** ≠ **infirmer** — to confirm ≠ to disprove
+        - **significatif** — significant · **la corrélation** — the correlation
+    lessons:
+      - title: It turns out
+        vocab:
+          - [il s'avère que, expression, il.sa.vɛʁ.kə, il-s'a-vère-que, "🔎", [it turns out that], eel sa-VAIR kuh, {ex: s'avère}]
+          - [s'avérer, verb, sa.ve.ʁe, s'a-vé-rer, "✅", [to prove (to be), to turn out], sa-vay-RAY, {ex: avérée}]
+          - [efficace, adjective, e.fi.kas, e-ffi-cace, "⚙️", [effective, efficient], ay-fee-KAS]
+        sentences:
+          - ["Il s'avère que l'hypothèse était fausse.", "It turns out the hypothesis was wrong.", []]
+          - ["La méthode s'est avérée efficace.", "The method proved effective.", []]
+          - ["Ce traitement est très efficace.", "This treatment is very effective.", []]
+      - title: Confirmed or disproved
+        vocab:
+          - [infirmer, verb, ɛ̃.fiʁ.me, in-fir-mer, "❎", [to disprove, to invalidate], an-feer-MAY, {ex: infirment}]
+          - [significatif, adjective, si.ɲi.fi.ka.tif, si-gni-fi-ca-tif, "📈", [significant], see-nyee-fee-ka-TEEF, {fem: significative, fem_ipa: si.ɲi.fi.ka.tiv}]
+          - [la corrélation, noun, la.kɔ.ʁe.la.sjɔ̃, la-co-rré-la-tion, "🔗", [the correlation], la ko-ray-la-SYOHN, {g: f}]
+        sentences:
+          - ["Les nouvelles données infirment cette idée.", "The new data disprove this idea.", []]
+          - ["La différence n'est pas significative.", "The difference is not significant.", []]
+          - ["Une corrélation n'est pas une cause.", "A correlation is not a cause.", ["Correlation is not causation."]]
+    third: Review
+  - title: A breakthrough
+    description: Discoveries and progress.
+    tip: 'Une percée = a breakthrough. Faire une découverte = to make a discovery.'
+    goals: [Talk about a discovery, Discuss scientific progress]
+    grammar:
+      id: fr.g.discoveries
+      title: "Discoveries"
+      summary: C'est une percée majeure. Cette découverte a été faite par hasard.
+      body: |
+        - **faire une découverte** — to make a discovery
+        - **une percée** — a breakthrough
+        - **par hasard** — by chance
+        - **révolutionnaire** — revolutionary · **majeur(e)** — major
+        - **le cerveau** — the brain · **le gène** — the gene · **la cellule** — the cell
+    lessons:
+      - title: By chance
+        vocab:
+          - [la découverte, noun, la.de.ku.vɛʁt, la-dé-cou-verte, "💎", [the discovery], la day-koo-VAIRT, {g: f}]
+          - [la percée, noun, la.pɛʁ.se, la-per-cée, "🚀", [the breakthrough], la pair-SAY, {g: f}]
+          - [majeur, adjective, ma.ʒœʁ, ma-jeur, "⭐", [major], ma-ZHUHR, {fem: majeure, fem_ipa: ma.ʒœʁ}]
+        sentences:
+          - ["Cette découverte a été faite par hasard.", "This discovery was made by chance.", []]
+          - ["C'est une percée majeure contre le cancer.", "It's a major breakthrough against cancer.", []]
+          - ["Il y a un problème majeur.", "There is a major problem.", []]
+      - title: The brain
+        vocab:
+          - [le cerveau, noun, lə.sɛʁ.vo, le-cer-veau, "🧠", [the brain], luh sair-VOH, {g: m, pl: les cerveaux}]
+          - [la cellule, noun, la.se.lyl, la-ce-llule, "🦠", [the cell], la say-LEWL, {g: f}]
+          - [révolutionnaire, adjective, ʁe.vɔ.ly.sjɔ.nɛʁ, ré-vo-lu-tio-nnaire, "💥", [revolutionary], ray-vo-lew-syo-NAIR]
+        sentences:
+          - ["Le cerveau consomme beaucoup d'énergie.", "The brain uses a lot of energy.", []]
+          - ["Chaque cellule contient de l'ADN.", "Every cell contains DNA.", []]
+          - ["C'est une technique révolutionnaire.", "It's a revolutionary technique.", []]
+    third: Present a discovery
+glossary:
+  - [menée, mə.ne, mener, [carried out]]
+  - [mille, mil, "", [thousand]]
+  - [montre, mɔ̃tʁ, montrer, [shows]]
+  - [sommeil, sɔ.mɛj, "", [sleep]]
+  - [essentiel, e.sɑ̃.sjɛl, "", [essential]]
+  - [mené, mə.ne, mener, [carried out]]
+  - [mesuré, mə.zy.ʁe, mesurer, [measured]]
+  - [température, tɑ̃.pe.ʁa.tyʁ, "", [temperature]]
+  - [moyenne, mwa.jɛn, "", [average], "en moyenne = on average"]
+  - [dort, dɔʁ, dormir, [sleeps]]
+  - [supposer, sy.po.ze, "", [to suppose]]
+  - ["s'explique", sɛks.plik, s'expliquer, [is explained, makes sense]]
+  - [admettant, ad.mɛ.tɑ̃, admettre, [assuming, admitting]]
+  - [fait-on, fɛ.tɔ̃, faire, [do we do]]
+  - [permette, pɛʁ.mɛt, permettre, [allows (subjunctive)]]
+  - [observera, ɔp.sɛʁ.və.ʁa, observer, [will watch]]
+  - ["l'éclipse", le.klips, la + éclipse, [the eclipse]]
+  - [fiables, fjabl, fiable, [reliable]]
+  - [marge, maʁʒ, "", [margin]]
+  - ["d'erreur", dɛ.ʁœʁ, de + erreur, [of error]]
+  - [cent, sɑ̃, "", [hundred], "pour cent = percent"]
+  - ["s'avère", sa.vɛʁ, s'avérer, [turns out]]
+  - [avère, a.vɛʁ, s'avérer, [turns out]]
+  - [avérée, a.ve.ʁe, s'avérer, [proved]]
+  - [fausse, fos, faux, ["false", wrong]]
+  - [infirment, ɛ̃.fiʁm, infirmer, [disprove]]
+  - [différence, di.fe.ʁɑ̃s, "", [difference]]
+  - [significative, si.ɲi.fi.ka.tiv, significatif, [significant]]
+  - [faite, fɛt, faire, [made]]
+  - [hasard, a.zaʁ, "", [chance], "par hasard = by chance"]
+  - [cancer, kɑ̃.sɛʁ, "", [cancer]]
+  - [consomme, kɔ̃.sɔm, consommer, [uses, consumes]]
+  - ["d'énergie", de.nɛʁ.ʒi, de + énergie, [of energy]]
+  - [contient, kɔ̃.tjɛ̃, contenir, [contains]]
+  - [ADN, a.de.ɛn, "", [DNA]]
+  - ["l'ADN", la.de.ɛn, le + ADN, [DNA]]
+  - ["l'hypothèse", li.pɔ.tɛz, la + hypothèse, [the hypothesis]]
+  - [source, suʁs, "", [source]]
+  - [est-elle, ɛ.tɛl, être, [is it]]

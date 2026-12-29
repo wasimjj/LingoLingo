@@ -1,0 +1,25 @@
+# Level 42: Under pressure. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.avoir-beau", text: "avoir beau", pos: "expression", ipa: "a.vwaʁ.bo", syllables: ["a", "voir", "beau"], stress: 2, emoji: "🌀", examples: ["fr.s.j-ai-beau-insister-il-refuse"]}
+- {id: "fr.v.insister", text: "insister", pos: "verb", ipa: "ɛ̃.sis.te", syllables: ["in", "sis", "ter"], stress: 2, emoji: "☝️", examples: ["fr.s.j-ai-beau-insister-il-refuse"]}
+- {id: "fr.v.en-vain", text: "en vain", pos: "adverb", ipa: "ɑ̃.vɛ̃", syllables: ["en", "vain"], stress: 1, emoji: "🫥", examples: ["fr.s.elle-a-eu-beau-chercher-en-vain"]}
+- {id: "fr.v.s-acharner", text: "s'acharner", pos: "verb", ipa: "sa.ʃaʁ.ne", syllables: ["s'a", "char", "ner"], stress: 2, emoji: "🔨", examples: ["fr.s.il-s-acharne-sur-ce-probleme-depuis-lundi"]}
+- {id: "fr.v.recommencer", text: "recommencer", pos: "verb", ipa: "ʁə.kɔ.mɑ̃.se", syllables: ["re", "co", "mmen", "cer"], stress: 3, emoji: "🔁", examples: ["fr.s.on-a-du-tout-recommencer"]}
+- {id: "fr.v.la-perseverance", text: "la persévérance", pos: "noun", gender: "f", ipa: "la.pɛʁ.se.ve.ʁɑ̃s", syllables: ["la", "per", "sé", "vé", "rance"], stress: 4, emoji: "🧗", examples: ["fr.s.la-perseverance-finit-toujours-par-payer"]}
+- {id: "fr.v.quitte-a", text: "quitte à", pos: "expression", ipa: "kit.a", syllables: ["quitte", "à"], stress: 1, emoji: "⚖️", examples: ["fr.s.je-finis-ce-soir-quitte-a-rester-tard"]}
+- {id: "fr.v.au-risque-de", text: "au risque de", pos: "expression", ipa: "o.ʁisk.də", syllables: ["au", "risque", "de"], stress: 2, emoji: "⚠️", examples: ["fr.s.au-risque-de-te-decevoir-c-est-non"]}
+- {id: "fr.v.decevoir", text: "décevoir", pos: "verb", ipa: "de.sə.vwaʁ", syllables: ["dé", "ce", "voir"], stress: 2, emoji: "😞", examples: ["fr.s.au-risque-de-te-decevoir-c-est-non"]}
+- {id: "fr.v.tant-pis-si", text: "tant pis si", pos: "expression", ipa: "tɑ̃.pi.si", syllables: ["tant", "pis", "si"], stress: 2, emoji: "🤷", examples: ["fr.s.tant-pis-si-c-est-cher-on-y-va"]}
+- {id: "fr.v.le-pari", text: "le pari", pos: "noun", gender: "m", ipa: "lə.pa.ʁi", syllables: ["le", "pa", "ri"], stress: 2, emoji: "🎲", examples: ["fr.s.c-est-un-pari-risque"]}
+- {id: "fr.v.se-lancer", text: "se lancer", pos: "verb", ipa: "sə.lɑ̃.se", syllables: ["se", "lan", "cer"], stress: 2, emoji: "🦁", examples: ["fr.s.lance-toi-tu-n-as-rien-a-perdre"]}
+- {id: "fr.v.faute-de", text: "faute de", pos: "expression", ipa: "fot.də", syllables: ["faute", "de"], stress: 1, emoji: "🕳️", examples: ["fr.s.faute-de-temps-on-a-annule-le-projet"]}
+- {id: "fr.v.le-manque", text: "le manque", pos: "noun", gender: "m", ipa: "lə.mɑ̃k", syllables: ["le", "manque"], stress: 1, emoji: "🫙", examples: ["fr.s.le-manque-de-moyens-est-un-vrai-probleme"]}
+- {id: "fr.v.anticiper", text: "anticiper", pos: "verb", ipa: "ɑ̃.ti.si.pe", syllables: ["an", "ti", "ci", "per"], stress: 3, emoji: "🗓️", examples: ["fr.s.il-aurait-fallu-anticiper"]}
+- {id: "fr.v.a-force-de", text: "à force de", pos: "expression", ipa: "a.fɔʁs.də", syllables: ["à", "force", "de"], stress: 2, emoji: "💪", examples: ["fr.s.a-force-de-travailler-il-a-reussi"]}
+- {id: "fr.v.la-patience", text: "la patience", pos: "noun", gender: "f", ipa: "la.pa.sjɑ̃s", syllables: ["la", "pa", "tience"], stress: 2, emoji: "⏳", examples: ["fr.s.a-force-de-patience-on-va-y-arriver"]}
+- {id: "fr.v.y-arriver", text: "y arriver", pos: "expression", ipa: "i.a.ʁi.ve", syllables: ["y", "a", "rri", "ver"], stress: 3, emoji: "🏁", examples: ["fr.s.a-force-de-patience-on-va-y-arriver"]}
+- {id: "fr.v.deborde", text: "débordé", pos: "adjective", ipa: "de.bɔʁ.de", syllables: ["dé", "bor", "dé"], stress: 2, emoji: "🌊", feminine: "débordée", feminine_ipa: "de.bɔʁ.de", examples: ["fr.s.je-suis-completement-deborde-cette-semaine"]}
+- {id: "fr.v.la-charge-de-travail", text: "la charge de travail", pos: "noun", gender: "f", ipa: "la.ʃaʁʒ.də.tʁa.vaj", syllables: ["la", "charge", "de", "tra", "vail"], stress: 4, emoji: "🏋️", examples: ["fr.s.la-charge-de-travail-a-double"]}
+- {id: "fr.v.l-echeance", text: "l'échéance", pos: "noun", gender: "f", ipa: "le.ʃe.ɑ̃s", syllables: ["l'é", "ché", "ance"], stress: 2, emoji: "⏰", examples: ["fr.s.l-echeance-approche"]}
+- {id: "fr.v.boucler", text: "boucler", pos: "verb", ipa: "bu.kle", syllables: ["bou", "cler"], stress: 1, emoji: "🎀", examples: ["fr.s.il-faut-boucler-ce-dossier-avant-vendredi"]}
+- {id: "fr.v.deleguer", text: "déléguer", pos: "verb", ipa: "de.le.ɡe", syllables: ["dé", "lé", "guer"], stress: 2, emoji: "🫴", examples: ["fr.s.apprends-a-deleguer-certaines-taches"]}
+- {id: "fr.v.prendre-du-retard", text: "prendre du retard", pos: "expression", ipa: "pʁɑ̃dʁ.dy.ʁə.taʁ", syllables: ["pren", "dre", "du", "re", "tard"], stress: 4, emoji: "🐢", examples: ["fr.s.on-a-pris-du-retard-sur-le-planning"]}

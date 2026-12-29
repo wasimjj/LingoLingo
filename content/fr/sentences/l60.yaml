@@ -1,0 +1,25 @@
+# Level 60: Speaking in public. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.s.mesdames-et-messieurs-je-tiens-d-abord-a-vous-remercier-d-etre-venus", text: "Mesdames et Messieurs, je tiens d'abord à vous remercier d'être venus."}
+- {id: "fr.s.c-est-un-honneur-pour-moi-de-prendre-la-parole", text: "C'est un honneur pour moi de prendre la parole."}
+- {id: "fr.s.son-discours-a-dure-vingt-minutes", text: "Son discours a duré vingt minutes."}
+- {id: "fr.s.j-ai-toujours-le-trac-avant-de-parler", text: "J'ai toujours le trac avant de parler."}
+- {id: "fr.s.l-auditoire-etait-tres-attentif", text: "L'auditoire était très attentif."}
+- {id: "fr.s.le-public-a-applaudi-longtemps", text: "Le public a applaudi longtemps."}
+- {id: "fr.s.en-premier-lieu-je-presenterai-le-contexte", text: "En premier lieu, je présenterai le contexte."}
+- {id: "fr.s.je-voudrais-souligner-un-point-important", text: "Je voudrais souligner un point important."}
+- {id: "fr.s.sans-le-contexte-on-ne-comprend-rien", text: "Sans le contexte, on ne comprend rien."}
+- {id: "fr.s.quel-est-le-fil-conducteur-de-ton-expose", text: "Quel est le fil conducteur de ton exposé ?"}
+- {id: "fr.s.commence-par-une-anecdote", text: "Commence par une anecdote."}
+- {id: "fr.s.passons-a-la-diapositive-suivante", text: "Passons à la diapositive suivante."}
+- {id: "fr.s.articule-et-ralentis-ton-debit", text: "Articule et ralentis ton débit."}
+- {id: "fr.s.son-debit-est-beaucoup-trop-rapide", text: "Son débit est beaucoup trop rapide."}
+- {id: "fr.s.cherche-le-regard-du-public", text: "Cherche le regard du public."}
+- {id: "fr.s.chaque-geste-doit-avoir-un-sens", text: "Chaque geste doit avoir un sens."}
+- {id: "fr.s.j-ai-du-improviser-la-fin", text: "J'ai dû improviser la fin."}
+- {id: "fr.s.ton-introduction-est-tres-percutante", text: "Ton introduction est très percutante."}
+- {id: "fr.s.c-est-une-question-tres-pertinente", text: "C'est une question très pertinente."}
+- {id: "fr.s.permettez-moi-de-vous-interrompre", text: "Permettez-moi de vous interrompre."}
+- {id: "fr.s.desole-je-ne-voulais-pas-t-interrompre", text: "Désolé, je ne voulais pas t'interrompre.", alt: ["Désolée, je ne voulais pas t'interrompre."]}
+- {id: "fr.s.je-cede-la-parole-a-ma-collegue", text: "Je cède la parole à ma collègue."}
+- {id: "fr.s.je-vous-remercie-de-votre-attention", text: "Je vous remercie de votre attention."}
+- {id: "fr.s.pour-conclure-je-dirais-que-tout-reste-possible", text: "Pour conclure, je dirais que tout reste possible."}

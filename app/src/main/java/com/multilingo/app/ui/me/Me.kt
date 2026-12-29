@@ -250,6 +250,9 @@ fun ProfileScreen(vm: AppViewModel, onBack: () -> Unit) {
     ScreenScaffold(stringResource(R.string.profile_title), onBack = onBack) {
         SectionCard(stringResource(R.string.profile_you)) {
             OutlinedTextField(name, { name = it.take(40); vm.setName(name) }, label = { Text(stringResource(R.string.profile_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            var asking by remember { mutableStateOf(false) }
+            if (asking) com.multilingo.app.ui.home.ReasonDialog(vm) { asking = false }
+            LinkRow(stringResource(R.string.why_title), com.multilingo.app.domain.Reason.of(vm.profile.why)?.let { stringResource(com.multilingo.app.ui.home.reasonText(it)) }, { asking = true })
         }
         SectionCard(stringResource(R.string.profile_languages)) {
             Muted(stringResource(R.string.profile_languages_body))

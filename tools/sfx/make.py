@@ -17,6 +17,7 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().paren
 C5, E5, G5, B5, C6, E6, G6, C7 = 523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5, 1568.0, 2093.0
 G4, D4, AS3 = 392.0, 293.66, 233.08
 F5, A5 = 698.46, 880.0
+D6, A6, CS6, E7 = 1174.7, 1760.0, 1108.7, 2637.0
 
 
 def mallet(f, tau, bright=1.0, length=None):
@@ -44,6 +45,37 @@ def whoosh(length, lo=300, hi=3000):
         out[i] = a - b
     env = np.sin(np.pi * np.linspace(0, 1, n)) ** 2
     return out * env
+
+
+def zap(length, hi=3200, lo=500, seed=3):
+    """An electric crackle: a falling buzzy tone chopped into tiny bursts, with a little static. Bright, short, never harsh."""
+    n = int(RATE * length)
+    t = np.arange(n) / RATE
+    freq = np.geomspace(hi, lo, n)
+    phase = 2 * np.pi * np.cumsum(freq) / RATE
+    tone = np.tanh(2.5 * np.sin(phase)) * .6 + .4 * np.sin(2 * phase)
+    rng = np.random.default_rng(seed)
+    chop = (rng.random(n // 220 + 1) > .35).repeat(220)[:n]  # 5 ms crackle bursts
+    static = rng.standard_normal(n) * .25
+    env = np.exp(-t * 9 / length) * np.minimum(1, t / .002)
+    return (tone * (.55 + .45 * chop) + static * chop) * env
+
+
+def rise(length, lo=180, hi=900):
+    """A charge building up: a tone gliding upwards and getting louder, with a soft shimmer."""
+    n = int(RATE * length)
+    t = np.arange(n) / RATE
+    phase = 2 * np.pi * np.cumsum(np.geomspace(lo, hi, n)) / RATE
+    y = np.sin(phase) + .3 * np.sin(2 * phase) + .12 * np.sin(3 * phase)
+    return y * (t / length) ** 1.6 * np.minimum(1, (length - t) / .015 + 0)
+
+
+def fall(length, hi=900, lo=160):
+    """Energy draining away: a tone gliding down and fading out."""
+    n = int(RATE * length)
+    t = np.arange(n) / RATE
+    phase = 2 * np.pi * np.cumsum(np.geomspace(hi, lo, n)) / RATE
+    return (np.sin(phase) + .25 * np.sin(2 * phase)) * (1 - t / length) ** 2 * np.minimum(1, t / .01)
 
 
 def mix(parts, length, peak):
@@ -80,6 +112,17 @@ SOUNDS = {
     "sfx_level": mix([(s, mallet(f, tau, 1, 2.3), g) for s, f, tau, g in
                       [(0, G4, .15, .7), (.13, C5, .15, .75), (.26, E5, .15, .8),
                        (.42, C5, .9, .6), (.42, E5, .9, .55), (.42, G5, .9, .55), (.44, C6, .8, .6), (.46, E6, .6, .3)]], 2.3, .5),
+    # Booster on: a charge builds, the bolt strikes, a bright chord rings out. Synced with the reveal's release.
+    "sfx_boost_on": mix([(0, rise(.42), .45), (.40, zap(.22), .55), (.40, whoosh(.35, 800, 6000), .25)]
+                        + [(.42 + d, mallet(f, .55, 1.2, 1.2), g) for d, f, g in ((0, C6, .7), (.02, E6, .55), (.04, G6, .5), (.06, C7, .35))], 1.6, .55),
+    # Booster saved for later: two rising notes and a light whoosh, calmer than "on".
+    "sfx_boost_saved": mix([(0, mallet(G5, .2, .7, .9), .7), (.12, mallet(D6, .4, .9, .9), .8), (0, whoosh(.3, 1500, 5000), .12)], 1.0, .40),
+    # Multiplier up: three quick notes climbing, then a short crackle.
+    "sfx_boost_up": mix([(0, mallet(E6, .08, 1, .4), .6), (.06, mallet(G6, .08, 1, .4), .7), (.12, mallet(C7, .2, 1, .6), .8),
+                         (.14, zap(.16, 4200, 1200, 9), .35)], .75, .5),
+    # Booster over: a tone sliding down and fading, with a faint crackle. Never a buzzer.
+    "sfx_boost_end": mix([(0, fall(.6), .7), (0, zap(.4, 1200, 200, 13), .06)], .8, .32),
+
 }
 
 if __name__ == "__main__":

@@ -1,0 +1,138 @@
+# English overlay for level 47. Drafted by AI: not yet reviewed.
+fr.l47:
+  title: "Law and rights"
+  description: "Know your rights, understand obligations and settle a dispute in formal French."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about rights, complaints and the courts"}
+    - {id: g2, review: draft_ai, text: "Say what someone is required or supposed to do"}
+    - {id: g3, review: draft_ai, text: "Defend your rights in a dispute about a contract"}
+fr.l47.u1:
+  title: "Know your rights"
+  description: "Rights, complaints and the courts."
+  tip: "Porter plainte = to file a complaint (with the police). Un avocat = a lawyer."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what you have the right to do"}
+    - {id: g2, review: draft_ai, text: "Talk about filing a complaint"}
+fr.l47.u1.k1: {title: "Filing a complaint"}
+fr.l47.u1.k2: {title: "In court"}
+fr.l47.u1.k3: {title: "Listen: what happened?"}
+fr.l47.u1.k4: {title: "Checkpoint"}
+fr.l47.u2:
+  title: "You are required to…"
+  description: "Formal ways to talk about obligations."
+  tip: "Être tenu de = to be required to. Être censé = to be supposed to. Se voir refuser = to be refused."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say what someone is required or supposed to do"}
+    - {id: g2, review: draft_ai, text: "Say what someone was refused"}
+fr.l47.u2.k1: {title: "Required by law"}
+fr.l47.u2.k2: {title: "Refused entry"}
+fr.l47.u2.k3: {title: "Explain the rules"}
+fr.l47.u2.k4: {title: "Checkpoint"}
+fr.l47.u3:
+  title: "The contract"
+  description: "Contracts, notice periods and deposits."
+  tip: "Résilier un contrat = to cancel a contract. Le préavis = the notice period. La caution = the deposit."
+  goals:
+    - {id: g1, review: draft_ai, text: "Cancel a contract and give notice"}
+    - {id: g2, review: draft_ai, text: "Talk about a deposit and a guarantee"}
+fr.l47.u3.k1: {title: "Giving notice"}
+fr.l47.u3.k2: {title: "The deposit"}
+fr.l47.u3.k3: {title: "Review"}
+fr.l47.u3.k4: {title: "Checkpoint"}
+fr.l47.u4:
+  title: "Standing up for yourself"
+  description: "Formal disputes and demands."
+  tip: "Exiger = to demand. Faire valoir ses droits = to assert your rights. Conformément à = in accordance with."
+  goals:
+    - {id: g1, review: draft_ai, text: "Demand what you are owed"}
+    - {id: g2, review: draft_ai, text: "Refer to the law or a contract"}
+fr.l47.u4.k1: {title: "I demand a refund"}
+fr.l47.u4.k2: {title: "According to the contract"}
+fr.l47.u4.k3: {title: "Make a formal complaint"}
+fr.l47.u4.k4: {title: "Checkpoint"}
+
+fr.s.j-ai-porte-plainte-au-commissariat: {tr: "I filed a complaint at the police station."}
+fr.s.nul-n-est-cense-ignorer-la-loi: {tr: "Ignorance of the law is no excuse.", alt: ["Nobody is supposed to be ignorant of the law."]}
+fr.s.ce-licenciement-est-illegal: {tr: "This dismissal is illegal."}
+fr.s.il-faut-prendre-un-avocat: {tr: "You need to get a lawyer."}
+fr.s.l-affaire-passe-au-tribunal-le-mois-prochain: {tr: "The case goes to court next month."}
+fr.s.le-juge-a-donne-raison-au-locataire: {tr: "The judge ruled in favour of the tenant."}
+fr.s.le-locataire-est-tenu-de-payer-le-loyer: {tr: "The tenant is required to pay the rent."}
+fr.s.on-etait-censes-commencer-a-neuf-heures: {tr: "We were supposed to start at nine."}
+fr.s.tu-n-es-pas-cense-le-savoir: {tr: "You're not supposed to know."}
+fr.s.il-s-est-vu-refuser-l-entree: {tr: "He was refused entry."}
+fr.s.a-defaut-de-preuve-il-a-ete-relache: {tr: "In the absence of evidence, he was released."}
+fr.s.avez-vous-une-preuve-d-achat: {tr: "Do you have proof of purchase?"}
+fr.s.je-voudrais-resilier-mon-abonnement: {tr: "I would like to cancel my subscription."}
+fr.s.le-preavis-est-d-un-mois: {tr: "The notice period is one month."}
+fr.s.lisez-bien-chaque-clause-avant-de-signer: {tr: "Read every clause carefully before signing."}
+fr.s.le-proprietaire-garde-ma-caution: {tr: "The landlord is keeping my deposit."}
+fr.s.je-n-ai-toujours-pas-recupere-ma-caution: {tr: "I still haven't got my deposit back."}
+fr.s.l-appareil-est-encore-sous-garantie: {tr: "The device is still under warranty."}
+fr.s.j-exige-le-remboursement-complet: {tr: "I demand a full refund."}
+fr.s.il-faut-faire-valoir-vos-droits: {tr: "You must assert your rights."}
+fr.s.le-litige-a-ete-regle-a-l-amiable: {tr: "The dispute was settled amicably.", alt: ["The dispute was settled out of court."]}
+fr.s.conformement-au-contrat-la-livraison-est-gratuite: {tr: "In accordance with the contract, delivery is free."}
+fr.s.vous-disposez-d-un-recours: {tr: "You have a right of appeal.", alt: ["You have a remedy available."]}
+fr.s.le-nouveau-tarif-s-applique-a-compter-du-premier-mars: {tr: "The new rate applies as from the first of March."}
+fr.g.rights-and-courts:
+  title: "Rights and the courts"
+  summary: "Vous avez le droit de garder le silence. J'ai porté plainte."
+  body: |
+    - **avoir le droit de** + infinitive — to have the right to
+    - **porter plainte** (contre…) — to file a complaint (against…)
+    - **la loi** — the law · **légal / illégal** — legal / illegal
+    - **l'avocat(e)** — the lawyer · **le juge** — the judge
+    - **le tribunal** — the court · **le procès** — the trial
+fr.v.porter-plainte: {gloss: ["to file a complaint", "to press charges"]}
+fr.v.la-loi: {gloss: ["the law"]}
+fr.v.illegal: {gloss: ["illegal"]}
+fr.v.l-avocat: {gloss: ["the lawyer"]}
+fr.v.le-tribunal: {gloss: ["the court"]}
+fr.v.le-juge: {gloss: ["the judge"]}
+fr.g.formal-obligation:
+  title: "Être tenu de, être censé, se voir + infinitive"
+  summary: "Le locataire est tenu de payer le loyer. Il s'est vu refuser l'entrée."
+  body: |
+    | | |
+    |---|---|
+    | **être tenu(e) de** + infinitive | to be required to (formal) |
+    | **être censé(e)** + infinitive | to be supposed to |
+    | **se voir** + infinitive | to find oneself (being)…: *Il **s'est vu refuser** l'entrée.* |
+    | **à défaut de** + noun | failing, in the absence of |
+fr.v.etre-tenu-de: {gloss: ["to be required to"]}
+fr.v.le-locataire: {gloss: ["the tenant"]}
+fr.v.etre-cense: {gloss: ["to be supposed to"]}
+fr.v.se-voir-refuser: {gloss: ["to be refused"]}
+fr.v.a-defaut-de: {gloss: ["failing", "in the absence of"]}
+fr.v.la-preuve: {gloss: ["the proof", "the evidence"]}
+fr.g.contracts:
+  title: "Contracts"
+  summary: "Je voudrais résilier mon abonnement. Le préavis est d'un mois."
+  body: |
+    - **résilier** un contrat / un abonnement — to cancel a contract / subscription
+    - **le préavis** — the notice period: *un préavis d'un mois*
+    - **la caution** — the deposit (*récupérer sa caution*)
+    - **la clause** — the clause · **la garantie** — the guarantee, the warranty
+    - **le propriétaire** — the landlord, the owner
+fr.v.resilier: {gloss: ["to cancel (a contract)"]}
+fr.v.le-preavis: {gloss: ["the notice period"]}
+fr.v.la-clause: {gloss: ["the clause"]}
+fr.v.la-caution: {gloss: ["the deposit"]}
+fr.v.le-proprietaire: {gloss: ["the landlord", "the owner"]}
+fr.v.la-garantie: {gloss: ["the guarantee", "the warranty"]}
+fr.g.formal-demands:
+  title: "Formal demands"
+  summary: "J'exige le remboursement. Conformément à l'article 3, …"
+  body: |
+    - **exiger** + noun / **exiger que** + subjunctive — to demand
+    - **faire valoir ses droits** — to assert one's rights
+    - **conformément à** — in accordance with
+    - **le litige** — the dispute · **le recours** — the appeal, the remedy
+    - **à compter de** — as from: *à compter du 1er mars*
+fr.v.exiger: {gloss: ["to demand", "to require"]}
+fr.v.faire-valoir: {gloss: ["to assert", "to put forward"]}
+fr.v.le-litige: {gloss: ["the dispute"]}
+fr.v.conformement-a: {gloss: ["in accordance with"]}
+fr.v.le-recours: {gloss: ["the appeal", "the recourse"]}
+fr.v.a-compter-de: {gloss: ["as from", "starting from"]}

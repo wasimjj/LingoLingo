@@ -4,6 +4,7 @@ import com.multilingo.app.data.ItemKind
 import com.multilingo.app.data.PackAdapter
 import com.multilingo.app.data.PackParser
 import com.multilingo.app.domain.Exercise
+import com.multilingo.app.domain.CourseTexts
 import com.multilingo.app.domain.ExerciseGenerator
 import com.multilingo.app.domain.LessonParts
 import org.junit.Assert.assertEquals
@@ -22,11 +23,12 @@ class RevisitLessonTest {
     @Test fun revisitingLessonsAskOncePerSentenceAndTeachingLessonsTwice() {
         for (p in packs) {
             val course = PackAdapter.toCourse(listOf(p))
+            val texts = CourseTexts(course)
             for (lv in p.levels) for (u in lv.units) {
                 val meetings = HashMap<String, Int>()
                 for (k in u.lessons) {
                     val l = course.lesson(k.id)!!
-                    val per = sentenceQuestions(ExerciseGenerator(course, Random(3)).forLesson(l))
+                    val per = sentenceQuestions(ExerciseGenerator(course, Random(3), texts).forLesson(l))
                     val want = if (LessonParts.teaches(k.kind)) 2 else 1
                     assertEquals(k.id, l.sentences.indices.associateWith { want }, per)
                     l.sentences.forEach { s -> meetings.merge(s.id ?: s.target, want, Int::plus) }

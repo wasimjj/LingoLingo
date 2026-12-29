@@ -1,0 +1,5 @@
+# Level 41: Speaking with nuance. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.g.softening-conditional", cefr: "C1.1", examples: ["fr.s.il-semblerait-que-le-train-ait-du-retard", "fr.s.visiblement-la-reunion-est-reportee", "fr.s.a-priori-il-n-y-a-pas-de-probleme"]}
+- {id: "fr.g.degree-adverbs", cefr: "C1.1", examples: ["fr.s.le-budget-suffit-tout-juste", "fr.s.il-ne-sort-guere-depuis-l-hiver", "fr.s.la-soiree-etait-plutot-reussie"]}
+- {id: "fr.g.polite-disagreement", cefr: "C1.1", examples: ["fr.s.je-ne-suis-pas-sur-que-ce-soit-la-meilleure-idee", "fr.s.tu-n-as-pas-tort-toutefois-il-faut-reflechir", "fr.s.je-vois-ce-que-tu-veux-dire-mais-c-est-risque"]}
+- {id: "fr.g.common-ground", cefr: "C1.1", examples: ["fr.s.on-est-d-accord-sur-l-essentiel", "fr.s.cherchons-un-terrain-d-entente", "fr.s.tout-est-dans-la-nuance"]}

@@ -134,6 +134,6 @@ Each concept has only its own drawing. Moods: happy, encouraging, curious, confu
 screens:
 
 ```
-adb shell am start -n com.multilingo.app/.debug.DesignGalleryActivity -e theme light|dark -e screen gallery|characters|home|map|lesson|vocab|conversation|tutor|profile
+adb shell am start -n com.dgs.learn.languages/com.multilingo.app.debug.DesignGalleryActivity -e theme light|dark -e screen gallery|characters|home|map|lesson|vocab|conversation|tutor|profile
 .tools/comfy_env/.venv/Scripts/python tools/qa/design_previews.py [screen ...]   # light+dark sheets → docs/design-preview/
 ```

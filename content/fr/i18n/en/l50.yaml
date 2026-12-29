@@ -1,0 +1,137 @@
+# English overlay for level 50. Drafted by AI: not yet reviewed.
+fr.l50:
+  title: "Living abroad"
+  description: "Settle in another country, compare cultures without clichés and deal with the paperwork."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about settling in and culture shock"}
+    - {id: g2, review: draft_ai, text: "Compare cultures with nuance and avoid stereotypes"}
+    - {id: g3, review: draft_ai, text: "Handle residence paperwork and French social codes"}
+fr.l50.u1:
+  title: "Settling in"
+  description: "Moving abroad, adapting and culture shock."
+  tip: "Le dépaysement = the feeling of being somewhere new. Le mal du pays = homesickness."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about moving abroad"}
+    - {id: g2, review: draft_ai, text: "Describe culture shock and homesickness"}
+fr.l50.u1.k1: {title: "Moving abroad"}
+fr.l50.u1.k2: {title: "Homesick"}
+fr.l50.u1.k3: {title: "Listen: how did they adapt?"}
+fr.l50.u1.k4: {title: "Checkpoint"}
+fr.l50.u2:
+  title: "Here and there"
+  description: "Comparing cultures with nuance."
+  tip: "Contrairement à = unlike. À l'inverse = conversely. Autant… autant… = as much as … , so much …"
+  goals:
+    - {id: g1, review: draft_ai, text: "Compare two cultures"}
+    - {id: g2, review: draft_ai, text: "Balance two opposite points"}
+fr.l50.u2.k1: {title: "Unlike France"}
+fr.l50.u2.k2: {title: "As much as I love it"}
+fr.l50.u2.k3: {title: "Compare two cultures"}
+fr.l50.u2.k4: {title: "Checkpoint"}
+fr.l50.u3:
+  title: "The paperwork"
+  description: "Residence permits and administration."
+  tip: "Le titre de séjour = the residence permit. La paperasse = paperwork (familiar)."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about residence paperwork"}
+    - {id: g2, review: draft_ai, text: "Complain about bureaucracy"}
+fr.l50.u3.k1: {title: "The residence permit"}
+fr.l50.u3.k2: {title: "So much paperwork"}
+fr.l50.u3.k3: {title: "Review"}
+fr.l50.u3.k4: {title: "Checkpoint"}
+fr.l50.u4:
+  title: "French codes"
+  description: "Social codes such as la bise, tu and vous, politeness."
+  tip: "Faire la bise = to greet with kisses on the cheek. Tutoyer / vouvoyer = to say tu / vous."
+  goals:
+    - {id: g1, review: draft_ai, text: "Explain French social codes"}
+    - {id: g2, review: draft_ai, text: "Ask whether to use tu or vous"}
+fr.l50.u4.k1: {title: "Tu or vous?"}
+fr.l50.u4.k2: {title: "Good manners"}
+fr.l50.u4.k3: {title: "Explain your new home"}
+fr.l50.u4.k4: {title: "Checkpoint"}
+
+fr.s.elle-s-est-expatriee-au-canada: {tr: "She moved abroad to Canada."}
+fr.s.je-me-suis-vite-adapte-au-rythme-local: {tr: "I quickly adapted to the local pace."}
+fr.s.le-choc-culturel-a-ete-plus-fort-que-prevu: {tr: "The culture shock was stronger than expected."}
+fr.s.au-debut-j-avais-le-mal-du-pays: {tr: "At first, I was homesick."}
+fr.s.le-depaysement-est-total: {tr: "It's a complete change of scene.", alt: ["It's totally disorienting."]}
+fr.s.il-faut-du-temps-pour-s-integrer: {tr: "It takes time to fit in."}
+fr.s.contrairement-a-la-france-ici-on-dine-tot: {tr: "Unlike France, people eat dinner early here."}
+fr.s.a-l-inverse-les-week-ends-sont-tres-calmes: {tr: "On the other hand, weekends are very quiet."}
+fr.s.nos-habitudes-different-beaucoup: {tr: "Our habits differ a lot."}
+fr.s.autant-j-aime-la-ville-autant-je-deteste-le-bruit: {tr: "As much as I love the city, I hate the noise."}
+fr.s.c-est-un-cliche-sur-les-francais: {tr: "It's a cliché about the French."}
+fr.s.il-ne-faut-pas-generaliser: {tr: "You shouldn't generalise."}
+fr.s.j-ai-rendez-vous-a-la-prefecture-pour-mon-titre-de-sejour: {tr: "I have an appointment at the prefecture for my residence permit."}
+fr.s.il-faut-renouveler-le-titre-de-sejour-chaque-annee: {tr: "You have to renew the residence permit every year."}
+fr.s.la-prefecture-ferme-a-midi: {tr: "The prefecture closes at noon."}
+fr.s.les-demarches-administratives-prennent-des-mois: {tr: "The administrative procedures take months."}
+fr.s.que-de-paperasse: {tr: "So much paperwork!", alt: ["What a lot of paperwork!"]}
+fr.s.la-file-d-attente-etait-interminable: {tr: "The queue was endless."}
+fr.s.en-france-on-fait-la-bise-aux-amis: {tr: "In France, you greet friends with a kiss on the cheek."}
+fr.s.tu-peux-me-tutoyer-tu-sais: {tr: "You can say tu to me, you know."}
+fr.s.je-vouvoie-toujours-mon-patron: {tr: "I always say vous to my boss."}
+fr.s.le-savoir-vivre-change-d-un-pays-a-l-autre: {tr: "Good manners change from one country to another."}
+fr.s.les-gens-ici-sont-tres-chaleureux: {tr: "People here are very warm."}
+fr.s.maintenant-je-me-sens-chez-moi: {tr: "Now I feel at home."}
+fr.g.settling-in:
+  title: "Settling in"
+  summary: "Je me suis installé à Lyon il y a deux ans. Au début, j'avais le mal du pays."
+  body: |
+    - **s'installer** à / en … — to settle in…
+    - **s'expatrier** — to move abroad · **un(e) expatrié(e)** — an expat
+    - **s'adapter à** — to adapt to · **s'intégrer** — to fit in
+    - **le choc culturel** — culture shock
+    - **le mal du pays** — homesickness · **le dépaysement** — feeling of strangeness, change of scene
+fr.v.s-expatrier: {gloss: ["to move abroad"]}
+fr.v.s-adapter: {gloss: ["to adapt"]}
+fr.v.le-choc-culturel: {gloss: ["the culture shock"]}
+fr.v.le-mal-du-pays: {gloss: ["homesickness"]}
+fr.v.le-depaysement: {gloss: ["the change of scene", "the disorientation"]}
+fr.v.s-integrer: {gloss: ["to fit in", "to integrate"]}
+fr.g.nuanced-comparison:
+  title: "Comparing with nuance"
+  summary: "Contrairement à la France, ici on dîne tôt. Autant j'aime la ville, autant je déteste le bruit."
+  body: |
+    - **contrairement à** + noun — unlike
+    - **à l'inverse** — conversely, on the other hand
+    - **autant** + clause, **autant** + clause — as much as…, so much… (balance)
+      *Autant j'aime la ville, autant je déteste le bruit.*
+    - **différer de** — to differ from
+fr.v.contrairement-a: {gloss: ["unlike", "contrary to"]}
+fr.v.a-l-inverse: {gloss: ["conversely", "on the other hand"]}
+fr.v.differer: {gloss: ["to differ"]}
+fr.v.autant-autant: {gloss: ["as much as … so much"]}
+fr.v.le-cliche: {gloss: ["the cliché", "the stereotype"]}
+fr.v.generaliser: {gloss: ["to generalise"]}
+fr.g.paperwork:
+  title: "Paperwork"
+  summary: "J'ai rendez-vous à la préfecture pour mon titre de séjour."
+  body: |
+    - **le titre de séjour** — the residence permit
+    - **la préfecture** — the local government office
+    - **les démarches** (f) — the formalities, the steps
+    - **la paperasse** — paperwork (familiar)
+    - **renouveler** — to renew · **le dossier complet** — the full application
+fr.v.le-titre-de-sejour: {gloss: ["the residence permit"]}
+fr.v.la-prefecture: {gloss: ["the local government office"]}
+fr.v.renouveler: {gloss: ["to renew"]}
+fr.v.les-demarches: {gloss: ["the formalities", "the procedures"]}
+fr.v.la-paperasse: {gloss: ["the paperwork (familiar)"]}
+fr.v.interminable: {gloss: ["endless"]}
+fr.g.social-codes:
+  title: "Social codes"
+  summary: "On se tutoie ? En France, on fait la bise aux amis."
+  body: |
+    - **faire la bise** — to greet with a kiss on each cheek
+    - **tutoyer** — to say *tu* · **vouvoyer** — to say *vous*
+    - **On se tutoie ?** — Shall we say *tu*?
+    - **le savoir-vivre** — good manners, etiquette
+    - **chaleureux / chaleureuse** — warm, welcoming
+fr.v.la-bise: {gloss: ["the kiss on the cheek"]}
+fr.v.tutoyer: {gloss: ["to say \"tu\" to"]}
+fr.v.vouvoyer: {gloss: ["to say \"vous\" to"]}
+fr.v.le-savoir-vivre: {gloss: ["good manners", "etiquette"]}
+fr.v.chaleureux: {gloss: ["warm", "welcoming"]}
+fr.v.se-sentir-chez-soi: {gloss: ["to feel at home"]}

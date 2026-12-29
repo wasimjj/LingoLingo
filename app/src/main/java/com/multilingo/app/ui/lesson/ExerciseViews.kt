@@ -546,9 +546,12 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
             tries.size >= MAX_SPEAK_TRIES -> {
                 // Not stuck: show the missing words, say each slowly, then go on.
                 revealed = true
+                val pass = com.multilingo.app.domain.SpeechFeedback.anyHeard(exercise.text, tries)
+                // Going on before the words have been said must not hand in the first try as a mistake.
+                if (pass) onAnswerChange(UserAnswer.Text(exercise.text))
                 scope.launch {
                     for (w in now.filter { !it.heard }) { vm.speak(w.text); kotlinx.coroutines.delay(1800) }
-                    finish(pass = now.any { it.heard })
+                    finish(pass)
                 }
             }
         }
@@ -591,7 +594,13 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
                 carried = said; resumes++; listen(resume = true); return@listen
             }
             carried = ""
-            if (said.isNotBlank()) tried(said) else { soFar = ""; problem = p; if (p == SpeechProblem.NO_LANGUAGE) checks++ }
+            when {
+                said.isNotBlank() -> tried(said)
+                // Once a word has been heard, a try with nothing in it counts too, so the last try always comes and the sentence passes.
+                (p == SpeechProblem.NOTHING_HEARD || p == SpeechProblem.NOT_UNDERSTOOD) &&
+                    com.multilingo.app.domain.SpeechFeedback.anyHeard(exercise.text, tries) -> tried("")
+                else -> { soFar = ""; problem = p; if (p == SpeechProblem.NO_LANGUAGE) checks++ }
+            }
         }
     }
     val askMic = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
@@ -609,14 +618,14 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
     }
     val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { result ->
         val text = result.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
-        if (text != null) { heard = text; dialogFailed = false; onSubmitNow(UserAnswer.Text(text)) } else dialogFailed = true
+        if (!text.isNullOrBlank()) { dialogFailed = false; tried(text) } else dialogFailed = true
     }
 
     PromptCard(vm, exercise.text, speakable = true)
     Muted(exercise.translation)
     val open = grade == null
     // One slot per word of the sentence, filled as the phone writes words down; after grading, the word-by-word result below.
-    if (open && support == SpeechSupport.READY && granted) {
+    if (open && (support == SpeechSupport.READY && granted || support == SpeechSupport.DIALOG && tries.isNotEmpty())) {
         WordsInDirection(vm.isRtl(vm.active?.target)) { WordSlots(slots, tried = tries.isNotEmpty(), revealed = revealed) }
         if (revealed) Revealed(vm, slots.filter { !it.heard })
         else if (tries.isNotEmpty() && !listening && !thinking) Text(stringResource(R.string.speak_try_missing, tries.size + 1, MAX_SPEAK_TRIES),
@@ -638,7 +647,7 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
         }
         SpeechSupport.DIALOG -> if (dialog.resolveActivity(context.packageManager) == null) Muted(stringResource(R.string.ex_no_recognizer)) else {
             if (dialogFailed) SpeakNote(stringResource(R.string.speak_dialog_failed_title), stringResource(R.string.speak_dialog_failed_body, language)) {}
-            SoftButton(stringResource(if (heard == null && !dialogFailed) R.string.ex_tap_speak else R.string.ex_speak_again), { vm.stopAudio(); launcher.launch(dialog) }, Modifier.fillMaxWidth(), enabled = open)
+            SoftButton(stringResource(if (tries.isEmpty() && !dialogFailed) R.string.ex_tap_speak else R.string.ex_speak_again), { vm.stopAudio(); launcher.launch(dialog) }, Modifier.fillMaxWidth(), enabled = open && !revealed)
         }
         SpeechSupport.READY -> when {
             !granted && refused -> SpeakNote(stringResource(R.string.speak_mic_off_title), stringResource(R.string.speak_mic_off_body)) {
@@ -679,7 +688,7 @@ private fun SpeakView(vm: AppViewModel, exercise: Exercise.Speak, turn: Int, gra
         }
     }
     // While trying: the last try. Once graded: the first try, which is the one graded.
-    (if (grade != null) heard else tries.lastOrNull() ?: heard)?.let { Text(stringResource(R.string.ex_heard, it), style = SoftType.body, color = LocalSoft.current.muted) }
+    (if (grade != null) heard else tries.lastOrNull { it.isNotBlank() } ?: heard)?.let { Text(stringResource(R.string.ex_heard, it), style = SoftType.body, color = LocalSoft.current.muted) }
 }
 
 /** Tries at one sentence before the missing words are shown and said, so nobody gets stuck on one sound. */
@@ -772,7 +781,7 @@ internal fun problemText(p: SpeechProblem) = when (p) {
 
 /** Why speaking can't happen yet, and what to do: a title, one or two sentences, then the actions. */
 @Composable
-private fun SpeakNote(title: String, body: String, actions: @Composable () -> Unit) = SoftCard(gap = Spacing.s) {
+internal fun SpeakNote(title: String, body: String, actions: @Composable () -> Unit) = SoftCard(gap = Spacing.s) {
     Text(title, style = SoftType.strong, color = LocalSoft.current.text)
     Text(body, style = SoftType.body, color = LocalSoft.current.text)
     actions()

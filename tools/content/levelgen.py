@@ -56,7 +56,7 @@ def existing_ids(n: int) -> dict[str, str]:
     out = {}
     for d in ("vocab", "sentences", "words", "grammar"):
         for f in (FR / d).glob("*.yaml"):
-            if f.stem in (f"l{n}", f"b1-l{n}", f"b2-l{n}"):
+            if f.stem in (f"l{n}", f"b1-l{n}", f"b2-l{n}", f"c1-l{n}"):
                 continue
             for e in yaml.safe_load(f.read_text(encoding="utf-8")) or []:
                 out[e["id"]] = f.name

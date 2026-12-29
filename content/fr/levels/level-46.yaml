@@ -1,0 +1,43 @@
+id: fr.l46
+ordinal: 46
+stage: 5
+cefr: C1.1
+units:
+  - id: fr.l46.u1
+    grammar: [fr.g.describing-symptoms]
+    lessons:
+      - {id: fr.l46.u1.k1, kind: learn, vocab: [fr.v.la-douleur, fr.v.le-symptome, fr.v.aigu],
+         sentences: [fr.s.j-ai-une-douleur-dans-le-dos-depuis-trois-jours, fr.s.quel-est-le-symptome-principal, fr.s.c-est-une-douleur-aigue-ici]}
+      - {id: fr.l46.u1.k2, kind: learn, vocab: [fr.v.l-ordonnance, fr.v.soigner, fr.v.guerir],
+         sentences: [fr.s.le-medecin-m-a-donne-une-ordonnance, fr.s.il-faut-soigner-ce-rhume, fr.s.je-suis-completement-gueri]}
+      - {id: fr.l46.u1.k3, kind: listening}
+      - {id: fr.l46.u1.k4, kind: checkpoint}
+  - id: fr.l46.u2
+    grammar: [fr.g.se-faire-treatment]
+    lessons:
+      - {id: fr.l46.u2.k1, kind: learn, vocab: [fr.v.se-faire-operer, fr.v.le-genou, fr.v.vacciner],
+         sentences: [fr.s.elle-se-fait-operer-du-genou-demain, fr.s.je-me-suis-fait-vacciner-hier, fr.s.tu-devrais-te-faire-soigner]}
+      - {id: fr.l46.u2.k2, kind: learn, vocab: [fr.v.se-remettre, fr.v.le-traitement, fr.v.la-convalescence],
+         sentences: [fr.s.je-me-remets-doucement-de-l-operation, fr.s.le-traitement-dure-deux-semaines, fr.s.il-est-en-convalescence-chez-ses-parents]}
+      - {id: fr.l46.u2.k3, kind: speaking, sentences: [fr.s.j-ai-une-douleur-dans-le-dos-depuis-trois-jours, fr.s.il-est-en-convalescence-chez-ses-parents, fr.s.je-me-remets-doucement-de-l-operation, fr.s.le-medecin-m-a-donne-une-ordonnance]}
+      - {id: fr.l46.u2.k4, kind: checkpoint}
+  - id: fr.l46.u3
+    grammar: [fr.g.health-idioms]
+    lessons:
+      - {id: fr.l46.u3.k1, kind: learn, vocab: [fr.v.le-coup-de-barre, fr.v.etre-sur-les-rotules, fr.v.patraque],
+         sentences: [fr.s.apres-le-dejeuner-j-ai-toujours-un-coup-de-barre, fr.s.je-suis-sur-les-rotules-ce-soir, fr.s.je-me-sens-un-peu-patraque]}
+      - {id: fr.l46.u3.k2, kind: learn, vocab: [fr.v.une-sante-de-fer, fr.v.le-moral, fr.v.se-menager],
+         sentences: [fr.s.ma-grand-mere-a-une-sante-de-fer, fr.s.j-ai-le-moral-a-zero-aujourd-hui, fr.s.menage-toi-un-peu-tu-travailles-trop]}
+      - {id: fr.l46.u3.k3, kind: review}
+      - {id: fr.l46.u3.k4, kind: checkpoint}
+  - id: fr.l46.u4
+    grammar: [fr.g.health-system]
+    lessons:
+      - {id: fr.l46.u4.k1, kind: learn, vocab: [fr.v.la-mutuelle, fr.v.la-securite-sociale, fr.v.l-arret-maladie],
+         sentences: [fr.s.la-mutuelle-rembourse-le-reste, fr.s.avec-la-securite-sociale-une-partie-est-remboursee, fr.s.le-medecin-m-a-mis-en-arret-maladie]}
+      - {id: fr.l46.u4.k2, kind: learn, vocab: [fr.v.les-urgences, fr.v.le-depistage, fr.v.la-prevention],
+         sentences: [fr.s.on-l-a-emmene-aux-urgences, fr.s.le-depistage-est-gratuit-a-partir-de-cinquante-ans, fr.s.la-prevention-coute-moins-cher-que-le-traitement]}
+      - {id: fr.l46.u4.k3, kind: speaking, sentences: [fr.s.avec-la-securite-sociale-une-partie-est-remboursee, fr.s.le-depistage-est-gratuit-a-partir-de-cinquante-ans, fr.s.apres-le-dejeuner-j-ai-toujours-un-coup-de-barre, fr.s.la-prevention-coute-moins-cher-que-le-traitement]}
+      - {id: fr.l46.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

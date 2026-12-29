@@ -1,0 +1,43 @@
+id: fr.l54
+ordinal: 54
+stage: 6
+cefr: C1.1
+units:
+  - id: fr.l54.u1
+    grammar: [fr.g.economy]
+    lessons:
+      - {id: fr.l54.u1.k1, kind: learn, vocab: [fr.v.l-inflation, fr.v.le-pouvoir-d-achat, fr.v.ronger],
+         sentences: [fr.s.l-inflation-ronge-le-pouvoir-d-achat, fr.s.le-pouvoir-d-achat-des-menages-a-baisse, fr.s.l-inflation-a-atteint-cinq-pour-cent]}
+      - {id: fr.l54.u1.k2, kind: learn, vocab: [fr.v.la-croissance, fr.v.ralentir, fr.v.le-taux],
+         sentences: [fr.s.la-croissance-ralentit-depuis-un-an, fr.s.le-taux-de-chomage-est-en-baisse, fr.s.les-taux-d-interet-ont-encore-augmente]}
+      - {id: fr.l54.u1.k3, kind: listening}
+      - {id: fr.l54.u1.k4, kind: checkpoint}
+  - id: fr.l54.u2
+    grammar: [fr.g.debt]
+    lessons:
+      - {id: fr.l54.u2.k1, kind: learn, vocab: [fr.v.le-pret, fr.v.la-dette, fr.v.s-endetter],
+         sentences: [fr.s.on-a-fait-un-pret-sur-vingt-ans, fr.s.ils-se-sont-endettes-pour-acheter-la-maison, fr.s.cette-dette-pese-sur-l-entreprise]}
+      - {id: fr.l54.u2.k2, kind: learn, vocab: [fr.v.joindre-les-deux-bouts, fr.v.le-decouvert, fr.v.fauche],
+         sentences: [fr.s.on-a-du-mal-a-joindre-les-deux-bouts, fr.s.je-suis-a-decouvert-depuis-le-dix, fr.s.je-suis-fauche-jusqu-a-la-fin-du-mois]}
+      - {id: fr.l54.u2.k3, kind: speaking, sentences: [fr.s.ils-se-sont-endettes-pour-acheter-la-maison, fr.s.le-pouvoir-d-achat-des-menages-a-baisse, fr.s.les-taux-d-interet-ont-encore-augmente, fr.s.je-suis-fauche-jusqu-a-la-fin-du-mois]}
+      - {id: fr.l54.u2.k4, kind: checkpoint}
+  - id: fr.l54.u3
+    grammar: [fr.g.saving-investing]
+    lessons:
+      - {id: fr.l54.u3.k1, kind: learn, vocab: [fr.v.epargner, fr.v.l-epargne, fr.v.investir],
+         sentences: [fr.s.j-epargne-un-peu-chaque-mois, fr.s.toute-mon-epargne-est-sur-ce-compte, fr.s.elle-a-investi-dans-l-immobilier]}
+      - {id: fr.l54.u3.k2, kind: learn, vocab: [fr.v.la-bourse, fr.v.rentable, fr.v.la-perte],
+         sentences: [fr.s.la-bourse-a-chute-hier, fr.s.ce-placement-n-est-pas-tres-rentable, fr.s.l-entreprise-a-subi-une-perte-importante]}
+      - {id: fr.l54.u3.k3, kind: review}
+      - {id: fr.l54.u3.k4, kind: checkpoint}
+  - id: fr.l54.u4
+    grammar: [fr.g.condition-conjunctions]
+    lessons:
+      - {id: fr.l54.u4.k1, kind: learn, vocab: [fr.v.tant-que, fr.v.du-moment-que, fr.v.bas],
+         sentences: [fr.s.tant-que-les-taux-restent-bas-on-emprunte, fr.s.du-moment-que-tu-rembourses-ca-va, fr.s.les-prix-sont-tres-bas-en-ce-moment]}
+      - {id: fr.l54.u4.k2, kind: learn, vocab: [fr.v.des-lors-que, fr.v.l-impot, fr.v.la-taxe],
+         sentences: [fr.s.des-lors-que-le-contrat-est-signe-il-faut-payer, fr.s.l-impot-sur-le-revenu-augmente-l-an-prochain, fr.s.le-prix-comprend-la-taxe]}
+      - {id: fr.l54.u4.k3, kind: speaking, sentences: [fr.s.des-lors-que-le-contrat-est-signe-il-faut-payer, fr.s.l-impot-sur-le-revenu-augmente-l-an-prochain, fr.s.tant-que-les-taux-restent-bas-on-emprunte, fr.s.l-entreprise-a-subi-une-perte-importante]}
+      - {id: fr.l54.u4.k4, kind: checkpoint}
+scenarios: []
+test: {pass_mark: 80}

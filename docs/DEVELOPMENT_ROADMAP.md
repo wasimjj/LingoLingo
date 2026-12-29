@@ -31,7 +31,8 @@ The milestone sections below keep their original wording. This table is the curr
 | Voices | Every course line, word and tile has a recorded clip except "bu", "œufs" and "eu", which use the phone's voice. All clips are AI-made; final approval needs a native French listener. |
 | Phone tests | Levels 20–40 on the QA app (2026-12-19): 63 lessons, no crash, no wrong grading. Its findings were fixed. |
 | AI tutor (M4) | Chat, voice calls, learning/immersion/interview modes. Hosted free models with fallback: Groq → Gemini → OpenRouter (Cerebras and ChatGPT are supported but off; free services only). Not built yet: learner memory, session summaries, cost dashboard. |
-| Hosting (M10) | In progress. Oracle Always Free VM (A1.Flex, Paris) waits for capacity, with automatic retries. Google Cloud e2-micro is the backup, waiting for billing to activate. |
+| Hosting (M10) | In progress. Oracle Always Free VM (A1.Flex, Paris) waits for capacity, with automatic retries. Google Cloud e2-micro is the backup, waiting for billing to activate. The deploy kit is ready and was tested locally in Docker: `deploy/deploy.sh <ip>` sets up Caddy HTTPS on `<ip>.sslip.io`, the API, Postgres, Redis and a daily database backup ([deploy/README.md](../deploy/README.md)). |
+| Play Store (M10) | Ready in the repo: in-app account deletion, upload-key signing through `keystore.properties`, a privacy policy page at `/privacy`, Data safety answers and a listing draft ([RELEASE.md](RELEASE.md)). Owner steps: contact email in the policy, upload key, developer account (US$25), the children decision, closed test. |
 | Tests | 283 Android unit tests, server and content tests green (2026-12-21). |
 
 **Waiting on people:**
@@ -39,7 +40,7 @@ The milestone sections below keep their original wording. This table is the curr
 - **Owner:** Kami mascot concept (M3 WP5), the 6 B1 conversation drafts.
 - **Native Urdu review:** Urdu content is still future work.
 
-**Next:** finish hosting, then the Play Store basics from M10 (release signing, privacy policy, listing) so testers can use the released Levels 1–20.
+**Next:** deploy once a VM exists, then the owner's Play Console steps in [RELEASE.md](RELEASE.md), so testers can use the released Levels 1–20.
 
 ## Milestones
 

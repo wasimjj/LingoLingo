@@ -1,0 +1,148 @@
+# English overlay for level 62. Drafted by AI: not yet reviewed.
+fr.l62:
+  title: "Street French"
+  description: "Understand slang, verlan and the way French people really talk among friends."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand everyday slang words"}
+    - {id: g2, review: draft_ai, text: "Recognise verlan, words said backwards"}
+    - {id: g3, review: draft_ai, text: "Follow casual spoken grammar and choose the right register"}
+fr.l62.u1:
+  title: "Everyday slang"
+  description: "Familiar words you hear everywhere."
+  tip: "Le pote = friend. La thune = money. Un truc = a thing. Use them with friends, not in a job interview."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand everyday slang"}
+    - {id: g2, review: draft_ai, text: "Know when slang is not appropriate"}
+fr.l62.u1.k1: {title: "My mate"}
+fr.l62.u1.k2: {title: "Stuff"}
+fr.l62.u1.k3: {title: "Listen: what are they saying?"}
+fr.l62.u1.k4: {title: "Checkpoint"}
+fr.l62.u2:
+  title: "Backwards"
+  description: "Verlan turns syllables around."
+  tip: "Verlan = l'envers (backwards). Fou → ouf. Louche → chelou. Lourd → relou. Fête → teuf."
+  goals:
+    - {id: g1, review: draft_ai, text: "Recognise common verlan words"}
+    - {id: g2, review: draft_ai, text: "Work out a verlan word from its syllables"}
+fr.l62.u2.k1: {title: "That's crazy"}
+fr.l62.u2.k2: {title: "Party time"}
+fr.l62.u2.k3: {title: "Decode the verlan"}
+fr.l62.u2.k4: {title: "Checkpoint"}
+fr.l62.u3:
+  title: "Reactions"
+  description: "How friends react."
+  tip: "Kiffer = to love. Vachement = really. Galérer = to struggle. Ça craint = that sucks."
+  goals:
+    - {id: g1, review: draft_ai, text: "React like a native speaker among friends"}
+    - {id: g2, review: draft_ai, text: "Say you are struggling"}
+fr.l62.u3.k1: {title: "I love it"}
+fr.l62.u3.k2: {title: "What a nightmare"}
+fr.l62.u3.k3: {title: "Review"}
+fr.l62.u3.k4: {title: "Checkpoint"}
+fr.l62.u4:
+  title: "How people really talk"
+  description: "Casual spoken grammar."
+  tip: "In speech, \"ne\" often disappears: Je sais pas. \"Il y a\" becomes \"y a\". \"Tu es\" becomes \"t'es\"."
+  goals:
+    - {id: g1, review: draft_ai, text: "Understand casual spoken grammar"}
+    - {id: g2, review: draft_ai, text: "Switch between casual and standard French"}
+fr.l62.u4.k1: {title: "Don't worry"}
+fr.l62.u4.k2: {title: "I get it"}
+fr.l62.u4.k3: {title: "Switch register"}
+fr.l62.u4.k4: {title: "Checkpoint"}
+
+fr.s.je-vais-au-resto-avec-un-pote: {tr: "I'm going to a restaurant with a mate."}
+fr.s.j-ai-plus-de-thune: {tr: "I've got no cash left.", alt: ["I'm out of money."]}
+fr.s.c-est-mon-meilleur-pote: {tr: "He's my best mate."}
+fr.s.on-va-bouffer-quelque-part: {tr: "Shall we grab something to eat?"}
+fr.s.passe-moi-le-truc-la: {tr: "Pass me that thing there."}
+fr.s.ce-bouquin-est-genial: {tr: "This book is great."}
+fr.s.c-est-ouf-ce-concert: {tr: "This concert is amazing!"}
+fr.s.ton-voisin-est-un-peu-chelou: {tr: "Your neighbour is a bit weird."}
+fr.s.qu-est-ce-qu-il-est-relou: {tr: "He's so annoying!"}
+fr.s.on-fait-une-teuf-samedi: {tr: "We're having a party on Saturday."}
+fr.s.c-est-zarbi-cette-histoire: {tr: "This story is weird."}
+fr.s.elle-etait-trop-venere: {tr: "She was really angry."}
+fr.s.je-kiffe-trop-ce-film: {tr: "I really love this film!"}
+fr.s.c-est-vachement-bien-ici: {tr: "It's really nice here."}
+fr.s.tu-viens-carrement: {tr: "Are you coming? Totally!"}
+fr.s.j-ai-galere-pour-trouver-une-place: {tr: "I struggled to find a parking space."}
+fr.s.les-transports-aujourd-hui-c-est-la-galere: {tr: "Public transport today is a nightmare."}
+fr.s.ton-train-est-annule-ca-craint: {tr: "Your train is cancelled? That sucks."}
+fr.s.t-inquiete-je-m-en-occupe: {tr: "Don't worry, I'll take care of it."}
+fr.s.ca-roule-a-demain: {tr: "All good, see you tomorrow!"}
+fr.s.laisse-tomber-c-est-pas-grave: {tr: "Forget it, it doesn't matter."}
+fr.s.j-ai-rien-pige: {tr: "I didn't get any of it."}
+fr.s.le-film-bof: {tr: "The film? Meh."}
+fr.s.j-ai-trop-la-dalle-on-mange: {tr: "I'm starving, shall we eat?"}
+fr.g.familiar-register:
+  title: "Familiar words"
+  summary: "Je vais au resto avec un pote. J'ai plus de thune."
+  body: |
+    | Familiar | Standard | English |
+    |---|---|---|
+    | **un pote** | un ami | a mate |
+    | **la thune** | l'argent | cash |
+    | **bouffer** | manger | to eat |
+    | **un truc** | une chose | a thing |
+    | **un bouquin** | un livre | a book |
+    | **le resto** | le restaurant | the restaurant |
+fr.v.le-pote: {gloss: ["the mate", "the buddy"]}
+fr.v.la-thune: {gloss: ["cash", "money (slang)"]}
+fr.v.le-resto: {gloss: ["the restaurant (familiar)"]}
+fr.v.bouffer: {gloss: ["to eat (familiar)"]}
+fr.v.le-truc: {gloss: ["the thing", "the stuff"]}
+fr.v.le-bouquin: {gloss: ["the book (familiar)"]}
+fr.g.verlan:
+  title: "Verlan"
+  summary: "C'est ouf ! Il est un peu chelou."
+  body: |
+    **Verlan** swaps the syllables of a word (*l'envers* → *verlan*).
+
+    | Verlan | From | Meaning |
+    |---|---|---|
+    | **ouf** | fou | crazy, amazing |
+    | **chelou** | louche | dodgy, weird |
+    | **relou** | lourd | annoying |
+    | **la teuf** | la fête | the party |
+    | **zarbi** | bizarre | weird |
+    | **vénère** | énervé | angry |
+fr.v.ouf: {gloss: ["crazy", "amazing (verlan)"]}
+fr.v.chelou: {gloss: ["weird", "dodgy (verlan)"]}
+fr.v.relou: {gloss: ["annoying (verlan)"]}
+fr.v.la-teuf: {gloss: ["the party (verlan)"]}
+fr.v.zarbi: {gloss: ["weird (verlan)"]}
+fr.v.venere: {gloss: ["angry (verlan)"]}
+fr.g.casual-reactions:
+  title: "Casual reactions"
+  summary: "Je kiffe trop ce film ! J'ai galéré pour trouver."
+  body: |
+    - **kiffer** — to love, to be into · **trop** — really (*trop bien*)
+    - **vachement** — really, very
+    - **galérer** — to struggle · **la galère** — a pain, a nightmare
+    - **Ça craint.** — That sucks.
+    - **Carrément !** — Totally! · **T'inquiète.** — Don't worry.
+fr.v.kiffer: {gloss: ["to love", "to be into (slang)"]}
+fr.v.vachement: {gloss: ["really", "very (familiar)"]}
+fr.v.carrement: {gloss: ["totally", "completely"]}
+fr.v.galerer: {gloss: ["to struggle (familiar)"]}
+fr.v.la-galere: {gloss: ["the nightmare", "the hassle"]}
+fr.v.ca-craint: {gloss: ["that sucks"]}
+fr.g.spoken-grammar:
+  title: "Casual spoken grammar"
+  summary: "Je sais pas. Y a personne. T'inquiète, ça roule."
+  body: |
+    | Spoken | Standard |
+    |---|---|
+    | *Je sais **pas**.* | *Je **ne** sais pas.* |
+    | ***Y a** personne.* | ***Il y a** personne / Il n'y a personne.* |
+    | ***T'es** où ?* | *Tu es où ?* |
+    | ***On** y va.* | *Nous y allons.* |
+
+    Use it with friends. In writing and formal speech, keep the standard forms.
+fr.v.t-inquiete: {gloss: ["don't worry (casual)"]}
+fr.v.ca-roule: {gloss: ["all good", "fine (casual)"]}
+fr.v.laisser-tomber: {gloss: ["to drop it", "to forget it"]}
+fr.v.piger: {gloss: ["to get it", "to understand (familiar)"]}
+fr.v.bof: {gloss: ["meh", "so-so"]}
+fr.v.avoir-la-dalle: {gloss: ["to be starving (slang)"]}

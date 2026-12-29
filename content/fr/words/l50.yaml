@@ -1,0 +1,28 @@
+# Level 50: Living abroad. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.w.expatriee", text: "expatriée", ipa: "ɛks.pa.tʁi.je", of: "s'expatrier", review: "draft_ai"}
+- {id: "fr.w.canada", text: "Canada", ipa: "ka.na.da", review: "draft_ai"}
+- {id: "fr.w.adapte", text: "adapté", ipa: "a.dap.te", of: "s'adapter", review: "draft_ai"}
+- {id: "fr.w.adaptee", text: "adaptée", ipa: "a.dap.te", of: "s'adapter", review: "draft_ai"}
+- {id: "fr.w.rythme", text: "rythme", ipa: "ʁitm", review: "draft_ai"}
+- {id: "fr.w.local", text: "local", ipa: "lɔ.kal", review: "draft_ai"}
+- {id: "fr.w.choc", text: "choc", ipa: "ʃɔk", review: "draft_ai"}
+- {id: "fr.w.culturel", text: "culturel", ipa: "kyl.ty.ʁɛl", review: "draft_ai"}
+- {id: "fr.w.mal", text: "mal", ipa: "mal", review: "draft_ai"}
+- {id: "fr.w.total", text: "total", ipa: "tɔ.tal", review: "draft_ai"}
+- {id: "fr.w.integrer", text: "intégrer", ipa: "ɛ̃.te.ɡʁe", review: "draft_ai"}
+- {id: "fr.w.s-integrer", text: "s'intégrer", ipa: "sɛ̃.te.ɡʁe", review: "draft_ai"}
+- {id: "fr.w.contrairement", text: "contrairement", ipa: "kɔ̃.tʁɛʁ.mɑ̃", review: "draft_ai"}
+- {id: "fr.w.inverse", text: "inverse", ipa: "ɛ̃.vɛʁs", review: "draft_ai"}
+- {id: "fr.w.l-inverse", text: "l'inverse", ipa: "lɛ̃.vɛʁs", of: "le + inverse", review: "draft_ai"}
+- {id: "fr.w.calmes", text: "calmes", ipa: "kalm", of: "calme", review: "draft_ai"}
+- {id: "fr.w.habitudes", text: "habitudes", ipa: "a.bi.tyd", of: "habitude", review: "draft_ai"}
+- {id: "fr.w.different", text: "diffèrent", ipa: "di.fɛʁ", of: "différer", review: "draft_ai"}
+- {id: "fr.w.deteste", text: "déteste", ipa: "de.tɛst", of: "détester", review: "draft_ai"}
+- {id: "fr.w.bruit", text: "bruit", ipa: "bʁɥi", review: "draft_ai"}
+- {id: "fr.w.francais", text: "Français", ipa: "fʁɑ̃.sɛ", review: "draft_ai"}
+- {id: "fr.w.administratives", text: "administratives", ipa: "ad.mi.nis.tʁa.tiv", of: "administratif", review: "draft_ai"}
+- {id: "fr.w.file", text: "file", ipa: "fil", review: "draft_ai"}
+- {id: "fr.w.d-attente", text: "d'attente", ipa: "da.tɑ̃t", of: "de + attente", review: "draft_ai"}
+- {id: "fr.w.vouvoie", text: "vouvoie", ipa: "vu.vwa", of: "vouvoyer", review: "draft_ai"}
+- {id: "fr.w.patron", text: "patron", ipa: "pa.tʁɔ̃", review: "draft_ai"}
+- {id: "fr.w.dine-2", text: "dîne", ipa: "din", of: "dîner", review: "draft_ai"}

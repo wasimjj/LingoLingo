@@ -1,0 +1,172 @@
+# Level 60 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 60
+cefr: C1.2
+stage: 6
+title: Speaking in public
+description: Give a speech or presentation in French, from the first words to the questions at the end.
+goals:
+  - Open and close a speech with the right formulas
+  - Structure a presentation and stress key points
+  - Handle your voice, nerves and the questions from the audience
+units:
+  - title: Taking the floor
+    description: Opening a speech.
+    tip: 'Prendre la parole = to take the floor. Avoir le trac = to have stage fright.'
+    goals: [Open a speech politely, Talk about stage fright]
+    grammar:
+      id: fr.g.opening-a-speech
+      title: "Opening a speech"
+      summary: Mesdames et Messieurs, je tiens d'abord à vous remercier d'être venus.
+      body: |
+        - **Mesdames et Messieurs**, … — Ladies and gentlemen, …
+        - **Chers collègues**, … — Dear colleagues, …
+        - **Je tiens d'abord à remercier** … — First I'd like to thank…
+        - **C'est un honneur pour moi de** … — It's an honour for me to…
+        - **prendre la parole** — to take the floor · **le discours** — the speech
+    lessons:
+      - title: Ladies and gentlemen
+        vocab:
+          - [le discours, noun, lə.dis.kuʁ, le-dis-cours, "🎤", [the speech], luh dees-KOOR, {g: m}]
+          - [prendre la parole, expression, pʁɑ̃dʁ.la.pa.ʁɔl, pren-dre-la-pa-role, "🙋", [to take the floor, to speak], prahndr la pa-ROL, {ex: prends la parole}]
+          - [l'honneur, noun, lɔ.nœʁ, l'ho-nneur, "🏅", [the honour], lo-NUHR, {g: m}]
+        sentences:
+          - ["Mesdames et Messieurs, je tiens d'abord à vous remercier d'être venus.", "Ladies and gentlemen, first I'd like to thank you for coming.", []]
+          - ["C'est un honneur pour moi de prendre la parole.", "It's an honour for me to speak.", []]
+          - ["Son discours a duré vingt minutes.", "Her speech lasted twenty minutes.", ["His speech lasted twenty minutes."]]
+      - title: Stage fright
+        vocab:
+          - [le trac, noun, lə.tʁak, le-trac, "😬", [stage fright, nerves], luh TRAK, {g: m}]
+          - [l'auditoire, noun, lo.di.twaʁ, l'au-di-toire, "👥", [the audience], loh-dee-TWAR, {g: m}]
+          - [le public, noun, lə.py.blik, le-pu-blic, "🎭", [the audience, the public], luh pew-BLEEK, {g: m}]
+        sentences:
+          - ["J'ai toujours le trac avant de parler.", "I always get nervous before speaking.", []]
+          - ["L'auditoire était très attentif.", "The audience was very attentive.", []]
+          - ["Le public a applaudi longtemps.", "The audience applauded for a long time.", []]
+    third: "Listen: how does the speech start?"
+  - title: The common thread
+    description: Structuring a presentation.
+    tip: 'En premier lieu / en second lieu = firstly / secondly. Le fil conducteur = the common thread.'
+    goals: [Structure a presentation, Stress the key points]
+    grammar:
+      id: fr.g.structuring-a-talk
+      title: "Structuring a talk"
+      summary: En premier lieu, je présenterai le contexte. Je voudrais souligner un point.
+      body: |
+        - **En premier lieu / En second lieu**, … — Firstly / Secondly
+        - **Je voudrais souligner que** … — I'd like to stress that…
+        - **le fil conducteur** — the common thread
+        - **une anecdote** — an anecdote
+        - **la diapositive** (la diapo) — the slide
+    lessons:
+      - title: Firstly
+        vocab:
+          - [en premier lieu, adverb, ɑ̃.pʁə.mje.ljø, en-pre-mier-lieu, "1️⃣", [firstly, in the first place], ahn pruh-myay LYUH]
+          - [souligner, verb, su.li.ɲe, sou-li-gner, "🖍️", [to stress, to underline], soo-lee-NYAY]
+          - [le contexte, noun, lə.kɔ̃.tɛkst, le-con-texte, "🗺️", [the context, the background], luh kohn-TEKST, {g: m}]
+        sentences:
+          - ["En premier lieu, je présenterai le contexte.", "Firstly, I'll present the background.", []]
+          - ["Je voudrais souligner un point important.", "I'd like to stress an important point.", []]
+          - ["Sans le contexte, on ne comprend rien.", "Without the context, you understand nothing.", []]
+      - title: The thread
+        vocab:
+          - [le fil conducteur, noun, lə.fil.kɔ̃.dyk.tœʁ, le-fil-con-duc-teur, "🧵", [the common thread], luh feel kohn-dewk-TUHR, {g: m}]
+          - [l'anecdote, noun, la.nɛk.dɔt, l'a-nec-dote, "📖", [the anecdote], la-nek-DOT, {g: f}]
+          - [la diapositive, noun, la.dja.pɔ.zi.tiv, la-dia-po-si-tive, "🖼️", [the slide], la dya-po-zee-TEEV, {g: f}]
+        sentences:
+          - ["Quel est le fil conducteur de ton exposé ?", "What is the common thread of your talk?", []]
+          - ["Commence par une anecdote.", "Start with an anecdote.", []]
+          - ["Passons à la diapositive suivante.", "Let's move on to the next slide.", []]
+    third: Plan a talk
+  - title: Voice and body
+    description: Delivery means voice, pace, eye contact and gestures.
+    tip: 'Articuler = to speak clearly. Le débit = the pace of speech. Percutant = punchy, striking.'
+    goals: [Give advice on delivery, Describe a convincing speaker]
+    grammar:
+      id: fr.g.delivery
+      title: "Delivery"
+      summary: Articule et ralentis ton débit. Son intervention était percutante.
+      body: |
+        - **articuler** — to speak clearly · **le débit** — the pace of speech
+        - **le regard** — eye contact, the gaze
+        - **le geste** — the gesture
+        - **improviser** — to improvise
+        - **percutant(e)** — punchy · **convaincant(e)** — convincing
+    lessons:
+      - title: Speak clearly
+        vocab:
+          - [articuler, verb, aʁ.ti.ky.le, ar-ti-cu-ler, "👄", [to speak clearly, to articulate], ar-tee-kew-LAY, {ex: articule}]
+          - [le débit, noun, lə.de.bi, le-dé-bit, "⏱️", [the pace (of speech), the flow], luh day-BEE, {g: m}]
+          - [le regard, noun, lə.ʁə.ɡaʁ, le-re-gard, "👁️", [the gaze, eye contact], luh ruh-GAR, {g: m}]
+        sentences:
+          - ["Articule et ralentis ton débit.", "Speak clearly and slow down your pace.", []]
+          - ["Son débit est beaucoup trop rapide.", "Her pace is far too fast.", ["He speaks far too fast."]]
+          - ["Cherche le regard du public.", "Make eye contact with the audience.", []]
+      - title: Punchy
+        vocab:
+          - [le geste, noun, lə.ʒɛst, le-geste, "👐", [the gesture], luh ZHEST, {g: m}]
+          - [improviser, verb, ɛ̃.pʁɔ.vi.ze, im-pro-vi-ser, "🎷", [to improvise], an-pro-vee-ZAY]
+          - [percutant, adjective, pɛʁ.ky.tɑ̃, per-cu-tant, "🥊", [punchy, striking], pair-kew-TAHN, {fem: percutante, fem_ipa: pɛʁ.ky.tɑ̃t}]
+        sentences:
+          - ["Chaque geste doit avoir un sens.", "Every gesture must have a purpose.", []]
+          - ["J'ai dû improviser la fin.", "I had to improvise the ending.", []]
+          - ["Ton introduction est très percutante.", "Your introduction is very punchy.", []]
+    third: Review
+  - title: Any questions?
+    description: Q&A and closing.
+    tip: 'Céder la parole = to hand over the floor. Je vous remercie de votre attention = thank you for listening.'
+    goals: [Handle questions from the audience, Close a speech]
+    grammar:
+      id: fr.g.closing-a-speech
+      title: "Questions and closing"
+      summary: Je vous remercie de votre attention. Je cède la parole à ma collègue.
+      body: |
+        - **Avez-vous des questions ?** — Do you have any questions?
+        - **C'est une excellente question.** — That's an excellent question.
+        - **Permettez-moi de vous interrompre.** — Allow me to interrupt you.
+        - **céder la parole à** — to hand over the floor to
+        - **Je vous remercie de votre attention.** — Thank you for your attention.
+    lessons:
+      - title: A good question
+        vocab:
+          - [interrompre, verb, ɛ̃.te.ʁɔ̃pʁ, in-te-rrom-pre, "✋", [to interrupt], an-tay-ROHNPR]
+          - [pertinent, adjective, pɛʁ.ti.nɑ̃, per-ti-nent, "🎯", [relevant, apt], pair-tee-NAHN, {fem: pertinente, fem_ipa: pɛʁ.ti.nɑ̃t}]
+          - [permettre, verb, pɛʁ.mɛtʁ, per-mettre, "🙏", [to allow], pair-METR, {ex: permettez-moi}]
+        sentences:
+          - ["C'est une question très pertinente.", "That's a very relevant question.", []]
+          - ["Permettez-moi de vous interrompre.", "Allow me to interrupt you.", []]
+          - ["Désolé, je ne voulais pas t'interrompre.", "Sorry, I didn't mean to interrupt you.", [], ["Désolée, je ne voulais pas t'interrompre."]]
+      - title: Thank you for listening
+        vocab:
+          - [céder la parole, expression, se.de.la.pa.ʁɔl, cé-der-la-pa-role, "🎙️", [to hand over the floor], say-DAY la pa-ROL, {ex: cède la parole}]
+          - [l'attention, noun, la.tɑ̃.sjɔ̃, l'a-tten-tion, "👂", [the attention], la-tahn-SYOHN, {g: f}]
+          - [conclure, verb, kɔ̃.klyʁ, con-clure, "🏁", [to conclude], kohn-KLEWR]
+        sentences:
+          - ["Je cède la parole à ma collègue.", "I'll hand over to my colleague.", []]
+          - ["Je vous remercie de votre attention.", "Thank you for your attention.", []]
+          - ["Pour conclure, je dirais que tout reste possible.", "To conclude, I would say that everything is still possible.", []]
+    third: Give your speech
+glossary:
+  - [mesdames, me.dam, madame, [ladies]]
+  - [messieurs, me.sjø, monsieur, [gentlemen]]
+  - ["d'abord", da.bɔʁ, "", [first]]
+  - [honneur, ɔ.nœʁ, "", [honour]]
+  - [parole, pa.ʁɔl, "", [word, floor], "prendre la parole = to take the floor"]
+  - [attentif, a.tɑ̃.tif, "", [attentive]]
+  - [présenterai, pʁe.zɑ̃t.ʁe, présenter, [will present]]
+  - [fil, fil, "", [thread]]
+  - [conducteur, kɔ̃.dyk.tœʁ, "", [guiding], "le fil conducteur = the common thread"]
+  - [exposé, ɛks.po.ze, "", [talk, presentation]]
+  - [passons, pa.sɔ̃, passer, ["let's move on"]]
+  - [suivante, sɥi.vɑ̃t, suivant, [next]]
+  - [articule, aʁ.ti.kyl, articuler, [speak clearly]]
+  - [ralentis, ʁa.lɑ̃.ti, ralentir, [slow down]]
+  - [rapide, ʁa.pid, "", [fast]]
+  - [introduction, ɛ̃.tʁɔ.dyk.sjɔ̃, "", [introduction]]
+  - [percutante, pɛʁ.ky.tɑ̃t, percutant, [punchy]]
+  - [permettez-moi, pɛʁ.mɛ.te.mwa, permettre, [allow me]]
+  - ["t'interrompre", tɛ̃.te.ʁɔ̃pʁ, te + interrompre, [interrupt you]]
+  - [cède, sɛd, céder, [hand over]]
+  - [dirais, di.ʁɛ, dire, [would say]]
+  - [pertinente, pɛʁ.ti.nɑ̃t, pertinent, [relevant]]
+  - [question, kɛs.tjɔ̃, "", [question]]
+  - [remercie, ʁə.mɛʁ.si, remercier, [thank]]

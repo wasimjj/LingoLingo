@@ -3,7 +3,7 @@
       Urdu interface strings. Drafted by AI, not yet reviewed by a native speaker.
       Keep names and placeholders (%1$s, %2$d…) identical to values/strings.xml (tools/i18n check below the tests).
     -->
-    <string name="app_name">MultiLingo</string>
+    <string name="app_name">Speako</string>
 
     <plurals name="a11y_stars">
         <item quantity="one">%2$d میں سے %1$d ستارہ</item>
@@ -72,7 +72,7 @@
     <string name="net_unexpected_response">سرور کا غیر متوقع جواب</string>
     <string name="net_not_configured">اس ورژن میں آن لائن سہولتیں سیٹ نہیں ہیں۔</string>
     <string name="net_timeout">سرور نے جواب دینے میں بہت دیر کر دی۔</string>
-    <string name="net_unreachable">‏MultiLingo سرور تک رسائی نہیں ہو رہی۔</string>
+    <string name="net_unreachable">‏Speako سرور تک رسائی نہیں ہو رہی۔</string>
     <string name="net_rate_limited">بہت زیادہ کوششیں۔ ایک منٹ بعد دوبارہ کوشش کریں۔</string>
     <string name="net_server_error">سرور میں مسئلہ ہوا۔ بعد میں دوبارہ کوشش کریں۔</string>
     <string name="net_request_failed">درخواست ناکام ہوئی (%1$d)۔</string>
@@ -205,7 +205,6 @@
     <string name="level_test">لیول ٹیسٹ</string>
     <string name="level_test_passed">پاس۔ مشق کے لیے جب چاہیں دوبارہ دیں۔</string>
     <string name="level_test_available">پاس ہونے کے لیے %1$d%%۔ اس میں اس لیول کا سب کچھ ملا جلا ہے۔</string>
-    <string name="level_test_locked">ٹیسٹ دینے کے لیے اس لیول کے سب اسباق مکمل کریں۔</string>
     <string name="level_test_retake">ٹیسٹ دوبارہ دیں</string>
     <string name="level_conversations">حقیقی زندگی کی گفتگو</string>
     <string name="level_vocab">اس لیول کے الفاظ</string>
@@ -315,9 +314,9 @@
     <string name="speak_dialog_failed_title">فون سن نہیں سکا</string>
     <string name="speak_dialog_failed_body">آپ کے فون کی اسپیچ سروس نے کوئی لفظ نہیں لوٹایا۔ شاید اس کے لیے %1$s انسٹال نہیں: Android کی ترتیبات میں زبانیں، اسپیچ یا وائس اِن پُٹ دیکھیں۔ کچھ بھی غلط نہیں گنا گیا۔</string>
     <string name="speak_mic_title">بولنے کے لیے مائیکروفون چاہیے</string>
-    <string name="speak_mic_body">‏MultiLingo صرف تب سنتی ہے جب آپ جواب بول رہے ہوں۔ آپ کی آواز اسی فون پر رہتی ہے اور کبھی اپ لوڈ نہیں ہوتی۔</string>
+    <string name="speak_mic_body">‏Speako صرف تب سنتی ہے جب آپ جواب بول رہے ہوں۔ آپ کی آواز اسی فون پر رہتی ہے اور کبھی اپ لوڈ نہیں ہوتی۔</string>
     <string name="speak_mic_allow">مائیکروفون کی اجازت دیں</string>
-    <string name="speak_mic_off_title">‏MultiLingo کے لیے مائیکروفون بند ہے</string>
+    <string name="speak_mic_off_title">‏Speako کے لیے مائیکروفون بند ہے</string>
     <string name="speak_mic_off_body">جواب بولنے کے لیے ترتیبات، پھر اجازتیں، پھر مائیکروفون کھولیں اور “صرف ایپ استعمال کرتے وقت اجازت دیں” چنیں۔ یا بغیر غلطی کے چھوڑنے کے لیے “ابھی بولنا ممکن نہیں” پر ٹیپ کریں۔</string>
     <string name="speak_open_settings">ترتیبات کھولیں</string>
     <string name="speak_get_ready">تیار ہو جائیں…</string>
@@ -555,7 +554,7 @@
     <string name="scenario_scripted">لکھی ہوئی (آف لائن)</string>
     <string name="scenario_ai">‏AI کردار</string>
     <string name="scenario_ai_body">ایک AI کردار ادا کرتا ہے اور آپ کی کسی بھی بات کا جواب دے سکتا ہے۔ AI غلطی کر سکتا ہے؛ آپ کے ہدف جانچے ہوئے جوابوں سے پرکھے جاتے ہیں۔ سائن اِن اور سرور ضروری ہیں۔</string>
-    <string name="scenario_scripted_body">کئی ممکنہ راستوں والی لکھی ہوئی گفتگو۔ جواب لکھیں یا ٹیپ کریں؛ یہ آف لائن چلتی ہے۔</string>
+    <string name="scenario_scripted_body">کئی ممکنہ راستوں والی لکھی ہوئی گفتگو۔ جواب بولیں، لکھیں یا ٹیپ کریں؛ یہ آف لائن چلتی ہے۔</string>
     <string name="scenario_start">گفتگو شروع کریں</string>
     <string name="scenario_hide_translation">ترجمہ چھپائیں</string>
     <string name="scenario_translate">ترجمہ</string>
@@ -576,7 +575,7 @@
     <string name="tutor_mode_immersion">ڈوب کر</string>
     <string name="tutor_mode_interview">انٹرویو</string>
     <string name="tutor_sign_in_title">ٹیوٹر سے بات کرنے کے لیے سائن اِن کریں</string>
-    <string name="tutor_sign_in_body">ٹیوٹر MultiLingo سرور پر چلتا ہے، اس لیے مفت اکاؤنٹ چاہیے۔ آپ کے اسباق اس کے بغیر چلتے ہیں۔</string>
+    <string name="tutor_sign_in_body">ٹیوٹر Speako سرور پر چلتا ہے، اس لیے مفت اکاؤنٹ چاہیے۔ آپ کے اسباق اس کے بغیر چلتے ہیں۔</string>
     <string name="tutor_account_settings">اکاؤنٹ کی ترتیبات</string>
     <string name="tutor_ask_anything">کچھ بھی پوچھیں</string>
     <string name="tutor_intro">ٹیوٹر ایک AI ہے۔ یہ آپ کا موجودہ سبق اور وہ الفاظ جانتا ہے جن میں آپ اکثر غلطی کرتے ہیں۔</string>
@@ -615,7 +614,7 @@
         <item quantity="other">%1$s · %2$d/%3$d لیول</item>
     </plurals>
     <string name="progress_cefr_unavailable">اس کورس کے لیے CEFR کوریج دستیاب نہیں۔</string>
-    <string name="progress_cefr_note">لیول ہر لیول میں بتائے گئے طریقے سے CEFR درجوں سے ملتے ہیں؛ MultiLingo کوئی سرکاری CEFR امتحان نہیں۔</string>
+    <string name="progress_cefr_note">لیول ہر لیول میں بتائے گئے طریقے سے CEFR درجوں سے ملتے ہیں؛ Speako کوئی سرکاری CEFR امتحان نہیں۔</string>
     <string name="progress_achievements">کامیابیاں · %1$d/%2$d</string>
     <string name="profile_title">پروفائل</string>
     <string name="profile_you">آپ</string>
@@ -695,6 +694,8 @@
     <string name="account_ai_offline_reason">سرور سے جڑ گئے · AI ٹیوٹر آف لائن: %1$s</string>
     <string name="account_pitch">اپنی ترقی محفوظ کرنے اور دوسرے آلات پر استعمال کرنے کے لیے مفت اکاؤنٹ بنائیں۔ یہ اختیاری ہے۔</string>
     <string name="account_sign_in">سائن اِن</string>
+    <string name="account_google">Google کے ساتھ جاری رکھیں</string>
+    <string name="account_google_failed">Google سے سائن اِن نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
     <string name="account_create">اکاؤنٹ بنائیں</string>
     <string name="account_create_confirm">بنائیں</string>
     <string name="account_signed_in_as">بطور %1$s سائن اِن</string>
@@ -704,6 +705,11 @@
     <string name="account_sync_now">ابھی ہم آہنگ کریں</string>
     <string name="account_sign_out">سائن آؤٹ</string>
     <string name="account_signed_out">سائن آؤٹ ہو گئے۔ آپ کی ترقی اسی آلے پر رہے گی۔</string>
+    <string name="account_delete">اکاؤنٹ حذف کریں</string>
+    <string name="account_delete_title">کیا آپ اپنا اکاؤنٹ حذف کرنا چاہتے ہیں؟</string>
+    <string name="account_delete_body">آپ کا اکاؤنٹ اور سرور پر اس کا سارا ڈیٹا ہمیشہ کے لیے حذف ہو جائے گا: ای میل، پروفائل، سنک کی گئی پیش رفت اور لیڈر بورڈ۔ اس فون پر آپ کی پیش رفت باقی رہے گی۔</string>
+    <string name="account_delete_confirm">ہمیشہ کے لیے حذف کریں</string>
+    <string name="account_deleted">اکاؤنٹ حذف ہو گیا۔ آپ کی پیش رفت اس آلے پر باقی ہے۔</string>
     <string name="account_synced">ترقی ہم آہنگ ہو گئی۔</string>
     <string name="account_email">ای میل</string>
     <string name="account_password">پاس ورڈ</string>
@@ -711,6 +717,7 @@
     <string name="account_explanations_in">وضاحتیں اس زبان میں</string>
 
     <string name="onb_pitch">وہ زبان سیکھیں جو لوگ واقعی بولتے ہیں: مختصر اسباق، حقیقی زندگی کی گفتگو اور ایک صابر AI ٹیوٹر۔</string>
+    <string name="onb_pitch_offline">مختصر اسباق اور حقیقی زندگی کی گفتگو کے ساتھ وہ زبان سیکھیں جو لوگ واقعی بولتے ہیں۔</string>
     <string name="onb_learn_title">آپ کیا سیکھنا چاہتے ہیں؟</string>
     <plurals name="onb_levels">
         <item quantity="one">%1$s · %2$d لیول</item>
@@ -773,8 +780,7 @@
     <!-- Unlocks and the weekly leaderboard -->
     <string name="unlock_achievement">کامیابی کھل گئی!</string>
     <string name="unlock_item">نئی چیز کھل گئی</string>
-    <string name="unlock_boost">‏XP بوسٹ کھل گیا</string>
-    <string name="unlock_running">ابھی جاری ہے</string>
+    <string name="boost_mult">%1$d×</string>
     <string name="ach_new">نیا</string>
     <string name="board_title">ہفتہ وار لیڈر بورڈ</string>
     <string name="board_loading">لیڈر بورڈ لوڈ ہو رہا ہے…</string>
@@ -810,4 +816,30 @@
     <string name="call_subtitles_hide">سب ٹائٹل چھپائیں</string>
     <string name="call_subtitles_show">سب ٹائٹل دکھائیں</string>
     <string name="call_end">کال ختم کریں</string>
+    <string name="level_test_skip">آپ آگے بڑھنے کے لیے اسباق کے بغیر ابھی بھی ٹیسٹ دے سکتے ہیں۔</string>
+    <string name="path_skip_ahead">آگے بڑھیں</string>
+    <string name="level_jump_title">کیا آپ یہ پہلے سے جانتے ہیں؟</string>
+    <string name="level_jump_body" tools:ignore="PluralsCandidate">یہاں سے شروع کرنے کے لیے لیول %1$d کا ٹیسٹ پاس کریں۔ پاس نہ ہوں تو کچھ نہیں بدلے گا۔</string>
+    <string name="jump_title">آپ بہت اچھا کر رہے ہیں! 🎉</string>
+    <string name="jump_body" tools:ignore="PluralsCandidate">ہمارے خیال میں آپ لیول %1$d کے لیے تیار ہیں: %2$s۔ کوشش کریں گے؟ ٹیسٹ پاس نہ ہو تو کچھ نہیں بدلے گا۔</string>
+    <string name="jump_take" tools:ignore="PluralsCandidate">لیول %1$d کا ٹیسٹ دیں</string>
+    <string name="jump_stay">اپنے لیول پر رہیں</string>
+    <string name="talk_mic_off_body">بول کر جواب دینے کے لیے سیٹنگز، پھر اجازتیں، پھر مائیکروفون کھولیں اور “صرف ایپ استعمال کرتے وقت” چنیں۔ آپ لکھنا بھی جاری رکھ سکتے ہیں۔</string>
+    <string name="talks_for_you">آپ کے لیے گفتگو</string>
+    <string name="why_title">آپ کیوں سیکھ رہے ہیں؟</string>
+    <string name="why_body">ہم آپ کے لیے موزوں گفتگو تجویز کریں گے۔ آپ اسے کبھی بھی بدل سکتے ہیں۔</string>
+    <string name="why_travel">✈️ سفر</string>
+    <string name="why_living">🏡 بیرونِ ملک رہائش</string>
+    <string name="why_work">💼 کام</string>
+    <string name="why_people">❤️ خاندان اور دوست</string>
+    <string name="why_studies">🎓 تعلیم</string>
+    <string name="why_fun">🎈 صرف شوق کے لیے</string>
+    <string name="usage_title">Speako کو بہتر بنانے میں مدد کریں گے؟</string>
+    <string name="usage_body">کیا ہم اسباق کے بارے میں اعداد و شمار جمع کر سکتے ہیں؟ ان میں صرف کیا گیا وقت، اسکور، ادھورے اسباق، بار بار غلط ہونے والے الفاظ اور فون کا ماڈل اور ملک جیسی بنیادی معلومات شامل ہیں۔ آپ کا نام، ای میل، آواز یا لکھی ہوئی کوئی بات کبھی نہیں۔ Google Analytics انہیں ہمارے لیے پروسیس کرتا ہے۔ صرف تب ہاں کہیں جب آپ کی عمر 16 سال یا زیادہ ہو۔ آپ اسے ترتیبات میں بدل سکتے ہیں۔</string>
+    <string name="usage_yes">ہاں، اعداد و شمار شیئر کریں</string>
+    <string name="usage_no">نہیں، شیئر نہ کریں</string>
+    <string name="usage_switch">استعمال کے اعداد و شمار شیئر کریں</string>
+    <string name="update_title">جاری رکھنے کے لیے Speako کو اپ ڈیٹ کریں</string>
+    <string name="update_body">نیا ورژن تیار ہے۔ آپ کی پیش رفت محفوظ رہے گی۔</string>
+    <string name="update_action">ابھی اپ ڈیٹ کریں</string>
 </resources>

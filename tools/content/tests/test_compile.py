@@ -200,6 +200,19 @@ def test_scenarios_validate_and_pack(content, tmp_path):
     assert pack["levels"][0]["scenarios"] == ["fr.sc.t"]  # attached to its unlock level automatically
 
 
+def test_unapproved_story_scenes_stay_out_of_the_store_app(content, tmp_path):
+    d = make_course(content, "fr", "fr", ["en"], {"en": {**full_overlay("fr", "en"), **_scenario_overlay()}})
+
+    def shipped(name, review, **how):
+        dump(d / "scenarios" / "s.yaml", [_scenario(story=True, review=review)])
+        cc.compile_all(content, tmp_path / name, cc.Report(), **how)
+        return json.loads((tmp_path / name / "fr-en-s01.json").read_text(encoding="utf-8"))["scenarios"]
+    assert shipped("debug", "draft_ai")["fr.sc.t"]["story"] is True
+    assert "fr.sc.t" in shipped("qa", "draft_ai", release=True, all_levels=True)
+    assert shipped("store", "draft_ai", release=True) == {}
+    assert "fr.sc.t" in shipped("approved", "reviewed", release=True)
+
+
 def test_scenario_structure_errors(content):
     bad = _scenario(objectives=["order", "pay"], turns=[
         {"id": "t1", "by": "ghost", "say": "?", "replies": [
@@ -337,7 +350,8 @@ def test_real_course_unit_facts_and_cefr_coverage():
     fr = next(c for c in loaded if c.id == "fr")
     assert {lv["ordinal"]: fr.level_coverage(lv) for lv in fr.levels} == {
         1: ["Pre-A1"], 2: ["A1"], 3: ["A1"], 4: ["A1"], 5: ["A1", "A2"], 6: ["A1", "A2"], 7: ["A2"], 8: ["A1", "A2"], 9: ["A2"], 10: ["A2"], 11: ["A2"], 12: ["A2"], 13: ["A2"], 14: ["A2"], 15: ["B1"], 16: ["B1"], 17: ["B1"], 18: ["B1"], 19: ["B1"], 20: ["B1"],
-        **{n: ["B1"] for n in range(21, 31)}, **{n: ["B2"] for n in range(31, 41)}}
+        **{n: ["B1"] for n in range(21, 31)}, **{n: ["B2"] for n in range(31, 41)},
+        **{n: ["C1"] for n in range(41, len(fr.levels) + 1)}}
     assert not [w for w in rep.warnings if "does not match the grammar" in w]  # after the level 2 fix (Q3)
     lvl2 = next(lv for lv in fr.levels if lv["ordinal"] == 2)
     assert lvl2["id"] == "fr.l02" and lvl2["cefr"] == "A1.1" and len(lvl2["units"]) == 4
@@ -395,9 +409,9 @@ def test_release_stops_at_release_levels(tmp_path):
         assert rep.errors == [], rep.errors
         fr = [p for p in index["packs"] if p["course"] == "fr" and p["explain"] == "en"]
         top = max(lv for p in fr for lv in p["levels"])
-        assert top == (20 if release else 40)
+        assert top == (20 if release else len(list((REPO / "content" / "fr" / "levels").glob("level-*.yaml"))))
         assert next(c for c in index["courses"] if c["id"] == "fr")["levels"][-1] == top
         assert (tmp_path / name / "fr-en-s03.json").exists() is not release
     rep = cc.Report()  # the QA app's release build keeps every level, still with approved outcomes only
     index = cc.compile_all(REPO / "content", tmp_path / "qa", rep, True, all_levels=True)
-    assert rep.errors == [] and max(lv for p in index["packs"] if p["course"] == "fr" for lv in p["levels"]) == 40
+    assert rep.errors == [] and max(lv for p in index["packs"] if p["course"] == "fr" for lv in p["levels"]) == len(list((REPO / "content" / "fr" / "levels").glob("level-*.yaml")))

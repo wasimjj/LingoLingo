@@ -28,7 +28,10 @@ ASSETS = ROOT / "app" / "src" / "main" / "assets" / "voices"
 LOG = TAKES / "log.json"
 ESPEAK = {"fr": "fr-fr", "es": "es", "de": "de"}
 # The same words, punctuated the way the engine says them properly. What the app shows does not change.
-SPOKEN = {("david", "Parfait. On commence !"): "Parfait, on commence !"}
+SPOKEN = {("david", "Parfait. On commence !"): "Parfait, on commence !",
+          # The letter M, which the engine reads as "mieux" or "hein".
+          ("sarah", "Allez tout droit, puis à gauche. Une table pour deux, à Paris, avec M. ! Vous y allez ?"): "Allez tout droit, puis à gauche. Une table pour deux, à Paris, avec Emme ! Vous y allez ?",
+          ("sarah", "M. ? Je connais Marc, Marie et Michel. Michel, c'est mon mari. Ce n'est pas lui, j'espère !"): "Emme ? Je connais Marc, Marie et Michel. Michel, c'est mon mari. Ce n'est pas lui, j'espère !"}
 # Short words the engine said wrong in every take, given to it in another spelling of the same sound. The app still shows the word.
 SAY = {"y": "I", "eu": "U", "queue": "Keu", "août": "Oute", "bu": "Bue", "œufs": "Eux"}
 # Words that sound exactly alike: without a good take of its own, a word plays the speaker's take of the other.
@@ -135,7 +138,13 @@ def name(c, text):
     return hashlib.sha1(f"{VOICES[c]['id']}|{LANG}|{text}".encode()).hexdigest()[:12]
 
 
+# How speech recognition writes centuries.
+CENTURY = {"IIe": "deuxième", "XVIe": "seizième", "XVIIIe": "dix-huitième"}
+
+
 def phones(text):
+    text = re.sub(r"\b[IVX]+e\b", lambda m: CENTURY.get(m[0], m[0]), text)
+    text = text.replace("nonante", "90")  # recognition writes the number; whether "nonante" was said is for the phoneme check
     # How speech recognition writes prices, times and weights.
     for a, b in ((r"(\d+)[,.](\d\d)\s*(?:€|euros?)", r"\1 euros \2"), (r"(\d+)\s*€", r"\1 euros"), (r"(\d+)\s*h\s*(\d\d)", r"\1 heures \2"), (r"(\d+)\s*h\b", r"\1 heures"),
                  (r"\b1\s*kg\b", "un kilo"), (r"(\d+)\s*kg\b", r"\1 kilos")):

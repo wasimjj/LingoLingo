@@ -1,0 +1,141 @@
+# English overlay for level 52. Drafted by AI: not yet reviewed.
+fr.l52:
+  title: "Cinema and series"
+  description: "Talk about films and series like a critic, and stress what matters with ce qui… c'est."
+  goals:
+    - {id: g1, review: draft_ai, text: "Stress what you liked with ce qui / ce que… c'est"}
+    - {id: g2, review: draft_ai, text: "Talk about directing, filming and dubbing"}
+    - {id: g3, review: draft_ai, text: "Give a sharp verdict on a film or series"}
+fr.l52.u1:
+  title: "What I love is…"
+  description: "Putting the important part at the end with ce qui / ce que… c'est."
+  tip: "Ce qui me plaît, c'est la musique. Ce que je préfère, c'est la fin. Ce dont j'ai besoin, c'est…"
+  goals:
+    - {id: g1, review: draft_ai, text: "Stress what you liked most"}
+    - {id: g2, review: draft_ai, text: "Use ce qui"}
+    - {id: g3, review: draft_ai, text: "ce que and ce dont"}
+fr.l52.u1.k1: {title: "What I like"}
+fr.l52.u1.k2: {title: "What I remember"}
+fr.l52.u1.k3: {title: "Listen: what did they like?"}
+fr.l52.u1.k4: {title: "Checkpoint"}
+fr.l52.u2:
+  title: "On set"
+  description: "Filming, trailers and special effects."
+  tip: "Tourner un film = to shoot a film. Le tournage = the shoot. La bande-annonce = the trailer."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about how a film was made"}
+    - {id: g2, review: draft_ai, text: "Describe a trailer"}
+fr.l52.u2.k1: {title: "The shoot"}
+fr.l52.u2.k2: {title: "The trailer"}
+fr.l52.u2.k3: {title: "Describe a film"}
+fr.l52.u2.k4: {title: "Checkpoint"}
+fr.l52.u3:
+  title: "Original version"
+  description: "Subtitles, dubbing, episodes and seasons."
+  tip: "En VO (version originale) = in the original language. Sous-titré = subtitled. Doublé = dubbed."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how you prefer to watch"}
+    - {id: g2, review: draft_ai, text: "Talk about episodes and seasons"}
+fr.l52.u3.k1: {title: "Subtitled"}
+fr.l52.u3.k2: {title: "Season two"}
+fr.l52.u3.k3: {title: "Review"}
+fr.l52.u3.k4: {title: "Checkpoint"}
+fr.l52.u4:
+  title: "The verdict"
+  description: "Giving a strong opinion on a film."
+  tip: "Un navet = a flop, a terrible film (literally \"a turnip\"). Bluffant = amazing. Culte = cult."
+  goals:
+    - {id: g1, review: draft_ai, text: "Give a strong verdict"}
+    - {id: g2, review: draft_ai, text: "Talk about success and failure"}
+fr.l52.u4.k1: {title: "Breathtaking"}
+fr.l52.u4.k2: {title: "A flop"}
+fr.l52.u4.k3: {title: "Give your verdict"}
+fr.l52.u4.k4: {title: "Checkpoint"}
+
+fr.s.ce-qui-me-plait-c-est-la-mise-en-scene: {tr: "What I like is the directing."}
+fr.s.ce-que-je-retiens-c-est-la-fin: {tr: "What stays with me is the ending.", alt: ["What I take away is the ending."]}
+fr.s.le-realisateur-a-tout-filme-en-une-nuit: {tr: "The director filmed everything in one night."}
+fr.s.ce-dont-je-me-souviens-c-est-la-musique: {tr: "What I remember is the music."}
+fr.s.ce-qui-me-gene-ce-sont-les-longueurs: {tr: "What bothers me are the slow parts."}
+fr.s.le-scenario-est-tres-original: {tr: "The screenplay is very original."}
+fr.s.le-film-a-ete-tourne-en-bretagne: {tr: "The film was shot in Brittany."}
+fr.s.le-tournage-a-dure-six-mois: {tr: "The shoot lasted six months."}
+fr.s.les-effets-speciaux-sont-impressionnants: {tr: "The special effects are impressive."}
+fr.s.la-bande-annonce-donne-envie: {tr: "The trailer really makes you want to see it."}
+fr.s.le-jeu-des-acteurs-est-juste: {tr: "The acting is spot on."}
+fr.s.ca-ne-me-donne-pas-envie: {tr: "It doesn't make me want to.", alt: ["It doesn't appeal to me."]}
+fr.s.je-prefere-voir-les-films-en-version-originale: {tr: "I prefer to watch films in the original version."}
+fr.s.il-est-sous-titre-en-francais: {tr: "Is it subtitled in French?"}
+fr.s.le-film-est-double-en-anglais: {tr: "The film is dubbed in English."}
+fr.s.la-deuxieme-saison-est-sortie-hier: {tr: "The second season came out yesterday."}
+fr.s.hier-soir-j-ai-enchaine-cinq-episodes: {tr: "Last night I watched five episodes in a row.", alt: ["Last night I binge-watched five episodes."]}
+fr.s.ne-me-dis-pas-comment-finit-l-episode: {tr: "Don't tell me how the episode ends!"}
+fr.s.le-resultat-est-bluffant: {tr: "The result is amazing."}
+fr.s.la-fin-est-a-couper-le-souffle: {tr: "The ending is breathtaking."}
+fr.s.c-est-devenu-un-film-culte: {tr: "It has become a cult film."}
+fr.s.franchement-c-est-un-navet: {tr: "Honestly, it's a terrible film."}
+fr.s.le-film-a-ete-un-echec-commercial: {tr: "The film was a commercial flop."}
+fr.s.cette-serie-cartonne-en-ce-moment: {tr: "This series is a huge hit right now."}
+fr.g.emphasis-ce-qui-cest:
+  title: "Ce qui… c'est / ce que… c'est"
+  summary: "Ce qui me plaît, c'est la mise en scène. Ce que je retiens, c'est la fin."
+  body: |
+    | Subject | Object | After de |
+    |---|---|---|
+    | **ce qui** + verb, c'est… | **ce que** + subject + verb, c'est… | **ce dont** + subject + verb, c'est… |
+    | *Ce qui me plaît, c'est…* | *Ce que je retiens, c'est…* | *Ce dont je me souviens, c'est…* |
+
+    With a plural noun, formal French says **ce sont**: *Ce qui me gêne, ce sont les pubs.*
+fr.v.la-mise-en-scene: {gloss: ["the directing", "the staging"]}
+fr.v.le-realisateur: {gloss: ["the film director"]}
+fr.v.retenir: {gloss: ["to remember", "to take away"]}
+fr.v.les-longueurs: {gloss: ["the slow parts", "the overlong passages"]}
+fr.v.le-scenario: {gloss: ["the screenplay", "the script"]}
+fr.v.gener: {gloss: ["to bother"]}
+fr.g.filmmaking:
+  title: "Making a film"
+  summary: "Le film a été tourné en Bretagne. La bande-annonce donne envie."
+  body: |
+    - **tourner** un film — to shoot a film · **le tournage** — the shoot
+    - **la bande-annonce** — the trailer
+    - **les effets spéciaux** — special effects
+    - **le jeu des acteurs** — the acting
+    - **donner envie** — to make you want to (see it)
+fr.v.tourner: {gloss: ["to shoot (a film)", "to turn"]}
+fr.v.le-tournage: {gloss: ["the shoot", "the filming"]}
+fr.v.les-effets-speciaux: {gloss: ["special effects"]}
+fr.v.la-bande-annonce: {gloss: ["the trailer"]}
+fr.v.le-jeu: {gloss: ["the acting", "the game"]}
+fr.v.donner-envie: {gloss: ["to make you want to"]}
+fr.g.watching:
+  title: "Watching films and series"
+  summary: "Je préfère voir les films en VO sous-titrée. La deuxième saison est sortie."
+  body: |
+    - **en VO / en version originale** — in the original language
+    - **sous-titré(e)** — subtitled · **doublé(e)** — dubbed
+    - **l'épisode** (m) · **la saison** (f)
+    - **regarder en boucle** — to watch on repeat
+    - **enchaîner les épisodes** — to binge-watch
+fr.v.la-version-originale: {gloss: ["the original version"]}
+fr.v.sous-titre: {gloss: ["subtitled"]}
+fr.v.double: {gloss: ["dubbed"]}
+fr.v.l-episode: {gloss: ["the episode"]}
+fr.v.la-saison: {gloss: ["the season"]}
+fr.v.enchainer: {gloss: ["to do one after another"]}
+fr.g.film-verdict:
+  title: "Verdicts"
+  summary: "C'est un navet. La fin est à couper le souffle."
+  body: |
+    | Great | Bad |
+    |---|---|
+    | **bluffant(e)** — amazing | **un navet** — a terrible film |
+    | **à couper le souffle** — breathtaking | **raté(e)** — a failure |
+    | **un film culte** — a cult film | **un échec** — a flop |
+
+    **cartonner** (familiar) = to be a huge hit: *Le film cartonne au box-office.*
+fr.v.bluffant: {gloss: ["amazing", "mind-blowing"]}
+fr.v.a-couper-le-souffle: {gloss: ["breathtaking"]}
+fr.v.culte: {gloss: ["cult"]}
+fr.v.le-navet: {gloss: ["the terrible film", "the turnip"]}
+fr.v.l-echec: {gloss: ["the failure", "the flop"]}
+fr.v.cartonner: {gloss: ["to be a huge hit (familiar)"]}

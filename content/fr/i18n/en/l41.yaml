@@ -1,0 +1,141 @@
+# English overlay for level 41. Drafted by AI: not yet reviewed.
+fr.l41:
+  title: "Speaking with nuance"
+  description: "Soften what you say, say how much, and disagree without hurting anyone."
+  goals:
+    - {id: g1, review: draft_ai, text: "Soften a statement with the conditional and careful words"}
+    - {id: g2, review: draft_ai, text: "Say exactly how much with words like plutôt, tout juste and guère"}
+    - {id: g3, review: draft_ai, text: "Disagree politely and keep the conversation friendly"}
+fr.l41.u1:
+  title: "It would seem that…"
+  description: "The conditional makes a statement softer and less certain."
+  tip: "Il semblerait que… = It would seem that… The conditional says: I am not 100% sure."
+  goals:
+    - {id: g1, review: draft_ai, text: "Give information you are not sure of"}
+    - {id: g2, review: draft_ai, text: "Make a request sound softer"}
+fr.l41.u1.k1: {title: "It would seem"}
+fr.l41.u1.k2: {title: "Would you have a moment?"}
+fr.l41.u1.k3: {title: "Listen: how sure are they?"}
+fr.l41.u1.k4: {title: "Checkpoint"}
+fr.l41.u2:
+  title: "Rather, hardly, barely"
+  description: "Words that say exactly how much."
+  tip: "Ne… guère = hardly (formal). Tout juste = only just. Plutôt = rather."
+  goals:
+    - {id: g1, review: draft_ai, text: "Say how much with precise adverbs"}
+    - {id: g2, review: draft_ai, text: "Use ne… guère and ne… que"}
+fr.l41.u2.k1: {title: "Barely"}
+fr.l41.u2.k2: {title: "Only"}
+fr.l41.u2.k3: {title: "Say how much"}
+fr.l41.u2.k4: {title: "Checkpoint"}
+fr.l41.u3:
+  title: "I'm not sure I agree"
+  description: "Disagreeing without hurting anyone."
+  tip: "Je ne suis pas sûr que + subjunctive. Je comprends, mais… keeps the tone friendly."
+  goals:
+    - {id: g1, review: draft_ai, text: "Disagree politely"}
+    - {id: g2, review: draft_ai, text: "Recognise the other person's point"}
+fr.l41.u3.k1: {title: "I see what you mean"}
+fr.l41.u3.k2: {title: "Without contradicting you"}
+fr.l41.u3.k3: {title: "Review"}
+fr.l41.u3.k4: {title: "Checkpoint"}
+fr.l41.u4:
+  title: "Keeping it friendly"
+  description: "Finding common ground after a disagreement."
+  tip: "On est d'accord sur l'essentiel = We agree on the main thing. Trouver un terrain d'entente = find common ground."
+  goals:
+    - {id: g1, review: draft_ai, text: "Find common ground"}
+    - {id: g2, review: draft_ai, text: "End a disagreement on a good note"}
+fr.l41.u4.k1: {title: "The main thing"}
+fr.l41.u4.k2: {title: "Let's leave it there"}
+fr.l41.u4.k3: {title: "Keep it friendly"}
+fr.l41.u4.k4: {title: "Checkpoint"}
+
+fr.s.il-semblerait-que-le-train-ait-du-retard: {tr: "It would seem the train is late.", alt: ["It seems the train is delayed."]}
+fr.s.visiblement-la-reunion-est-reportee: {tr: "Apparently, the meeting has been postponed.", alt: ["Apparently the meeting is postponed.", "Clearly, the meeting has been postponed."]}
+fr.s.a-priori-il-n-y-a-pas-de-probleme: {tr: "In principle, there's no problem.", alt: ["At first sight, there's no problem."]}
+fr.s.vous-auriez-un-moment-eventuellement: {tr: "Would you possibly have a moment?", alt: ["Would you have a moment, possibly?"]}
+fr.s.c-est-une-piste-interessante: {tr: "It's an interesting lead.", alt: ["That's an interesting avenue."]}
+fr.s.ce-serait-plutot-une-hypothese: {tr: "It would be more of a hypothesis.", alt: ["It's more of a hypothesis."]}
+fr.s.le-budget-suffit-tout-juste: {tr: "The budget is only just enough.", alt: ["The budget is barely enough."]}
+fr.s.il-ne-sort-guere-depuis-l-hiver: {tr: "He hardly goes out since the winter.", alt: ["He has hardly gone out since winter."]}
+fr.s.la-soiree-etait-plutot-reussie: {tr: "The party was rather successful.", alt: ["The evening went rather well."]}
+fr.s.je-n-ai-qu-une-heure-ce-matin: {tr: "I only have one hour this morning.", alt: ["I've only got an hour this morning."]}
+fr.s.sois-un-tant-soit-peu-prudent: {tr: "Be even slightly careful.", alt: ["Be the least bit careful."]}
+fr.s.il-ne-reste-que-deux-places: {tr: "There are only two seats left.", alt: ["Only two seats are left."]}
+fr.s.je-ne-suis-pas-sur-que-ce-soit-la-meilleure-idee: {tr: "I'm not sure it's the best idea."}
+fr.s.tu-n-as-pas-tort-toutefois-il-faut-reflechir: {tr: "You're not wrong, however we need to think.", alt: ["You're not wrong, but we have to think about it."]}
+fr.s.je-vois-ce-que-tu-veux-dire-mais-c-est-risque: {tr: "I see what you mean, but it's risky."}
+fr.s.sans-vouloir-te-contredire-je-pense-autrement: {tr: "Without wanting to contradict you, I think differently."}
+fr.s.je-me-permets-de-faire-une-remarque: {tr: "Allow me to make a comment.", alt: ["May I make a remark?"]}
+fr.s.ta-remarque-est-juste-mais-incomplete: {tr: "Your comment is fair, but incomplete.", alt: ["Your remark is right, but incomplete."]}
+fr.s.on-est-d-accord-sur-l-essentiel: {tr: "We agree on the main thing.", alt: ["We agree on the essentials."]}
+fr.s.cherchons-un-terrain-d-entente: {tr: "Let's look for common ground.", alt: ["Let's find common ground."]}
+fr.s.tout-est-dans-la-nuance: {tr: "It's all in the nuance.", alt: ["Everything is in the nuance."]}
+fr.s.sur-ce-point-je-te-rejoins: {tr: "On that point, I'm with you.", alt: ["On that point, I agree with you."]}
+fr.s.restons-en-la-pour-aujourd-hui: {tr: "Let's leave it there for today."}
+fr.s.ce-n-etait-pas-une-vraie-dispute: {tr: "It wasn't a real argument.", alt: ["It wasn't a real quarrel."]}
+fr.g.softening-conditional:
+  title: "Softening with the conditional"
+  summary: "Il semblerait que le train ait du retard. Vous auriez un moment ?"
+  body: |
+    | Direct | Softer |
+    |---|---|
+    | Le train a du retard. | **Il semblerait que** le train ait du retard. |
+    | Vous avez un moment ? | Vous **auriez** un moment ? |
+    | C'est une erreur. | Ce **serait** plutôt une erreur. |
+
+    *Il semblerait que* takes the subjunctive. **A priori** = at first sight, in principle.
+fr.v.il-semblerait-que: {gloss: ["it would seem that"]}
+fr.v.visiblement: {gloss: ["apparently", "clearly", "visibly"]}
+fr.v.a-priori: {gloss: ["at first sight", "in principle"]}
+fr.v.eventuellement: {gloss: ["possibly", "if need be"], note: "not 'eventually' (= finalement)"}
+fr.v.la-piste: {gloss: ["the lead", "the avenue", "the track"]}
+fr.v.l-hypothese: {gloss: ["the hypothesis", "the possibility"]}
+fr.g.degree-adverbs:
+  title: "How much: plutôt, tout juste, guère"
+  summary: "C'est plutôt bien. Ça suffit tout juste. Il ne parle guère."
+  body: |
+    | Word | Meaning | Example |
+    |---|---|---|
+    | **plutôt** | rather, quite | *C'est plutôt réussi.* |
+    | **tout juste** | only just | *Ça suffit tout juste.* |
+    | **ne… guère** | hardly (formal) | *Il **ne** sort **guère**.* |
+    | **ne… que** | only | *Je **n'**ai **qu'**une heure.* |
+    | **un tant soit peu** | even slightly | *s'il était un tant soit peu prudent* |
+fr.v.tout-juste: {gloss: ["only just", "barely"]}
+fr.v.ne-guere: {gloss: ["hardly", "scarcely"]}
+fr.v.reussi: {gloss: ["successful", "well done"]}
+fr.v.ne-que: {gloss: ["only"]}
+fr.v.un-tant-soit-peu: {gloss: ["even slightly", "the least bit"]}
+fr.v.prudent: {gloss: ["careful", "cautious"]}
+fr.g.polite-disagreement:
+  title: "Disagreeing politely"
+  summary: "Je ne suis pas sûr que ce soit la meilleure idée. Je vois ce que tu veux dire, mais…"
+  body: |
+    - **Je ne suis pas sûr que** + subjunctive — I'm not sure that…
+    - **Je vois ce que tu veux dire, mais** … — I see what you mean, but…
+    - **Tu n'as pas tort, toutefois** … — You're not wrong, however…
+    - **Je me permets de** + infinitive — Allow me to…
+    - **Sans vouloir te contredire**, … — Without wanting to contradict you…
+fr.v.toutefois: {gloss: ["however", "nevertheless"]}
+fr.v.avoir-tort: {gloss: ["to be wrong"]}
+fr.v.la-meilleure-idee: {gloss: ["the best idea"]}
+fr.v.contredire: {gloss: ["to contradict"]}
+fr.v.se-permettre-de: {gloss: ["to allow oneself to", "to take the liberty of"]}
+fr.v.la-remarque: {gloss: ["the comment", "the remark"]}
+fr.g.common-ground:
+  title: "Finding common ground"
+  summary: "On est d'accord sur l'essentiel. Cherchons un terrain d'entente."
+  body: |
+    - **On est d'accord sur l'essentiel.** — We agree on the main thing.
+    - **Cherchons un terrain d'entente.** — Let's look for common ground.
+    - **Tout est dans la nuance.** — It's all in the nuance.
+    - **Restons-en là.** — Let's leave it there.
+    - **Sur ce point, je te rejoins.** — On that point, I'm with you.
+fr.v.l-essentiel: {gloss: ["the main thing", "the essentials"]}
+fr.v.le-terrain-d-entente: {gloss: ["the common ground"]}
+fr.v.la-nuance: {gloss: ["the nuance", "the shade"]}
+fr.v.rejoindre: {gloss: ["to agree with", "to join"]}
+fr.v.en-rester-la: {gloss: ["to leave it there"]}
+fr.v.la-dispute: {gloss: ["the argument", "the quarrel"]}

@@ -1,0 +1,140 @@
+# English overlay for level 67. Drafted by AI: not yet reviewed.
+fr.l67:
+  title: "Environment and policy"
+  description: "Demand change with the subjunctive, quote figures precisely and debate climate policy."
+  goals:
+    - {id: g1, review: draft_ai, text: "Make demands with the subjunctive (il est impératif que, réclamer que)"}
+    - {id: g2, review: draft_ai, text: "Quote statistics precisely (percentages, averages, thresholds)"}
+    - {id: g3, review: draft_ai, text: "Debate climate risks and solutions"}
+fr.l67.u1:
+  title: "Demands"
+  description: "Activists and what they demand."
+  tip: "After demands and urgency, use the subjunctive: Il est urgent que l'État agisse."
+  goals:
+    - {id: g1, review: draft_ai, text: "Make a demand with the subjunctive"}
+    - {id: g2, review: draft_ai, text: "Talk about activists and petitions"}
+fr.l67.u1.k1: {title: "It is imperative"}
+fr.l67.u1.k2: {title: "The activists"}
+fr.l67.u1.k3: {title: "Listen: what do they demand?"}
+fr.l67.u1.k4: {title: "Checkpoint"}
+fr.l67.u2:
+  title: "Figures"
+  description: "Percentages, averages and thresholds."
+  tip: "Augmenter DE 20 % = to rise BY 20%. Passer À 20 % = to reach 20%. En moyenne = on average."
+  goals:
+    - {id: g1, review: draft_ai, text: "Quote figures precisely"}
+    - {id: g2, review: draft_ai, text: "Compare with averages and thresholds"}
+fr.l67.u2.k1: {title: "On average"}
+fr.l67.u2.k2: {title: "The threshold"}
+fr.l67.u2.k3: {title: "Read the chart"}
+fr.l67.u2.k4: {title: "Checkpoint"}
+fr.l67.u3:
+  title: "Extreme weather"
+  description: "Droughts, heatwaves, floods and species at risk."
+  tip: "La canicule = the heatwave. Une espèce menacée = an endangered species."
+  goals:
+    - {id: g1, review: draft_ai, text: "Talk about extreme weather"}
+    - {id: g2, review: draft_ai, text: "Talk about biodiversity"}
+fr.l67.u3.k1: {title: "The heatwave"}
+fr.l67.u3.k2: {title: "Species at risk"}
+fr.l67.u3.k3: {title: "Review"}
+fr.l67.u3.k4: {title: "Checkpoint"}
+fr.l67.u4:
+  title: "Solutions"
+  description: "Energy, waste and regulation."
+  tip: "La sobriété = using less. Le gaspillage = waste. Interdire de + infinitive."
+  goals:
+    - {id: g1, review: draft_ai, text: "Discuss solutions"}
+    - {id: g2, review: draft_ai, text: "Talk about rules and bans"}
+fr.l67.u4.k1: {title: "Using less"}
+fr.l67.u4.k2: {title: "The rules"}
+fr.l67.u4.k3: {title: "Propose a policy"}
+fr.l67.u4.k4: {title: "Checkpoint"}
+
+fr.s.il-est-imperatif-que-nous-reduisions-nos-emissions: {tr: "It is imperative that we cut our emissions."}
+fr.s.il-est-urgent-que-le-gouvernement-prenne-des-mesures: {tr: "It is urgent that the government takes action."}
+fr.s.les-emissions-ont-baisse-de-dix-pour-cent: {tr: "Emissions have fallen by ten per cent."}
+fr.s.les-jeunes-reclament-que-l-etat-agisse: {tr: "Young people are demanding that the State act."}
+fr.s.ce-militant-se-bat-depuis-vingt-ans: {tr: "This activist has been fighting for twenty years."}
+fr.s.la-petition-a-recueilli-un-million-de-signatures: {tr: "The petition has gathered a million signatures."}
+fr.s.quel-pourcentage-de-l-energie-est-renouvelable: {tr: "What percentage of the energy is renewable?"}
+fr.s.en-moyenne-il-pleut-moins-qu-avant: {tr: "On average, it rains less than before."}
+fr.s.le-prix-de-l-eau-a-double: {tr: "The price of water has doubled."}
+fr.s.le-seuil-d-alerte-a-ete-depasse: {tr: "The alert threshold has been exceeded."}
+fr.s.la-consommation-a-diminue-de-moitie: {tr: "Consumption has been cut by half."}
+fr.s.il-ne-faut-pas-depasser-ce-seuil: {tr: "This threshold must not be crossed."}
+fr.s.la-secheresse-menace-les-recoltes: {tr: "The drought is threatening the harvests."}
+fr.s.pendant-la-canicule-restez-au-frais: {tr: "During the heatwave, stay somewhere cool."}
+fr.s.l-inondation-a-detruit-des-centaines-de-maisons: {tr: "The flood destroyed hundreds of houses."}
+fr.s.il-faut-proteger-la-biodiversite: {tr: "Biodiversity must be protected."}
+fr.s.cette-espece-a-presque-disparu: {tr: "This species has almost disappeared."}
+fr.s.une-espece-sur-huit-est-menacee: {tr: "One species in eight is endangered."}
+fr.s.une-eolienne-produit-de-l-electricite: {tr: "A wind turbine produces electricity."}
+fr.s.la-sobriete-est-la-premiere-solution: {tr: "Using less is the first solution."}
+fr.s.luttons-contre-le-gaspillage: {tr: "Let's fight waste."}
+fr.s.la-loi-interdit-de-jeter-la-nourriture: {tr: "The law bans throwing food away."}
+fr.s.la-reglementation-devient-plus-stricte: {tr: "The regulations are getting stricter."}
+fr.s.calcule-ton-empreinte-carbone: {tr: "Calculate your carbon footprint."}
+fr.g.subjunctive-demands:
+  title: "Subjunctive in demands"
+  summary: "Il est impératif que nous réduisions nos émissions. Ils réclament que l'État agisse."
+  body: |
+    These all take the **subjunctive**:
+    - **Il est impératif que** … — It is imperative that…
+    - **Il est urgent que** … — It is urgent that…
+    - **réclamer que** … — to demand that…
+    - **exiger que** … — to require that…
+
+    *Il est urgent que le gouvernement **prenne** des mesures.*
+fr.v.il-est-imperatif-que: {gloss: ["it is imperative that"]}
+fr.v.il-est-urgent-que: {gloss: ["it is urgent that"]}
+fr.v.les-emissions: {gloss: ["the emissions"]}
+fr.v.reclamer: {gloss: ["to demand", "to call for"]}
+fr.v.le-militant: {gloss: ["the activist"]}
+fr.v.la-petition: {gloss: ["the petition"]}
+fr.g.statistics:
+  title: "Talking about figures"
+  summary: "Les températures ont augmenté de deux degrés. Le seuil a été dépassé."
+  body: |
+    - **augmenter / diminuer de** 20 % — to rise / fall **by** 20%
+    - **passer de** 10 **à** 20 % — to go **from** 10 **to** 20%
+    - **doubler** — to double · **deux fois plus** — twice as much
+    - **en moyenne** — on average
+    - **dépasser le seuil** — to cross the threshold
+fr.v.le-pourcentage: {gloss: ["the percentage"]}
+fr.v.la-moyenne: {gloss: ["the average"], note: "en moyenne = on average"}
+fr.v.doubler: {gloss: ["to double"]}
+fr.v.le-seuil: {gloss: ["the threshold"]}
+fr.v.depasser: {gloss: ["to exceed", "to cross"]}
+fr.v.diminuer: {gloss: ["to decrease", "to reduce"]}
+fr.g.climate-risks:
+  title: "Climate risks"
+  summary: "La sécheresse menace les récoltes. Une espèce sur huit est menacée."
+  body: |
+    - **la sécheresse** — the drought · **la canicule** — the heatwave
+    - **l'inondation** (f) — the flood
+    - **la biodiversité** — biodiversity
+    - **l'espèce** (f) — the species · **menacé(e)** — endangered, threatened
+    - **une … sur huit** — one … in eight
+fr.v.la-secheresse: {gloss: ["the drought"]}
+fr.v.la-canicule: {gloss: ["the heatwave"]}
+fr.v.l-inondation: {gloss: ["the flood"]}
+fr.v.la-biodiversite: {gloss: ["biodiversity"]}
+fr.v.l-espece: {gloss: ["the species"]}
+fr.v.menace: {gloss: ["endangered", "threatened"]}
+fr.g.climate-solutions:
+  title: "Solutions and rules"
+  summary: "La sobriété est la première solution. La loi interdit de jeter la nourriture."
+  body: |
+    - **l'éolienne** (f) — the wind turbine
+    - **la sobriété** — using less, restraint
+    - **le gaspillage** — waste
+    - **interdire de** + infinitive — to ban from
+    - **la réglementation** — the regulations
+    - **l'empreinte carbone** (f) — the carbon footprint
+fr.v.l-eolienne: {gloss: ["the wind turbine"]}
+fr.v.la-sobriete: {gloss: ["using less", "restraint"]}
+fr.v.le-gaspillage: {gloss: ["waste"]}
+fr.v.interdire: {gloss: ["to ban", "to forbid"]}
+fr.v.la-reglementation: {gloss: ["the regulations"]}
+fr.v.l-empreinte-carbone: {gloss: ["the carbon footprint"]}

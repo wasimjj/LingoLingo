@@ -1,0 +1,185 @@
+# Level 49 spec for tools/content/levelgen.py. Drafted by AI: not yet reviewed.
+level: 49
+cefr: C1.1
+stage: 5
+title: Media and truth
+description: Read the news critically, spot unconfirmed facts and bias, and talk about social media.
+goals:
+  - Recognise unconfirmed news in the conditional
+  - Talk about fake news, denials and fact-checking
+  - Judge whether a source is biased or neutral
+units:
+  - title: Allegedly
+    description: Newspapers use the conditional for facts that are not confirmed.
+    tip: 'L''accusé aurait quitté le pays = the accused has reportedly left the country. Not confirmed!'
+    goals: [Recognise unconfirmed news, Report a claim without confirming it]
+    grammar:
+      id: fr.g.journalistic-conditional
+      title: "The conditional in the news"
+      summary: Le ministre aurait démissionné. L'incendie serait d'origine criminelle.
+      body: |
+        The conditional = the journalist does **not** confirm the fact.
+
+        | Sure | Not confirmed |
+        |---|---|
+        | *Le ministre **a démissionné**.* | *Le ministre **aurait démissionné**.* (reportedly) |
+        | *L'incendie **est** criminel.* | *L'incendie **serait** criminel.* (allegedly) |
+
+        **présumé(e)** = alleged: *le présumé coupable*.
+    lessons:
+      - title: Reportedly
+        vocab:
+          - [démissionner, verb, de.mi.sjɔ.ne, dé-mi-ssio-nner, "🚪", [to resign], day-mee-syo-NAY, {ex: démissionné}]
+          - [l'incendie, noun, lɛ̃.sɑ̃.di, l'in-cen-die, "🔥", [the fire], lan-sahn-DEE, {g: m}]
+          - [criminel, adjective, kʁi.mi.nɛl, cri-mi-nel, "🕵️", [criminal], kree-mee-NEL, {fem: criminelle, fem_ipa: kʁi.mi.nɛl}]
+        sentences:
+          - ["Le ministre aurait démissionné ce matin.", "The minister has reportedly resigned this morning.", ["The minister reportedly resigned this morning."]]
+          - ["L'incendie serait d'origine criminelle.", "The fire was allegedly started deliberately.", ["The fire is believed to be arson."]]
+          - ["Les pompiers ont maîtrisé l'incendie.", "The firefighters brought the fire under control.", []]
+      - title: The alleged culprit
+        vocab:
+          - [présumé, adjective, pʁe.zy.me, pré-su-mé, "❓", [alleged, presumed], pray-zew-MAY, {fem: présumée, fem_ipa: pʁe.zy.me}]
+          - [coupable, adjective, ku.pabl, cou-pable, "👉", [guilty], koo-PABL]
+          - [l'accusé, noun, la.ky.ze, l'a-ccu-sé, "🕶️", [the accused, the defendant], la-kew-ZAY, {g: m, fem: l'accusée, fem_ipa: la.ky.ze}]
+        sentences:
+          - ["Le présumé coupable a été arrêté.", "The alleged culprit has been arrested.", []]
+          - ["L'accusé aurait quitté le pays.", "The accused has reportedly left the country.", []]
+          - ["Il se sent coupable.", "He feels guilty.", []]
+    third: "Listen: confirmed or not?"
+  - title: Fake news
+    description: Disinformation, denials and fact-checking.
+    tip: 'Une infox = a piece of fake news (official French word). Démentir = to deny (officially).'
+    goals: [Talk about fake news, Say that something was denied or checked]
+    grammar:
+      id: fr.g.fake-news
+      title: "Fake news and denials"
+      summary: Le gouvernement a démenti l'information. C'est une infox.
+      body: |
+        - **une infox / une fausse nouvelle** — a piece of fake news
+        - **la désinformation** — disinformation
+        - **démentir** — to deny · **un démenti** — a denial
+        - **vérifier les faits** — to fact-check
+        - **relayer** une information — to pass on, to share
+    lessons:
+      - title: Officially denied
+        vocab:
+          - [démentir, verb, de.mɑ̃.tiʁ, dé-men-tir, "🙅", [to deny (officially)], day-mahn-TEER, {ex: démenti}]
+          - [l'infox, noun, lɛ̃.fɔks, l'in-fox, "🦊", [the fake news], lan-FOKS, {g: f}]
+          - [la désinformation, noun, la.de.zɛ̃.fɔʁ.ma.sjɔ̃, la-dé-sin-for-ma-tion, "🌀", [disinformation], la day-zan-for-ma-SYOHN, {g: f}]
+        sentences:
+          - ["Le gouvernement a démenti l'information.", "The government denied the report.", []]
+          - ["Méfie-toi, c'est sûrement une infox.", "Be careful, it's probably fake news.", []]
+          - ["La désinformation circule très vite.", "Disinformation spreads very fast.", []]
+      - title: Passing it on
+        vocab:
+          - [relayer, verb, ʁə.le.je, re-la-yer, "📣", [to pass on, to share, to relay], ruh-lay-YAY, {ex: relayé}]
+          - [viral, adjective, vi.ʁal, vi-ral, "🦠", [viral], vee-RAL, {fem: virale, fem_ipa: vi.ʁal}]
+          - [le fait, noun, lə.fɛ, le-fait, "📌", [the fact], luh FEH, {g: m}]
+        sentences:
+          - ["Beaucoup de médias ont relayé la rumeur.", "Many media outlets passed on the rumour.", []]
+          - ["La vidéo est devenue virale en une nuit.", "The video went viral overnight.", []]
+          - ["Le fait est que personne ne sait.", "The fact is that nobody knows.", []]
+    third: Check the facts
+  - title: Biased or neutral?
+    description: Judging how objective a source is.
+    tip: 'Partial = biased (not "partial"!). Impartial = fair, unbiased. Un parti pris = a bias.'
+    goals: [Say whether a source is biased, Explain a point of view in an article]
+    grammar:
+      id: fr.g.bias
+      title: "Bias and objectivity"
+      summary: Cet article est partial. Le journaliste a un parti pris évident.
+      body: |
+        | Biased | Fair |
+        |---|---|
+        | **partial(e)** | **impartial(e)** / **neutre** |
+        | **un parti pris** | **objectif / objective** |
+
+        **le gros titre** — the headline · **l'éditorial** (m) — the editorial
+    lessons:
+      - title: A clear bias
+        vocab:
+          - [partial, adjective, paʁ.sjal, par-tial, "↗️", [biased], par-SYAL, {fem: partiale, fem_ipa: paʁ.sjal, note: "not 'partial' (= partiel)"}]
+          - [le parti pris, noun, lə.paʁ.ti.pʁi, le-par-ti-pris, "🎭", [the bias, the prejudice], luh par-tee PREE, {g: m}]
+          - [neutre, adjective, nøtʁ, neutre, "⚪", [neutral], NUHTR]
+        sentences:
+          - ["Cet article est partial.", "This article is biased.", []]
+          - ["Le journaliste a un parti pris évident.", "The journalist has an obvious bias.", []]
+          - ["Il essaie de rester neutre.", "He tries to stay neutral.", []]
+      - title: The headline
+        vocab:
+          - [objectif, adjective, ɔb.ʒɛk.tif, ob-jec-tif, "🎯", [objective], ob-zhek-TEEF, {fem: objective, fem_ipa: ɔb.ʒɛk.tiv}]
+          - [le gros titre, noun, lə.ɡʁo.titʁ, le-gros-titre, "📰", [the headline], luh groh TEETR, {g: m}]
+          - [l'éditorial, noun, le.di.tɔ.ʁjal, l'é-di-to-rial, "🖋️", [the editorial], lay-dee-to-RYAL, {g: m}]
+        sentences:
+          - ["Ce reportage est assez objectif.", "This report is fairly objective.", []]
+          - ["Le gros titre est trompeur.", "The headline is misleading.", []]
+          - ["L'éditorial défend une position claire.", "The editorial defends a clear position.", []]
+    third: Review
+  - title: Social media
+    description: Algorithms, censorship and free speech.
+    tip: 'Les réseaux sociaux = social media. La liberté d''expression = freedom of speech.'
+    goals: [Discuss the role of social media, Talk about censorship and free speech]
+    grammar:
+      id: fr.g.social-media
+      title: "Social media"
+      summary: Les algorithmes nous enferment dans une bulle. La liberté d'expression a des limites.
+      body: |
+        - **les réseaux sociaux** — social media
+        - **l'algorithme** (m) — the algorithm
+        - **la bulle de filtres** — the filter bubble
+        - **la censure** — censorship · **censurer** — to censor
+        - **la liberté d'expression** — freedom of speech
+        - **manipuler** — to manipulate
+    lessons:
+      - title: In a bubble
+        vocab:
+          - [l'algorithme, noun, lal.ɡɔ.ʁitm, l'al-go-rithme, "🤖", [the algorithm], lal-go-REETM, {g: m}]
+          - [la bulle, noun, la.byl, la-bulle, "🫧", [the bubble], la BEWL, {g: f}]
+          - [enfermer, verb, ɑ̃.fɛʁ.me, en-fer-mer, "🔒", [to lock up, to shut in], ahn-fair-MAY, {ex: enferment}]
+        sentences:
+          - ["Les algorithmes nous enferment dans une bulle.", "Algorithms shut us in a bubble.", []]
+          - ["L'algorithme choisit ce que tu vois.", "The algorithm chooses what you see.", []]
+          - ["Il faut sortir de sa bulle.", "You have to get out of your bubble.", []]
+      - title: Free speech
+        vocab:
+          - [la censure, noun, la.sɑ̃.syʁ, la-cen-sure, "⬛", [censorship], la sahn-SEWR, {g: f}]
+          - [la liberté d'expression, noun, la.li.bɛʁ.te.dɛks.pʁɛ.sjɔ̃, la-li-ber-té-d'ex-pre-ssion, "🗽", [freedom of speech], la lee-bair-TAY dex-preh-SYOHN, {g: f}]
+          - [manipuler, verb, ma.ni.py.le, ma-ni-pu-ler, "🎎", [to manipulate], ma-nee-pew-LAY]
+        sentences:
+          - ["Certains parlent de censure.", "Some people talk of censorship.", []]
+          - ["La liberté d'expression a des limites.", "Freedom of speech has limits.", []]
+          - ["On peut facilement manipuler une image.", "You can easily manipulate an image.", []]
+    third: Debate social media
+glossary:
+  - [ministre, mi.nistʁ, "", [minister]]
+  - [démissionné, de.mi.sjɔ.ne, démissionner, [resigned]]
+  - ["d'origine", dɔ.ʁi.ʒin, de + origine, [of origin]]
+  - [criminelle, kʁi.mi.nɛl, criminel, [criminal]]
+  - [pompiers, pɔ̃.pje, pompier, [firefighters]]
+  - [maîtrisé, mɛ.tʁi.ze, maîtriser, [brought under control]]
+  - ["l'incendie", lɛ̃.sɑ̃.di, le + incendie, [the fire]]
+  - [quitté, ki.te, quitter, [left]]
+  - [démenti, de.mɑ̃.ti, démentir, [denied]]
+  - [sûrement, syʁ.mɑ̃, "", [surely, probably]]
+  - [circule, siʁ.kyl, circuler, [spreads, circulates]]
+  - [relayé, ʁə.le.je, relayer, [passed on]]
+  - [médias, me.dja, média, [media]]
+  - [devenue, də.və.ny, devenir, [become]]
+  - [virale, vi.ʁal, viral, [viral]]
+  - [faits, fɛ, fait, [facts]]
+  - [évident, e.vi.dɑ̃, "", [obvious]]
+  - [essaie, e.sɛ, essayer, [tries]]
+  - [reportage, ʁə.pɔʁ.taʒ, "", [report (on TV, in a paper)]]
+  - [titre, titʁ, "", [title]]
+  - [trompeur, tʁɔ̃.pœʁ, "", [misleading]]
+  - [défend, de.fɑ̃, défendre, [defends]]
+  - [position, po.zi.sjɔ̃, "", [position]]
+  - [claire, klɛʁ, clair, [clear]]
+  - [algorithmes, al.ɡɔ.ʁitm, algorithme, [algorithms]]
+  - [enferment, ɑ̃.fɛʁm, enfermer, [shut in]]
+  - [choisit, ʃwa.zi, choisir, [chooses]]
+  - [limites, li.mit, limite, [limits]]
+  - [image, i.maʒ, "", [image, picture]]
+  - [liberté, li.bɛʁ.te, "", [freedom]]
+  - ["d'expression", dɛks.pʁɛ.sjɔ̃, de + expression, [of expression]]
+  - [gouvernement, ɡu.vɛʁ.nə.mɑ̃, "", [government]]

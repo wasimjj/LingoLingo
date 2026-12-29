@@ -1,0 +1,25 @@
+# Level 66: Negotiation and diplomacy. French only. Drafted by AI: not yet reviewed.
+- {id: "fr.v.la-negociation", text: "la négociation", pos: "noun", gender: "f", ipa: "la.ne.ɡɔ.sja.sjɔ̃", syllables: ["la", "né", "go", "cia", "tion"], stress: 4, emoji: "🤝", examples: ["fr.s.la-negociation-a-dure-toute-la-nuit"]}
+- {id: "fr.v.la-concession", text: "la concession", pos: "noun", gender: "f", ipa: "la.kɔ̃.se.sjɔ̃", syllables: ["la", "con", "ce", "ssion"], stress: 3, emoji: "🎁", examples: ["fr.s.nous-sommes-prets-a-faire-une-concession"]}
+- {id: "fr.v.la-contrepartie", text: "la contrepartie", pos: "noun", gender: "f", ipa: "la.kɔ̃.tʁə.paʁ.ti", syllables: ["la", "con", "tre", "par", "tie"], stress: 4, emoji: "⚖️", examples: ["fr.s.qu-est-ce-que-vous-offrez-en-contrepartie"]}
+- {id: "fr.v.la-marge-de-manoeuvre", text: "la marge de manœuvre", pos: "noun", gender: "f", ipa: "la.maʁʒ.də.ma.nœvʁ", syllables: ["la", "marge", "de", "ma", "nœuvre"], stress: 4, emoji: "↔️", examples: ["fr.s.notre-marge-de-manoeuvre-est-faible"]}
+- {id: "fr.v.l-impasse", text: "l'impasse", pos: "noun", gender: "f", ipa: "lɛ̃.pas", syllables: ["l'im", "passe"], stress: 1, emoji: "🚧", examples: ["fr.s.les-discussions-sont-dans-l-impasse"]}
+- {id: "fr.v.debloquer", text: "débloquer", pos: "verb", ipa: "de.blɔ.ke", syllables: ["dé", "blo", "quer"], stress: 2, emoji: "🔓", examples: ["fr.s.il-faut-debloquer-la-situation"]}
+- {id: "fr.v.sous-reserve-de", text: "sous réserve de", pos: "preposition", ipa: "su.ʁe.zɛʁv.də", syllables: ["sous", "ré", "serve", "de"], stress: 3, emoji: "📋", examples: ["fr.s.nous-signerons-sous-reserve-de-votre-accord"]}
+- {id: "fr.v.le-cas-echeant", text: "le cas échéant", pos: "adverb", ipa: "lə.ka.e.ʃe.ɑ̃", syllables: ["le", "cas", "é", "ché", "ant"], stress: 4, emoji: "🔀", examples: ["fr.s.le-cas-echeant-nous-reviendrons-a-la-table"]}
+- {id: "fr.v.l-accord", text: "l'accord", pos: "noun", gender: "m", ipa: "la.kɔʁ", syllables: ["l'a", "ccord"], stress: 1, emoji: "✍️", examples: ["fr.s.nous-signerons-sous-reserve-de-votre-accord"]}
+- {id: "fr.v.la-ligne-rouge", text: "la ligne rouge", pos: "noun", gender: "f", ipa: "la.liɲ.ʁuʒ", syllables: ["la", "li", "gne", "rouge"], stress: 3, emoji: "🟥", examples: ["fr.s.c-est-notre-ligne-rouge"]}
+- {id: "fr.v.souple", text: "souple", pos: "adjective", ipa: "supl", syllables: ["sou", "ple"], stress: 1, emoji: "🧘", examples: ["fr.s.il-faut-rester-souple"]}
+- {id: "fr.v.l-ultimatum", text: "l'ultimatum", pos: "noun", gender: "m", ipa: "lyl.ti.ma.tɔm", syllables: ["l'ul", "ti", "ma", "tum"], stress: 3, emoji: "⏰", examples: ["fr.s.ils-ont-lance-un-ultimatum"]}
+- {id: "fr.v.la-diplomatie", text: "la diplomatie", pos: "noun", gender: "f", ipa: "la.di.plɔ.ma.si", syllables: ["la", "di", "plo", "ma", "tie"], stress: 4, emoji: "🕊️", examples: ["fr.s.la-diplomatie-demande-de-la-patience"]}
+- {id: "fr.v.le-diplomate", text: "le diplomate", pos: "noun", gender: "m", ipa: "lə.di.plɔ.mat", syllables: ["le", "di", "plo", "mate"], stress: 3, emoji: "🎩", examples: ["fr.s.ce-diplomate-parle-six-langues"]}
+- {id: "fr.v.l-ambassade", text: "l'ambassade", pos: "noun", gender: "f", ipa: "lɑ̃.ba.sad", syllables: ["l'am", "ba", "ssade"], stress: 2, emoji: "🏛️", examples: ["fr.s.adressez-vous-a-l-ambassade"]}
+- {id: "fr.v.le-sommet", text: "le sommet", pos: "noun", gender: "m", ipa: "lə.sɔ.mɛ", syllables: ["le", "so", "mmet"], stress: 2, emoji: "🏔️", examples: ["fr.s.le-sommet-reunit-vingt-chefs-d-etat"]}
+- {id: "fr.v.le-traite", text: "le traité", pos: "noun", gender: "m", ipa: "lə.tʁɛ.te", syllables: ["le", "trai", "té"], stress: 2, emoji: "📜", examples: ["fr.s.ce-traite-a-change-l-europe"]}
+- {id: "fr.v.ratifier", text: "ratifier", pos: "verb", ipa: "ʁa.ti.fje", syllables: ["ra", "ti", "fier"], stress: 2, emoji: "✅", examples: ["fr.s.le-traite-doit-etre-ratifie-par-le-parlement"]}
+- {id: "fr.v.le-differend", text: "le différend", pos: "noun", gender: "m", ipa: "lə.di.fe.ʁɑ̃", syllables: ["le", "di", "ffé", "rend"], stress: 3, emoji: "⚔️", examples: ["fr.s.le-differend-porte-sur-la-frontiere"]}
+- {id: "fr.v.la-mediation", text: "la médiation", pos: "noun", gender: "f", ipa: "la.me.dja.sjɔ̃", syllables: ["la", "mé", "dia", "tion"], stress: 3, emoji: "🧑‍⚖️", examples: ["fr.s.la-suisse-propose-sa-mediation"]}
+- {id: "fr.v.apaiser", text: "apaiser", pos: "verb", ipa: "a.pe.ze", syllables: ["a", "pai", "ser"], stress: 2, emoji: "🫗", examples: ["fr.s.il-faut-apaiser-les-tensions"]}
+- {id: "fr.v.la-tension", text: "la tension", pos: "noun", gender: "f", ipa: "la.tɑ̃.sjɔ̃", syllables: ["la", "ten", "sion"], stress: 2, emoji: "🌡️", examples: ["fr.s.la-tension-monte-entre-les-deux-pays"]}
+- {id: "fr.v.le-statu-quo", text: "le statu quo", pos: "noun", gender: "m", ipa: "lə.sta.ty.kwo", syllables: ["le", "sta", "tu", "quo"], stress: 3, emoji: "⏸️", examples: ["fr.s.personne-ne-veut-garder-le-statu-quo"]}
+- {id: "fr.v.le-porte-parole", text: "le porte-parole", pos: "noun", gender: "m", ipa: "lə.pɔʁt.pa.ʁɔl", syllables: ["le", "porte", "pa", "role"], stress: 3, emoji: "🎙️", examples: ["fr.s.le-porte-parole-n-a-fait-aucun-commentaire"]}
