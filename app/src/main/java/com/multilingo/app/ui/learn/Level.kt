@@ -291,10 +291,23 @@ internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int,
     val title = k.title ?: kind
     val best = vm.lessonBest(k.id)
     val a11y = stringResource(when (st) { NodeState.COMPLETED -> R.string.lesson_state_completed; NodeState.AVAILABLE -> R.string.lesson_state_available; NodeState.LOCKED -> R.string.lesson_state_locked }, title)
+    var asking by remember { mutableStateOf(false) }
+    if (asking) {
+        // In a level that is open: a short test on the lessons before this one. In a later level: the test of the level before it.
+        val inLevel = prog.levelUnlocked(level, vm.courseState())
+        AlertDialog(
+            onDismissRequest = { asking = false },
+            title = { Text(stringResource(R.string.level_jump_title)) },
+            text = { Text(if (inLevel) stringResource(R.string.lesson_test_body) else stringResource(R.string.level_jump_body, level - 1)) },
+            confirmButton = { TextButton(onClick = { asking = false; if (inLevel) vm.startLessonTest(level, k.id, startSession) else vm.startLevelTest(level - 1, startSession) }) {
+                Text(if (inLevel) stringResource(R.string.lesson_test_take) else stringResource(R.string.jump_take, level - 1)) } },
+            dismissButton = { TextButton(onClick = { asking = false }) { Text(stringResource(R.string.action_cancel)) } },
+        )
+    }
     val status = when (st) { NodeState.COMPLETED -> StepStatus.DONE; NodeState.LOCKED -> StepStatus.LOCKED; NodeState.AVAILABLE -> StepStatus.OPEN }
     SoftRow(
         Modifier.clip(RoundedCornerShape(SoftShape.small)).background(if (now) c.accentSoft else Color.Transparent)
-            .clickable(enabled = st != NodeState.LOCKED, role = Role.Button) { vm.startLesson(k.id, startSession) }
+            .clickable(role = Role.Button) { if (st == NodeState.LOCKED) asking = true else vm.startLesson(k.id, startSession) }
             .heightIn(min = 48.dp).padding(horizontal = Spacing.s, vertical = Spacing.xs).semantics(mergeDescendants = true) { contentDescription = a11y },
     ) {
         // [pulse]: just became the current lesson, so its marker bounces once.

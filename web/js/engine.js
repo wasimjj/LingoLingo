@@ -273,11 +273,13 @@ export function lessonState(c, lesson, s) {
   if (!levelOpen(c, lesson.level, s)) return 'locked';
   if (lesson.level < startLevel(s)) return 'open';
   const ids = c.levels.find(l => l.ordinal === lesson.level).units.flatMap(u => u.lessons.map(k => k.id)), i = ids.indexOf(lesson.id);
-  return i === 0 || s.lessons.has(ids[i - 1]) ? 'open' : 'locked';
+  return i === 0 || s.lessons.has(ids[i - 1]) || ids.slice(i).some(id => s.opened?.has(id)) ? 'open' : 'locked';
 }
 export function nextStep(c, s) {
   const l = c.levels.find(x => x.ordinal >= startLevel(s));
-  return l && { level: l.ordinal, lesson: l.units.flatMap(u => u.lessons).find(k => !s.lessons.has(k.id)) ?? null };
+  if (!l) return l;
+  const lessons = l.units.flatMap(u => u.lessons), from = Math.max(0, lessons.findLastIndex(k => s.opened?.has(k.id)));
+  return { level: l.ordinal, lesson: lessons.slice(from).find(k => !s.lessons.has(k.id)) ?? null };
 }
 
 // --- streak, XP, reviews (Streak.kt, Economy.kt, Srs.kt) ---

@@ -877,4 +877,19 @@
     <string name="update_title">Actualiza Speako para continuar</string>
     <string name="update_body">Hay una versión nueva. Tu progreso se conserva.</string>
     <string name="update_action">Actualizar ahora</string>
+    <string name="onb_check_sub">Responde 5 preguntas cortas y encontramos tu nivel</string>
+    <string name="onb_dont_know">No lo sé</string>
+    <string name="onb_level_found" tools:ignore="PluralsCandidate">Te sugerimos el nivel %1$d</string>
+    <string name="onb_level_found_body">También puedes elegir otro nivel. Los niveles anteriores siguen abiertos.</string>
+    <string name="rate_title">¿Qué tal este ejercicio?</string>
+    <string name="rate_1">Muy malo</string>
+    <string name="rate_2">Malo</string>
+    <string name="rate_3">Regular</string>
+    <string name="rate_4">Bueno</string>
+    <string name="rate_5">Muy bueno</string>
+    <string name="rate_picture">Encuentra la imagen</string>
+    <string name="rate_rewrite">Dilo de otra manera</string>
+    <string name="lesson_test_body">Aprueba una prueba corta sobre las palabras y frases anteriores a esta lección para empezar aquí. Si no la apruebas, no cambia nada.</string>
+    <string name="lesson_test_take">Hacer la prueba corta</string>
+    <string name="lesson_test_passed">¡Ya puedes empezar aquí!</string>
 </resources>

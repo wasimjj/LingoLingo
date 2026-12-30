@@ -86,7 +86,7 @@ voice reads those lines. Recordings of unreleased levels are left out. `tools/vo
    `score`, `seconds`, `answered` and `times` as metrics (all made in the console by 2026-12-29). They appear in reports only from then on.
 3. Events: `session_done`, `lesson_completed`, `session_quit`, `level_test_passed`, `level_test_failed`, `missed_again`
    (an item missed twice or more since it was last mastered), built in `ui/Usage.kt`; `survey_answer` (`level`, `question` = like, difficulty or
-   recommend, `answer` 1 to 5), asked after a level's first unit, for three levels at most (`domain/Survey.kt`).
+   recommend, `answer` 1 to 5), asked after a level's first unit, for three levels at most (`domain/Survey.kt`). The same event rates each kind of exercise once, from 1.1.4: `question` = `kind_match_pairs`, `kind_crossword`…, `answer` 1 (very bad) to 5 (very good).
 4. Crash reports (Crashlytics, free) follow the same consent. A yes given before 1.1.2 doesn't cover them: the setting must be switched off and on.
 
 ### Forced updates

@@ -869,4 +869,19 @@
     <string name="update_title">جاری رکھنے کے لیے Speako کو اپ ڈیٹ کریں</string>
     <string name="update_body">نیا ورژن تیار ہے۔ آپ کی پیش رفت محفوظ رہے گی۔</string>
     <string name="update_action">ابھی اپ ڈیٹ کریں</string>
+    <string name="onb_check_sub">5 چھوٹے سوالوں کے جواب دیں، ہم آپ کا لیول معلوم کریں گے</string>
+    <string name="onb_dont_know">مجھے نہیں معلوم</string>
+    <string name="onb_level_found" tools:ignore="PluralsCandidate">ہم لیول %1$d تجویز کرتے ہیں</string>
+    <string name="onb_level_found_body">آپ کوئی اور لیول بھی چن سکتے ہیں۔ پچھلے لیول کھلے رہتے ہیں۔</string>
+    <string name="rate_title">یہ مشق کیسی تھی؟</string>
+    <string name="rate_1">بہت بری</string>
+    <string name="rate_2">بری</string>
+    <string name="rate_3">ٹھیک ہے</string>
+    <string name="rate_4">اچھی</string>
+    <string name="rate_5">بہت اچھی</string>
+    <string name="rate_picture">تصویر تلاش کریں</string>
+    <string name="rate_rewrite">اسے دوسرے طریقے سے کہیں</string>
+    <string name="lesson_test_body">یہاں سے شروع کرنے کے لیے اس سبق سے پہلے کے الفاظ اور جملوں کا چھوٹا ٹیسٹ پاس کریں۔ پاس نہ ہوں تو کچھ نہیں بدلے گا۔</string>
+    <string name="lesson_test_take">چھوٹا ٹیسٹ دیں</string>
+    <string name="lesson_test_passed">اب آپ یہاں سے شروع کر سکتے ہیں!</string>
 </resources>

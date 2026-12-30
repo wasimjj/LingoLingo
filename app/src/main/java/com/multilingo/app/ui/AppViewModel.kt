@@ -64,6 +64,7 @@ import com.multilingo.app.domain.LessonPart
 import com.multilingo.app.domain.LessonParts
 import com.multilingo.app.domain.PartScore
 import com.multilingo.app.domain.JumpAdvice
+import com.multilingo.app.domain.LessonTests
 import com.multilingo.app.domain.LevelTests
 import com.multilingo.app.domain.NextStep
 import com.multilingo.app.domain.ProgressSnapshot
@@ -77,6 +78,8 @@ import com.multilingo.app.domain.Srs
 import com.multilingo.app.domain.StreakCalculator
 import com.multilingo.app.domain.StreakState
 import com.multilingo.app.domain.Survey
+import com.multilingo.app.domain.Placement
+import com.multilingo.app.domain.Instruction
 import com.multilingo.app.domain.UserAnswer
 import com.multilingo.app.net.ApiResult
 import com.multilingo.app.net.ServerStatus
@@ -119,6 +122,8 @@ sealed interface Activity {
 
     data class Lesson(val level: Int, val lessonId: String, val kind: LessonKind, val part: LessonPart, val parts: Int) : Activity { override val source get() = "Lesson" }
     data class LevelTest(val level: Int) : Activity { override val source get() = "LevelTest" }
+    /** A short test on the lessons before [lessonId]; passing it opens that lesson. */
+    data class LessonTest(val level: Int, val lessonId: String) : Activity { override val source get() = "LessonTest" }
     data object DailyReview : Activity { override val source get() = "DailyReview" }
     data object Mistakes : Activity { override val source get() = "Mistakes" }
 
@@ -145,7 +150,7 @@ data class ResultSummary(
     val xp: Int = result.xp,
     /** Lesson title from the course content; null for tests and reviews. */
     val title: String? = null,
-    /** Set for level tests: the level number (the UI writes "Level n test"). */
+    /** Set for level tests: the level number (the UI writes "Level n test"). A test that opens a lesson has only [levelTestPassed]. */
     val testLevel: Int? = null,
     val levelTestPassed: Boolean? = null,
     val passMark: Int? = null,
@@ -359,6 +364,25 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // --- onboarding and settings --------------------------------------------------------------------
 
+    /** The questions that find the starting level; null while they are being prepared. */
+    var placement by mutableStateOf<Placement?>(null)
+        private set
+    private var placementJob: Job? = null
+    fun preparePlacement(courseId: String, nativeLang: String) {
+        placement = null
+        placementJob?.cancel()
+        placementJob = viewModelScope.launch {
+            val info = courses.first { it.id == courseId }
+            val explain = profile.languages.copy(native = nativeLang).explainLangFor(info.explainLangs, info.target) ?: "en"
+            placement = withContext(Dispatchers.IO) {
+                // Without questions the learner simply chooses a level from the list.
+                runCatching { c.packs.load(courseId, explain).let { Placement.of(it.levels, it.course, Random(System.nanoTime())) } }.getOrElse { Placement(info.levels, emptyMap()) }
+            }
+        }
+    }
+    /** Returns the suggested level once it is found. */
+    fun answerPlacement(right: Boolean): Int? = placement?.answer(right)?.let { placement = it; if (it.question == null) it.start else null }
+
     fun completeOnboarding(courseId: String, nativeLang: String, startLevel: Int, goalMinutes: Int, name: String, why: String = "") {
         val info = courses.first { it.id == courseId }
         val langs = profile.languages.copy(native = nativeLang)
@@ -504,6 +528,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             c.profiles.tipSeen(surveyTip(it)), a.levels.count { l -> c.profiles.tipSeen(surveyTip(l.ordinal)) }) }
     }
     fun surveyAnswer(level: Int, question: String, answer: Int) = usage("survey_answer" to mapOf("level" to level, "question" to question, "answer" to answer))
+    /** The kind of exercise to rate on the result screen. One at a time, and each kind only once, whether it is answered or not. */
+    var rating by mutableStateOf<Instruction?>(null)
+        private set
+    private fun nextRating(s: LessonSession): Instruction? {
+        if (!usageAvailable || profile.shareUsage != true) return null
+        return s.kinds.firstOrNull { !c.profiles.tipSeen("rate|${it.name}") }?.also { c.profiles.markTip("rate|${it.name}") }
+    }
+    /** [answer]: 1 (very bad) to 5 (very good). */
+    fun rate(answer: Int) {
+        rating?.let { k -> usage("survey_answer" to buildMap { put("question", "kind_" + k.name.lowercase()); put("answer", answer); lastResult?.level?.let { put("level", it) } }) }
+        rating = null
+    }
     fun surveyDone(level: Int) { c.profiles.markTip(surveyTip(level)); surveyTick++ }
 
     /** What the path screens last showed, to mention a unit or level finished since. Memory only. */
@@ -730,6 +766,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Opens a lesson further on in a level that is open, if the learner knows what comes before it. */
+    fun startLessonTest(level: Int, lessonId: String, onReady: (Boolean) -> Unit) = start(onReady) { a, index, gen, o ->
+        a.levels.firstOrNull { it.ordinal == level }?.let { lv ->
+            val items = LessonTests.items(lv, lessonId, c.repo.courseState(a.course.id), index, Random(System.nanoTime()))
+            if (items.isEmpty()) null else Plan(Activity.LessonTest(level, lessonId), SessionKind.PRACTICE, null, gen.forItems(items, o.copy(maxReviewItems = items.size)))
+        }
+    }
+
     fun startDailyReview(onReady: (Boolean) -> Unit) = start(onReady) { a, index, gen, o ->
         val due = Srs.dueQueue(c.repo.srsCards(a.course.id), today, limit = 15).mapNotNull { index.ref(it.itemId) }
         if (due.isEmpty()) null else Plan(Activity.DailyReview, SessionKind.PRACTICE, null, gen.forItems(due, o.copy(maxReviewItems = due.size)))
@@ -850,6 +894,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
             reload()
             if (session === s) {
+                rating = nextRating(s)
                 lastResult = summary
                 session = null
             }
@@ -920,6 +965,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 boosted = firstPass
                 if (firstPass) Xp.LEVEL_TEST * mult else 0
             }
+            is Activity.LessonTest -> {
+                title = a.course.lesson(act.lessonId)?.title
+                passMark = LessonTests.PASS_MARK
+                passed = r.accuracy >= LessonTests.PASS_MARK
+                if (passed) c.repo.openLesson(course, act.lessonId)
+                0
+            }
             is Activity.Episode -> {
                 val previous = c.repo.scenarios(course)[act.episodeId]?.best
                 val stars = Newsroom.stars(r.accuracy)
@@ -951,7 +1003,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             freezesUsed = if (streakAfter.lastActive == today && streakBefore.lastActive != today) maxOf(0, streakBefore.freezes - streakAfter.freezes) else 0,
             goalJustReached = earned.goalReached, courseCompleted = courseDone, xp = xp, title = title, testLevel = testLevel,
             levelTestPassed = passed, passMark = passMark, achievements = newAch.map { it.id },
-            level = when (act) { is Activity.Lesson -> act.level; is Activity.LevelTest -> act.level; is Activity.Episode -> act.level; else -> null },
+            level = when (act) { is Activity.Lesson -> act.level; is Activity.LevelTest -> act.level; is Activity.LessonTest -> act.level; is Activity.Episode -> act.level; else -> null },
             before = stateBefore, after = stateAfter, todayXp = xpBefore + xp, goalXp = goal,
             lessonId = (act as? Activity.Lesson)?.lessonId, parts = (act as? Activity.Lesson)?.parts ?: 1,
             part = (act as? Activity.Lesson)?.let { if (lessonDone != null) it.parts else it.part.index + 1 } ?: 1,

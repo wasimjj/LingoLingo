@@ -877,4 +877,19 @@
     <string name="update_title">Mettez Speako à jour pour continuer</string>
     <string name="update_body">Une nouvelle version est prête. Votre progression est conservée.</string>
     <string name="update_action">Mettre à jour</string>
+    <string name="onb_check_sub">Répondez à 5 petites questions pour trouver votre niveau</string>
+    <string name="onb_dont_know">Je ne sais pas</string>
+    <string name="onb_level_found" tools:ignore="PluralsCandidate">Nous vous conseillons le niveau %1$d</string>
+    <string name="onb_level_found_body">Vous pouvez aussi choisir un autre niveau. Les niveaux précédents restent ouverts.</string>
+    <string name="rate_title">Comment était cet exercice ?</string>
+    <string name="rate_1">Très mauvais</string>
+    <string name="rate_2">Mauvais</string>
+    <string name="rate_3">Moyen</string>
+    <string name="rate_4">Bon</string>
+    <string name="rate_5">Très bon</string>
+    <string name="rate_picture">Trouvez l\'image</string>
+    <string name="rate_rewrite">Dites-le autrement</string>
+    <string name="lesson_test_body">Réussissez un petit test sur les mots et les phrases qui précèdent cette leçon pour commencer ici. Si vous échouez, rien ne change.</string>
+    <string name="lesson_test_take">Passer le petit test</string>
+    <string name="lesson_test_passed">Vous pouvez commencer ici !</string>
 </resources>

@@ -34,8 +34,8 @@ android {
         buildConfigField("boolean", "ANALYTICS", firebase.toString())
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.1.3"
+        versionCode = 5
+        versionName = "1.1.4"
         // Release builds ship with online features switched off until a production URL exists.
         buildConfigField("String", "API_BASE_URL", "\"\"")
         // Google sign-in: the OAuth "web client" ID, the same value as GOOGLE_CLIENT_ID on the server. Empty hides the button.

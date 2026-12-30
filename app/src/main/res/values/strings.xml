@@ -894,4 +894,19 @@
     <string name="update_title">Update Speako to continue</string>
     <string name="update_body">A new version is ready. Your progress is kept.</string>
     <string name="update_action">Update now</string>
+    <string name="onb_check_sub">Answer 5 short questions and we\'ll find your level</string>
+    <string name="onb_dont_know">I don\'t know</string>
+    <string name="onb_level_found" tools:ignore="PluralsCandidate">We suggest level %1$d</string>
+    <string name="onb_level_found_body">You can also choose another level. Earlier levels stay open.</string>
+    <string name="rate_title">How good was this exercise?</string>
+    <string name="rate_1">Very bad</string>
+    <string name="rate_2">Bad</string>
+    <string name="rate_3">Okay</string>
+    <string name="rate_4">Good</string>
+    <string name="rate_5">Very good</string>
+    <string name="rate_picture">Find the picture</string>
+    <string name="rate_rewrite">Say it another way</string>
+    <string name="lesson_test_body">Pass a short test on the words and sentences before this lesson to start here. If you don\'t pass, nothing changes.</string>
+    <string name="lesson_test_take">Take the short test</string>
+    <string name="lesson_test_passed">You can start here now!</string>
 </resources>

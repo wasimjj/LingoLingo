@@ -967,4 +967,19 @@
     <string name="update_title">حدّث Speako للمتابعة</string>
     <string name="update_body">يتوفر إصدار جديد. سيبقى تقدمك محفوظًا.</string>
     <string name="update_action">التحديث الآن</string>
+    <string name="onb_check_sub">أجب عن 5 أسئلة قصيرة لنحدّد مستواك</string>
+    <string name="onb_dont_know">لا أعرف</string>
+    <string name="onb_level_found" tools:ignore="PluralsCandidate">نقترح عليك المستوى %1$d</string>
+    <string name="onb_level_found_body">يمكنك أيضًا اختيار مستوى آخر. تبقى المستويات السابقة مفتوحة.</string>
+    <string name="rate_title">كيف كان هذا التمرين؟</string>
+    <string name="rate_1">سيئ جدًا</string>
+    <string name="rate_2">سيئ</string>
+    <string name="rate_3">مقبول</string>
+    <string name="rate_4">جيد</string>
+    <string name="rate_5">جيد جدًا</string>
+    <string name="rate_picture">ابحث عن الصورة</string>
+    <string name="rate_rewrite">قلها بطريقة أخرى</string>
+    <string name="lesson_test_body">انجح في اختبار قصير على الكلمات والجمل التي تسبق هذا الدرس لتبدأ من هنا. إن لم تنجح فلن يتغيّر شيء.</string>
+    <string name="lesson_test_take">خذ الاختبار القصير</string>
+    <string name="lesson_test_passed">يمكنك البدء من هنا الآن!</string>
 </resources>

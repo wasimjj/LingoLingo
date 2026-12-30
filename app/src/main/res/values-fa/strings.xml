@@ -847,4 +847,19 @@
     <string name="update_title">برای ادامه، Speako را به‌روز کنید</string>
     <string name="update_body">نسخهٔ تازه آماده است. پیشرفت شما حفظ می‌شود.</string>
     <string name="update_action">به‌روزرسانی</string>
+    <string name="onb_check_sub">به ۵ پرسش کوتاه پاسخ دهید تا سطح شما را پیدا کنیم</string>
+    <string name="onb_dont_know">نمی‌دانم</string>
+    <string name="onb_level_found" tools:ignore="PluralsCandidate">سطح %1$d را پیشنهاد می‌کنیم</string>
+    <string name="onb_level_found_body">می‌توانید سطح دیگری هم انتخاب کنید. سطح‌های قبلی باز می‌مانند.</string>
+    <string name="rate_title">این تمرین چطور بود؟</string>
+    <string name="rate_1">خیلی بد</string>
+    <string name="rate_2">بد</string>
+    <string name="rate_3">معمولی</string>
+    <string name="rate_4">خوب</string>
+    <string name="rate_5">خیلی خوب</string>
+    <string name="rate_picture">تصویر را پیدا کنید</string>
+    <string name="rate_rewrite">جور دیگری بگویید</string>
+    <string name="lesson_test_body">برای شروع از اینجا در آزمون کوتاهی از واژه‌ها و جمله‌های پیش از این درس قبول شوید. اگر قبول نشوید، چیزی عوض نمی‌شود.</string>
+    <string name="lesson_test_take">آزمون کوتاه را بدهید</string>
+    <string name="lesson_test_passed">حالا می‌توانید از اینجا شروع کنید!</string>
 </resources>

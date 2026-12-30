@@ -29,6 +29,7 @@ import com.multilingo.app.ui.components.RevealState
 import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.ui.components.rememberReveal
 import com.multilingo.app.ui.components.stillMotion
+import com.multilingo.app.ui.home.RateCard
 import com.multilingo.app.ui.me.RankUpCard
 import com.multilingo.app.ui.soft.SoftProgress
 import androidx.compose.runtime.DisposableEffect
@@ -195,7 +196,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
     BackHandler { onContinue() }
     // After a part, the next one starts by itself unless the learner touches the screen, leaves, or uses TalkBack.
     val context = LocalContext.current
-    var auto by rememberSaveable(summary) { mutableStateOf(summary.partial &&
+    var auto by rememberSaveable(summary) { mutableStateOf(summary.partial && vm.rating == null &&
         context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled != true) }
     var left by rememberSaveable(summary) { mutableIntStateOf(AUTO_SECONDS) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -267,6 +268,7 @@ fun ResultScreen(vm: AppViewModel, summary: ResultSummary, onContinue: () -> Uni
                         RewardPage.FIRE -> FirePage(summary, fireAuto) { if (pages.getOrNull(at) == RewardPage.FIRE) at++ }
                         RewardPage.STREAK -> StreakPage(summary)
                     }
+                    if (shown == (if (RewardPage.RESULT in pages) RewardPage.RESULT else pages.last())) RateCard(vm)
                     // The last page carries the next lesson, in the middle of the screen.
                     if (nextLesson != null && shown == pages.last() && shown != RewardPage.FINISH) {
                         val waits = shown == RewardPage.BOOST || shown == RewardPage.ACHIEVEMENT
@@ -347,6 +349,7 @@ private fun ResultPage(s: ResultSummary, course: Course?, totalXp: Int) {
     Buddy(Modifier.size(120.dp), if (good) BuddyMood.HAPPY else BuddyMood.ENCOURAGING, if (good) BuddyAnim.CHEER else BuddyAnim.IDLE, greeting())
     Title(
         when {
+            s.levelTestPassed == true && s.testLevel == null -> stringResource(R.string.lesson_test_passed)
             s.levelTestPassed == true -> stringResource(R.string.result_test_passed)
             s.levelTestPassed == false -> stringResource(R.string.result_test_failed)
             s.courseCompleted -> stringResource(R.string.result_course_complete)

@@ -107,3 +107,11 @@ test('statistics: the same events as the app, and nothing without a yes', () => 
   stats.allow(false); stats.send('x', {}); assert.equal(stats.open, false); assert.equal(new Stats('G-TEST', disk).on, false);
   assert.equal(new Stats(undefined, null).open, false);
 });
+
+test('a lesson opened by a test in the app is open here too', () => {
+  const s = new Store(memory(), 'fr', () => 5000), ids = course.levels[0].units.flatMap(u => u.lessons), at = i => E.lessonState(course, ids[i], s.state());
+  s.start(1, 10); assert.equal(at(5), 'locked');
+  s.apply({ kind: 'pref', key: `open|fr|${ids[5].id}`, data: { passed: true }, ts: 200 });
+  assert.equal(at(5), 'open'); assert.equal(at(2), 'open'); assert.equal(at(6), 'locked');
+  assert.equal(E.nextStep(course, s.state()).lesson.id, ids[5].id);
+});

@@ -55,6 +55,8 @@ class LessonSession(
     private val queue = ArrayDeque(exercises.map { Entry(it, 0, true) })
     /** Questions asked, not counting repeats, and the content they cover. */
     val size = exercises.size
+    /** The kinds of exercise asked, in order. */
+    val kinds: List<Instruction> = exercises.map { it.instruction }.distinct()
     val items: Set<ItemRef> = exercises.flatMap { it.items }.toSet()
     private val startedAt = clock()
     private var lastAt = startedAt

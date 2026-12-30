@@ -72,7 +72,8 @@ export class Store {
   // --- what the screens show ---
   state() {
     const mine = kind => this.all(kind).filter(r => r.key.startsWith(this.course + '|'));
-    return { lessons: new Set(mine('lesson').map(r => r.key.split('|')[1])), tests: new Set(mine('level_test').filter(r => r.data.passed).map(r => +r.key.split('|')[1])), start: this.data('enrollment', this.course)?.start ?? 1 };
+    return { lessons: new Set(mine('lesson').map(r => r.key.split('|')[1])), tests: new Set(mine('level_test').filter(r => r.data.passed).map(r => +r.key.split('|')[1])), start: this.data('enrollment', this.course)?.start ?? 1,
+      opened: new Set(this.all('pref').filter(r => r.key.startsWith(`open|${this.course}|`)).map(r => r.key.split('|')[2])) };
   }
   streak() {
     const days = this.all('xp').filter(r => r.data.source === 'Lesson' || r.data.day < STREAK_LESSONS_FROM).map(r => r.data.day);

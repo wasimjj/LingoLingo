@@ -2,7 +2,12 @@ package com.multilingo.app.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -15,9 +20,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.multilingo.app.R
+import com.multilingo.app.domain.Instruction
 import com.multilingo.app.domain.Reason
 import com.multilingo.app.domain.Survey
 import com.multilingo.app.ui.AppViewModel
@@ -28,6 +42,7 @@ import com.multilingo.app.ui.soft.QuietButton
 import com.multilingo.app.ui.soft.SoftButton
 import com.multilingo.app.ui.soft.SoftCard
 import com.multilingo.app.ui.theme.LocalSoft
+import com.multilingo.app.ui.theme.SoftShape
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 
@@ -100,6 +115,44 @@ internal fun SurveyCard(vm: AppViewModel) {
             })
         }
         QuietButton(stringResource(R.string.offer_no), { vm.surveyDone(level) }, Modifier.fillMaxWidth())
+    }
+}
+
+@Composable
+private fun kindName(k: Instruction): String = stringResource(when (k) {
+    Instruction.PICTURE_SELECT -> R.string.rate_picture
+    Instruction.MEANING -> R.string.ex_meaning
+    Instruction.SAY_IN_TARGET -> R.string.ex_say_in_target
+    Instruction.SPEAK -> R.string.ex_speak
+    Instruction.MATCH_PAIRS -> R.string.ex_match_pairs
+    Instruction.TRANSLATE -> R.string.ex_translate
+    Instruction.WRITE_TRANSLATION -> R.string.ex_write_translation
+    Instruction.LISTEN_TAP -> R.string.ex_listen_tap
+    Instruction.FILL_BLANK -> R.string.ex_fill_blank
+    Instruction.CROSSWORD -> R.string.ex_crossword
+    Instruction.TRUE_FALSE -> R.string.ex_true_false
+    Instruction.REWRITE -> R.string.rate_rewrite
+})
+
+private val rateAnswers = listOf("😞" to R.string.rate_1, "🙁" to R.string.rate_2, "😐" to R.string.rate_3, "🙂" to R.string.rate_4, "😍" to R.string.rate_5)
+
+/** How good was this kind of exercise? Five faces in one row, so the button to go on stays in reach. */
+@Composable
+internal fun RateCard(vm: AppViewModel) {
+    val kind = vm.rating ?: return
+    val c = LocalSoft.current
+    SoftCard(gap = Spacing.s) {
+        Text(stringResource(R.string.rate_title), style = SoftType.label, color = c.accent)
+        Text(kindName(kind), style = SoftType.heading, color = c.text)
+        Row(Modifier.fillMaxWidth()) {
+            rateAnswers.forEachIndexed { i, (face, name) ->
+                Column(Modifier.weight(1f).clip(RoundedCornerShape(SoftShape.small)).clickable(role = Role.Button) { vm.rate(i + 1) }.heightIn(min = 64.dp).padding(vertical = Spacing.xs)
+                    .semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(face, Modifier.clearAndSetSemantics {}, fontSize = 28.sp)
+                    Text(stringResource(name), style = SoftType.small, color = c.muted, textAlign = TextAlign.Center)
+                }
+            }
+        }
     }
 }
 

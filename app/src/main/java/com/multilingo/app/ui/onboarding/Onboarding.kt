@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -33,6 +34,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.multilingo.app.domain.Placement
 import com.multilingo.app.ui.AppViewModel
 import com.multilingo.app.ui.components.Centered
 import androidx.compose.foundation.layout.size
@@ -50,10 +52,10 @@ import com.multilingo.app.ui.theme.LocalSoft
 import com.multilingo.app.ui.theme.SoftType
 import com.multilingo.app.ui.theme.Spacing
 
-private enum class Step { WELCOME, LEARN, NATIVE, WHY, LEVEL, GOAL }
+private enum class Step { WELCOME, LEARN, NATIVE, WHY, LEVEL, CHECK, GOAL }
 
 /**
- * Welcome → learning language → native language → why → starting level → daily goal.
+ * Welcome → learning language → native language → why → new, or five questions that find the starting level → daily goal.
  * Every course/explanation-language combination comes from the content index, so new languages
  * appear here without code changes.
  */
@@ -63,11 +65,16 @@ fun OnboardingFlow(vm: AppViewModel) {
     var courseId by rememberSaveable { mutableStateOf(vm.courses.firstOrNull { it.id == "fr" }?.id ?: vm.courses.first().id) }
     var native by rememberSaveable { mutableStateOf(vm.profile.languages.native) }
     var why by rememberSaveable { mutableStateOf(vm.profile.why) }
+    var knows by rememberSaveable { mutableStateOf(false) }
     var startLevel by rememberSaveable { mutableIntStateOf(1) }
     var goal by rememberSaveable { mutableIntStateOf(10) } // minutes a day
     var name by rememberSaveable { mutableStateOf(vm.profile.name) }
     val course = vm.courses.first { it.id == courseId }
-    val back = { step = Step.entries[maxOf(0, step.ordinal - 1)] }
+    val back = { step = if (step == Step.GOAL && !knows) Step.LEVEL else Step.entries[maxOf(0, step.ordinal - 1)] }
+    val answer = { right: Boolean -> vm.answerPlacement(right)?.let { startLevel = it }; Unit }
+    // After the app was closed in the background the questions are gone: ask them again.
+    LaunchedEffect(step) { if (step == Step.CHECK && vm.placement == null) vm.preparePlacement(courseId, native) }
+    val question = vm.placement?.question
     BackHandler(enabled = step != Step.WELCOME) { back() }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
@@ -78,7 +85,7 @@ fun OnboardingFlow(vm: AppViewModel) {
             }
         }
         val scroll = rememberScrollState()
-        LaunchedEffect(step) { scroll.scrollTo(0) }
+        LaunchedEffect(step, question) { scroll.scrollTo(0) }
         MainAndActions(scroll, { m -> Centered(m) {
             Column(Modifier.verticalScroll(scroll).padding(horizontal = Spacing.xl, vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 when (step) {
@@ -112,11 +119,21 @@ fun OnboardingFlow(vm: AppViewModel) {
                     Step.LEVEL -> {
                         Heading(stringResource(R.string.onb_level_title))
                         Muted(stringResource(R.string.onb_level_body))
-                        course.levels.forEach { n ->
-                            val label = if (n == 1) stringResource(R.string.onb_new) else stringResource(R.string.onb_start_at, n)
-                            val sub = stringResource(if (n == 1) R.string.onb_new_sub else R.string.onb_start_at_sub)
-                            ChoiceRow(label, sub, n == startLevel, { startLevel = n })
-                        }
+                        ChoiceRow(stringResource(R.string.onb_new), stringResource(R.string.onb_new_sub), !knows, { knows = false })
+                        if (course.levels.size > 1) ChoiceRow(stringResource(R.string.onb_start_at_sub), stringResource(R.string.onb_check_sub), knows, { knows = true })
+                    }
+                    Step.CHECK -> if (vm.placement == null) {
+                        CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally).padding(top = Spacing.xl))
+                    } else if (question != null) {
+                        Text(stringResource(R.string.survey_step, vm.placement!!.asked + 1, Placement.QUESTIONS), style = SoftType.label, color = LocalSoft.current.accent)
+                        Heading(stringResource(R.string.ex_meaning))
+                        Text(question.prompt, style = SoftType.learn, color = LocalSoft.current.text)
+                        question.options.forEachIndexed { i, o -> ChoiceRow(o, null, false, { answer(i == question.correct) }) }
+                    } else {
+                        Heading(stringResource(R.string.onb_level_found, vm.placement!!.start))
+                        Muted(stringResource(R.string.onb_level_found_body))
+                        // The suggestion first: it would be out of sight in a long course.
+                        course.levels.sortedBy { it != vm.placement!!.start }.forEach { n -> ChoiceRow(stringResource(R.string.onb_start_at, n), null, n == startLevel, { startLevel = n }) }
                     }
                     Step.GOAL -> {
                         Heading(stringResource(R.string.onb_goal_title))
@@ -128,11 +145,15 @@ fun OnboardingFlow(vm: AppViewModel) {
         } }) {
         Centered {
             SoftButton(
-                stringResource(when (step) { Step.WELCOME -> R.string.onb_get_started; Step.GOAL -> R.string.onb_start_learning; else -> R.string.action_continue }),
+                stringResource(when (step) { Step.WELCOME -> R.string.onb_get_started; Step.CHECK -> if (question != null) R.string.onb_dont_know else R.string.action_continue; Step.GOAL -> R.string.onb_start_learning; else -> R.string.action_continue }),
                 onClick = {
-                    if (step == Step.GOAL) vm.completeOnboarding(courseId, native, startLevel, goal, name, why)
+                    if (step == Step.GOAL) vm.completeOnboarding(courseId, native, if (knows) startLevel else 1, goal, name, why)
+                    else if (question != null && step == Step.CHECK) answer(false)
+                    else if (step == Step.LEVEL && !knows) step = Step.GOAL
+                    else if (step == Step.LEVEL) { startLevel = 1; vm.preparePlacement(courseId, native); step = Step.CHECK }
                     else step = Step.entries[step.ordinal + 1]
                 },
+                enabled = step != Step.CHECK || vm.placement != null,
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
             )
         }

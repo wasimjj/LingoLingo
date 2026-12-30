@@ -105,6 +105,9 @@ class ProgressRepo(
         write("level_test", key, JSONObject().put("passed", true).put("best", best))
     }
 
+    /** The learner passed the test for a lesson further on. A "pref" record, so every version of the server and the website stores it. */
+    fun openLesson(courseId: String, lessonId: String) = setPref("open|$courseId|$lessonId", JSONObject().put("passed", true))
+
     /**
      * Test data for the QA menu: lessons and level tests done without XP. What is already done keeps its record. Achievements this
      * reaches are unlocked at once, so the next real lesson does not show and pay them all.
@@ -242,6 +245,7 @@ class ProgressRepo(
         passedLevelTests = store.all("level_test").filter { it.key.startsWith("$courseId|") && it.data.optBoolean("passed") }
             .mapNotNull { it.key.substringAfter('|').toIntOrNull() }.toSet(),
         startLevel = enrollments().firstOrNull { it.courseId == courseId }?.startLevel ?: 1,
+        openedLessons = store.all("pref").filter { it.key.startsWith("open|$courseId|") }.map { it.key.substringAfterLast('|') }.toSet(),
     )
 
     /** Best accuracy of each passed level test. */

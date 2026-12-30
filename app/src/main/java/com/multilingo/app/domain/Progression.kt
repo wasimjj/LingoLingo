@@ -12,6 +12,8 @@ data class CourseState(
     val passedLevelTests: Set<Int> = emptySet(),
     /** Placement: levels below this are open (not completed). 1 = start from the beginning. */
     val startLevel: Int = 1,
+    /** Lessons opened by passing a [LessonTests] test: the ones before them in their level are open too. */
+    val openedLessons: Set<String> = emptySet(),
 )
 
 enum class NodeState { LOCKED, AVAILABLE, COMPLETED }
@@ -26,6 +28,7 @@ sealed interface NextStep {
  * Unlock rules for level → unit → lesson courses:
  * - Lessons unlock one after another inside a level.
  * - The first lesson of a level needs the previous level's test passed (or placement past it).
+ * - A short test on what comes before a lesson opens it, and the learner goes on from there.
  * - A level test can be taken at any time and retried freely. Passing it moves the learner to the next level, whatever they skipped.
  * - Levels before the learner's level (placement, or a passed test) are fully open, so skipped lessons can still be done.
  */
@@ -51,7 +54,7 @@ class Progression(private val levels: List<LevelPack>) {
         if (!levelUnlocked(level.ordinal, s)) return NodeState.LOCKED
         if (level.ordinal < start(s)) return NodeState.AVAILABLE
         val i = lessons.indexOf(lessonId)
-        return if (i == 0 || lessons[i - 1] in s.completedLessons) NodeState.AVAILABLE else NodeState.LOCKED
+        return if (i == 0 || lessons[i - 1] in s.completedLessons || lessons.drop(i).any { it in s.openedLessons }) NodeState.AVAILABLE else NodeState.LOCKED
     }
 
     fun levelTestState(level: Int, s: CourseState): NodeState = if (level in s.passedLevelTests) NodeState.COMPLETED else NodeState.AVAILABLE
@@ -60,7 +63,8 @@ class Progression(private val levels: List<LevelPack>) {
 
     fun next(s: CourseState): NextStep {
         for (lv in ordered.filter { it.ordinal >= start(s) }) {
-            lv.units.flatMap { it.lessons }.firstOrNull { it.id !in s.completedLessons }?.let { return NextStep.Lesson(lv.ordinal, it.id) }
+            val lessons = lv.units.flatMap { it.lessons }
+            lessons.drop(lessons.indexOfLast { it.id in s.openedLessons }.coerceAtLeast(0)).firstOrNull { it.id !in s.completedLessons }?.let { return NextStep.Lesson(lv.ordinal, it.id) }
             return NextStep.LevelTest(lv.ordinal) // not passed: a passed level is before the start
         }
         return NextStep.CourseComplete
@@ -115,9 +119,12 @@ class ItemIndex(course: Course) {
 object LevelTests {
     const val MAX_ITEMS = 20
 
-    fun items(level: LevelPack, index: ItemIndex, random: Random, max: Int = MAX_ITEMS): List<ItemRef> {
-        val words = level.test.vocab.mapNotNull(index::ref).shuffled(random)
-        val sentences = level.test.sentences.mapNotNull(index::ref).shuffled(random)
+    fun items(level: LevelPack, index: ItemIndex, random: Random, max: Int = MAX_ITEMS): List<ItemRef> =
+        sample(level.test.vocab, level.test.sentences, index, random, max)
+
+    internal fun sample(vocab: List<String>, sentenceIds: List<String>, index: ItemIndex, random: Random, max: Int): List<ItemRef> {
+        val words = vocab.mapNotNull(index::ref).shuffled(random)
+        val sentences = sentenceIds.mapNotNull(index::ref).shuffled(random)
         val half = max / 2
         val s = sentences.take(maxOf(half, max - words.size))
         val w = words.take(max - s.size)
@@ -126,6 +133,16 @@ object LevelTests {
 
     /** Pass = first-try accuracy at or above the level's pass mark. */
     fun passed(level: LevelPack, accuracyPercent: Int) = accuracyPercent >= level.test.passMark
+}
+
+/** The short test that opens a lesson further on in a level: the words and sentences of the lessons before it that aren't done yet. */
+object LessonTests {
+    const val PASS_MARK = 80
+
+    fun items(level: LevelPack, lessonId: String, s: CourseState, index: ItemIndex, random: Random): List<ItemRef> {
+        val before = level.units.flatMap { it.lessons }.takeWhile { it.id != lessonId }.filter { it.id !in s.completedLessons }
+        return LevelTests.sample(before.flatMap { it.vocab }.distinct(), before.flatMap { it.sentences }.distinct(), index, random, LevelTests.MAX_ITEMS)
+    }
 }
 
 /** XP rewards in one place (docs/GAME_DESIGN.md §6). */
