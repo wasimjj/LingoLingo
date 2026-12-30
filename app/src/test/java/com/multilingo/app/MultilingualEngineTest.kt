@@ -122,8 +122,7 @@ class MultilingualEngineTest {
         assertEquals("fr-FR", reg["fr"]!!.ttsLocale)
     }
 
-    @Test(expected = PackFormatException::class)
-    fun oldFormatsAreRejectedClearly() {
-        PackParser.parse("""{"format":2,"packs":[]}""")
+    @Test fun oldFormatsAreRejectedClearly() {
+        assertTrue(runCatching { PackParser.parse("""{"format":2,"packs":[]}""") }.exceptionOrNull() is PackFormatException)
     }
 }

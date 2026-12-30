@@ -11,9 +11,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
-import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
-import java.net.URL
 import java.time.LocalDate
 
 /** Result of a server call. Messages are safe to show to the learner. */
@@ -204,28 +202,4 @@ private inline fun <T, R> ApiResult<T>.map(f: (T) -> R): ApiResult<R> = when (th
     is ApiResult.Ok -> ApiResult.Ok(f(value))
     is ApiResult.Failure -> this
     is ApiResult.Offline -> this
-}
-
-class HttpTransport(private val connectTimeoutMs: Int = 5_000, private val readTimeoutMs: Int = 20_000) : ApiClient.Transport {
-    override fun send(method: String, url: String, body: String?, bearer: String?): Pair<Int, String> {
-        val conn = URL(url).openConnection() as HttpURLConnection
-        try {
-            conn.requestMethod = method
-            conn.connectTimeout = connectTimeoutMs
-            conn.readTimeout = readTimeoutMs
-            conn.setRequestProperty("Accept", "application/json")
-            bearer?.let { conn.setRequestProperty("Authorization", "Bearer $it") }
-            if (body != null) {
-                conn.doOutput = true
-                conn.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
-            }
-            val code = conn.responseCode
-            val stream = if (code in 200..399) conn.inputStream else conn.errorStream
-            val text = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
-            return code to text
-        } finally {
-            conn.disconnect()
-        }
-    }
 }

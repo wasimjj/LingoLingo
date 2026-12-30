@@ -22,11 +22,13 @@ class CachedRecordStore(
     private var loaded = false
     private var group: ArrayList<(RecordStore) -> Unit>? = null
 
-    @Synchronized fun load() {
-        if (loaded) return
-        for (r in disk.everything()) kind(r.kind)[r.key] = r
-        seq = disk.cursor()
-        loaded = true
+    fun load() {
+        synchronized(this) {
+            if (loaded) return
+            for (r in disk.everything()) kind(r.kind)[r.key] = r
+            seq = disk.cursor()
+            loaded = true
+        }
     }
 
     private fun kind(kind: String) = rows.getOrPut(kind) { TreeMap() }
@@ -37,16 +39,18 @@ class CachedRecordStore(
     }
 
     /** Runs [block] with the store locked, then saves all its changes together. */
-    @Synchronized fun <T> batch(block: () -> T): T {
-        load()
-        if (group != null) return block()
-        val ops = ArrayList<(RecordStore) -> Unit>()
-        group = ops
-        try {
-            return block()
-        } finally {
-            group = null
-            if (ops.isNotEmpty()) writer.execute { disk.atomically { ops.forEach { it(disk) } } }
+    fun <T> batch(block: () -> T): T {
+        synchronized(this) {
+            load()
+            if (group != null) return block()
+            val ops = ArrayList<(RecordStore) -> Unit>()
+            group = ops
+            try {
+                return block()
+            } finally {
+                group = null
+                if (ops.isNotEmpty()) writer.execute { disk.atomically { ops.forEach { it(disk) } } }
+            }
         }
     }
 
@@ -55,33 +59,41 @@ class CachedRecordStore(
 
     fun flush() { writer.submit(Callable { }).get() }
 
-    @Synchronized override fun get(kind: String, key: String): Record? { load(); return rows[kind]?.get(key) }
+    override fun get(kind: String, key: String): Record? = synchronized(this) { load(); rows[kind]?.get(key) }
 
-    @Synchronized override fun all(kind: String, includeDeleted: Boolean): List<Record> {
-        load()
-        return rows[kind]?.values?.filter { includeDeleted || !it.deleted }.orEmpty()
+    override fun all(kind: String, includeDeleted: Boolean): List<Record> {
+        synchronized(this) {
+            load()
+            return rows[kind]?.values?.filter { includeDeleted || !it.deleted }.orEmpty()
+        }
     }
 
-    @Synchronized override fun everything(): List<Record> { load(); return rows.values.flatMap { it.values } }
+    override fun everything(): List<Record> = synchronized(this) { load(); rows.values.flatMap { it.values } }
 
-    @Synchronized override fun put(record: Record) {
-        load()
-        kind(record.kind)[record.key] = record
-        save { it.put(record) }
+    override fun put(record: Record) {
+        synchronized(this) {
+            load()
+            kind(record.kind)[record.key] = record
+            save { it.put(record) }
+        }
     }
 
-    @Synchronized override fun dirty(limit: Int): List<Record> {
-        load()
-        return rows.values.asSequence().flatMap { it.values.asSequence() }.filter { it.dirty }.take(limit).toList()
+    override fun dirty(limit: Int): List<Record> {
+        synchronized(this) {
+            load()
+            return rows.values.asSequence().flatMap { it.values.asSequence() }.filter { it.dirty }.take(limit).toList()
+        }
     }
 
-    @Synchronized override fun markClean(sent: List<Record>) {
-        load()
-        for (s in sent) rows[s.kind]?.let { m -> m[s.key]?.let { if (it.ts == s.ts) m[s.key] = it.copy(dirty = false) } }
-        save { it.markClean(sent) }
+    override fun markClean(sent: List<Record>) {
+        synchronized(this) {
+            load()
+            for (s in sent) rows[s.kind]?.let { m -> m[s.key]?.let { if (it.ts == s.ts) m[s.key] = it.copy(dirty = false) } }
+            save { it.markClean(sent) }
+        }
     }
 
-    @Synchronized override fun cursor(): Long { load(); return seq }
-    @Synchronized override fun setCursor(seq: Long) { load(); this.seq = seq; save { it.setCursor(seq) } }
-    @Synchronized override fun clear() { load(); rows.clear(); seq = 0; save { it.clear() } }
+    override fun cursor(): Long = synchronized(this) { load(); seq }
+    override fun setCursor(seq: Long): Unit = synchronized(this) { load(); this.seq = seq; save { it.setCursor(seq) } }
+    override fun clear(): Unit = synchronized(this) { load(); rows.clear(); seq = 0; save { it.clear() } }
 }

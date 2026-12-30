@@ -1,7 +1,5 @@
 package com.multilingo.app.ui.soft
 
-import android.graphics.BlurMaskFilter
-import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -53,9 +51,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -90,20 +86,16 @@ fun Modifier.raised(radius: Dp = SoftShape.card, depth: Dp = 5.dp, color: Color 
         .graphicsLayer() // its own layer: scrolling moves it, and something animating nearby does not redraw its shadow
         .drawWithCache {
             // Blurred rounded rectangles are hardware-accelerated from API 28; older devices keep the edge only.
-            val on = c.depth && depth > 0.dp && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+            val on = c.depth && depth > 0.dp && BlurredRect.supported
             val d = depth.toPx()
             val r = radius.toPx()
-            fun paint(col: Color) = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                this.color = col.toArgb()
-                if (on) maskFilter = BlurMaskFilter(d * 1.7f, BlurMaskFilter.Blur.NORMAL)
-            }
-            val shade = paint(c.shade)
-            val light = paint(c.light)
+            val shade = BlurredRect(c.shade, d * 1.7f)
+            val light = BlurredRect(c.light, d * 1.7f)
             val highlight = c.light.alpha > .2f // the dark theme's highlight is the edge line
             onDrawBehind {
                 if (on) drawIntoCanvas {
-                    if (highlight) it.nativeCanvas.drawRoundRect(-d * .5f, -d * .6f, size.width - d * .5f, size.height - d * .6f, r, r, light)
-                    it.nativeCanvas.drawRoundRect(d * .3f, d * .8f, size.width, size.height + d * .6f, r, r, shade)
+                    if (highlight) light.draw(it, -d * .5f, -d * .6f, size.width - d * .5f, size.height - d * .6f, r)
+                    shade.draw(it, d * .3f, d * .8f, size.width, size.height + d * .6f, r)
                 }
             }
         }

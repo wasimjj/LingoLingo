@@ -1,0 +1,51 @@
+# Builds the iPhone app and tests it on GitHub's Macs (free for a public repository). Nothing is signed or published.
+name: iPhone app
+on:
+  push:
+    branches: [ios-app]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/cache@v4
+        with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
+      - run: python3 -m pip install --break-system-packages pyyaml
+      - run: python3 tools/content/compile.py && python3 tools/ios/bundle.py --code
+      - run: ./gradlew -p ios iosSimulatorArm64Test --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-report, path: ios/build/reports/tests }
+  app:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/cache@v4
+        with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
+      - run: brew install xcodegen ffmpeg && python3 -m pip install --break-system-packages pyyaml
+      - run: python3 tools/content/compile.py --release && python3 tools/ios/bundle.py
+      - run: cd ios && xcodegen && xcodebuild -project Speako.xcodeproj -scheme Speako -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO build
+      - name: Start it and take pictures
+        run: |
+          phone=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone 1[5-9][^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone"
+          xcrun simctl install "$phone" ios/build/xcode/Build/Products/Debug-iphonesimulator/Speako.app
+          mkdir -p shots
+          xcrun simctl launch --console-pty "$phone" com.dgs.learn.languages > shots/log.txt 2>&1 &
+          for i in 1 2 3 4; do sleep 8; xcrun simctl io "$phone" screenshot "shots/$i.png"; done
+          xcrun simctl spawn "$phone" launchctl list | grep com.dgs.learn.languages
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: shots }

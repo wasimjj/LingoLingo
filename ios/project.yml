@@ -1,0 +1,36 @@
+# The Xcode project, made by XcodeGen on a Mac: cd ios && xcodegen
+name: Speako
+options: { bundleIdPrefix: com.dgs.learn }
+targets:
+  Speako:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - App
+      - { path: bundle, type: folder }
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Speako
+        CFBundleShortVersionString: 1.1.4
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        CADisableMinimumFrameDurationOnPhone: true
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSMicrophoneUsageDescription: Speako listens while you practise speaking. Your voice stays on this device.
+        NSSpeechRecognitionUsageDescription: Speako compares what you say with the sentence you practise. This happens on this device.
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.dgs.learn.languages
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      TARGETED_DEVICE_FAMILY: "1,2"
+      ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+      EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+      FRAMEWORK_SEARCH_PATHS: $(SRCROOT)/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+      OTHER_LDFLAGS: -framework Speako
+    preBuildScripts:
+      - name: Kotlin
+        basedOnDependencyAnalysis: false
+        script: cd "$SRCROOT/.." && ./gradlew -p ios embedAndSignAppleFrameworkForXcode

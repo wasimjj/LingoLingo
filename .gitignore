@@ -85,3 +85,8 @@ voices/src/
 # Firebase web app settings, made with: firebase apps:sdkconfig WEB
 web/firebase-config.json
 .firebase/
+
+# Made by tools/ios/bundle.py and XcodeGen
+ios/bundle/
+ios/*.xcodeproj/
+ios/Info.plist
