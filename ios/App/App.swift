@@ -8,7 +8,8 @@ struct SpeakoApp: App {
     }
 }
 
+// SpeakoKit has a Context of its own (Android's), so SwiftUI's is written in full.
 private struct Screen: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> UIViewController { MainKt.MainViewController() }
-    func updateUIViewController(_ controller: UIViewController, context: Context) {}
+    func makeUIViewController(context: UIViewControllerRepresentableContext<Screen>) -> UIViewController { MainKt.MainViewController() }
+    func updateUIViewController(_ controller: UIViewController, context: UIViewControllerRepresentableContext<Screen>) {}
 }
