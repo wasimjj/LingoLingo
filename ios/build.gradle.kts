@@ -7,7 +7,7 @@ plugins {
 kotlin {
     listOf(iosArm64(), iosSimulatorArm64()).forEach {
         it.binaries.test(listOf(org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType.RELEASE)) // tools/ios/test.sh; unoptimized, the tests take most of an hour
-        it.binaries.framework { baseName = "Speako"; isStatic = true }
+        it.binaries.framework { baseName = "SpeakoKit"; isStatic = true }
     }
     compilerOptions { freeCompilerArgs.addAll("-Xallow-kotlin-package", "-opt-in=kotlinx.cinterop.ExperimentalForeignApi") }
     sourceSets {

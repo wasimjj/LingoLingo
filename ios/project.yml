@@ -29,7 +29,7 @@ targets:
       ENABLE_USER_SCRIPT_SANDBOXING: "NO"
       EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
       FRAMEWORK_SEARCH_PATHS: $(SRCROOT)/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
-      OTHER_LDFLAGS: -framework Speako
+      OTHER_LDFLAGS: -framework SpeakoKit
     preBuildScripts:
       - name: Kotlin
         basedOnDependencyAnalysis: false

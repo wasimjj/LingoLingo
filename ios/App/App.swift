@@ -1,4 +1,4 @@
-import Speako
+import SpeakoKit
 import SwiftUI
 
 @main
