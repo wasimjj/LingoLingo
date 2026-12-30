@@ -39,6 +39,7 @@ class JSONObject() {
     internal fun entries() = map.entries
 
     companion object {
+        @kotlin.native.HiddenFromObjC // a macro in Apple's C headers
         val NULL: Any = object { override fun toString() = "null" }
         fun quote(s: String) = buildString { quoted(s, this) }
     }

@@ -9,7 +9,7 @@ kotlin {
         it.binaries.test(listOf(org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType.RELEASE)) // tools/ios/test.sh; unoptimized, the tests take most of an hour
         it.binaries.framework { baseName = "SpeakoKit"; isStatic = true }
     }
-    compilerOptions { freeCompilerArgs.addAll("-Xallow-kotlin-package", "-opt-in=kotlinx.cinterop.ExperimentalForeignApi") }
+    compilerOptions { freeCompilerArgs.addAll("-Xallow-kotlin-package", "-opt-in=kotlinx.cinterop.ExperimentalForeignApi", "-opt-in=kotlin.experimental.ExperimentalObjCRefinement") }
     sourceSets {
         // The Android app's own sources. Excluded: what talks to Android itself; src/iosMain/kotlin/app has the iOS versions, jvm and android the stand-ins.
         iosMain {
