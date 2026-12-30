@@ -118,7 +118,17 @@ Not in the web version: conversations, Kami News, speaking, crosswords, the Spar
 | YouTube Playables | `web/build/youtube` | early access by request form; no other servers allowed, so its progress can't join the account; educational apps not confirmed |
 | Samsung Galaxy Store | the Android app | seller account; possibly a business registration |
 | Amazon Appstore | the Android app without Google services | Fire tablets and TV only since 2025-08-20; needs its own build |
-| Apple App Store | an iOS app | US$99 a year and a Mac |
+| Apple App Store | the iPhone app in `ios/` (below) | US$99 a year; built on GitHub's Macs, no own Mac needed |
+
+### iPhone app
+`ios/` compiles the Android app's own sources (`app/src/main/java`) for iOS with Compose Multiplatform: a change to a lesson or screen reaches both apps. iOS has its own
+version only of what talks to the phone (`ios/src/iosMain/kotlin/app`); `jvm` and `android` hold small stand-ins for the Java and Android classes the shared code names.
+- Check on Windows (types only, no Mac): `python tools/ios/bundle.py --code`, then `./gradlew -p ios compileKotlinIosArm64 compileTestKotlinIosSimulatorArm64`.
+- `.github/workflows/ios.yml` runs the Android app's tests on an iPhone simulator, builds the app and takes pictures of it. Free while the repository is public.
+- A new Android-only call in shared code breaks that build: put it into a file of its own, exclude it in `ios/build.gradle.kts` and write the iOS version.
+- Different from Android: no usage statistics or crash reports yet (needs an iOS app in the Firebase project), no Google sign-in (hidden in the Play version too),
+  reminders and offers are planned when the app is left (iOS lets no app wake up by itself), speaking only in languages the iPhone recognizes offline.
+- Accounts need `web/firebase-config.json` when `tools/ios/bundle.py` runs; without it there is no account section.
 
 ### Google sign-in
 Off until a client ID exists. It needs the server: the store build without one has no accounts.
