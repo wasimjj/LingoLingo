@@ -18,10 +18,11 @@ jobs:
         with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
       - run: python3 -m pip install --break-system-packages pyyaml
       - run: python3 tools/content/compile.py && python3 tools/ios/bundle.py --code
-      - run: ./gradlew -p ios iosSimulatorArm64Test --console=plain
+      - run: ./gradlew -p ios linkReleaseTestIosSimulatorArm64 --console=plain
+      - run: bash tools/ios/test.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: test-report, path: ios/build/reports/tests }
+        with: { name: test-report, path: ios/build/test-logs }
   app:
     runs-on: macos-15
     timeout-minutes: 60

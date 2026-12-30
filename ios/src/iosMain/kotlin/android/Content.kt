@@ -25,7 +25,7 @@ open class Context {
     val packageManager = PackageManager
     val contentResolver = ContentResolver
     val resources = Resources
-    val filesDir: File by lazy { File(NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, true).first() as String) }
+    val filesDir: File by lazy { File(NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, true).first() as String).apply { mkdirs() } }
     val assets = Assets
 
     fun getString(id: Int, vararg args: Any): String = Texts.string(id, args)

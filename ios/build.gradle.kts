@@ -6,6 +6,7 @@ plugins {
 
 kotlin {
     listOf(iosArm64(), iosSimulatorArm64()).forEach {
+        it.binaries.test(listOf(org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType.RELEASE)) // tools/ios/test.sh; unoptimized, the tests take most of an hour
         it.binaries.framework { baseName = "Speako"; isStatic = true }
     }
     compilerOptions { freeCompilerArgs.addAll("-Xallow-kotlin-package", "-opt-in=kotlinx.cinterop.ExperimentalForeignApi") }
@@ -38,11 +39,4 @@ kotlin {
             implementation("androidx.sqlite:sqlite-bundled:2.5.0")
         }
     }
-}
-
-// The tests read lessons by paths relative to app/, as on Android.
-tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest>().configureEach {
-    testLogging { events("started", "passed", "failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } // shows which test is slow or stuck
-    filter.excludeTestsMatching("*theWebsitesAccountOnTheRealFirebase") // needs the real test account
-    environment("SIMCTL_CHILD_SPEAKO_APP", file("../app").absolutePath)
 }
