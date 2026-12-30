@@ -1,7 +1,7 @@
 """Prepares what the iPhone app takes from the Android app: R.kt (the names of its texts and pictures) and ios/bundle (the files themselves).
 
     python tools/ios/bundle.py --code     only ios/build/generated/ios/R.kt, enough to compile
-    python tools/ios/bundle.py            everything; the recordings need ffmpeg (Apple can't play .ogg, so the same Opus sound moves into .caf, unchanged)
+    python tools/ios/bundle.py            everything; the recordings need ffmpeg (Apple can't play .ogg, so the same Opus sound moves into .caf, unchanged; the short effects are Vorbis and become plain PCM)
 
 Run tools/content/compile.py --release first: the lessons come from content-packs/release.
 """
@@ -102,7 +102,7 @@ def main() -> None:
                 shutil.copy(f, to)
 
     def convert(job: tuple[Path, Path]) -> None:
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(job[0]), "-c:a", "copy", str(job[1])], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(job[0]), "-c:a", "copy" if job[0].is_relative_to(voices) else "pcm_s16le", str(job[1])], check=True)
     with ThreadPoolExecutor() as pool:
         list(pool.map(convert, jobs))
     print(f"{len(jobs)} sounds, {len(pictures)} pictures, {len(strings)} texts, {len(list((OUT / 'packs').iterdir()))} lesson files")

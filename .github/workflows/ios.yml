@@ -6,9 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: ios-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   test:
     runs-on: macos-15
@@ -35,7 +32,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
       - run: brew install xcodegen ffmpeg && python3 -m pip install --break-system-packages pyyaml
-      - run: python3 tools/content/compile.py --release && python3 tools/ios/bundle.py
+      - run: python3 tools/content/compile.py --release --quiet --out content-packs/release && python3 tools/ios/bundle.py
       - run: cd ios && xcodegen && xcodebuild -project Speako.xcodeproj -scheme Speako -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO build
       - name: Start it and take pictures
         run: |

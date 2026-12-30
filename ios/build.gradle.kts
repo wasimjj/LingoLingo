@@ -42,6 +42,7 @@ kotlin {
 
 // The tests read lessons by paths relative to app/, as on Android.
 tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest>().configureEach {
+    testLogging { events("started", "passed", "failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } // shows which test is slow or stuck
     filter.excludeTestsMatching("*theWebsitesAccountOnTheRealFirebase") // needs the real test account
     environment("SIMCTL_CHILD_SPEAKO_APP", file("../app").absolutePath)
 }
