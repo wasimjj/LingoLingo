@@ -121,7 +121,7 @@ class ClipPlayer(context: Context) {
         main {
             if (mine != turn) return@main
             current?.stop()
-            val p = player(Assets.path(asset.removeSuffix(".ogg") + ".caf"))
+            val p = player(Assets.path(asset.removeSuffix(".ogg") + ".m4a"))
             current = p
             session(record = false)
             if (p != null) { p.enableRate = true; p.rate = rate }

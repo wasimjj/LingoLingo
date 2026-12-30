@@ -34,6 +34,11 @@ jobs:
         with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
       - run: brew install xcodegen ffmpeg && python3 -m pip install --break-system-packages pyyaml
       - run: python3 tools/content/compile.py --release --quiet --out content-packs/release && python3 tools/ios/bundle.py
+      - name: Apple's own decoder can read the sounds
+        run: |
+          find ios/bundle/res -name '*.caf' > sounds.txt; find ios/bundle/voices -name '*.m4a' | awk 'NR % 100 == 1' >> sounds.txt
+          while read -r f; do afconvert -f WAVE -d LEI16 "$f" /tmp/out.wav || { echo "unreadable: $f"; exit 1; }; done < sounds.txt
+          wc -l < sounds.txt
       - run: cd ios && xcodegen && xcodebuild -project Speako.xcodeproj -scheme Speako -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO build
       - name: Start it and take pictures
         run: |
