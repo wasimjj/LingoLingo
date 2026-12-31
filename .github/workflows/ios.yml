@@ -32,6 +32,10 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: actions/cache@v4
         with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
+      - name: Check the walk-through test's Swift, before the long build
+        run: |
+          kit=$(xcrun --sdk iphonesimulator --show-sdk-platform-path)/Developer
+          xcrun --sdk iphonesimulator swiftc -typecheck -target arm64-apple-ios15.0-simulator -F "$kit/Library/Frameworks" -I "$kit/usr/lib" ios/UITests/*.swift
       - run: brew install xcodegen ffmpeg && python3 -m pip install --break-system-packages pyyaml
       - run: python3 tools/content/compile.py --release --quiet --out content-packs/release && python3 tools/ios/bundle.py
       - name: Apple's own decoder can read the sounds
@@ -39,16 +43,29 @@ jobs:
           find ios/bundle/res -name '*.caf' > sounds.txt; find ios/bundle/voices -name '*.m4a' | awk 'NR % 100 == 1' >> sounds.txt
           while read -r f; do afconvert -f WAVE -d LEI16 "$f" /tmp/out.wav || { echo "unreadable: $f"; exit 1; }; done < sounds.txt
           wc -l < sounds.txt
-      - run: cd ios && xcodegen && xcodebuild -project Speako.xcodeproj -scheme Speako -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO build
-      - name: Start it and take pictures
+      - id: kotlin
+        uses: actions/cache/restore@v4
+        with: { path: ios/build/xcode-frameworks, key: "kotlin-${{ hashFiles('app/src/main/java/**', 'app/src/main/res/**', 'ios/src/iosMain/**', 'ios/*.kts', 'ios/gradle.properties') }}" }
+      - name: Build the app and the walk-through test
         run: |
           phone=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone 1[5-9][^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')
-          xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone"
-          xcrun simctl install "$phone" ios/build/xcode/Build/Products/Debug-iphonesimulator/Speako.app
-          mkdir -p shots
-          xcrun simctl launch --console-pty "$phone" com.dgs.learn.languages > shots/log.txt 2>&1 &
-          for i in 1 2 3 4; do sleep 8; xcrun simctl io "$phone" screenshot "shots/$i.png"; done
-          xcrun simctl spawn "$phone" launchctl list | grep com.dgs.learn.languages
+          echo "PHONE=$phone" >> "$GITHUB_ENV"
+          xcrun simctl boot "$phone" # gets ready while the app is built
+          cd ios && xcodegen && xcodebuild build-for-testing -project Speako.xcodeproj -scheme Speako -configuration Debug -destination "id=$phone" -derivedDataPath build/xcode CODE_SIGN_IDENTITY=- KOTLIN_READY=${{ steps.kotlin.outputs.cache-hit == 'true' && 'yes' || '' }}
+      - uses: actions/cache/save@v4
+        if: steps.kotlin.outputs.cache-hit != 'true'
+        with: { path: ios/build/xcode-frameworks, key: "${{ steps.kotlin.outputs.cache-primary-key }}" }
+      - name: Walk through the app and take pictures
+        timeout-minutes: 30
+        run: |
+          mkdir -p shots; xcrun simctl bootstatus "$PHONE" > /dev/null
+          TEST_RUNNER_SHOTS=$PWD/shots xcodebuild test-without-building -project ios/Speako.xcodeproj -scheme Speako -destination "id=$PHONE" -derivedDataPath ios/build/xcode
+      - name: The app's own messages and crash reports
+        if: always()
+        run: |
+          mkdir -p shots; cp ~/Library/Logs/DiagnosticReports/Speako* shots/ 2>/dev/null || true
+          xcrun simctl spawn "$PHONE" log show --last 30m --style compact --predicate 'process == "Speako" AND messageType >= error' > shots/log.txt 2>&1; tail -c 2000000 shots/log.txt > shots/log && mv shots/log shots/log.txt
+          cat shots/walk.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots, path: shots }

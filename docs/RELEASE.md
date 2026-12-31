@@ -124,7 +124,7 @@ Not in the web version: conversations, Kami News, speaking, crosswords, the Spar
 `ios/` compiles the Android app's own sources (`app/src/main/java`) for iOS with Compose Multiplatform: a change to a lesson or screen reaches both apps. iOS has its own
 version only of what talks to the phone (`ios/src/iosMain/kotlin/app`); `jvm` and `android` hold small stand-ins for the Java and Android classes the shared code names.
 - Check on Windows (types only, no Mac): `python tools/ios/bundle.py --code`, then `./gradlew -p ios compileKotlinIosArm64 compileTestKotlinIosSimulatorArm64`.
-- `.github/workflows/ios.yml` runs the Android app's tests on an iPhone simulator, builds the app and takes pictures of it. Free while the repository is public.
+- `.github/workflows/ios.yml` runs the Android app's tests on an iPhone simulator, builds the app and walks through it like a new learner (`ios/UITests`), with a picture of every screen (artifact `screenshots`). Free while the repository is public.
 - A new Android-only call in shared code breaks that build: put it into a file of its own, exclude it in `ios/build.gradle.kts` and write the iOS version.
 - Different from Android: no usage statistics or crash reports yet (needs an iOS app in the Firebase project), no Google sign-in (hidden in the Play version too),
   reminders and offers are planned when the app is left (iOS lets no app wake up by itself), speaking only in languages the iPhone recognizes offline.

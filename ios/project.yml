@@ -33,4 +33,21 @@ targets:
     preBuildScripts:
       - name: Kotlin
         basedOnDependencyAnalysis: false
-        script: cd "$SRCROOT/.." && ./gradlew -p ios embedAndSignAppleFrameworkForXcode
+        # KOTLIN_READY: the cloud build kept the framework of an earlier run with the same Kotlin code.
+        script: '[ -n "$KOTLIN_READY" ] && [ -d "$SRCROOT/build/xcode-frameworks/$CONFIGURATION/$SDK_NAME/SpeakoKit.framework" ] || { cd "$SRCROOT/.." && ./gradlew -p ios embedAndSignAppleFrameworkForXcode; }'
+  Walk:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - UITests
+      - { path: bundle/packs/fr-en-s01.json, buildPhase: resources }
+    dependencies: [{ target: Speako }]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.dgs.learn.languages.walk
+      GENERATE_INFOPLIST_FILE: "YES"
+      EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+schemes:
+  Speako:
+    build: { targets: { Speako: all, Walk: [test] } }
+    test: { targets: [Walk] }

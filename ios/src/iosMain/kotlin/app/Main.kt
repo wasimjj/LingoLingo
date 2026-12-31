@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.ExperimentalComposeApi
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,6 +19,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.AccessibilitySyncOptions
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.ComposeUIViewController
 import androidx.lifecycle.Lifecycle
@@ -32,6 +34,7 @@ import com.multilingo.app.ui.LoadState
 import com.multilingo.app.ui.components.MessageState
 import com.multilingo.app.ui.theme.SoftTheme
 import java.util.Locale
+import platform.Foundation.NSProcessInfo
 import platform.UIKit.UIViewController
 
 private val app by lazy { MultiLingoApp() }
@@ -40,11 +43,14 @@ private val vm by lazy { AppViewModel(app) }
 
 private fun apply(tag: String) { Locale.setDefault(Locale.forLanguageTag(tag)); Texts.use(tag) }
 
+@OptIn(ExperimentalComposeApi::class)
 /** The iOS counterpart of Android's MainActivity. */
 fun MainViewController(): UIViewController {
     apply(AppLocale.effective(AppLocale.stored(app) ?: "en"))
     Permissions.refresh()
-    return ComposeUIViewController {
+    // The walk-through test (ios/UITests) reads the screens as VoiceOver does; otherwise that costs time only when VoiceOver is on.
+    val walk = "-walk" in NSProcessInfo.processInfo.arguments
+    return ComposeUIViewController({ if (walk) accessibilitySyncOptions = AccessibilitySyncOptions.Always(null) }) {
         val ui = vm.profile.languages.ui
         val tag = AppLocale.effective(if (vm.loadState is LoadState.Loading) AppLocale.stored(app) ?: "en" else ui.also { AppLocale.save(app, it) })
         apply(tag)
