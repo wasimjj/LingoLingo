@@ -69,3 +69,23 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots, path: shots }
+  # For a real iPhone: the app and the walk-through test, unsigned. Sideloadly on a PC signs and installs them.
+  phone:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/cache@v4
+        with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
+      - run: brew install xcodegen ffmpeg && python3 -m pip install --break-system-packages pyyaml
+      - run: python3 tools/content/compile.py --release --quiet --out content-packs/release && python3 tools/ios/bundle.py
+      - run: cd ios && xcodegen && xcodebuild build-for-testing -project Speako.xcodeproj -scheme Speako -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/xcode CODE_SIGNING_ALLOWED=NO
+      - name: Pack both as .ipa
+        run: |
+          mkdir ipa; cd ios/build/xcode/Build/Products/Release-iphoneos
+          for a in Speako Walk-Runner; do rm -rf Payload; mkdir Payload; cp -R "$a.app" Payload/; zip -qry "$GITHUB_WORKSPACE/ipa/$a.ipa" Payload; done
+          lipo -info Speako.app/Speako; ls -l "$GITHUB_WORKSPACE/ipa"
+      - uses: actions/upload-artifact@v4
+        with: { name: iphone, path: ipa, compression-level: 0 }
