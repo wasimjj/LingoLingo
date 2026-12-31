@@ -120,7 +120,7 @@ internal fun SpokenAnswer(vm: AppViewModel, onText: (String) -> Unit, enabled: B
             }, Modifier.fillMaxWidth())
             else QuietButton(stringResource(R.string.speak_try_again), { checks++ }, Modifier.fillMaxWidth())
         }
-        asked && support == SpeechSupport.DIALOG -> Muted(stringResource(R.string.ex_no_recognizer))
+        asked && support == SpeechSupport.DIALOG -> Muted(stringResource(R.string.talk_no_recognizer, language))
         asked && support == null -> Muted(stringResource(R.string.speak_checking))
         else -> problem?.let { Muted(stringResource(problemText(it), language), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     }

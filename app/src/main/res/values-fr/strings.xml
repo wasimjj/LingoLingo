@@ -361,6 +361,7 @@
     <string name="speak_mic_busy">Une autre appli utilise le micro. Fermez-la, puis réessayez. Rien n\'a été compté comme faux.</string>
     <string name="speak_failed">Un problème est survenu pendant l\'écoute. Rien n\'a été compté comme faux.</string>
     <string name="ex_no_recognizer">La reconnaissance vocale n\'est pas disponible sur cet appareil. Touchez « Je ne peux pas parler » pour passer.</string>
+    <string name="talk_no_recognizer">La parole en %1$s ne peut pas être reconnue sur cet appareil. Écrivez votre réponse ou touchez une suggestion.</string>
     <string name="grade_accents">Attention aux accents : %1$s</string>
     <string name="grade_typo">Vous avez fait une faute de frappe : %1$s</string>
     <string name="grade_almost">Presque : %1$s</string>

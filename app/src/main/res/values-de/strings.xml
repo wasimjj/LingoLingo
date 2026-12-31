@@ -342,6 +342,7 @@
     <string name="speak_mic_busy">Eine andere App nutzt das Mikrofon. Schließ sie und versuch es noch einmal. Nichts wurde als falsch gewertet.</string>
     <string name="speak_failed">Beim Zuhören ist etwas schiefgelaufen. Nichts wurde als falsch gewertet.</string>
     <string name="ex_no_recognizer">Spracherkennung ist auf diesem Gerät nicht verfügbar. Tippe auf „Kann gerade nicht sprechen“, um zu überspringen.</string>
+    <string name="talk_no_recognizer">Gesprochenes %1$s kann auf diesem Gerät nicht erkannt werden. Schreib deine Antwort oder tippe auf einen Vorschlag.</string>
     <string name="grade_accents">Achte auf die Akzente: %1$s</string>
     <string name="grade_typo">Du hast einen Tippfehler: %1$s</string>
     <string name="grade_almost">Fast: %1$s</string>

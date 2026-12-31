@@ -342,6 +342,7 @@
     <string name="speak_mic_busy">برنامه دیگری از میکروفون استفاده می‌کند. آن را ببندید و دوباره امتحان کنید. چیزی اشتباه حساب نشد.</string>
     <string name="speak_failed">هنگام گوش دادن مشکلی پیش آمد. چیزی اشتباه حساب نشد.</string>
     <string name="ex_no_recognizer">تشخیص گفتار روی این دستگاه در دسترس نیست. برای رد شدن «الان نمی‌توانم حرف بزنم» را لمس کنید.</string>
+    <string name="talk_no_recognizer">گفتار %1$s روی این دستگاه تشخیص داده نمی‌شود. پاسخ خود را بنویسید یا یک پیشنهاد را لمس کنید.</string>
     <string name="grade_accents">به علامت‌های روی حروف دقت کنید: %1$s</string>
     <string name="grade_typo">یک غلط تایپی دارید: %1$s</string>
     <string name="grade_almost">تقریباً: %1$s</string>

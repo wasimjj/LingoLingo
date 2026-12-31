@@ -178,6 +178,13 @@ class SelfRecorder(context: Context) {
     private companion object { const val MAX_MS = 5000 }
 }
 
+/** iOS's speech files, which an app can download from iOS 26 on; Apple offers that to Swift only (ios/App/Speech.swift). */
+interface SpeechModels {
+    fun offered(locale: String, done: (Boolean) -> Unit)
+    fun install(locale: String, done: (Boolean) -> Unit)
+}
+var speechModels: SpeechModels? = null
+
 /**
  * Speaking practice with the iPhone's on-device recognizer: nothing is uploaded, so a language it can't do on the phone is "not available".
  * Callbacks arrive on the main thread. One attempt at a time.
@@ -190,14 +197,16 @@ class SpeechInput(context: Context) {
     private var turn = 0
     private var finish: (() -> Unit)? = null
 
-    fun check(locale: String, done: (SpeechSupport) -> Unit) =
-        done(if (recognizer(locale)?.supportsOnDeviceRecognition == true) SpeechSupport.READY else SpeechSupport.DIALOG)
+    fun check(locale: String, done: (SpeechSupport) -> Unit) {
+        if (recognizer(locale)?.supportsOnDeviceRecognition == true) return done(SpeechSupport.READY)
+        val models = speechModels ?: return done(SpeechSupport.DIALOG)
+        models.offered(locale) { done(if (it) SpeechSupport.DOWNLOAD else SpeechSupport.DIALOG) }
+    }
 
     private fun recognizer(locale: String): SFSpeechRecognizer? =
         if (SFSpeechRecognizer.supportedLocales().any { SpeechRules.same((it as NSLocale).localeIdentifier, locale) }) SFSpeechRecognizer(NSLocale(localeIdentifier = locale)) else null
 
-    /** iOS installs its speech models by itself. */
-    fun download(locale: String, done: (Boolean) -> Unit) = done(false)
+    fun download(locale: String, done: (Boolean) -> Unit) { speechModels?.install(locale, done) ?: done(false) }
 
     fun listen(locale: String, level: (Float) -> Unit, ready: () -> Unit = {}, partialText: (String) -> Unit = {}, giveUpMs: Long = 0,
                heard: (String?, SpeechProblem?) -> Unit) {

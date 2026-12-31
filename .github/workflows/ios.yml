@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer # iOS 26: downloading speech files
 jobs:
   test:
     runs-on: macos-15
@@ -45,7 +47,7 @@ jobs:
           wc -l < sounds.txt
       - id: kotlin
         uses: actions/cache/restore@v4
-        with: { path: ios/build/xcode-frameworks, key: "kotlin-${{ hashFiles('app/src/main/java/**', 'app/src/main/res/**', 'ios/src/iosMain/**', 'ios/*.kts', 'ios/gradle.properties') }}" }
+        with: { path: ios/build/xcode-frameworks, key: "kotlin-26.3-${{ hashFiles('app/src/main/java/**', 'app/src/main/res/**', 'ios/src/iosMain/**', 'ios/*.kts', 'ios/gradle.properties') }}" }
       - name: Build the app and the walk-through test
         run: |
           phone=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone 1[5-9][^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')

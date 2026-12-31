@@ -361,6 +361,7 @@
     <string name="speak_mic_busy">Otra app está usando el micrófono. Ciérrala e inténtalo de nuevo. No se marcó nada como incorrecto.</string>
     <string name="speak_failed">Algo salió mal al escuchar. No se marcó nada como incorrecto.</string>
     <string name="ex_no_recognizer">El reconocimiento de voz no está disponible en este dispositivo. Toca «No puedo hablar ahora» para saltar.</string>
+    <string name="talk_no_recognizer">Este dispositivo no puede reconocer el habla en %1$s. Escribe tu respuesta o toca una sugerencia.</string>
     <string name="grade_accents">Ojo con los acentos: %1$s</string>
     <string name="grade_typo">Tienes una errata: %1$s</string>
     <string name="grade_almost">Casi: %1$s</string>

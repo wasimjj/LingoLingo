@@ -3,6 +3,7 @@ import SwiftUI
 
 @main
 struct SpeakoApp: App {
+    init() { if #available(iOS 26, *) { AudioKt.speechModels = SpeechDownload() } }
     var body: some Scene {
         WindowGroup { Screen().ignoresSafeArea() }
     }

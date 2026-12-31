@@ -33,7 +33,10 @@ def text(e: ET.Element) -> str:
 
 def table(folder: str) -> tuple[dict, dict]:
     root = ET.parse(RES / folder / "strings.xml").getroot()
-    return ({e.get("name"): text(e) for e in root.iter("string")},
+    strings = {e.get("name"): text(e) for e in root.iter("string")}
+    # Here iOS downloads the speech files, and Android's "about 60 MB" is not their size.
+    strings["speak_model_body"] = re.sub(r"\([^();؛]*[;؛]\s*", "(", re.sub("Android|لأندرويد|اندروید", lambda m: "لنظام iOS" if m[0][0] == "ل" else "iOS", strings["speak_model_body"]))
+    return (strings,
             {e.get("name"): {i.get("quantity"): text(i) for i in e.iter("item")} for e in root.iter("plurals")})
 
 

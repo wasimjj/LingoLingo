@@ -353,6 +353,7 @@
     <string name="speak_mic_busy">کوئی اور ایپ مائیکروفون استعمال کر رہی ہے۔ اسے بند کر کے دوبارہ کوشش کریں۔ کچھ بھی غلط نہیں گنا گیا۔</string>
     <string name="speak_failed">سنتے ہوئے کچھ غلط ہو گیا۔ کچھ بھی غلط نہیں گنا گیا۔</string>
     <string name="ex_no_recognizer">اس فون پر آواز پہچاننے کی سہولت دستیاب نہیں۔ چھوڑنے کے لیے “ابھی بولنا ممکن نہیں” پر ٹیپ کریں۔</string>
+    <string name="talk_no_recognizer">اس فون پر %1$s بولی پہچانی نہیں جا سکتی۔ اپنا جواب لکھیں یا کسی تجویز پر ٹیپ کریں۔</string>
 
     <string name="grade_accents">حروف کے نشانات (accents) پر دھیان دیں: %1$s</string>
     <string name="grade_typo">ہجے کی چھوٹی غلطی: %1$s</string>

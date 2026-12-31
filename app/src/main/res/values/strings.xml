@@ -365,6 +365,7 @@
     <string name="speak_mic_busy">Another app is using the microphone. Close it, then try again. Nothing was marked wrong.</string>
     <string name="speak_failed">Something went wrong while listening. Nothing was marked wrong.</string>
     <string name="ex_no_recognizer">Speech recognition isn\'t available on this device. Tap “Can\'t speak now” to skip.</string>
+    <string name="talk_no_recognizer">Spoken %1$s can\'t be recognised on this device. Type your answer or tap a suggestion.</string>
 
     <!-- Grading notes (domain codes → text) -->
     <string name="grade_accents">Watch the accents: %1$s</string>
