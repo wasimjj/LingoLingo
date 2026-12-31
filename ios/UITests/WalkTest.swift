@@ -125,7 +125,7 @@ import XCTest
         for turn in 0..<16 {
             guard alive() else { return }
             let now = nodes()
-            if find("Conversation complete!", in: now) != nil { shot("conversation-complete"); tap("Done"); pause(1); return }
+            if find("Conversation complete!", in: now) != nil { closeRewards(); shot("conversation-complete"); tap("Done"); pause(1); return }
             // The suggested answers stand next to Hint, above the answer field.
             if let hint = exact("Hint", in: now), let field = find("Your answer in", in: now) {
                 let chips = now.filter { $0.type == .button && $0.label != "Hint" && $0.frame.maxY <= field.frame.minY && $0.frame.minY >= hint.frame.minY - 130 && $0.frame.height < 60 && $0.label.count > 2 && !$0.label.hasPrefix("Hear") }
@@ -167,6 +167,7 @@ import XCTest
 
     @discardableResult private func tap(_ text: String, scroll: Bool = false) -> Bool {
         guard alive() else { return false }
+        closeRewards()
         for _ in 0..<(scroll ? 14 : 20) {
             if let n = find(text) {
                 pause(0.3) // a screen that slides in has to stand still first
@@ -178,6 +179,15 @@ import XCTest
         }
         note("Not found: \(text)")
         return false
+    }
+
+    /// The windows for a new achievement or item lie over everything else.
+    private func closeRewards() {
+        for _ in 0..<5 {
+            let now = nodes()
+            guard now.contains(where: { $0.label.hasPrefix("Achievement unlocked!") || $0.label.hasPrefix("New item unlocked") }), let n = exact("Continue", in: now) else { return }
+            shot("reward"); press(n); pause(1)
+        }
     }
 
     private func press(_ n: Node) { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: n.frame.midX, dy: n.frame.midY)).tap() }

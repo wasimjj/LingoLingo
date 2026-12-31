@@ -164,6 +164,10 @@ class ScenarioTest {
         assertEquals("fine", typo.reply?.id)
         val name = ScenarioMatcher.match(sc.turns.getValue("t2"), "Je m'appelle Muhammad Ali.")
         assertEquals("name", name.reply?.id)
+        // The pattern's "*" is never shown: the learner sees "…" where their own words go.
+        val open = ScenarioMatcher.match(sc.turns.getValue("t2"), "Je m'appelle ….")
+        assertEquals(MatchQuality.LOOSE, open.quality)
+        assertEquals("Je m'appelle …", open.suggestion)
     }
 
     @Test fun scoringRewardsObjectivesAndPenalisesHints() {

@@ -39,7 +39,7 @@ object ScenarioMatcher {
         val tokens = AnswerChecker.tokenize(said).map { AnswerChecker.stripDiacritics(it) }.flatMap { listOf(it, it.substringAfter('\'')) }.toSet()
         for (reply in turn.replies) {
             if (reply.keywords.isNotEmpty() && reply.keywords.all { group -> group.any { kw -> keywordIn(kw, tokens, said) } }) {
-                return ReplyMatch(reply, MatchQuality.LOOSE, reply.accept.firstOrNull { '*' !in it } ?: reply.accept.first(), null)
+                return ReplyMatch(reply, MatchQuality.LOOSE, shown(reply.accept), null)
             }
         }
         return ReplyMatch(null, MatchQuality.NONE, null, null)
@@ -81,6 +81,9 @@ data class ScenarioScore(val percent: Int, val stars: Int, val objectivesMet: In
 /** One line of the optional warm-up: who says it (null: the learner) and the words. */
 data class WarmLine(val by: String?, val text: String, val translation: String?)
 
+/** An answer as the learner sees it. One with a free part ("Je m'appelle *.") gets "…" for the learner's own words. */
+private fun shown(accept: List<String>): String? = accept.firstOrNull { '*' !in it } ?: accept.firstOrNull()?.replace("*", "…")?.replace("….", "…")
+
 /**
  * The conversation's main path, to hear before playing it: each character line and the first answer that moves it on.
  * Display only; at most [max] lines, and a dialogue that loops is followed once.
@@ -92,8 +95,7 @@ fun ScenarioPack.warmUp(max: Int = 12): List<WarmLine> {
     while (turn != null && seen.add(turn.id) && out.size < max) {
         out += WarmLine(turn.by, turn.say, turn.tr)
         val reply = turn.replies.firstOrNull() ?: break
-        // An answer with a free part ("Je m'appelle *.") is shown with "…" for the learner's own words.
-        (reply.accept.firstOrNull { '*' !in it } ?: reply.accept.firstOrNull()?.replace("*", "…")?.replace("….", "…"))?.let { out += WarmLine(null, it, null) }
+        shown(reply.accept)?.let { out += WarmLine(null, it, null) }
         turn = turns[reply.next]
     }
     return out.take(max)
@@ -134,7 +136,7 @@ class ScenarioSession(val scenario: ScenarioPack) {
     init { say(current) }
 
     /** Suggested replies in the learning language (one per branch), for tap-to-answer at lower levels. */
-    fun suggestions(): List<String> = current.replies.map { r -> r.accept.firstOrNull { '*' !in it } ?: r.accept.first().replace("*", "…") }
+    fun suggestions(): List<String> = current.replies.mapNotNull { shown(it.accept) }
 
     fun hint(): String? {
         if (isFinished) return null
