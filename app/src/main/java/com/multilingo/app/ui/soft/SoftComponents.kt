@@ -52,6 +52,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -214,7 +216,7 @@ fun SoftProgress(value: Float, modifier: Modifier = Modifier, height: Dp = 10.dp
     val percent = (value.coerceIn(0f, 1f) * 100).toInt()
     val label = plural(R.plurals.a11y_progress_percent, percent, percent)
     Box(modifier.fillMaxWidth().height(height).clip(CircleShape).background(c.inset).border(1.dp, c.line, CircleShape)
-        .semantics { contentDescription = label }
+        .semantics { text = AnnotatedString(label) } // as text: a description would replace the words of the card around it (iOS)
         .drawBehind {
             val w = size.width * v.value
             if (w > 0f) drawRoundRect(color, Offset(if (layoutDirection == LayoutDirection.Rtl) size.width - w else 0f, 0f),
@@ -230,7 +232,7 @@ fun SoftRing(value: Float, modifier: Modifier = Modifier, size: Dp = 52.dp, stro
     val v = animateFloatAsState(value.coerceIn(0f, 1f), motion(), label = "ring")
     val percent = (value.coerceIn(0f, 1f) * 100).toInt()
     val label = plural(R.plurals.a11y_progress_percent, percent, percent)
-    Box(modifier.size(size).semantics { contentDescription = label }.graphicsLayer().drawBehind {
+    Box(modifier.size(size).semantics { text = AnnotatedString(label) }.graphicsLayer().drawBehind {
         val w = stroke.toPx()
         val box = Size(this.size.width - w, this.size.height - w)
         drawArc(c.inset, 0f, 360f, false, Offset(w / 2, w / 2), box, style = Stroke(w))
@@ -243,7 +245,7 @@ fun SoftRing(value: Float, modifier: Modifier = Modifier, size: Dp = 52.dp, stro
 fun UnitSegments(done: List<Float>, weights: List<Int>, label: String, modifier: Modifier = Modifier, height: Dp = 12.dp) {
     val c = LocalSoft.current
     val values = done.map { animateFloatAsState(it.coerceIn(0f, 1f), motion(), label = "unit") }
-    Row(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = label }, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Row(modifier.fillMaxWidth().clearAndSetSemantics { text = AnnotatedString(label) }, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         values.forEachIndexed { i, v ->
             val color by animateColorAsState(if (done[i] >= 1f) c.done else c.accent, motion(400), label = "unit colour")
             Box(Modifier.weight(weights[i].coerceAtLeast(1).toFloat()).height(height).clip(CircleShape).background(c.inset).border(1.dp, c.line, CircleShape)

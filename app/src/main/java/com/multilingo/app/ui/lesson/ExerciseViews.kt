@@ -336,7 +336,7 @@ private fun PictureSelectView(vm: AppViewModel, ex: Exercise.PictureSelect, turn
                 contentPadding = PaddingValues(vertical = 20.dp, horizontal = 8.dp),
             ) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(opt.emoji, style = MaterialTheme.typography.displayMedium, modifier = Modifier.semantics { contentDescription = "" })
+                    Text(opt.emoji, style = MaterialTheme.typography.displayMedium, modifier = Modifier.clearAndSetSemantics {})
                     Box(Modifier.height(height), contentAlignment = Alignment.Center) { Text(opt.target, style = fit, textAlign = TextAlign.Center) }
                 }
             }

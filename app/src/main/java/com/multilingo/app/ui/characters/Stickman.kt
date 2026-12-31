@@ -26,6 +26,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -140,7 +142,7 @@ fun CharacterAvatar(look: Look, modifier: Modifier = Modifier, size: Dp = 40.dp,
                     ring: Color = MaterialTheme.colorScheme.outline, background: Color = MaterialTheme.colorScheme.surfaceVariant,
                     joints: () -> Joints = { Joints() }, blink: () -> Boolean = { false }) {
     Box(modifier.size(size).clip(CircleShape).background(background).border(1.dp, ring, CircleShape)
-        .semantics { contentDescription = look.name }) {
+        .semantics { text = AnnotatedString(look.name) }) { // as text: see SoftProgress
         Canvas(Modifier.fillMaxSize()) {
             val u = this.size.height / 36f
             val p = Proportions.of(look)

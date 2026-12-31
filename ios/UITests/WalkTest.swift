@@ -28,7 +28,6 @@ import XCTest
         }
 
         tap("Learn"); pause(2); shot("path")
-        tap("Sounds to know", scroll: true); pause(2); shot("sounds"); back()
         tap("Practice"); pause(2); shot("practice")
         tap("Me"); pause(2); shot("me")
         for screen in ["Progress", "Profile", "Settings"] { tap(screen, scroll: true); pause(2); shot(screen.lowercased()); back() }
