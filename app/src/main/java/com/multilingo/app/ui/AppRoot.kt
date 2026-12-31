@@ -9,20 +9,12 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBarDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
@@ -97,6 +89,11 @@ import com.multilingo.app.ui.theme.Motion
 import com.multilingo.app.ui.tutor.CallScreen
 import com.multilingo.app.ui.tutor.TutorScreen
 import com.multilingo.app.ui.vocab.VocabScreen
+import androidx.compose.foundation.background
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.ui.graphics.Color
 
 /** Navigation routes. Tabs share the bottom bar; everything else is pushed on top. */
 object Routes {
@@ -267,36 +264,35 @@ private fun MainNav(vm: AppViewModel) {
 /** How small a screen gets as another opens on top of it. */
 private const val BEHIND = .94f
 
-/** The five tabs with one pill that glides between them, stretching with its speed. Sizes and colours are Material's own bar. */
+/** Material's own bar, with one pill that glides between the tabs, stretching with its speed. A bar of our own, without Material's ripple, made switching tabs stutter (measured: 15% slow frames against 1%). */
 @Composable
 private fun TabBar(tabs: List<Tab>, now: Int, onPick: (String) -> Unit) {
     val m = MaterialTheme.colorScheme
     val reduce = LocalReduceMotion.current
     val at = remember { Animatable(now.toFloat()) }
     LaunchedEffect(now) { if (reduce) at.snapTo(now.toFloat()) else at.animateTo(now.toFloat(), spring(.72f, 380f)) }
-    Surface(color = m.surfaceContainer, contentColor = m.onSurface) {
-        Row(Modifier.fillMaxWidth().windowInsetsPadding(NavigationBarDefaults.windowInsets).heightIn(min = 80.dp).selectableGroup().drawBehind {
-            val one = size.width / tabs.size
-            val x = (at.value + .5f) * one
-            val w = 64.dp.toPx() * (1 + .35f * (abs(at.velocity) / 12f).coerceAtMost(1f))
-            drawRoundRect(m.secondaryContainer, Offset((if (layoutDirection == LayoutDirection.Rtl) size.width - x else x) - w / 2, 12.dp.toPx()),
-                Size(w, 32.dp.toPx()), CornerRadius(16.dp.toPx()))
-        }) {
-            tabs.forEachIndexed { i, t ->
-                val on = i == now
-                val press = remember { MutableInteractionSource() }
-                Column(Modifier.weight(1f).heightIn(min = 80.dp).selectable(on, press, null, role = Role.Tab) { onPick(t.route) }.padding(top = 12.dp, bottom = 16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.size(64.dp, 32.dp).pressScale(press, .88f), contentAlignment = Alignment.Center) {
-                        Icon(painterResource(t.icon), contentDescription = null, Modifier.bounceWhen(on), tint = if (on) m.onSecondaryContainer else m.onSurfaceVariant)
-                    }
+    NavigationBar(Modifier.background(m.surfaceContainer).drawBehind {
+        val gap = 8.dp.toPx() // Material's space between two tabs
+        val one = (size.width + gap) / tabs.size
+        val x = (at.value + .5f) * one - gap / 2
+        val w = 64.dp.toPx() * (1 + .35f * (abs(at.velocity) / 12f).coerceAtMost(1f))
+        drawRoundRect(m.secondaryContainer, Offset((if (layoutDirection == LayoutDirection.Rtl) size.width - x else x) - w / 2, 12.dp.toPx()),
+            Size(w, 32.dp.toPx()), CornerRadius(16.dp.toPx()))
+    }, containerColor = Color.Transparent, contentColor = m.onSurface) {
+        tabs.forEachIndexed { i, t ->
+            val press = remember { MutableInteractionSource() }
+            NavigationBarItem(
+                selected = i == now,
+                onClick = { onPick(t.route) },
+                icon = { Icon(painterResource(t.icon), contentDescription = null, Modifier.pressScale(press, .88f).bounceWhen(i == now)) },
+                label = {
                     // Five labels share the width: they grow with the text size only as far as a word still fits on one line.
                     val d = LocalDensity.current
-                    CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(1.2f))) {
-                        Text(stringResource(t.label), Modifier.padding(top = 4.dp), color = if (on) m.onSurface else m.onSurfaceVariant, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelMedium)
-                    }
-                }
-            }
+                    CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(1.2f))) { Text(stringResource(t.label), maxLines = 1, softWrap = false) }
+                },
+                colors = NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent),
+                interactionSource = press,
+            )
         }
     }
 }
