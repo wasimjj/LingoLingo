@@ -1,5 +1,10 @@
 package com.multilingo.app.ui.lesson
 
+import androidx.compose.runtime.mutableIntStateOf
+import com.multilingo.app.ui.components.Buzz
+import com.multilingo.app.ui.components.InFront
+import com.multilingo.app.ui.components.arrives
+import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.ui.components.MainAndActions
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -118,7 +123,13 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
     var pending by remember(turn) { mutableStateOf<UserAnswer?>(null) }
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
     BackHandler { confirmQuit = true }
-
+    // Felt once per answer, as its sound plays; not again after turning the phone. A skipped one is no mistake.
+    val haptics = rememberHaptics()
+    var felt by rememberSaveable { mutableIntStateOf(-1) }
+    LaunchedEffect(turn, now.grade) {
+        val g = now.grade ?: return@LaunchedEffect
+        if (felt != turn) { felt = turn; if (g.note != GradeNote.SKIPPED) haptics.play(if (g.correct) Buzz.RIGHT else Buzz.WRONG) }
+    }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
         Centered {
@@ -194,6 +205,7 @@ private fun Question(vm: AppViewModel, session: LessonSession, now: Shown, onQui
     }
 
     if (confirmQuit) {
+        InFront()
         AlertDialog(
             onDismissRequest = { confirmQuit = false },
             title = { Text(stringResource(if (practice) R.string.practice_quit_title else R.string.lesson_quit_title)) },
@@ -228,7 +240,7 @@ private fun IntroPage(vm: AppViewModel, session: LessonSession, course: Course, 
                     vm.active?.levels?.flatMap { it.units }?.firstOrNull { u -> u.lessons.any { it.id == lesson.id } }?.let { u ->
                         Muted(stringResource(R.string.lesson_where, u.title, u.lessons.indexOfFirst { it.id == lesson.id } + 1, u.lessons.size))
                     }
-                    Text(lesson.title, Modifier.semantics { heading() }, style = SoftType.title, color = LocalSoft.current.text)
+                    Text(lesson.title, Modifier.arrives("lesson-${lesson.id}").semantics { heading() }, style = SoftType.title, color = LocalSoft.current.text)
                 }
                 GuideNote(stringResource(if (LessonParts.teaches(lesson.kind)) R.string.lesson_before_learn else if (lesson.kind == LessonKind.CHECKPOINT) R.string.lesson_before_test else R.string.lesson_before_repeat),
                     title = stringResource(R.string.lesson_before)) { Buddy(Modifier.size(72.dp), BuddyMood.ENCOURAGING, BuddyAnim.IDLE, openingMotion()) }
@@ -321,7 +333,7 @@ private fun FeedbackPanel(vm: AppViewModel, grade: Grade, exercise: Exercise, on
             SoftRow(gap = Spacing.s) {
                 // A run of right answers: Kami joins in, small and only at 5 and 10, never on every answer.
                 if (cheer) Buddy(Modifier.size(40.dp).popIn(), BuddyMood.HAPPY, BuddyAnim.CHEER, !LocalReduceMotion.current)
-                if (!skipped) if (grade.correct || later != null || pairsDone) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp), tint = fg) else Icon(Icons.Filled.Close, null, Modifier.size(22.dp), tint = fg)
+                if (!skipped) if (grade.correct || later != null || pairsDone) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp).popIn(), tint = fg) else Icon(Icons.Filled.Close, null, Modifier.size(22.dp), tint = fg)
                 Text(title, Modifier.weight(1f), style = SoftType.heading, color = fg)
             }
             if (later != null) Text(stringResource(R.string.feedback_said_on_try_body), style = SoftType.body, color = fg)

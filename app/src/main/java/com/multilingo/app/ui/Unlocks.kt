@@ -1,5 +1,7 @@
 package com.multilingo.app.ui
 
+import com.multilingo.app.ui.components.InFront
+import com.multilingo.app.ui.components.velocityTilt
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,7 +85,7 @@ private val Unlock.tint: Color get() = when (this) {
 fun UnlockStage(u: Unlock, state: RevealState, onCue: (Cue) -> Unit = {}) {
     val c = LocalSoft.current
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        RevealStage(state, u.tint) { open ->
+        RevealStage(state, u.tint, Modifier.velocityTilt(18f)) { open ->
             when (u) {
                 is Unlock.Badge -> AchievementBadge(u.id, open, size = 132.dp)
                 is Unlock.Booster -> BoostTile(state, u.mult, u.waits, onCue = onCue)
@@ -115,6 +117,7 @@ fun UnlockStage(u: Unlock, state: RevealState, onCue: (Cue) -> Unit = {}) {
 /** An unlock outside the reward pages (a conversation, the shop, a claimed offer): over the dimmed screen. The buttons work at once; a tap elsewhere skips ahead. */
 @Composable
 fun UnlockDialog(u: Unlock, onDone: () -> Unit, onStart: (() -> Unit)? = null, onCue: (Cue) -> Unit = {}) = Dialog(onDone, DialogProperties(usePlatformDefaultWidth = false)) {
+    InFront()
     val state = rememberReveal(u.reveal, u)
     val scope = rememberCoroutineScope()
     Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { scope.launch { state.skip() } }.safeDrawingPadding().padding(Spacing.xl),

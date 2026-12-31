@@ -1,5 +1,9 @@
 package com.multilingo.app.ui.learn
 
+import com.multilingo.app.ui.components.InFront
+import com.multilingo.app.ui.components.RollingNumber
+import com.multilingo.app.ui.components.arrives
+import com.multilingo.app.ui.components.travels
 import com.multilingo.app.ui.components.popIn
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
@@ -156,7 +160,7 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
                 SoftCard(onClick = if (open) ({ onScenario(sc.id) }) else null, depth = if (open) 3.dp else 0.dp) {
                     SoftRow(Modifier.semantics(mergeDescendants = true) {}) {
                         // Every row has the same slot in front, so titles line up whoever is drawn there.
-                        Box(Modifier.size(44.dp).clip(CircleShape).background(LocalSoft.current.inset), contentAlignment = Alignment.Center) { if (!open) Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(17.dp), tint = LocalSoft.current.muted) else sc.characters.firstNotNullOfOrNull { ch -> vm.roles.castFor(sc.id, ch.id)?.let(Cast::byId) }?.let {
+                        Box(Modifier.travels("talk-${sc.id}").size(44.dp).clip(CircleShape).background(LocalSoft.current.inset), contentAlignment = Alignment.Center) { if (!open) Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(17.dp), tint = LocalSoft.current.muted) else sc.characters.firstNotNullOfOrNull { ch -> vm.roles.castFor(sc.id, ch.id)?.let(Cast::byId) }?.let {
                             CharacterAvatar(it, size = 44.dp, expression = Expression.HAPPY, ring = LocalSoft.current.line, background = LocalSoft.current.inset)
                         } ?: Icon(painterResource(R.drawable.ic_speaker), null, Modifier.size(20.dp), tint = LocalSoft.current.accent) }
                         Column(Modifier.weight(1f)) {
@@ -181,6 +185,7 @@ fun LevelScreen(vm: AppViewModel, n: Int, onBack: () -> Unit, onVocab: (String) 
     }
 
     grammarOpen?.let { gid ->
+        InFront()
         val g = a.grammar[gid]
         AlertDialog(
             onDismissRequest = { grammarOpen = null },
@@ -218,7 +223,7 @@ private fun Progress(l: LevelView) {
     val color = if (l.status == StepStatus.DONE) c.done else c.accent
     SoftCard {
         val ring = @Composable {
-            SoftRing(l.progress, size = 72.dp.withText(), stroke = 7.dp, color = color) { Text(stringResource(R.string.result_percent_value, l.percent), style = SoftType.strong, color = color) }
+            SoftRing(l.progress, Modifier.arrives("level-${l.number}"), size = 72.dp.withText(), stroke = 7.dp, color = color) { RollingNumber(l.percent, SoftType.strong, color) { stringResource(R.string.result_percent_value, it) } }
         }
         val text = @Composable { m: Modifier ->
             Column(m) {
@@ -293,6 +298,7 @@ internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int,
     val a11y = stringResource(when (st) { NodeState.COMPLETED -> R.string.lesson_state_completed; NodeState.AVAILABLE -> R.string.lesson_state_available; NodeState.LOCKED -> R.string.lesson_state_locked }, title)
     var asking by remember { mutableStateOf(false) }
     if (asking) {
+        InFront()
         // In a level that is open: a short test on the lessons before this one. In a later level: the test of the level before it.
         val inLevel = prog.levelUnlocked(level, vm.courseState())
         AlertDialog(
@@ -313,7 +319,7 @@ internal fun LessonRow(vm: AppViewModel, k: LessonPack, number: Int, level: Int,
         // [pulse]: just became the current lesson, so its marker bounces once.
         Box(if (pulse) Modifier.popIn() else Modifier) { status.Marker(number, 0f, 30.dp) }
         Column(Modifier.weight(1f)) {
-            Text(title, style = SoftType.strong, color = if (now) c.onAccentSoft else if (st == NodeState.LOCKED) c.muted else c.text)
+            Text(title, Modifier.travels("lesson-${k.id}"), style = SoftType.strong, color = if (now) c.onAccentSoft else if (st == NodeState.LOCKED) c.muted else c.text)
             val (parts, done) = vm.lessonParts(k.id, level)
             val steps = remember(k.id, parts) { vm.active?.course?.lesson(k.id)?.let { l -> parts.indices.sumOf { LessonParts.count(l, parts, it) } } ?: 0 }
             val size = stringResource(R.string.dot_separator) + when {

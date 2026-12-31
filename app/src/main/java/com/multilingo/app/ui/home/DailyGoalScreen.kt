@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.home
 
+import com.multilingo.app.ui.components.RollingNumber
+import com.multilingo.app.ui.components.arrives
 import com.multilingo.app.ui.components.MainAndActions
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -131,9 +133,9 @@ private fun TodayCard(goal: DailyGoal, time: TimeGoal, chosen: Boolean) {
     SoftCard(gap = Spacing.s) {
         TitleAndTag(stringResource(R.string.goal_today), stringResource(R.string.goal_resets), Tone.WARM)
         val figure = @Composable {
-            if (time.reached) Buddy(Modifier.size(96.dp), anim = BuddyAnim.CHEER, playing = openingMotion())
-            else SoftRing(time.fraction, size = 88.dp.withText(), stroke = 9.dp, color = c.warm) {
-                Text(stringResource(R.string.result_percent_value, time.percent), style = SoftType.title, color = c.warm)
+            if (time.reached) Buddy(Modifier.arrives("goal").size(96.dp), anim = BuddyAnim.CHEER, playing = openingMotion())
+            else SoftRing(time.fraction, Modifier.arrives("goal"), size = 88.dp.withText(), stroke = 9.dp, color = c.warm, liquid = true) {
+                RollingNumber(time.percent, SoftType.title, c.warm) { stringResource(R.string.result_percent_value, it) }
             }
         }
         val words = @Composable { m: Modifier ->

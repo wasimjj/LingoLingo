@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.learn
 
+import com.multilingo.app.ui.components.RollingNumber
+import com.multilingo.app.ui.components.travels
 import com.multilingo.app.ui.components.riseIn
 import com.multilingo.app.ui.components.rememberListReveal
 import com.multilingo.app.ui.me.achievementTitle
@@ -98,7 +100,7 @@ internal fun Summary(map: CourseMap, stage: String?, totalXp: Int? = null, stats
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
             Text(stringResource(R.string.course_levels_done, map.levelsDone, map.levels.size), style = SoftType.label, color = c.text)
             Text(stringResource(R.string.course_unit_lessons, map.lessonsDone, map.lessons), style = SoftType.label, color = c.muted)
-            totalXp?.let { Text(stringResource(R.string.result_xp_total, it), style = SoftType.label, color = c.warm) }
+            totalXp?.let { RollingNumber(it, SoftType.label, c.warm) { n -> stringResource(R.string.result_xp_total, n) } }
         }
         stats?.let(Achievements::next)?.let { a ->
             Text(stringResource(R.string.path_next_achievement, stringResource(achievementTitle(a.id)), a.progress(stats), a.target), style = SoftType.label, color = c.muted)
@@ -119,7 +121,7 @@ internal fun Step(vm: AppViewModel, l: LevelView, map: CourseMap, last: Boolean,
         },
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        l.status.Marker(l.number, l.progress)
+        Box(Modifier.travels("level-${l.number}")) { l.status.Marker(l.number, l.progress) }
         Box(Modifier.weight(1f)) { if (l.status == StepStatus.CURRENT) Current(vm, l, map.after(l.number), onOpen) else Line(l, onOpen) }
     }
 }

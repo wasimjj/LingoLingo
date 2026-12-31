@@ -1,5 +1,8 @@
 package com.multilingo.app.ui.home
 
+import com.multilingo.app.ui.components.HoldButton
+import com.multilingo.app.ui.components.InFront
+import androidx.compose.runtime.remember
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,6 +51,8 @@ fun AccountSection(vm: AppViewModel) {
     val a = vm.account
     var dialog by rememberSaveable { mutableStateOf<AuthMode?>(null) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var syncing by remember { mutableStateOf(false) } // the sync button shows its own progress
+    LaunchedEffect(a.busy) { if (!a.busy) syncing = false }
     LaunchedEffect(Unit) { vm.refreshServerStatus() }
 
     if (!a.configured) {
@@ -69,7 +74,7 @@ fun AccountSection(vm: AppViewModel) {
         Text(stringResource(R.string.account_pitch))
         if (GoogleSignIn.available) {
             val activity = LocalContext.current
-            SoftButton(stringResource(R.string.account_google), { vm.signInWithGoogle(activity) }, Modifier.fillMaxWidth(), enabled = !a.busy)
+            SoftButton(stringResource(R.string.account_google), { vm.signInWithGoogle(activity) }, Modifier.fillMaxWidth(), busy = a.busy && dialog == null)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SoftButton(stringResource(R.string.account_create), { dialog = AuthMode.CREATE }, Modifier.weight(1f), enabled = !a.busy)
@@ -82,20 +87,21 @@ fun AccountSection(vm: AppViewModel) {
         Muted(synced)
         a.syncError?.let { Text(stringResource(R.string.account_sync_failed, it.resolve()), color = MaterialTheme.colorScheme.error) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            SoftButton(stringResource(R.string.account_sync_now), { vm.syncNow() }, Modifier.weight(1f), enabled = !a.busy)
+            SoftButton(stringResource(R.string.account_sync_now), { syncing = true; vm.syncNow() }, Modifier.weight(1f), enabled = !a.busy, busy = a.busy && syncing)
             QuietButton(stringResource(R.string.account_sign_out), { if (!a.busy) vm.signOut() })
-            if (a.busy) CircularProgressIndicator(Modifier.size(24.dp).semantics { contentDescription = working })
+            if (a.busy && !syncing) CircularProgressIndicator(Modifier.size(24.dp).semantics { contentDescription = working })
         }
         TextButton({ confirmDelete = true }, enabled = !a.busy) {
             Text(stringResource(R.string.account_delete), color = MaterialTheme.colorScheme.error)
         }
     }
     if (confirmDelete) {
+        InFront()
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text(stringResource(R.string.account_delete_title)) },
             text = { Text(stringResource(R.string.account_delete_body)) },
-            confirmButton = { TextButton(onClick = { confirmDelete = false; vm.deleteAccount() }) { Text(stringResource(R.string.account_delete_confirm), color = MaterialTheme.colorScheme.error) } },
+            confirmButton = { HoldButton(stringResource(R.string.account_delete_confirm), { confirmDelete = false; vm.deleteAccount() }) },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }

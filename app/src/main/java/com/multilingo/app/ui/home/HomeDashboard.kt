@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.home
 
+import com.multilingo.app.ui.components.RollingNumber
+import com.multilingo.app.ui.components.travels
 import com.multilingo.app.ui.components.riseIn
 import com.multilingo.app.ui.components.rememberListReveal
 import androidx.compose.foundation.clickable
@@ -173,7 +175,7 @@ private fun LevelHeader(l: LevelView, pulse: Boolean, onOpen: () -> Unit) {
     val later = l.status == StepStatus.LOCKED || l.status == StepStatus.NEXT
     SoftRow(Modifier.fillMaxWidth().clip(RoundedCornerShape(SoftShape.small)).clickable(role = Role.Button, onClick = onOpen)
         .heightIn(min = 48.dp).padding(top = Spacing.s), Spacing.m) {
-        Box(if (pulse) Modifier.popIn() else Modifier) { l.status.Marker(l.number, l.progress) }
+        Box((if (pulse) Modifier.popIn() else Modifier).travels("level-${l.number}")) { l.status.Marker(l.number, l.progress) }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(R.string.reward_level, l.number, l.level.title), Modifier.semantics { heading() }, style = SoftType.heading,
                 color = if (later) c.muted else c.text)
@@ -208,8 +210,8 @@ private fun GoalRow(vm: AppViewModel, onOpen: () -> Unit) {
     val goal = vm.timeGoal
     SoftCard(onClick = onOpen) {
         SoftRow(gap = Spacing.l) {
-            SoftRing(goal.fraction, size = 48.dp.withText(), stroke = 6.dp, color = if (goal.reached) c.done else c.warm) {
-                Text(stringResource(R.string.result_percent_value, goal.percent), style = SoftType.label, color = if (goal.reached) c.done else c.warm)
+            SoftRing(goal.fraction, Modifier.travels("goal"), size = 48.dp.withText(), stroke = 6.dp, color = if (goal.reached) c.done else c.warm, liquid = true) {
+                RollingNumber(goal.percent, SoftType.label, if (goal.reached) c.done else c.warm) { stringResource(R.string.result_percent_value, it) }
             }
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.home_goal_today), style = SoftType.label, color = c.muted)
