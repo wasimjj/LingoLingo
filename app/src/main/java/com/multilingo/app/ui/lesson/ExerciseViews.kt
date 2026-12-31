@@ -1,5 +1,7 @@
 package com.multilingo.app.ui.lesson
 
+import com.multilingo.app.ui.components.Buzz
+import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.ui.components.popIn
 import androidx.compose.ui.res.stringResource
 import com.multilingo.app.R
@@ -450,6 +452,7 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
     var rightSel by rememberSaveable(turn) { mutableIntStateOf(-1) }
     val matched = remember(turn) { mutableStateListOf<Int>() }
     val mismatched = remember(turn) { mutableStateListOf<ItemRef>() }
+    val haptics = rememberHaptics()
     var wrongFlash by remember(turn) { mutableStateOf<Pair<Int, Int>?>(null) }
 
     fun tryMatch() {
@@ -461,6 +464,7 @@ private fun MatchView(vm: AppViewModel, ex: Exercise.MatchPairs, turn: Int, grad
             val ref = ex.refs[leftSel]
             if (ref !in mismatched) mismatched += ref
             wrongFlash = leftSel to rightSel
+            haptics.play(Buzz.WRONG)
         }
         leftSel = -1; rightSel = -1
     }

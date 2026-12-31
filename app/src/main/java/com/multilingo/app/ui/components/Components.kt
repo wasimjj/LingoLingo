@@ -1,5 +1,8 @@
 package com.multilingo.app.ui.components
 
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.ui.draw.clipToBounds
+import com.multilingo.app.ui.theme.LocalSoft
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.runtime.LaunchedEffect
@@ -88,6 +91,7 @@ fun ChunkyButton(
     val bg = if (pressed && enabled) lerp(face, if (style == ButtonStyle.OUTLINE) scheme.primary else Color.Black, 0.12f) else face
     Box(
         modifier
+            .pressScale(interaction)
             .heightIn(min = 48.dp)
             .raised(14.dp, if (pressed || !enabled || style == ButtonStyle.OUTLINE) 0.dp else 3.dp, bg, if (style == ButtonStyle.OUTLINE) scheme.outline else bg)
             .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
@@ -128,18 +132,18 @@ fun OptionCard(
     // Sinks a little while pressed; a wrong pick gives one gentle shake (no flash). Neither with reduced motion.
     val reduce = LocalReduceMotion.current
     val press = remember { MutableInteractionSource() }
-    val pressed by press.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (pressed && !reduce) .97f else 1f, tween(Motion.QUICK), label = "press")
+    val haptics = rememberHaptics()
     val shake = remember { Animatable(0f) }
     LaunchedEffect(state) {
         if (state == OptionState.WRONG && !reduce) for (x in listOf(-6f, 6f, -3f, 0f)) shake.animateTo(x, tween(55))
     }
     Box(
         modifier
-            .graphicsLayer { scaleX = scale; scaleY = scale; translationX = shake.value * density }
+            .pressScale(press)
+            .graphicsLayer { translationX = shake.value * density }
             .heightIn(min = 48.dp)
             .then(if (state == OptionState.IDLE) Modifier.raised(14.dp, 3.dp) else Modifier.clip(shape).background(bg).border(BorderStroke(2.dp, border), shape))
-            .combinedClickable(press, LocalIndication.current, enabled = state != OptionState.DISABLED, role = role, onLongClickLabel = onLongClickLabel, onLongClick = onLongClick, onClick = onClick)
+            .combinedClickable(press, LocalIndication.current, enabled = state != OptionState.DISABLED, role = role, onLongClickLabel = onLongClickLabel, onLongClick = onLongClick, onClick = { haptics.play(Buzz.SELECT); onClick() })
             .padding(contentPadding),
         contentAlignment = Alignment.Center, propagateMinConstraints = true,
     ) {
@@ -226,7 +230,7 @@ fun MessageState(
 }
 
 @Composable
-fun LoadingState(label: String = stringResource(R.string.loading_lessons)) {
+fun LoadingState(label: String) {
     Column(
         Modifier.fillMaxSize().semantics(mergeDescendants = true) { contentDescription = label },
         verticalArrangement = Arrangement.Center,
@@ -235,6 +239,34 @@ fun LoadingState(label: String = stringResource(R.string.loading_lessons)) {
         CircularProgressIndicator()
         Spacer(Modifier.height(16.dp))
         Text(label, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+/** Home's own shape in grey while the course loads: top bar, goal, a level with its lessons, the button. A quick load never shows it. */
+@Composable
+fun HomeSkeleton() {
+    val c = LocalSoft.current
+    val label = stringResource(R.string.loading_lessons)
+    val calm = LocalReduceMotion.current
+    val show = remember { Animatable(if (calm) 1f else 0f) }
+    LaunchedEffect(Unit) { show.animateTo(1f, tween(Motion.STANDARD, Motion.SHORT)) }
+    @Composable fun Bone(modifier: Modifier, radius: Dp = 14.dp) =
+        Box(modifier.clip(RoundedCornerShape(radius)).background(c.line.copy(alpha = .55f)).shimmer(c.surface))
+    Centered(Modifier.fillMaxSize().graphicsLayer { alpha = show.value }.safeDrawingPadding().semantics(mergeDescendants = true) { contentDescription = label }) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Bone(Modifier.size(180.dp, 28.dp))
+            Spacer(Modifier.height(44.dp))
+            Bone(Modifier.fillMaxWidth().height(80.dp), 20.dp)
+            Column(Modifier.weight(1f).clipToBounds(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                repeat(7) { i ->
+                    Row(Modifier.padding(start = if (i == 0) 0.dp else 32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Bone(Modifier.size(if (i == 0) 44.dp else 30.dp), 22.dp)
+                        Bone(Modifier.weight(1f).height(44.dp))
+                    }
+                }
+            }
+            Bone(Modifier.fillMaxWidth().height(52.dp))
+        }
     }
 }
 

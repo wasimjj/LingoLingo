@@ -657,7 +657,7 @@
     <string name="settings_sound">آواز اور بول چال</string>
     <string name="settings_sfx">صوتی اثرات</string>
     <string name="settings_haptics">لرزش</string>
-    <string name="settings_haptics_sub">انعامات اور مکمل اسباق پر ہلکی سی لرزش</string>
+    <string name="settings_haptics_sub">انتخاب، جوابات اور انعامات پر ہلکی سی لرزش</string>
     <string name="settings_listening">سننے کی مشقیں</string>
     <string name="settings_listening_sub">جو سنیں اس پر ٹیپ کرنے والی مشقیں</string>
     <string name="settings_autoplay">آواز خود بخود چلائیں</string>
@@ -687,6 +687,7 @@
     <string name="settings_reset_title">ساری ترقی مٹائیں؟</string>
     <string name="settings_reset_body">اس سے ہر کورس کے آپ کے XP، اسٹریک، غلطیاں اور اسباق کی ترقی مٹ جائے گی۔ یہ واپس نہیں ہو سکتا۔</string>
     <string name="settings_reset_confirm">مٹائیں</string>
+    <string name="hold_hint">تصدیق کے لیے دبا کر رکھیں</string>
 
     <string name="account_no_server">اس ورژن میں سرور سیٹ نہیں۔ سب کچھ آف لائن چلتا ہے۔</string>
     <string name="account_checking">سرور جانچا جا رہا ہے…</string>

@@ -1,5 +1,8 @@
 package com.multilingo.app.ui.scenario
 
+import com.multilingo.app.ui.components.arrives
+import com.multilingo.app.ui.components.travels
+import com.multilingo.app.ui.components.velocityTilt
 import com.multilingo.app.ui.components.TypingDots
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import kotlinx.coroutines.delay
@@ -139,12 +142,12 @@ private fun Talk(vm: AppViewModel, sc: ScenarioPack, best: ScenarioRecord?, onSc
     val c = LocalSoft.current
     val open = vm.scenarioUnlocked(sc)
     val person: @Composable () -> Unit = {
-        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.travels("talk-${sc.id}").size(44.dp), contentAlignment = Alignment.Center) {
             val look = sc.characters.firstNotNullOfOrNull { vm.roles.castFor(sc.id, it.id) }?.let(Cast::byId)
             if (!open) Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(20.dp), tint = c.muted) else if (look != null) Face(look, 44)
         }
     }
-    SoftCard(padding = Spacing.m, gap = 0.dp, depth = if (open) 4.dp else 0.dp) {
+    SoftCard(if (open) Modifier.velocityTilt(4f) else Modifier, padding = Spacing.m, gap = 0.dp, depth = if (open) 4.dp else 0.dp) {
         val sub = if (open) sc.description.orEmpty() else stringResource(R.string.scenario_unlocks_at, sc.unlockLevel)
         val tag: (@Composable () -> Unit)? = if (largeText()) null else ({ SoftTag(sc.cefr) })
         if (open) LinkRow(sc.title, sub, { onScenario(sc.id) }, person, end = tag)
@@ -186,7 +189,7 @@ private fun Before(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onMode: (Boo
     ScrollScreen(sc.title, onBack, bottom = { SoftButton(stringResource(R.string.scenario_start), onStart, Modifier.fillMaxWidth()) }) {
         SoftCard {
             SoftRow {
-                sc.characters.firstNotNullOfOrNull { vm.roles.castFor(sc.id, it.id) }?.let(Cast::byId)?.let { Figure(it) }
+                sc.characters.firstNotNullOfOrNull { vm.roles.castFor(sc.id, it.id) }?.let(Cast::byId)?.let { Box(Modifier.arrives("talk-${sc.id}").velocityTilt(14f)) { Figure(it) } }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     SoftHeading(stringResource(R.string.scenario_situation))
                     Text(sc.context ?: sc.description.orEmpty(), style = SoftType.body, color = c.text)

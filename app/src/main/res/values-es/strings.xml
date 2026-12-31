@@ -663,7 +663,7 @@
     <string name="settings_sound">Sonido y voz</string>
     <string name="settings_sfx">Efectos de sonido</string>
     <string name="settings_haptics">Vibración</string>
-    <string name="settings_haptics_sub">Una vibración suave para los premios y las lecciones terminadas</string>
+    <string name="settings_haptics_sub">Una vibración suave para las elecciones, las respuestas y los premios</string>
     <string name="settings_listening">Ejercicios de escucha</string>
     <string name="settings_listening_sub">Ejercicios «Toca lo que oyes»</string>
     <string name="settings_autoplay">Reproducir audio automáticamente</string>
@@ -693,6 +693,7 @@
     <string name="settings_reset_title">¿Restablecer todo el progreso?</string>
     <string name="settings_reset_body">Esto borra tu XP, tu racha, tus errores y tu progreso en las lecciones de todos los cursos. No se puede deshacer.</string>
     <string name="settings_reset_confirm">Restablecer</string>
+    <string name="hold_hint">Mantén pulsado para confirmar</string>
     <string name="account_no_server">Esta versión no tiene un servidor configurado. Todo funciona sin conexión.</string>
     <string name="account_checking">Comprobando el servidor…</string>
     <string name="account_unreachable">No se puede acceder al servidor. Las lecciones siguen funcionando sin conexión.</string>

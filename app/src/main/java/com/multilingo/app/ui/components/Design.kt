@@ -183,10 +183,11 @@ fun Tag(text: String, color: Color = MaterialTheme.colorScheme.secondaryContaine
 
 @Composable
 fun ToggleRow(title: String, subtitle: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
+    val haptics = rememberHaptics()
     // The whole row is one toggle for TalkBack and has a large touch target.
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = { haptics.play(Buzz.TICK); onChange(it) })
             .padding(vertical = Space.s, horizontal = Space.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -663,7 +663,7 @@
     <string name="settings_sound">Son et parole</string>
     <string name="settings_sfx">Effets sonores</string>
     <string name="settings_haptics">Vibrations</string>
-    <string name="settings_haptics_sub">Une légère vibration pour les récompenses et les leçons terminées</string>
+    <string name="settings_haptics_sub">Une légère vibration pour les choix, les réponses et les récompenses</string>
     <string name="settings_listening">Exercices d\'écoute</string>
     <string name="settings_listening_sub">Exercices « Touchez ce que vous entendez »</string>
     <string name="settings_autoplay">Lecture audio automatique</string>
@@ -693,6 +693,7 @@
     <string name="settings_reset_title">Réinitialiser tous les progrès ?</string>
     <string name="settings_reset_body">Cela supprime votre XP, votre série, vos erreurs et vos progrès dans les leçons de tous les cours. C\'est irréversible.</string>
     <string name="settings_reset_confirm">Réinitialiser</string>
+    <string name="hold_hint">Appuyez longuement pour confirmer</string>
     <string name="account_no_server">Cette version n\'a pas de serveur configuré. Tout fonctionne hors ligne.</string>
     <string name="account_checking">Vérification du serveur…</string>
     <string name="account_unreachable">Serveur inaccessible. Les leçons fonctionnent toujours hors ligne.</string>

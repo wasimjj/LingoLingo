@@ -1,5 +1,8 @@
 package com.multilingo.app.ui.home
 
+import com.multilingo.app.ui.components.HoldButton
+import com.multilingo.app.ui.components.InFront
+import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.R
 import androidx.compose.ui.res.stringResource
 import android.content.ActivityNotFoundException
@@ -10,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -56,6 +58,7 @@ import com.multilingo.app.ui.components.ToggleRow
 fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val s = vm.profile.settings
     val context = LocalContext.current
+    val haptics = rememberHaptics()
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     var name by rememberSaveable { mutableStateOf(vm.profile.name) }
     // Sliders update a local value while dragging and save when released.
@@ -84,7 +87,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 Text(stringResource(R.string.settings_rate, "%.1f".format(rate)), style = SoftType.strong)
                 val rateA11y = stringResource(R.string.a11y_times, "%.1f".format(rate))
                 Slider(
-                    value = rate, onValueChange = { rate = it }, valueRange = 0.5f..1.5f, steps = 9,
+                    value = rate, onValueChange = { if (it != rate) haptics.play(Buzz.TICK); rate = it }, valueRange = 0.5f..1.5f, steps = 9,
                     onValueChangeFinished = { vm.updateSettings { it.copy(speechRate = rate) }; vm.speak(vm.active?.course?.lessons?.firstOrNull()?.words?.firstOrNull()?.target ?: "") },
                     modifier = Modifier.semantics { stateDescription = rateA11y },
                 )
@@ -127,7 +130,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 Text(stringResource(R.string.settings_text_size, (textScale * 100).toInt()), style = SoftType.strong)
                 val scaleA11y = (textScale * 100).toInt().let { plural(R.plurals.a11y_percent, it, it) }
                 Slider(
-                    value = textScale, onValueChange = { textScale = it }, valueRange = 0.85f..1.5f, steps = 12,
+                    value = textScale, onValueChange = { if (it != textScale) haptics.play(Buzz.TICK); textScale = it }, valueRange = 0.85f..1.5f, steps = 12,
                     onValueChangeFinished = { vm.updateSettings { it.copy(textScale = textScale) } },
                     modifier = Modifier.semantics { stateDescription = scaleA11y },
                 )
@@ -147,11 +150,12 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     }
 
     if (confirmReset) {
+        InFront()
         AlertDialog(
             onDismissRequest = { confirmReset = false },
             title = { Text(stringResource(R.string.settings_reset_title)) },
             text = { Text(stringResource(R.string.settings_reset_body)) },
-            confirmButton = { TextButton(onClick = { confirmReset = false; vm.resetProgress() }) { Text(stringResource(R.string.settings_reset_confirm), color = MaterialTheme.colorScheme.error) } },
+            confirmButton = { HoldButton(stringResource(R.string.settings_reset_confirm), { confirmReset = false; vm.resetProgress() }) },
             dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }

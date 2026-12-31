@@ -11,7 +11,7 @@ import android.os.VibratorManager
 import android.provider.Settings
 
 /**
- * The only place the app vibrates for a reward. Silent without a vibrator, with the app's haptics setting off, or with the phone's own
+ * The only place the app vibrates. Silent without a vibrator, with the app's haptics setting off, or with the phone's own
  * touch feedback off (it is sent as touch feedback, so Android applies that setting).
  */
 class HapticFeedbackManager(private val context: Context, private val enabled: Boolean, private val calm: Boolean = false) {

@@ -167,3 +167,22 @@ Only if you want them later: new achievements for 100 words, a listening milesto
 | Small phone (360 × 640 dp) | Fine |
 | Very narrow and short (300 × 475 dp, e.g. a small phone at the largest display size) | **Was broken:** the app took it for a phone on its side, and the lesson body and Home list got no width. **Fixed:** the side layout now needs the screen to be wider than tall. One known limit: "Practice" is clipped in the tab bar at that width. |
 | TalkBack labels | Every tappable element on lesson, Home, Learn, Practice, Tutor and Me has a spoken label (0 unlabelled) |
+
+## 13. Second pass (2026-12-31, branch `premium-motion`)
+
+Asked for by the owner; it replaces two earlier rules: "Haptics stay as they are: rewards only" (section 8) and "shared elements: not in the first pass" (section 9). Presentation only: no XP, Sparks, progress or content rule changed. With reduced motion every movement below is instant; the hold keeps its 1.2 s, because it is a safety step and not decoration.
+
+| Technique | Where it is | Used by |
+|---|---|---|
+| Skeleton handoff | `HomeSkeleton` in `components/Components.kt` | App start: Home's shape in grey, then a cross-fade. The leaderboard already had `SkeletonRows` |
+| Tab pill glide | `TabBar` in `AppRoot.kt`; `SoftSegments` in `soft/SoftComponents.kt` | Bottom bar and every segmented control. The side rail (phone on its side) keeps Material's own indicator |
+| Liquid | `SoftRing(liquid = true)` | Daily goal ring on Home and the goal screen. The app has no hearts, on purpose (GAME_DESIGN §5), so none were invented |
+| Shared elements | `travels` / `arrives` in `components/Depth.kt` | Level marker → level ring, lesson title → lesson intro, character → conversation page, goal ring → goal screen |
+| Velocity tilt | `velocityTilt` in `components/Motion.kt` | Unlocked rewards, conversation cards, the character before a conversation |
+| Haptic detents | `Buzz.TICK, SELECT, RIGHT, WRONG, HELD` in `components/Haptics.kt` | Tabs, segments, switches, slider steps, answers, holds. Same setting as before |
+| Number roll | `RollingNumber`, `fromLast` in `components/Motion.kt` | Goal %, level %, total XP, the figures on Me and Progress. Bars and rings also start from what was last seen |
+| Stack recede | `InFront` / `stepsBack` in `components/Depth.kt`; `BEHIND` in `AppRoot.kt` | Behind sheets, unlocks and the main dialogs; behind an opening screen |
+| Hold to confirm | `components/HoldButton.kt` | Reset all progress, delete account. Screen readers, switches and Enter confirm at once |
+| Button states | `pressScale`, `SoftButton(busy = …)` | Main, icon and card presses; Google sign-in and Sync now |
+
+Not measured yet: `SharedTransitionLayout` lays out every screen twice while it moves. Before a release, check Home and Practice scrolling and screen changes on a **release** build on the Doogee, against section 12 (median 10 ms, 99th percentile 32 ms). If it is slower, removing `SharedTransitionLayout` and the `LocalPlace` provider in `AppRoot.kt` turns off only the travelling elements.

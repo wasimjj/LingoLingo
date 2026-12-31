@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.me
 
+import com.multilingo.app.ui.components.RollingNumber
 import com.multilingo.app.ui.components.flicker
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -112,9 +113,9 @@ fun MeScreen(vm: AppViewModel, go: (String) -> Unit) {
         val c = LocalSoft.current
         GuideNote(stringResource(if (vm.practicedToday) R.string.me_kami_done else R.string.me_kami_open), title = vm.active?.course?.title) { Buddy(Modifier.size(64.dp), BuddyMood.HAPPY, BuddyAnim.WAVE, openingMotion()) }
         Tiles(listOf(
-            Stat(R.drawable.ic_flame, vm.displayedStreak.toString(), stringResource(R.string.me_day_streak), live = vm.practicedToday && vm.displayedStreak > 0),
-            Stat(R.drawable.ic_bolt, vm.totalXp.toString(), stringResource(R.string.me_total_xp)),
-            Stat(R.drawable.ic_book, stats.wordsLearned.toString(), stringResource(R.string.me_words_learned)),
+            Stat(R.drawable.ic_flame, vm.displayedStreak, stringResource(R.string.me_day_streak), live = vm.practicedToday && vm.displayedStreak > 0),
+            Stat(R.drawable.ic_bolt, vm.totalXp, stringResource(R.string.me_total_xp)),
+            Stat(R.drawable.ic_book, stats.wordsLearned, stringResource(R.string.me_words_learned)),
         ))
         SoftCard(gap = 0.dp, padding = Spacing.m) {
             LinkRow(stringResource(R.string.me_progress), stringResource(R.string.me_progress_body), { go(Routes.PROGRESS) })
@@ -132,7 +133,7 @@ fun MeScreen(vm: AppViewModel, go: (String) -> Unit) {
     }
 }
 
-private class Stat(val icon: Int, val value: String, val label: String, val live: Boolean = false)
+private class Stat(val icon: Int, val value: Int, val label: String, val live: Boolean = false)
 
 /** Figures in rows of three, equally high; with large text one per line. */
 @Composable
@@ -140,13 +141,13 @@ private fun Tiles(all: List<Stat>) {
     val c = LocalSoft.current
     if (largeText()) SoftCard(gap = Spacing.s) {
         all.forEach { s -> SoftRow(Modifier.semantics(mergeDescendants = true) {}) {
-            Icon(painterResource(s.icon), null, Modifier.size(22.dp).flicker(s.live), tint = c.warm); Text(s.value, style = SoftType.title, color = c.text); WholeWords(s.label, SoftType.small, Modifier.weight(1f), c.muted)
+            Icon(painterResource(s.icon), null, Modifier.size(22.dp).flicker(s.live), tint = c.warm); RollingNumber(s.value, SoftType.title, c.text); WholeWords(s.label, SoftType.small, Modifier.weight(1f), c.muted)
         } }
     } else FitWords(all.map { it.label }, SoftType.label, 16.dp, columns = 3, gap = Spacing.s) { fit, height ->
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) { all.chunked(3).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { row.forEach { s ->
             Column(Modifier.weight(1f).raised(16.dp, 3.dp).semantics(mergeDescendants = true) {}.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(painterResource(s.icon), null, Modifier.size(22.dp).flicker(s.live), tint = c.warm)
-                Text(s.value, style = SoftType.title, color = c.text)
+                RollingNumber(s.value, SoftType.title, c.text)
                 Text(s.label, Modifier.heightIn(min = height), style = fit, color = c.muted, textAlign = TextAlign.Center)
             }
         } } } }
@@ -163,12 +164,12 @@ fun ProgressScreen(vm: AppViewModel, onBack: () -> Unit) {
     LaunchedEffect(Unit) { vm.achievementsViewed(new) }
     ScreenScaffold(stringResource(R.string.progress_title), onBack = onBack) {
         Tiles(listOf(
-            Stat(R.drawable.ic_flame, vm.displayedStreak.toString(), stringResource(R.string.stat_current_streak)),
-            Stat(R.drawable.ic_star, streak.longest.toString(), stringResource(R.string.stat_longest_streak)),
-            Stat(R.drawable.ic_snowflake, streak.freezes.toString(), stringResource(R.string.stat_freezes)),
-            Stat(R.drawable.ic_book, stats.lessonsCompleted.toString(), stringResource(R.string.stat_lessons)),
-            Stat(R.drawable.ic_check, stats.levelsPassed.toString(), stringResource(R.string.stat_levels)),
-            Stat(R.drawable.ic_speaker, stats.scenariosCompleted.toString(), stringResource(R.string.stat_conversations)),
+            Stat(R.drawable.ic_flame, vm.displayedStreak, stringResource(R.string.stat_current_streak)),
+            Stat(R.drawable.ic_star, streak.longest, stringResource(R.string.stat_longest_streak)),
+            Stat(R.drawable.ic_snowflake, streak.freezes, stringResource(R.string.stat_freezes)),
+            Stat(R.drawable.ic_book, stats.lessonsCompleted, stringResource(R.string.stat_lessons)),
+            Stat(R.drawable.ic_check, stats.levelsPassed, stringResource(R.string.stat_levels)),
+            Stat(R.drawable.ic_speaker, stats.scenariosCompleted, stringResource(R.string.stat_conversations)),
         ))
         SectionCard(stringResource(R.string.progress_week)) {
             // XP per day; the goal is practice time now, so it is a line of text, not a line on this chart.
