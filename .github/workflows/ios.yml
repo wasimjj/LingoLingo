@@ -59,6 +59,7 @@ jobs:
         timeout-minutes: 30
         run: |
           mkdir -p shots; xcrun simctl bootstatus "$PHONE" > /dev/null
+          xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true # no swipe typing tip over the keyboard
           TEST_RUNNER_SHOTS=$PWD/shots xcodebuild test-without-building -project ios/Speako.xcodeproj -scheme Speako -destination "id=$PHONE" -derivedDataPath ios/build/xcode
       - name: The app's own messages and crash reports
         if: always()

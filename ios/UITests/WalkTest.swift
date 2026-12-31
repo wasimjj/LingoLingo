@@ -99,7 +99,7 @@ import XCTest
             if used == 0 { press(tiles[0]) }
         } else if let field = area.first(where: { $0.label.hasPrefix("Type the translation") }) {
             press(field); pause(1)
-            type(answer(in: area) ?? "hello"); shot("typed")
+            shot("keyboard"); type(answer(in: area) ?? "hello"); shot("typed")
         } else {
             let asked = title.label.split(whereSeparator: { "“”".contains($0) }).dropFirst().first.map(String.init)
             let prompts = [asked].compactMap { $0 } + area.map(\.label)
@@ -181,13 +181,13 @@ import XCTest
         return false
     }
 
-    /// Taps the keyboard's keys: XCTest's own typing doesn't find the focus in a Compose text field.
+    /// Taps the places of the keyboard's keys: XCTest's own typing doesn't find the focus in a Compose text field, and its own tap on a key fails there too.
     private func type(_ text: String) {
         let tip = app.keyboards.buttons["Continue"] // a new simulator first explains swipe typing
         if tip.exists { tip.tap(); pause(1) }
         for letter in text {
             let key = app.keyboards.keys.matching(NSPredicate(format: "label ==[c] %@", letter == " " ? "space" : String(letter))).firstMatch
-            if key.exists { key.tap() } else { note("No key for: \(letter)"); return }
+            if key.exists { press(Node(label: key.label, frame: key.frame, type: .key)) } else { note("No key for: \(letter)"); return }
         }
     }
 
