@@ -341,6 +341,7 @@
     <string name="speak_no_language">Das Sprachmodell für %1$s ist auf diesem Handy noch nicht bereit. Nichts wurde als falsch gewertet.</string>
     <string name="speak_mic_busy">Eine andere App nutzt das Mikrofon. Schließ sie und versuch es noch einmal. Nichts wurde als falsch gewertet.</string>
     <string name="speak_failed">Beim Zuhören ist etwas schiefgelaufen. Nichts wurde als falsch gewertet.</string>
+    <string name="speak_dictation_off">Die Diktierfunktion des iPhones ist aus, deshalb kann deine Stimme nicht erkannt werden. Öffne Einstellungen → Allgemein → Tastatur und schalte die Diktierfunktion ein. Wirkt sie schon eingeschaltet, schalte sie aus und wieder ein. Nichts wurde als falsch gewertet.</string>
     <string name="ex_no_recognizer">Spracherkennung ist auf diesem Gerät nicht verfügbar. Tippe auf „Kann gerade nicht sprechen“, um zu überspringen.</string>
     <string name="talk_no_recognizer">Gesprochenes %1$s kann auf diesem Gerät nicht erkannt werden. Schreib deine Antwort oder tippe auf einen Vorschlag.</string>
     <string name="grade_accents">Achte auf die Akzente: %1$s</string>

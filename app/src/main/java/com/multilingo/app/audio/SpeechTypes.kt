@@ -12,8 +12,8 @@ enum class SpeechSupport {
     DIALOG,
 }
 
-/** Why listening ended without words. None of these is a wrong answer. */
-enum class SpeechProblem { NOTHING_HEARD, NOT_UNDERSTOOD, NO_LANGUAGE, MIC_BUSY, FAILED }
+/** Why listening ended without words. None of these is a wrong answer. DICTATION_OFF is iPhone only. */
+enum class SpeechProblem { NOTHING_HEARD, NOT_UNDERSTOOD, NO_LANGUAGE, MIC_BUSY, DICTATION_OFF, FAILED }
 
 /** Rules about what recognizers send, the same on every phone. */
 internal object SpeechRules {

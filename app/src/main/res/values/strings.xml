@@ -364,6 +364,7 @@
     <string name="speak_no_language">The %1$s speech model isn\'t ready on this phone yet. Nothing was marked wrong.</string>
     <string name="speak_mic_busy">Another app is using the microphone. Close it, then try again. Nothing was marked wrong.</string>
     <string name="speak_failed">Something went wrong while listening. Nothing was marked wrong.</string>
+    <string name="speak_dictation_off">iPhone\'s Dictation is off, so your voice can\'t be recognised. Open Settings → General → Keyboard and turn on Enable Dictation. If it already looks on, turn it off and on again. Nothing was marked wrong.</string>
     <string name="ex_no_recognizer">Speech recognition isn\'t available on this device. Tap “Can\'t speak now” to skip.</string>
     <string name="talk_no_recognizer">Spoken %1$s can\'t be recognised on this device. Type your answer or tap a suggestion.</string>
 

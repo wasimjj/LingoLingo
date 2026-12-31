@@ -360,6 +360,7 @@
     <string name="speak_no_language">Le modèle vocal %1$s n\'est pas encore prêt sur ce téléphone. Rien n\'a été compté comme faux.</string>
     <string name="speak_mic_busy">Une autre appli utilise le micro. Fermez-la, puis réessayez. Rien n\'a été compté comme faux.</string>
     <string name="speak_failed">Un problème est survenu pendant l\'écoute. Rien n\'a été compté comme faux.</string>
+    <string name="speak_dictation_off">La dictée de l\'iPhone est désactivée, votre voix ne peut donc pas être reconnue. Ouvrez Réglages → Général → Clavier et activez la dictée. Si elle semble déjà activée, désactivez-la puis réactivez-la. Rien n\'a été compté comme faux.</string>
     <string name="ex_no_recognizer">La reconnaissance vocale n\'est pas disponible sur cet appareil. Touchez « Je ne peux pas parler » pour passer.</string>
     <string name="talk_no_recognizer">La parole en %1$s ne peut pas être reconnue sur cet appareil. Écrivez votre réponse ou touchez une suggestion.</string>
     <string name="grade_accents">Attention aux accents : %1$s</string>

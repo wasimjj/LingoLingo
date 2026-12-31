@@ -244,7 +244,7 @@ class SpeechInput(context: Context) {
                     later(SILENCE_MS) { if (mine == turn && now == changed) finish?.invoke() }
                 }
                 if (result?.isFinal() == true) answer(null)
-                else if (error != null) answer(if ((error as NSError).code == NO_SPEECH) SpeechProblem.NOTHING_HEARD else SpeechProblem.FAILED)
+                else if (error != null) answer(problem(error))
             }
         }
         // The microphone stops; the recognizer still sends its last text, or what was heard so far counts.
@@ -252,6 +252,12 @@ class SpeechInput(context: Context) {
         main { if (mine == turn) ready() }
         if (giveUpMs > 0) later(giveUpMs) { if (mine == turn && changed == 0) answer(SpeechProblem.NOTHING_HEARD) }
         later(MAX_MS) { if (mine == turn) finish?.invoke() }
+    }
+
+    private fun problem(e: NSError) = when {
+        e.code == NO_SPEECH -> SpeechProblem.NOTHING_HEARD
+        e.domain == "kLSRErrorDomain" && e.code == DICTATION_OFF -> SpeechProblem.DICTATION_OFF
+        else -> SpeechProblem.FAILED
     }
 
     private fun peak(b: AVAudioPCMBuffer): Float {
@@ -275,6 +281,7 @@ class SpeechInput(context: Context) {
         private const val MAX_MS = 8000L
         private const val SILENCE_MS = 1500L
         private const val NO_SPEECH = 1110L
+        private const val DICTATION_OFF = 201L // "Siri and Dictation are disabled"
         fun newPiece(previous: String, next: String) = SpeechRules.newPiece(previous, next)
         fun same(a: String, b: String) = SpeechRules.same(a, b)
     }

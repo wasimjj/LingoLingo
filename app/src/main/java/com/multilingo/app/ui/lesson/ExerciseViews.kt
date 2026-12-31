@@ -776,6 +776,7 @@ internal fun problemText(p: SpeechProblem) = when (p) {
     SpeechProblem.NOT_UNDERSTOOD -> R.string.speak_not_understood
     SpeechProblem.NO_LANGUAGE -> R.string.speak_no_language
     SpeechProblem.MIC_BUSY -> R.string.speak_mic_busy
+    SpeechProblem.DICTATION_OFF -> R.string.speak_dictation_off
     SpeechProblem.FAILED -> R.string.speak_failed
 }
 
