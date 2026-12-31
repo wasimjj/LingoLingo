@@ -9,7 +9,7 @@ import platform.darwin.dispatch_after
 import platform.darwin.dispatch_get_main_queue
 import platform.darwin.dispatch_time
 
-/** The only place the app vibrates for a reward. The phone's own "System Haptics" setting is applied by iOS. */
+/** The only place the app vibrates. The phone's own "System Haptics" setting is applied by iOS. */
 @Suppress("UNUSED_PARAMETER")
 class HapticFeedbackManager(context: Context, private val enabled: Boolean, private val calm: Boolean = false) {
     fun play(b: Buzz) {

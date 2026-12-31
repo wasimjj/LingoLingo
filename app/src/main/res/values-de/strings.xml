@@ -637,7 +637,7 @@
     <string name="settings_sound">Ton und Sprache</string>
     <string name="settings_sfx">Soundeffekte</string>
     <string name="settings_haptics">Vibration</string>
-    <string name="settings_haptics_sub">Ein leichtes Tippen bei Belohnungen und abgeschlossenen Lektionen</string>
+    <string name="settings_haptics_sub">Ein leichtes Tippen bei Auswahl, Antworten und Belohnungen</string>
     <string name="settings_listening">Hörübungen</string>
     <string name="settings_listening_sub">Übungen „Tippe an, was du hörst“</string>
     <string name="settings_autoplay">Audio automatisch abspielen</string>
@@ -667,6 +667,7 @@
     <string name="settings_reset_title">Gesamten Fortschritt zurücksetzen?</string>
     <string name="settings_reset_body">Damit werden deine XP, deine Serie, deine Fehler und dein Lektionsfortschritt in allen Kursen gelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="settings_reset_confirm">Zurücksetzen</string>
+    <string name="hold_hint">Zum Bestätigen gedrückt halten</string>
     <string name="account_no_server">In dieser Version ist kein Server eingerichtet. Alles funktioniert offline.</string>
     <string name="account_checking">Server wird geprüft…</string>
     <string name="account_unreachable">Server nicht erreichbar. Die Lektionen funktionieren weiter offline.</string>

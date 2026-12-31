@@ -678,7 +678,7 @@
     <string name="settings_sound">Sound and speech</string>
     <string name="settings_sfx">Sound effects</string>
     <string name="settings_haptics">Haptic feedback</string>
-    <string name="settings_haptics_sub">A light tap for rewards and finished lessons</string>
+    <string name="settings_haptics_sub">A light tap for choices, answers and rewards</string>
     <string name="settings_listening">Listening exercises</string>
     <string name="settings_listening_sub">Tap-what-you-hear exercises</string>
     <string name="settings_autoplay">Play audio automatically</string>
@@ -708,6 +708,7 @@
     <string name="settings_reset_title">Reset all progress?</string>
     <string name="settings_reset_body">This deletes your XP, streak, mistakes and lesson progress for every course. It can\'t be undone.</string>
     <string name="settings_reset_confirm">Reset</string>
+    <string name="hold_hint">Press and hold to confirm</string>
 
     <!-- Account and sync -->
     <string name="account_no_server">This build has no server set up. Everything works offline.</string>

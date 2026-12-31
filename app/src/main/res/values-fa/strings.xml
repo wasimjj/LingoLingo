@@ -637,7 +637,7 @@
     <string name="settings_sound">صدا و گفتار</string>
     <string name="settings_sfx">جلوه‌های صوتی</string>
     <string name="settings_haptics">لرزش</string>
-    <string name="settings_haptics_sub">لرزش سبک برای جایزه‌ها و درس‌های تمام‌شده</string>
+    <string name="settings_haptics_sub">لرزش سبک برای انتخاب‌ها، پاسخ‌ها و جایزه‌ها</string>
     <string name="settings_listening">تمرین‌های شنیدن</string>
     <string name="settings_listening_sub">تمرین‌های «آنچه می‌شنوید را لمس کنید»</string>
     <string name="settings_autoplay">پخش خودکار صدا</string>
@@ -667,6 +667,7 @@
     <string name="settings_reset_title">همه پیشرفت پاک شود؟</string>
     <string name="settings_reset_body">‏XP، زنجیره، اشتباه‌ها و پیشرفت درس‌ها در همه دوره‌ها پاک می‌شود. برگشت‌پذیر نیست.</string>
     <string name="settings_reset_confirm">پاک کردن</string>
+    <string name="hold_hint">برای تأیید نگه دارید</string>
     <string name="account_no_server">این نسخه سرور ندارد. همه چیز آفلاین کار می‌کند.</string>
     <string name="account_checking">در حال بررسی سرور…</string>
     <string name="account_unreachable">سرور در دسترس نیست. درس‌ها آفلاین کار می‌کنند.</string>

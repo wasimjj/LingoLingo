@@ -12,8 +12,17 @@ class Pulse(val strength: Float, val gap: Int = 0) {
     val ms: Long get() = (10 + 20 * strength).toLong()
 }
 
-/** The moments that are felt, and how. Reward moments only: never an ordinary tap or answer, never longer than a third of a second. */
+/** The moments that are felt, and how: choices and answers barely, rewards clearly. Never longer than a third of a second. */
 enum class Buzz(vararg val pulses: Pulse) {
+    /** A detent: another tab, segment, switch or slider step. */
+    TICK(Pulse(.2f)),
+    /** An answer or option picked. */
+    SELECT(Pulse(.28f)),
+    /** An answer checked: right rises, wrong falls. */
+    RIGHT(Pulse(.3f), Pulse(.45f, 50)),
+    WRONG(Pulse(.5f), Pulse(.25f, 110)),
+    /** Held long enough: a [HoldButton] went through. */
+    HELD(Pulse(.85f)),
     /** Sparks landing, a lesson finished, the day's streak. */
     REWARD(Pulse(.35f)),
     ITEM(Pulse(.35f), Pulse(.6f, 90)),

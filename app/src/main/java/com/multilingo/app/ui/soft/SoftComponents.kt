@@ -1,5 +1,25 @@
 package com.multilingo.app.ui.soft
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Constraints
+import com.multilingo.app.ui.components.Buzz
+import com.multilingo.app.ui.components.fromLast
+import com.multilingo.app.ui.components.pressScale
+import com.multilingo.app.ui.components.rememberHaptics
+import com.multilingo.app.ui.components.shimmer
+import kotlin.math.PI
+import kotlin.math.roundToInt
+import kotlin.math.sin
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -118,26 +138,31 @@ fun Modifier.sunk(radius: Dp = SoftShape.control): Modifier {
 
 @Composable
 fun SoftCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, color: Color = LocalSoft.current.surface, depth: Dp = 5.dp,
-             border: Color? = null, padding: Dp = Spacing.l, gap: Dp = Spacing.m, content: @Composable ColumnScope.() -> Unit) =
+             border: Color? = null, padding: Dp = Spacing.l, gap: Dp = Spacing.m, content: @Composable ColumnScope.() -> Unit) {
+    val press = remember { MutableInteractionSource() }
     Column(
-        modifier.fillMaxWidth().raised(depth = depth, color = color, border = border)
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(padding),
+        modifier.fillMaxWidth().then(if (onClick != null) Modifier.pressScale(press, .98f) else Modifier).raised(depth = depth, color = color, border = border)
+            .then(if (onClick != null) Modifier.clickable(press, LocalIndication.current, role = Role.Button, onClick = onClick) else Modifier).padding(padding),
         verticalArrangement = Arrangement.spacedBy(gap), content = content,
     )
+}
 
-/** The single main action of a screen. It settles into the surface while pressed. */
+/** The single main action of a screen. It settles into the surface while pressed. [busy]: its action is running, so it takes no taps and a light band crosses it. */
 @Composable
-fun SoftButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun SoftButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false) {
     val c = LocalSoft.current
     val press = remember { MutableInteractionSource() }
     val pressed by press.collectIsPressedAsState()
+    val working = stringResource(R.string.a11y_working)
+    val lit = enabled || busy
     Box(
-        modifier.heightIn(min = 52.dp)
-            .raised(SoftShape.control, if (pressed || !enabled) 0.dp else 4.dp, if (enabled) c.accent else c.inset, if (enabled) c.accent else c.line)
-            .clickable(press, null, enabled, role = Role.Button, onClick = onClick).padding(horizontal = Spacing.xl, vertical = Spacing.m),
+        modifier.pressScale(press).heightIn(min = 52.dp)
+            .raised(SoftShape.control, if (pressed || !lit) 0.dp else 4.dp, if (lit) c.accent else c.inset, if (lit) c.accent else c.line)
+            .then(if (busy) Modifier.shimmer(c.onAccent.copy(alpha = .35f)).semantics { stateDescription = working } else Modifier)
+            .clickable(press, null, enabled && !busy, role = Role.Button, onClick = onClick).padding(horizontal = Spacing.xl, vertical = Spacing.m),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = SoftType.strong, color = if (enabled) c.onAccent else c.muted, textAlign = TextAlign.Center,
+        Text(text, style = SoftType.strong, color = if (lit) c.onAccent else c.muted, textAlign = TextAlign.Center,
             modifier = if (pressed) Modifier.padding(top = 1.dp) else Modifier)
     }
 }
@@ -159,9 +184,10 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
 @Composable
 fun SoftIconButton(icon: Painter, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = Sizes.touch, filled: Boolean = false, enabled: Boolean = true) {
     val c = LocalSoft.current
+    val press = remember { MutableInteractionSource() }
     Box(
-        modifier.size(size).raised(size / 2, 3.dp, if (filled) c.accent else c.surface, if (filled) c.accent else null)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = label },
+        modifier.pressScale(press, .92f).size(size).raised(size / 2, 3.dp, if (filled) c.accent else c.surface, if (filled) c.accent else null)
+            .clickable(press, LocalIndication.current, enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) { Icon(icon, null, Modifier.size(size * .44f), tint = if (filled) c.onAccent else if (enabled) c.accent else c.muted) }
 }
@@ -186,20 +212,28 @@ fun SoftTag(text: String, tone: Tone = Tone.NEUTRAL, icon: Painter? = null) {
     }
 }
 
-/** A choice of 2–4 modes: a sunk groove with the chosen one raised. */
+/** A choice of 2–4 modes: a sunk groove with a raised pill that glides to the chosen one. */
 @Composable
 fun SoftSegments(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val c = LocalSoft.current
-    FitWords(options, SoftType.label, 8.dp, modifier.sunk().padding(4.dp), options.size, 4.dp) { fit, _ -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    val haptics = rememberHaptics()
+    val at = animateFloatAsState(selected.toFloat(), if (LocalReduceMotion.current) snap() else spring(.75f, 420f), label = "pill")
+    FitWords(options, SoftType.label, 8.dp, modifier.sunk().padding(4.dp), options.size, 4.dp) { fit, _ -> Box {
+      if (selected >= 0) Box(Modifier.matchParentSize().layout { pill, room ->
+          val step = (room.maxWidth + 4.dp.toPx()) / options.size
+          val p = pill.measure(Constraints.fixed((step - 4.dp.toPx()).roundToInt().coerceAtLeast(0), room.maxHeight))
+          layout(room.maxWidth, room.maxHeight) { p.placeRelative((at.value * step).roundToInt(), 0) }
+      }.raised(SoftShape.small, 2.dp))
+      Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
         options.forEachIndexed { i, o ->
             val on = i == selected
             Box(
-                Modifier.weight(1f).heightIn(min = 44.dp)
-                    .then(if (on) Modifier.raised(SoftShape.small, 2.dp) else Modifier.clip(RoundedCornerShape(SoftShape.small)))
-                    .selectable(on, role = Role.Tab) { onSelect(i) }.padding(horizontal = 4.dp),
+                Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(SoftShape.small))
+                    .selectable(on, role = Role.Tab) { if (!on) haptics.play(Buzz.TICK); onSelect(i) }.padding(horizontal = 4.dp),
                 contentAlignment = Alignment.Center,
             ) { Text(o, style = fit, color = if (on) c.accent else c.muted, textAlign = TextAlign.Center) }
         }
+      }
     } }
 }
 
@@ -208,11 +242,11 @@ fun SoftSegments(options: List<String>, selected: Int, onSelect: (Int) -> Unit, 
 @Composable
 private fun <T> motion(ms: Int = Motion.REWARD): AnimationSpec<T> = if (LocalReduceMotion.current) snap() else tween(ms, easing = Motion.Enter)
 
-/** A bar that glides to its new value. The value is read while drawing, so the animation recomposes nothing. */
+/** A bar that glides to its new value, also when it changed while another screen was open. The value is read while drawing, so the animation recomposes nothing. */
 @Composable
 fun SoftProgress(value: Float, modifier: Modifier = Modifier, height: Dp = 10.dp, color: Color = LocalSoft.current.accent) {
     val c = LocalSoft.current
-    val v = animateFloatAsState(value.coerceIn(0f, 1f), motion(), label = "progress")
+    val v = animateFloatAsState(fromLast(value.coerceIn(0f, 1f)), motion(), label = "progress")
     val percent = (value.coerceIn(0f, 1f) * 100).toInt()
     val label = plural(R.plurals.a11y_progress_percent, percent, percent)
     Box(modifier.fillMaxWidth().height(height).clip(CircleShape).background(c.inset).border(1.dp, c.line, CircleShape)
@@ -224,17 +258,34 @@ fun SoftProgress(value: Float, modifier: Modifier = Modifier, height: Dp = 10.dp
         })
 }
 
-/** Progress as a ring with something in the middle. */
+/** Progress as a ring with something in the middle. [liquid]: the inside fills too, with a surface that sways while it rises and then lies still. */
 @Composable
 fun SoftRing(value: Float, modifier: Modifier = Modifier, size: Dp = 52.dp, stroke: Dp = 5.dp, color: Color = LocalSoft.current.accent,
-             content: @Composable () -> Unit = {}) {
+             liquid: Boolean = false, content: @Composable () -> Unit = {}) {
     val c = LocalSoft.current
-    val v = animateFloatAsState(value.coerceIn(0f, 1f), motion(), label = "ring")
+    val now = fromLast(value.coerceIn(0f, 1f))
+    val v = animateFloatAsState(now, motion(), label = "ring")
+    val calm = LocalReduceMotion.current
+    val sway = remember { Animatable(1f) } // 0..1 through one settling of the surface
+    if (liquid && !calm) LaunchedEffect(now) { sway.snapTo(0f); sway.animateTo(1f, tween(2400, easing = LinearEasing)) }
     val percent = (value.coerceIn(0f, 1f) * 100).toInt()
     val label = plural(R.plurals.a11y_progress_percent, percent, percent)
     Box(modifier.size(size).semantics { text = AnnotatedString(label) }.graphicsLayer().drawBehind {
         val w = stroke.toPx()
         val box = Size(this.size.width - w, this.size.height - w)
+        if (liquid && v.value > 0f) {
+            val d = this.size.width - 2 * w - 4.dp.toPx() // a small gap keeps the ring itself readable
+            val from = (this.size.width - d) / 2
+            val high = d * .05f * (1 - sway.value)
+            clipPath(Path().apply { addOval(Rect(Offset(from, from), Size(d, d))) }) {
+                drawPath(Path().apply {
+                    val y = from + d * (1 - v.value)
+                    moveTo(from, from + d)
+                    for (i in 0..16) lineTo(from + d * i / 16, y + high * sin(2 * PI.toFloat() * (i / 16f + 2.5f * sway.value)))
+                    lineTo(from + d, from + d); close()
+                }, color.copy(alpha = .16f))
+            }
+        }
         drawArc(c.inset, 0f, 360f, false, Offset(w / 2, w / 2), box, style = Stroke(w))
         if (v.value > 0f) drawArc(color, -90f, 360f * v.value, false, Offset(w / 2, w / 2), box, style = Stroke(w, cap = StrokeCap.Round))
     }, contentAlignment = Alignment.Center) { content() }

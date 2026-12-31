@@ -6,6 +6,8 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.snap
@@ -17,16 +19,36 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import com.multilingo.app.ui.theme.LocalReduceMotion
 import com.multilingo.app.ui.theme.Motion
+import kotlinx.coroutines.launch
 
 /*
  * The shared motion pieces of docs/UI_MOTION_PROPOSAL.md. Each one is instant with reduced motion: the state still changes,
@@ -96,4 +118,58 @@ fun Modifier.bounceWhen(on: Boolean): Modifier {
         was[0] = on
     }
     return graphicsLayer { scaleX = s.value; scaleY = s.value }
+}
+
+/** Gives a little under the finger and springs back. */
+@Composable
+fun Modifier.pressScale(source: InteractionSource, to: Float = .97f): Modifier {
+    if (LocalReduceMotion.current) return this
+    val pressed by source.collectIsPressedAsState()
+    val s = animateFloatAsState(if (pressed) to else 1f, spring(dampingRatio = .55f, stiffness = Spring.StiffnessMedium), label = "press")
+    return graphicsLayer { scaleX = s.value; scaleY = s.value }
+}
+
+/** [value], but first what this place showed the last time: what changed during a lesson is then seen changing on the way back. */
+@Composable
+fun <T : Any> fromLast(value: T): T {
+    val last = rememberSaveable { mutableStateOf(value) }
+    var now by remember { mutableStateOf(last.value) }
+    LaunchedEffect(value) { now = value; last.value = value }
+    return if (LocalReduceMotion.current) value else now
+}
+
+/** A whole number that counts to its new value (see [fromLast]). A composable of its own, so the counting redraws only the figure. */
+@Composable
+fun RollingNumber(n: Int, style: TextStyle, color: Color, modifier: Modifier = Modifier, text: @Composable (Int) -> String = { it.toString() }) {
+    val shown by countUp(fromLast(n))
+    Text(text(shown), modifier, style = style, color = color)
+}
+
+/**
+ * Leans the way it is swiped, by how fast, at most [max] degrees, and springs back when let go. It only watches the finger: taps and
+ * scrolling underneath work as before. Nothing with reduced motion.
+ */
+@Composable
+fun Modifier.velocityTilt(max: Float = 10f): Modifier {
+    if (LocalReduceMotion.current) return this
+    val lean = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
+    val scope = rememberCoroutineScope()
+    val place = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    return onGloballyPositioned { place[0] = it }.pointerInput(max) {
+        val full = 1500.dp.toPx() // a fast swipe, per second
+        awaitEachGesture {
+            val finger = awaitFirstDown(requireUnconsumed = false).id
+            val speed = VelocityTracker()
+            try {
+                while (true) {
+                    val c = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == finger }?.takeIf { it.pressed } ?: break
+                    // On the screen, not in the card: a card scrolling along with the finger stays under it.
+                    speed.addPosition(c.uptimeMillis, place[0]?.takeIf { it.isAttached }?.localToRoot(c.position) ?: c.position)
+                    val v = speed.calculateVelocity()
+                    val to = Offset((v.x / full).coerceIn(-1f, 1f) * max, (v.y / full).coerceIn(-1f, 1f) * max)
+                    scope.launch { lean.animateTo(to, spring(stiffness = Spring.StiffnessMediumLow)) }
+                }
+            } finally { scope.launch { lean.animateTo(Offset.Zero, spring(dampingRatio = .5f, stiffness = Spring.StiffnessLow)) } }
+        }
+    }.graphicsLayer { rotationY = lean.value.x; rotationX = -lean.value.y; cameraDistance = 14 * density }
 }

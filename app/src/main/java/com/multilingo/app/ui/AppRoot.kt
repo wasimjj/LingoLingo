@@ -1,5 +1,39 @@
 package com.multilingo.app.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBarDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavGraphBuilder
+import kotlin.math.abs
+import com.multilingo.app.ui.components.Buzz
+import com.multilingo.app.ui.components.HomeSkeleton
+import com.multilingo.app.ui.components.LocalPlace
+import com.multilingo.app.ui.components.ScreenPlace
+import com.multilingo.app.ui.components.pressScale
+import com.multilingo.app.ui.components.rememberHaptics
+import com.multilingo.app.ui.components.stepsBack
 import com.multilingo.app.ui.components.bounceWhen
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.animation.EnterTransition
@@ -20,8 +54,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,7 +75,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.multilingo.app.R
 import com.multilingo.app.domain.LessonSession
-import com.multilingo.app.ui.components.LoadingState
 import com.multilingo.app.ui.components.MessageState
 import com.multilingo.app.ui.home.DailyGoalScreen
 import com.multilingo.app.ui.home.HomeDashboard
@@ -107,15 +138,21 @@ private val allTabs = listOf(
 
 @Composable
 fun AppRoot(vm: AppViewModel) {
-    when (val s = vm.loadState) {
-        LoadState.Loading -> LoadingState()
+    val reduce = LocalReduceMotion.current
+    // The grey shapes melt into the real screen, which stands in the same places.
+    AnimatedContent(vm.loadState, contentKey = { it::class }, transitionSpec = {
+        if (reduce) EnterTransition.None togetherWith ExitTransition.None
+        else fadeIn(tween(Motion.EMPHASIS)) togetherWith fadeOut(tween(Motion.EMPHASIS)) using null
+    }) { s -> when (s) {
+        LoadState.Loading -> HomeSkeleton()
         is LoadState.Error -> Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
             MessageState("😕", stringResource(R.string.error_generic), s.message.resolve(), action = stringResource(R.string.action_try_again), onAction = { vm.load() })
         }
         LoadState.Ready -> if (!vm.onboarded) OnboardingFlow(vm) else MainNav(vm)
-    }
+    } }
 }
 
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun MainNav(vm: AppViewModel) {
     val nav = rememberNavController()
@@ -126,11 +163,13 @@ private fun MainNav(vm: AppViewModel) {
     LaunchedEffect(current) { current?.let { vm.screenChanged(inSession = it == Routes.SESSION) } }
     val reduce = LocalReduceMotion.current
     // Tabs fade into each other; a lesson fades in growing slightly; anything opened on top slides in from the end side and slides
-    // back on Back. The session keeps a plain fade on leaving: it stays composed while it fades out (see below).
+    // back on Back, while the screen behind steps back. The session keeps a plain fade on leaving: it stays composed while it fades out (see below).
     fun AnimatedContentTransitionScope<NavBackStackEntry>.kind(): Int {
         val from = initialState.destination.route; val to = targetState.destination.route
         return when { reduce -> 0; from == Routes.SESSION || to == Routes.SESSION -> 1; tabs.any { it.route == from } && tabs.any { it.route == to } -> 1; else -> 2 }
     }
+    val haptics = rememberHaptics()
+    val pickTab: (String) -> Unit = { if (it != current) haptics.play(Buzz.TICK); nav.switchTab(it) }
     val slide = tween<IntOffset>(Motion.EMPHASIS, easing = Motion.Enter)
     val enterFade = fadeIn(tween(Motion.STANDARD))
     val exitFade = fadeOut(tween(Motion.QUICK))
@@ -146,21 +185,7 @@ private fun MainNav(vm: AppViewModel) {
         UnlockDialog(u, vm::unlockSeen, (u as? Unlock.Theme)?.let { t -> { vm.unlockSeen(); vm.startBonus(t.level, startSession) } }, vm::cue)
     } }
     val rail = showBar && com.multilingo.app.ui.components.shortScreen()
-    Scaffold(bottomBar = {
-        if (showBar && !rail) NavigationBar {
-            tabs.forEach { t ->
-                NavigationBarItem(
-                    selected = current == t.route,
-                    onClick = { nav.switchTab(t.route) },
-                    icon = { Icon(painterResource(t.icon), contentDescription = null, Modifier.bounceWhen(current == t.route)) },
-                    label = {
-                        // Five labels share the width: they grow with the text size only as far as a word still fits on one line.
-                        val d = LocalDensity.current
-                        CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(1.2f))) { Text(stringResource(t.label), maxLines = 1, softWrap = false) }
-                    },
-                )
-            }
-        }
+    Scaffold(Modifier.stepsBack(), bottomBar = { if (showBar && !rail) TabBar(tabs, tabs.indexOfFirst { it.route == current }, pickTab)
     }) { padding ->
       androidx.compose.foundation.layout.Row(Modifier.padding(padding).consumeWindowInsets(padding)) {
         // On a short screen the tabs stand at the side, so the screens keep their height.
@@ -168,29 +193,35 @@ private fun MainNav(vm: AppViewModel) {
             tabs.forEach { t ->
                 androidx.compose.material3.NavigationRailItem(
                     selected = current == t.route,
-                    onClick = { nav.switchTab(t.route) },
+                    onClick = { pickTab(t.route) },
                     icon = { Icon(painterResource(t.icon), contentDescription = null, Modifier.bounceWhen(current == t.route)) },
                     label = { Text(stringResource(t.label), maxLines = 1, softWrap = false) },
                 )
             }
         }
-        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.weight(1f),
+        SharedTransitionLayout(Modifier.weight(1f)) {
+        // Every screen knows where it was opened from, so what was tapped can travel to it ([travels], [arrives]).
+        fun NavGraphBuilder.screen(route: String, content: @Composable (NavBackStackEntry) -> Unit) = composable(route) { e ->
+            val from = remember { nav.previousBackStackEntry?.destination?.route }
+            CompositionLocalProvider(LocalPlace provides remember(this) { ScreenPlace(this@SharedTransitionLayout, this, route, from) }) { content(e) }
+        }
+        NavHost(nav, startDestination = Routes.HOME,
             enterTransition = { when (kind()) {
                 0 -> EnterTransition.None
                 1 -> if (targetState.destination.route == Routes.SESSION) enterFade + scaleIn(tween(Motion.STANDARD, easing = Motion.Enter), initialScale = .94f) else enterFade
                 else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) { it / 3 } + enterFade
             } },
-            exitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) { it / 6 } + exitFade } },
-            popEnterTransition = { when (kind()) { 0 -> EnterTransition.None; 1 -> enterFade; else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) { it / 6 } + enterFade } },
+            exitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) { it / 6 } + scaleOut(tween(Motion.EMPHASIS, easing = Motion.Enter), BEHIND) + exitFade } },
+            popEnterTransition = { when (kind()) { 0 -> EnterTransition.None; 1 -> enterFade; else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) { it / 6 } + scaleIn(tween(Motion.EMPHASIS, easing = Motion.Enter), BEHIND) + enterFade } },
             popExitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) { it / 3 } + exitFade } }) {
-            composable(Routes.HOME) { HomeDashboard(vm, go, startSession) }
-            composable(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, onSounds = { go(Routes.SOUNDS) }, startSession = startSession) }
-            composable(Routes.LEVEL) { e ->
+            screen(Routes.HOME) { HomeDashboard(vm, go, startSession) }
+            screen(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, onSounds = { go(Routes.SOUNDS) }, startSession = startSession) }
+            screen(Routes.LEVEL) { e ->
                 val n = e.arguments?.getString("n")?.toIntOrNull() ?: 1
                 LevelScreen(vm, n, onBack = back, onVocab = { go(Routes.vocab(it)) }, onScenario = { go(Routes.scenario(it)) }, onEpisode = { go(Routes.news(it)) },
                     onLevel = { nav.navigate(Routes.level(it)) { popUpTo(Routes.LEVEL) { inclusive = true } } }, startSession = startSession)
             }
-            composable(Routes.SESSION) {
+            screen(Routes.SESSION) {
                 Column(Modifier.fillMaxSize()) {
                     val session = vm.session
                     val result = vm.lastResult
@@ -211,24 +242,62 @@ private fun MainNav(vm: AppViewModel) {
                     }
                 }
             }
-            composable(Routes.VOCAB) { e -> VocabScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back, onVocab = { go(Routes.vocab(it)) }) }
-            composable(Routes.PRACTICE) { ScenarioListScreen(vm, onScenario = { go(Routes.scenario(it)) }, startSession = startSession) }
-            composable(Routes.SCENARIO) { e -> ScenarioScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back, onVocab = { go(Routes.vocab(it)) }) }
-            composable(Routes.TUTOR) { TutorScreen(vm, onAccount = { go(Routes.PROFILE) }, onCall = { go(Routes.CALL) }) }
-            composable(Routes.CALL) { CallScreen(vm, onEnd = back) }
-            composable(Routes.ME) { MeScreen(vm, go) }
-            composable(Routes.PROGRESS) { ProgressScreen(vm, onBack = back) }
-            composable(Routes.PROFILE) { ProfileScreen(vm, onBack = back) }
-            composable(Routes.LEADERBOARD) { LeaderboardScreen(vm, onBack = back, go = go) }
-            composable(Routes.GOAL) { DailyGoalScreen(vm, onBack = back, go = go, startSession = startSession) }
-            composable(Routes.SETTINGS) { SettingsScreen(vm, onBack = back) }
-            composable(Routes.SPARKS) { SparksScreen(vm, onBack = back, startSession = startSession) }
-            if (com.multilingo.app.BuildConfig.QA) composable(Routes.QA) { com.multilingo.app.ui.qa.QaMenu(vm, onBack = back, startSession = startSession) }
-            composable(Routes.SOUNDS) { com.multilingo.app.ui.learn.SoundsScreen(vm, onBack = back) }
-            composable(Routes.NEWS) { e -> com.multilingo.app.ui.newsroom.NewsroomScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back,
+            screen(Routes.VOCAB) { e -> VocabScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back, onVocab = { go(Routes.vocab(it)) }) }
+            screen(Routes.PRACTICE) { ScenarioListScreen(vm, onScenario = { go(Routes.scenario(it)) }, startSession = startSession) }
+            screen(Routes.SCENARIO) { e -> ScenarioScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back, onVocab = { go(Routes.vocab(it)) }) }
+            screen(Routes.TUTOR) { TutorScreen(vm, onAccount = { go(Routes.PROFILE) }, onCall = { go(Routes.CALL) }) }
+            screen(Routes.CALL) { CallScreen(vm, onEnd = back) }
+            screen(Routes.ME) { MeScreen(vm, go) }
+            screen(Routes.PROGRESS) { ProgressScreen(vm, onBack = back) }
+            screen(Routes.PROFILE) { ProfileScreen(vm, onBack = back) }
+            screen(Routes.LEADERBOARD) { LeaderboardScreen(vm, onBack = back, go = go) }
+            screen(Routes.GOAL) { DailyGoalScreen(vm, onBack = back, go = go, startSession = startSession) }
+            screen(Routes.SETTINGS) { SettingsScreen(vm, onBack = back) }
+            screen(Routes.SPARKS) { SparksScreen(vm, onBack = back, startSession = startSession) }
+            if (com.multilingo.app.BuildConfig.QA) screen(Routes.QA) { com.multilingo.app.ui.qa.QaMenu(vm, onBack = back, startSession = startSession) }
+            screen(Routes.SOUNDS) { com.multilingo.app.ui.learn.SoundsScreen(vm, onBack = back) }
+            screen(Routes.NEWS) { e -> com.multilingo.app.ui.newsroom.NewsroomScreen(vm, e.arguments?.getString("id").orEmpty(), onBack = back,
                 onVocab = { go(Routes.vocab(it)) }, startSession = startSession) }
         }
+        }
       }
+    }
+}
+
+/** How small a screen gets as another opens on top of it. */
+private const val BEHIND = .94f
+
+/** The five tabs with one pill that glides between them, stretching with its speed. Sizes and colours are Material's own bar. */
+@Composable
+private fun TabBar(tabs: List<Tab>, now: Int, onPick: (String) -> Unit) {
+    val m = MaterialTheme.colorScheme
+    val reduce = LocalReduceMotion.current
+    val at = remember { Animatable(now.toFloat()) }
+    LaunchedEffect(now) { if (reduce) at.snapTo(now.toFloat()) else at.animateTo(now.toFloat(), spring(.72f, 380f)) }
+    Surface(color = m.surfaceContainer, contentColor = m.onSurface) {
+        Row(Modifier.fillMaxWidth().windowInsetsPadding(NavigationBarDefaults.windowInsets).heightIn(min = 80.dp).selectableGroup().drawBehind {
+            val one = size.width / tabs.size
+            val x = (at.value + .5f) * one
+            val w = 64.dp.toPx() * (1 + .35f * (abs(at.velocity) / 12f).coerceAtMost(1f))
+            drawRoundRect(m.secondaryContainer, Offset((if (layoutDirection == LayoutDirection.Rtl) size.width - x else x) - w / 2, 12.dp.toPx()),
+                Size(w, 32.dp.toPx()), CornerRadius(16.dp.toPx()))
+        }) {
+            tabs.forEachIndexed { i, t ->
+                val on = i == now
+                val press = remember { MutableInteractionSource() }
+                Column(Modifier.weight(1f).heightIn(min = 80.dp).selectable(on, press, null, role = Role.Tab) { onPick(t.route) }.padding(top = 12.dp, bottom = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.size(64.dp, 32.dp).pressScale(press, .88f), contentAlignment = Alignment.Center) {
+                        Icon(painterResource(t.icon), contentDescription = null, Modifier.bounceWhen(on), tint = if (on) m.onSecondaryContainer else m.onSurfaceVariant)
+                    }
+                    // Five labels share the width: they grow with the text size only as far as a word still fits on one line.
+                    val d = LocalDensity.current
+                    CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(1.2f))) {
+                        Text(stringResource(t.label), Modifier.padding(top = 4.dp), color = if (on) m.onSurface else m.onSurfaceVariant, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+        }
     }
 }
 

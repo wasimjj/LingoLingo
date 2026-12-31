@@ -1,5 +1,6 @@
 package com.multilingo.app.ui.soft
 
+import com.multilingo.app.ui.components.InFront
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -111,6 +112,7 @@ fun FitWords(texts: List<String>, style: TextStyle, inset: Dp, modifier: Modifie
 fun SoftSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val c = LocalSoft.current
     val shape = RoundedCornerShape(SoftShape.card)
+    InFront()
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color.Transparent, contentColor = c.text, dragHandle = null) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(Spacing.l).shadow(12.dp, shape).background(c.surface, shape).border(1.dp, c.line, shape)
             .padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {

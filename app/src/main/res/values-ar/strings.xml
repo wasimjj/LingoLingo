@@ -737,7 +737,7 @@
     <string name="settings_sound">الصوت والكلام</string>
     <string name="settings_sfx">المؤثرات الصوتية</string>
     <string name="settings_haptics">الاهتزاز</string>
-    <string name="settings_haptics_sub">اهتزاز خفيف عند المكافآت وإنهاء الدروس</string>
+    <string name="settings_haptics_sub">اهتزاز خفيف عند الاختيار والإجابات والمكافآت</string>
     <string name="settings_listening">تمارين الاستماع</string>
     <string name="settings_listening_sub">تمارين “اضغط على ما تسمعه”</string>
     <string name="settings_autoplay">تشغيل الصوت تلقائيًا</string>
@@ -767,6 +767,7 @@
     <string name="settings_reset_title">إعادة تعيين كل التقدّم؟</string>
     <string name="settings_reset_body">يحذف هذا نقاط XP والسلسلة والأخطاء وتقدّم الدروس في كل الدورات. لا يمكن التراجع عنه.</string>
     <string name="settings_reset_confirm">إعادة تعيين</string>
+    <string name="hold_hint">اضغط مطوّلًا للتأكيد</string>
     <string name="account_no_server">لا يوجد خادم مُعدّ في هذا الإصدار. كل شيء يعمل دون إنترنت.</string>
     <string name="account_checking">جارٍ فحص الخادم…</string>
     <string name="account_unreachable">لا يمكن الوصول إلى الخادم. الدروس تعمل دون إنترنت.</string>
