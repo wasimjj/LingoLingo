@@ -2,9 +2,9 @@ import SpeakoKit
 import Speech
 
 /// Downloads iOS's own speech files for a language: the ones SFSpeechRecognizer (Audio.kt) needs to work on the phone itself.
-/// By itself iOS gets them only for the learner's keyboards, some time later. SpeakoKit has a Locale of its own (Java's).
+/// By itself iOS gets them only for the learner's keyboards, some time later. SpeakoKit has a Locale of its own (Java's), Speech its own SpeechModels.
 @available(iOS 26, *)
-final class SpeechDownload: NSObject, SpeechModels {
+final class SpeechDownload: NSObject, SpeakoKit.SpeechModels {
     private func module(_ locale: String) async -> DictationTranscriber? {
         guard let l = await DictationTranscriber.supportedLocale(equivalentTo: Foundation.Locale(identifier: locale)) else { return nil }
         return DictationTranscriber(locale: l, preset: .shortDictation)
