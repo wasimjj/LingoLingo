@@ -210,7 +210,7 @@ private fun GoalRow(vm: AppViewModel, onOpen: () -> Unit) {
     val goal = vm.timeGoal
     SoftCard(onClick = onOpen) {
         SoftRow(gap = Spacing.l) {
-            SoftRing(goal.fraction, Modifier.travels("goal"), size = 48.dp.withText(), stroke = 6.dp, color = if (goal.reached) c.done else c.warm, liquid = true) {
+            SoftRing(goal.fraction, Modifier.travels("goal"), size = 56.dp.withText(), stroke = 6.dp, color = if (goal.reached) c.done else c.warm, liquid = true) {
                 RollingNumber(goal.percent, SoftType.label, if (goal.reached) c.done else c.warm) { stringResource(R.string.result_percent_value, it) }
             }
             Column(Modifier.weight(1f)) {
