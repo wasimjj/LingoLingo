@@ -61,6 +61,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.activity.compose.BackHandler
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -178,6 +179,8 @@ private fun MainNav(vm: AppViewModel) {
     val go: (String) -> Unit = { nav.navigate(it) }
     // Never pops the last screen: an empty back stack is a blank page under the tab bar.
     val back: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
+    // For the iPhone's swipe; on Android the NavHost below handles Back first. Tabs are not left by swiping.
+    BackHandler(enabled = !showBar && nav.previousBackStackEntry != null, onBack = back)
     // Leaves the session screen, once. It stays composed while it fades out, so it may ask again; that must do nothing.
     val leaveSession: () -> Unit = { nav.popBackStack(Routes.SESSION, inclusive = true) }
     val startSession: (Boolean) -> Unit = { started -> if (started) nav.navigate(Routes.SESSION) { launchSingleTop = true } }

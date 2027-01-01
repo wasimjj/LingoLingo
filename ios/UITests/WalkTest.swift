@@ -30,7 +30,7 @@ import XCTest
         tap("Learn"); pause(2); shot("path")
         tap("Practice"); pause(2); shot("practice")
         tap("Me"); pause(2); shot("me")
-        for screen in ["Progress", "Profile", "Settings"] { tap(screen, scroll: true); pause(2); shot(screen.lowercased()); back() }
+        for screen in ["Progress", "Profile", "Settings"] { tap(screen, scroll: true); pause(2); shot(screen.lowercased()); if screen == "Progress" { swipeBack() } else { back() } }
 
         tap("Practice"); pause(1)
         conversation("Meeting your neighbour")
@@ -203,6 +203,10 @@ import XCTest
     private func press(_ n: Node) { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: n.frame.midX, dy: n.frame.midY)).tap() }
     private func point(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate { app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
     private func back() { tap("Back"); pause(1) }
+    private func swipeBack() {
+        point(0.01, 0.5).press(forDuration: 0.05, thenDragTo: point(0.6, 0.5)); pause(1)
+        if exact("Practice", in: nodes()) == nil { note("Swiping from the edge did not go back"); back() } // the tabs are only on the main screens
+    }
     private func pause(_ s: TimeInterval) { Thread.sleep(forTimeInterval: s) }
 
     private func alive() -> Bool {

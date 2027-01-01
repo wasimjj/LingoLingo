@@ -1,5 +1,6 @@
 package com.multilingo.app
 
+import androidx.activity.compose.swipesBack
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -75,7 +76,7 @@ fun MainViewController(): UIViewController {
             ) {
                 key(tag) {
                     SoftTheme(vm.profile.settings) {
-                        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        Surface(Modifier.fillMaxSize().swipesBack(LocalLayoutDirection.current == LayoutDirection.Rtl), color = MaterialTheme.colorScheme.background) {
                             val updates = app.container.updates
                             if (updates.needed) Box(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
                                 MessageState("⬆️", stringResource(R.string.update_title), stringResource(R.string.update_body),
