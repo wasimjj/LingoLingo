@@ -5,6 +5,9 @@ import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -38,7 +41,8 @@ fun Modifier.arrives(key: String): Modifier = LocalPlace.current?.let { p -> p.f
 @Composable
 private fun Modifier.shared(p: ScreenPlace, key: String): Modifier {
     if (LocalReduceMotion.current) return this
-    return with(p.shared) { this@shared.sharedBounds(rememberSharedContentState(key), p.visible, boundsTransform = { _, _ -> spring(.85f, 380f) }) }
+    // One is gone before the other shows: the two differ in size, and together they read as doubled text.
+    return with(p.shared) { this@shared.sharedBounds(rememberSharedContentState(key), p.visible, fadeIn(tween(120, 80)), fadeOut(tween(80)), boundsTransform = { _, _ -> spring(.85f, 380f) }) }
 }
 
 /** How many sheets and dialogs are open over the app. */

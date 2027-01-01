@@ -59,6 +59,7 @@ private fun later(ms: Long, block: () -> Unit) = dispatch_after(dispatch_time(DI
 private fun session(record: Boolean) = AVAudioSession.sharedInstance().run {
     if (record) setCategory(AVAudioSessionCategoryPlayAndRecord, AVAudioSessionCategoryOptionDefaultToSpeaker or AVAudioSessionCategoryOptionAllowBluetoothA2DP, null)
     else setCategory(AVAudioSessionCategoryPlayback, AVAudioSessionCategoryOptionDuckOthers, null)
+    setAllowHapticsAndSystemSoundsDuringRecording(true, null) // otherwise iOS drops every vibration once the microphone was used
     setActive(true, null)
 }
 

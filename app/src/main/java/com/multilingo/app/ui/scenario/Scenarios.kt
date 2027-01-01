@@ -1,6 +1,8 @@
 package com.multilingo.app.ui.scenario
 
+import com.multilingo.app.ui.components.Buzz
 import com.multilingo.app.ui.components.arrives
+import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.ui.components.travels
 import com.multilingo.app.ui.components.velocityTilt
 import com.multilingo.app.ui.components.TypingDots
@@ -295,6 +297,14 @@ private fun Dialogue(vm: AppViewModel, sc: ScenarioPack, ai: Boolean, onBack: ()
     KeepNewestInView(state)
     LaunchedEffect(s, lines.size) {
         if (!ai && vm.profile.settings.autoPlayAudio) (lines.lastOrNull() as? ScenarioLine.Character)?.let { vm.speakLine(sc.id, it.characterId, it.text) }
+    }
+    // Felt once per reply, like a lesson's answers; not again after turning the phone.
+    val haptics = rememberHaptics()
+    var felt by rememberSaveable(sc.id) { mutableStateOf(lines.size) }
+    LaunchedEffect(s, lines.size) {
+        val said = lines.drop(felt).filterIsInstance<ScenarioLine.Learner>().lastOrNull()
+        felt = lines.size
+        if (said != null) haptics.play(if (finished) Buzz.MILESTONE else if (said.quality == MatchQuality.NONE) Buzz.WRONG else Buzz.RIGHT)
     }
     val send = { if (ai) vm.sendAiScenario(input) else vm.answerScenario(input); input = ""; hint = null }
 
