@@ -41,7 +41,22 @@ import XCTest
         app.terminate(); app.launch()
         if wait("Learn", 60) { pause(2); shot("opened-again") } else { note("The app did not open again") }
         if find("Get started") != nil { note("The learner was forgotten after closing the app") }
+        urdu()
         finish()
+    }
+
+    /// Right to left, going back is a swipe from the right edge; the left edge does nothing.
+    private func urdu() {
+        app.terminate(); app.launchArguments = ["-walk", "-lang=ur"]; app.launch()
+        guard wait("مشق", 60) else { return note("The app did not open in Urdu") }
+        tap("میں"); pause(2); shot("urdu-me")
+        tap("ترقی اور کامیابیاں"); pause(2); shot("urdu-progress")
+        if exact("مشق", in: nodes()) != nil { return note("Progress did not open in Urdu") }
+        point(0.01, 0.5).press(forDuration: 0.05, thenDragTo: point(0.6, 0.5)); pause(1)
+        if exact("مشق", in: nodes()) != nil { return note("In Urdu, swiping from the left edge went back") }
+        point(0.99, 0.5).press(forDuration: 0.05, thenDragTo: point(0.4, 0.5)); pause(1)
+        if exact("مشق", in: nodes()) == nil { note("In Urdu, swiping from the right edge did not go back") }
+        shot("urdu-back")
     }
 
     // MARK: a lesson

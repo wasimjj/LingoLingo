@@ -50,10 +50,13 @@ fun MainViewController(): UIViewController {
     apply(AppLocale.effective(AppLocale.stored(app) ?: "en"))
     Permissions.refresh()
     // The walk-through test (ios/UITests) reads the screens as VoiceOver does; otherwise that costs time only when VoiceOver is on.
-    val walk = "-walk" in NSProcessInfo.processInfo.arguments
+    val arguments = NSProcessInfo.processInfo.arguments.map { it.toString() }
+    val walk = "-walk" in arguments
+    // "-walk -lang=ur" shows the draft Urdu texts, to test right to left. Nothing is saved.
+    val shown = if (walk) arguments.firstOrNull { it.startsWith("-lang=") }?.substringAfter("=") else null
     return ComposeUIViewController({ if (walk) accessibilitySyncOptions = AccessibilitySyncOptions.Always(null) }) {
         val ui = vm.profile.languages.ui
-        val tag = AppLocale.effective(if (vm.loadState is LoadState.Loading) AppLocale.stored(app) ?: "en" else ui.also { AppLocale.save(app, it) })
+        val tag = shown ?: AppLocale.effective(if (vm.loadState is LoadState.Loading) AppLocale.stored(app) ?: "en" else ui.also { AppLocale.save(app, it) })
         apply(tag)
         val owner = LocalLifecycleOwner.current
         DisposableEffect(owner) {
