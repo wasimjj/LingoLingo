@@ -26,6 +26,7 @@ import com.multilingo.app.ui.components.Buzz
 import com.multilingo.app.ui.components.Reveal
 import com.multilingo.app.ui.components.RevealStage
 import com.multilingo.app.ui.components.RevealState
+import com.multilingo.app.ui.components.RollingText
 import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.ui.components.rememberReveal
 import com.multilingo.app.ui.components.stillMotion
@@ -141,7 +142,6 @@ import androidx.compose.ui.graphics.TransformOrigin
 import com.multilingo.app.ui.home.SparksCollect
 import com.multilingo.app.audio.Cue
 import com.multilingo.app.ui.components.Confetti
-import com.multilingo.app.ui.components.countUp
 import com.multilingo.app.ui.components.popIn
 import com.multilingo.app.data.Lesson
 import com.multilingo.app.ui.theme.Motion
@@ -514,12 +514,11 @@ private fun XpEarned(s: ResultSummary, totalXp: Int) {
     val c = LocalSoft.current
     // Back from mistake practice: nothing was earned, so nothing counts up again.
     val shown = arrived() || s.practised != null
-    val xp by countUp(s.xp, go = shown)
     // Read once, with the final number: the count-up would otherwise be read from +0.
     val spoken = (if (s.xp > 0) stringResource(R.string.result_xp_big, s.xp) + "." else stringResource(R.string.result_xp_already)) + " " +
         stringResource(R.string.result_xp_total, totalXp)
     Column(Modifier.clearAndSetSemantics { contentDescription = spoken }, horizontalAlignment = Alignment.CenterHorizontally) {
-        if (s.xp > 0) Text(stringResource(R.string.result_xp_big, xp), style = SoftType.learn, color = c.warm)
+        if (s.xp > 0) RollingText(stringResource(R.string.result_xp_big, if (shown) s.xp else 0), SoftType.learn, c.warm)
         else Text(stringResource(R.string.result_xp_already), style = SoftType.strong, color = c.muted, textAlign = TextAlign.Center)
         if (s.mult > 1) SoftTag(stringResource(R.string.result_boosted, s.mult, s.xp / s.mult), Tone.WARM)
         Muted(stringResource(R.string.result_xp_total, totalXp))
@@ -671,10 +670,9 @@ private fun StreakPage(s: ResultSummary) {
     val reduce = LocalReduceMotion.current
     val shown = arrived()
     GrowingFlame(FIRE[1], Modifier.size(104.dp), fill = Brush.verticalGradient(FIRE.reversed())) // the fire's own colours, right after the fire
-    val days by countUp(s.streak, from = (s.streak - 1).coerceAtLeast(0), go = shown, ms = 500, delayMs = 350)
     val spoken = stringResource(R.string.streak_a11y, s.streak)
     Column(Modifier.clearAndSetSemantics { contentDescription = spoken; liveRegion = LiveRegionMode.Polite }, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(days.toString(), style = SoftType.learn.copy(fontSize = 64.sp, lineHeight = 70.sp), color = c.warm)
+        RollingText((if (shown) s.streak else (s.streak - 1).coerceAtLeast(0)).toString(), SoftType.learn.copy(fontSize = 64.sp, lineHeight = 70.sp), c.warm)
         Text(stringResource(R.string.streak_days_word), style = SoftType.strong, color = c.muted)
     }
     Text(stringResource(R.string.streak_title), Modifier.semantics { heading() }, style = SoftType.title, color = c.text, textAlign = TextAlign.Center)

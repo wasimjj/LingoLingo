@@ -186,3 +186,9 @@ Asked for by the owner; it replaces two earlier rules: "Haptics stay as they are
 | Button states | `pressScale`, `SoftButton(busy = …)` | Main, icon and card presses; Google sign-in and Sync now |
 
 Not measured yet: `SharedTransitionLayout` lays out every screen twice while it moves. Before a release, check Home and Practice scrolling and screen changes on a **release** build on the Doogee, against section 12 (median 10 ms, 99th percentile 32 ms). If it is slower, removing `SharedTransitionLayout` and the `LocalPlace` provider in `AppRoot.kt` turns off only the travelling elements.
+
+Changed 2027-01-01, after the owner tried it on an iPhone 11 and found the movement too small:
+
+- Screens slide their whole width; tabs push each other left or right as they lie in the bar. Only leaving a lesson still fades.
+- `RollingNumber` / `RollingText` roll each digit like a counter's wheel, from 0 the first time a place shows the number. Also the Sparks balance, the XP earned and the streak.
+- `feltScroll` in `components/Haptics.kt`: a tick for about every row scrolled (`Buzz.SCROLL`), a firmer one at the end of a list.

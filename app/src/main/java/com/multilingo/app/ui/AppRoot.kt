@@ -24,6 +24,7 @@ import com.multilingo.app.ui.components.HomeSkeleton
 import com.multilingo.app.ui.components.LocalPlace
 import com.multilingo.app.ui.components.ScreenPlace
 import com.multilingo.app.ui.components.pressScale
+import com.multilingo.app.ui.components.feltScroll
 import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.ui.components.stepsBack
 import com.multilingo.app.ui.components.bounceWhen
@@ -159,11 +160,15 @@ private fun MainNav(vm: AppViewModel) {
     val showBar = tabs.any { it.route == current }
     LaunchedEffect(current) { current?.let { vm.screenChanged(inSession = it == Routes.SESSION) } }
     val reduce = LocalReduceMotion.current
-    // Tabs fade into each other; a lesson fades in growing slightly; anything opened on top slides in from the end side and slides
-    // back on Back, while the screen behind steps back. The session keeps a plain fade on leaving: it stays composed while it fades out (see below).
+    // Tabs push each other aside, the way they lie in the bar; anything opened on top slides in from the end side and slides back on
+    // Back, while the screen behind steps back. Side by side, never over each other: two pages through each other read as doubled text.
+    // The session keeps a plain fade on leaving: it stays composed while it fades out (see below).
     fun AnimatedContentTransitionScope<NavBackStackEntry>.kind(): Int {
         val from = initialState.destination.route; val to = targetState.destination.route
-        return when { reduce -> 0; from == Routes.SESSION || to == Routes.SESSION -> 1; tabs.any { it.route == from } && tabs.any { it.route == to } -> 1; else -> 2 }
+        return when { reduce -> 0; from == Routes.SESSION -> 1; tabs.any { it.route == from } && tabs.any { it.route == to } -> 3; else -> 2 }
+    }
+    fun AnimatedContentTransitionScope<NavBackStackEntry>.toTab() = tabs.map { it.route }.let {
+        if (it.indexOf(targetState.destination.route) > it.indexOf(initialState.destination.route)) AnimatedContentTransitionScope.SlideDirection.Start else AnimatedContentTransitionScope.SlideDirection.End
     }
     val haptics = rememberHaptics()
     val pickTab: (String) -> Unit = { if (it != current) haptics.play(Buzz.TICK); nav.switchTab(it) }
@@ -196,7 +201,7 @@ private fun MainNav(vm: AppViewModel) {
                 )
             }
         }
-        SharedTransitionLayout(Modifier.weight(1f)) {
+        SharedTransitionLayout(Modifier.weight(1f).feltScroll()) {
         // Every screen knows where it was opened from, so what was tapped can travel to it ([travels], [arrives]).
         fun NavGraphBuilder.screen(route: String, content: @Composable (NavBackStackEntry) -> Unit) = composable(route) { e ->
             val from = remember { nav.previousBackStackEntry?.destination?.route }
@@ -205,12 +210,13 @@ private fun MainNav(vm: AppViewModel) {
         NavHost(nav, startDestination = Routes.HOME,
             enterTransition = { when (kind()) {
                 0 -> EnterTransition.None
-                1 -> if (targetState.destination.route == Routes.SESSION) enterFade + scaleIn(tween(Motion.STANDARD, easing = Motion.Enter), initialScale = .94f) else enterFade
-                else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) { it / 3 } + enterFade
+                1 -> enterFade
+                3 -> slideIntoContainer(toTab(), slide)
+                else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide)
             } },
-            exitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) { it / 6 } + scaleOut(tween(Motion.EMPHASIS, easing = Motion.Enter), BEHIND) + exitFade } },
-            popEnterTransition = { when (kind()) { 0 -> EnterTransition.None; 1 -> enterFade; else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) { it / 6 } + scaleIn(tween(Motion.EMPHASIS, easing = Motion.Enter), BEHIND) + enterFade } },
-            popExitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) { it / 3 } + exitFade } }) {
+            exitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; 3 -> slideOutOfContainer(toTab(), slide); else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Start, slide) + scaleOut(tween(Motion.EMPHASIS, easing = Motion.Enter), BEHIND) } },
+            popEnterTransition = { when (kind()) { 0 -> EnterTransition.None; 1 -> enterFade; 3 -> slideIntoContainer(toTab(), slide); else -> slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) + scaleIn(tween(Motion.EMPHASIS, easing = Motion.Enter), BEHIND) } },
+            popExitTransition = { when (kind()) { 0 -> ExitTransition.None; 1 -> exitFade; 3 -> slideOutOfContainer(toTab(), slide); else -> slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End, slide) } }) {
             screen(Routes.HOME) { HomeDashboard(vm, go, startSession) }
             screen(Routes.PATH) { PathScreen(vm, onLevel = { go(Routes.level(it)) }, onSounds = { go(Routes.SOUNDS) }, startSession = startSession) }
             screen(Routes.LEVEL) { e ->

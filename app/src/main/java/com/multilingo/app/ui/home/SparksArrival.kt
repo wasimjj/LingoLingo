@@ -1,13 +1,10 @@
 package com.multilingo.app.ui.home
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -52,6 +49,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.R
 import com.multilingo.app.ui.components.Buzz
+import com.multilingo.app.ui.components.fromLast
 import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.ui.components.spark
 import com.multilingo.app.ui.components.countUp
@@ -70,12 +68,11 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** The Sparks balance as the top bar shows it, on Home and on the Sparks reward page. [pop] scales it as Sparks land. */
 @Composable
 fun SparksChip(balance: Int, modifier: Modifier = Modifier, pop: () -> Float = { 1f }, onClick: (() -> Unit)? = null) {
-    val count by animateIntAsState(balance, if (LocalReduceMotion.current) snap() else tween(450, easing = FastOutSlowInEasing), label = "balance")
     val label = stringResource(R.string.sparks_a11y, balance)
     Column(modifier.graphicsLayer { val k = pop(); scaleX = k; scaleY = k }.clip(RoundedCornerShape(50))
         .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).heightIn(min = 48.dp)
         .semantics { contentDescription = label; liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.Center) {
-        SoftTag(stringResource(R.string.sparks_amount, count), Tone.GUIDE)
+        SoftTag(stringResource(R.string.sparks_amount, fromLast(balance)), Tone.GUIDE, rolling = true)
     }
 }
 

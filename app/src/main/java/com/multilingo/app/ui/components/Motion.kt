@@ -23,9 +23,15 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,6 +40,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -42,8 +50,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.multilingo.app.ui.theme.LocalReduceMotion
@@ -129,20 +144,71 @@ fun Modifier.pressScale(source: InteractionSource, to: Float = .97f): Modifier {
     return graphicsLayer { scaleX = s.value; scaleY = s.value }
 }
 
-/** [value], but first what this place showed the last time: what changed during a lesson is then seen changing on the way back. */
+/** [value], but first what this place showed the last time ([first] when it is new): what changed during a lesson is then seen changing on the way back. */
 @Composable
-fun <T : Any> fromLast(value: T): T {
-    val last = rememberSaveable { mutableStateOf(value) }
+fun <T : Any> fromLast(value: T, first: T = value): T {
+    val last = rememberSaveable { mutableStateOf(first) }
     var now by remember { mutableStateOf(last.value) }
     LaunchedEffect(value) { now = value; last.value = value }
     return if (LocalReduceMotion.current) value else now
 }
 
-/** A whole number that counts to its new value (see [fromLast]). A composable of its own, so the counting redraws only the figure. */
+/** A whole number whose digits roll to its new value: from 0 the first time a place shows it, then from what it last showed (see [fromLast]). */
 @Composable
-fun RollingNumber(n: Int, style: TextStyle, color: Color, modifier: Modifier = Modifier, text: @Composable (Int) -> String = { it.toString() }) {
-    val shown by countUp(fromLast(n))
-    Text(text(shown), modifier, style = style, color = color)
+fun RollingNumber(n: Int, style: TextStyle, color: Color, modifier: Modifier = Modifier, text: @Composable (Int) -> String = { it.toString() }) =
+    RollingText(text(fromLast(n, 0)), style, color, modifier)
+
+/** One line with one whole number in it. When the number changes its digits roll like a counter's wheels, upwards as it grows. */
+@Composable
+fun RollingText(line: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
+    val start = line.indexOfFirst { it.isDigit() }
+    if (start < 0) return Text(line, modifier, style = style, color = color)
+    val digits = line.drop(start).takeWhile { it.isDigit() }
+    val n = digits.fold(0L) { sum, d -> sum * 10 + d.digitToInt() }
+    val was = remember { longArrayOf(n) }
+    val shown = remember { booleanArrayOf(false) }
+    val up = n >= was[0]
+    SideEffect { was[0] = n; shown[0] = true }
+    // Words follow the language's direction; "12%" alone is written left to right in every language.
+    val direction = if (line.any { it.isLetter() }) LocalLayoutDirection.current else LayoutDirection.Ltr
+    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        Row(modifier.clearAndSetSemantics { text = AnnotatedString(line) }) {
+            if (start > 0) Text(line.take(start).replace(' ', '\u00A0'), style = style, color = color, maxLines = 1)
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Row {
+                digits.forEachIndexed { i, d ->
+                    val place = digits.length - 1 - i // counted from the right, so 9 to 10 keeps its last wheel
+                    key(place) { Wheel(d.digitToInt(), d - d.digitToInt(), up, place, if (shown[0]) 0 else d.digitToInt(), style, color) }
+                }
+            } }
+            val end = start + digits.length
+            if (end < line.length) Text(line.drop(end).replace(' ', '\u00A0'), style = style, color = color, maxLines = 1)
+        }
+    }
+}
+
+/** One digit of [RollingText]. Only drawing follows the animation: nothing is laid out again while it turns. */
+@Composable
+private fun Wheel(digit: Int, zero: Char, up: Boolean, place: Int, from: Int, style: TextStyle, color: Color) {
+    val measurer = rememberTextMeasurer(10)
+    val faces = remember(measurer, zero, style) { List(10) { measurer.measure((zero + it).toString(), style) } }
+    val at = remember { Animatable(from.toFloat()) }
+    val reduce = LocalReduceMotion.current
+    LaunchedEffect(digit, reduce) {
+        if (!reduce) {
+            at.snapTo(at.value.mod(10f))
+            val to = if (up == (digit >= at.value)) digit.toFloat() else if (up) digit + 10f else digit - 10f
+            at.animateTo(to, tween(Motion.REWARD + 150 * place.coerceAtMost(4), easing = Motion.Enter))
+        }
+        at.snapTo(digit.toFloat())
+    }
+    val size = with(LocalDensity.current) { DpSize(faces.maxOf { it.size.width }.toDp(), faces[0].size.height.toDp()) }
+    Box(Modifier.size(size).clipToBounds().drawBehind {
+        val v = at.value.mod(10f)
+        val i = v.toInt().coerceIn(0, 9)
+        fun face(d: Int, y: Float) = faces[d].let { drawText(it, color, Offset((this.size.width - it.size.width) / 2, y)) }
+        face(i, -(v - i) * this.size.height)
+        if (v > i) face((i + 1) % 10, (1 - v + i) * this.size.height)
+    })
 }
 
 /**

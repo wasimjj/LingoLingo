@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.Constraints
 import com.multilingo.app.ui.components.Buzz
 import com.multilingo.app.ui.components.fromLast
 import com.multilingo.app.ui.components.pressScale
+import com.multilingo.app.ui.components.RollingText
 import com.multilingo.app.ui.components.rememberHaptics
 import com.multilingo.app.ui.components.shimmer
 import kotlin.math.PI
@@ -196,7 +197,7 @@ enum class Tone { NEUTRAL, ACCENT, DONE, GUIDE, WARM }
 
 /** A small status label. Always text, never colour alone. */
 @Composable
-fun SoftTag(text: String, tone: Tone = Tone.NEUTRAL, icon: Painter? = null) {
+fun SoftTag(text: String, tone: Tone = Tone.NEUTRAL, icon: Painter? = null, rolling: Boolean = false) {
     val c = LocalSoft.current
     val (bg, fg) = when (tone) {
         Tone.NEUTRAL -> c.inset to c.muted
@@ -208,7 +209,7 @@ fun SoftTag(text: String, tone: Tone = Tone.NEUTRAL, icon: Painter? = null) {
     Row(Modifier.clip(RoundedCornerShape(SoftShape.small)).background(bg).padding(horizontal = 9.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         icon?.let { Icon(it, null, Modifier.size(14.dp), tint = fg) }
-        Text(text, style = SoftType.label, color = fg)
+        if (rolling) RollingText(text, SoftType.label, fg) else Text(text, style = SoftType.label, color = fg)
     }
 }
 
@@ -263,7 +264,7 @@ fun SoftProgress(value: Float, modifier: Modifier = Modifier, height: Dp = 10.dp
 fun SoftRing(value: Float, modifier: Modifier = Modifier, size: Dp = 52.dp, stroke: Dp = 5.dp, color: Color = LocalSoft.current.accent,
              liquid: Boolean = false, content: @Composable () -> Unit = {}) {
     val c = LocalSoft.current
-    val now = fromLast(value.coerceIn(0f, 1f))
+    val now = fromLast(value.coerceIn(0f, 1f), if (liquid) 0f else value.coerceIn(0f, 1f)) // fills along with the number in it
     val v = animateFloatAsState(now, motion(), label = "ring")
     val calm = LocalReduceMotion.current
     val sway = remember { Animatable(1f) } // 0..1 through one settling of the surface
